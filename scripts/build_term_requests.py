@@ -59,6 +59,7 @@ import yaml
 
 from habitatmech.assertion_counts import (
     assertion_totals,
+    coverage_text,
     pool,
     sort_worklist,
     worklist_sort_key,
@@ -311,7 +312,7 @@ def build(requests: list[dict], corpus: dict[str, dict]) -> list[dict]:
                 f"{entry['source_concepts']} source concept(s): "
                 f"{'; '.join(p for p in entry['paths'] if p)}. "
                 f"Upstream assertion counts by source and unit, not summable "
-                f"across units: {totals.text()}. {row['notes']}"
+                f"across sources or units: {totals.text()}. {row['notes']}"
             ),
             "exact synonym": "|".join(sorted(entry["synonyms"])),
             "broad synonym": "",
@@ -414,15 +415,16 @@ def main(argv: list[str] | None = None) -> int:
             decisions = {r["identifier"]: r for r in csv.DictReader(fh, delimiter="\t")}
     pending = unrequested(corpus, {r["identifier"] for r in requests}, decisions)
     skipped = excluded()
-    # Per source and unit; one summed number would add organisms to strains.
-    covered = pool(r["_totals"] for r in rows)
-    still = pool(totals for totals, _label, _identifier in pending)
+    # Per source and unit, with record counts, so neither a cross-unit sum
+    # nor a record with no count can hide in the totals (#2013, #2351).
+    covered = coverage_text(r["_totals"] for r in rows)
+    still = coverage_text(totals for totals, _label, _identifier in pending)
     print(f"\n{len(pending)} examined-ungrounded record(s) still have no request written. "
           f"First in worklist order (counts compared only within one source and unit):")
     for totals, label, identifier in pending[:10]:
         print(f"  {label[:34]:34s} {identifier}  {totals.text()}")
-    print(f"\ncovered upstream assertions by source and unit: {covered.text()}")
-    print(f"still unrequested across {len(pending)} record(s): {still.text()}")
+    print(f"\ncovered upstream assertions by source and unit: {covered}")
+    print(f"still unrequested across {len(pending)} record(s): {still}")
     print(f"{len(skipped)} examined and deliberately not asked for")
     print("\n`created by` is empty: it wants pipe-delimited full ORCID IRIs and this "
           "script cannot know them.")

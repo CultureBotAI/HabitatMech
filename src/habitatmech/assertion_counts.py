@@ -53,6 +53,11 @@ GROUP_PRECEDENCE: tuple[tuple[str, str], ...] = (
     ("BACDIVE", "STRAIN"),
     ("MADIN", "TAXON"),
     ("PREGO", "TAXON"),
+    # In AssertionUnitEnum but absent from the current corpus; declared so a
+    # record carrying one sorts by the same rule rather than the fallback
+    # (#2355). Placed last so declaring them changes no current order.
+    ("GOLD", "STUDY"),
+    ("GOLD", "BIOSAMPLE"),
 )
 
 NO_COUNT_TEXT = "no upstream assertion count recorded"
@@ -126,11 +131,42 @@ def assertion_totals(attestations: Iterable[Mapping] | None) -> AssertionTotals:
     )
 
 
+def coverage_text(totals: Iterable[AssertionTotals]) -> str:
+    """Coverage over many records, without hiding the ones with no count.
+
+    Each (source, unit) total says how many records contribute to it, and
+    each source says how many records attest it with no count recorded, so
+    a missing count is never absorbed into another record's number (#2351):
+    `GOLD 12 ORGANISM (5 records), BACDIVE 701 STRAIN (3 records),
+    GOLD no count recorded (17 records)`.
+    """
+    items = list(totals)
+    pooled = pool(items)
+
+    def records(k: int) -> str:
+        return f"{k} record{'' if k == 1 else 's'}"
+
+    parts = [
+        f"{s} {n} {u} ({records(sum(1 for t in items if t.get(s, u) is not None))})"
+        for s, u, n in pooled.counts
+    ]
+    uncounted: dict[str, int] = {}
+    for t in items:
+        for s in t.uncounted:
+            uncounted[s] = uncounted.get(s, 0) + 1
+    parts += [f"{s} no count recorded ({records(k)})" for s, k in sorted(uncounted.items())]
+    unattested = sum(1 for t in items if not t.counts and not t.uncounted)
+    if unattested:
+        parts.append(f"no attestation ({records(unattested)})")
+    return ", ".join(parts) or NO_COUNT_TEXT
+
+
 def pool(totals: Iterable[AssertionTotals]) -> AssertionTotals:
     """Combine several records' totals, adding only within the same group.
 
-    A source is still reported as uncounted only if none of the pooled
-    records recorded a count for it.
+    For one concept's pooled evidence (an editor-note row). A source is
+    reported as uncounted only if none of the pooled records recorded a count
+    for it, so use `coverage_text` for coverage over many records (#2351).
     """
     groups: dict[tuple[str, str], int] = {}
     uncounted: set[str] = set()

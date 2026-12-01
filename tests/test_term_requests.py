@@ -145,7 +145,7 @@ def test_editor_note_drops_zero_count_merge_paths(requests_module):
     note = built[0]["editors note"]
     # Same source, same unit: adding is meaningful here (the #2013 control).
     assert "across 2 source concept(s)" in note
-    assert "not summable across units: GOLD 19 ORGANISM." in note
+    assert "not summable across sources or units: GOLD 19 ORGANISM." in note
     assert "Host-associated > Protists > Dinoflagellates" in note
     assert "Host-associated > Algae > Dinoflagellates" in note
     assert "Host-associated > Microbial > Dinoflagellates" not in note
@@ -269,18 +269,33 @@ def test_build_orders_rows_without_comparing_counts_across_units(requests_module
     ]
 
 
-def test_coverage_lines_are_per_source_and_unit(requests_module, tmp_path, capsys):
+def test_coverage_lines_are_per_source_and_unit(requests_module, tmp_path, capsys, repo_root):
     """`main` totals covered and pending work; `--check` returns before that
     block, so this runs the writing path into a scratch directory."""
     assert requests_module.main(["--out", str(tmp_path)]) == 0
     out = capsys.readouterr().out
     assert (tmp_path / "envo_robot_template.tsv").stat().st_size > 0
-    covered = next(line for line in out.splitlines() if line.startswith("covered "))
-    assert covered.startswith("covered upstream assertions by source and unit: GOLD ")
-    assert " ORGANISM" in covered and " STRAIN" in covered
+    from habitatmech.assertion_counts import coverage_text
+
+    corpus = requests_module.load_corpus()
+    requests = requests_module.load_requests()
+    rows = requests_module.build(requests, corpus)
+    with (repo_root / "curation" / "decisions.tsv").open(newline="", encoding="utf-8") as fh:
+        decisions = {r["identifier"]: r for r in csv.DictReader(fh, delimiter="\t")}
+    pending = requests_module.unrequested(
+        corpus, {r["identifier"] for r in requests}, decisions
+    )
+    # The printed lines are exactly the unit-aware coverage text (#2353),
+    # which names records with no count rather than absorbing them (#2351).
+    assert (
+        f"covered upstream assertions by source and unit: "
+        f"{coverage_text(r['_totals'] for r in rows)}"
+    ) in out.splitlines()
+    assert (
+        f"still unrequested across {len(pending)} record(s): "
+        f"{coverage_text(t for t, _l, _i in pending)}"
+    ) in out.splitlines()
     assert not re.search(r"covered \d", out)
-    still = next(line for line in out.splitlines() if line.startswith("still unrequested"))
-    assert "ORGANISM" in still or "no upstream assertion count recorded" in still
 
 
 def test_saline_alkaline_product_row_keeps_organisms_and_strains_apart(repo_root):

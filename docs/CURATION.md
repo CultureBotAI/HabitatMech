@@ -205,9 +205,13 @@ The generated ROBOT table (`curation/term_requests/envo_robot_template.tsv`),
 the coverage lines printed by `just term-requests`, the research worklist and
 the site's term-request page report upstream assertion counts **per source and
 unit** — for example `GOLD 121 ORGANISM, BACDIVE 37 STRAIN` — and never as one
-summed number (#2013). An attesting source with no recorded count is reported
-as `no count recorded`, not as zero. All of them get their counts and order
-from `habitatmech.assertion_counts`.
+summed number (#2013). For one record or term, an attesting source with no
+recorded count is reported as `no count recorded`, not as zero. The coverage
+lines, which total many records, give each (source, unit) total with the number
+of records behind it, and for each source the number of records with no count
+recorded, so a record without a count is never hidden inside another record's
+total (#2351). All of them get their counts and order from
+`habitatmech.assertion_counts`.
 
 Worklist order compares counts only within one (source, unit) group at a time,
 in the declared order GOLD ORGANISM, BACDIVE STRAIN, MADIN TAXON, PREGO TAXON:

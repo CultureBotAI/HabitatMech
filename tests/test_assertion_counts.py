@@ -167,6 +167,58 @@ def test_research_runner_lists_counts_per_source_and_unit(monkeypatch, capsys, r
     assert "158" not in out
 
 
+def test_coverage_text_names_records_without_counts(  # #2351
+):
+    """`pool` keeps a source quiet once any record counts it; coverage over
+    many records must still say how many records have no count."""
+    from habitatmech.assertion_counts import coverage_text
+
+    items = [
+        assertion_totals([_att("GOLD", 5, "ORGANISM")]),
+        assertion_totals([_att("GOLD", 7, "ORGANISM"), _att("BACDIVE", 3, "STRAIN")]),
+        assertion_totals([_att("GOLD")]),
+        assertion_totals([_att("GOLD")]),
+        assertion_totals([]),
+    ]
+    assert pool(items).uncounted == ()  # the behaviour #2351 is about
+    assert coverage_text(items) == (
+        "GOLD 12 ORGANISM (2 records), BACDIVE 3 STRAIN (1 record), "
+        "GOLD no count recorded (2 records), no attestation (1 record)"
+    )
+    assert coverage_text([]) == NO_COUNT_TEXT
+
+
+def test_every_group_in_the_corpus_is_declared(repo_root):  # #2355
+    from scripts import build_term_requests
+
+    groups = {
+        (a.get("source"), a.get("assertion_unit"))
+        for doc in build_term_requests.load_corpus().values()
+        for a in doc.get("source_attestations") or []
+        if a.get("assertion_count") is not None
+    }
+    assert groups, "no counted attestations found"
+    assert groups <= set(GROUP_PRECEDENCE), groups - set(GROUP_PRECEDENCE)
+    assert ("GOLD", "STUDY") in GROUP_PRECEDENCE and ("GOLD", "BIOSAMPLE") in GROUP_PRECEDENCE
+
+
+def test_research_worklist_recipe_runs(repo_root):  # #2350
+    """The justfile recipe formatted rows with `{v:7d}` and crashed once the
+    worklist carried per-unit totals. Run its body exactly as `just` would."""
+    import re
+    import subprocess
+    import sys
+
+    recipe = (repo_root / "justfile").read_text(encoding="utf-8")
+    body = re.search(r"^research-worklist:\n((?:    .*\n)+)", recipe, re.M).group(1)
+    code = re.search(r'-c "(.*)"', body.replace("\\\n", ""), re.S).group(1)
+    result = subprocess.run(
+        [sys.executable, "-c", code], cwd=repo_root, capture_output=True, text=True
+    )
+    assert result.returncode == 0, result.stderr
+    assert "novel terms need a definition" in result.stdout
+
+
 def test_the_sort_key_never_holds_a_cross_group_sum():
     totals = AssertionTotals(counts=(("GOLD", "ORGANISM", 121), ("BACDIVE", "STRAIN", 37)))
     flat = repr(worklist_sort_key(totals))

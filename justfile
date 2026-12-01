@@ -192,12 +192,13 @@ provenance-check:
 render-check:
     uv run python scripts/render_pages.py --check
 
-# Which novel terms still need a definition, ranked by upstream volume
+# Which novel terms still need a definition, in the unit-aware worklist order
+# (counts per source and unit, never summed across them; see #2013)
 research-worklist:
     uv run python -c "import sys; sys.path.insert(0,'scripts'); \
     from research_habitat import undefined_novel_terms; \
     w=undefined_novel_terms(); print(f'{len(w)} novel terms need a definition'); \
-    [print(f'{v:7d}  {l[:34]:34s} {i}') for v,l,i in w[:25]]"
+    [print(f'  {l[:34]:34s} {i}  {v.text()}') for v,l,i in w[:25]]"
 
 # Free check: print the provider command for one record without calling it
 research-dry IDENTIFIER:
