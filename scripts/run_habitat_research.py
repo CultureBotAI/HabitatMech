@@ -91,7 +91,7 @@ RETRY_ATTEMPTS = 3
 RETRY_BACKOFF_SECONDS = 90
 
 
-def run_one(identifier: str, label: str, assertions: int, provider: str) -> dict:
+def run_one(identifier: str, label: str, assertions: str, provider: str) -> dict:
     for attempt in range(1, RETRY_ATTEMPTS + 1):
         row = _attempt_one(identifier, label, assertions, provider)
         if row["status"] == "ok" or attempt == RETRY_ATTEMPTS:
@@ -104,7 +104,7 @@ def run_one(identifier: str, label: str, assertions: int, provider: str) -> dict
     raise AssertionError("unreachable")
 
 
-def _attempt_one(identifier: str, label: str, assertions: int, provider: str) -> dict:
+def _attempt_one(identifier: str, label: str, assertions: str, provider: str) -> dict:
     started = time.monotonic()
     command = [
         sys.executable, str(REPO_ROOT / "scripts" / "research_habitat.py"),
@@ -153,7 +153,8 @@ def main(argv: list[str] | None = None) -> int:
                              "13 of 16 calls failed in under 10 seconds with 'Claude Code "
                              "exited with code 1: <no stderr>', while the same records "
                              "succeeded one at a time. At 2, 10 of 10 succeeded.")
-    parser.add_argument("--limit", type=int, help="research only the top N by volume")
+    parser.add_argument("--limit", type=int,
+                        help="research only the first N in unit-aware worklist order")
     parser.add_argument("--dry-run", action="store_true",
                         help="list what would run, and what resume already covers. Free.")
     args = parser.parse_args(argv or sys.argv[1:])
@@ -161,9 +162,11 @@ def main(argv: list[str] | None = None) -> int:
     provider = resolve_provider(args.provider)
     worklist = undefined_novel_terms()
     pending, done = [], []
-    for assertions, label, identifier in worklist:
+    for totals, label, identifier in worklist:
+        # Per-source, per-unit text (#2013): the manifest column and the
+        # dry-run listing must not show organisms and strains as one number.
         (done if already_done(identifier, provider) else pending).append(
-            (assertions, label, identifier)
+            (totals.text(), label, identifier)
         )
     if args.limit:
         pending = pending[: args.limit]
@@ -176,7 +179,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  rough estimate: {estimate / 60:.1f} hours at ~10 min per call")
     if args.dry_run:
         for assertions, label, identifier in pending[:20]:
-            print(f"    {assertions:7d}  {label[:34]:34s} {identifier}")
+            print(f"    {label[:34]:34s} {identifier}  {assertions}")
         if len(pending) > 20:
             print(f"    ... and {len(pending) - 20} more")
         return 0

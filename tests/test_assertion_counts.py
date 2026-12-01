@@ -1,0 +1,174 @@
+"""Assertion counts stay per source and unit in term products and worklists (#2013).
+
+GOLD counts organisms, BacDive strains, PREGO and Madin distinct taxa. The
+term-request product used to add them and print "158 upstream assertions" for
+121 GOLD organisms and 37 BacDive strains, and ranked its worklists by that sum.
+"""
+
+from __future__ import annotations
+
+import pytest
+
+from habitatmech.assertion_counts import (
+    GROUP_PRECEDENCE,
+    NO_COUNT_TEXT,
+    AssertionTotals,
+    UnitlessCountError,
+    assertion_totals,
+    pool,
+    sort_worklist,
+    worklist_sort_key,
+)
+
+
+def _att(source, count=None, unit=None, path="p"):
+    a = {"source": source, "source_label": path}
+    if count is not None:
+        a["assertion_count"] = count
+    if unit is not None:
+        a["assertion_unit"] = unit
+    return a
+
+
+def test_mixed_source_and_unit_counts_are_kept_apart():
+    totals = assertion_totals([
+        _att("BACDIVE", 37, "STRAIN"),
+        _att("GOLD", 121, "ORGANISM"),
+    ])
+    assert totals.counts == (("GOLD", "ORGANISM", 121), ("BACDIVE", "STRAIN", 37))
+    assert totals.text() == "GOLD 121 ORGANISM, BACDIVE 37 STRAIN"
+    assert "158" not in totals.text()
+
+
+def test_same_source_same_unit_counts_are_added():
+    """The control: within one group the numbers are the same kind of thing."""
+    totals = assertion_totals([
+        _att("GOLD", 16, "ORGANISM", "Host-associated > Protists > Dinoflagellates"),
+        _att("GOLD", 3, "ORGANISM", "Host-associated > Algae > Dinoflagellates"),
+    ])
+    assert totals.counts == (("GOLD", "ORGANISM", 19),)
+    assert totals.text() == "GOLD 19 ORGANISM"
+
+
+def test_prego_and_madin_taxa_are_not_pooled_despite_sharing_a_unit():
+    """The schema keeps one TAXON unit but records different granularity."""
+    totals = assertion_totals([_att("PREGO", 50, "TAXON"), _att("MADIN", 88, "TAXON")])
+    assert totals.counts == (("MADIN", "TAXON", 88), ("PREGO", "TAXON", 50))
+    assert "138" not in totals.text()
+
+
+def test_a_missing_count_is_not_reported_as_zero():
+    totals = assertion_totals([_att("GOLD", path="Host-associated > Fish > Embryo")])
+    assert totals.counts == ()
+    assert totals.uncounted == ("GOLD",)
+    assert totals.text() == "GOLD no count recorded"
+    assert "0" not in totals.text()
+
+
+def test_a_source_without_counts_is_named_beside_counted_ones():
+    totals = assertion_totals([_att("GOLD", 7, "ORGANISM"), _att("BACDIVE")])
+    assert totals.text() == "GOLD 7 ORGANISM, BACDIVE no count recorded"
+
+
+def test_a_source_counted_on_one_attestation_is_not_also_uncounted():
+    totals = assertion_totals([_att("GOLD"), _att("GOLD", 3, "ORGANISM")])
+    assert totals.uncounted == ()
+    assert totals.text() == "GOLD 3 ORGANISM"
+
+
+def test_no_attestations_at_all_says_so():
+    assert assertion_totals([]).text() == NO_COUNT_TEXT
+    assert assertion_totals(None).text() == NO_COUNT_TEXT
+
+
+def test_an_explicit_zero_is_a_recorded_count():
+    """Recorded zero and absent count are different claims; keep them apart."""
+    totals = assertion_totals([_att("GOLD", 0, "ORGANISM")])
+    assert totals.counts == (("GOLD", "ORGANISM", 0),)
+    assert totals.uncounted == ()
+
+
+def test_a_count_without_a_unit_is_refused():
+    with pytest.raises(UnitlessCountError, match="no assertion_unit"):
+        assertion_totals([_att("GOLD", 5)])
+
+
+def test_pool_adds_only_within_a_group_and_keeps_uncounted_honest():
+    pooled = pool([
+        assertion_totals([_att("GOLD", 2, "ORGANISM"), _att("BACDIVE")]),
+        assertion_totals([_att("GOLD", 3, "ORGANISM"), _att("MADIN", 9, "TAXON")]),
+        assertion_totals([_att("PREGO")]),
+    ])
+    assert pooled.counts == (("GOLD", "ORGANISM", 5), ("MADIN", "TAXON", 9))
+    assert pooled.uncounted == ("BACDIVE", "PREGO")
+    # Counted elsewhere in the pool, so not reported as uncounted.
+    assert pool([
+        assertion_totals([_att("BACDIVE")]),
+        assertion_totals([_att("BACDIVE", 4, "STRAIN")]),
+    ]).uncounted == ()
+
+
+def test_worklist_order_never_lets_a_larger_number_in_another_unit_win():
+    """A GOLD-only record with 1 organism precedes a Madin-only record with
+    5,000 taxa: the sections are not comparable, so neither outranks the other
+    by size, and the declared section order decides."""
+    rows = [
+        (assertion_totals([_att("MADIN", 5000, "TAXON")]), "madin big", "id:4"),
+        (assertion_totals([_att("GOLD", 1, "ORGANISM")]), "gold small", "id:1"),
+        (assertion_totals([_att("BACDIVE", 37, "STRAIN")]), "bacdive", "id:3"),
+        (assertion_totals([_att("GOLD", 121, "ORGANISM"), _att("BACDIVE", 37, "STRAIN")]),
+         "mixed", "id:2"),
+        (assertion_totals([_att("GOLD")]), "no count", "id:6"),
+        (assertion_totals([_att("PREGO", 2, "TAXON")]), "prego", "id:5"),
+    ]
+    ordered = [label for _t, label, _i in sort_worklist(rows)]
+    assert ordered == ["mixed", "gold small", "bacdive", "madin big", "prego", "no count"]
+
+
+def test_worklist_ties_fall_through_to_the_next_group_then_label_and_identifier():
+    a = (assertion_totals([_att("GOLD", 5, "ORGANISM"), _att("BACDIVE", 1, "STRAIN")]), "b", "id:2")
+    b = (assertion_totals([_att("GOLD", 5, "ORGANISM"), _att("BACDIVE", 9, "STRAIN")]), "c", "id:3")
+    c = (assertion_totals([_att("GOLD", 5, "ORGANISM")]), "a", "id:1")
+    d = (assertion_totals([_att("GOLD", 5, "ORGANISM")]), "a", "id:0")
+    assert [i for _t, _l, i in sort_worklist([a, b, c, d])] == ["id:3", "id:2", "id:0", "id:1"]
+
+
+def test_an_undeclared_group_sorts_after_declared_ones_but_before_no_count():
+    rows = [
+        (assertion_totals([]), "none", "id:3"),
+        (assertion_totals([_att("NEWSRC", 99, "SAMPLE")]), "new", "id:2"),
+        (assertion_totals([_att("PREGO", 1, "TAXON")]), "prego", "id:1"),
+    ]
+    assert [i for _t, _l, i in sort_worklist(rows)] == ["id:1", "id:2", "id:3"]
+    assert assertion_totals([_att("NEWSRC", 99, "SAMPLE")]).text() == "NEWSRC 99 SAMPLE"
+
+
+def test_research_runner_lists_counts_per_source_and_unit(monkeypatch, capsys, repo_root):
+    """The runner's dry-run listing formatted the worklist count as an int
+    (`{assertions:7d}`); it now prints the per-group text. Free: no provider."""
+    import sys
+
+    monkeypatch.syspath_prepend(str(repo_root / "scripts"))
+    import run_habitat_research
+
+    worklist = sort_worklist([
+        (assertion_totals([_att("GOLD", 121, "ORGANISM"), _att("BACDIVE", 37, "STRAIN")]),
+         "inland saline", "habitatmech:TEST.1"),
+        (assertion_totals([_att("MADIN", 97, "TAXON")]), "rodent", "habitatmech:TEST.2"),
+    ])
+    monkeypatch.setattr(run_habitat_research, "undefined_novel_terms", lambda: worklist)
+    monkeypatch.setattr(run_habitat_research, "already_done", lambda *_a: None)
+    monkeypatch.setattr(sys, "argv", ["run_habitat_research.py"])
+
+    assert run_habitat_research.main(["--dry-run"]) == 0
+    out = capsys.readouterr().out
+    assert "habitatmech:TEST.1  GOLD 121 ORGANISM, BACDIVE 37 STRAIN" in out
+    assert "habitatmech:TEST.2  MADIN 97 TAXON" in out
+    assert "158" not in out
+
+
+def test_the_sort_key_never_holds_a_cross_group_sum():
+    totals = AssertionTotals(counts=(("GOLD", "ORGANISM", 121), ("BACDIVE", "STRAIN", 37)))
+    flat = repr(worklist_sort_key(totals))
+    assert "-158" not in flat and "158" not in flat
+    assert len(GROUP_PRECEDENCE) == len({g for g in GROUP_PRECEDENCE})

@@ -199,6 +199,25 @@ retaining GOLD's true alga-associated parent. The inland saline-or-alkaline
 definition replaces GOLD's aquatic-biome edge because the source bin includes
 engineered settings and therefore is not a kind of biome.
 
+### Assertion counts in term products and worklists
+
+The generated ROBOT table (`curation/term_requests/envo_robot_template.tsv`),
+the coverage lines printed by `just term-requests`, the research worklist and
+the site's term-request page report upstream assertion counts **per source and
+unit** — for example `GOLD 121 ORGANISM, BACDIVE 37 STRAIN` — and never as one
+summed number (#2013). An attesting source with no recorded count is reported
+as `no count recorded`, not as zero. All of them get their counts and order
+from `habitatmech.assertion_counts`.
+
+Worklist order compares counts only within one (source, unit) group at a time,
+in the declared order GOLD ORGANISM, BACDIVE STRAIN, MADIN TAXON, PREGO TAXON:
+records with a GOLD count come first, ranked by that count; then records with
+no GOLD count but a BacDive count; and so on. Records with no recorded count
+come last. Ties fall through to the next group, then the label and identifier.
+The group order is a declared convention, not a magnitude, so a list position
+does not mean that one record has more observations than another record in a
+different group.
+
 ### Excluding a GOLD context parent
 
 `curation/gold_parent_exclusions.tsv` suppresses only the immediate GOLD
