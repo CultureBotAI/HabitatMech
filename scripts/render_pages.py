@@ -392,13 +392,16 @@ def _build(out_dir: Path, text_map: PreparedTextMap | None) -> None:
                 # Per source and unit, not the summed `assertions` (#2013):
                 # this is `build_term_requests.unrequested()`'s population
                 # before authored requests are removed, so it is shown and
-                # ordered the same way.
+                # ordered the same way. `counts` is the display string, so the
+                # template stays a plain projection like every other field.
+                totals = assertion_totals(attestations)
                 term_requests.append(
                     {
                         "label": doc["label"],
                         "identifier": identifier,
                         "slug": slug_of[identifier],
-                        "totals": assertion_totals(attestations),
+                        "totals": totals,
+                        "counts": totals.text(),
                         "sources": sources,
                         "note": decision.get("notes", ""),
                     }
