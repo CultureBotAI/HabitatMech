@@ -1,0 +1,47 @@
+history_version: 1
+target:
+  kind: infrastructure
+  path: src/habitatmech/assertion_counts.py
+  slug: term-request-provenance
+session:
+  id: 2026-12-02T073953Z-claude-code-4eb44f
+  timestamp: '2026-12-02T07:39:53Z'
+  actors:
+  - type: ai_agent
+    name: claude-code
+    model: claude-opus-5-5
+    agent_tool: claude-code
+links:
+  issues:
+  - https://github.com/CultureBotAI/HabitatMech/issues/2358
+  prs:
+  - https://github.com/CultureBotAI/HabitatMech/pull/2349
+events:
+- type: EDIT
+  outcome: changed
+  sections:
+  - term_requests
+  - robot_template
+  - site
+  - docs
+  - tests
+  summary: Report GOLD's omitted zero organism tally as a recorded zero in term products
+  details: 'Issue #2358 option (a), as the owner decided on 2026-12-02. habitatmech.assertion_counts
+    now reports a GOLD attestation without assertion_count as a recorded zero, ''no organisms
+    in GOLD''s organism tally'', instead of ''GOLD no count recorded''. seed.py stores GOLD''s
+    organism_count only when it is non-zero, and all 1,453 uncounted GOLD attestations in
+    the corpus match a row of data/raw/gold_ecosystem_paths.tsv whose organism_count is an
+    explicit 0; the column is never blank in its 2,562 rows. A source that carries no count
+    at all, such as the 43 ENVIRONMENTS_TABLE attestations, still reads ''no count recorded''
+    (#2013). The recorded zero adds no counted group, so the worklist order is unchanged.
+    Corrected the module docstring and docs/CURATION.md, which had called these counts missing.
+    Updated tests/test_assertion_counts.py and tests/test_term_requests.py first and watched
+    7 tests fail before the fix. Regenerated curation/term_requests/envo_robot_template.tsv
+    with just term-requests and pages/term-requests.html with just render: only the count
+    text changed, in 397 of 676 editor notes and 414 of 701 site rows, and the row order is
+    unchanged. The coverage lines now end ''no organisms in GOLD''s organism tally (397 records)''
+    and ''(17 records)''. No data/habitats or seeder change; storing the zero in the seeder
+    (option (b)) waits for #2356. Verified with scripts/adhoc/verify_gold_zero_tally_wording_20261202.py
+    --against the PR head, ruff, both --check recipes, focused pytest and just qc. The zero
+    is exact for the committed inventory''s organism tally only; GOLD may still hold biosamples
+    or studies for these paths (#2360).'

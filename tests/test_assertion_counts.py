@@ -57,12 +57,39 @@ def test_prego_and_madin_taxa_are_not_pooled_despite_sharing_a_unit():
     assert "138" not in totals.text()
 
 
-def test_a_missing_count_is_not_reported_as_zero():
+def test_a_gold_attestation_without_a_count_is_a_recorded_zero_tally():
+    """seed.py stores GOLD's organism tally only when it is non-zero, and every
+    row of the committed inventory has one, so a GOLD attestation with no
+    count is a recorded zero, not an unknown (#2358). It reads as prose, not
+    as "no count recorded" and not as a bare 0, and it adds no counted group,
+    so it cannot be ranked as a GOLD organism count."""
     totals = assertion_totals([_att("GOLD", path="Host-associated > Fish > Embryo")])
     assert totals.counts == ()
-    assert totals.uncounted == ("GOLD",)
-    assert totals.text() == "GOLD no count recorded"
+    assert totals.uncounted == ()
+    assert totals.zero_tallies == ("GOLD",)
+    assert totals.text() == "no organisms in GOLD's organism tally"
+    assert "no count recorded" not in totals.text()
     assert "0" not in totals.text()
+
+
+def test_a_source_that_carries_no_count_is_reported_as_missing_not_zero():
+    """The #2013 guard: a source with no count at all, such as the
+    environment-table attestations, is not called zero."""
+    totals = assertion_totals([_att("ENVIRONMENTS_TABLE", path="freshwater")])
+    assert totals.uncounted == ("ENVIRONMENTS_TABLE",)
+    assert totals.zero_tallies == ()
+    assert totals.text() == "ENVIRONMENTS_TABLE no count recorded"
+    assert "0" not in totals.text()
+
+
+def test_a_gold_zero_tally_is_named_beside_counted_groups():
+    totals = assertion_totals([
+        _att("BACDIVE", 37, "STRAIN"), _att("GOLD"), _att("ENVIRONMENTS_TABLE"),
+    ])
+    assert totals.text() == (
+        "BACDIVE 37 STRAIN, no organisms in GOLD's organism tally, "
+        "ENVIRONMENTS_TABLE no count recorded"
+    )
 
 
 def test_a_source_without_counts_is_named_beside_counted_ones():
@@ -73,6 +100,7 @@ def test_a_source_without_counts_is_named_beside_counted_ones():
 def test_a_source_counted_on_one_attestation_is_not_also_uncounted():
     totals = assertion_totals([_att("GOLD"), _att("GOLD", 3, "ORGANISM")])
     assert totals.uncounted == ()
+    assert totals.zero_tallies == ()
     assert totals.text() == "GOLD 3 ORGANISM"
 
 
@@ -106,6 +134,12 @@ def test_pool_adds_only_within_a_group_and_keeps_uncounted_honest():
         assertion_totals([_att("BACDIVE")]),
         assertion_totals([_att("BACDIVE", 4, "STRAIN")]),
     ]).uncounted == ()
+    # The same for GOLD's recorded zero: a pool with organisms has no zero tally.
+    assert pool([assertion_totals([_att("GOLD")])]).zero_tallies == ("GOLD",)
+    assert pool([
+        assertion_totals([_att("GOLD")]),
+        assertion_totals([_att("GOLD", 4, "ORGANISM")]),
+    ]).zero_tallies == ()
 
 
 def test_worklist_order_never_lets_a_larger_number_in_another_unit_win():
@@ -178,12 +212,16 @@ def test_coverage_text_names_records_without_counts(  # #2351
         assertion_totals([_att("GOLD", 7, "ORGANISM"), _att("BACDIVE", 3, "STRAIN")]),
         assertion_totals([_att("GOLD")]),
         assertion_totals([_att("GOLD")]),
+        assertion_totals([_att("ENVIRONMENTS_TABLE")]),
         assertion_totals([]),
     ]
-    assert pool(items).uncounted == ()  # the behaviour #2351 is about
+    assert pool(items).zero_tallies == ()  # the behaviour #2351 is about
+    # GOLD's zero organism tally is a recorded zero (#2358); a source with no
+    # count at all is still "no count recorded" (#2013).
     assert coverage_text(items) == (
         "GOLD 12 ORGANISM (2 records), BACDIVE 3 STRAIN (1 record), "
-        "GOLD no count recorded (2 records), no attestation (1 record)"
+        "no organisms in GOLD's organism tally (2 records), "
+        "ENVIRONMENTS_TABLE no count recorded (1 record), no attestation (1 record)"
     )
     assert coverage_text([]) == NO_COUNT_TEXT
 

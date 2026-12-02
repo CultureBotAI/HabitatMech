@@ -181,9 +181,12 @@ def test_editor_note_keeps_zero_count_paths_when_no_assertions_exist(
     note = built[0]["editors note"]
     assert "across 1 source concept(s)" in note
     assert "Host-associated > Fish > Embryo" in note
-    # A missing count is not a zero observation (#2013).
-    assert "GOLD no count recorded" in note
+    # seed.py omits GOLD's organism tally only when it is zero, so this is a
+    # recorded zero, said in prose rather than as unknown or a bare 0 (#2358).
+    assert "not summable across sources or units: no organisms in GOLD's organism tally." in note
+    assert "no count recorded" not in note
     assert "0 upstream assertions" not in note
+    assert "GOLD 0" not in note
 
 
 def test_editor_note_counts_duplicate_display_paths_separately(

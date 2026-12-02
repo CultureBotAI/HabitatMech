@@ -205,20 +205,29 @@ The generated ROBOT table (`curation/term_requests/envo_robot_template.tsv`),
 the coverage lines printed by `just term-requests`, the research worklist and
 the site's term-request page report upstream assertion counts **per source and
 unit** — for example `GOLD 121 ORGANISM, BACDIVE 37 STRAIN` — and never as one
-summed number (#2013). For one record or term, an attesting source with no
-recorded count is reported as `no count recorded`, not as zero. The coverage
-lines, which total many records, give each (source, unit) total with the number
-of records behind it, and for each source the number of records with no count
-recorded, so a record without a count is never hidden inside another record's
-total (#2351). All of them get their counts and order from
-`habitatmech.assertion_counts`.
+summed number (#2013). For one record or term, a source that carries no count
+at all, such as the kg-microbe environment table (`ENVIRONMENTS_TABLE`), is
+reported as `no count recorded`, not as zero. A GOLD attestation without a
+count is different: the seeder stores GOLD's organism tally only when it is
+non-zero, and every path in `data/raw/gold_ecosystem_paths.tsv` has an explicit
+tally, so the attestation stands for a recorded zero. It reads `no organisms
+in GOLD's organism tally`, not `no count recorded` and not a bare `0`
+(#2358). That zero covers the committed inventory's organism tally only; GOLD
+may still hold biosamples or studies for the path. The coverage lines, which
+total many records, give each (source, unit) total with the number of records
+behind it, then the number of records with GOLD's zero organism tally, and for
+each other source the number of records with no count recorded, so a record
+without a count is never hidden inside another record's total (#2351). All of
+them get their counts and order from `habitatmech.assertion_counts`.
 
 Worklist order compares counts only within one (source, unit) group at a time,
 in the declared order GOLD ORGANISM, BACDIVE STRAIN, MADIN TAXON, PREGO TAXON:
 records with a GOLD count come first, ranked by that count; then records with
 no GOLD count but a BacDive count; and so on. Records with no recorded count
-come last. Ties fall through to the next group, then the label and identifier.
-The group order is a declared convention, not a magnitude, so a list position
+come last, including records whose only GOLD evidence is the zero organism
+tally, which is not ranked as a GOLD count. Ties fall through to the next
+group, then the label and identifier. The group order is a declared
+convention, not a magnitude, so a list position
 does not mean that one record has more observations than another record in a
 different group.
 
