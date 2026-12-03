@@ -29,6 +29,12 @@ What this script contributes is the part a curator should not retype: the
 assertion counts, the attesting sources, the source path, and the record URL,
 all read from the corpus so the request cannot drift from what the data says.
 
+Assertion counts are reported per source and unit and never summed across
+them (#2013): GOLD counts organisms and BacDive counts strains, so "121 GOLD
+organisms and 37 BacDive strains" is not "158 assertions". The editor note,
+the row order and the coverage line all come from
+`habitatmech.assertion_counts`, which also documents the worklist order.
+
 House style is taken from ENVO's own siblings rather than from its written rule.
 The wiki says the definition's genus "MUST be the exact term label of the
 superclass", but `plant-associated environment` — whose asserted parent is
@@ -51,6 +57,13 @@ from pathlib import Path
 
 import yaml
 
+from habitatmech.assertion_counts import (
+    assertion_totals,
+    coverage_text,
+    pool,
+    sort_worklist,
+    worklist_sort_key,
+)
 from habitatmech.curate.definitions import load_curated_definitions
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -264,14 +277,12 @@ def build(requests: list[dict], corpus: dict[str, dict]) -> list[dict]:
     merged: dict[str, dict] = {}
     for row in sorted(requests, key=lambda r: r["requested_label"]):
         doc = corpus[row["identifier"]]
-        assertions = sum(a.get("assertion_count") or 0
-                         for a in doc.get("source_attestations") or [])
         note_attestations = _source_attestations_for_editor_note(doc)
         entry = merged.setdefault(row["requested_label"], {
-            "row": row, "assertions": 0, "sources": set(),
+            "row": row, "totals": [], "sources": set(),
             "source_concepts": 0, "paths": [], "urls": [], "synonyms": set(),
         })
-        entry["assertions"] += assertions
+        entry["totals"].append(assertion_totals(doc.get("source_attestations")))
         entry["source_concepts"] += len(note_attestations)
         entry["sources"].update(a["source"] for a in doc.get("source_attestations") or [])
         for path in _source_paths_for_editor_note(note_attestations):
@@ -284,6 +295,7 @@ def build(requests: list[dict], corpus: dict[str, dict]) -> list[dict]:
     out = []
     for label, entry in merged.items():
         row = entry["row"]
+        totals = pool(entry["totals"])
         out.append({
             "Ontology ID": "",
             "label": label,
@@ -293,11 +305,14 @@ def build(requests: list[dict], corpus: dict[str, dict]) -> list[dict]:
             "definition cross reference": "|".join(entry["urls"]),
             "comment": "",
             "comment cross reference": "",
+            # Counts stay per source and unit; see habitatmech.assertion_counts.
             "editors note": (
                 f"Requested by HabitatMech. Attested by "
-                f"{', '.join(sorted(entry['sources']))} with {entry['assertions']} "
-                f"upstream assertions across {entry['source_concepts']} source concept(s): "
-                f"{'; '.join(p for p in entry['paths'] if p)}. {row['notes']}"
+                f"{', '.join(sorted(entry['sources']))} across "
+                f"{entry['source_concepts']} source concept(s): "
+                f"{'; '.join(p for p in entry['paths'] if p)}. "
+                f"Upstream assertion counts by source and unit, not summable "
+                f"across sources or units: {totals.text()}. {row['notes']}"
             ),
             "exact synonym": "|".join(sorted(entry["synonyms"])),
             "broad synonym": "",
@@ -309,9 +324,12 @@ def build(requests: list[dict], corpus: dict[str, dict]) -> list[dict]:
             "subclass axiom": "",
             "creation date": "",
             "created by": "",
-            "_assertions": entry["assertions"],
+            "_totals": totals,
         })
-    out.sort(key=lambda r: -r["_assertions"])
+    # Unit-aware order: counts are compared only within one (source, unit)
+    # group at a time, never summed across them (#2013). Labels are unique
+    # here, so the order is total.
+    out.sort(key=lambda r: (worklist_sort_key(r["_totals"]), r["label"]))
     return out
 
 
@@ -331,6 +349,10 @@ def unrequested(corpus: dict[str, dict], requested: set[str],
     Kept visible so the batch's coverage is a number rather than an impression:
     a term-request file that silently covers a third of the gap reads like it
     covers all of it.
+
+    Rows are `(AssertionTotals, label, identifier)` in the unit-aware order of
+    `habitatmech.assertion_counts.sort_worklist` — the same order the research
+    worklist and the site's term-request page use (#2013).
     """
     out = []
     for identifier, doc in corpus.items():
@@ -343,10 +365,9 @@ def unrequested(corpus: dict[str, dict], requested: set[str],
             continue
         if identifier in requested or identifier in excluded():
             continue
-        assertions = sum(a.get("assertion_count") or 0
-                         for a in doc.get("source_attestations") or [])
-        out.append((assertions, doc.get("label", ""), identifier))
-    return sorted(out, reverse=True)
+        totals = assertion_totals(doc.get("source_attestations"))
+        out.append((totals, doc.get("label", ""), identifier))
+    return sort_worklist(out)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -381,7 +402,10 @@ def main(argv: list[str] | None = None) -> int:
 
     args.out.mkdir(parents=True, exist_ok=True)
     out_path.write_text(table, encoding="utf-8")
-    print(f"wrote {out_path.relative_to(REPO_ROOT)}: {len(rows)} ENVO terms "
+    # `--out` may point outside the checkout; relative_to would raise there.
+    resolved = out_path.resolve()
+    shown = resolved.relative_to(REPO_ROOT) if resolved.is_relative_to(REPO_ROOT) else resolved
+    print(f"wrote {shown}: {len(rows)} ENVO terms "
           f"from {len(requests)} source records")
 
     decisions_path = REPO_ROOT / "curation" / "decisions.tsv"
@@ -391,14 +415,17 @@ def main(argv: list[str] | None = None) -> int:
             decisions = {r["identifier"]: r for r in csv.DictReader(fh, delimiter="\t")}
     pending = unrequested(corpus, {r["identifier"] for r in requests}, decisions)
     skipped = excluded()
-    covered = sum(r["_assertions"] for r in rows)
+    # Per source and unit, with record counts, so neither a cross-unit sum
+    # nor a record with no count can hide in the totals (#2013, #2351).
+    covered = coverage_text(r["_totals"] for r in rows)
+    still = coverage_text(totals for totals, _label, _identifier in pending)
     print(f"\n{len(pending)} examined-ungrounded record(s) still have no request written. "
-          f"Top by volume:")
-    for assertions, label, identifier in pending[:10]:
-        print(f"  {assertions:7d}  {label[:34]:34s} {identifier}")
-    print(f"\ncovered {covered} upstream assertions; "
-          f"{sum(p[0] for p in pending)} still unrequested across {len(pending)} record(s); "
-          f"{len(skipped)} examined and deliberately not asked for")
+          f"First in worklist order (counts compared only within one source and unit):")
+    for totals, label, identifier in pending[:10]:
+        print(f"  {label[:34]:34s} {identifier}  {totals.text()}")
+    print(f"\ncovered upstream assertions by source and unit: {covered}")
+    print(f"still unrequested across {len(pending)} record(s): {still}")
+    print(f"{len(skipped)} examined and deliberately not asked for")
     print("\n`created by` is empty: it wants pipe-delimited full ORCID IRIs and this "
           "script cannot know them.")
     return 0

@@ -8,6 +8,7 @@ and unlike a record it cannot be quietly re-seeded afterwards.
 from __future__ import annotations
 
 import csv
+import re
 
 import pytest
 
@@ -126,11 +127,13 @@ def test_editor_note_drops_zero_count_merge_paths(requests_module):
                     "source": "GOLD",
                     "source_path": "Host-associated > Protists > Dinoflagellates",
                     "assertion_count": 16,
+                    "assertion_unit": "ORGANISM",
                 },
                 {
                     "source": "GOLD",
                     "source_path": "Host-associated > Algae > Dinoflagellates",
                     "assertion_count": 3,
+                    "assertion_unit": "ORGANISM",
                 },
             ],
         }
@@ -140,7 +143,9 @@ def test_editor_note_drops_zero_count_merge_paths(requests_module):
 
     assert len(built) == 1
     note = built[0]["editors note"]
-    assert "19 upstream assertions across 2 source concept(s)" in note
+    # Same source, same unit: adding is meaningful here (the #2013 control).
+    assert "across 2 source concept(s)" in note
+    assert "not summable across sources or units: GOLD 19 ORGANISM." in note
     assert "Host-associated > Protists > Dinoflagellates" in note
     assert "Host-associated > Algae > Dinoflagellates" in note
     assert "Host-associated > Microbial > Dinoflagellates" not in note
@@ -174,8 +179,14 @@ def test_editor_note_keeps_zero_count_paths_when_no_assertions_exist(
 
     assert len(built) == 1
     note = built[0]["editors note"]
-    assert "0 upstream assertions across 1 source concept(s)" in note
+    assert "across 1 source concept(s)" in note
     assert "Host-associated > Fish > Embryo" in note
+    # seed.py omits GOLD's organism tally only when it is zero, so this is a
+    # recorded zero, said in prose rather than as unknown or a bare 0 (#2358).
+    assert "not summable across sources or units: no organisms in GOLD's organism tally." in note
+    assert "no count recorded" not in note
+    assert "0 upstream assertions" not in note
+    assert "GOLD 0" not in note
 
 
 def test_editor_note_counts_duplicate_display_paths_separately(
@@ -198,11 +209,13 @@ def test_editor_note_counts_duplicate_display_paths_separately(
                     "source": "BACDIVE",
                     "source_label": "Environmental",
                     "assertion_count": 5,
+                    "assertion_unit": "STRAIN",
                 },
                 {
                     "source": "GOLD",
                     "source_path": "Environmental",
                     "assertion_count": 7,
+                    "assertion_unit": "ORGANISM",
                 },
             ],
         }
@@ -212,8 +225,91 @@ def test_editor_note_counts_duplicate_display_paths_separately(
 
     assert len(built) == 1
     note = built[0]["editors note"]
-    assert "12 upstream assertions across 2 source concept(s)" in note
+    assert "across 2 source concept(s)" in note
     assert note.count("Environmental") == 1
+    # Strains and organisms are not added (#2013).
+    assert "GOLD 7 ORGANISM, BACDIVE 5 STRAIN" in note
+    assert "12" not in note
+
+
+def _request_row(identifier, label):
+    return {
+        "identifier": identifier,
+        "requested_label": label,
+        "parent_class": "ENVO:01001000",
+        "definition": f"An environmental system determined by {label}.",
+        "exact_synonym": "",
+        "notes": "Test note.",
+    }
+
+
+def test_build_orders_rows_without_comparing_counts_across_units(requests_module):
+    """The ROBOT product's row order used to be the cross-unit sum (#2013)."""
+    specs = {
+        "habitatmech:TEST.madin": ("madin term", [("MADIN", 5000, "TAXON")]),
+        "habitatmech:TEST.gold": ("gold term", [("GOLD", 1, "ORGANISM")]),
+        "habitatmech:TEST.bacdive": ("bacdive term", [("BACDIVE", 37, "STRAIN")]),
+        "habitatmech:TEST.none": ("uncounted term", [("GOLD", None, None)]),
+    }
+    corpus, rows = {}, []
+    for identifier, (label, atts) in specs.items():
+        attestations = []
+        for source, count, unit in atts:
+            a = {"source": source, "source_label": label}
+            if count is not None:
+                a.update(assertion_count=count, assertion_unit=unit)
+            attestations.append(a)
+        corpus[identifier] = {
+            "identifier": identifier, "label": label,
+            "source_attestations": attestations,
+        }
+        rows.append(_request_row(identifier, label))
+
+    built = requests_module.build(rows, corpus)
+
+    assert [r["label"] for r in built] == [
+        "gold term", "bacdive term", "madin term", "uncounted term",
+    ]
+
+
+def test_coverage_lines_are_per_source_and_unit(requests_module, tmp_path, capsys, repo_root):
+    """`main` totals covered and pending work; `--check` returns before that
+    block, so this runs the writing path into a scratch directory."""
+    assert requests_module.main(["--out", str(tmp_path)]) == 0
+    out = capsys.readouterr().out
+    assert (tmp_path / "envo_robot_template.tsv").stat().st_size > 0
+    from habitatmech.assertion_counts import coverage_text
+
+    corpus = requests_module.load_corpus()
+    requests = requests_module.load_requests()
+    rows = requests_module.build(requests, corpus)
+    with (repo_root / "curation" / "decisions.tsv").open(newline="", encoding="utf-8") as fh:
+        decisions = {r["identifier"]: r for r in csv.DictReader(fh, delimiter="\t")}
+    pending = requests_module.unrequested(
+        corpus, {r["identifier"] for r in requests}, decisions
+    )
+    # The printed lines are exactly the unit-aware coverage text (#2353),
+    # which names records with no count rather than absorbing them (#2351).
+    assert (
+        f"covered upstream assertions by source and unit: "
+        f"{coverage_text(r['_totals'] for r in rows)}"
+    ) in out.splitlines()
+    assert (
+        f"still unrequested across {len(pending)} record(s): "
+        f"{coverage_text(t for t, _l, _i in pending)}"
+    ) in out.splitlines()
+    assert not re.search(r"covered \d", out)
+
+
+def test_saline_alkaline_product_row_keeps_organisms_and_strains_apart(repo_root):
+    """The concrete defect in #2013: 121 GOLD organisms and 37 BacDive strains
+    were published as "158 upstream assertions" in the committed product."""
+    table = repo_root / "curation" / "term_requests" / "envo_robot_template.tsv"
+    with table.open(newline="", encoding="utf-8") as fh:
+        rows = {r["label"]: r for r in csv.DictReader(fh, delimiter="\t")}
+    note = rows["inland saline or alkaline aquatic environment"]["editors note"]
+    assert "GOLD 121 ORGANISM, BACDIVE 37 STRAIN" in note
+    assert "158" not in note
 
 
 def test_formatter_preserves_leading_blank_cells_without_trailing_tabs(

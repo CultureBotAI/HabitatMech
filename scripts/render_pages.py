@@ -37,6 +37,7 @@ else:
     from build_term_requests import excluded as excluded_term_requests
     from mechanism_graph import graph_svg
 
+from habitatmech.assertion_counts import assertion_totals, sort_worklist
 from habitatmech.text_map_site import PreparedTextMap, prepare_text_map
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -388,11 +389,19 @@ def _build(out_dir: Path, text_map: PreparedTextMap | None) -> None:
                 # Deliberately excluded item reviews are neither requests nor sweeps.
                 if identifier in excluded_requests:
                     continue
+                # Per source and unit, not the summed `assertions` (#2013):
+                # this is `build_term_requests.unrequested()`'s population
+                # before authored requests are removed, so it is shown and
+                # ordered the same way. `counts` is the display string, so the
+                # template stays a plain projection like every other field.
+                totals = assertion_totals(attestations)
                 term_requests.append(
                     {
                         "label": doc["label"],
+                        "identifier": identifier,
                         "slug": slug_of[identifier],
-                        "assertions": assertions,
+                        "totals": totals,
+                        "counts": totals.text(),
                         "sources": sources,
                         "note": decision.get("notes", ""),
                     }
@@ -503,9 +512,17 @@ def _build(out_dir: Path, text_map: PreparedTextMap | None) -> None:
         ),
         encoding="utf-8",
     )
+    by_identifier = {r["identifier"]: r for r in term_requests}
     (out_dir / "term-requests.html").write_text(
         env.get_template("term_requests.html").render(
-            requests=sorted(term_requests, key=lambda r: -r["assertions"]),
+            # The shared unit-aware worklist order, so this page and
+            # `unrequested()` list the same records in the same order.
+            requests=[
+                by_identifier[identifier]
+                for _totals, _label, identifier in sort_worklist(
+                    (r["totals"], r["label"], r["identifier"]) for r in term_requests
+                )
+            ],
             swept=swept,
             stats=stats,
             root="",

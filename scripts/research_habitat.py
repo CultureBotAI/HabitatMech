@@ -302,12 +302,17 @@ def main(argv: list[str] | None = None) -> int:
     return 0
 
 
-def undefined_novel_terms() -> list[tuple[int, str, str]]:
+def undefined_novel_terms() -> list[tuple]:
     """Records that need a definition: novel, examined, and not yet authored.
 
     Ranked by upstream assertion volume, because that is what a definition buys
-    — the number of observations it makes interpretable.
+    — the number of observations it makes interpretable. Volume is compared
+    only within one (source, unit) group, never summed across them (#2013):
+    rows are `(AssertionTotals, label, identifier)` in the order of
+    `habitatmech.assertion_counts.sort_worklist`, the same order as
+    `build_term_requests.unrequested`.
     """
+    from habitatmech.assertion_counts import assertion_totals, sort_worklist
     from habitatmech.curate.definitions import load_curated_definitions
 
     authored = set(
@@ -340,9 +345,9 @@ def undefined_novel_terms() -> list[tuple[int, str, str]]:
             continue
         if (decisions.get(identifier, {}).get("review_depth") or "ITEM").upper() != "ITEM":
             continue
-        volume = sum(a.get("assertion_count") or 0 for a in doc.get("source_attestations") or [])
+        volume = assertion_totals(doc.get("source_attestations"))
         out.append((volume, doc.get("label", ""), identifier))
-    return sorted(out, reverse=True)
+    return sort_worklist(out)
 
 
 if __name__ == "__main__":
