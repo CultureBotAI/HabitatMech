@@ -50,11 +50,13 @@ just report-label-drift # the same check as a report, without failing
 ```
 
 `just qc` is authoritative for everything that runs offline; its gates are listed
-in `scripts/run_qc.py`, and CI invokes the same runner. The one gate outside it
-is id-label correspondence (ENVO, UBERON, FOODON, BTO and PO through OAK), in the
-blocking `label-correspondence` workflow: run `just validate-products` before
-pushing a grounding change. `conf/id_label_targets.yaml` states what it checks,
-what it deliberately does not, and the residuals it accepts.
+in `scripts/run_qc.py`, and CI invokes the same runner. Two required checks run
+outside it, in their own workflows. Id-label correspondence (ENVO, UBERON,
+FOODON, BTO and PO through OAK) is the `label-correspondence` check: run
+`just validate-products` before pushing a grounding change.
+`conf/id_label_targets.yaml` states what it checks, what it deliberately does
+not, and the residuals it accepts. Vendored-file sync is the `vendored-sync`
+check, which `just check-vendored-sync` runs locally.
 
 ## Generated-file boundaries
 
@@ -106,8 +108,9 @@ after changing any raw inventory; large sources and credentials remain uncommitt
 
 **Resolve a merge by class, never in bulk.** Generated artifacts are regenerated;
 curation inputs are resolved by hand, then staged immediately. Never run a blanket
-`git checkout --ours/--theirs` across a mixed conflict set. `just curation-floor`
-is the check that catches an input that lost rows.
+`git checkout --ours/--theirs` across a mixed conflict set. Run
+`just curation-floor` before committing the merge: it catches an input that lost
+rows, and after the commit it misses rows that were never on `main`.
 
 **Record the session in `history/`.** Every curation session that changes a
 decision row, a term request, a causal-graph curation or the schema gets an

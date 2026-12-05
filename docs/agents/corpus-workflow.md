@@ -3,9 +3,12 @@
 Read this before an upstream refresh or re-extraction, any change under
 `data/raw/`, resolving a merge conflict, a corpus change that retires a record URL
 (a deleted page, or a changed label or identifier), or retracting a published
-redirect. It holds the full text of the
-"Safe corpus workflow" rules summarized in [AGENTS.md](../../AGENTS.md); those
-rules, including the canary before a bulk write, still apply.
+redirect. It holds the full text of four rules from the "Safe corpus workflow"
+section of [AGENTS.md](../../AGENTS.md): extractor drift and raw inventories,
+merge resolution, retired URLs, and redirect retraction. The other rules in that
+section (canary before a bulk write, never renaming a record file directly,
+recording the session in `history/`) are written in full only in AGENTS.md, and
+all of them still apply.
 
 ## Upstream refresh, re-extraction and raw inventories
 
@@ -33,15 +36,24 @@ inventory; large sources and credentials remain uncommitted.
 
 **Resolve a merge by class, never in bulk.** A merge into a curation branch
 conflicts in two kinds of file at once, and they take opposite treatments.
-Generated artifacts — `README.md`, `pages/`, `data/habitats/`, `RETIRED.tsv`,
-`curation/term_requests/` — take either side and are then *regenerated*; hand
-merging an output is meaningless. Curation inputs — `curation/decisions.tsv`,
-`term_requests.tsv`, `term_requests_excluded.tsv`, `redirects_retracted.tsv` —
+Generated artifacts — `README.md`, `pages/`, `data/habitats/` (including
+`data/habitats/RETIRED.tsv`), `curation/term_requests/` — take either side and
+are then *regenerated*; hand merging an output is meaningless. Curation inputs —
+including every table listed in `INPUTS` in `scripts/check_curation_floor.py`,
+such as `curation/decisions.tsv`, `curation/term_requests.tsv`,
+`curation/term_requests_excluded.tsv` and `curation/redirects_retracted.tsv` —
 carry rows that exist nowhere else and must be resolved by hand, then staged
 immediately. Never run a blanket `git checkout --ours/--theirs` across a mixed
 conflict set: it reaches the inputs too, and an input that loses rows still
 reproduces a corpus that is internally consistent, in step with its site, and
-green under `just qc` (#219). `just curation-floor` is the check that catches it.
+green under every other `just qc` gate (#219).
+
+`just curation-floor`, which `just qc` also runs, is the gate that catches it.
+Run it before committing the merge. It requires every identifier found at
+`origin/main`, `HEAD` or `MERGE_HEAD`; once the merge is committed, `HEAD` is the
+merge itself and `MERGE_HEAD` is gone, so a lost row that was never on `main` is
+no longer seen. It compares identifiers only, so a reverted hand edit, which
+keeps its identifier, also passes (#221).
 
 ## Retired URLs and redirect retraction
 
