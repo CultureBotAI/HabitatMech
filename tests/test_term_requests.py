@@ -290,15 +290,42 @@ def test_coverage_lines_are_per_source_and_unit(requests_module, tmp_path, capsy
     )
     # The printed lines are exactly the unit-aware coverage text (#2353),
     # which names records with no count rather than absorbing them (#2351).
-    assert (
+    # The covered line totals product rows, one per requested term, so it
+    # counts terms; the pending line totals records (#2357).
+    covered_line = (
         f"covered upstream assertions by source and unit: "
-        f"{coverage_text(r['_totals'] for r in rows)}"
-    ) in out.splitlines()
+        f"{coverage_text((r['_totals'] for r in rows), noun='term')}"
+    )
+    assert covered_line in out.splitlines()
+    assert " terms)" in covered_line and " records)" not in covered_line
+    assert pending, "this test expects a non-empty pending list on the current corpus"
     assert (
         f"still unrequested across {len(pending)} record(s): "
         f"{coverage_text(t for t, _l, _i in pending)}"
     ) in out.splitlines()
     assert not re.search(r"covered \d", out)
+
+
+def test_empty_pending_list_says_nothing_is_pending(
+    requests_module, tmp_path, capsys, monkeypatch
+):  # #2357
+    """With nothing left to request, the summary used to print a worklist
+    header with no rows and "still unrequested across 0 record(s): no upstream
+    assertion count recorded", which reads as a count problem rather than as
+    an empty worklist."""
+    monkeypatch.setattr(requests_module, "unrequested", lambda *_args, **_kwargs: [])
+    assert requests_module.main(["--out", str(tmp_path)]) == 0
+    out = capsys.readouterr().out
+    lines = out.splitlines()
+    assert "still unrequested: nothing pending" in lines
+    assert (
+        "No examined-ungrounded record is pending: each one has a request "
+        "written or a recorded exclusion." in lines
+    )
+    assert "First in worklist order" not in out
+    assert "no upstream assertion count recorded" not in out
+    assert not any(line.startswith("0 examined-ungrounded") for line in lines)
+    assert not any(line.startswith("still unrequested across 0") for line in lines)
 
 
 def test_saline_alkaline_product_row_keeps_organisms_and_strains_apart(repo_root):

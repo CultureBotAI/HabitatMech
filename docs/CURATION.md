@@ -214,16 +214,21 @@ tally, so the attestation stands for a recorded zero. It reads `no organisms
 in GOLD's organism tally`, not `no count recorded` and not a bare `0`
 (#2358). That zero covers the committed inventory's organism tally only; GOLD
 may still hold biosamples or studies for the path. The coverage lines, which
-total many records, give each (source, unit) total with the number of records
-behind it, then the number of records with GOLD's zero organism tally, and for
-each other source the number of records with no count recorded, so a record
-without a count is never hidden inside another record's total (#2351). All of
-them get their counts and order from `habitatmech.assertion_counts`.
+total many items, give each (source, unit) total with the number of items
+behind it, then the number with GOLD's zero organism tally, and for each other
+source the number with no count recorded, so an item without a count is never
+hidden inside another item's total (#2351). The `covered` line totals product
+rows, one per requested term, and counts them as terms; the `still unrequested`
+line totals records and counts them as records. When no examined-ungrounded
+record is left without a request or an exclusion, the summary says that
+nothing is pending rather than printing an empty worklist (#2357). All of them
+get their counts and order from `habitatmech.assertion_counts`.
 
 Worklist order compares counts only within one (source, unit) group at a time,
-in the declared order GOLD ORGANISM, BACDIVE STRAIN, MADIN TAXON, PREGO TAXON:
-records with a GOLD count come first, ranked by that count; then records with
-no GOLD count but a BacDive count; and so on. Records with no recorded count
+in the declared order GOLD ORGANISM, BACDIVE STRAIN, MADIN TAXON, PREGO TAXON,
+GOLD STUDY, GOLD BIOSAMPLE: records with a GOLD organism count come first,
+ranked by that count; then records with no GOLD organism count but a BacDive
+count; and so on. Records with no recorded count
 come last, including records whose only GOLD evidence is the zero organism
 tally, which is not ranked as a GOLD count. Ties fall through to the next
 group, then the label and identifier. The group order is a declared

@@ -226,6 +226,76 @@ def test_coverage_text_names_records_without_counts(  # #2351
     assert coverage_text([]) == NO_COUNT_TEXT
 
 
+def test_coverage_text_can_count_product_terms():  # #2357
+    """The term-request `covered` line totals product rows, one per requested
+    term, so it must say "terms"; the default noun for worklists of records is
+    unchanged."""
+    from habitatmech.assertion_counts import coverage_text
+
+    items = [
+        assertion_totals([_att("GOLD", 5, "ORGANISM")]),
+        assertion_totals([_att("GOLD", 2, "ORGANISM")]),
+        assertion_totals([_att("GOLD")]),
+        assertion_totals([]),
+    ]
+    assert coverage_text(items, noun="term") == (
+        "GOLD 7 ORGANISM (2 terms), no organisms in GOLD's organism tally (1 term), "
+        "no attestation (1 term)"
+    )
+    assert coverage_text(items) == (
+        "GOLD 7 ORGANISM (2 records), no organisms in GOLD's organism tally (1 record), "
+        "no attestation (1 record)"
+    )
+
+
+def _declared_order_caps() -> str:
+    """`GROUP_PRECEDENCE` written the way the docs write it: `GOLD ORGANISM, …`."""
+    return ", ".join(f"{source} {unit}" for source, unit in GROUP_PRECEDENCE)
+
+
+def _squash_whitespace(text: str) -> str:
+    import re
+
+    return re.sub(r"\s+", " ", text)
+
+
+def test_module_docstring_states_the_whole_declared_order():  # #2357
+    """The docstring's "Worklist order" section listed four groups after
+    #2355 had declared six, so it described an order the code did not use."""
+    import habitatmech.assertion_counts as module
+
+    section = module.__doc__.split("Worklist order", 1)[1]
+    assert _declared_order_caps() in _squash_whitespace(section)
+
+
+def test_curation_doc_states_the_whole_declared_order(repo_root):  # #2357
+    text = (repo_root / "docs" / "CURATION.md").read_text(encoding="utf-8")
+    section = text.split("### Assertion counts in term products and worklists", 1)[1]
+    section = section.split("\n### ", 1)[0]
+    assert _declared_order_caps() in _squash_whitespace(section)
+
+
+def test_term_request_page_note_lists_every_declared_group_in_order(repo_root):  # #2357
+    """The site note names groups in prose ("GOLD organisms, then BacDive
+    strains, …"); every declared group must appear, in the declared order."""
+    source_names = {"GOLD": "GOLD", "BACDIVE": "BacDive", "MADIN": "Madin", "PREGO": "PREGO"}
+    unit_plurals = {
+        "ORGANISM": "organisms", "STRAIN": "strains", "TAXON": "taxa",
+        "STUDY": "studies", "BIOSAMPLE": "biosamples",
+    }
+    template = (
+        repo_root / "src" / "habitatmech" / "templates" / "term_requests.html"
+    ).read_text(encoding="utf-8")
+    note = _squash_whitespace(template.split('<div class="note">', 1)[1].split("</div>", 1)[0])
+    order_sentence = note.split("Rows are grouped", 1)[1].split(" and ranked by count", 1)[0]
+    positions = []
+    for source, unit in GROUP_PRECEDENCE:
+        phrase = f"{source_names[source]} {unit_plurals[unit]}"
+        assert phrase in order_sentence, f"{phrase!r} missing from: {order_sentence!r}"
+        positions.append(order_sentence.index(phrase))
+    assert positions == sorted(positions), order_sentence
+
+
 def test_every_group_in_the_corpus_is_declared(repo_root):  # #2355
     from scripts import build_term_requests
 
