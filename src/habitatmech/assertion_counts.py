@@ -33,14 +33,13 @@ Worklist order
 --------------
 Ranking by volume needs a comparison, and counts in different units have none.
 `worklist_sort_key` therefore compares counts **only within one group at a
-time**, in the declared precedence `GROUP_PRECEDENCE` (GOLD ORGANISM, BACDIVE
-STRAIN, MADIN TAXON, PREGO TAXON, GOLD STUDY, GOLD BIOSAMPLE):
+time**, in the declared precedence `GROUP_PRECEDENCE`:
 
-1. records with a GOLD organism count first, by that count, descending;
-2. then records with no GOLD organism count but a BacDive strain count, by
+1. records with a GOLD ORGANISM count first, by that count, descending;
+2. then records with no GOLD ORGANISM count but a BACDIVE STRAIN count, by
    that count;
-3. then Madin taxa, then PREGO taxa, then GOLD study counts, then GOLD
-   biosample counts, then any undeclared group by name;
+3. then, in the same way, MADIN TAXON, PREGO TAXON, GOLD STUDY and GOLD
+   BIOSAMPLE counts, then any undeclared group by name;
 4. records with no recorded count at all last, including records whose only
    GOLD evidence is the recorded zero organism tally.
 

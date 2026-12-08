@@ -259,13 +259,26 @@ def _squash_whitespace(text: str) -> str:
     return re.sub(r"\s+", " ", text)
 
 
-def test_module_docstring_states_the_whole_declared_order():  # #2357
+def test_module_docstring_numbered_steps_state_the_whole_declared_order():  # #2357, #2370
     """The docstring's "Worklist order" section listed four groups after
-    #2355 had declared six, so it described an order the code did not use."""
+    #2355 had declared six, so it described an order the code did not use.
+
+    The precedence is now written once, in the numbered steps. The previous
+    test looked for a six-group list anywhere in the section, so the steps
+    could regress beside a correct list without failing it (#2370). Every
+    declared group must appear in the numbered steps, in the declared order."""
+    import re
+
     import habitatmech.assertion_counts as module
 
     section = module.__doc__.split("Worklist order", 1)[1]
-    assert _declared_order_caps() in _squash_whitespace(section)
+    steps = _squash_whitespace(re.search(r"\n1\. .*?(?=\n\n)", section, re.S).group(0))
+    positions = []
+    for source, unit in GROUP_PRECEDENCE:
+        phrase = f"{source} {unit}"
+        assert phrase in steps, f"{phrase!r} missing from the numbered steps: {steps!r}"
+        positions.append(steps.index(phrase))
+    assert positions == sorted(positions), steps
 
 
 def test_curation_doc_states_the_whole_declared_order(repo_root):  # #2357
