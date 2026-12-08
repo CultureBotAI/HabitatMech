@@ -291,17 +291,21 @@ def _fixture_record(identifier, attestations):
     "requested, pending, expected_lines",
     [
         pytest.param(
+            # Three pending records against two requested terms, so a summary
+            # that printed the product size instead of the pending count fails.
             {"habitatmech:TEST.req1": [("GOLD", 5, "ORGANISM")],
              "habitatmech:TEST.req2": [("GOLD", 2, "ORGANISM"), ("BACDIVE", 3, "STRAIN")]},
             {"habitatmech:TEST.pend1": [("GOLD", 4, "ORGANISM")],
-             "habitatmech:TEST.pend2": [("BACDIVE", 7, "STRAIN")]},
+             "habitatmech:TEST.pend2": [("BACDIVE", 7, "STRAIN")],
+             "habitatmech:TEST.pend3": [("GOLD", None, None)]},
             [
-                "2 examined-ungrounded record(s) still have no request written. "
+                "3 examined-ungrounded record(s) still have no request written. "
                 "First in worklist order (counts compared only within one source and unit):",
                 "covered upstream assertions by source and unit: "
                 "GOLD 7 ORGANISM (2 terms), BACDIVE 3 STRAIN (1 term)",
-                "still unrequested across 2 record(s): "
-                "GOLD 4 ORGANISM (1 record), BACDIVE 7 STRAIN (1 record)",
+                "still unrequested across 3 record(s): "
+                "GOLD 4 ORGANISM (1 record), BACDIVE 7 STRAIN (1 record), "
+                "no organisms in GOLD's organism tally (1 record)",
             ],
             id="plural",
         ),
