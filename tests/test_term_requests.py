@@ -272,9 +272,87 @@ def test_build_orders_rows_without_comparing_counts_across_units(requests_module
     ]
 
 
+def _fixture_record(identifier, attestations):
+    """An examined, ungrounded record as `unrequested()` and `build()` read it."""
+    atts = []
+    for source, count, unit in attestations:
+        att = {"source": source, "source_label": identifier.rsplit(".", 1)[1]}
+        if count is not None:
+            att.update(assertion_count=count, assertion_unit=unit)
+        atts.append(att)
+    return {
+        "identifier": identifier, "label": identifier.rsplit(".", 1)[1],
+        "grounding_status": "UNGROUNDED", "mapping_status": "REVIEWED",
+        "source_attestations": atts,
+    }
+
+
+@pytest.mark.parametrize(
+    "requested, pending, expected_lines",
+    [
+        pytest.param(
+            # Three pending records against two requested terms, so a summary
+            # that printed the product size instead of the pending count fails.
+            {"habitatmech:TEST.req1": [("GOLD", 5, "ORGANISM")],
+             "habitatmech:TEST.req2": [("GOLD", 2, "ORGANISM"), ("BACDIVE", 3, "STRAIN")]},
+            {"habitatmech:TEST.pend1": [("GOLD", 4, "ORGANISM")],
+             "habitatmech:TEST.pend2": [("BACDIVE", 7, "STRAIN")],
+             "habitatmech:TEST.pend3": [("GOLD", None, None)]},
+            [
+                "3 examined-ungrounded record(s) still have no request written. "
+                "First in worklist order (counts compared only within one source and unit):",
+                "covered upstream assertions by source and unit: "
+                "GOLD 7 ORGANISM (2 terms), BACDIVE 3 STRAIN (1 term)",
+                "still unrequested across 3 record(s): "
+                "GOLD 4 ORGANISM (1 record), BACDIVE 7 STRAIN (1 record), "
+                "no organisms in GOLD's organism tally (1 record)",
+            ],
+            id="plural",
+        ),
+        pytest.param(
+            {"habitatmech:TEST.req1": [("GOLD", 5, "ORGANISM")]},
+            {"habitatmech:TEST.pend1": [("GOLD", None, None)]},
+            [
+                "1 examined-ungrounded record(s) still have no request written. "
+                "First in worklist order (counts compared only within one source and unit):",
+                "covered upstream assertions by source and unit: GOLD 5 ORGANISM (1 term)",
+                "still unrequested across 1 record(s): "
+                "no organisms in GOLD's organism tally (1 record)",
+            ],
+            id="singular",
+        ),
+    ],
+)
+def test_coverage_summary_on_a_controlled_fixture(
+    requests_module, tmp_path, capsys, monkeypatch, requested, pending, expected_lines
+):  # #2372
+    """The nonempty branch of the summary, on known covered and pending
+    records, with the expected lines written out rather than recomputed, so a
+    wrong noun or a wrong nonempty summary fails whatever state the live
+    corpus is in. `validate` is skipped: it checks real ontology parents,
+    which is not what this test is about."""
+    corpus = {
+        identifier: _fixture_record(identifier, atts)
+        for identifier, atts in {**requested, **pending}.items()
+    }
+    rows = [_request_row(identifier, f"{corpus[identifier]['label']} term") for identifier in requested]
+    monkeypatch.setattr(requests_module, "load_corpus", lambda: corpus)
+    monkeypatch.setattr(requests_module, "load_requests", lambda: rows)
+    monkeypatch.setattr(requests_module, "validate", lambda *_args, **_kwargs: None)
+
+    assert requests_module.main(["--out", str(tmp_path)]) == 0
+    lines = capsys.readouterr().out.splitlines()
+    for expected in expected_lines:
+        assert expected in lines, (expected, lines)
+
+
 def test_coverage_lines_are_per_source_and_unit(requests_module, tmp_path, capsys, repo_root):
     """`main` totals covered and pending work; `--check` returns before that
-    block, so this runs the writing path into a scratch directory."""
+    block, so this runs the writing path into a scratch directory.
+
+    Integration check on the live corpus, in whatever state it is in: some
+    records pending or none, one product term or many (#2372). The exact
+    wording of each branch is pinned by the controlled fixture above."""
     assert requests_module.main(["--out", str(tmp_path)]) == 0
     out = capsys.readouterr().out
     assert (tmp_path / "envo_robot_template.tsv").stat().st_size > 0
@@ -288,17 +366,58 @@ def test_coverage_lines_are_per_source_and_unit(requests_module, tmp_path, capsy
     pending = requests_module.unrequested(
         corpus, {r["identifier"] for r in requests}, decisions
     )
+    lines = out.splitlines()
     # The printed lines are exactly the unit-aware coverage text (#2353),
     # which names records with no count rather than absorbing them (#2351).
-    assert (
+    # The covered line totals product rows, one per requested term, so it
+    # counts terms; the pending line totals records (#2357).
+    covered_line = (
         f"covered upstream assertions by source and unit: "
-        f"{coverage_text(r['_totals'] for r in rows)}"
-    ) in out.splitlines()
-    assert (
-        f"still unrequested across {len(pending)} record(s): "
-        f"{coverage_text(t for t, _l, _i in pending)}"
-    ) in out.splitlines()
+        f"{coverage_text((r['_totals'] for r in rows), noun='term')}"
+    )
+    assert covered_line in lines
+    assert not re.search(r"\(\d+ records?\)", covered_line)
+    if pending:
+        assert (
+            f"still unrequested across {len(pending)} record(s): "
+            f"{coverage_text(t for t, _l, _i in pending)}"
+        ) in lines
+    else:
+        assert "still unrequested: nothing pending" in lines
     assert not re.search(r"covered \d", out)
+
+
+@pytest.mark.parametrize("no_product_rows", [False, True], ids=["live-product", "no-product-rows"])
+def test_empty_pending_list_says_nothing_is_pending(
+    requests_module, tmp_path, capsys, monkeypatch, no_product_rows
+):  # #2357, #2373
+    """With nothing left to request, the summary used to print a worklist
+    header with no rows and "still unrequested across 0 record(s): no upstream
+    assertion count recorded", which reads as a count problem rather than as
+    an empty worklist.
+
+    Only the pending summary is checked for that wording. The covered line is
+    separate: with zero product rows it legitimately reads "no upstream
+    assertion count recorded" (`coverage_text([])`), and that stays (#2373)."""
+    monkeypatch.setattr(requests_module, "unrequested", lambda *_args, **_kwargs: [])
+    if no_product_rows:
+        monkeypatch.setattr(requests_module, "load_requests", lambda: [])
+    assert requests_module.main(["--out", str(tmp_path)]) == 0
+    out = capsys.readouterr().out
+    lines = out.splitlines()
+    assert (
+        "No examined-ungrounded record is pending: each one has a request "
+        "written or a recorded exclusion." in lines
+    )
+    pending_lines = [line for line in lines if line.startswith("still unrequested")]
+    assert pending_lines == ["still unrequested: nothing pending"]
+    assert "First in worklist order" not in out
+    assert not any(line.startswith("0 examined-ungrounded") for line in lines)
+    if no_product_rows:
+        assert (
+            "covered upstream assertions by source and unit: "
+            "no upstream assertion count recorded" in lines
+        )
 
 
 def test_saline_alkaline_product_row_keeps_organisms_and_strains_apart(repo_root):

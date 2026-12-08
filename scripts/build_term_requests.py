@@ -415,16 +415,26 @@ def main(argv: list[str] | None = None) -> int:
             decisions = {r["identifier"]: r for r in csv.DictReader(fh, delimiter="\t")}
     pending = unrequested(corpus, {r["identifier"] for r in requests}, decisions)
     skipped = excluded()
-    # Per source and unit, with record counts, so neither a cross-unit sum
-    # nor a record with no count can hide in the totals (#2013, #2351).
-    covered = coverage_text(r["_totals"] for r in rows)
-    still = coverage_text(totals for totals, _label, _identifier in pending)
-    print(f"\n{len(pending)} examined-ungrounded record(s) still have no request written. "
-          f"First in worklist order (counts compared only within one source and unit):")
-    for totals, label, identifier in pending[:10]:
-        print(f"  {label[:34]:34s} {identifier}  {totals.text()}")
+    # Per source and unit, with item counts, so neither a cross-unit sum nor
+    # a record with no count can hide in the totals (#2013, #2351). `rows` are
+    # product rows, one per requested term; `pending` are records (#2357).
+    covered = coverage_text((r["_totals"] for r in rows), noun="term")
+    if pending:
+        still = coverage_text(totals for totals, _label, _identifier in pending)
+        print(f"\n{len(pending)} examined-ungrounded record(s) still have no request written. "
+              f"First in worklist order (counts compared only within one source and unit):")
+        for totals, label, identifier in pending[:10]:
+            print(f"  {label[:34]:34s} {identifier}  {totals.text()}")
+    else:
+        # An empty worklist is not a count problem: say so rather than print a
+        # header with no rows and "no upstream assertion count recorded" (#2357).
+        print("\nNo examined-ungrounded record is pending: each one has a request "
+              "written or a recorded exclusion.")
     print(f"\ncovered upstream assertions by source and unit: {covered}")
-    print(f"still unrequested across {len(pending)} record(s): {still}")
+    if pending:
+        print(f"still unrequested across {len(pending)} record(s): {still}")
+    else:
+        print("still unrequested: nothing pending")
     print(f"{len(skipped)} examined and deliberately not asked for")
     print("\n`created by` is empty: it wants pipe-delimited full ORCID IRIs and this "
           "script cannot know them.")

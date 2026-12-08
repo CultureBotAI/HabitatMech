@@ -35,9 +35,11 @@ Ranking by volume needs a comparison, and counts in different units have none.
 `worklist_sort_key` therefore compares counts **only within one group at a
 time**, in the declared precedence `GROUP_PRECEDENCE`:
 
-1. records with a GOLD organism count first, by that count, descending;
-2. then records with no GOLD count but a BacDive strain count, by that count;
-3. then Madin taxa, then PREGO taxa, then any undeclared group by name;
+1. records with a GOLD ORGANISM count first, by that count, descending;
+2. then records with no GOLD ORGANISM count but a BACDIVE STRAIN count, by
+   that count;
+3. then, in the same way, MADIN TAXON, PREGO TAXON, GOLD STUDY and GOLD
+   BIOSAMPLE counts, then any undeclared group by name;
 4. records with no recorded count at all last, including records whose only
    GOLD evidence is the recorded zero organism tally.
 
@@ -160,7 +162,7 @@ def assertion_totals(attestations: Iterable[Mapping] | None) -> AssertionTotals:
     )
 
 
-def coverage_text(totals: Iterable[AssertionTotals]) -> str:
+def coverage_text(totals: Iterable[AssertionTotals], *, noun: str = "record") -> str:
     """Coverage over many records, without hiding the ones with no count.
 
     Each (source, unit) total says how many records contribute to it, and
@@ -169,12 +171,16 @@ def coverage_text(totals: Iterable[AssertionTotals]) -> str:
     another record's number (#2351):
     `GOLD 12 ORGANISM (5 records), BACDIVE 701 STRAIN (3 records),
     no organisms in GOLD's organism tally (17 records)`.
+
+    `noun` names what each item is. A caller totalling product rows (one per
+    requested term) passes `noun="term"`, so the parenthesised counts say
+    `(235 terms)` rather than calling terms records (#2357).
     """
     items = list(totals)
     pooled = pool(items)
 
     def records(k: int) -> str:
-        return f"{k} record{'' if k == 1 else 's'}"
+        return f"{k} {noun}{'' if k == 1 else 's'}"
 
     parts = [
         f"{s} {n} {u} ({records(sum(1 for t in items if t.get(s, u) is not None))})"
