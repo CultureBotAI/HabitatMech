@@ -1,0 +1,74 @@
+identifier: habitatmech:GOLD.a964ef903a
+causal_graphs:
+- graph_id: boreal_bulk_mesh_access_nitrogen_loss
+  title: 'Boreal forest bulk soil: mesh access and third-harvest nitrogen loss'
+  description: Adamczyk et al. 2019 placed prepared organic-horizon soil from a Scots-pine-dominated
+    Podzol at Hyytiälä, Finland, in field mesh bags. Visible roots were removed, soil was homogenized
+    and sieved at 4 mm, and each bag contained the equivalent of 14.2 g dry soil. Bags were
+    installed within the organic layer above the mineral horizon in May 2013 and harvested in
+    September 2013, 2014 and 2015. This graph compares the 50 micrometre mesh, which excludes
+    roots but permits fungal hyphae, with the 1 micrometre mesh, which excludes both. Both treatments
+    therefore maintain experimentally root-excluded soil; no undisturbed naturally root-free
+    patch is implied. The complete mesh/access treatment is retained, because mesh effects do
+    not isolate fungal nutrient transfer from other physical effects. The source reports 24
+    replicate bags per treatment and figure means, but does not unambiguously explain the per-harvest
+    allocation; this is one site, not independent forest replication. The reporting summary
+    states random laboratory processing, without establishing randomized field placement. The
+    endpoint is third-harvest total nitrogen loss relative to initial bag nitrogen. It does
+    not identify nitrogen mineralization, a leaching or fungal-export route, a particular fungus,
+    carbon sequestration, or a significant organic-matter mass-loss contrast between these two
+    treatments.
+  nodes:
+  - node_id: boreal_bulk_soil
+    label: Boreal forest bulk soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.a964ef903a
+    description: Root-excluded forest-soil material, represented by prepared organic-horizon
+      soil retained in root-excluding mesh bags at a Finnish boreal site.
+  - node_id: boreal_bulk_hypha_permitting_mesh
+    label: 50 micrometre mesh compared with 1 micrometre mesh
+    node_type: EXPERIMENTAL_FACTOR
+    description: Both meshes exclude roots; the wider mesh permits fungal hyphal ingrowth. The
+      treatment includes the entire mesh/access contrast.
+  - node_id: boreal_bulk_third_harvest_nitrogen_loss
+    label: Third-harvest total nitrogen loss from soil bags
+    node_type: STATE
+    description: Net total nitrogen loss expressed as a percentage of initial bag nitrogen at
+      the September 2015 harvest. Total nitrogen was determined by elemental analysis; the endpoint
+      does not identify the route by which nitrogen left the bag.
+  edges:
+  - edge_id: boreal_bulk_has_mesh_access_comparison
+    subject: boreal_bulk_soil
+    predicate: has_studied_treatment
+    object: boreal_bulk_hypha_permitting_mesh
+    evidence:
+    - reference: PMID:31484931
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Original Methods, Experimental design, and the original Reporting Summary identify
+        organic-horizon material, preparation, field deployment and root exclusion by both 50
+        and 1 micrometre mesh. The root-permitting 1000 micrometre arm is outside this selected
+        contrast.
+  - edge_id: boreal_bulk_wider_mesh_increases_third_harvest_nitrogen_loss
+    subject: boreal_bulk_hypha_permitting_mesh
+    predicate: increases
+    object: boreal_bulk_third_harvest_nitrogen_loss
+    evidence:
+    - reference: PMID:31484931
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Results, Decomposition and microbial decomposers, and the visually inspected original
+        Figure 2b show greater third-harvest N loss in the 50 micrometre treatment than in the
+        1 micrometre treatment (different lower-case significance letters; Tukey comparisons,
+        P < 0.05). The first two harvests do not show that significant contrast. Figure 2a does
+        not establish a P < 0.05 organic-matter mass-loss contrast for these two meshes at the
+        third harvest. No carbon-loss, enzyme-mediation or specific nitrogen-export mechanism
+        is inferred.
+curation_history:
+- timestamp: '2026-12-10T17:16:27Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  llm_assisted: true
+  changes: Add an experimentally root-excluded boreal soil mesh-access graph from PMID:31484931.
+    Retain the complete 50 versus 1 micrometre treatment, third-harvest nitrogen endpoint and
+    limits on allocation of mechanism and replication.

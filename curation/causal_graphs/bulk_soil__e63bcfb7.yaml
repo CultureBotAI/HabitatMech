@@ -1,0 +1,79 @@
+identifier: habitatmech:GOLD.e2ed60169c
+causal_graphs:
+- graph_id: tropical_forest_bulk_warming_partitioned_respiration
+  title: 'Tropical forest bulk soil: warming and partition-estimated microbial respiration'
+  description: 'Nottingham et al. 2020 studied five paired warmed and ambient plots in seasonally
+    moist lowland tropical forest on Barro Colorado Island, Panama. The clay-rich Inceptisol
+    profile was warmed to 1.2 m, with a mean differential of 3.97 C over two years. Each plot
+    had two PVC root-exclusion cores and two root-ingrowth disturbance-control cores, 30 cm
+    tall and 10 cm in diameter, buried to 25 cm; exclusion cores had a 1 micrometre mesh base,
+    while ingrowth cores additionally had side windows covered by 2 mm mesh. Soil CO2 was measured
+    by infrared gas analysis approximately fortnightly. The graph retains the warming effect
+    on the calculated soil-derived component: the exclusion/ingrowth flux ratio multiplied by
+    total soil-collar efflux. This is an operational free-living microbial component, not a
+    direct flux measurement from an originally root-free field patch. Partition assumptions
+    include small residual root contributions below the cores and the comparability of ingrowth
+    controls; source-labelled heterotrophic respiration includes fresh litter and pre-existing
+    soil organic matter. Five plot pairs are the field replication; cores and dates are nested
+    observations. The graph does not infer an enzyme, nutrient, taxon or carbon-use-efficiency
+    mediator, intrinsic temperature kinetics isolated from field conditions, direct stock loss,
+    or a response of every tropical forest. Original peer-reviewed manuscript Methods and Figure
+    3 and the published Extended Data Table 3 were inspected. The published correction concerns
+    the whole-soil-profile priority wording. Supplementary analytical details were not inspected.'
+  nodes:
+  - node_id: tropical_forest_bulk_soil
+    label: Tropical forest bulk soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.e2ed60169c
+    description: Forest soil outside the living-root compartment, illustrated operationally
+      by experimentally root-excluded soil and its estimated free-living microbial respiration
+      component.
+  - node_id: tropical_forest_bulk_whole_profile_warming
+    label: Whole-soil-profile warming by approximately 4 C
+    node_type: EXPERIMENTAL_FACTOR
+    description: Heated versus paired ambient plots over two years at the Barro Colorado Island
+      SWELTR experiment; the entire profile to 1.2 m was heated, with a measured mean differential
+      of 3.97 C.
+  - node_id: tropical_forest_bulk_partitioned_soil_derived_co2
+    label: Partition-estimated soil-derived microbial CO2 efflux
+    node_type: COMMUNITY_PROCESS
+    description: Root-exclusion-core CO2 efflux divided by root-ingrowth-core efflux, multiplied
+      by total soil-collar efflux. This operational estimate includes free-living decomposition
+      of litter and soil organic matter and is distinct from raw root-exclusion-core flux or
+      a direct soil-carbon-stock measurement.
+  edges:
+  - edge_id: tropical_forest_bulk_has_whole_profile_warming
+    subject: tropical_forest_bulk_soil
+    predicate: has_studied_treatment
+    object: tropical_forest_bulk_whole_profile_warming
+    evidence:
+    - reference: PMID:32788738
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Original Methods, Site and experiment, Temperature control, and Soil gas-exchange
+        and partitioning, describe five paired plots and root-exclusion versus root-ingrowth
+        controls. Attachment is limited to the experimentally separated soil-derived microbial
+        compartment, not undifferentiated total root-plus-soil respiration.
+  - edge_id: tropical_forest_bulk_warming_increases_partitioned_soil_derived_co2
+    subject: tropical_forest_bulk_whole_profile_warming
+    predicate: increases
+    object: tropical_forest_bulk_partitioned_soil_derived_co2
+    evidence:
+    - reference: PMID:32788738
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Original Results and visually inspected manuscript Figure 3b report increased partition-estimated
+        soil-derived CO2 efflux under warming. The published Extended Data Table 3 independently
+        shows a positive post-treatment soil-derived warming effect (P < 0.05) in a repeated-measures
+        model with plot and time random effects. The response is the calculated exclusion/ingrowth-based
+        component; raw core flux, model coefficients and annual flux magnitudes are not interchangeable.
+        Root-derived response was not significant, which does not prove an exactly zero root
+        response.
+curation_history:
+- timestamp: '2026-12-10T17:16:27Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  llm_assisted: true
+  changes: Add a scoped whole-profile warming experiment from PMID:32788738, preserving the
+    root-exclusion/ingrowth partition estimator, paired field design and uncertainty about specific
+    microbial mediators.
