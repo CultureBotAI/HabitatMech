@@ -12,32 +12,104 @@ synonyms:
   synonym_type: EXACT_SYNONYM
   source: HabitatMech curation
 parent_habitats:
-- ENVO:00000303
 - ENVO:00001998
 source_attestations:
 - source: GOLD
   source_id: gold.ecosystem:7792
   source_label: Acid sulfate soil
   source_path: Environmental > Terrestrial > Soil > Coastal area > Acid sulfate soil
+causal_graphs:
+- graph_id: coastal_acid_sulfate_soil_microbial_leaching
+  title: Microbial acceleration of coastal acid sulfate soil leaching
+  description: Aerated reactor experiments with partially oxidized coastal soil from
+    Risofladan, Finland, at 22 +/- 1 degrees C and initial pH 4.2. Community-level
+    effects do not identify a responsible species or enzyme.
+  nodes:
+  - node_id: acidophile_enrichment
+    label: addition of soil-derived acidophile enrichment cultures
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: iron_release
+    label: iron released from sulfide minerals
+    node_type: BIOLOGICAL_PROCESS
+    description: Total leached iron includes soluble and secondary precipitated iron.
+  - node_id: acidification
+    label: soil slurry acidification
+    node_type: BIOLOGICAL_PROCESS
+  - node_id: microbial_inhibition
+    label: thymol inhibition of soil microbial activity
+    node_type: EXPERIMENTAL_FACTOR
+  edges:
+  - edge_id: enrichment_accelerates_iron_release
+    subject: acidophile_enrichment
+    predicate: increases
+    object: iron_release
+    evidence:
+    - reference: DOI:10.1111/1574-6941.12084
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Wu et al. 2013, Results, Fig. 2a. Inoculation increased total leached
+        iron at day 8 relative to both uninoculated treatments (P = 0.02).
+  - edge_id: enrichment_accelerates_acidification
+    subject: acidophile_enrichment
+    predicate: accelerates
+    object: acidification
+    evidence:
+    - reference: DOI:10.1111/1574-6941.12084
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      snippet: a more rapid pH decrease
+      notes: Results, Fig. 2b. Enriched cultures accelerated the pH decline in partially
+        oxidized soil.
+  - edge_id: microbial_inhibition_suppresses_acidification
+    subject: microbial_inhibition
+    predicate: suppresses
+    object: acidification
+    evidence:
+    - reference: DOI:10.1111/1574-6941.12084
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      snippet: the pH did not decrease
+      notes: Results, experiment 3, Fig. 2b. Thymol-treated slurry lacked the acidification
+        seen with indigenous microbes. Initial abiotic oxidation still occurred; microbial
+        activity is not required for every oxidation step.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: UNGROUNDED.'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: codex-gpt-6
   action: CONFIRM_UNGROUNDED
   changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
     GOLD ''Environmental > Terrestrial > Soil > Coastal area > Acid sulfate soil''
-    denotes pyritic coastal acid sulfate soil (ENVO:00002226 is not in the vendored
-    slice). Define under ENVO:00001998 (soil) (PMID 25852656; DOI:10.3389/fmicb.2015.00258).
-    Path: Environmental > Terrestrial > Soil > Coastal area > Acid sulfate soil (source
-    concept habitatmech:GOLD.6d518b2c16)'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
+    denotes pyritic coastal acid sulfate soil. The previously cited ENVO:00002226
+    is borehole, not this habitat; retain the minted identity. Define under ENVO:00001998
+    (soil) (PMID 23369102; DOI:10.1111/1574-6941.12084). Path: Environmental > Terrestrial
+    > Soil > Coastal area > Acid sulfate soil (source concept habitatmech:GOLD.6d518b2c16)'
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: codex-gpt-6
   action: DEFINED
   changes: 'Defined as ''coastal acid sulfate soil'' under ENVO:00001998 ''soil''.
     ITEM curation: GOLD ''Environmental > Terrestrial > Soil > Coastal area > Acid
-    sulfate soil'' denotes pyritic coastal acid sulfate soil (ENVO:00002226 is not
-    in the vendored slice). Define under ENVO:00001998 (soil) (PMID 25852656; DOI:10.3389/fmicb.2015.00258).
-    Path: Environmental > Terrestrial > Soil > Coastal area > Acid sulfate soil'
+    sulfate soil'' denotes pyritic coastal acid sulfate soil. The previously cited
+    ENVO:00002226 is borehole, not this habitat; retain the minted identity. Define
+    under ENVO:00001998 (soil) (PMID 23369102; DOI:10.1111/1574-6941.12084). Path:
+    Environmental > Terrestrial > Soil > Coastal area > Acid sulfate soil'
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: codex-gpt-6
+  action: SOURCE_PARENT_EXCLUDED
+  changes: Excluded GOLD source-path parent contribution ENVO:00000303 for habitatmech:GOLD.6d518b2c16
+    (Environmental > Terrestrial > Soil > Coastal area > Acid sulfate soil). Coastal
+    acid sulfate soil is soil material occurring in a coastal region, not a subtype
+    of the sea coast landform. Wu et al. 2013 (DOI:10.1111/1574-6941.12084), site
+    description and soil profile, distinguishes the soil from its coastal setting.
+    Exclude only the GOLD location-derived parent; retain ENVO:00001998 soil and the
+    full coastal source path. This also addresses the historical acid_sulfate_soil
+    review of 2026-09-23.
+- timestamp: '2026-12-10T08:28:22Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Added three experimentally supported community-level leaching edges after
+    inspecting Wu et al. 2013 methods and results; retained coastal habitat and reactor
+    scope.
+  llm_assisted: true
