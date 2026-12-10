@@ -1,0 +1,96 @@
+identifier: habitatmech:GOLD.b449dc6329
+causal_graphs:
+- graph_id: lakeshore_hao2023_submergence_nitrogen_pools
+  title: Deep submergence changes day-14 extractable nitrogen pools in Poyang wetland soil
+  description: Hao and colleagues compared controlled water depths in planted soil mesocosms
+    from a seasonally inundated Poyang Lake wetland. This graph selects the 12-cm submerged
+    treatment and the wet-soil 0-cm control at day 14. It preserves measured ammonium and nitrate
+    pools, without inferring nitrogen transformation rates or microbial mediators from 16S-based
+    functional predictions. Each treatment had three separately analyzed buckets; repeated sampling
+    times are not extra independent replicates.
+  nodes:
+  - node_id: lakeshore_hao2023_soil
+    label: lakeshore wetland zone soil
+    node_type: HABITAT
+    description: Top-20-cm soil from the Carex cinerascens zone of northwestern Poyang Lake
+      wetland, at 29 degrees 26 minutes 53 seconds N, 116 degrees 3 minutes 3 seconds E. Soil
+      was sieved through 8 mm and homogenized before allocation to buckets. This is a seasonal
+      lakeshore wetland example, not a well-drained upland soil. Vegetation describes experimental
+      context, not microbial mediation.
+    grounding: habitatmech:GOLD.b449dc6329
+  - node_id: lakeshore_hao2023_deep_water
+    label: 12-cm submergence versus wet-soil control in planted mesocosms
+    node_type: EXPERIMENTAL_FACTOR
+    description: Buckets 0.5 m in diameter and 1.2 m high contained 15.5 cm mixed soil, approximately
+      45.9 kg, and 25 Carex shoots initially approximately 10 cm tall. After 25 days of establishment,
+      the SP12 treatment received 12 cm water, initially covering the whole plants; SP0 remained
+      wet soil with 0 cm overlying water. Three buckets per treatment were sampled independently
+      at each scheduled time. This comparison includes the combined physical and plant responses
+      to submergence. Randomized treatment allocation was not stated in the inspected methods.
+  - node_id: lakeshore_hao2023_ammonium
+    label: Day-14 KCl-extractable ammonium nitrogen
+    node_type: CHEMICAL
+    description: Ammonium-N in root-zone soil sampled on day 14, extracted with potassium chloride
+      and measured using a Smartchem analyzer. The endpoint is a nitrogen pool per soil mass,
+      not a production rate. Higher measured concentration does not identify the source or pathway
+      of ammonium.
+  - node_id: lakeshore_hao2023_nitrate
+    label: Day-14 KCl-extractable nitrate nitrogen
+    node_type: CHEMICAL
+    description: Nitrate-N in root-zone soil sampled on day 14, extracted with potassium chloride
+      and measured using a Smartchem analyzer. This endpoint does not identify whether the lower
+      pool reflects altered production, plant or microbial uptake, other transformation, or
+      transport.
+  edges:
+  - edge_id: lakeshore_hao2023_has_mesocosm
+    subject: lakeshore_hao2023_soil
+    predicate: has_experimental_assay
+    object: lakeshore_hao2023_deep_water
+    evidence:
+    - reference: PMID:36683844
+      supports: SUPPORT
+      evidence_source: MESOCOSM
+      notes: 'Original Methods Study Area, Submergence Experiments and Soil Chemical Analysis;
+        Figure 1: soil and plants from northwestern Poyang Lake wetland were placed in controlled
+        buckets. The selected contrast is SP12 versus SP0, n=3 buckets each, after 25 days of
+        plant establishment. This edge records habitat-to-experiment context, not that habitat
+        identity causes an intervention. Unplanted treatments and other water depths are outside
+        this graph.'
+  - edge_id: lakeshore_hao2023_raises_ammonium
+    subject: lakeshore_hao2023_deep_water
+    predicate: increases
+    object: lakeshore_hao2023_ammonium
+    evidence:
+    - reference: PMID:36683844
+      supports: SUPPORT
+      evidence_source: MESOCOSM
+      notes: 'Original Results Changes of N Contents and Soil Properties, Figure 2a and supplemental
+        Table S1 day 14 SP12-versus-SP0: ammonium-N was higher under 12 cm submergence; reported
+        pairwise p=0.007. The source used one-way ANOVA, with n=3 buckets per treatment. No
+        effect magnitude was digitized from the plot and no multiple-comparison adjustment is
+        asserted. The contrast is time-specific; no persistent increase or exclusive biological
+        mechanism is inferred.'
+  - edge_id: lakeshore_hao2023_lowers_nitrate
+    subject: lakeshore_hao2023_deep_water
+    predicate: decreases
+    object: lakeshore_hao2023_nitrate
+    evidence:
+    - reference: PMID:36683844
+      supports: SUPPORT
+      evidence_source: MESOCOSM
+      notes: 'Original Results Changes of N Contents and Soil Properties, Figure 2c and supplemental
+        Table S1 day 14 SP12-versus-SP0: nitrate-N was lower under 12 cm submergence; reported
+        pairwise p=0.012, n=3 buckets per treatment. This is a controlled treatment response
+        of an extractable pool. Nitrogen-cycle gene values in the paper were inferred from 16S
+        community data using KEGG mappings; they do not demonstrate measured gene expression,
+        denitrification, nitrification or DNRA rates, nor any identified causal organism or
+        protein.'
+curation_history:
+- timestamp: '2026-12-10T21:59:43Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  llm_assisted: true
+  changes: Add a source-scoped Poyang Lake wetland mesocosm graph for day 14 ammonium and nitrate
+    responses to 12 cm submergence versus wet-soil controls. Preserve three-bucket replication,
+    extraction methods and time specificity; do not infer measured functional genes, pathway
+    rates, exclusive microbial mediation or upland applicability.
