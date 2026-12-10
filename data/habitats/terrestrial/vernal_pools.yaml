@@ -17,6 +17,73 @@ source_attestations:
   source_id: gold.ecosystem:8553
   source_label: Vernal pools
   source_path: Environmental > Terrestrial > Soil > Wetlands > Vernal pools
+causal_graphs:
+- graph_id: vernal_carrino2012_nitrate_acetylene_block
+  title: Nitrate addition produces detectable acetylene-block nitrous oxide in vernal
+    pool soil microcosms
+  description: Carrino-Kyker and colleagues manipulated nitrate supply in reconstructed
+    vernal pool microcosms. This graph preserves the pH-6 treatment contrast and the
+    measured headspace N2O endpoint. The assay measures potential activity under imposed
+    anoxia and acetylene, rather than natural field emissions. It does not infer a
+    specific taxon, protein, pH effect, or annual wetting-and-drying mechanism.
+  nodes:
+  - node_id: vernal_carrino2012_soil
+    label: vernal pool wetland soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.30027d024a
+    description: Top 2–5 cm soil collected from four flooded vernal pools in northeastern
+      Ohio in November 2007, then air-dried, sieved through 2 mm and premixed. The
+      jars are replicates of this mixture, not independent field-pool replicates.
+  - node_id: vernal_carrino2012_nitrate
+    label: Nitrate pulse versus water control at pH 6 in flooded soil microcosms
+    node_type: EXPERIMENTAL_FACTOR
+    description: Six jars per treatment, each with 50 g premixed soil, an equal mass
+      of sterile sand, 800 mg beech leaf disks and 150 mL autoclaved deionized water.
+      Incubation was at 16 ± 1 degrees C with a 12-hour light/dark cycle. pH was adjusted
+      with acid/base additions. On day 29, the nitrate arm received 10 mg nitrate-N
+      as KNO3 in 20 mL solution; controls received sterile deionized water. This is
+      a soil–sand–leaf system, so the endpoint is not assigned exclusively to soil
+      organisms.
+  - node_id: vernal_carrino2012_n2o
+    label: Detectable headspace nitrous oxide in the acetylene-block assay
+    node_type: CHEMICAL
+    description: Headspace N2O measured by gas chromatography with electron-capture
+      detection on days 30 and 31. Vacuum/N2 purging and acetylene addition imposed
+      assay conditions intended to measure potential denitrification. Dissolved N2O
+      was omitted, headspace pressure was not controlled during sampling, and jars
+      were opened after 16 hours before acetylene was replenished. The result is not
+      an in situ emission rate or an isotope-resolved nitrate fate.
+  edges:
+  - edge_id: vernal_carrino2012_has_assay
+    subject: vernal_carrino2012_soil
+    predicate: has_experimental_assay
+    object: vernal_carrino2012_nitrate
+    evidence:
+    - reference: PMID:22530997
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Original Methods, experimental design and potential-denitrification
+        assay: a four-pH by three-N-treatment factorial experiment used six jars per
+        condition. This graph selects pH 6, nitrate addition versus water control.
+        Field soils were premixed; leaf disks came from a separate beech-leaf collection.
+        This edge records habitat-to-assay context, not that habitat identity causes
+        the intervention.'
+  - edge_id: vernal_carrino2012_nitrate_n2o
+    subject: vernal_carrino2012_nitrate
+    predicate: increases
+    object: vernal_carrino2012_n2o
+    evidence:
+    - reference: PMID:22530997
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Original Results and Figure 3, visually inspected: the pH-6 nitrate
+        treatment had detectable acetylene-block N2O on days 30 and 31, whereas the
+        water control was below detection. Below detection does not mean zero. Figure
+        3 p values compare pH levels within nitrate treatments; they do not test the
+        nitrate-versus-water contrast, so no between-treatment significance or numerical
+        effect size is claimed. No sterilization control or isotope tracer establishes
+        an exclusive biological pathway or the origin of each N atom. Community profiles
+        and the later pooled metagenomes are not causal microbial mediators.'
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -27,16 +94,17 @@ curation_history:
   action: CONFIRM_UNGROUNDED
   changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
     GOLD ''Environmental > Terrestrial > Soil > Wetlands > Vernal pools'' denotes
-    soil of a seasonal vernal pool basin (PMID 25084274; DOI:10.1007/s00248-014-0468-0).
-    Path: Environmental > Terrestrial > Soil > Wetlands > Vernal pools (source concept
-    habitatmech:GOLD.30027d024a)'
+    soil of a seasonal vernal pool basin (Ohio vernal-pool soil experiment: PMID 22530997;
+    DOI:10.1111/j.1574-6941.2012.01397.x). Path: Environmental > Terrestrial > Soil
+    > Wetlands > Vernal pools (source concept habitatmech:GOLD.30027d024a)'
 - timestamp: '2026-10-17T00:00:00Z'
   curator: antigravity
   action: DEFINED
   changes: 'Defined as ''vernal pool wetland soil'' under ENVO:00001998 ''soil''.
     ITEM curation: GOLD ''Environmental > Terrestrial > Soil > Wetlands > Vernal pools''
-    denotes soil of a seasonal vernal pool basin (PMID 25084274; DOI:10.1007/s00248-014-0468-0).
-    Path: Environmental > Terrestrial > Soil > Wetlands > Vernal pools'
+    denotes soil of a seasonal vernal pool basin (Ohio vernal-pool soil experiment:
+    PMID 22530997; DOI:10.1111/j.1574-6941.2012.01397.x). Path: Environmental > Terrestrial
+    > Soil > Wetlands > Vernal pools'
 - timestamp: '2026-10-17T00:00:00Z'
   curator: antigravity
   action: SOURCE_SYNONYM_EXCLUDED
@@ -47,3 +115,11 @@ curation_history:
     ambiguous, or names a host/disease/process rather than the defined habitat 'vernal
     pool wetland soil'; suppress automatic exact-synonym retention while preserving
     verbatim source provenance.
+- timestamp: '2026-12-10T22:15:31Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  llm_assisted: true
+  changes: Add a two-edge, source-scoped vernal pool soil microcosm graph for nitrate
+    addition and detectable acetylene-block N2O at pH 6. Preserve six-jar treatment
+    replication, premixed field soils, assay limitations and below-detection controls;
+    do not infer field fluxes, microbial mediators or an unreported significance test.
