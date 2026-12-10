@@ -1,0 +1,100 @@
+identifier: ENVO:00005780
+causal_graphs:
+- graph_id: greenhouse_soil_yan_treatment_responses
+  title: Immediate responses to combined reductive soil disinfestation
+  description: Yan et al. 2022 studied soil in a plastic-shed greenhouse in Suzhou, China, after
+    nearly five years of continuous strawberry production. In September 2019, the combined treatment
+    applied 10 t/ha molasses, diluted 20-fold, irrigated the soil to saturation and covered
+    it with 0.08-mm transparent plastic film for three weeks at 25-40 degrees C. Control soil
+    received no amendment and was maintained at 15-20% moisture. Each treatment had three 80-square-metre
+    plot replicates; the paper does not state random allocation. Five-point soil samples were
+    collected from each replicate after film removal and drainage. This graph is restricted
+    to that immediate post-treatment sampling, before the subsequent cabbage and tomato seasons.
+    It represents the combined intervention rather than separate effects of molasses, water
+    saturation or covering. KCl-extractable ammonium-N and DNA-based bacterial and fungal marker
+    abundance were measured directly. No redox threshold, cell viability, gene expression, particular
+    taxon mediation, pathogen suppression or predicted ecosystem function is inferred. Later
+    cropping did not preserve the reported significant abundance contrasts. The source-reported
+    bacterial percentage increase is not adopted because it does not match the displayed treatment
+    means arithmetically.
+  nodes:
+  - node_id: greenhouse_soil
+    label: greenhouse soil
+    node_type: HABITAT
+    grounding: ENVO:00005780
+  - node_id: greenhouse_soil_yan_treatment
+    label: Molasses, saturation and plastic-film treatment for three weeks
+    node_type: EXPERIMENTAL_FACTOR
+    description: Combined 10-t/ha molasses amendment, irrigation to saturation and transparent-film
+      covering at 25-40 degrees C, compared with an unamended 15-20%-moisture control.
+  - node_id: greenhouse_soil_yan_ammonium
+    label: KCl-extractable ammonium-N immediately after treatment
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Soil NH4-N extracted with 2 mol/L KCl and quantified by continuous-flow analysis.
+  - node_id: greenhouse_soil_yan_bacterial_dna
+    label: Sampled greenhouse bacterial community (16S rDNA endpoint)
+    node_type: COMMUNITY
+    description: Community response operationally measured as DNA-based Eub338/Eub518 qPCR marker
+      copies per dry soil mass, rather than viable cells or transcripts.
+  - node_id: greenhouse_soil_yan_fungal_dna
+    label: Sampled greenhouse fungal community (rDNA-marker endpoint)
+    node_type: COMMUNITY
+    description: Community response operationally measured as DNA-based ITS1f/ITS2R qPCR marker
+      copies per dry soil mass, rather than viable fungal biomass or pathogenicity.
+  edges:
+  - edge_id: greenhouse_soil_has_yan_experiment
+    subject: greenhouse_soil
+    predicate: has_studied_treatment
+    object: greenhouse_soil_yan_treatment
+    evidence:
+    - reference: DOI:10.3390/horticulturae8060476
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Original Methods 2.1-2.2 identifies the continuously cropped Suzhou greenhouse,
+        combined intervention, control, three plot replicates per treatment and immediate post-treatment
+        sampling. This edge denotes the experimental context and does not assert that a greenhouse
+        causes disinfestation.
+  - edge_id: greenhouse_soil_yan_increases_ammonium
+    subject: greenhouse_soil_yan_treatment
+    predicate: increases
+    object: greenhouse_soil_yan_ammonium
+    evidence:
+    - reference: DOI:10.3390/horticulturae8060476
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Original Methods 2.3 and Results 3.1 report higher NH4-N immediately after the
+        combined treatment than in control soil, P<0.05. The same passage reports no significant
+        immediate pH, conductivity or available-potassium difference. This edge does not isolate
+        biological ammonification or its microbial agents.
+  - edge_id: greenhouse_soil_yan_increases_bacterial_dna
+    subject: greenhouse_soil_yan_treatment
+    predicate: increases_measured_marker_gene_abundance
+    object: greenhouse_soil_yan_bacterial_dna
+    evidence:
+    - reference: DOI:10.3390/horticulturae8060476
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Original Methods 2.4/2.6, Results 3.2 and Figure 1a support higher bacterial marker
+        abundance immediately after treatment, P<0.05, using independent-sample tests on log10-transformed
+        abundance. Only direction and reported significance are retained; the published percentage
+        and treatment means are not used to assign a magnitude.
+  - edge_id: greenhouse_soil_yan_decreases_fungal_dna
+    subject: greenhouse_soil_yan_treatment
+    predicate: decreases_measured_marker_gene_abundance
+    object: greenhouse_soil_yan_fungal_dna
+    evidence:
+    - reference: DOI:10.3390/horticulturae8060476
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Original Methods 2.4/2.6, Results 3.2 and Figure 1b support lower fungal marker
+        abundance immediately after treatment, P<0.05. The source reports 75.3% reduction, but
+        this graph retains direction only. The comparison does not identify a particular fungal
+        mediator or establish a lasting response after subsequent crops.
+curation_history:
+- timestamp: '2026-12-10T18:39:55Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  llm_assisted: true
+  changes: Add one inspected field-treatment graph with three parallel measured responses. Preserve
+    experimental conditions, assay scope and the original source-derived identity and taxon
+    projection; do not infer untested biological mediation.

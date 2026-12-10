@@ -26,8 +26,92 @@ characteristic_taxa:
   score: 3.0
   rank: 1
   candidate_pool: 1
+causal_graphs:
+- graph_id: garden_soil_duddigan_treatment_responses
+  title: Repeated garden-compost amendment in a horticultural field trial
+  description: Duddigan et al. 2021 studied sandy-loam garden trial soil at the Royal
+    Horticultural Society Deers Farm site in Wisley, UK. Three-by-three-metre plots
+    were arranged in a randomized complete block design with eight blocks and eight
+    replicates per treatment. This graph selects full-rate garden compost versus the
+    planted, unamended control. Compost made from garden prunings and cuttings was
+    windrow-composted for 6-9 months and turned monthly; a 5-cm layer was applied
+    each early spring and incorporated into the upper 15 cm. Different horticultural
+    plants were grown annually, with Lavatera trimestris in the reported Year 7. The
+    original study reports elevated extractable phosphorus, lower dry bulk density
+    following repeated amendments. These are parallel treatment responses; neither
+    a phosphorus-to-yield mediation nor microbial mineralization was tested here.
+    The two endpoints are observed treatment-mean directions in Figure 2, without
+    an asserted individual contrast P value. Plant yield was also measured in the
+    source but is outside this soil-property graph. The graph concerns soil receiving
+    compost, not the compost material itself, and does not establish a vegetable-garden-specific
+    response or a change in the record-associated Clostridium strain.
+  nodes:
+  - node_id: garden_soil
+    label: garden soil
+    node_type: HABITAT
+    grounding: ENVO:00002263
+  - node_id: garden_soil_duddigan_treatment
+    label: Repeated annual full-rate garden-compost incorporation
+    node_type: EXPERIMENTAL_FACTOR
+    description: A 5-cm layer of on-site garden compost incorporated into the upper
+      15 cm of planted field soil, compared with planted unamended plots.
+  - node_id: garden_soil_duddigan_phosphorus
+    label: Extractable soil phosphorus during the amendment trial
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Extractable P concentration in field soil; the plotted temporal series
+      compares treatment means with standard errors, n=8.
+  - node_id: garden_soil_duddigan_bulk_density
+    label: Soil dry bulk density during the amendment trial
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Dry mass per core volume measured with a standard cylinder and driving
+      tool, with drying at 105 degrees C.
+  edges:
+  - edge_id: garden_soil_has_duddigan_experiment
+    subject: garden_soil
+    predicate: has_studied_treatment
+    object: garden_soil_duddigan_treatment
+    evidence:
+    - reference: DOI:10.3390/horticulturae7100371
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods 2.1 identifies the Wisley horticultural trial, randomized blocks,
+        eight replicates, garden-waste compost and annual 5-cm incorporation treatment.
+        This is a studied intervention context, not an assertion that garden soil
+        necessarily receives compost.
+  - edge_id: garden_soil_duddigan_increases_phosphorus
+    subject: garden_soil_duddigan_treatment
+    predicate: increases
+    object: garden_soil_duddigan_phosphorus
+    evidence:
+    - reference: DOI:10.3390/horticulturae7100371
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods 2.2, Results 3.2 and original Figure 2a show higher extractable
+        P in full-rate garden-compost soil than in the unamended control during the
+        trial. This edge captures the observed direction following the controlled
+        treatment; no individual contrast P value, total-P stock change or microbial
+        mechanism is assigned.
+  - edge_id: garden_soil_duddigan_decreases_bulk_density
+    subject: garden_soil_duddigan_treatment
+    predicate: decreases
+    object: garden_soil_duddigan_bulk_density
+    evidence:
+    - reference: DOI:10.3390/horticulturae7100371
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods 2.2, Results 3.2 and original Figure 2b show lower dry bulk density
+        in full-rate garden-compost soil than in the unamended control. The plot presents
+        treatment means and standard errors for eight replicates; no individual contrast
+        P value or independently measured aeration mechanism is asserted.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-10T18:39:55Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  llm_assisted: true
+  changes: Add one inspected field-treatment graph with two parallel measured soil-property
+    responses. Preserve experimental conditions, assay scope and the original source-derived
+    identity and taxon projection; do not infer untested biological mediation.
