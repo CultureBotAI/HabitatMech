@@ -15,7 +15,6 @@ synonyms:
   synonym_type: EXACT_SYNONYM
   source: ENVO
 parent_habitats:
-- ENVO:00001998
 - ENVO:0010003
 source_attestations:
 - source: GOLD
@@ -26,6 +25,130 @@ source_attestations:
   assertion_count: 1
   assertion_unit: ORGANISM
   notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: potting_lc99_derived_community_assays
+  title: Leaf-compost potting-medium community in transfer and substrate-bioactivity
+    assays
+  description: 'McKellar and Nelson 2003 studied two leaf/twig composts from Endicott,
+    New York: LC89 collected in 1989 and stored for ten years at 4 degrees C, and
+    LC99 collected in 1999. Both were combined with quartz sand for cottonseed assays.
+    The graph follows the LC99 seed-colonizing community into two separate experiments:
+    a consortium-transfer challenge in sterile sand and a linoleic-acid bioactivity
+    assay. The transfer assay supports a community contribution to protection, while
+    the substrate assay supports reduced germination-stimulating activity after consortium
+    exposure. No serial link makes the latter a proven sole mediator of the former.
+    The compost-batch comparison does not isolate ageing, storage temperature or a
+    chemical component. Six cylinders per treatment are assay replicates; Table 3
+    reports two-experiment means, whereas the general Methods describes three repetitions.
+    The reported Pythium ultimum P4 name is retained as the source assay organism
+    without inventing a taxonomic accession. No particular microbial taxon, protein,
+    field efficacy or universal property of potting mixtures is inferred.'
+  nodes:
+  - node_id: agricultural_potting_mixture
+    label: agricultural potting mixture
+    node_type: HABITAT
+    grounding: ENVO:03000133
+    description: Represented in this study by a leaf-compost and quartz-sand mixture
+      used to germinate cottonseeds; this is a specific experimental plant-growth
+      medium.
+  - node_id: potting_lc99_seed_consortium
+    label: LC99-derived cottonseed-colonizing microbial consortium
+    node_type: COMMUNITY
+    description: Microorganisms recovered from cottonseed surfaces four hours after
+      sowing in the 1999 leaf-compost/sand preparation. This is a recovered seed-associated
+      assemblage, not a defined isolate or all microorganisms in potting mixtures.
+  - node_id: potting_lc99_transfer_assay
+    label: Recovered-consortium transfer to the cottonseed challenge assay
+    node_type: EXPERIMENTAL_FACTOR
+    description: Application of the recovered LC99 consortium in the separate sterile-sand
+      cottonseed assay challenged with the reported Pythium ultimum P4 isolate, compared
+      with its challenged sand control.
+  - node_id: potting_lc99_damping_off
+    label: Cotton damping-off in the consortium-transfer assay
+    node_type: BIOLOGICAL_PROCESS
+    description: Disease response assessed at day 7 by healthy seedling stand and
+      the source-defined 0-3 seedling quality score. Healthy stands include seedlings
+      with ratings 2 or 3.
+  - node_id: potting_lc99_linoleate_assay
+    label: Linoleic-acid exposure to the recovered consortium
+    node_type: EXPERIMENTAL_FACTOR
+    description: Separate 16-hour exposure of linoleic acid to recovered LC99 microorganisms,
+      followed by a sporangium germination bioassay; the untreated linoleic-acid solution
+      is the comparison.
+  - node_id: potting_lc99_germination
+    label: Linoleate-stimulated Pythium sporangium germination
+    node_type: BIOLOGICAL_PROCESS
+    description: Percentage germination used as a biosensor of the remaining stimulatory
+      activity; it is not a direct chemical assay of linoleic acid disappearance or
+      mineralization.
+  edges:
+  - edge_id: potting_has_lc99_recovered_community
+    subject: agricultural_potting_mixture
+    predicate: has_experimentally_recovered_seed_colonizing_community
+    object: potting_lc99_seed_consortium
+    evidence:
+    - reference: PMID:12514027
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'McKellar and Nelson 2003, original Composts and Microbial isolations
+        Methods: leaf/twig compost LC99 was mixed with sterile quartz sand at 80 mg
+        dry compost per cubic centimetre of material, and the consortium was recovered
+        from seeds four hours after sowing. This is a source-context edge, not proof
+        that all potting mixtures contain this community.'
+  - edge_id: potting_lc99_community_tested_in_transfer
+    subject: potting_lc99_seed_consortium
+    predicate: tested_in
+    object: potting_lc99_transfer_assay
+    evidence:
+    - reference: PMID:12514027
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Disease-suppressive properties of seed-colonizing microorganisms
+        and Plant assays Methods specify consortium application to cottonseeds in
+        a separate sterile-sand challenge assay. Completely randomized assays used
+        six cylinders per treatment and were scored after seven days; Table 3 specifically
+        reports means of two experiments.
+  - edge_id: potting_lc99_transfer_suppresses_damping_off
+    subject: potting_lc99_transfer_assay
+    predicate: suppresses
+    object: potting_lc99_damping_off
+    evidence:
+    - reference: PMID:12514027
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Original Results, Suppression of damping-off by seed surface microbial
+        consortia, and Table 3: LC99 consortium transfer produced 60% healthy seedling
+        stands and quality 1.5 versus 0% and 0.2 in the challenged sand control. Distinct
+        LSD groups b and c support the contrast at P=0.05. LC89-derived consortia
+        did not significantly improve these outcomes, and consortium removal or filtered
+        washings did not reproduce protection. This is a transfer-bioassay response,
+        not field disease control.'
+  - edge_id: potting_lc99_community_tested_in_linoleate_assay
+    subject: potting_lc99_seed_consortium
+    predicate: tested_in
+    object: potting_lc99_linoleate_assay
+    evidence:
+    - reference: PMID:12514027
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Fatty acid metabolism among seed-colonizing microorganisms Methods
+        and Table 5 identify a separate linoleic-acid exposure followed by a sporangium
+        germination biosensor. The functional preparation is the recovered community;
+        no individual taxon, protein or enzyme is assigned responsibility.
+  - edge_id: potting_lc99_exposure_reduces_germination
+    subject: potting_lc99_linoleate_assay
+    predicate: decreases
+    object: potting_lc99_germination
+    evidence:
+    - reference: PMID:12514027
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original fatty-acid-metabolism Results and Table 5 report 5.9% germination
+        after LC99-consortium exposure versus 83.6% for untreated linoleic acid, with
+        distinct LSD groups c and a at P=0.05. Adding fresh linoleic acid restored
+        germination to 91.4%, statistically grouped with the untreated control. These
+        are bioactivity observations, not a directly quantified lipid-degradation
+        rate or proof that this pathway alone mediates seedling protection.
 curation_history:
 - timestamp: '2026-08-16T00:00:00Z'
   curator: claude-opus-5
@@ -44,3 +167,21 @@ curation_history:
   changes: 'Retained GOLD label ''Potting soil'' as RELATED_SYNONYM: a CLOSE source
     mapping does not establish exact lexical equivalence. Independent ontology synonyms
     and verbatim attestations are preserved (#1459).'
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: codex-gpt-6
+  action: SOURCE_PARENT_EXCLUDED
+  changes: Excluded GOLD source-path parent contribution ENVO:00001998 for habitatmech:GOLD.02b5e64573
+    (Environmental > Terrestrial > Soil > Potting soil). Scientific audit https://github.com/CultureBotAI/HabitatMech/issues/2404
+    - this exact GOLD Soil path is contextual to the broader agricultural potting
+    mixture ENVO:03000133, whose identity does not require soil. Exclude only this
+    guarded contribution; preserve the independent agricultural environmental material
+    parent ENVO:0010003, CLOSE/REVIEWED identity, synonyms, one ORGANISM assertion
+    and both source node IDs.
+- timestamp: '2026-12-10T18:52:42Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  llm_assisted: true
+  changes: Add the inspected compost-derived community transfer and linoleic-acid
+    bioactivity experiments. Keep recovery from seed surfaces, separate assay conditions
+    and operational readouts explicit; do not infer a single biochemical mediator
+    or universal potting-mixture suppressiveness.
