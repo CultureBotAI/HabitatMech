@@ -47,8 +47,8 @@ parameters rather than flattening them into one unsupported claim.
 
 | Category | Records | | Grounding | Records |
 |---|---:|---|---|---:|
-| HOST_ASSOCIATED | 1,655 | | EXACT | 1,041 |
-| ENGINEERED | 488 | | UNGROUNDED | 1,047 |
+| HOST_ASSOCIATED | 1,655 | | EXACT | 1,042 |
+| ENGINEERED | 488 | | UNGROUNDED | 1,046 |
 | AQUATIC | 468 | | NARROW | 920 |
 | TERRESTRIAL | 364 | | NOT_APPLICABLE | 107 |
 | OTHER | 175 | | CLOSE | 93 |
