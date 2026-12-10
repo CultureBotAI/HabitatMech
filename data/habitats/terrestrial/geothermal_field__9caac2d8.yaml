@@ -21,6 +21,81 @@ source_attestations:
   assertion_count: 1
   assertion_unit: ORGANISM
   notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: geothermal_sharp2012_methane_supported_carbon_fixation
+  title: Methane addition supports carbon-dioxide incorporation into geothermal-soil
+    microbial DNA
+  description: Sharp et al. tested acidic geothermal soil from Hell's Gate, Tikitere,
+    New Zealand using DNA stable-isotope probing. This graph selects the methane-present
+    versus methane-absent comparison with labeled carbon dioxide supplied in both
+    treatments. It represents a laboratory substrate-response experiment, not a field
+    warming manipulation or proof of a universal geothermal-soil response. The isotope
+    endpoint supports carbon-dioxide assimilation by organisms detected with the assay;
+    it does not measure a carbon-fixation rate, absolute cell growth, pmoA transcription,
+    or direct catalytic function of a particular protein.
+  nodes:
+  - node_id: geothermal_sharp2012_soil
+    label: geothermal field soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.df411b28d5
+    description: Soil from the Hell's Gate geothermal area sampled in spring 2010.
+      Selected samples TIK4 and TIK5 came from 5-10 and 10-15 cm depths, with pH 3.2
+      and 3.5 and in-situ temperatures 44.1 and 58.2 degrees C. They were refrigerated
+      at 4 degrees C and incubations began within one month. These are two selected
+      soil samples, not replicated geothermal fields.
+  - node_id: geothermal_sharp2012_methane
+    label: Methane supplied with carbon-13-labeled carbon dioxide
+    node_type: EXPERIMENTAL_FACTOR
+    description: Duplicate 5 g wet-soil aliquots in 120 mL serum bottles received
+      headspace additions of 10 percent carbon-13-labeled carbon dioxide and 10 percent
+      unlabeled methane, compared with labeled carbon dioxide without added methane.
+      TIK4 and TIK5 were incubated at 45 and 55 degrees C, respectively. DNA was recovered
+      at the reported 14-day methane-consumption endpoint; more than 95 percent methane
+      consumption applies to methane-containing incubations.
+  - node_id: geothermal_sharp2012_incorporation
+    label: Carbon-dioxide-derived carbon incorporation into DNA detected by verrucomicrobial
+      pmoA qPCR
+    node_type: BIOLOGICAL_PROCESS
+    description: A shift of the relative pmoA DNA signal toward heavier cesium-chloride
+      fractions provides the isotope-incorporation readout. The primers target the
+      described verrucomicrobial pmoA copies; this is a DNA marker assay, not gene
+      expression or a verified protein-instance claim. Each profile is normalized
+      to its own maximum, preventing inference of absolute gene or cell abundance
+      from peak heights.
+  edges:
+  - edge_id: geothermal_sharp2012_has_comparison
+    subject: geothermal_sharp2012_soil
+    predicate: has_experimental_comparison
+    object: geothermal_sharp2012_methane
+    evidence:
+    - reference: PMID:22912630
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Soil collection, SIP incubations and DNA extraction Methods,
+        Table 1, and Figure 2 caption identify the two soil depths, pH, temperatures,
+        duplicate soil incubations and isotope treatments. Technical duplicate qPCR
+        measurements were averaged; one representative incubation profile is plotted
+        because duplicate experiments behaved similarly. This context edge identifies
+        sampled material and treatment, not an effect of habitat identity on experimental
+        design.
+  - edge_id: geothermal_sharp2012_supports_incorporation
+    subject: geothermal_sharp2012_methane
+    predicate: promotes
+    object: geothermal_sharp2012_incorporation
+    evidence:
+    - reference: PMID:22912630
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Results, SIP of geothermal soil, and visually inspected Figure
+        2A-B show heavier pmoA-bearing DNA with unlabeled methane plus labeled carbon
+        dioxide, whereas labeled carbon dioxide without methane showed little or no
+        density shift relative to unincubated soil controls. The graph selects that
+        within-soil methane-availability contrast. Separate labeled-methane plus unlabeled-carbon-dioxide
+        incubations showed little or no shift. These observations support methane-dependent
+        carbon-dioxide incorporation under the assay conditions; the study does not
+        report a formal significance test or quantitative fixation rate for this comparison.
+        Broader heavy-fraction community composition may include other autotrophs
+        or cross-feeding and is not used to assign the mechanism to a species or protein.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -32,17 +107,18 @@ curation_history:
   changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
     GOLD ''Environmental > Terrestrial > Soil > Geothermal field'' denotes geothermally
     heated soil rather than the whole geothermal field landform. Define under ENVO:00001998
-    (soil) and exclude bare ''Geothermal field'' (PMID 25609811; DOI:10.1038/ismej.2014.254).
-    Path: Environmental > Terrestrial > Soil > Geothermal field (source concept habitatmech:GOLD.df411b28d5)'
+    (soil) and exclude bare ''Geothermal field'' (geothermal-soil context: PMID 22912630;
+    DOI:10.3389/fmicb.2012.00303). Path: Environmental > Terrestrial > Soil > Geothermal
+    field (source concept habitatmech:GOLD.df411b28d5)'
 - timestamp: '2026-10-17T00:00:00Z'
   curator: antigravity
   action: DEFINED
   changes: 'Defined as ''geothermal field soil'' under ENVO:00001998 ''soil''. ITEM
     curation: GOLD ''Environmental > Terrestrial > Soil > Geothermal field'' denotes
     geothermally heated soil rather than the whole geothermal field landform. Define
-    under ENVO:00001998 (soil) and exclude bare ''Geothermal field'' (PMID 25609811;
-    DOI:10.1038/ismej.2014.254). Path: Environmental > Terrestrial > Soil > Geothermal
-    field'
+    under ENVO:00001998 (soil) and exclude bare ''Geothermal field'' (geothermal-soil
+    context: PMID 22912630; DOI:10.3389/fmicb.2012.00303). Path: Environmental > Terrestrial
+    > Soil > Geothermal field'
 - timestamp: '2026-10-17T00:00:00Z'
   curator: antigravity
   action: SOURCE_SYNONYM_EXCLUDED
@@ -53,3 +129,11 @@ curation_history:
     ambiguous, or names a host/disease/process rather than the defined habitat 'geothermal
     field soil'; suppress automatic exact-synonym retention while preserving verbatim
     source provenance.
+- timestamp: '2026-12-10T20:40:53Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  llm_assisted: true
+  changes: Add the methane-present versus absent isotope experiment in acidic geothermal
+    soil with labeled carbon dioxide. Preserve soil-depth, gas, temperature, duplicate-incubation
+    and normalized DNA-profile scope. Infer carbon incorporation under these conditions,
+    not fixation rate, field warming, gene expression or a protein-instance mechanism.
