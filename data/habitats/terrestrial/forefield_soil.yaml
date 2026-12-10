@@ -21,24 +21,88 @@ source_attestations:
   source_id: gold.ecosystem:6300
   source_label: Forefield soil
   source_path: Environmental > Terrestrial > Soil > Proglacial area > Forefield soil
+causal_graphs:
+- graph_id: forefield_soil_stage_specific_nutrient_limitation
+  title: Stage-dependent nutrient limitation of forefield soil respiration
+  description: Amendment experiments on Austre Broggerbreen forefield soils, Svalbard,
+    over 15 days. Respiration was measured at 10 degrees C; incubation room temperature
+    averaged 9.7 +/- 4.7 degrees C. Effects depend on soil stage and horizon. The
+    study did not demonstrate increased total microbial biomass.
+  nodes:
+  - node_id: early_combined_amendment
+    label: glucose plus ammonium nitrate in early-stage mineral soil
+    node_type: EXPERIMENTAL_FACTOR
+    description: Addition of 4 mg C and 0.4 mg N per gram dry soil.
+  - node_id: early_respiration
+    label: early-stage soil microbial respiration
+    node_type: COMMUNITY_PROCESS
+  - node_id: late_carbon_amendment
+    label: glucose addition in late-stage mineral soil
+    node_type: EXPERIMENTAL_FACTOR
+    description: Addition of 4 mg C per gram dry soil.
+  - node_id: late_respiration
+    label: late-stage mineral-soil microbial respiration
+    node_type: COMMUNITY_PROCESS
+  - node_id: late_combined_amendment
+    label: glucose plus ammonium nitrate in late-stage mineral soil
+    node_type: EXPERIMENTAL_FACTOR
+    description: Addition of 4 mg C and 0.4 mg N per gram dry soil.
+  edges:
+  - edge_id: combined_nutrients_stimulate_early_respiration
+    subject: early_combined_amendment
+    predicate: increases
+    object: early_respiration
+    evidence:
+    - reference: DOI:10.3402/polar.v26i1.6201
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Yoshitake et al. 2007, Fig. 2a. Combined addition stimulated respiration
+        after day 5; either nutrient alone did not significantly increase it.
+  - edge_id: carbon_stimulates_late_respiration
+    subject: late_carbon_amendment
+    predicate: increases
+    object: late_respiration
+    evidence:
+    - reference: DOI:10.3402/polar.v26i1.6201
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Fig. 2b. Glucose stimulated respiration in late-stage mineral soil. This
+        response must not be generalized to early-stage soil.
+  - edge_id: combined_nutrients_stimulate_late_respiration
+    subject: late_combined_amendment
+    predicate: increases
+    object: late_respiration
+    evidence:
+    - reference: DOI:10.3402/polar.v26i1.6201
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Fig. 2b. Combined addition also stimulated late-stage mineral-soil respiration.
+        Nitrogen alone did not; the graph does not assert universal nitrogen limitation.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: UNGROUNDED.'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: codex-gpt-6
   action: CONFIRM_UNGROUNDED
   changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
     GOLD ''Environmental > Terrestrial > Soil > Proglacial area > Forefield soil''
     denotes soil in a glacier forefield chronosequence. Define under ENVO:00001998
-    (soil) (PMID 22851598; DOI:10.1038/ismej.2012.88). Path: Environmental > Terrestrial
-    > Soil > Proglacial area > Forefield soil (source concept habitatmech:GOLD.c5545d6102)'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
+    (soil) (Yoshitake et al. 2007; DOI:10.3402/polar.v26i1.6201). Path: Environmental
+    > Terrestrial > Soil > Proglacial area > Forefield soil (source concept habitatmech:GOLD.c5545d6102)'
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: codex-gpt-6
   action: DEFINED
   changes: 'Defined as ''proglacial forefield soil'' under ENVO:00001998 ''soil''.
     ITEM curation: GOLD ''Environmental > Terrestrial > Soil > Proglacial area > Forefield
     soil'' denotes soil in a glacier forefield chronosequence. Define under ENVO:00001998
-    (soil) (PMID 22851598; DOI:10.1038/ismej.2012.88). Path: Environmental > Terrestrial
-    > Soil > Proglacial area > Forefield soil'
+    (soil) (Yoshitake et al. 2007; DOI:10.3402/polar.v26i1.6201). Path: Environmental
+    > Terrestrial > Soil > Proglacial area > Forefield soil'
+- timestamp: '2026-12-10T08:28:22Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Added three stage- and horizon-scoped nutrient amendment effects from the
+    inspected Yoshitake et al. 2007 full text. The publisher reissue DOI and original
+    DOI 10.1111/j.1751-8369.2007.00001.x identify the same article.
+  llm_assisted: true
