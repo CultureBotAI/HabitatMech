@@ -1,0 +1,70 @@
+identifier: habitatmech:GOLD.9585ae445d
+causal_graphs:
+- graph_id: cover_soil_spokas2011_temperature_cycle
+  title: Temperature cycling lowers methane oxidation in prepared landfill-cover soils
+  description: 'Spokas and Bogner (2010 online, 2011 issue) compared daily temperature cycling
+    with an approximately equal-mean isothermal incubation using six daily, intermediate and
+    final cover soils from two California landfills. The graph selects the field-capacity experiment
+    only. Sieved, methane-preincubated soil in small serum vials differs from an intact landfill
+    cover: the result is a laboratory treatment response, not a field emissions estimate. Three
+    incubation replicates per cover-soil type and thermal regime do not establish independent
+    replication across six landfill sites. Neither a particular methanotroph nor an enzyme-mediated
+    explanation was experimentally isolated.'
+  nodes:
+  - node_id: cover_soil
+    label: landfill cover soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.9585ae445d
+    description: Daily, intermediate and final cover materials from Marina and Scholl Canyon
+      landfills in California. Samples were sieved to 2 mm and homogenized before laboratory
+      incubation.
+  - node_id: cover_soil_spokas2011_temperature_cycle
+    label: Daily 10-to-40 degree C temperature cycle at field capacity
+    node_type: EXPERIMENTAL_FACTOR
+    description: The growth chamber alternated between 12-hour set points of 10 and 40 degrees
+      C, compared with constant 25 degrees C. Soil moisture was set to field capacity, reported
+      as 33 kPa suction (approximately -33 kPa matric potential). The graph does not include
+      the driest treatment, whose Methods and figure labels disagree.
+  - node_id: cover_soil_spokas2011_methane_oxidation_rate
+    label: Laboratory methane oxidation rate
+    node_type: BIOLOGICAL_PROCESS
+    description: Operational rate from the linear decline in vial headspace methane measured
+      by gas chromatography, expressed per gram of dry soil per day. Five grams dry-equivalent
+      soil in a 125 mL serum vial received approximately 2 mL/L methane after a 60-day methane
+      preincubation. This assay does not identify the responsible organism or establish whole-landfill
+      net emissions.
+  edges:
+  - edge_id: cover_soil_spokas2011_has_temperature_experiment
+    subject: cover_soil
+    predicate: has_experimental_treatment
+    object: cover_soil_spokas2011_temperature_cycle
+    evidence:
+    - reference: PMID:20096554
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Methods 2, 2.1-2.3 identify both landfill sites, six cover-soil types,
+        2-mm sieving, 60-day preincubation with 50 mL/L methane and weekly replenishment, serum-vial
+        assay, and two sets of triplicate thermal incubations. This context edge represents
+        the imposed temperature regime on prepared source soil, not an ambient-temperature association.
+  - edge_id: cover_soil_spokas2011_cycle_lowers_oxidation
+    subject: cover_soil_spokas2011_temperature_cycle
+    predicate: decreases
+    object: cover_soil_spokas2011_methane_oxidation_rate
+    evidence:
+    - reference: PMID:20096554
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Methods 2.3 and 2.5, Results 3.5 and Figure 5A compare the cycling treatment
+        with constant 25 degrees C at field capacity. Rates were lower under cycling in all
+        six cover-soil types; Results 3.5 reports reductions of 48-93%, averaging 78%. Figure
+        5A and its error bars were visually inspected. The authors state that the exact cause
+        is unknown. This edge therefore does not assert a taxon, enzyme, oxygen-diffusion or
+        microbial-growth mediator.
+curation_history:
+- timestamp: '2026-12-10T19:24:07Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  llm_assisted: true
+  changes: Add a scoped landfill-cover soil temperature-cycle experiment and methane-oxidation
+    response. Preserve the prepared soil, two source sites, triplicate microcosms and field-capacity
+    condition; do not infer a taxon, enzyme or sole mechanistic mediator.
