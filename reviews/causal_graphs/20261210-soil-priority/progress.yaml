@@ -5,7 +5,7 @@ baseline_records_with_graphs: 113
 current_records_with_graphs: 134
 soil_priority_candidates: 225
 scientifically_completed_records: 0
-unassessed_records: 3180
+unassessed_records: 3179
 records:
 - identifier: habitatmech:GOLD.6d518b2c16
   path: data/habitats/terrestrial/acid_sulfate_soil.yaml
@@ -418,6 +418,23 @@ records:
     been supported for this bulk-soil target; root removal during sample processing
     is not sufficient habitat evidence.
   issue: https://github.com/CultureBotAI/HabitatMech/issues/2388
+- identifier: ENVO:00000044
+  path: data/habitats/terrestrial/peatland.yaml
+  status: assessed_needs_curation
+  graph_count: 1
+  edge_count: 5
+  review: reviews/structured/20261210T124736Z-peatland-causal-and-parent-audit/review.yaml
+  issue: https://github.com/CultureBotAI/HabitatMech/issues/2390
+  finding: Genomic predictions are overstated as expression and selection; Methylocella
+    is incorrectly assigned pmoA expression; two GOLD paths give the wetland ecosystem
+    a peat-soil parent.
+  evidence:
+  - PMID:25998264
+  - PMID:20154331
+  - PMID:18093158
+  draft: Two graphs and twelve edges pass private schema/native integrity checks.
+    Four active exact UniProt protein examples retained in separate scoped nodes;
+    no native peatland change applied.
 prepared_next_batch:
   status: applied and regenerated; final checks and scientific assessment pending
   target_count: 16
@@ -482,9 +499,8 @@ checks:
     prerequisite.
   history: 'passed: 964 append-only history records'
   lint: passed
-  curation_floor: One intentional obsolete permafrost context-parent row removed;
-    exact loss inspected with native --allow-loss. The commit message must explain
-    it; default gate will be rerun after commit.
+  curation_floor: 'passed: default native gate after corpus commit4f349e273; the intentional
+    obsolete GOLD.83818dd6ed area-parent exclusion removal is explained in that commit'
   review_publication: 'Native prerequisite failed for source bases 5298c8bbdd671a36037e0fb3fa874925935deb98
     and aa9860269d03002cdd69d243ab48c9f72c3ff11e: missing durable annotated tags;
     explicit publication approval pending.'
@@ -496,9 +512,8 @@ checks:
     and derived-Markdown verification.
   rendered_graph_tests: 'passed: both causal-graph and protein-example rendering tests;
     2 passed, 31 deselected in 0.19 seconds'
-  tundra_identity_tests: 'Running: existing curated-definition, source-label-exclusion,
-    GOLD-parent and corpus-integrity tests; no failure reported yet and no final pass
-    claimed.'
+  tundra_identity_tests: 'passed: 128 existing curated-definition, source-label-exclusion,
+    GOLD-parent and corpus-integrity tests in 677.31 seconds'
 source_acquisition: 'Selected original sources are validated and registered with the
   literature CLI. Publication status is receipt-specific: Uroz 2013 and Duc 2009 were
   verified shared, as were Heredia 2025 figure 2, 4 and 7 artifacts. Other selected
@@ -616,3 +631,11 @@ added_live_records:
   path: data/habitats/terrestrial/tundra_soil.yaml
   reason: Restore the existing content-derived GOLD soil identity from its merge into
     ENVO:00000112; retain the frozen 3209-record baseline inventory.
+prepared_peatland_batch:
+  status: Private validated draft; application awaits the preceding tundra site pass
+    and committed native audit.
+  target_count: 1
+  graph_count: 2
+  edge_count: 12
+  exact_protein_examples: 4
+  parent_exclusion_additions: 2
