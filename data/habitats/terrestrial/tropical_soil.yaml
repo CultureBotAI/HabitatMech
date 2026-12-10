@@ -168,8 +168,158 @@ characteristic_taxa:
   score: 4.0
   rank: 25
   candidate_pool: 29
+causal_graphs:
+- graph_id: tropical_soil_glucose_input_timing
+  title: 'Tropical soil: glucose input timing and isotope-partitioned carbon outcomes'
+  description: Qiao et al. 2014 sampled the top 10 cm of mineral soil after litter
+    removal in the Xishuangbanna tropical forest, Yunnan, in July 2009. This graph
+    retains only that tropical arm, separate from the Ailaoshan subtropical comparison.
+    Thirty grams of air-dried, 2-mm-sieved, root-picked soil were incubated in 250
+    ml bottles at 20 C. Seven days of preincubation at 60% water-holding capacity
+    preceded 170 days at 70%. Total glucose-C equaled 2% of starting soil organic
+    C, supplied once, in six monthly portions, or 24 weekly portions; water-only controls
+    and four laboratory replicates per treatment were used. Independent field replication
+    is not established. Weekly pulses are not a continuous infusion. Weekly NaOH CO2
+    trapping, titration and isotope-ratio measurements, followed by an end-member
+    mixing model, distinguish added-glucose from native-soil C. The graph retains
+    three specified endpoint contrasts and the complete input regimes, which change
+    both per-pulse amount and timing. It does not isolate frequency from pulse dose
+    or infer climate-zone causality, direct root exudation, a taxon or enzyme mechanism,
+    stable mineral-associated C formation, or a long-term field carbon response. Root
+    removal during preparation does not establish a root-free compartment at collection.
+    Original PDF Methods, selected Results and Figure 1 were inspected; supplementary
+    tables were unavailable to this assessment.
+  nodes:
+  - node_id: tropical_soil
+    label: Tropical soil
+    node_type: HABITAT
+    grounding: ENVO:00005778
+    description: The broad soil material habitat, illustrated by prepared surface
+      mineral soil from the Xishuangbanna tropical forest; no field bulk-versus-rhizosphere
+      partition is claimed.
+  - node_id: tropical_single_glucose_pulse
+    label: Single glucose input compared with monthly or weekly inputs
+    node_type: EXPERIMENTAL_FACTOR
+    description: All glucose-C, totaling 2% of starting soil organic C, supplied at
+      the start instead of six monthly or 24 weekly portions; all arms have the same
+      cumulative dose.
+  - node_id: tropical_cumulative_soc_priming
+    label: Cumulative isotope-partitioned soil-carbon priming
+    node_type: COMMUNITY_PROCESS
+    description: Treatment CO2 minus isotope-estimated glucose-derived CO2 minus the
+      water-control CO2 over the 170-day incubation; an operational source-partition
+      estimate.
+  - node_id: tropical_monthly_glucose_pulses
+    label: Monthly glucose inputs compared with single or weekly inputs
+    node_type: EXPERIMENTAL_FACTOR
+    description: Six monthly portions compared with a single initial dose or 24 weekly
+      portions of the same total glucose-C.
+  - node_id: tropical_glucose_co2_fraction
+    label: Fraction of added glucose carbon recovered as CO2 by day 170
+    node_type: COMMUNITY_PROCESS
+    description: Cumulative glucose-derived CO2 divided by cumulative added glucose-C,
+      estimated from isotope measurements and the end-member mixing model.
+  - node_id: tropical_weekly_glucose_pulses
+    label: Weekly glucose inputs compared with a single initial input
+    node_type: EXPERIMENTAL_FACTOR
+    description: Twenty-four weekly portions versus one initial addition of the same
+      total glucose-C; the authors call weekly pulses continuous addition.
+  - node_id: tropical_calculated_net_carbon_balance
+    label: Calculated net laboratory carbon balance at day 170
+    node_type: STATE
+    description: Unrespired added glucose-C minus primed native soil C; this calculated
+      balance does not identify stable mineral-associated carbon or long-term field
+      sequestration.
+  edges:
+  - edge_id: tropical_soil_has_single_glucose_pulse
+    subject: tropical_soil
+    predicate: has_studied_treatment
+    object: tropical_single_glucose_pulse
+    evidence:
+    - reference: PMID:24293210
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Methods, Soils and Experimental design, identify Xishuangbanna
+        tropical forest surface mineral soil, the prepared root-picked material and
+        the equal cumulative glucose-C input regimes. The selected comparison concerns
+        the tropical arm only. Preparation does not establish an undisturbed field
+        bulk-soil compartment.
+  - edge_id: tropical_single_glucose_pulse_increases_cumulative_soc_priming
+    subject: tropical_single_glucose_pulse
+    predicate: increases
+    object: tropical_cumulative_soc_priming
+    evidence:
+    - reference: PMID:24293210
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Results, Dynamics of cumulative priming effects, and visually
+        inspected Figure 1e report significantly greater positive cumulative priming
+        after the single addition than after monthly or weekly additions in the tropical
+        arm (Tukey HSD, P < 0.05). Monthly and weekly treatments fluctuate around
+        zero; the graph does not claim positive priming for all glucose regimes. The
+        supplementary Table S2 was not inspected.
+  - edge_id: tropical_soil_has_monthly_glucose_pulses
+    subject: tropical_soil
+    predicate: has_studied_treatment
+    object: tropical_monthly_glucose_pulses
+    evidence:
+    - reference: PMID:24293210
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Methods, Soils and Experimental design, identify Xishuangbanna
+        tropical forest surface mineral soil, the prepared root-picked material and
+        the equal cumulative glucose-C input regimes. The selected comparison concerns
+        the tropical arm only. Preparation does not establish an undisturbed field
+        bulk-soil compartment.
+  - edge_id: tropical_monthly_glucose_pulses_increases_glucose_co2_fraction
+    subject: tropical_monthly_glucose_pulses
+    predicate: increases
+    object: tropical_glucose_co2_fraction
+    evidence:
+    - reference: PMID:24293210
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Results, Glucose release as CO2, and visually inspected Figure
+        1c report a larger final glucose-C fraction respired after monthly additions
+        than after single or weekly additions in the tropical soil (Tukey HSD, P <
+        0.05). The endpoint is the final fraction, not every intermediate rate. No
+        exact percentage is required; the supplementary Table S1 was not inspected.
+  - edge_id: tropical_soil_has_weekly_glucose_pulses
+    subject: tropical_soil
+    predicate: has_studied_treatment
+    object: tropical_weekly_glucose_pulses
+    evidence:
+    - reference: PMID:24293210
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Methods, Soils and Experimental design, identify Xishuangbanna
+        tropical forest surface mineral soil, the prepared root-picked material and
+        the equal cumulative glucose-C input regimes. The selected comparison concerns
+        the tropical arm only. Preparation does not establish an undisturbed field
+        bulk-soil compartment.
+  - edge_id: tropical_weekly_glucose_pulses_increases_calculated_net_carbon_balance
+    subject: tropical_weekly_glucose_pulses
+    predicate: increases
+    object: tropical_calculated_net_carbon_balance
+    evidence:
+    - reference: PMID:24293210
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Results, Net C balance of primed SOC and net retention of added
+        glucose, and visually inspected Figure 1g report a higher final calculated
+        net-C increase with weekly than single input in the tropical soil (Tukey HSD,
+        P < 0.05). Methods define the balance using unrespired glucose and primed
+        native C. This is not direct measurement of a persistent mineral pool or field
+        C stocks; supplementary Table S3 was not inspected.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-10T16:58:27Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  llm_assisted: true
+  changes: Add a scoped tropical-soil laboratory graph from PMID:24293210. Preserve
+    equal total glucose input, distinct pulse regimes and isotope-partitioned endpoints;
+    do not infer a native root-free compartment or long-term field carbon storage.
