@@ -261,11 +261,17 @@ history targeting this table, then regenerate and run the normal QC gates.
 ### Correcting imported record annotations
 
 `curation/record_annotation_corrections.tsv` holds reviewed, record-scoped
-corrections to an ontology synonym's `synonym_type` or an imported taxon's
+corrections to an ontology or GOLD synonym's `synonym_type` or an imported taxon's
 `taxon_label`. It is not a general YAML patch mechanism. Each row pins a stable
 `correction_id`, generated record `identifier`, `field`, exact `item` (synonym
 text or NCBITaxon CURIE), `source`, `expected` old value, `replacement`, curator,
 ISO date, evidence URL and rationale. Record upstream disagreements explicitly.
+
+A GOLD path may identify a material exactly while its bare leaf names a related
+landform. For example, `Soil > Sand > Desert` can ground to desert sand without
+making `Desert` an exact synonym. A GOLD-source correction changes only the
+pinned record/text/source/scope tuple; the full-path mapping and verbatim
+source attestation remain intact.
 
 Missing tables, malformed or duplicate rows, missing records and stale or
 conflicting annotations stop regeneration before corrections are applied.

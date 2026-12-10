@@ -50,8 +50,12 @@ def load_record_annotation_corrections(path: Path) -> list[RecordAnnotationCorre
             if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*:[A-Za-z0-9._-]+", item.identifier):
                 raise RecordAnnotationCorrectionError(f"{prefix}: invalid record identifier")
             if item.field == "synonym_type":
-                if item.source == "habitatmech" or item.source != item.identifier.split(":")[0]:
-                    raise RecordAnnotationCorrectionError(f"{prefix}: expected ontology source")
+                ontology_source = (item.source != "habitatmech"
+                                   and item.source == item.identifier.split(":")[0])
+                if not ontology_source and item.source != "GOLD":
+                    raise RecordAnnotationCorrectionError(
+                        f"{prefix}: expected ontology or GOLD synonym source"
+                    )
                 if item.expected not in scopes or item.replacement not in scopes:
                     raise RecordAnnotationCorrectionError(f"{prefix}: invalid synonym scope")
             elif item.field == "taxon_label":

@@ -1,0 +1,115 @@
+identifier: ENVO:01001357
+causal_graphs:
+- graph_id: desert_krichels2023_fumigation_and_nitrate_tracer
+  title: Chloroform pretreatment lowers wetting-induced nitrous oxide from Pinto Basin desert
+    sand
+  description: Krichels et al. tested gravelly sand collected beneath creosote shrubs at the
+    Pinto Basin desert site in southern California. Eight soil samples were each split into
+    control and chloroform-treated microcosms before wetting with labeled nitrate. The graph
+    records treatment effects and tracer conversion in this soil compartment, not a universal
+    property of every desert or sand habitat. The same experiment is contextualized under the
+    separate desert-landform and desert-sand records; these are not independent studies or replications.
+  nodes:
+  - node_id: desert_krichels2023_habitat
+    label: desert
+    node_type: HABITAT
+    description: The studied compartment is 0-10 cm soil beneath Larrea tridentata at Pinto
+      Basin, site D. Supplementary Table S1 describes its texture as gravelly sand and class
+      as Thermic Typic Haplargids, Cajon-Friedliver Complex. The plant identifies sampling context,
+      not a microbial organism node. Landform identity and sampled sand material remain distinct.
+    grounding: ENVO:01001357
+  - node_id: desert_krichels2023_chloroform
+    label: Ten-day chloroform pretreatment versus ambient-air control
+    node_type: EXPERIMENTAL_FACTOR
+    description: Eight independent soil samples were split into 50-g aliquots, yielding eight
+      paired control and fumigated microcosms. Treated soils spent ten days in a chloroform
+      atmosphere; controls remained under ambient laboratory air. Both were then supplied labeled
+      nitrate and water and incubated at 40 degrees Celsius. Treatment may affect soil chemistry
+      as well as microbial activity and is not a demonstrated sterile-versus-live comparison.
+  - node_id: desert_krichels2023_tracer
+    label: Wetting with nitrogen-15-labeled nitrate
+    node_type: EXPERIMENTAL_FACTOR
+    description: Both treatment groups received 10 mL water with nitrate enriched to 2 atom
+      percent nitrogen-15, equivalent to 10 micrograms N per gram dry soil, reaching approximately
+      20 percent gravimetric water content. Closed-system microcosms were sampled at 16-minute
+      intervals for at least eight hours. Water and nitrate were added together; their individual
+      effects are not isolated.
+  - node_id: desert_krichels2023_emission
+    label: Cumulative nitrous oxide emission after wetting
+    node_type: STATE
+    description: Nitrous oxide release from paired control and pretreated soil microcosms after
+      wetting with nitrate. This endpoint is cumulative emitted gas, not a direct count of active
+      denitrifiers or the fraction of nitrous oxide made by microbes.
+  - node_id: desert_krichels2023_labeled_n2o
+    label: Emitted nitrous oxide containing tracer nitrogen
+    node_type: CHEMICAL
+    description: Incorporation of the supplied nitrate tracer into nitrous oxide in both control
+      and chloroform-pretreated soils. It demonstrates nitrogen-source conversion but does not
+      uniquely identify the enzymatic or chemical steps, a responsible taxon, or a microbial
+      source fraction.
+  edges:
+  - edge_id: desert_krichels2023_has_pretreatment
+    subject: desert_krichels2023_habitat
+    predicate: has_experimental_comparison
+    object: desert_krichels2023_chloroform
+    evidence:
+    - reference: PMID:38055826
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Original Materials and Methods, Chloroform inhibition experiment, and Supplementary
+        Table S1: eight site-D samples from 0-10 cm beneath separate shrubs were split into
+        paired 50-g aliquots. Site D was selected because it emitted the most N2O in the field;
+        selection is not random sampling of all deserts. This edge identifies the experimental
+        soil compartment, not habitat identity causing a treatment.'
+  - edge_id: desert_krichels2023_has_tracer
+    subject: desert_krichels2023_habitat
+    predicate: has_experimental_comparison
+    object: desert_krichels2023_tracer
+    evidence:
+    - reference: PMID:38055826
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Methods describe the common labeled-nitrate wetting treatment applied
+        after the ten-day incubation. The field dose-gradient experiment, dry-soil narG measurements
+        and separate natural-abundance isotope incubation are distinct evidence streams and
+        are not pooled as replicates of these eight pairs.
+  - edge_id: desert_krichels2023_lowers_n2o
+    subject: desert_krichels2023_chloroform
+    predicate: decreases
+    object: desert_krichels2023_emission
+    evidence:
+    - reference: PMID:38055826
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Original Results, N2O emissions from chloroform-fumigated soils, and visually
+        inspected Figure 4A: cumulative N2O emissions were 59 percent lower after chloroform
+        pretreatment; paired t statistic 4.14 with 7 degrees of freedom, P = 0.004. Both groups
+        were wetted and nitrate-amended under the same laboratory regime. This intervention
+        supports a chloroform-sensitive contribution consistent with microbial activity. It
+        does not measure an exact microbial fraction or rule out treatment-induced chemistry,
+        surviving microbes or chemical N2O production.'
+  - edge_id: desert_krichels2023_nitrate_to_n2o
+    subject: desert_krichels2023_tracer
+    predicate: contributes_tracer_nitrogen_to
+    object: desert_krichels2023_labeled_n2o
+    evidence:
+    - reference: PMID:38055826
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Results and visually inspected Figure 4B show nitrate-tracer nitrogen
+        in N2O within the first 25 minutes in both treatment groups, with similar isotope trajectories.
+        The graph uses tracer detection only. Methods describe closed-system isotope correction,
+        while the plotted ordinate retains an asterisk; exact absolute isotope values are therefore
+        not used. The Discussion allows surviving denitrifiers and chemical processes. No complete
+        denitrification pathway, nitrogen-gas production, gene necessity or protein identity
+        is established by this edge.
+curation_history:
+- timestamp: '2026-12-10T21:22:00Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  llm_assisted: true
+  changes: 'Add a scoped Pinto Basin gravelly-sand laboratory graph: ten-day chloroform pretreatment
+    reduces cumulative nitrous oxide after nitrate wetting, and nitrate tracer nitrogen reaches
+    emitted nitrous oxide in both groups. Preserve eight paired samples, shared-experiment status
+    across the material and landform views, and unresolved biological/chemical mediation. No
+    exact microbial fraction, taxon, gene necessity or protein instance is asserted.'

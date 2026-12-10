@@ -2,6 +2,7 @@
 
 import copy
 import csv
+from collections import Counter
 from dataclasses import asdict, replace
 
 import pytest
@@ -102,6 +103,49 @@ def test_annotation_changes_and_audit_are_narrow_and_reproducible():
     assert len(events) == 2
     assert all(e["curator"] == "test" and e["timestamp"] == "2026-10-14T00:00:00Z" for e in events)
     assert doc["mapping_status"] == "SEEDED"
+
+
+def test_gold_full_path_identity_can_keep_bare_label_related(tmp_path):
+    """An exact material mapping does not make its landform leaf an exact alias."""
+    ontology = seed.OntologyIndex(
+        seed.read_tsv("ontology_terms.tsv"), seed.read_tsv("ontology_subclass_edges.tsv"),
+    )
+    source_path = "Environmental > Terrestrial > Soil > Sand > Desert"
+    rows = [r for r in seed.read_tsv("gold_ecosystem_paths.tsv")
+            if r["canonical_path"] == source_path]
+    source_id = seed.mint("GOLD", source_path)
+    decision = seed.Decision(
+        source_id, "GROUND", "ENVO:00005800", "desert sand", "EXACT", "test",
+        "2026-12-10", "The full source path identifies desert sand material.",
+    )
+    store = seed.ConceptStore(ontology)
+    seed.ingest_gold(store, rows, {}, Counter(), {source_id: decision}, Counter(), {})
+    current = store.concepts["ENVO:00005800"]
+    assert current.synonyms[("Desert", "EXACT_SYNONYM")] == "GOLD"
+    original_attestations = copy.deepcopy(current.attestations)
+    correction = replace(
+        SYNONYM, correction_id="desert-gold-label", identifier=current.identifier,
+        item="Desert", source="GOLD", replacement="RELATED_SYNONYM",
+        notes="The bare landform name is context, not an exact material synonym.",
+    )
+    table = tmp_path / "corrections.tsv"
+    write_table(table, [asdict(correction)])
+    corrections = load_record_annotation_corrections(table)
+    apply_record_annotation_corrections(store.concepts, corrections)
+    assert current.synonyms == {("Desert", "RELATED_SYNONYM"): "GOLD"}
+    assert current.identifier == "ENVO:00005800"
+    assert current.attestations == original_attestations
+    assert current.attestations[0]["mapping_predicate"] == "skos:exactMatch"
+    assert current.attestations[0]["assertion_count"] == 86
+    assert current.attestations[0]["assertion_unit"] == "ORGANISM"
+    doc = seed.build_document(current)
+    assert doc == seed.build_document(current)
+    assert len([e for e in doc["curation_history"]
+                if e["action"] == "ANNOTATION_CORRECTED"]) == 1
+    before = copy.deepcopy(store.concepts)
+    with pytest.raises(RecordAnnotationCorrectionError, match="stale or conflicting"):
+        apply_record_annotation_corrections(store.concepts, corrections)
+    assert store.concepts == before
 
 
 @pytest.mark.parametrize("change", [
