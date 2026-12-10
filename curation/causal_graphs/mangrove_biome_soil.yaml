@@ -1,0 +1,110 @@
+identifier: ENVO:02000138
+causal_graphs:
+- graph_id: mangrove_biome_soil_craig_nitrogen_response
+  title: 'mangrove biome soil: nitrogen addition in controlled soil incubations'
+  description: Craig et al. 2021 collected and homogenized soil from beneath unfertilized Avicennia
+    germinans shrubs in the Guana Tolomato Matanzas estuarine reserve, Florida, in April 2018.
+    The site was a saltmarsh-mangrove ecotone and sampling occurred at low tide with the surface
+    exposed. Approximately 20 L of top-10-cm soil from about 100 square metres was hand sorted
+    to remove large debris. Forty jars, each containing about 72 g fresh soil, were randomly
+    assigned to four nutrient treatments (control, N, PK and NPK) crossed with ambient or reduced
+    oxygen, with five jars per combination. After four days of settling, the N factor was applied
+    as the reported 2 mL of 4.95 M NH4NO3 solution; total added liquid was matched at 3 mL per
+    jar. Ambient jars had open valves; reduced-oxygen jars were flushed with N2 and closed,
+    with repeated N2 flushing for measurements. Incubation continued in darkness at about 22
+    degrees C for 15 days, with water replacement on day 11. This graph represents the N addition
+    factor across the PK treatments. Lower biomass is confined to the reduced-oxygen incubations;
+    the diversity responses occur in both oxygen treatments. Biomass was measured in all five
+    jars per combination, while bacterial sequencing used three of those jars. These are jar
+    replicates of one homogenized site collection, not independent field sites. Diversity indices
+    share one amplicon dataset and are not independent experimental replications. No taxon-specific
+    causal mediation, gene expression, absolute bacterial population decline, complete anoxia,
+    field carbon-storage response or universal nutrient effect is inferred. Both mangrove-soil
+    records reuse this experiment and do not constitute independent replications.
+  nodes:
+  - node_id: mangrove_biome_soil
+    label: mangrove biome soil
+    node_type: HABITAT
+    description: Represented by prepared soil from beneath black mangrove shrubs at a tidally
+      exposed saltmarsh-mangrove ecotone; the experiment does not erase the record-specific
+      habitat identity.
+    grounding: ENVO:02000138
+  - node_id: mangrove_biome_soil_craig_n_addition
+    label: NH4NO3 addition factor in the oxygen-by-nutrient experiment
+    node_type: EXPERIMENTAL_FACTOR
+    description: Presence versus absence of the N amendment within the randomized factorial
+      experiment; PK co-addition and oxygen treatment are retained in the analysis.
+  - node_id: mangrove_biome_soil_craig_mbc
+    label: Microbial biomass carbon at day 15 under reduced oxygen
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Chloroform fumigation-extraction estimate per dry soil mass, using 0.5 M K2SO4
+      extraction and conversion coefficient 0.45; five incubation jars per treatment combination.
+  - node_id: mangrove_biome_soil_craig_shannon
+    label: Bacterial Shannon diversity at day 15
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Shannon index from rarefied 16S rRNA V4 amplicon data, 11993 reads per library,
+      from three jars per nutrient-by-oxygen combination.
+  - node_id: mangrove_biome_soil_craig_simpson
+    label: Bacterial Simpson diversity at day 15
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Simpson index from the same rarefied 16S rRNA V4 dataset as the Shannon endpoint;
+      these two indices are correlated summaries, not independent experiments.
+  edges:
+  - edge_id: mangrove_biome_soil_has_craig_nitrogen_experiment
+    subject: mangrove_biome_soil
+    predicate: has_studied_treatment
+    object: mangrove_biome_soil_craig_n_addition
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2020.108076
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Methods 2.1-2.2 identify the soil collection, tidally exposed site, homogenization,
+        random allocation, complete factorial treatments, equal liquid addition and 15-day incubation.
+        This edge identifies the studied context; the habitat does not itself cause nutrient
+        addition.
+  - edge_id: mangrove_biome_soil_n_decreases_mbc
+    subject: mangrove_biome_soil_craig_n_addition
+    predicate: decreases
+    object: mangrove_biome_soil_craig_mbc
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2020.108076
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Methods 2.4 and Results 3.2, with Figure 2a, support lower microbial biomass
+        in the N addition treatments in the reduced-oxygen environment. The oxygen-by-N interaction
+        is F(1,32)=10.97, P=0.002. This is the condition-specific N-factor response; no individual
+        pairwise P value or corresponding biomass decline under ambient oxygen is asserted.
+  - edge_id: mangrove_biome_soil_n_decreases_shannon
+    subject: mangrove_biome_soil_craig_n_addition
+    predicate: decreases
+    object: mangrove_biome_soil_craig_shannon
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2020.108076
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Methods 2.5-2.6, Results 3.3, Table 3 and Figure 5 show lower Shannon
+        diversity with N addition in both oxygen environments. The three-way ANOVA N main effect
+        is F(1,16)=90.55, P<0.001; the N interactions with oxygen and PK are not significant.
+        This is a diversity index of the sampled amplicon community, not an absolute cell count
+        or a measured ecosystem process.
+  - edge_id: mangrove_biome_soil_n_decreases_simpson
+    subject: mangrove_biome_soil_craig_n_addition
+    predicate: decreases
+    object: mangrove_biome_soil_craig_simpson
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2020.108076
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Methods 2.5-2.6, Results 3.3, Table 3 and Figure 5 show lower Simpson
+        diversity with N addition in both oxygen environments. The three-way ANOVA N main effect
+        is F(1,16)=45.26, P<0.001; the N interactions with oxygen and PK are not significant.
+        Sequence-based diversity does not establish absolute bacterial abundance or causal mediation
+        of biomass changes.
+curation_history:
+- timestamp: '2026-12-10T18:28:31Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  llm_assisted: true
+  changes: Add the inspected Craig 2021 randomized nutrient experiment with three separate day-15
+    responses. Preserve reduced-oxygen scope for microbial biomass and the distinct five-jar
+    versus three-jar assay replication. Do not infer biochemical or taxon mediation.
