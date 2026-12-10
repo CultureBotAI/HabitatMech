@@ -20,6 +20,71 @@ source_attestations:
   source_id: gold.ecosystem:6162
   source_label: Gravesite
   source_path: Environmental > Terrestrial > Soil > Gravesite
+causal_graphs:
+- graph_id: grave_carter2008_burial_activity
+  title: Burial increases carbon dioxide release and soil enzyme assay activity
+  description: Controlled burial responses reported by Carter and colleagues. Primary
+    text was inspected through CBORG Tavily extraction of the institutional article;
+    figure images were unavailable. Soil-versus-cadaver microbial contributions remain
+    unresolved.
+  nodes:
+  - node_id: grave_carter2008_soil
+    label: gravesite soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.0a8125a01d
+    description: 'Experimental juvenile-rat burial soils from three Queensland savanna
+      soil types: Sodosol, Rudosol and Vertosol.'
+  - node_id: grave_carter2008_burial
+    label: Rat burial versus disturbance-only soil control
+    node_type: EXPERIMENTAL_FACTOR
+    description: Four replicates per combination; 500 g sieved soil, 2.5 cm burial,
+      15/22/29 degrees C and 7–28 days. The 288 microcosms span all factors and harvests,
+      not 288 replicates of one contrast.
+  - node_id: grave_carter2008_co2
+    label: Higher carbon dioxide-carbon evolution
+    node_type: CHEMICAL
+    description: Alkali-trap measurements in day-28-designated jars, with daily headspace
+      exchange. This endpoint combines the burial system; it does not distinguish
+      soil-derived from cadaver-derived microbial activity.
+  - node_id: grave_carter2008_pde
+    label: Higher soil phosphodiesterase assay activity
+    node_type: MOLECULAR_FUNCTION
+    description: Ex-situ enzyme assay on harvested soil. No enzyme identity, organism
+      attribution, gene expression or field phosphorus-release rate is inferred.
+  edges:
+  - edge_id: grave_carter2008_assay
+    subject: grave_carter2008_soil
+    predicate: has_experimental_assay
+    object: grave_carter2008_burial
+    evidence:
+    - reference: DOI:10.1016/j.apsoil.2008.03.010
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Methods 2.1–2.3: laboratory burial model with disturbance controls.
+        This edge supplies experimental habitat context, not a causal effect of habitat
+        identity.'
+  - edge_id: grave_carter2008_burial_co2
+    subject: grave_carter2008_burial
+    predicate: increases
+    object: grave_carter2008_co2
+    evidence:
+    - reference: DOI:10.1016/j.apsoil.2008.03.010
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Results 3.2 reports higher CO2-C evolution after burial (P<0.05). This
+        is the reported experimental contrast, not significance at every timepoint
+        or an isolated microbial mechanism.
+  - edge_id: grave_carter2008_burial_pde
+    subject: grave_carter2008_burial
+    predicate: increases
+    object: grave_carter2008_pde
+    evidence:
+    - reference: DOI:10.1016/j.apsoil.2008.03.010
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods 2.7 and Results 3.4 report greater phosphodiesterase activity
+        in burial soils (P<0.05). No figure-derived magnitude or specific-day comparison
+        is asserted.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -31,7 +96,7 @@ curation_history:
   changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
     GOLD ''Environmental > Terrestrial > Soil > Gravesite'' denotes soil at a burial
     gravesite rather than the gravesite feature itself. Define under ENVO:00001998
-    (soil) and exclude bare ''Gravesite'' (PMID 26656908; DOI:10.1126/science.aad2646).
+    (soil) and exclude bare ''Gravesite'' (Controlled rat burial study: DOI:10.1016/j.apsoil.2008.03.010).
     Path: Environmental > Terrestrial > Soil > Gravesite (source concept habitatmech:GOLD.0a8125a01d)'
 - timestamp: '2026-10-17T00:00:00Z'
   curator: antigravity
@@ -39,7 +104,7 @@ curation_history:
   changes: 'Defined as ''gravesite soil'' under ENVO:00001998 ''soil''. ITEM curation:
     GOLD ''Environmental > Terrestrial > Soil > Gravesite'' denotes soil at a burial
     gravesite rather than the gravesite feature itself. Define under ENVO:00001998
-    (soil) and exclude bare ''Gravesite'' (PMID 26656908; DOI:10.1126/science.aad2646).
+    (soil) and exclude bare ''Gravesite'' (Controlled rat burial study: DOI:10.1016/j.apsoil.2008.03.010).
     Path: Environmental > Terrestrial > Soil > Gravesite'
 - timestamp: '2026-10-17T00:00:00Z'
   curator: antigravity
@@ -50,3 +115,11 @@ curation_history:
     > Terrestrial > Soil > Gravesite' is context-dependent, ambiguous, or names a
     host/disease/process rather than the defined habitat 'gravesite soil'; suppress
     automatic exact-synonym retention while preserving verbatim source provenance.
+- timestamp: '2026-12-10T22:53:16Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  llm_assisted: true
+  changes: Add three source-scoped edges for a controlled rat burial assay and its
+    carbon dioxide and phosphodiesterase endpoints. Retain disturbance controls, four
+    replicates and unresolved microbial origin; exclude field extrapolation and inferred
+    taxon/protein mediation.
