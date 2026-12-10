@@ -266,9 +266,9 @@ def test_record_pages_render_curated_causal_graphs(repo_root):
             "DOI:10.1146/annurev-ecolsys-110617-062614",
         ),
         "peat-soil-envo-00005774.html": (
-            "Peat soil acidic methane cycling",
-            "methane_oxidation_feeds_sphagnum_photosynthesis",
-            "PMID:16121180",
+            "Acidic peat methanogenesis: scoped observations and laboratory responses",
+            "acetate_decreases_peat_methane_production",
+            "PMID:12513979",
         ),
         "agricultural-soil-envo-00002259.html": (
             "Agricultural nitrogen nitrification loss",
@@ -311,9 +311,9 @@ def test_record_pages_render_curated_causal_graphs(repo_root):
             "PMID:31388058",
         ),
         "grassland-soil-envo-00005750.html": (
-            "Grassland soil root drought carbon pulses",
-            "drought_followed_by_rewetting",
-            "PMID:35762785",
+            "Drought alters extractable carbon and microbial tracer uptake in grassland mesocosms",
+            "controlled_grassland_drought_increases_eoc_concentration",
+            "PMID:30464767",
         ),
         "groundwater-envo-01001004.html": (
             "Groundwater subsurface fermentation and redox handoffs",

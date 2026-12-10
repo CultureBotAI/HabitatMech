@@ -1,0 +1,71 @@
+identifier: habitatmech:GOLD.bcbbbfaedc
+causal_graphs:
+- graph_id: wetland_peat_temperature_oxygen_carbon_release
+  title: Temperature and anaerobic conditions alter carbon release from peat
+  description: Thirty-day laboratory incubations of peat cores from four boreal and
+    two tundra peatland sites in Alaska, including active-layer and permafrost depths.
+    All samples were thawed at 4 degrees C for 48 h before treatment equilibration.
+    These are potential gas-production responses of peat, not whole-wetland greenhouse-gas
+    budgets or a quantified future climate feedback.
+  nodes:
+  - node_id: higher_aerobic_incubation_temperature
+    label: higher incubation temperature under aerobic conditions
+    node_type: EXPERIMENTAL_FACTOR
+    description: The experiment compared -5, -0.5, 4 and 20 degrees C.
+  - node_id: cumulative_peat_carbon_dioxide
+    label: cumulative peat carbon dioxide production over 30 days
+    node_type: COMMUNITY_PROCESS
+  - node_id: wetter_anaerobic_treatment_20c
+    label: wetter anaerobic treatment at 20 degrees C
+    node_type: EXPERIMENTAL_FACTOR
+    description: Helium-flushed incubations compared with air-flushed aerobic peat
+      at the same temperature.
+  - node_id: net_peat_methane
+    label: net peat methane production over 30 days
+    node_type: COMMUNITY_PROCESS
+  edges:
+  - edge_id: higher_temperature_increases_aerobic_carbon_dioxide
+    subject: higher_aerobic_incubation_temperature
+    predicate: increases
+    object: cumulative_peat_carbon_dioxide
+    evidence:
+    - reference: DOI:10.1111/gcb.12572
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Treat et al. 2014, Results and Fig. 1a, inspected in the licensed full
+        text and rendered PDF. Cumulative aerobic CO2 production increased with incubation
+        temperature across the tested range. Active-layer and permafrost samples did
+        not differ significantly in the temperature-response relationship.
+  - edge_id: anaerobic_treatment_decreases_carbon_dioxide_at_20c
+    subject: wetter_anaerobic_treatment_20c
+    predicate: decreases
+    object: cumulative_peat_carbon_dioxide
+    evidence:
+    - reference: DOI:10.1111/gcb.12572
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Results, p. 2679 and Fig. 2. At 20 degrees C, anaerobic CO2 production
+        was approximately half that in aerobic peat. This treatment combined anaerobic
+        status with wetter conditions; it does not isolate oxygen from moisture or
+        establish the same effect below freezing.
+  - edge_id: anaerobic_treatment_increases_methane_at_20c
+    subject: wetter_anaerobic_treatment_20c
+    predicate: increases
+    object: net_peat_methane
+    evidence:
+    - reference: DOI:10.1111/gcb.12572
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Results and Fig. 2. Net methane production at 20 degrees C was more than
+        twice as high in anaerobic as aerobic peat. Methane remained a small part
+        of total carbon release; an increase in methane does not imply that total
+        gas-carbon release or warming potential increased in this comparison.
+curation_history:
+- timestamp: '2026-12-10T11:13:45Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Added three experimentally supported temperature and wet anaerobic treatment
+    effects from Treat et al. 2014. Preserved the incubation, peat and temperature
+    scope; did not turn nonsignificant inoculum differences or substrate correlations
+    into causal edges.
+  llm_assisted: true

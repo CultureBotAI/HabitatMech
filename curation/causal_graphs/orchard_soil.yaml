@@ -1,0 +1,128 @@
+identifier: ENVO:00005772
+causal_graphs:
+- graph_id: acidic_orchard_soil_dcd_nitrification_example
+  title: Dicyandiamide responses in acidic tea-orchard soil microcosms
+  description: A Hangzhou tea-orchard soil incubation connects an imposed nitrification
+    inhibitor treatment to measured mineral-nitrogen pools, thaumarchaeal amoA gene
+    abundance and DNA isotope labeling. The responses are parallel treatment effects;
+    no chain from gene copy number to enzyme activity, field nitrogen loss, crop yield
+    or universal archaeal dominance is asserted.
+  nodes:
+  - node_id: orchard_soil
+    label: orchard soil
+    node_type: HABITAT
+    grounding: ENVO:00005772
+  - node_id: hangzhou_soil_dcd_treatment
+    label: dicyandiamide treatment of Hangzhou soil microcosms
+    node_type: EXPERIMENTAL_FACTOR
+    description: Zhang et al. 2012 studied Hangzhou soil from a 50-year-old tea orchard
+      (the source authors' habitat description), sampled at 0-20 cm as a composite
+      of nine cores and sieved to 2 mm. Water pH was 4.20. DNA-SIP incubations contained
+      10 g fresh soil in 120 ml bottles, 5% 12CO2 or 13CO2, with or without 50 mg
+      dicyandiamide per kg soil. Bottles were incubated at 28 C in darkness, aerated
+      every two days with headspace CO2 restored, and destructively sampled in triplicate
+      at 0, 15 and 30 days. This is a specific acidic tea-orchard-soil example, not
+      all orchard soils.
+  - node_id: hangzhou_nitrate_accumulation
+    label: extractable soil nitrate accumulation
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Nitrate measured in a KCl extract during the DNA-SIP incubation,
+      not field leaching or gross nitrification.
+  - node_id: hangzhou_ammonium_accumulation
+    label: extractable soil ammonium accumulation
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Ammonium measured in a KCl extract; accumulation does not identify
+      the gross organic-nitrogen mineralization rate.
+  - node_id: hangzhou_archaeal_amoa_copy_abundance
+    label: soil thaumarchaeal amoA gene-copy abundance
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: qPCR copy number in extracted soil DNA. This is neither transcript
+      expression nor measured ammonia-monooxygenase protein activity.
+  - node_id: hangzhou_archaeal_amoa_heavy_dna_fraction
+    label: thaumarchaeal amoA signal in 13C-enriched DNA fractions
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Relative qPCR signal along the CsCl DNA-density gradient after 13CO2
+      labeling, compared with 12CO2 controls. No particular active protein accession
+      is resolved.
+  edges:
+  - edge_id: orchard_soil_has_hangzhou_dcd_example
+    subject: orchard_soil
+    predicate: has_studied_perturbation
+    object: hangzhou_soil_dcd_treatment
+    evidence:
+    - reference: PMID:22134644
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Zhang et al. 2012 studied Hangzhou soil from a 50-year-old tea orchard
+        (the source authors' habitat description), sampled at 0-20 cm as a composite
+        of nine cores and sieved to 2 mm. Water pH was 4.20. DNA-SIP incubations contained
+        10 g fresh soil in 120 ml bottles, 5% 12CO2 or 13CO2, with or without 50 mg
+        dicyandiamide per kg soil. Bottles were incubated at 28 C in darkness, aerated
+        every two days with headspace CO2 restored, and destructively sampled in triplicate
+        at 0, 15 and 30 days. This is a specific acidic tea-orchard-soil example,
+        not all orchard soils.
+  - edge_id: hangzhou_dcd_decreases_nitrate_accumulation
+    subject: hangzhou_soil_dcd_treatment
+    predicate: decreases
+    object: hangzhou_nitrate_accumulation
+    evidence:
+    - reference: PMID:22134644
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Zhang et al. 2012, DNA-SIP Results and Fig. 5A visually inspected: nitrate
+        in untreated HZ soil increased from 31.3 to approximately 45-46 micrograms
+        NO3-N per gram soil by day 30, whereas the matched DCD treatments showed no
+        apparent accumulation. Results are for this incubation; the broader five-soil
+        experiment included only partial inhibition in TY soil.'
+  - edge_id: hangzhou_dcd_increases_ammonium_accumulation
+    subject: hangzhou_soil_dcd_treatment
+    predicate: increases
+    object: hangzhou_ammonium_accumulation
+    evidence:
+    - reference: PMID:22134644
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Zhang et al. 2012, DNA-SIP Results and Fig. 5B visually inspected: DCD
+        treatments accumulated ammonium during incubation while matched untreated
+        soil remained near its initial pool. The observation is compatible with reduced
+        ammonium consumption; it does not isolate a stimulation of mineralization.'
+  - edge_id: hangzhou_dcd_decreases_archaeal_amoa_copy_abundance
+    subject: hangzhou_soil_dcd_treatment
+    predicate: decreases
+    object: hangzhou_archaeal_amoa_copy_abundance
+    evidence:
+    - reference: PMID:22134644
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Zhang et al. 2012, DNA-SIP Results and Fig. 5C visually inspected: thaumarchaeal
+        amoA copy abundance fell substantially in DCD-treated microcosms over 30 days,
+        while untreated labeled and unlabeled controls maintained high abundance.
+        This measures a DNA gene-copy pool, not enzyme inhibition directly. Bacterial
+        amoA declined in all treatments and is not assigned a DCD-specific response.'
+  - edge_id: hangzhou_dcd_decreases_archaeal_13c_dna_signal
+    subject: hangzhou_soil_dcd_treatment
+    predicate: decreases
+    object: hangzhou_archaeal_amoa_heavy_dna_fraction
+    evidence:
+    - reference: PMID:22134644
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Zhang et al. 2012, DNA-SIP Results and Fig. 6 visually inspected: 13CO2
+        incubation shifted thaumarchaeal amoA signal toward heavier DNA fractions
+        relative to the 12CO2 control. DCD reduced that heavy-fraction signal at day
+        15 and it was nearly absent at day 30. Triplicate fractionation profiles have
+        standard-error bars. This supports inhibitor-sensitive carbon incorporation
+        in the assayed population; it does not identify the molecular binding target
+        of DCD.'
+curation_history:
+- timestamp: '2026-12-10T11:13:45Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  llm_assisted: true
+  changes: Added a primary-evidence graph restricted to the Hangzhou acidic tea-orchard
+    soil microcosms of Zhang et al. 2012 (PMID:22134644). Inspected complete methods
+    and relevant results, Table 1, and original figures 5-6. Separated the imposed
+    DCD treatment from four measured pool/tracer responses. qPCR gene abundance is
+    an environmental measurement, not expression or enzyme activity. Preserved the
+    native orchard-soil identity, source attestation and SEEDED mapping status; no
+    definition or grounding change and no organism-specific protein claim.

@@ -1,8 +1,7 @@
 identifier: habitatmech:GOLD.8fb6349ffa
 label: deglaciated soil
 definition: A soil recently exposed by glacier retreat that is undergoing primary
-  pedogenesis and microbial succession from pioneer lithotrophs and diazotrophs to
-  vegetated soil communities.
+  pedogenesis.
 definition_source: HabitatMech
 habitat_category: TERRESTRIAL
 grounding_status: UNGROUNDED
@@ -11,35 +10,105 @@ synonyms:
 - synonym_text: glacier retreat soil
   synonym_type: EXACT_SYNONYM
   source: HabitatMech curation
-- synonym_text: post-glacial soil
-  synonym_type: EXACT_SYNONYM
-  source: HabitatMech curation
 parent_habitats:
 - ENVO:00001998
-- habitatmech:GOLD.72c624d166
 source_attestations:
 - source: GOLD
   source_id: gold.ecosystem:8390
   source_label: Deglaciated soil
   source_path: Environmental > Terrestrial > Soil > Glacier > Deglaciated soil
+causal_graphs:
+- graph_id: deglaciated_soil_amino_acid_carbon_assimilation
+  title: Amino acid carbon assimilation in pioneer deglaciated soil
+  description: Stable-isotope probing of newly exposed surface material at site A
+    in the Midtre Lovenbreen forefield, Svalbard. Two grams of wet surface soil or
+    rock flour received 80 micrograms/g of a 17-amino-acid mixture and were incubated
+    as aerobic slurries at 4 degrees C in darkness for seven days. The amino-acid
+    carbon label was detected in fungal and bacterial DNA, including incubations with
+    added kaolinite or montmorillonite. These are potential carbon-incorporation activities,
+    not measured field carbon-storage rates. Low DNA yield limited replication; the
+    graph does not assert a clay-induced reduction, taxon-specific storage, or direct
+    uptake without intermediate microbial metabolism.
+  nodes:
+  - node_id: amino_acid_carbon
+    label: carbon supplied in the labeled amino acid mixture
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: fungal_carbon_incorporation
+    label: amino-acid-derived carbon incorporation into fungal DNA
+    node_type: COMMUNITY_PROCESS
+    description: Assessed through 13C excess atomic fraction in fungal 18S rRNA genes.
+  - node_id: bacterial_carbon_incorporation
+    label: amino-acid-derived carbon incorporation into bacterial DNA
+    node_type: COMMUNITY_PROCESS
+    description: Assessed through 13C excess atomic fraction in bacterial 16S rRNA
+      genes.
+  edges:
+  - edge_id: amino_acids_supply_fungal_carbon
+    subject: amino_acid_carbon
+    predicate: supplies_carbon_for
+    object: fungal_carbon_incorporation
+    evidence:
+    - reference: DOI:10.1073/pnas.2402689121
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Trejos-Espeleta et al. 2024, Results and Fig. 4. Fungal 18S rRNA genes
+        incorporated the amino-acid 13C label in the site-A incubations at seven days,
+        including the clay treatments. This traces a carbon flow; it does not assert
+        a biomass increase over unamended field soil.
+  - edge_id: amino_acids_supply_bacterial_carbon
+    subject: amino_acid_carbon
+    predicate: supplies_carbon_for
+    object: bacterial_carbon_incorporation
+    evidence:
+    - reference: DOI:10.1073/pnas.2402689121
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Results and Fig. 4. Bacterial 16S rRNA genes incorporated amino-acid-derived
+        13C at site A, including incubations with added clay minerals. The isotope
+        identifies the carbon source; it does not resolve a particular transporter,
+        enzyme or strain.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: UNGROUNDED.'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: codex-gpt-6
   action: CONFIRM_UNGROUNDED
-  changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
-    GOLD ''Environmental > Terrestrial > Soil > Glacier > Deglaciated soil'' denotes
-    nascent soil exposed following glacier retreat. Define under ENVO:00001998 (soil)
-    (PMID 22851598; DOI:10.1038/ismej.2012.88). Path: Environmental > Terrestrial
-    > Soil > Glacier > Deglaciated soil (source concept habitatmech:GOLD.8fb6349ffa)'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
+  changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. Retained the
+    minted soil identity for GOLD ''Environmental > Terrestrial > Soil > Glacier >
+    Deglaciated soil'', with soil (ENVO:00001998) as the genus. Replaced the unrelated
+    inherited citation with Trejos-Espeleta et al. 2024 (DOI:10.1073/pnas.2402689121;
+    PMID:38954550), whose full methods/results describe recently exposed forefield
+    surface soil. The definition does not prescribe one universal microbial succession;
+    removed the broader exact synonym ''post-glacial soil''. This is a scoped source/definition
+    correction, not a new exhaustive ontology search. (source concept habitatmech:GOLD.8fb6349ffa)'
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: codex-gpt-6
   action: DEFINED
-  changes: 'Defined as ''deglaciated soil'' under ENVO:00001998 ''soil''. ITEM curation:
-    GOLD ''Environmental > Terrestrial > Soil > Glacier > Deglaciated soil'' denotes
-    nascent soil exposed following glacier retreat. Define under ENVO:00001998 (soil)
-    (PMID 22851598; DOI:10.1038/ismej.2012.88). Path: Environmental > Terrestrial
-    > Soil > Glacier > Deglaciated soil'
+  changes: Defined as 'deglaciated soil' under ENVO:00001998 'soil'. Retained the
+    minted soil identity for GOLD 'Environmental > Terrestrial > Soil > Glacier >
+    Deglaciated soil', with soil (ENVO:00001998) as the genus. Replaced the unrelated
+    inherited citation with Trejos-Espeleta et al. 2024 (DOI:10.1073/pnas.2402689121;
+    PMID:38954550), whose full methods/results describe recently exposed forefield
+    surface soil. The definition does not prescribe one universal microbial succession;
+    removed the broader exact synonym 'post-glacial soil'. This is a scoped source/definition
+    correction, not a new exhaustive ontology search.
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: codex-gpt-6
+  action: SOURCE_PARENT_EXCLUDED
+  changes: 'Excluded GOLD source-path parent contribution habitatmech:GOLD.72c624d166
+    for habitatmech:GOLD.8fb6349ffa (Environmental > Terrestrial > Soil > Glacier
+    > Deglaciated soil). The GOLD Glacier contribution denotes a glacial setting,
+    not a strictly broader class of recently exposed soil. Deglaciated soil is soil
+    material, not a glacier. Preserve the independently curated soil genus; mechanism
+    evidence: DOI:10.1073/pnas.2402689121.'
+- timestamp: '2026-12-10T11:13:45Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Added two isotope-tracing carbon-flow edges from the inspected Trejos-Espeleta
+    et al. 2024 full text. Excluded the lower fungal labeling in clay treatments from
+    causal-effect assertions because site-A DNA fractionation lacked replication;
+    retained the potential-activity and carbon-source scope without claiming transport
+    mechanisms.
+  llm_assisted: true

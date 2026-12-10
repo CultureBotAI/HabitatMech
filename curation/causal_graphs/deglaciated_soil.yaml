@@ -1,0 +1,61 @@
+identifier: habitatmech:GOLD.8fb6349ffa
+causal_graphs:
+- graph_id: deglaciated_soil_amino_acid_carbon_assimilation
+  title: Amino acid carbon assimilation in pioneer deglaciated soil
+  description: Stable-isotope probing of newly exposed surface material at site A
+    in the Midtre Lovenbreen forefield, Svalbard. Two grams of wet surface soil or
+    rock flour received 80 micrograms/g of a 17-amino-acid mixture and were incubated
+    as aerobic slurries at 4 degrees C in darkness for seven days. The amino-acid
+    carbon label was detected in fungal and bacterial DNA, including incubations with
+    added kaolinite or montmorillonite. These are potential carbon-incorporation activities,
+    not measured field carbon-storage rates. Low DNA yield limited replication; the
+    graph does not assert a clay-induced reduction, taxon-specific storage, or direct
+    uptake without intermediate microbial metabolism.
+  nodes:
+  - node_id: amino_acid_carbon
+    label: carbon supplied in the labeled amino acid mixture
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: fungal_carbon_incorporation
+    label: amino-acid-derived carbon incorporation into fungal DNA
+    node_type: COMMUNITY_PROCESS
+    description: Assessed through 13C excess atomic fraction in fungal 18S rRNA genes.
+  - node_id: bacterial_carbon_incorporation
+    label: amino-acid-derived carbon incorporation into bacterial DNA
+    node_type: COMMUNITY_PROCESS
+    description: Assessed through 13C excess atomic fraction in bacterial 16S rRNA
+      genes.
+  edges:
+  - edge_id: amino_acids_supply_fungal_carbon
+    subject: amino_acid_carbon
+    predicate: supplies_carbon_for
+    object: fungal_carbon_incorporation
+    evidence:
+    - reference: DOI:10.1073/pnas.2402689121
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Trejos-Espeleta et al. 2024, Results and Fig. 4. Fungal 18S rRNA genes
+        incorporated the amino-acid 13C label in the site-A incubations at seven days,
+        including the clay treatments. This traces a carbon flow; it does not assert
+        a biomass increase over unamended field soil.
+  - edge_id: amino_acids_supply_bacterial_carbon
+    subject: amino_acid_carbon
+    predicate: supplies_carbon_for
+    object: bacterial_carbon_incorporation
+    evidence:
+    - reference: DOI:10.1073/pnas.2402689121
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Results and Fig. 4. Bacterial 16S rRNA genes incorporated amino-acid-derived
+        13C at site A, including incubations with added clay minerals. The isotope
+        identifies the carbon source; it does not resolve a particular transporter,
+        enzyme or strain.
+curation_history:
+- timestamp: '2026-12-10T11:13:45Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Added two isotope-tracing carbon-flow edges from the inspected Trejos-Espeleta
+    et al. 2024 full text. Excluded the lower fungal labeling in clay treatments from
+    causal-effect assertions because site-A DNA fractionation lacked replication;
+    retained the potential-activity and carbon-source scope without claiming transport
+    mechanisms.
+  llm_assisted: true

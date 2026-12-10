@@ -1,0 +1,71 @@
+identifier: habitatmech:GOLD.2233edb538
+causal_graphs:
+- graph_id: tropical_rainforest_soil_fertilization_response
+  title: Nutrient fertilization changes rainforest soil respiratory capacity
+  description: Field fertilization at Paracou, French Guiana, followed by laboratory
+    substrate-induced respiration (SIR) assays on 0-8 cm soil beneath litterbags.
+    The five-block experiment used annual additions of 130 kg N/ha as urea, 69 kg
+    P/ha as monopotassium phosphate and 1405 kg C/ha as cellulose. Litterbags were
+    exposed for 158 days. Air-dried soil received 1.5 mg glucose C/g dry soil at 80%
+    field capacity and was assayed at 25 degrees C for 6 h. SIR measures potential
+    microbial respiratory capacity, not in situ CO2 flux or carbon storage. Effects
+    are specific to this low-fertility rainforest.
+  nodes:
+  - node_id: nitrogen_fertilization
+    label: urea fertilization across factorial treatments
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: phosphorus_fertilization
+    label: phosphate fertilization across factorial treatments
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: soil_sir
+    label: glucose-induced soil microbial respiration
+    node_type: COMMUNITY_PROCESS
+  - node_id: carbon_phosphorus_fauna_excluded
+    label: cellulose plus phosphate beneath fauna-excluding litterbags
+    node_type: EXPERIMENTAL_FACTOR
+    description: Fine-mesh litterbags excluded macrofauna from the overlying litter.
+  edges:
+  - edge_id: nitrogen_reduces_soil_sir
+    subject: nitrogen_fertilization
+    predicate: decreases
+    object: soil_sir
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0049990
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Fanin et al. 2012, Results, Fig. 1 and Table 4. Field N addition reduced
+        subsequent laboratory soil SIR by 15% on average. This is the factorial comparison
+        of all N-containing versus all N-free treatments, not a claim that N alone
+        differed significantly from the untreated control.
+  - edge_id: phosphorus_increases_soil_sir
+    subject: phosphorus_fertilization
+    predicate: increases
+    object: soil_sir
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0049990
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Results, Fig. 1 and Table 4. Field P addition increased subsequent soil
+        SIR by 16% on average across factorial treatments. N and P interacted negatively;
+        this average is not an assertion of uniform effects for every combination.
+  - edge_id: carbon_phosphorus_increases_soil_sir_without_litter_fauna
+    subject: carbon_phosphorus_fauna_excluded
+    predicate: increases
+    object: soil_sir
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0049990
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Results, Fig. 2. Combined cellulose and phosphate addition raised soil
+        SIR by 46% relative to the untreated control beneath fine-mesh litterbags.
+        The same comparison was not significant when macrofauna could enter the overlying
+        litter. No litter respiration or litter decomposition edge is substituted
+        for this soil assay.
+curation_history:
+- timestamp: '2026-12-10T11:13:45Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Added three field-fertilization effects on laboratory soil respiratory
+    capacity from Fanin et al. 2012, preserving factorial comparisons, the litter-fauna
+    condition and the distinction from in situ carbon flux.
+  llm_assisted: true

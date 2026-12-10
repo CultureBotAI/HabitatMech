@@ -315,7 +315,14 @@ def test_cycle2_stage3_protein_examples_and_source_limited_notes_are_present():
         doc = yaml.safe_load((CAUSAL_GRAPHS_DIR / f"{slug}.yaml").read_text(encoding="utf-8"))
         hab_doc = yaml.safe_load(habitat_paths[slug].read_text(encoding="utf-8"))
         assert hab_doc["causal_graphs"] == doc["causal_graphs"]
-        nodes = {n["node_id"]: n for n in doc["causal_graphs"][0]["nodes"]}
+        graph = doc["causal_graphs"][0]
+        if slug == "peat_soil":
+            # Issue #2378: the independent B2T culture has its own scoped graph.
+            graph = next(
+                g for g in doc["causal_graphs"]
+                if g["graph_id"] == "peat_derived_methylocapsa_methane_use"
+            )
+        nodes = {n["node_id"]: n for n in graph["nodes"]}
         node = nodes[node_id]
         assert node["node_type"] == expected_type
         assert expected_substr in node.get("description", "")
@@ -350,9 +357,7 @@ def test_cycle3_stage2_ten_new_causal_graph_overlays_are_present_and_grounded():
             "ENVO:00005740",
             "paddy_field_soil_rhizosphere_methanogenesis_and_methane_oxidation",
             {
-                "PMID:14997675",
-                "PMID:38801181",
-                "PMID:41582156",
+                "DOI:10.1038/s41467-026-68640-9",
             },
             REPO_ROOT / "data" / "habitats" / "terrestrial" / "paddy_field_soil.yaml",
         ),
@@ -512,10 +517,12 @@ def test_cycle3_stage3_protein_examples_and_source_limited_notes_are_present():
             "COMMUNITY",
             "UniProtKB:Q93K59",
         ),
+        # The current paddy graph records directly measured greenhouse emissions;
+        # the former community-network causal claim was retired in issue #2377.
         "paddy_field_soil": (
-            "paddy_mcrA_methanogenic_archaeal_guild",
-            "COMMUNITY",
-            "environmental mcrA amplicon sequencing",
+            "cumulative_soil_methane_emission",
+            "COMMUNITY_PROCESS",
+            "Area under the methane-flux curve",
         ),
         "black_smoker": (
             "hyperthermophilic_archaeoglobus_sulfate_reducing_guild",
@@ -1100,8 +1107,6 @@ def test_cycle6_stage2_ten_new_causal_graph_overlays_are_present_and_grounded():
             {
                 "PMID:23739051",
                 "PMID:39673195",
-                "PMID:41900302",
-                "PMID:42460988",
             },
             REPO_ROOT / "data" / "habitats" / "terrestrial" / "soil_crust.yaml",
         ),
@@ -1109,9 +1114,8 @@ def test_cycle6_stage2_ten_new_causal_graph_overlays_are_present_and_grounded():
             "habitatmech:GOLD.fa0932d6fe",
             "glacier_forefield_chronosequence_nifh_cluster_i_iii_diazotrophy_and_asynchronous_cn_accumulation",
             {
-                "PMID:21326352",
                 "PMID:29901729",
-                "PMID:37245808",
+                "DOI:10.1007/s00248-008-9408-5",
             },
             REPO_ROOT / "data" / "habitats" / "terrestrial" / "glacier_forefield.yaml",
         ),
@@ -1193,7 +1197,12 @@ def test_cycle6_stage2_ten_new_causal_graph_overlays_are_present_and_grounded():
         assert hab_doc["identifier"] == expected_id
         assert hab_doc["causal_graphs"] == doc["causal_graphs"]
         graphs = doc["causal_graphs"]
-        assert len(graphs) == 1
+        assert len(graphs) == (2 if slug == "glacier_forefield" else 1)
+        if slug == "glacier_forefield":
+            assert graphs[1]["graph_id"] == "glacier_forefield_soil_stage_specific_nutrient_limitation"
+            assert {
+                ev["reference"] for edge in graphs[1]["edges"] for ev in edge["evidence"]
+            } == {"DOI:10.3402/polar.v26i1.6201"}
         graph = graphs[0]
         assert graph["graph_id"] == expected_graph_id
         nodes = {n["node_id"]: n for n in graph["nodes"]}
@@ -1208,6 +1217,17 @@ def test_cycle6_stage2_ten_new_causal_graph_overlays_are_present_and_grounded():
         assert doc["curation_history"][0]["action"] == "ADD_CAUSAL_GRAPH"
         for edge in graph["edges"]:
             for ev in edge.get("evidence", []):
+                if slug in {"glacier_forefield", "soil_crust"}:
+                    assert ev.get("notes")
+                    assert ev.get("supports") == "SUPPORT"
+                    expected_sources = (
+                        {"FIELD_STUDY", "LABORATORY"}
+                        if slug == "glacier_forefield"
+                        else {"MESOCOSM", "IN_VITRO"}
+                    )
+                    assert ev.get("evidence_source") in expected_sources
+                    assert not ev.get("snippet")
+                    continue
                 snippet = ev.get("snippet", "")
                 ref = ev["reference"]
                 assert ref.startswith("PMID:")
@@ -1313,14 +1333,14 @@ def test_cycle6_stage3_protein_examples_and_source_limited_notes_are_present():
 
     expected_documented_nodes = {
         "soil_crust": (
-            "microcoleus_uc_ah_urea_carboxylase_eps_synthesis_and_desiccation_repair_genes",
+            "pcc9802_urea_metabolism_transcripts",
             "GENE_OR_PROTEIN",
-            "UPI00020D1071",
+            "No protein instance is asserted.",
         ),
         "glacier_forefield": (
-            "proglacial_nifh_cluster_i_iii_nirs_and_chronosequence_c_s_fe_metabolic_genes",
+            "forefield_metagenomic_nif_sequences",
             "GENE_OR_PROTEIN",
-            "Source-limited for UniProtKB protein_examples: PMID:21326352",
+            "No protein instance is asserted.",
         ),
         "fungus_garden_fungus_gallery": (
             "leucoagaricus_cellulase_lac1lg_and_enterobacterial_gh_n2_fixation_biosynthetic_proteins",

@@ -315,253 +315,123 @@ characteristic_taxa:
   candidate_pool: 35
 causal_graphs:
 - graph_id: grassland_soil_root_drought_carbon_pulses
-  title: Grassland soil root drought carbon pulses
-  description: Grassland soils are structured by dense herbaceous root systems, moderate
-    organic inputs, and recurrent shifts in water availability. Root exudates and
-    root litter feed rhizosphere bacteria, arbuscular mycorrhizal fungi couple roots
-    to nutrient cycling, and drought followed by rewetting redistributes soluble carbon
-    and shifts the bacteria and fungi responsible for decomposition, nitrogen cycling,
-    and extracellular enzyme production.
+  title: Drought alters extractable carbon and microbial tracer uptake in grassland
+    mesocosms
+  description: A scoped example of experimentally imposed drought in constructed mountain-grassland
+    plant-soil mesocosms. Drought increased extractable soil carbon and plant-derived
+    tracer in that pool while reducing tracer incorporation into chloroform-extractable
+    microbial biomass carbon. These are parallel treatment responses. They do not
+    establish root exudation rate, selective growth of a named microbial taxon, nitrogen
+    mineralization or the fate of drought-accumulated carbon after rewetting. The
+    study changed plant photosynthesis and belowground conditions together; microbial
+    uptake responses are not interpreted as an isolated microbial physiological effect.
   nodes:
   - node_id: grassland_soil
     label: grassland soil
     node_type: HABITAT
     grounding: ENVO:00005750
-  - node_id: grassland_plant_cover
-    label: grassland plant cover
-    node_type: HABITAT
-  - node_id: dense_fine_roots
-    label: dense fine roots
-    node_type: HABITAT
-  - node_id: root_exudates
-    label: root exudates
-    node_type: CHEMICAL
-  - node_id: root_litter
-    label: root litter
-    node_type: CHEMICAL
-  - node_id: rhizosphere_bacteria
-    label: rhizosphere bacteria
-    node_type: COMMUNITY
-  - node_id: arbuscular_mycorrhizal_fungi
-    label: arbuscular mycorrhizal fungi
-    node_type: TAXON
-  - node_id: soil_organic_matter
-    label: soil organic matter
-    node_type: CHEMICAL
-  - node_id: extracellular_enzymes
-    label: extracellular enzymes
-    node_type: GENE_OR_PROTEIN
-    description: Multispecies soil community pool of secreted hydrolytic and oxidative
-      enzymes (such as beta-glucosidase, cellobiohydrolase, N-acetylglucosaminidase,
-      acid phosphatase, and polyphenol oxidase assayed at bulk soil level in DOI:10.1016/j.soilbio.2013.03.034)
-      without an organism-specific UniProtKB sequence assignment.
-  - node_id: polymer_decomposition
-    label: polymer decomposition
-    node_type: COMMUNITY_PROCESS
-  - node_id: nitrogen_cycling
-    label: nitrogen cycling
-    node_type: COMMUNITY_PROCESS
+    description: Soil associated with grassland; the represented experiment used constructed
+      mesocosms with meadow subsoil and transplanted grassland plants.
   - node_id: intermittent_drought
-    label: intermittent drought
-    node_type: ENVIRONMENTAL_FACTOR
-  - node_id: rewetting_pulse
-    label: rewetting pulse
-    node_type: ENVIRONMENTAL_FACTOR
+    label: four-week drought treatment in planted grassland mesocosms
+    node_type: EXPERIMENTAL_FACTOR
+    description: Karlowsky et al. 2018 constructed mesocosms at a hay meadow near
+      Neustift in the Austrian Stubai Valley. Pots contained sieved subsoil collected
+      below 10 cm at that site and six transplanted grass/forb/legume species. In
+      June-July 2015, rainout shelters covered the experiment; controls were watered
+      to soil water contents above 19%, whereas drought mesocosms received no water.
+      At the first labeling, after four weeks of treatment, drought soil water content
+      was approximately 6% at 5 cm and 10% at 15 cm. Six paired control/drought mesocosms
+      received 75-minute canopy 13CO2 pulses; 0-7 cm soil was sampled 15 minutes,
+      24, 72 and 120 hours later. These constructed plant-soil systems are a grassland-soil
+      example, not intact undisturbed topsoil or a microbial-only exposure.
   - node_id: soluble_carbon_pulse
-    label: soluble carbon pulse
-    node_type: CHEMICAL
-  - node_id: drought_resistant_microbes
-    label: drought-resistant microbes
-    node_type: COMMUNITY
+    label: extractable soil organic carbon concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Carbon extracted with aqueous 0.5 M K2SO4, normalized to soil dry
+      mass. This operational carbon pool is not a direct root-exudation rate or a
+      chemically identified exudate.
+  - node_id: grassland_eoc_plant_carbon_tracer
+    label: plant-derived 13C incorporated into extractable soil carbon
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Tracer recovered in the soil EOC fraction after canopy pulse labeling,
+      expressed per soil surface area for the 0-7 cm sampled layer.
+  - node_id: grassland_mbc_plant_carbon_tracer
+    label: plant-derived 13C incorporated into microbial biomass carbon
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Tracer in chloroform-fumigation-extractable microbial biomass carbon,
+      calculated by isotopic mass balance and a 0.45 extraction factor. This is not
+      microbial cell abundance, total biomass loss or a direct ecosystem respiration
+      flux.
   edges:
-  - edge_id: grassland_soil_determined_by_plant_cover
+  - edge_id: grassland_soil_has_controlled_drought_example
     subject: grassland_soil
-    predicate: determined by
-    object: grassland_plant_cover
-    description: Grassland vegetation defines the soil context and supplies the belowground
-      plant inputs that feed grassland soil microorganisms.
-    evidence:
-    - reference: DOI:10.1007/s10705-009-9314-3
-      snippet: Does grassland vegetation drive soil microbial diversity?
-      notes: Millard and Singh reviewed links between grassland vegetation, root carbon
-        release, and soil microbial diversity.
-  - edge_id: plant_cover_extends_roots
-    subject: grassland_plant_cover
-    predicate: extends
-    object: dense_fine_roots
-    description: Herbaceous grassland plants form dense fine-root systems that create
-      a large rhizosphere interface in soil.
-    evidence:
-    - reference: DOI:10.1007/s10705-009-9314-3
-      snippet: grassland vegetation
-      notes: The grassland vegetation review discusses roots as the main route by
-        which plants affect nearby soil microbial activity.
-  - edge_id: fine_roots_release_exudates
-    subject: dense_fine_roots
-    predicate: releases
-    object: root_exudates
-    description: Living grassland roots release soluble carbon compounds into surrounding
-      soil.
-    evidence:
-    - reference: PMID:30464767
-      snippet: root exudates
-      notes: Karlowsky and colleagues traced recently assimilated carbon into water-extractable
-        organic carbon and microbial biomarkers in mountain grassland soils.
-  - edge_id: exudates_select_rhizosphere_bacteria
-    subject: root_exudates
-    predicate: selects for
-    object: rhizosphere_bacteria
-    description: Root-derived carbon favors bacteria that can exploit fresh rhizodeposits
-      near grassland roots.
-    evidence:
-    - reference: PMID:30464767
-      snippet: Post-drought Recovery of Microbes
-      notes: The mountain-grassland pulse-labeling study linked root exudates to bacterial
-        and fungal microbial recovery after drought.
-  - edge_id: fine_roots_feed_am_fungi
-    subject: dense_fine_roots
-    predicate: feeds
-    object: arbuscular_mycorrhizal_fungi
-    description: Grassland roots support arbuscular mycorrhizal fungi that exchange
-      fungal-acquired nutrients for plant carbon.
-    evidence:
-    - reference: DOI:10.1111/1365-2745.13521
-      snippet: Symbiotic soil fungi
-      notes: Jia and colleagues used experimental grassland microcosms to test how
-        arbuscular mycorrhizal fungi affect drought and nitrogen responses.
-  - edge_id: am_fungi_support_nitrogen_cycling
-    subject: arbuscular_mycorrhizal_fungi
-    predicate: contributes to
-    object: nitrogen_cycling
-    description: Arbuscular mycorrhizal fungi couple the plant community to soil nitrogen
-      cycling and nitrogen-retention responses.
-    evidence:
-    - reference: DOI:10.1111/1365-2745.13521
-      snippet: drought and nitrogen deposition
-      notes: Jia and colleagues found that arbuscular mycorrhizal fungi influenced
-        nitrogen cycling and nitrogen losses in experimental grassland communities.
-  - edge_id: roots_contribute_litter
-    subject: dense_fine_roots
-    predicate: produces
-    object: root_litter
-    description: Turnover of fine grassland roots adds belowground litter to the soil
-      organic matter pool.
-    evidence:
-    - reference: DOI:10.1007/s10705-009-9314-3
-      snippet: grassland vegetation
-      notes: Millard and Singh reviewed root inputs as plant controls on microbial
-        activity and composition in grassland soils.
-  - edge_id: root_litter_feeds_organic_matter
-    subject: root_litter
-    predicate: produces
-    object: soil_organic_matter
-    description: Dead root material supplies organic polymers that are retained and
-      decomposed in grassland soil.
-    evidence:
-    - reference: DOI:10.1007/s10705-009-9314-3
-      snippet: soil microbial diversity
-      notes: The grassland review discusses plant inputs and litter quality as controls
-        on the belowground microbial community.
-  - edge_id: organic_matter_selects_enzyme_producers
-    subject: soil_organic_matter
-    predicate: selects for
-    object: extracellular_enzymes
-    description: Organic polymers select for microorganisms able to invest in extracellular
-      enzymes that hydrolyze plant residues.
-    evidence:
-    - reference: DOI:10.1016/j.soilbio.2013.03.034
-      snippet: Microbial enzymatic responses
-      notes: Alster and colleagues measured grassland soil enzyme activities as microbial
-        responses to drought and nitrogen addition.
-  - edge_id: extracellular_enzymes_drive_decomposition
-    subject: extracellular_enzymes
-    predicate: drives
-    object: polymer_decomposition
-    description: Extracellular enzymes depolymerize root and soil organic matter into
-      substrates that can be assimilated by soil microbes.
-    evidence:
-    - reference: DOI:10.1016/j.soilbio.2013.03.034
-      snippet: southern California grassland
-      notes: The grassland enzyme study profiled hydrolytic and oxidative extracellular
-        enzyme responses to changing water and nitrogen supply.
-  - edge_id: decomposition_releases_nitrogen
-    subject: polymer_decomposition
-    predicate: drives
-    object: nitrogen_cycling
-    description: Decomposition releases organic nitrogen into microbial and inorganic
-      nitrogen pools.
-    evidence:
-    - reference: PMID:35762785
-      snippet: changes in the soil nitrogen cycling
-      notes: Wang and colleagues linked drying-rewetting effects in soil communities
-        to changes with potential consequences for nitrogen cycling.
-  - edge_id: drought_reduces_soil_water
-    subject: grassland_soil
-    predicate: varies by
+    predicate: has_studied_perturbation
     object: intermittent_drought
-    description: Grassland soils can experience water limitation that constrains microbial
-      activity and concentrates soluble root-derived compounds.
     evidence:
     - reference: PMID:30464767
-      snippet: Drought-Induced Accumulation
-      notes: The mountain-grassland study showed accumulation of root exudates during
-        drought.
-  - edge_id: drought_selects_resistant_microbes
+      supports: SUPPORT
+      evidence_source: MESOCOSM
+      notes: Karlowsky et al. 2018 constructed mesocosms at a hay meadow near Neustift
+        in the Austrian Stubai Valley. Pots contained sieved subsoil collected below
+        10 cm at that site and six transplanted grass/forb/legume species. In June-July
+        2015, rainout shelters covered the experiment; controls were watered to soil
+        water contents above 19%, whereas drought mesocosms received no water. At
+        the first labeling, after four weeks of treatment, drought soil water content
+        was approximately 6% at 5 cm and 10% at 15 cm. Six paired control/drought
+        mesocosms received 75-minute canopy 13CO2 pulses; 0-7 cm soil was sampled
+        15 minutes, 24, 72 and 120 hours later. These constructed plant-soil systems
+        are a grassland-soil example, not intact undisturbed topsoil or a microbial-only
+        exposure. This edge records experimental context rather than the habitat causing
+        an imposed drought.
+  - edge_id: controlled_grassland_drought_increases_eoc_concentration
     subject: intermittent_drought
-    predicate: selects for
-    object: drought_resistant_microbes
-    description: Low water availability favors grassland soil microorganisms that
-      tolerate matric stress and substrate diffusion limits.
-    evidence:
-    - reference: PMID:35762785
-      snippet: Drying-Rewetting Cycle
-      notes: Wang and colleagues experimentally compared chronic precipitation reduction
-        with a drying-rewetting cycle and measured shifts in grassland soil bacteria
-        and fungi.
-  - edge_id: drought_accumulates_soluble_carbon
-    subject: intermittent_drought
-    predicate: produces
+    predicate: increases
     object: soluble_carbon_pulse
-    description: Drought allows root-derived soluble carbon to accumulate in soil
-      before rapid use after water returns.
     evidence:
     - reference: PMID:30464767
-      snippet: root exudates supports post-drought recovery
-      notes: Karlowsky and colleagues found drought accumulation of root exudates
-        that supported microbial recovery after rewetting.
-  - edge_id: drought_followed_by_rewetting
+      supports: SUPPORT
+      evidence_source: MESOCOSM
+      notes: 'Karlowsky et al. 2018, Methods, peak-drought Results and Table 3 (PDF
+        p. 9, visually inspected): extractable organic carbon was 34 +/- 4 in controls
+        and 102 +/- 8 micrograms C per gram dry soil under drought (mean +/- SE, six
+        mesocosms per treatment, permutational ANOVA P < 0.001). Each mesocosm value
+        averaged the four post-labeling sampling times. Total microbial biomass carbon
+        did not differ significantly (402 +/- 33 versus 429 +/- 20). The contrast
+        does not isolate increased exudation from altered consumption or other pool
+        processes.'
+  - edge_id: controlled_grassland_drought_increases_eoc_tracer
     subject: intermittent_drought
-    predicate: followed by
-    object: rewetting_pulse
-    description: Return of precipitation after grassland soil drought produces a rapid
-      rewetting pulse for the surviving microbial community.
-    evidence:
-    - reference: PMID:35762785
-      snippet: drying-rewetting cycle
-      notes: Wang and colleagues imposed drought followed by rewetting to measure
-        pulse responses of grassland soil microbial communities.
-  - edge_id: rewetting_releases_carbon_pulse
-    subject: rewetting_pulse
-    predicate: mobilizes
-    object: soluble_carbon_pulse
-    description: Rewetting reconnects soil water films and mobilizes accumulated soluble
-      substrates to surviving microbial cells.
+    predicate: increases
+    object: grassland_eoc_plant_carbon_tracer
     evidence:
     - reference: PMID:30464767
-      snippet: post-drought recovery
-      notes: Pulse-labeling in mountain grassland showed post-drought microbial recovery
-        supported by carbon accumulated during drought.
-  - edge_id: rewetting_shifts_nitrogen_cycling
-    subject: rewetting_pulse
-    predicate: alters
-    object: nitrogen_cycling
-    description: A drying-rewetting pulse changes the abundance and activity of microbial
-      nitrogen-cycling guilds in grassland soil.
+      supports: SUPPORT
+      evidence_source: MESOCOSM
+      notes: 'Karlowsky et al. 2018, peak-drought Results and Fig. 2A (PDF p. 10,
+        visually inspected): plant-derived 13C incorporated into EOC increased more
+        strongly after the 75-minute canopy labeling in drought than control mesocosms
+        (six per treatment; drought effect P < 0.001 in the time-course mixed model).
+        Samples were collected 15 minutes and 24, 72 and 120 hours after labeling.
+        This is tracer accumulation in an extracted pool, not proof that its subsequent
+        disappearance after rewetting reflects microbial consumption.'
+  - edge_id: controlled_grassland_drought_decreases_mbc_tracer
+    subject: intermittent_drought
+    predicate: decreases
+    object: grassland_mbc_plant_carbon_tracer
     evidence:
-    - reference: PMID:35762785
-      snippet: Drying-Rewetting Cycle
-      notes: Wang and colleagues found that a drying-rewetting cycle shifted grassland
-        soil microbial communities more strongly than reduced precipitation alone.
+    - reference: PMID:30464767
+      supports: SUPPORT
+      evidence_source: MESOCOSM
+      notes: 'Karlowsky et al. 2018, Methods, peak-drought Results and Fig. 2B (PDF
+        p. 10, visually inspected): drought reduced the 13C incorporated into fumigation-extractable
+        microbial biomass carbon across the sampling series (drought P < 0.001; drought-by-time
+        P < 0.05, six mesocosms per treatment). The result concerns plant-derived
+        tracer incorporation under a treatment that also reduced canopy assimilation.
+        It does not demonstrate a decrease in total microbial biomass, a uniform microbial
+        growth response or a particular taxon''s uptake. Absolute tracer values are
+        not compared to the separate recovery cohort, which received a shorter 30-minute
+        labeling pulse.'
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -588,3 +458,27 @@ curation_history:
   changes: Documented bulk soil community-enzyme pool scope and source-level absence
     of an organism-specific UniProtKB sequence on extracellular_enzymes.
   llm_assisted: true
+- timestamp: '2026-12-10T11:13:45Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  llm_assisted: true
+  changes: 'Preserved the graph identifier and three semantically continuous nodes
+    while narrowing the graph to a verified grassland mesocosm drought experiment.
+    The drought node is now EXPERIMENTAL_FACTOR, and the operational carbon pool is
+    ENVIRONMENTAL_PARAMETER. Retired edges grassland_soil_determined_by_plant_cover,
+    plant_cover_extends_roots, fine_roots_release_exudates, exudates_select_rhizosphere_bacteria,
+    fine_roots_feed_am_fungi, am_fungi_support_nitrogen_cycling, roots_contribute_litter,
+    root_litter_feeds_organic_matter, organic_matter_selects_enzyme_producers, extracellular_enzymes_drive_decomposition,
+    decomposition_releases_nitrogen, drought_reduces_soil_water, drought_selects_resistant_microbes,
+    drought_accumulates_soluble_carbon, drought_followed_by_rewetting, rewetting_releases_carbon_pulse,
+    rewetting_shifts_nitrogen_cycling and nodes grassland_plant_cover, dense_fine_roots,
+    root_exudates, root_litter, rhizosphere_bacteria, arbuscular_mycorrhizal_fungi,
+    soil_organic_matter, extracellular_enzymes, polymer_decomposition, nitrogen_cycling,
+    rewetting_pulse, drought_resistant_microbes. Wang 2022 wheat-field observations
+    and Alster 2013 surface-litter assays are not retained as grassland bulk-soil
+    evidence. No inferred nitrogen-cycle rate, exudate-selection or post-rewetting
+    carbon-fate mechanism is asserted. Jia 2021 and Millard/Singh full texts were
+    unavailable in this pass; omission from this narrower experimental graph does
+    not claim their mycorrhizal or vegetation-context statements are false. The mixed
+    enzyme node is retired with the out-of-compartment assay, not because absence
+    of protein coverage was established. See issue #2381.'

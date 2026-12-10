@@ -349,9 +349,13 @@ characteristic_taxa:
 causal_graphs:
 - graph_id: agricultural_nitrogen_nitrification_loss
   title: Agricultural nitrogen nitrification loss
-  description: Agricultural nitrogen inputs regulate ammonium substrate supply, nitrifier
-    populations, nitrate production, and nitrification-linked nitrogen losses from
-    managed soil.
+  description: A review-supported conceptual pathway connecting agricultural nitrogen
+    management, ammonium/ammonia supply, microbial nitrification and possible nitrogen
+    losses. Norton and Ouyang emphasize temperate agricultural soils; the other reviews
+    cover agricultural ammonia oxidizers and the wider microbial nitrogen network.
+    The graph does not represent one experiment or imply a universal response size,
+    nitrifier composition, net nitrate accumulation or nitrogen loss in every agricultural
+    soil.
   nodes:
   - node_id: agricultural_soil
     label: agricultural soil
@@ -363,9 +367,15 @@ causal_graphs:
   - node_id: ammonium_availability
     label: ammonium availability
     node_type: ENVIRONMENTAL_PARAMETER
+    description: The ammonium pool supplies ammonia through aqueous acid-base equilibrium.
+      Ammonia is the substrate of ammonia monooxygenase; the ammonium node does not
+      assert direct enzymatic oxidation of the charged ammonium ion.
   - node_id: nitrifier_populations
     label: nitrifier populations
     node_type: COMMUNITY
+    description: Functional microbial populations performing ammonia and/or nitrite
+      oxidation. Their contributions depend on soil conditions; this node does not
+      assign a universal dominant archaeal or bacterial lineage.
   - node_id: microbial_nitrification
     label: microbial nitrification
     node_type: BIOLOGICAL_PROCESS
@@ -390,94 +400,205 @@ causal_graphs:
       chemical form, and timing of nitrogen fertilizer inputs.
     evidence:
     - reference: PMID:31543867
-      snippet: amount, form and application timing of N fertilizers
-      notes: Norton and Ouyang identify fertilizer amount, form, and timing as land-manager
-        controls on agricultural soil nitrification.
+      notes: 'Norton and Ouyang 2019, management and concluding sections: land management
+        sets fertilizer quantity, formulation and timing. This is management context,
+        not an experimental effect of the habitat identity.'
+      supports: SUPPORT
+      evidence_source: REVIEW
   - edge_id: fertilizer_controls_ammonium_availability
     subject: nitrogen_fertilizer_management
     predicate: controls
     object: ammonium_availability
-    description: Nitrogen fertilizer management changes how much ammonium substrate
-      is available to nitrifiers.
+    description: Management of urea and ammoniacal inputs changes substrate supply,
+      subject to competing uptake and transformation processes.
     evidence:
     - reference: PMID:31543867
-      snippet: control ammonium substrate availability
-      notes: Norton and Ouyang present ammonium substrate management as one of the
-        two main agricultural nitrification-control strategies.
+      notes: 'Norton and Ouyang 2019, substrate-supply section: urea and ammoniacal
+        inputs can replenish the ammonium/ammonia pool; plant uptake and microbial
+        assimilation also consume it. Not every fertilizer supplies ammonium.'
+      supports: SUPPORT
+      evidence_source: REVIEW
   - edge_id: ammonium_supply_drives_nitrifier_growth
     subject: ammonium_availability
-    predicate: selects for
+    predicate: can influence
     object: nitrifier_populations
-    description: Ammonium availability helps determine which active nitrifying microbes
-      grow in agricultural soil.
+    description: Ammonium/ammonia supply can influence nitrifier growth and community
+      composition, depending on substrate concentration and soil conditions.
     evidence:
     - reference: PMID:31543867
-      snippet: substrates driving their metabolism and growth
-      notes: Norton and Ouyang connect active nitrifier populations to the substrates
-        that drive nitrifier metabolism and growth.
+      notes: 'Norton and Ouyang 2019, substrate-supply section: ammonia availability
+        can limit nitrifier growth and activity; excessive localized concentrations
+        can inhibit organisms. No monotonic response or universal lineage is asserted.'
+      supports: SUPPORT
+      evidence_source: REVIEW
   - edge_id: nitrifiers_carry_out_nitrogen_transformations
     subject: nitrifier_populations
     predicate: carries out
     object: microbial_nitrification
-    description: Nitrifier populations are part of the microbial network that transforms
-      bioavailable nitrogen species.
+    description: Microbial ammonia and nitrite oxidizers carry out nitrification,
+      including complete ammonia oxidizers capable of both steps.
     evidence:
     - reference: PMID:29398704
-      snippet: diverse nitrogen-transforming reactions
-      notes: Kuypers, Marchant, and Kartal review nitrogen transformations as reactions
-        carried out by networks of microorganisms.
+      notes: 'Kuypers, Marchant and Kartal 2018, ammonia- and nitrite-oxidation sections,
+        read in the institutional author manuscript: microbial groups perform the
+        successive oxidations, and comammox organisms can perform both. This is general
+        biochemical support, not a measured flux in a particular field.'
+      supports: SUPPORT
+      evidence_source: REVIEW
   - edge_id: ammonium_is_nitrification_substrate
     subject: ammonium_availability
     predicate: fuels
     object: microbial_nitrification
-    description: Ammonium is the reduced nitrogen substrate oxidized during nitrification.
+    description: The ammonium/ammonia pool supplies ammonia for the initial oxidation
+      step of nitrification.
     evidence:
     - reference: PMID:22936929
-      snippet: Ammonia (NH(3)) oxidation
-      notes: Shen and colleagues describe ammonia oxidation as the first, rate-limiting
-        step of nitrification.
+      notes: 'Shen et al. 2012, introduction: ammonia oxidation initiates nitrification.
+        The soil ammonium pool supplies ammonia through equilibrium; the edge refers
+        to substrate supply rather than direct enzymatic oxidation of NH4+.'
+      supports: SUPPORT
+      evidence_source: REVIEW
   - edge_id: nitrification_produces_nitrate
     subject: microbial_nitrification
     predicate: produces
     object: nitrate_pool
-    description: Nitrification converts ammonium into nitrate that can accumulate
-      in agricultural soil solution.
+    description: Complete nitrification produces nitrate; its net accumulation also
+      depends on consumption and transport.
     evidence:
     - reference: PMID:31543867
-      snippet: ammonium is rapidly converted to nitrate by nitrification
-      notes: Norton and Ouyang highlight rapid nitrate formation as a dominant process
-        in most agricultural soils.
+      notes: 'Norton and Ouyang 2019, introduction and substrate-supply sections:
+        complete nitrification produces nitrate. Concurrent uptake or downstream transformations
+        can prevent net accumulation; nitrite can accumulate when oxidation is incomplete.'
+      supports: SUPPORT
+      evidence_source: REVIEW
   - edge_id: nitrification_contributes_to_n_loss
     subject: microbial_nitrification
     predicate: contributes to
     object: nitrogen_loss
-    description: Nitrification can make fertilizer nitrogen unavailable to crop plants
-      through nitrate leaching.
+    description: Nitrification supplies nitrate that can subsequently leave agricultural
+      soil through leaching.
     evidence:
     - reference: PMID:22936929
-      snippet: source of N loss
-      notes: Shen and colleagues describe nitrification as a potential loss path that
-        moves fertilizer nitrogen out of the plant-available pool.
+      notes: 'Shen et al. 2012, introduction: nitrification can increase nitrate available
+        for leaching. Nitrification itself transforms nitrogen rather than removing
+        it from the soil; loss requires subsequent transport or transformation.'
+      supports: SUPPORT
+      evidence_source: REVIEW
   - edge_id: nitrification_generates_nitrous_oxide
     subject: microbial_nitrification
-    predicate: generates
+    predicate: can generate
     object: nitrous_oxide
-    description: Nitrification contributes to agricultural soil greenhouse-gas loss
-      through nitrous oxide formation.
+    description: Nitrifying microorganisms can contribute to soil nitrous oxide production.
     evidence:
     - reference: PMID:22936929
-      snippet: generation of nitrous oxide
-      notes: Shen and colleagues connect agricultural nitrification to N2O production.
+      notes: 'Shen et al. 2012, introduction and functional discussion: ammonia-oxidizing
+        microorganisms can contribute to N2O production. This does not assign all
+        soil N2O to nitrification or establish a field-specific emission fraction.'
+      supports: SUPPORT
+      evidence_source: REVIEW
   - edge_id: inhibitors_slow_nitrification
     subject: nitrification_inhibitors
     predicate: inhibits
     object: microbial_nitrification
-    description: Nitrification inhibitors slow microbial ammonium-to-nitrate conversion.
+    description: Nitrification inhibitors can slow microbial ammonia oxidation; efficacy
+      depends on the inhibitor, organisms and soil conditions.
     evidence:
     - reference: PMID:22936929
-      snippet: controlling ammonia oxidation rates
-      notes: Shen and colleagues describe nitrification inhibitors as tools for decreasing
-        ammonia oxidation rates.
+      notes: 'Shen et al. 2012, nitrification-inhibition section: inhibitors can reduce
+        ammonia oxidation, with differing archaeal and bacterial responses. This qualitative
+        edge does not guarantee equal inhibition across organisms or soils.'
+      supports: SUPPORT
+      evidence_source: REVIEW
+    - reference: PMID:19236445
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Jia and Conrad 2009, Fig. 1A and Experimental procedures, publisher
+        PDF pp. 1660 and 1667 visually inspected: adding 100 Pa acetylene prevented
+        nitrate accumulation in matched ammonium-bicarbonate-treated agricultural
+        soil from 40-50 cm depth. Five grams dry-weight-equivalent soil was incubated
+        at 25 C, 60% maximum water holding capacity in darkness for four weeks, with
+        three incubation replicates. Nitrate error bars represent biological incubation
+        replicates; the paper pooled soil before molecular assays, so those gene-copy
+        error bars are not treated as independent biological replication. This supports
+        a conditional inhibitor example, not universal bacterial dominance or field
+        nitrate loss.'
+- graph_id: agricultural_soil_acetylene_incubation
+  title: Acetylene changes mineral nitrogen pools in an agricultural-soil incubation
+  description: A controlled Craibstone soil incubation provides a primary experimental
+    example alongside the separate review-supported pathway. Acetylene suppressed
+    the accumulation of combined nitrite plus nitrate and allowed ammonium to accumulate.
+    These operational pools do not measure field leaching, N2O flux, total nitrogen
+    loss or an isolated archaeal enzyme reaction.
+  nodes:
+  - node_id: agricultural_soil
+    label: agricultural soil
+    node_type: HABITAT
+    grounding: ENVO:00002259
+  - node_id: craibstone_acetylene_treatment
+    label: acetylene addition to Craibstone soil microcosms
+    node_type: EXPERIMENTAL_FACTOR
+    description: Offre et al. 2009 used the upper 10 cm of a Craibstone agricultural
+      plot near Aberdeen maintained at approximately pH 7. Ten field samples were
+      pooled and sieved to 3.35 mm. Ten grams fresh soil in 144 ml bottles was incubated
+      at 30 C in darkness with 0, 10, 100 or 1000 Pa acetylene. Bottles were aerated
+      every two or three days and acetylene restored. Three bottles per treatment
+      were destructively sampled at days 10, 20 and 30; no ammonium fertilizer was
+      added during this experiment.
+  - node_id: craibstone_oxidized_n_pool
+    label: extractable combined nitrite and nitrate nitrogen
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Combined nitrite plus nitrate measured after 1 M KCl extraction;
+      not nitrate alone.
+  - node_id: craibstone_ammonium_pool
+    label: extractable ammonium nitrogen
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Ammonium measured after 1 M KCl extraction; pool accumulation is
+      not a direct gross mineralization-rate assay.
+  edges:
+  - edge_id: agricultural_soil_has_craibstone_inhibition_example
+    subject: agricultural_soil
+    predicate: has_studied_perturbation
+    object: craibstone_acetylene_treatment
+    evidence:
+    - reference: PMID:19656195
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Offre et al. 2009 used the upper 10 cm of a Craibstone agricultural plot
+        near Aberdeen maintained at approximately pH 7. Ten field samples were pooled
+        and sieved to 3.35 mm. Ten grams fresh soil in 144 ml bottles was incubated
+        at 30 C in darkness with 0, 10, 100 or 1000 Pa acetylene. Bottles were aerated
+        every two or three days and acetylene restored. Three bottles per treatment
+        were destructively sampled at days 10, 20 and 30; no ammonium fertilizer was
+        added during this experiment.
+  - edge_id: craibstone_acetylene_suppresses_oxidized_n_accumulation
+    subject: craibstone_acetylene_treatment
+    predicate: decreases
+    object: craibstone_oxidized_n_pool
+    evidence:
+    - reference: PMID:19656195
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Offre et al. 2009, soil nitrification kinetics and Fig. 1B, publisher
+        PDF p. 102 visually inspected: combined nitrite plus nitrate rose from approximately
+        13 to 47 micrograms N per gram soil in controls over 30 days, whereas acetylene-treated
+        microcosms showed no significant increase from baseline. Three biological
+        microcosms per treatment/time; figure error bars are SEM. Responses did not
+        differ significantly among the three acetylene doses.'
+  - edge_id: craibstone_acetylene_increases_ammonium_pool
+    subject: craibstone_acetylene_treatment
+    predicate: increases
+    object: craibstone_ammonium_pool
+    evidence:
+    - reference: PMID:19656195
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Offre et al. 2009, soil nitrification kinetics and Fig. 1A, publisher
+        PDF p. 102 visually inspected: ammonium stayed below 0.6 micrograms N per
+        gram soil in controls, but increased during acetylene incubation, reaching
+        up to 27 micrograms N per gram by day 30. Three biological microcosms per
+        treatment/time; error bars are SEM. This is an accumulation response under
+        inhibited ammonia oxidation, not evidence that acetylene directly stimulates
+        gross organic-nitrogen mineralization.'
 curation_history:
 - timestamp: '2026-08-13T00:00:00Z'
   curator: claude-opus-5
@@ -515,3 +636,19 @@ curation_history:
     nitrifier_populations from TAXON to COMMUNITY to align with CausalNodeType definitions
     while preserving stable node and edge IDs.
   llm_assisted: true
+- timestamp: '2026-12-10T11:13:45Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  llm_assisted: true
+  changes: Preserved all graph, node and edge identifiers and the supported agricultural
+    nitrification pathway. Typed all nine evidence items as REVIEW after inspecting
+    Norton/Ouyang 2019 and Shen et al. 2012 full texts and the institutional author
+    manuscript of Kuypers et al. 2018. Clarified ammonium/ammonia substrate supply,
+    conditional population and inhibitor responses, complete versus partial nitrification,
+    and nitrate production versus subsequent nitrogen loss. Replaced generic snippets
+    with section-specific support notes; no experimental effect size, universal lineage
+    or new protein identity is inferred from those reviews. Added a separate three-edge
+    primary experimental graph from Offre et al. 2009, preserving the combined nitrite-plus-nitrate
+    endpoint and ammonium-pool interpretation. Added Jia/Conrad 2009 as an independent
+    conditional inhibitor example, explicitly distinguishing replicated chemical assays
+    from molecular measurements on pooled soil.

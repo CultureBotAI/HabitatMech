@@ -1,107 +1,102 @@
 identifier: ENVO:00005740
 causal_graphs:
 - graph_id: paddy_field_soil_rhizosphere_methanogenesis_and_methane_oxidation
-  title: Flooded paddy field soil root-exudate methanogenesis and rhizospheric methane oxidation mechanism
-  description: Flooded rice paddy soil compartments (bulk soil, rhizosphere, and rhizoplane) receive rice
-    root exudates, plant litter, and root-excreted oxygen, where organic substrates and rhizosphere H2
-    cycling fuel mcrA-encoding hydrogenotrophic and acetoclastic methanogenic archaea while rice root
-    radial oxygen loss induces pmoA-mediated rhizospheric methane oxidation that consumes 36-90% of biogenic
-    CH4 within an integrated methanogen-methanotroph consortium.
+  title: Rice genotype effects on methane emissions from submerged paddy soil
+  description: Greenhouse experiments using homogenized Capay-series rice-field soil
+    from Davis, California, with 2000 g soil per pot kept submerged. Cumulative methane
+    flux was measured over 70 days and compared with wild-type Kitaake rice. These
+    results concern net emissions, which integrate production, consumption and transport.
+    They do not establish a particular microbial hydrogen pathway, exudate compound
+    or methane-oxidation fraction as the causal mediator.
   nodes:
   - node_id: paddy_field_soil
     label: paddy field soil
     node_type: HABITAT
     grounding: ENVO:00005740
-    description: Flooded agricultural soil used for wetland rice cultivation, partitioned into anoxic
-      bulk soil, rhizosphere, and oxic root-surface rhizoplane compartments.
-  - node_id: rice_root_exudates_litter_and_excreted_oxygen
-    label: rice root exudates, plant litter, and root-excreted oxygen
-    node_type: CHEMICAL
-    description: Organic carbon substrates (root exudates, amino/gluconeogenic acids, and plant litter)
-      and radial oxygen loss supplied by rice roots into flooded paddy soil.
-  - node_id: paddy_mcrA_methanogenic_archaeal_guild
-    label: mcrA-encoding hydrogenotrophic and acetoclastic methanogenic guild
-    node_type: COMMUNITY
-    description: Paddy soil methanogenic archaeal community acting as the bulk-soil network hub and producing
-      CH4 from root exudates, litter, and rhizosphere H2 (profiled via environmental mcrA amplicon sequencing
-      and metatranscriptomics across 32 rice fields in PMID:38801181 and PMID:41582156 without single-isolate
-      full-length UniProtKB protein attribution).
-  - node_id: rhizospheric_pmoA_methane_oxidation_sink
-    label: pmoA-mediated rhizospheric methane oxidation and methanogen-methanotroph coupling
+    description: Paddy-soil identity retained as context for the greenhouse experiment;
+      it does not itself establish a biochemical mediator.
+  - node_id: psy1_17_rice_genotype
+    label: cultivation with OsPSY1-overexpressing rice line PSY1-17
+    node_type: EXPERIMENTAL_FACTOR
+    description: Plant genotype in the Kitaake background; not a microbial protein
+      example.
+  - node_id: psy2_34_rice_genotype
+    label: cultivation with OsPSY2-overexpressing rice line PSY2-34
+    node_type: EXPERIMENTAL_FACTOR
+    description: Plant genotype in the Kitaake background; not a microbial protein
+      example.
+  - node_id: cumulative_soil_methane_emission
+    label: cumulative methane emission from the planted paddy-soil system
     node_type: COMMUNITY_PROCESS
-    description: Coupled methanogenic-methanotrophic activity across rice rhizosphere and rhizoplane where
-      pmoA-expressing methanotrophs oxidize 36-90% of biogenic methane using root-excreted oxygen (profiled
-      via environmental pmoA amplicon sequencing across bulk soil, rhizosphere, and rhizoplane compartments
-      in PMID:38801181 without single-strain full-length UniProtKB protein attribution).
+    description: Area under the methane-flux curve, evaluated by tub across the growth
+      period.
   edges:
-  - edge_id: paddy_field_soil_supplies_rice_root_exudates_litter_and_excreted_oxygen
+  - edge_id: paddy_soil_has_measured_methane_emission
     subject: paddy_field_soil
-    predicate: supplies
-    object: rice_root_exudates_litter_and_excreted_oxygen
-    description: Rice plants in flooded paddy soils supply root exudates and plant litter as carbon substrates
-      alongside root-excreted oxygen in the rhizosphere.
+    predicate: has_measured_process
+    object: cumulative_soil_methane_emission
     evidence:
-    - reference: PMID:14997675
-      snippet: Root exudates and litters of rice plants could serve as the substrate for methanogenesis
-        and enhance the CH4 production of paddy soils, resulting in a high CH4 emission peak, particularly
-        in rice late growing season. Rhizospheric CH4 oxidation induced by rice root-excreted oxygen constitutes
-        a main biogenic sink of CH4, which could account for 36-90% of CH4 produced in paddy soil over
-        the entire growing season of rice.
-      notes: Fu et al. 2004 (Ying Yong Sheng Tai Xue Bao, PMID:14997675) summarize how rice root exudates,
-        litters, and root-excreted oxygen govern CH4 production and oxidation in paddy soils.
-  - edge_id: rice_root_exudates_litter_and_excreted_oxygen_drives_paddy_mcrA_methanogenic_archaeal_guild
-    subject: rice_root_exudates_litter_and_excreted_oxygen
-    predicate: drives
-    object: paddy_mcrA_methanogenic_archaeal_guild
-    description: Root exudates, plant litter, and rhizosphere hydrogen availability drive mcrA-mediated
-      methanogenesis in paddy soil compartments.
+    - reference: DOI:10.1038/s41467-026-68640-9
+      supports: SUPPORT
+      evidence_source: MESOCOSM
+      notes: 'Methods and Supplementary Fig. 3b: the planted greenhouse system used
+        rice-field soil and produced measured net methane emissions integrated over
+        70 days. This edge attaches the measured process to its experimental habitat
+        as context; it does not establish a universal emission rate or a particular
+        biochemical mediator.'
+  - edge_id: psy1_17_reduces_cumulative_methane_emission
+    subject: psy1_17_rice_genotype
+    predicate: decreases
+    object: cumulative_soil_methane_emission
     evidence:
-    - reference: PMID:41582156
-      snippet: Genome-resolved metatranscriptomic data from PSY rhizosphere soils reveal lower ratios
-        of gene activities for (mostly hydrogenotrophic) CH4 production versus consumption, decreased
-        activity of H2-producing genes, and increased activity of bacterial H2 oxidation pathways.
-      notes: Genome-resolved metatranscriptomics of rice rhizosphere soil (PMID:41582156) shows that rhizosphere
-        H2 cycling and root exudate composition regulate hydrogenotrophic CH4 production.
-    - reference: PMID:38801181
-      snippet: We collected samples from 32 geographically scattered rice fields in east central China,
-        amplicon targeting the mcrA gene for methanogenesis and pmoA gene for methanotrophy by using high-throughput
-        sequencing. Distinct communities of both methanogens and methanotrophs occurred in each of the
-        three compartments, and predominantly positive links were found between methanogens and methanotrophs
-        in all compartments indicating cross-feeding or consortia relationships.
-      notes: Multi-field amplicon analysis of mcrA and pmoA communities (PMID:38801181) demonstrates compartment-specific
-        methanogen communities across bulk soil, rhizosphere, and rhizoplane.
-  - edge_id: paddy_mcrA_methanogenic_archaeal_guild_drives_rhizospheric_pmoA_methane_oxidation_sink
-    subject: paddy_mcrA_methanogenic_archaeal_guild
-    predicate: drives
-    object: rhizospheric_pmoA_methane_oxidation_sink
-    description: Positive cross-feeding links between mcrA methanogens and pmoA methanotrophs coupled
-      with root-excreted oxygen establish a homeostatic rhizosphere methane oxidation sink consuming 36-90%
-      of produced CH4.
+    - reference: DOI:10.1038/s41467-026-68640-9
+      supports: SUPPORT
+      evidence_source: MESOCOSM
+      notes: Shi et al. 2026, Results and Supplementary Fig. 3b, inspected as a rendered
+        figure. The PSY1-17 cumulative-flux group was lower than Kitaake; the article
+        reports approximately 38% reduction for PSY1. Fig. 3b uses ANOVA with Tukey
+        comparisons (P < 0.05). Methods integrate flux by tub because different plants
+        were destructively sampled over time. This is not a field-trial result.
+  - edge_id: psy2_34_reduces_cumulative_methane_emission
+    subject: psy2_34_rice_genotype
+    predicate: decreases
+    object: cumulative_soil_methane_emission
     evidence:
-    - reference: PMID:38801181
-      snippet: Methanogens were acting as the network hub in the bulk soil, and methanotrophs in rhizoplane.
-        Network complexity and stability was greater in the rhizosphere than rhizoplane and bulk soil,
-        with no network hubs detected, suggesting the strongest effect of homeostatic influence by plant
-        occurred in the rhizosphere.
-      notes: Rice rhizosphere and rhizoplane integrate mcrA methanogens and pmoA methanotrophs into stable
-        cross-feeding networks (PMID:38801181).
-    - reference: PMID:14997675
-      snippet: Rhizospheric CH4 oxidation induced by rice root-excreted oxygen constitutes a main biogenic
-        sink of CH4, which could account for 36-90% of CH4 produced in paddy soil over the entire growing
-        season of rice.
-      notes: Rice root-excreted oxygen drives rhizospheric CH4 oxidation consuming 36-90% of paddy soil
-        methane (PMID:14997675).
+    - reference: DOI:10.1038/s41467-026-68640-9
+      supports: SUPPORT
+      evidence_source: MESOCOSM
+      notes: Results and Supplementary Fig. 3b. PSY2-34 had lower cumulative methane
+        emission than Kitaake, reported as approximately 58% reduction over 70 days.
+        The figure's significant group differences support this comparison; they do
+        not establish identical responses across field soils or growth conditions.
 curation_history:
 - timestamp: '2026-10-25T00:00:00Z'
   curator: antigravity-claude-opus-4-6
   action: ADD_CAUSAL_GRAPH
-  changes: Added paddy_field_soil_rhizosphere_methanogenesis_and_methane_oxidation mechanism graph for
-    paddy field soil (ENVO:00005740) backed by PMID:14997675, PMID:38801181, PMID:41582156.
+  changes: Added paddy_field_soil_rhizosphere_methanogenesis_and_methane_oxidation
+    mechanism graph for paddy field soil (ENVO:00005740) backed by PMID:14997675,
+    PMID:38801181, PMID:41582156.
   llm_assisted: true
 - timestamp: '2026-10-26T03:52:00Z'
   curator: antigravity-claude-opus-4-6
   action: REVISE_CAUSAL_GRAPH
-  changes: Documented environmental mcrA and pmoA amplicon/metatranscriptomic community-pool scope on
-    paddy_mcrA_methanogenic_archaeal_guild and rhizospheric_pmoA_methane_oxidation_sink (PMID:38801181,
-    PMID:41582156) while preserving all existing node and edge IDs.
+  changes: Documented environmental mcrA and pmoA amplicon/metatranscriptomic community-pool
+    scope on paddy_mcrA_methanogenic_archaeal_guild and rhizospheric_pmoA_methane_oxidation_sink
+    (PMID:38801181, PMID:41582156) while preserving all existing node and edge IDs.
+  llm_assisted: true
+- timestamp: '2026-12-10T11:13:45Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: 'Retained graph ID and habitat node paddy_field_soil. Retired unsupported
+    edges paddy_field_soil_supplies_rice_root_exudates_litter_and_excreted_oxygen,
+    rice_root_exudates_litter_and_excreted_oxygen_drives_paddy_mcrA_methanogenic_archaeal_guild,
+    and paddy_mcrA_methanogenic_archaeal_guild_drives_rhizospheric_pmoA_methane_oxidation_sink,
+    and nodes rice_root_exudates_litter_and_excreted_oxygen, paddy_mcrA_methanogenic_archaeal_guild,
+    and rhizospheric_pmoA_methane_oxidation_sink. New edge/node IDs represent directly
+    measured greenhouse genotype effects. Community-network links, a review-wide oxidation
+    percentage, modeled H2 mediation and ambiguous Supplementary Fig. 11 exudate comparisons
+    are not treated as demonstrated causal steps. See issue #2377 and the immutable
+    paddy-soil audit. Added paddy_soil_has_measured_methane_emission as an explicitly
+    observational context edge connecting the retained habitat node to the measured
+    system outcome.'
   llm_assisted: true

@@ -1,0 +1,89 @@
+identifier: habitatmech:GOLD.ff82e6ad1b
+causal_graphs:
+- graph_id: temperate_forest_mineral_soil_warming_lipid_response
+  title: Whole-soil warming changes microbial lipid biomarkers in forest mineral soil
+  description: Zosso et al. 2021 measured mineral soil from the Blodgett mixed-conifer
+    forest in California. Three paired blocks contained warmed and control plots,
+    each 3 m in diameter. The treatment maintained approximately +4 degrees C at 20-100
+    cm and +2.6 degrees C above 20 cm. Sampling in April 2018 followed 4.5 years of
+    warming; the organic horizon was removed and mineral soil was collected in 10-cm
+    intervals to 90 cm. These edges describe the field treatment, including its accompanying
+    drying and carbon changes, rather than an isolated biochemical temperature effect.
+    Lipid concentrations and composition are measured proxies, not counts of cells,
+    resolved species activity, or direct measurements of necromass turnover. Chloroform-fumigation
+    microbial biomass carbon did not show a significant treatment effect. One sampling
+    date and three plot pairs limit generalization. The graph does not infer that
+    these lipid changes cause the carbon-stock or respiration responses reported in
+    separate analyses of the experiment.
+  nodes:
+  - node_id: blodgett_whole_soil_warming
+    label: 4.5-year whole-soil warming treatment at Blodgett
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: subsoil_plfa_concentration
+    label: PLFA concentration in 30-90 cm mineral soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Measured phospholipid fatty acid concentration per gram of soil;
+      a microbial biomass proxy, not a direct cell count.
+  - node_id: deep_subsoil_brgdgt_concentration
+    label: Core-lipid brGDGT concentration in 50-90 cm mineral soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Measured branched glycerol dialkyl glycerol tetraether concentration
+      per gram of soil. The proxy integrates microbial lipid inputs and persistence;
+      no particular turnover mechanism is assigned.
+  - node_id: microbial_anteiso_iso_plfa_ratio
+    label: Anteiso-to-iso ratio of microbial membrane PLFAs
+    node_type: QUALITY
+    description: Ratio of measured anteiso- and iso-branched phospholipid fatty acids
+      in soil extracts. The measured composition does not uniquely resolve physiological
+      adaptation versus community change.
+  edges:
+  - edge_id: warming_decreases_subsoil_plfa_concentration
+    subject: blodgett_whole_soil_warming
+    predicate: decreases
+    object: subsoil_plfa_concentration
+    evidence:
+    - reference: DOI:10.5194/soil-7-477-2021
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Sections 2.1-2.3 and 3.3; Fig. 1b, visually inspected. The warmed 30-90
+        cm samples had 28% lower PLFA concentration than paired controls (mixed model,
+        P < 0.01, F = 9.69; three blocks). This depth-restricted comparison is not
+        a claim of a significant reduction in the topsoil or of reduced bulk microbial
+        biomass carbon.
+  - edge_id: warming_decreases_deep_subsoil_brgdgt_concentration
+    subject: blodgett_whole_soil_warming
+    predicate: decreases
+    object: deep_subsoil_brgdgt_concentration
+    evidence:
+    - reference: DOI:10.5194/soil-7-477-2021
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Sections 2.2.3, 2.3 and 3.4; Fig. 1c, visually inspected. Core-lipid
+        brGDGT concentrations were lower in warmed 50-90 cm mineral soil (mixed model,
+        P < 0.01, F = 12.13; three blocks). The whole-profile effect was not significant
+        (P = 0.28); accelerated necromass decomposition is an interpretation, not
+        the measured endpoint.
+  - edge_id: warming_decreases_anteiso_iso_plfa_ratio
+    subject: blodgett_whole_soil_warming
+    predicate: decreases
+    object: microbial_anteiso_iso_plfa_ratio
+    evidence:
+    - reference: DOI:10.5194/soil-7-477-2021
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Sections 2.2.2, 2.3 and 3.3; Fig. 3, visually inspected. The anteiso-to-iso
+        PLFA ratio was lower under the warming treatment in the profile model (P =
+        0.01, F = 7.44; three blocks). This does not assert significance at every
+        individual depth, a specific organism response, or experimentally established
+        membrane-fluidity mediation.
+curation_history:
+- timestamp: '2026-12-10T11:13:45Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  llm_assisted: true
+  changes: Added three field-treatment response edges from the inspected Zosso et
+    al. 2021 publisher XML and PDF. Resolved the exact GOLD temperate-forest mineral-soil
+    owner and verified the complete existing record. Kept lipid endpoints, depth subsets,
+    three-pair design and single-date scope explicit; no molecular mediator, taxon
+    activity or general climate feedback is inferred. Existing Uroz et al. 2013 identity
+    evidence is valid and is retained.

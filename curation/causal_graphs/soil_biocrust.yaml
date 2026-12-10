@@ -1,0 +1,182 @@
+identifier: ENVO:01000910
+causal_graphs:
+- graph_id: soil_biocrust_wet_up_and_culture_model_responses
+  title: Wet-up carbon uptake and scoped biocrust culture responses
+  description: 'Three separate experiments relevant to biological soil crusts: wet-up
+    of intact Moab desert biocrusts and net CO2 uptake, growth of M. vaginatus PCC
+    9802 with micromolar urea, and transcript responses in a joint co-culture/nutrient-regime
+    comparison. The intact-crust experiment directly matches this habitat; the other
+    two are explicitly identified laboratory models of a biocrust cyanobacterium.
+    Context edges connect these separate experiments to the habitat without asserting
+    that habitat identity causes an imposed treatment. No causal chain between the
+    three response endpoints, EPS mediation, interspecies N flux, enzyme kinetics
+    or erosion resistance is established by these experiments.'
+  nodes:
+  - node_id: soil_biocrust
+    label: soil biocrust
+    node_type: HABITAT
+    description: Biological surface crust on arid soil, including the intact Moab
+      crust used in the wet-up experiment.
+    grounding: ENVO:01000910
+  - node_id: biocrust_wetting_under_simulated_daylight
+    label: wetting intact desert biocrusts under simulated daylight
+    node_type: EXPERIMENTAL_FACTOR
+    description: 'Rajeev et al. 2013, Wet-up and dry-down and Biogeochemical measurements:
+      intact top-centimetre biological soil crusts from Green Butte near Moab, Utah,
+      were air-dried, stored dark over desiccant for 1.5 weeks, then wetted with 10
+      ml ultrapure water. Water was replenished during a simulated three-day rainy
+      period. Day/dusk/night/dawn lasted 11/2/9/2 h; daytime light was approximately
+      600 micromol photons m-2 s-1 and dusk/dawn light approximately 24. Temperature
+      varied with the light cycle from 19 to 27 degrees C. These are microcosm conditions,
+      not an in situ rain event.'
+  - node_id: biocrust_net_carbon_dioxide_uptake
+    label: net carbon dioxide uptake after wet-up
+    node_type: COMMUNITY_PROCESS
+    description: Net CO2 exchange of the intact crust microbial community measured
+      by respirometry. Uptake is a whole-community response, not a taxon-specific
+      carbon fixation flux.
+  - node_id: pcc9802_urea_growth_assay
+    label: nitrogen-starved PCC 9802 supplied with 5 micromolar urea
+    node_type: EXPERIMENTAL_FACTOR
+    description: 'Heredia-Velasquez et al. 2025, Cyanobacterial growth with urea as
+      sole nitrogen source: axenic M. vaginatus PCC 9802 was first nitrogen-starved
+      for two weeks, then assayed for two weeks in 50% BG110 with urea as the sole
+      added N source. Three independent cultures were tested per concentration at
+      23 degrees C with a 14 h light/10 h dark cycle and 18-20 micromol photons m-2
+      s-1 white light. Medium volumes were adjusted to hold total available N constant
+      across concentrations. The organism is a laboratory model of a biocrust cyanobacterium,
+      not a strain identified in every soil-crust source attestation.'
+  - node_id: pcc9802_visible_growth_with_urea
+    label: visible PCC 9802 growth with urea as nitrogen source
+    node_type: COMMUNITY_PROCESS
+    description: Qualitatively scored cyanobacterial growth after two weeks, not a
+      measured growth rate or a general kinetic affinity constant.
+  - node_id: pcc9802_massilia_joint_culture_n_regime
+    label: PCC 9802/METH4 co-culture and nitrogen-regime comparison
+    node_type: EXPERIMENTAL_FACTOR
+    description: 'Heredia-Velasquez et al. 2025, Targeted gene expression analysis
+      and Fig. 2: M. vaginatus PCC 9802 plus Massilia sp. METH4 in medium without
+      added organic C or combined N was compared with the cyanobacterium alone in
+      organic-C-free, N-replete medium. This comparison changes partner presence and
+      N regime together. Six biological replicates were analyzed by RT-qPCR, with
+      cyanobacterial transcript abundance normalized to rnpB. This is a culture model;
+      neither partner presence alone nor an EPS-mediated field mechanism was isolated.'
+  - node_id: pcc9802_urea_metabolism_transcripts
+    label: PCC 9802 urea carboxylase, allophanate hydrolase and urtB transcripts
+    node_type: GENE_OR_PROTEIN
+    description: The three targeted cyanobacterial genes whose RNA abundance increased
+      in the joint culture/nutrient comparison. Transcript measurements do not demonstrate
+      enzyme abundance, catalytic activity or high-affinity kinetics. No protein instance
+      is asserted. The 2025 study used resequenced strain genomes; legacy draft-genome
+      accessions are not silently equated to the assayed gene products. Current exhaustive
+      UniProt coverage has not been established.
+  edges:
+  - edge_id: soil_biocrust_has_wet_up_experiment
+    subject: soil_biocrust
+    predicate: has_studied_perturbation
+    object: biocrust_wetting_under_simulated_daylight
+    evidence:
+    - reference: PMID:23739051
+      supports: SUPPORT
+      evidence_source: MESOCOSM
+      notes: 'Rajeev et al. 2013, Wet-up and dry-down and Biogeochemical measurements:
+        intact top-centimetre biological soil crusts from Green Butte near Moab, Utah,
+        were air-dried, stored dark over desiccant for 1.5 weeks, then wetted with
+        10 ml ultrapure water. Water was replenished during a simulated three-day
+        rainy period. Day/dusk/night/dawn lasted 11/2/9/2 h; daytime light was approximately
+        600 micromol photons m-2 s-1 and dusk/dawn light approximately 24. Temperature
+        varied with the light cycle from 19 to 27 degrees C. These are microcosm conditions,
+        not an in situ rain event.'
+  - edge_id: biocrust_wet_up_enables_measured_net_co2_uptake
+    subject: biocrust_wetting_under_simulated_daylight
+    predicate: enables
+    object: biocrust_net_carbon_dioxide_uptake
+    evidence:
+    - reference: PMID:23739051
+      supports: SUPPORT
+      evidence_source: MESOCOSM
+      notes: 'Rajeev et al. 2013, Biogeochemical measurements, Results and Fig. 1a:
+        after wetting, net CO2 uptake began within the first hour under simulated
+        daylight. CO2 exchange was measured in four independent crust samples at 42-minute
+        resolution per replicate. The signal switched to net efflux at night and back
+        to uptake on the next day. The imposed wet-up and coupled light/temperature
+        regime define this response; no isolated temperature effect or taxon-specific
+        flux is inferred. Oxygen and pH were measured in a separate single crust and
+        are not given the four-replicate CO2 support. The figure was visually inspected;
+        its dry-down measurements were intermittent.'
+  - edge_id: soil_biocrust_has_pcc9802_urea_growth_model
+    subject: soil_biocrust
+    predicate: has_studied_culture_model
+    object: pcc9802_urea_growth_assay
+    evidence:
+    - reference: PMID:39673195
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: 'Heredia-Velasquez et al. 2025, Cyanobacterial growth with urea as sole
+        nitrogen source: axenic M. vaginatus PCC 9802 was first nitrogen-starved for
+        two weeks, then assayed for two weeks in 50% BG110 with urea as the sole added
+        N source. Three independent cultures were tested per concentration at 23 degrees
+        C with a 14 h light/10 h dark cycle and 18-20 micromol photons m-2 s-1 white
+        light. Medium volumes were adjusted to hold total available N constant across
+        concentrations. The organism is a laboratory model of a biocrust cyanobacterium,
+        not a strain identified in every soil-crust source attestation.'
+  - edge_id: five_micromolar_urea_supports_pcc9802_growth
+    subject: pcc9802_urea_growth_assay
+    predicate: supports_growth
+    object: pcc9802_visible_growth_with_urea
+    evidence:
+    - reference: PMID:39673195
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: 'Heredia-Velasquez et al. 2025, Cyanobacterial growth assay, physiological
+        results and Fig. 4: visible M. vaginatus PCC 9802 growth occurred at 5 micromolar
+        urea and higher tested concentrations, while 2 micromolar did not support
+        growth. Each concentration had three independent cultures; N-free medium was
+        the negative control and nitrate-containing medium the positive control. Growth
+        was scored after two weeks following two weeks of N starvation. Total N was
+        held constant by changing medium volume; this is not an estimate of an enzyme
+        Km or a field N threshold. Fig. 4 was visually inspected, including its uncertain
+        interval between 2 and 5 micromolar.'
+  - edge_id: soil_biocrust_has_joint_culture_n_regime_model
+    subject: soil_biocrust
+    predicate: has_studied_culture_model
+    object: pcc9802_massilia_joint_culture_n_regime
+    evidence:
+    - reference: PMID:39673195
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: 'Heredia-Velasquez et al. 2025, Targeted gene expression analysis and
+        Fig. 2: M. vaginatus PCC 9802 plus Massilia sp. METH4 in medium without added
+        organic C or combined N was compared with the cyanobacterium alone in organic-C-free,
+        N-replete medium. This comparison changes partner presence and N regime together.
+        Six biological replicates were analyzed by RT-qPCR, with cyanobacterial transcript
+        abundance normalized to rnpB. This is a culture model; neither partner presence
+        alone nor an EPS-mediated field mechanism was isolated.'
+  - edge_id: joint_culture_n_regime_increases_pcc9802_urea_transcripts
+    subject: pcc9802_massilia_joint_culture_n_regime
+    predicate: increases_transcript_abundance
+    object: pcc9802_urea_metabolism_transcripts
+    evidence:
+    - reference: PMID:39673195
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: 'Heredia-Velasquez et al. 2025, targeted RT-qPCR results and visually
+        inspected Fig. 2: urea carboxylase, allophanate hydrolase and urtB transcripts
+        increased in PCC 9802 during C/N-free co-culture with METH4 compared with
+        its C-free, N-replete monoculture (six biological replicates, rnpB normalization,
+        Wilcoxon P < 0.05 for the displayed genes). Partner presence and N supply
+        differ together, so this edge represents the joint comparison. The paper explicitly
+        calls for direct enzyme characterization; the RNA result does not prove high-affinity
+        uc/ah catalysis or urea transfer between partners.'
+curation_history:
+- timestamp: '2026-12-10T11:13:45Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  llm_assisted: true
+  changes: Added six evidence-backed context and response edges from the inspected
+    Rajeev et al. 2013 and Heredia-Velasquez et al. 2025 studies (PMID:23739051; PMID:39673195).
+    Preserved intact-crust versus culture-model scope, joint co-culture/nutrient comparison,
+    actual replication and the distinction between transcript abundance and enzyme
+    activity. Preserved the native ENVO identity, ontology definition, two GOLD source
+    attestations and ITEM-derived REVIEWED status; no source occurrence is treated
+    as evidence for these experimental responses.
