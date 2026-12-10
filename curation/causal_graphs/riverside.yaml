@@ -1,0 +1,75 @@
+identifier: habitatmech:GOLD.c520027f8e
+causal_graphs:
+- graph_id: riverside_roley2012_streamwater_assay
+  title: Stream-water addition increases assayed denitrification in restored riverbank soil
+  description: Roley et al. tested surface soil from constructed lateral floodplains along Shatto
+    Ditch, an agricultural headwater stream in Indiana. This graph selects the laboratory Dry
+    versus stream-water addition comparison at base flow in Experiment 2. It does not represent
+    the observational before/during/after flood sequence as a randomized field intervention.
+    Added unfiltered stream water changes several factors together, including moisture and nutrient
+    supply; neither nitrate nor anoxia is isolated as the causal mediator. The endpoint is acetylene-block
+    denitrification under the reported redox-optimized assay, not a directly measured field
+    nitrogen-removal flux or natural nitrous-oxide emission.
+  nodes:
+  - node_id: riverside_roley2012_soil
+    label: riverside soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.c520027f8e
+    description: Experimentally sampled top 5 cm of soil on the constructed floodplains beside
+      Shatto Ditch. This is a specific restored riverbank-soil setting, distinct from the paper's
+      channel and hyporheic sediments and from all natural riparian soils.
+  - node_id: riverside_roley2012_addition
+    label: Stream-water addition to base-flow floodplain-soil assays
+    node_type: EXPERIMENTAL_FACTOR
+    description: The +SW treatment received unfiltered stream water; the Dry comparison received
+      no surface-water addition and retained field soil moisture. Fifteen cores from each of
+      five evenly spaced sites were pooled within site before allocating soil to assay bottles.
+      Site composites are the sampling units; individual pooled cores and nutrient-amendment
+      bottles are not independent field replicates.
+  - node_id: riverside_roley2012_denitrification
+    label: Denitrification measured by acetylene-block soil assay
+    node_type: BIOLOGICAL_PROCESS
+    description: Rate inferred from nitrous-oxide accumulation over approximately four hours
+      at room temperature in nitrogen-sparged, chloramphenicol-treated assay bottles containing
+      acetylene. The operational assay suppresses nitrous-oxide reduction and new enzyme synthesis;
+      its response does not identify a taxon, protein, gene-expression change or field gas flux.
+  edges:
+  - edge_id: riverside_roley2012_has_assay
+    subject: riverside_roley2012_soil
+    predicate: has_experimental_comparison
+    object: riverside_roley2012_addition
+    evidence:
+    - reference: DOI:10.1029/2012JG001950
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Methods 2.1-2.2 and 2.4 identify the constructed streamside floodplains,
+        five sites, fifteen pooled 5-cm cores per site, 45 mL soil aliquots for Experiment 2,
+        and an additional Dry treatment at base flow. Assays were completed within sixteen hours
+        of soil collection. This context edge identifies the tested material and treatment;
+        it does not imply that habitat identity causes the treatment.
+  - edge_id: riverside_roley2012_increases_denitrification
+    subject: riverside_roley2012_addition
+    predicate: increases
+    object: riverside_roley2012_denitrification
+    evidence:
+    - reference: DOI:10.1029/2012JG001950
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Results 3.2 paragraph 39 and visually inspected Figure 4a report higher
+        denitrification with +SW than Dry on both base-flow sampling dates, with within-date
+        ANOVA and Tukey comparisons reported as P < 0.02 in the text. Figure 4a shows distinct
+        letter groups and SE bars; exact bar heights are not digitized. Its post-flood date
+        is July 2010, whereas Methods 2.4 says one month after the 5 May flood; the graph does
+        not resolve this source inconsistency or infer an exact elapsed time. Additional nitrate/glucose
+        amendments did not further increase rates at these base-flow dates. The stream-water
+        contrast does not isolate nutrient supply, water content, inoculation or field redox
+        change.
+curation_history:
+- timestamp: '2026-12-10T20:17:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  llm_assisted: true
+  changes: Add the controlled stream-water versus Dry assay comparison for restored riverbank
+    soil and its measured denitrification response. Preserve pooled-site, constructed-floodplain
+    and acetylene-assay scope; do not infer isolated nutrient or redox mediation, field nitrogen
+    removal or universal flooding effects.
