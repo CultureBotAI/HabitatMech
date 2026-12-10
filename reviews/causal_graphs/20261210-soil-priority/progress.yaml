@@ -1,11 +1,11 @@
 baseline_revision: 39384059ac5cb99733be91b58f54c837d5dc6c85
 goal_status: active
-population: 3209
+population: 3210
 baseline_records_with_graphs: 113
-current_records_with_graphs: 131
+current_records_with_graphs: 134
 soil_priority_candidates: 225
 scientifically_completed_records: 0
-unassessed_records: 3181
+unassessed_records: 3180
 records:
 - identifier: habitatmech:GOLD.6d518b2c16
   path: data/habitats/terrestrial/acid_sulfate_soil.yaml
@@ -308,11 +308,12 @@ records:
   finding: Area of tundra is a context parent, not a broader permafrost material class.
   evidence:
   - DOI:10.1111/gcb.12762
-  validation: Native overlay checks, forced canaries, strict target validation, full-corpus
-    reproduction, history, ontology correspondence and generated site passed. Full
-    QC and final native scientific assessment remain pending.
-  resolution: Scoped corrections applied and regenerated; issue acceptance remains
-    pending final checks.
+  validation: Overlay ownership, forced canaries, strict validation, full reproduction
+    and ontology correspondence passed for the restored soil and affected records.
+    Post-commit redirects/site, full QC and final native assessment remain pending.
+  resolution: The source unmerge and organic-horizon correction are applied. Source
+    counts and units remain separate, the obsolete area-parent exclusion is deliberately
+    removed, and child material parents are verified.
 - identifier: ENVO:01000180
   path: data/habitats/terrestrial/tundra_biome.yaml
   status: changed_awaiting_final_checks
@@ -333,9 +334,9 @@ records:
     pending final checks.
 - identifier: ENVO:00000112
   path: data/habitats/terrestrial/area_of_tundra.yaml
-  status: assessed_needs_curation
-  graph_count: 0
-  edge_count: 0
+  status: changed_awaiting_final_checks
+  graph_count: 1
+  edge_count: 3
   review: reviews/structured/20261210T121425Z-tundra-material-identity-audit/review.yaml
   issue: https://github.com/CultureBotAI/HabitatMech/issues/2388
   finding: A GOLD soil-path concept is merged into a vegetated-area identity, producing
@@ -343,15 +344,17 @@ records:
     units, children and historical URL continuity.
   evidence:
   - PMID:31285347
-  - PMID:19363072
-  draft: A three-edge area-specific field-warming graph and a separate eight-edge
-    soil draft are privately prepared. The soil owner does not yet exist as a live
-    record.
+  validation: Overlay ownership, forced canaries, strict validation, full reproduction
+    and ontology correspondence passed for the restored soil and affected records.
+    Post-commit redirects/site, full QC and final native assessment remain pending.
+  resolution: The source unmerge and organic-horizon correction are applied. Source
+    counts and units remain separate, the obsolete area-parent exclusion is deliberately
+    removed, and child material parents are verified.
 - identifier: habitatmech:GOLD.9c5489a2c7
   path: data/habitats/terrestrial/organic_layer.yaml
-  status: assessed_needs_curation
-  graph_count: 0
-  edge_count: 0
+  status: changed_awaiting_final_checks
+  graph_count: 1
+  edge_count: 5
   review: reviews/structured/20261210T121425Z-tundra-material-identity-audit/review.yaml
   issue: https://github.com/CultureBotAI/HabitatMech/issues/2388
   finding: Wrong medical PMID, an unsupported universal vertical profile, and a containing-area
@@ -359,8 +362,12 @@ records:
     a material-layer genus.
   evidence:
   - PMID:19363072
-  - PMID:31285347
-  draft: One five-edge lipid-isotope-incorporation graph privately prepared; not applied.
+  validation: Overlay ownership, forced canaries, strict validation, full reproduction
+    and ontology correspondence passed for the restored soil and affected records.
+    Post-commit redirects/site, full QC and final native assessment remain pending.
+  resolution: The source unmerge and organic-horizon correction are applied. Source
+    counts and units remain separate, the obsolete area-parent exclusion is deliberately
+    removed, and child material parents are verified.
 - identifier: habitatmech:GOLD.dd598a891d
   path: data/habitats/terrestrial/permafrost__91ef9b0b.yaml
   status: changed_awaiting_final_checks
@@ -385,6 +392,32 @@ records:
     QC and final native scientific assessment remain pending.
   resolution: Scoped corrections applied and regenerated; issue acceptance remains
     pending final checks.
+- identifier: habitatmech:GOLD.d808a23d62
+  path: data/habitats/terrestrial/tundra_soil.yaml
+  graph_count: 2
+  edge_count: 8
+  status: changed_awaiting_final_checks
+  validation: Overlay ownership, forced canaries, strict validation, full reproduction
+    and ontology correspondence passed for the restored soil and affected records.
+    Post-commit redirects/site, full QC and final native assessment remain pending.
+  resolution: The source unmerge and organic-horizon correction are applied. Source
+    counts and units remain separate, the obsolete area-parent exclusion is deliberately
+    removed, and child material parents are verified.
+  evidence:
+  - PMID:19363072
+  - PMID:31285347
+  issue: https://github.com/CultureBotAI/HabitatMech/issues/2388
+- identifier: habitatmech:GOLD.660a97fe3c
+  path: data/habitats/terrestrial/bulk_soil__9c49c281.yaml
+  graph_count: 0
+  edge_count: 0
+  status: changed_parent_graph_pending
+  assessment: Whole record and exact GOLD path inspected for the unmerge impact. Replace
+    the containing tundra-area parent with the broader restored tundra-soil material.
+    Source assertions and SEEDED/NARROW status remain unchanged. No graph has yet
+    been supported for this bulk-soil target; root removal during sample processing
+    is not sufficient habitat evidence.
+  issue: https://github.com/CultureBotAI/HabitatMech/issues/2388
 prepared_next_batch:
   status: applied and regenerated; final checks and scientific assessment pending
   target_count: 16
@@ -430,26 +463,28 @@ prepared_next_batch:
   authoritative_application: 16 overlays, 8 decision and definition row pairs, 2 exact-source
     parent exclusions, 34 append-only history records.
 checks:
-  overlays: 'passed: 131 overlays, 136 graphs; individual validation of eight edited
-    overlays and repaired main permafrost overlay'
-  strict_target_validation: 'passed: 16 affected targets after the final correction'
-  corpus_reproduction: 'passed: 3209 expected and present, zero missing/extra/differing;
-    exactly 16 expected files changed, inspected canary bytes preserved'
-  ontology_id_label: 'passed after correcting four unsupported node-grounding fields:
-    1217 canonical, 1 accepted synonym, 5 documented exceptions; 2112 entries without
-    adapters remain outside correspondence scope'
-  render: 'passed: full site regenerated; full 3209-record semantic bundle refreshed
-    with 4 encoded and 3205 reused vectors. Following the graph-only repair, all semantic
-    inputs were byte-identical and the existing bundle passed the native current-input
-    verifier.'
+  overlays: 'passed: 134 maintained overlays and 140 graphs, including three new tundra
+    material overlays'
+  strict_target_validation: 'passed: all five affected tundra records; preceding cold-soil
+    targets passed separately'
+  corpus_reproduction: 'passed: 3210 expected and present, zero missing/extra/differing;
+    five affected records exactly match inspected canaries, and the restored source
+    has a native PATHS assignment'
+  ontology_id_label: passed for the 3210-record corpus; existing documented exceptions
+    and no-adapter limits remain
+  render: The preceding 3209-record cold-soil site passed. The tundra unmerge changes
+    the population to 3210; historical redirect, map and site regeneration are pending
+    the required corpus commit.
   qc: Two earlier full-QC runs were interrupted and are not passes. The latest ended
     with 1 citation-format failure, 870 passes and 24 skips in 3070.26 seconds; the
     note-format defect is corrected and its focused regression passed. Fresh full
     QC remains required; unpublished review-base tags still prevent its publication
     prerequisite.
-  history: 'passed: 955 history records'
+  history: 'passed: 964 append-only history records'
   lint: passed
-  curation_floor: passed against origin/main and HEAD
+  curation_floor: One intentional obsolete permafrost context-parent row removed;
+    exact loss inspected with native --allow-loss. The commit message must explain
+    it; default gate will be rerun after commit.
   review_publication: 'Native prerequisite failed for source bases 5298c8bbdd671a36037e0fb3fa874925935deb98
     and aa9860269d03002cdd69d243ab48c9f72c3ff11e: missing durable annotated tags;
     explicit publication approval pending.'
@@ -461,6 +496,9 @@ checks:
     and derived-Markdown verification.
   rendered_graph_tests: 'passed: both causal-graph and protein-example rendering tests;
     2 passed, 31 deselected in 0.19 seconds'
+  tundra_identity_tests: 'Running: existing curated-definition, source-label-exclusion,
+    GOLD-parent and corpus-integrity tests; no failure reported yet and no final pass
+    claimed.'
 source_acquisition: 'Selected original sources are validated and registered with the
   literature CLI. Publication status is receipt-specific: Uroz 2013 and Duc 2009 were
   verified shared, as were Heredia 2025 figure 2, 4 and 7 artifacts. Other selected
@@ -549,22 +587,32 @@ prepared_permafrost_batch:
   append_only_history_records: 32
   changed_generated_records: 16
 prepared_tundra_material_batch:
-  status: Private drafts only; identity corrections and live soil owner remain prerequisites.
-    Apply after the eight-target cold-soil batch.
-  current_target_count: 2
+  status: Maintained inputs and five affected records regenerated; post-commit historical
+    redirect and site pass still required.
+  current_target_count: 3
   proposed_new_live_record: habitatmech:GOLD.d808a23d62
   proposed_new_slug: tundra_soil
   graph_count: 4
   edge_count: 16
-  validation: All three individual overlay schemas passed. The native all-overlay
-    check correctly fails because the proposed soil owner is not yet a live record.
+  validation: All three applied overlay schemas and the complete 134-overlay/140-graph
+    owner-integrity check passed. Five forced canaries preserved exact identities,
+    source counts/units, existing taxa and expected parent changes. Full 3210-record
+    regeneration changed exactly those five records plus PATHS; strict target validation
+    and reproduction passed.
   dependencies:
-  - Unmerge the exact GOLD soil source; preserve PREGO area identity and separate
-    source counts/units.
-  - Correct the organic-horizon citations, definition and strictly broader genus.
-  - Reconcile child parents and the pending permafrost context exclusion after source
-    resolution changes.
-  - Regenerate the existing historical source-identifier redirect to the live soil
-    owner, using native builders.
-  - Extend current coverage accounting for the added live record while retaining the
-    frozen baseline.
+  - After the corpus commit, regenerate the historical tundra source URL to the restored
+    soil owner and verify the area URL remains live.
+  - Refresh full semantic inputs, generated statistics, term requests and site for
+    3210 records.
+  - Check the native curation floor again after the deliberately explained removal
+    is committed.
+  - Complete full QC, final native scientific assessments and the pending review-base
+    publication prerequisite.
+  append_only_history_records: 9
+  affected_record_count: 5
+baseline_population: 3209
+added_live_records:
+- identifier: habitatmech:GOLD.d808a23d62
+  path: data/habitats/terrestrial/tundra_soil.yaml
+  reason: Restore the existing content-derived GOLD soil identity from its merge into
+    ENVO:00000112; retain the frozen 3209-record baseline inventory.

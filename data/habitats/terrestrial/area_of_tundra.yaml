@@ -18,9 +18,6 @@ synonyms:
 - synonym_text: Arctic lands
   synonym_type: RELATED_SYNONYM
   source: PREGO
-- synonym_text: Tundra
-  synonym_type: EXACT_SYNONYM
-  source: GOLD
 - synonym_text: TundraEcosystem
   synonym_type: EXACT_SYNONYM
   source: ENVO
@@ -40,17 +37,8 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: PREGO
 parent_habitats:
-- ENVO:00001998
 - ENVO:01001305
 source_attestations:
-- source: GOLD
-  source_id: gold.ecosystem:5902
-  source_label: Tundra
-  source_path: Environmental > Terrestrial > Soil > Tundra
-  mapping_predicate: skos:exactMatch
-  assertion_count: 98
-  assertion_unit: ORGANISM
-  notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
 - source: PREGO
   source_id: ENVO:00000112
   source_label: area of tundra
@@ -207,16 +195,97 @@ characteristic_taxa:
   score: 4.0
   rank: 25
   candidate_pool: 73
+causal_graphs:
+- graph_id: area_of_tundra_cipehr_warming_dna_responses
+  title: 'Area of tundra: CiPEHR field-warming DNA responses'
+  description: 'A vegetated area belonging to a tundra ecosystem. The CiPEHR experimental
+    plots are an explicitly identified moist acidic tundra area; their sampled soil
+    horizons are study components, not equivalent to the entire area. Johnston et
+    al. 2019, Methods and Figures 1 and 3: the CiPEHR experiment near Eight Mile Lake
+    used three blocks with two snow fences per block, yielding six paired winter-warmed/control
+    plots. Snow accumulation increased winter insulation; extra snow was removed before
+    spring melt. Soil cores were collected after 4.5 years in May 2013. The two sampled
+    layers, 15-25 and 45-55 cm, were analyzed separately. Fences were within-subject
+    factors in the mixed-effects analysis. The warming intervention also changed thaw
+    and ecological conditions, so it is not an isolated enzyme-temperature experiment.
+    All microbial endpoints below are DNA-derived relative abundances, not transcripts,
+    protein activity, absolute cell counts or directly measured methane production.'
+  nodes:
+  - node_id: area_of_tundra_tundra_biome
+    label: area of tundra
+    node_type: HABITAT
+    grounding: ENVO:00000112
+    description: A vegetated area belonging to a tundra ecosystem. The CiPEHR experimental
+      plots are an explicitly identified moist acidic tundra area; their sampled soil
+      horizons are study components, not equivalent to the entire area.
+  - node_id: area_of_tundra_cipehr_four_point_five_year_snow_warming
+    label: CiPEHR winter snow warming versus paired control plots
+    node_type: EXPERIMENTAL_FACTOR
+    description: 'Johnston et al. 2019, Methods and Figures 1 and 3: the CiPEHR experiment
+      near Eight Mile Lake used three blocks with two snow fences per block, yielding
+      six paired winter-warmed/control plots. Snow accumulation increased winter insulation;
+      extra snow was removed before spring melt. Soil cores were collected after 4.5
+      years in May 2013. The two sampled layers, 15-25 and 45-55 cm, were analyzed
+      separately. Fences were within-subject factors in the mixed-effects analysis.
+      The warming intervention also changed thaw and ecological conditions, so it
+      is not an isolated enzyme-temperature experiment. All microbial endpoints below
+      are DNA-derived relative abundances, not transcripts, protein activity, absolute
+      cell counts or directly measured methane production.'
+  - node_id: area_of_tundra_cipehr_transition_methanosarcinales_dna_relative_abundance
+    label: 45-55 cm Methanosarcinales DNA-derived relative abundance
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The relative proportion of metagenome-derived 16S rRNA gene fragments
+      assigned to Methanosarcinales; a community composition measure.
+  - node_id: area_of_tundra_cipehr_active_layer_cazy_relative_abundance
+    label: 15-25 cm carbohydrate-active gene relative abundance
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: DNA annotations matching CAZy references normalized against the more
+      comprehensive Swiss-Prot annotation set; functional potential, not measured
+      substrate degradation.
+  edges:
+  - edge_id: area_of_tundra_tundra_biome_has_cipehr_warming_example
+    subject: area_of_tundra_tundra_biome
+    predicate: has_studied_perturbation
+    object: area_of_tundra_cipehr_four_point_five_year_snow_warming
+    evidence:
+    - reference: PMID:31285347
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: 'Johnston et al. 2019, Methods and Figures 1 and 3: the CiPEHR experiment
+        near Eight Mile Lake used three blocks with two snow fences per block, yielding
+        six paired winter-warmed/control plots. Snow accumulation increased winter
+        insulation; extra snow was removed before spring melt. Soil cores were collected
+        after 4.5 years in May 2013. The two sampled layers, 15-25 and 45-55 cm, were
+        analyzed separately. Fences were within-subject factors in the mixed-effects
+        analysis. The warming intervention also changed thaw and ecological conditions,
+        so it is not an isolated enzyme-temperature experiment. All microbial endpoints
+        below are DNA-derived relative abundances, not transcripts, protein activity,
+        absolute cell counts or directly measured methane production.'
+  - edge_id: area_of_tundra_cipehr_warming_increases_cipehr_transition_methanosarcinales_dna_relative_abundance
+    subject: area_of_tundra_cipehr_four_point_five_year_snow_warming
+    predicate: increases
+    object: area_of_tundra_cipehr_transition_methanosarcinales_dna_relative_abundance
+    evidence:
+    - reference: PMID:31285347
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: 'Results, Soil Community Taxonomic Composition and Figure 1: the 45-55
+        cm layer had 0.54 +/- 0.14% in control versus 1.61 +/- 0.38% in warmed plots
+        (means +/- SEM; six pairs; reported LME P<0.05). This does not establish that
+        this clade mediated field methane release.'
+  - edge_id: area_of_tundra_cipehr_warming_increases_cipehr_active_layer_cazy_relative_abundance
+    subject: area_of_tundra_cipehr_four_point_five_year_snow_warming
+    predicate: increases
+    object: area_of_tundra_cipehr_active_layer_cazy_relative_abundance
+    evidence:
+    - reference: PMID:31285347
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: 'Results, Shifts in Energy-Yielding Metabolisms and Figure 3: warming
+        increased the relative proportion of CAZy annotations by 7.9% in the 15-25
+        cm layer (reported LME P<0.05). The correlation with ecosystem respiration
+        is not represented as proof of gene-level mediation.'
 curation_history:
-- timestamp: '2026-08-13T00:00:00Z'
-  curator: claude-opus-5
-  action: REVIEW
-  changes: 'Reviewed and endorsed the seeder''s own resolution. Multi-source review
-    pass: this record is attested by more than one independent vocabulary, and this
-    source''s label or path was read against the record''s ontology term to check
-    the merge is right. It agrees. Source concepts in the same pass whose labels did
-    not agree were re-decided rather than endorsed; see the pass''s other decisions
-    of the same date. (source concept habitatmech:GOLD.d808a23d62)'
 - timestamp: '2026-08-13T00:00:00Z'
   curator: claude-opus-5
   action: REVIEW
@@ -229,5 +298,13 @@ curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
-  changes: 'Seeded from data/raw/ inventories; attested by GOLD, PREGO. Grounding:
-    EXACT.'
+  changes: 'Seeded from data/raw/ inventories; attested by PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-10T12:32:43Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Added source-scoped experimental examples for the exact area of tundra
+    owner. Carbon-isotope recovery, gene-relative abundance and inferred biological
+    interpretation remain distinct. Habitat/source identity corrections and generated
+    projections require their separate maintained-input changes; no generated record
+    was hand-edited.
+  llm_assisted: true
