@@ -1,0 +1,75 @@
+identifier: ENVO:00002235
+causal_graphs:
+- graph_id: cambisol_noller2022_combined_amendment_pb_response
+  title: Combined amendment and extractable lead in washed vegetable-bed soil
+  description: 'Noller et al. 2022 investigated contaminated Cambisol collected from the upper
+    20 cm of one Austrian pasture and subsequently used in a constructed vegetable-garden experiment.
+    This graph represents the combined vermicompost and biochar amendment of already washed
+    soil, compared with the washed but unamended treatment. Both preparations underwent the
+    source washing, sieving, zero-valent-iron and rinsing procedure. Twelve raised beds held
+    three treatments in a randomized two-block arrangement, four beds per treatment. In March
+    2020 each bed was divided into Phacelia and unmanured halves. The May 2020 endpoint pools
+    both halves: the linked author workbook contains eight half-bed measurements from four beds
+    per treatment. These are not eight independent replicates, and no bed IDs are imputed from
+    row order. Reported concentration direction is retained without endorsing a P value from
+    the aggregated analysis. The graph does not isolate vermicompost from biochar, identify
+    chemical or microbial mediation, establish metal destruction or generalize to all soils
+    in the class. The vegetable-garden and Cambisol applications reuse this same experiment,
+    not independent replication.'
+  nodes:
+  - node_id: cambisol
+    label: cambisol
+    node_type: HABITAT
+    grounding: ENVO:00002235
+    description: The source material was pasture-derived Cambisol, remediated and placed in
+      roof-protected vegetable-growing raised beds. The experiment is explicitly scoped to this
+      prepared material; washing is not evidence that every original pedological property remains
+      unchanged.
+  - node_id: cambisol_noller2022_combined_amendment
+    label: Combined vermicompost and biochar amendment of washed soil
+    node_type: EXPERIMENTAL_FACTOR
+    description: Washed soil received 2.65% dry-weight vermicompost from food waste and horse
+      manure together with 2.41% dry-weight biochar from paper sludge and grain husks, produced
+      at 550 degrees C. The comparison is the same washed-soil treatment without these two amendments;
+      it is not untreated contaminated soil.
+  - node_id: cambisol_noller2022_extractable_pb
+    label: NH4NO3-extractable soil lead concentration in May 2020
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Lead concentration in a 1 M NH4NO3 extract at 1:2.5 solid-to-liquid ratio,
+      reported in mg/kg dry soil. This is an operationally extractable pool, not total metal
+      removal, plant uptake or measured risk reduction.
+  edges:
+  - edge_id: cambisol_noller2022_has_amendment_experiment
+    subject: cambisol
+    predicate: has_experimental_treatment
+    object: cambisol_noller2022_combined_amendment
+    evidence:
+    - reference: PMID:36355942
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Original Methods 2.1 and 2.3 identify the source Cambisol and the constructed vegetable-garden
+        beds, treatment composition and randomized allocation. Four beds per treatment contain
+        prepared material from one source location; plot replication is not independent source-site
+        replication. This is a context edge for the scoped intervention.
+  - edge_id: cambisol_noller2022_amendment_lowers_extractable_pb
+    subject: cambisol_noller2022_combined_amendment
+    predicate: decreases
+    object: cambisol_noller2022_extractable_pb
+    evidence:
+    - reference: PMID:36355942
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Original Methods 2.4, Results 3.2 and Table 3 report May 2020 NH4NO3-extractable
+        Pb of 0.48 mg/kg in washed/amended soil versus 0.87 mg/kg in washed-only soil. The linked
+        dataset DOI 10.6084/m9.figshare.20449251.v1, Mastersheet.xlsx, Soil Data X23:X38, verifies
+        means 0.4775 and 0.8725 across the two halves of four beds per treatment. The graph
+        retains the observed treatment-response direction, not a new significance claim. Neither
+        individual amendment effects nor a sole sorption, pH or microbial mediator are established.
+curation_history:
+- timestamp: '2026-12-10T19:08:08Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  llm_assisted: true
+  changes: Add the inspected combined vermicompost/biochar treatment and operational lead-pool
+    response. Retain the prepared soil, one-source site, four-bed/two-half sampling scope and
+    explicit shared-experiment reuse; do not infer component-specific or microbial mediation.
