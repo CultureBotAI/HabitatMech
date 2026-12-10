@@ -1,252 +1,236 @@
 identifier: ENVO:01000628
 causal_graphs:
 - graph_id: plant_litter_lignocellulose_decomposition
-  title: Plant litter lignocellulose decomposition
-  description: Dead leaves, bark, needles, and twigs expose lignocellulose and
-    soluble plant metabolites to decomposer fungi and bacteria; fungal
-    extracellular enzymes depolymerize cellulose and lignin, bacterial taxa
-    succeed on the changing substrate pool, and the consortium mineralizes
-    plant carbon and nutrients into soil organic matter and dissolved organic
-    matter.
+  title: 'Plant litter: fungal hydrolase detection and extract activity'
+  description: Schneider et al. 2012 sampled the beech leaf-litter L horizon at four Austrian
+    forest sites in February and May 2009, with three 10-by-10-m plots within a 50-by-50-m area
+    per site. The samples are litter, not the underlying soil. Metaproteomic assignments and
+    laboratory activity assays are distinct observations. Site and season comparisons do not
+    experimentally isolate pH, nutrient availability or fungal effects on bacteria.
   nodes:
   - node_id: plant_litter
     label: plant litter
     node_type: HABITAT
+    description: Dead fallen plant material. The sampled beech litter and litter-leaching microcosms
+      are bounded study examples, not a universal decomposition sequence.
     grounding: ENVO:01000628
-  - node_id: fallen_plant_tissues
-    label: fallen plant tissues
-    node_type: ENVIRONMENTAL_FACTOR
-  - node_id: lignocellulose
-    label: lignocellulose
-    node_type: CHEMICAL
-  - node_id: soluble_litter_dom
-    label: soluble litter dissolved organic matter
-    node_type: CHEMICAL
-  - node_id: saprotrophic_fungi
-    label: saprotrophic fungi
+  - node_id: plant_litter_sampled_beech_leaves
+    label: Sampled beech leaf litter
+    node_type: HABITAT
+    description: Fagus sylvatica L-horizon material at Achenkirch, Klausenleopoldsdorf, Ort
+      and Schottenwald; no field carbon-mineralization rate was measured.
+  - node_id: plant_litter_sampled_fungal_community
+    label: Fungi detected in the sampled beech litter
     node_type: COMMUNITY
+    description: Fungal assignments from community metaproteomics, supported by complementary
+      community analyses; spectra are not absolute cell counts.
   - node_id: fungal_extracellular_enzymes
-    label: fungal extracellular enzymes
+    label: Fungal extracellular hydrolase pool
     node_type: MOLECULAR_FUNCTION
-    description: Multispecies community pool of fungal extracellular hydrolytic
-      and oxidative enzymes in decomposing leaf litter; cited metaproteomic,
-      assay, and review studies (PMID:22402400, PMID:17089664,
-      DOI:10.1007/s11284-007-0390-z) profile community-level enzyme classes rather
-      than a single reference organism's UniProtKB accession, so protein_examples
-      are inapplicable.
-  - node_id: lignin_depolymerization
-    label: lignin depolymerization
-    node_type: PATHWAY
-  - node_id: cellulose_depolymerization
-    label: cellulose depolymerization
-    node_type: PATHWAY
-  - node_id: cellulolytic_bacteria
-    label: cellulolytic bacteria
-    node_type: COMMUNITY
-  - node_id: fungal_mycelium_consumers
-    label: fungal-mycelium consumers
-    node_type: COMMUNITY
-  - node_id: microbial_succession
-    label: microbial succession
+    description: Multispecies community pool of detected fungal hydrolases, including cellulases
+      and xylanases. Protein-cluster assignments do not identify a single verified UniProtKB
+      reference protein; protein_examples are inapplicable. No ligninolytic enzyme was detected
+      in this study, and absence of bacterial enzyme detection is not a universal claim that
+      bacteria lack such activity.
+  - node_id: plant_litter_beech_extract
+    label: Filter-sterilized beech-litter extract
+    node_type: EXPERIMENTAL_FACTOR
+    description: 600 mg frozen, ground litter extracted in 4 mL pH-6 phosphate buffer with Triton
+      X-100 and polyvinylpolyrrolidone for one hour at 4 C, then centrifuged and filtered.
+  - node_id: plant_litter_cmc_reducing_group_release
+    label: Reducing-group release in the carboxymethyl-cellulose assay
     node_type: COMMUNITY_PROCESS
-  - node_id: litter_carbon_mineralization
-    label: litter carbon mineralization
+    description: Extract activity on supplied laboratory substrate, measured by dinitrosalicylic-acid
+      chemistry in glucose-equivalent units; not field litter-carbon mineralization.
+  - node_id: plant_litter_xylan_reducing_group_release
+    label: Reducing-group release in the xylan assay
     node_type: COMMUNITY_PROCESS
-  - node_id: nutrient_release
-    label: nutrient release
-    node_type: COMMUNITY_PROCESS
-  - node_id: soil_organic_matter_inputs
-    label: soil organic matter inputs
-    node_type: CHEMICAL
+    description: Extract activity on supplied oat-spelt xylan; neither a direct N/P-release
+      measurement nor proof of one fungal protein causing the entire assay response.
   edges:
-  - edge_id: plant_litter_accumulates_fallen_tissues
+  - edge_id: plant_litter_has_sampled_beech_component
     subject: plant_litter
-    predicate: accumulates
-    object: fallen_plant_tissues
-    description: Plant litter accumulates dead fallen leaves, bark, needles, and
-      twigs on the soil surface.
+    predicate: has_studied_example
+    object: plant_litter_sampled_beech_leaves
     evidence:
-    - reference: PMID:16917528
-      snippet: Role of phyllosphere fungi of forest trees
-      notes: Osono reviewed how fungi already present on living foliage seed
-        decomposer communities after leaves senesce into litter.
-  - edge_id: fallen_tissues_supply_lignocellulose
-    subject: fallen_plant_tissues
-    predicate: supplies
-    object: lignocellulose
-    description: Fallen plant tissues supply cellulose, hemicellulose, and
-      lignin polymers that dominate plant-litter decomposition.
+    - reference: PMID:22402400
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Original Methods identify beech leaf litter sampled from the L horizon at four
+        sites and two dates. Schneider et al. 2012 sampled the beech leaf-litter L horizon at
+        four Austrian forest sites in February and May 2009, with three 10-by-10-m plots within
+        a 50-by-50-m area per site. The samples are litter, not the underlying soil. Metaproteomic
+        assignments and laboratory activity assays are distinct observations. Site and season
+        comparisons do not experimentally isolate pH, nutrient availability or fungal effects
+        on bacteria.
+  - edge_id: plant_litter_beech_harbors_detected_fungi
+    subject: plant_litter_sampled_beech_leaves
+    predicate: harbors
+    object: plant_litter_sampled_fungal_community
     evidence:
-    - reference: DOI:10.1007/s11284-007-0390-z
-      snippet: Ecology of ligninolytic fungi associated with leaf litter decomposition
-      notes: Osono reviewed fungal decomposition of lignin and cellulose during
-        leaf litter decay.
-  - edge_id: litter_leaches_soluble_dom
-    subject: plant_litter
-    predicate: releases
-    object: soluble_litter_dom
-    description: Fresh litter leaches soluble dissolved organic matter that
-      fuels early microbial growth in the litter layer.
-    evidence:
-    - reference: PMID:35523988
-      snippet: Microbial community functioning during plant litter decomposition
-      notes: Schroeter and colleagues tracked DOM molecular changes and
-        community function during early litter decomposition.
-  - edge_id: lignocellulose_selects_saprotrophic_fungi
-    subject: lignocellulose
-    predicate: selects for
-    object: saprotrophic_fungi
-    description: Recalcitrant plant polymers select fungi able to enzymatically
-      depolymerize lignocellulosic litter.
-    evidence:
-    - reference: PMID:23051693
-      snippet: decomposing leaf litter undergoes rapid successional changes
-      notes: Voriskova and Baldrian followed fungal succession during leaf
-        litter decomposition.
-  - edge_id: saprotrophic_fungi_secrete_enzymes
-    subject: saprotrophic_fungi
-    predicate: expresses
+    - reference: PMID:22402400
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Original Results identify fungal protein assignments; the authors compare them
+        with phospholipid fatty-acid and cultivation results. Relative spectral abundance is
+        kept distinct from organism abundance.
+  - edge_id: plant_litter_fungi_have_detected_hydrolases
+    subject: plant_litter_sampled_fungal_community
+    predicate: has_detected_protein_function
     object: fungal_extracellular_enzymes
-    description: Saprotrophic fungi secrete extracellular hydrolytic and
-      oxidative enzymes into litter.
     evidence:
     - reference: PMID:22402400
-      snippet: Metaproteomics reveals major microbial players
-      notes: Schneider and colleagues used metaproteomics to show that fungi
-        produced all detected extracellular hydrolytic enzymes during beech leaf
-        litter decomposition.
-  - edge_id: fungal_enzymes_depolymerize_cellulose
-    subject: fungal_extracellular_enzymes
-    predicate: drives
-    object: cellulose_depolymerization
-    description: Hydrolytic fungal enzymes break cellulose and hemicellulose
-      polymers into smaller plant-derived molecules.
-    evidence:
-    - reference: PMID:17089664
-      snippet: differential extracellular enzyme activities
-      notes: Romani and colleagues compared bacterial and fungal extracellular
-        enzyme activities on decomposing litter.
-  - edge_id: fungal_enzymes_depolymerize_lignin
-    subject: fungal_extracellular_enzymes
-    predicate: drives
-    object: lignin_depolymerization
-    description: Oxidative fungal enzymes attack recalcitrant aromatic lignin in
-      later stages of leaf litter decay.
-    evidence:
-    - reference: DOI:10.1007/s11284-007-0390-z
-      snippet: ligninolytic fungi
-      notes: Osono reviewed ligninolytic fungi and lignin decomposition during
-        leaf litter decay.
-  - edge_id: depolymerization_releases_dom
-    subject: cellulose_depolymerization
-    predicate: contributes to
-    object: soluble_litter_dom
-    description: Enzymatic depolymerization converts structural plant polymers
-      into lower-molecular-weight dissolved organic substrates.
-    evidence:
-    - reference: PMID:35523988
-      snippet: dissolved organic matter
-      notes: Schroeter and colleagues linked DOM composition with functional
-        adaptation of decomposer communities to plant litter substrates.
-  - edge_id: soluble_dom_fuels_bacteria
-    subject: soluble_litter_dom
-    predicate: supports
-    object: cellulolytic_bacteria
-    description: Soluble plant-derived organic matter supports bacteria that
-      grow during litter decay.
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Results identify extracellular hydrolytic enzyme classes only among fungal
+        protein assignments in the sampled material. Cellulases were the most abundant detected
+        class. This is metaproteomic detection with reference-database and extraction limits,
+        not an isolated secretion experiment or lignin-degradation assay.
+  - edge_id: plant_litter_beech_provides_assayed_extract
+    subject: plant_litter_sampled_beech_leaves
+    predicate: provides_assayed_extract
+    object: plant_litter_beech_extract
     evidence:
     - reference: PMID:22402400
-      snippet: bacterial proteins increase
-      notes: Schneider and colleagues observed increasing bacterial proteins and
-        taxon-specific bacterial functions during litter decomposition.
-  - edge_id: decomposing_litter_selects_cellulolytic_bacteria
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original activity-assay Methods describe the extraction and filter-sterilized supernatant
+        used for both assays.
+  - edge_id: plant_litter_extract_has_cmc_hydrolytic_activity
+    subject: plant_litter_beech_extract
+    predicate: has_measured_hydrolytic_activity
+    object: plant_litter_cmc_reducing_group_release
+    evidence:
+    - reference: PMID:22402400
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Methods mix 250 microlitres of extract with 250 microlitres of 1% carboxymethyl
+        cellulose in pH-6 phosphate buffer and incubate at 40 C for 3.5 hours. Reducing groups
+        are reported in glucose-equivalent units. Results report measured cellulolytic activity
+        and a weak correlation with cellulase spectral abundance (r-squared 0.285, P=0.033),
+        not a protein-specific causal partition.
+  - edge_id: plant_litter_extract_has_xylan_hydrolytic_activity
+    subject: plant_litter_beech_extract
+    predicate: has_measured_hydrolytic_activity
+    object: plant_litter_xylan_reducing_group_release
+    evidence:
+    - reference: PMID:22402400
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Methods mix 250 microlitres of extract with 250 microlitres of 1.5% oat-spelt
+        xylan in pH-6 phosphate buffer and incubate at 40 C for two hours. Measured reducing-group
+        release establishes extract activity. Results report no significant abundance-activity
+        correlation for xylanase; no such causal correspondence is inferred.
+- graph_id: plant_litter_water_leaching_dom
+  title: 'Plant litter: measured dissolved organic matter leaching'
+  description: Schroeter et al. 2022 collected recently fallen litter from Hainich and Linde,
+    Germany, in October 2017. Four litter types from each site were dried at 40 C for 72 hours,
+    cut and mixed at 3 g litter per 100 g final mixture with precombusted acid-washed sand.
+    The 24 microcosms comprised three laboratory replicates per litter/site combination, with
+    three sand-only blanks. Water leachates were collected on days 2, 4, 8, 15 and 22. The source
+    contains an inconsistent common-name/scientific-name pairing for one broadleaf type; no
+    corrected botanical identity is invented. Measured DOM chemistry, bacterial community profiles
+    and inferred pathway assignments do not isolate enzymatic depolymerization, microbial carbon
+    mineralization, N/P release or antibiotic inhibition.
+  nodes:
+  - node_id: plant_litter
+    label: plant litter
+    node_type: HABITAT
+    description: Dead fallen plant material. The sampled beech litter and litter-leaching microcosms
+      are bounded study examples, not a universal decomposition sequence.
+    grounding: ENVO:01000628
+  - node_id: plant_litter_water_leaching_microcosms
+    label: Water-leached litter and sand microcosms
+    node_type: EXPERIMENTAL_FACTOR
+    description: Schroeter et al. 2022 collected recently fallen litter from Hainich and Linde,
+      Germany, in October 2017. Four litter types from each site were dried at 40 C for 72 hours,
+      cut and mixed at 3 g litter per 100 g final mixture with precombusted acid-washed sand.
+      The 24 microcosms comprised three laboratory replicates per litter/site combination, with
+      three sand-only blanks. Water leachates were collected on days 2, 4, 8, 15 and 22. The
+      source contains an inconsistent common-name/scientific-name pairing for one broadleaf
+      type; no corrected botanical identity is invented. Measured DOM chemistry, bacterial community
+      profiles and inferred pathway assignments do not isolate enzymatic depolymerization, microbial
+      carbon mineralization, N/P release or antibiotic inhibition.
+  - node_id: soluble_litter_dom
+    label: Dissolved organic matter in litter leachates
+    node_type: CHEMICAL
+    description: Organic matter collected in filtered water leachates. Sum-formula and pathway
+      annotations do not uniquely identify molecular structures, microbial origin or causal
+      biosynthetic flux.
+  edges:
+  - edge_id: plant_litter_has_studied_water_leaching
     subject: plant_litter
-    predicate: selects for
-    object: cellulolytic_bacteria
-    description: Leaf litter selects bacterial decomposers with cellulolytic
-      potential as decay progresses.
-    evidence:
-    - reference: PMID:27543318
-      snippet: Bacterial succession on decomposing leaf litter
-      notes: Tlaskal and colleagues found a bacterial succession pattern that
-        included cellulolytic taxa on decomposing leaf litter.
-  - edge_id: fungal_biomass_feeds_mycelium_consumers
-    subject: saprotrophic_fungi
-    predicate: supports
-    object: fungal_mycelium_consumers
-    description: Expanding fungal mycelia create bacterial niches for organisms
-      that can consume fungal biomass.
-    evidence:
-    - reference: PMID:27543318
-      snippet: potential decomposers of fungal mycelia
-      notes: Tlaskal and colleagues identified bacterial taxa with potential to
-        consume fungal mycelia during leaf litter decomposition.
-  - edge_id: substrate_change_drives_succession
-    subject: soluble_litter_dom
-    predicate: shapes
-    object: microbial_succession
-    description: Changes in soluble DOM and polymer availability drive
-      successional shifts in litter decomposer communities.
-    evidence:
-    - reference: PMID:27357176
-      snippet: community dynamics of bacteria and fungi
-      notes: Purahong and colleagues characterized coupled bacterial and fungal
-        community dynamics through litter decomposition.
-  - edge_id: decomposer_succession_mineralizes_carbon
-    subject: microbial_succession
-    predicate: drives
-    object: litter_carbon_mineralization
-    description: Successional fungal and bacterial decomposers mineralize plant
-      carbon as litter decays.
-    evidence:
-    - reference: PMID:22402400
-      snippet: biogeochemical functions
-      notes: Schneider and colleagues linked decomposer taxa with protein-level
-        biogeochemical functions during litter decay.
-  - edge_id: mineralization_releases_nutrients
-    subject: litter_carbon_mineralization
-    predicate: releases
-    object: nutrient_release
-    description: Microbial decomposition releases plant-bound carbon and
-      nutrients from the litter layer.
+    predicate: has_studied_leaching_experiment
+    object: plant_litter_water_leaching_microcosms
     evidence:
     - reference: PMID:35523988
-      snippet: plant litter decomposition
-      notes: Schroeter and colleagues coupled DOM chemistry with microbial
-        functions during plant-litter decomposition.
-  - edge_id: decomposition_feeds_soil_organic_matter
-    subject: microbial_succession
-    predicate: contributes to
-    object: soil_organic_matter_inputs
-    description: Litter decomposer succession turns fallen plant tissues into
-      dissolved and particulate inputs to soil organic matter.
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original sampling and microcosm Methods identify recently fallen litter, including
+        unambiguously named beech and pine. Schroeter et al. 2022 collected recently fallen
+        litter from Hainich and Linde, Germany, in October 2017. Four litter types from each
+        site were dried at 40 C for 72 hours, cut and mixed at 3 g litter per 100 g final mixture
+        with precombusted acid-washed sand. The 24 microcosms comprised three laboratory replicates
+        per litter/site combination, with three sand-only blanks. Water leachates were collected
+        on days 2, 4, 8, 15 and 22. The source contains an inconsistent common-name/scientific-name
+        pairing for one broadleaf type; no corrected botanical identity is invented. Measured
+        DOM chemistry, bacterial community profiles and inferred pathway assignments do not
+        isolate enzymatic depolymerization, microbial carbon mineralization, N/P release or
+        antibiotic inhibition.
+  - edge_id: plant_litter_microcosms_release_measured_dom
+    subject: plant_litter_water_leaching_microcosms
+    predicate: releases
+    object: soluble_litter_dom
     evidence:
-    - reference: PMID:27357176
-      snippet: Life in leaf litter
-      notes: Purahong and colleagues followed fungal and bacterial communities
-        during forest litter decomposition and its transition into the soil
-        organic layer.
+    - reference: PMID:35523988
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Methods collect leachates after adding 100 mL ultrapure water, using brief
+        soft vacuum to avoid prolonged standing water. Sand-only blanks had no measurable TOC
+        release or pH effect. Results characterize molecular signals in litter leachates. The
+        endpoint supports leaching from this combined litter-community preparation; it does
+        not identify direct cellulose-hydrolysis products or demonstrate that this DOM causes
+        bacterial growth.
 curation_history:
 - timestamp: '2026-09-04T00:00:00Z'
   curator: codex
   action: ADD_CAUSAL_GRAPH
-  changes: Added a plant-litter lignocellulose decomposition graph backed by
-    PMID:16917528, DOI:10.1007/s11284-007-0390-z, PMID:35523988,
-    PMID:23051693, PMID:22402400, PMID:17089664, PMID:27543318, and
-    PMID:27357176.
+  changes: Added a plant-litter lignocellulose decomposition graph backed by PMID:16917528,
+    DOI:10.1007/s11284-007-0390-z, PMID:35523988, PMID:23051693, PMID:22402400, PMID:17089664,
+    PMID:27543318, and PMID:27357176.
   llm_assisted: true
 - timestamp: '2026-10-20T00:00:00Z'
   curator: antigravity-claude-opus-4-6
   action: REVISE_CAUSAL_GRAPH
   changes: Retyped saprotrophic_fungi, cellulolytic_bacteria, and fungal_mycelium_consumers
     from TAXON to COMMUNITY, fungal_extracellular_enzymes from TRAIT to MOLECULAR_FUNCTION,
-    and microbial_succession from STATE to COMMUNITY_PROCESS; refined PMID:22402400
-    notes on saprotrophic_fungi_secrete_enzymes to reflect fungal-specific extracellular
-    hydrolase detection in beech leaf litter.
+    and microbial_succession from STATE to COMMUNITY_PROCESS; refined PMID:22402400 notes on
+    saprotrophic_fungi_secrete_enzymes to reflect fungal-specific extracellular hydrolase detection
+    in beech leaf litter.
   llm_assisted: true
 - timestamp: '2026-10-25T05:46:00Z'
   curator: antigravity-claude-opus-4-6
   action: REVISE_CAUSAL_GRAPH
-  changes: 'Documented multispecies enzyme-pool scope and protein_examples
-    inapplicability on fungal_extracellular_enzymes.'
+  changes: Documented multispecies enzyme-pool scope and protein_examples inapplicability on
+    fungal_extracellular_enzymes.
   llm_assisted: true
+- timestamp: '2026-12-10T16:04:50Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  llm_assisted: true
+  changes: 'Replace the composite succession/mineralization chain with separately scoped primary-study
+    observations of hydrolase detection, extract activity and DOM leaching. Preserve the original
+    graph ID and the plant_litter, fungal_extracellular_enzymes and soluble_litter_dom node
+    identities. Retire the old composite edge claims rather than assigning their IDs a new assay
+    meaning: plant_litter_accumulates_fallen_tissues, fallen_tissues_supply_lignocellulose,
+    litter_leaches_soluble_dom, lignocellulose_selects_saprotrophic_fungi, saprotrophic_fungi_secrete_enzymes,
+    fungal_enzymes_depolymerize_cellulose, fungal_enzymes_depolymerize_lignin, depolymerization_releases_dom,
+    soluble_dom_fuels_bacteria, decomposing_litter_selects_cellulolytic_bacteria, fungal_biomass_feeds_mycelium_consumers,
+    substrate_change_drives_succession, decomposer_succession_mineralizes_carbon, mineralization_releases_nutrients,
+    decomposition_feeds_soil_organic_matter. Retire unused nodes: fallen_plant_tissues, lignocellulose,
+    saprotrophic_fungi, lignin_depolymerization, cellulose_depolymerization, cellulolytic_bacteria,
+    fungal_mycelium_consumers, microbial_succession, litter_carbon_mineralization, nutrient_release,
+    soil_organic_matter_inputs. Romani2006 full-text assays use artificial substrates and do
+    not directly establish the former polymer-depolymerization edge. The unused succession/review
+    claims are not all disproved; their broader mechanisms remain outside this bounded replacement.
+    No protein examples are removed or invented. See issue #2397.'

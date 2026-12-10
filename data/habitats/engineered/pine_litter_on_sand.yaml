@@ -1,8 +1,7 @@
 identifier: habitatmech:GOLD.1d6e2dd200
 label: pine needle litter on sand microcosm
-definition: An anthropogenic environment consisting of an oligotrophic experimental
-  microcosm containing pine needle litter layered over quartz sand to study litter-decomposing
-  fungal and bacterial succession under nutrient limitation.
+definition: An anthropogenic experimental environment consisting of milled pine needle
+  litter placed on sand and inoculated with a soil-derived microbial community.
 definition_source: HabitatMech
 habitat_category: ENGINEERED
 grounding_status: UNGROUNDED
@@ -21,24 +20,265 @@ source_attestations:
   source_path: Engineered > Artificial ecosystem > Nutrient-poor > Pine litter on
     sand
   notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: pine_litter_on_sand_invasion_dose_response
+  title: 'Pine litter microcosm: inoculum-dose responses'
+  description: Albright et al. 2020, mBio, preadapted soil-derived microbial communities
+    for 30 days in 125-mL bottles containing 0.1 g milled Pinus ponderosa litter on
+    5 g sand, in the dark at 25 C. The initial soil suspension contained NH4NO3 at
+    1 mg/mL. In the subsequent 30-day invasion experiment, 0.5 mL of an undiluted
+    or 1:4-diluted invader suspension was added to resident communities. The factorial
+    design crossed invader and resident identity, dose and one versus four introductions,
+    with three assigned microcosm replicates per combination. CO2 was measured by
+    gas chromatography and headspace replaced with sterile-filtered air; endpoint
+    DOC was measured after 0.2-micrometre filtration with a wet-oxidation TOC analyzer.
+    Dose is an intervention on the whole inoculum, including living cells and carried
+    material; it does not isolate an exact absolute cell number or a taxon-specific
+    interaction. Litter inocula were not biomass-standardized across source communities.
+    CO2 and DOC are whole-microcosm endpoints without isotope partitioning of litter
+    versus introduced carbon. The source describes this environment as nutrient-poor
+    relative to R2A and does not establish quartz identity or universal nutrient limitation.
+    No competition, facilitation, antimicrobial pathway, protein or exact taxon is
+    assigned a causal role. The frequency effect on DOC is model-dependent (Table
+    S1 full-model P=0.0521, reduced-model P=0.0405); no frequency-effect edge is asserted.
+    Percentage variance attributed to dose is not a percentage increase in respiration
+    or DOC.
+  nodes:
+  - node_id: pine_litter_on_sand_microcosm
+    label: Pine needle litter on sand microcosm
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.1d6e2dd200
+    description: An experimentally constructed litter-on-sand habitat. The studies
+      below supply bounded examples, not universal field-soil rates or a quartz-sand
+      identity.
+  - node_id: pine_litter_high_invasion_dose
+    label: Higher invader-inoculum dose
+    node_type: EXPERIMENTAL_FACTOR
+    description: Undiluted versus 1:4-diluted inoculum in the specified factorial
+      invasion experiment; whole-suspension intervention.
+  - node_id: pine_litter_invasion_co2
+    label: Cumulative microcosm CO2 production during the invasion phase
+    node_type: COMMUNITY_PROCESS
+    description: Whole-community respiration over the second 30-day phase; not isotope-resolved
+      litter-carbon loss or a field flux.
+  - node_id: pine_litter_invasion_doc
+    label: Dissolved organic carbon at the end of the invasion phase
+    node_type: COMMUNITY_PROCESS
+    description: Filtered, wet-oxidation total organic carbon measurement; not a direct
+      rate of cellulose hydrolysis or a particular exudate.
+  edges:
+  - edge_id: pine_litter_has_invasion_dose_experiment
+    subject: pine_litter_on_sand_microcosm
+    predicate: has_studied_experimental_factor
+    object: pine_litter_high_invasion_dose
+    evidence:
+    - reference: PMID:33109758
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Methods identify the litter-on-sand environment and the dose
+        intervention. Albright et al. 2020, mBio, preadapted soil-derived microbial
+        communities for 30 days in 125-mL bottles containing 0.1 g milled Pinus ponderosa
+        litter on 5 g sand, in the dark at 25 C. The initial soil suspension contained
+        NH4NO3 at 1 mg/mL. In the subsequent 30-day invasion experiment, 0.5 mL of
+        an undiluted or 1:4-diluted invader suspension was added to resident communities.
+        The factorial design crossed invader and resident identity, dose and one versus
+        four introductions, with three assigned microcosm replicates per combination.
+        CO2 was measured by gas chromatography and headspace replaced with sterile-filtered
+        air; endpoint DOC was measured after 0.2-micrometre filtration with a wet-oxidation
+        TOC analyzer.
+  - edge_id: pine_litter_higher_dose_increases_microcosm_co2
+    subject: pine_litter_high_invasion_dose
+    predicate: increases
+    object: pine_litter_invasion_co2
+    evidence:
+    - reference: PMID:33109758
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Original Results and visually inspected Figure S1b show higher CO2 in
+        high-dose than low-dose litter microcosms. Table S1g/h embedded EMF text and
+        coordinates were inspected: dose P=5.63e-5 in the reduced model and P=5.65e-5
+        in the complete model. Effects depend on the studied community combinations;
+        the average invaded-versus-control litter contrast is not significant. Dose
+        is an intervention on the whole inoculum, including living cells and carried
+        material; it does not isolate an exact absolute cell number or a taxon-specific
+        interaction. Litter inocula were not biomass-standardized across source communities.
+        CO2 and DOC are whole-microcosm endpoints without isotope partitioning of
+        litter versus introduced carbon. The source describes this environment as
+        nutrient-poor relative to R2A and does not establish quartz identity or universal
+        nutrient limitation. No competition, facilitation, antimicrobial pathway,
+        protein or exact taxon is assigned a causal role. The frequency effect on
+        DOC is model-dependent (Table S1 full-model P=0.0521, reduced-model P=0.0405);
+        no frequency-effect edge is asserted. Percentage variance attributed to dose
+        is not a percentage increase in respiration or DOC.'
+  - edge_id: pine_litter_higher_dose_increases_endpoint_doc
+    subject: pine_litter_high_invasion_dose
+    predicate: increases
+    object: pine_litter_invasion_doc
+    evidence:
+    - reference: PMID:33109758
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Results and visually inspected Figure S1d show higher DOC in
+        high-dose than low-dose litter microcosms. Table S1c/d text gives dose P=0.00154
+        in the reduced model and P=0.0027 in the complete model. Killed-inoculum controls
+        have higher DOC than either live-dose group, so this is not a claim that live
+        invasion generally increases DOC versus killed controls. Dose is an intervention
+        on the whole inoculum, including living cells and carried material; it does
+        not isolate an exact absolute cell number or a taxon-specific interaction.
+        Litter inocula were not biomass-standardized across source communities. CO2
+        and DOC are whole-microcosm endpoints without isotope partitioning of litter
+        versus introduced carbon. The source describes this environment as nutrient-poor
+        relative to R2A and does not establish quartz identity or universal nutrient
+        limitation. No competition, facilitation, antimicrobial pathway, protein or
+        exact taxon is assigned a causal role. The frequency effect on DOC is model-dependent
+        (Table S1 full-model P=0.0521, reduced-model P=0.0405); no frequency-effect
+        edge is asserted. Percentage variance attributed to dose is not a percentage
+        increase in respiration or DOC.
+- graph_id: pine_litter_on_sand_initial_inoculum_dilution
+  title: 'Pine litter microcosm: initial dilution and respiration'
+  description: Albright et al. 2020, PLoS ONE, Experiment 1 used microbial suspensions
+    from twelve southwest-US surface soils. One gram of each soil was suspended in
+    9 mL PBS with NH4NO3 at 1 mg/mL, centrifuged and resuspended before serial dilution
+    to 10^-1, 10^-2 and 10^-3. Each 125-mL bottle contained approximately 5 g sand
+    and 0.1 g sterilized milled Pinus ponderosa litter and received 1.3 mL inoculum.
+    Two microcosms per soil and dilution yielded 72 bottles, incubated in the dark
+    at 25 C. CO2 was sampled on days 2, 5, 9, 16, 23 and 30, with sterile-air headspace
+    replacement. This is a dilution intervention on a community suspension, not an
+    independent manipulation of biomass at fixed composition. The companion experiment
+    detected bacterial composition and diversity changes with dilution. Washing was
+    intended to reduce carried soil chemistry but does not prove its complete elimination.
+    Cumulative CO2 is distinct from each later interval respiration rate; the latter
+    no longer differed significantly by dilution from days 9–16 onward. The 3-year
+    trajectory and biomass convergence are model outputs, not measured field or microcosm
+    endpoints. The source reports inconsistent exact day-2 percentage differences
+    between Results and Discussion; no reconciled early effect size is invented. This
+    separate experiment is linked to PRJNA601499, not the source-associated invasion
+    study PRJNA557183.
+  nodes:
+  - node_id: pine_litter_on_sand_microcosm
+    label: Pine needle litter on sand microcosm
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.1d6e2dd200
+    description: An experimentally constructed litter-on-sand habitat. The studies
+      below supply bounded examples, not universal field-soil rates or a quartz-sand
+      identity.
+  - node_id: pine_litter_initial_high_dilution
+    label: More dilute initial soil-community inoculum
+    node_type: EXPERIMENTAL_FACTOR
+    description: The 10^-3 versus 10^-1 suspension comparison within each source community;
+      100-fold relative dilution, not a verified absolute cell-count contrast.
+  - node_id: pine_litter_early_co2
+    label: CO2 production during the first two incubation days
+    node_type: COMMUNITY_PROCESS
+    description: Early measured respiration in the first experiment, not a three-year
+      projection or an inferred growth rate.
+  - node_id: pine_litter_day30_cumulative_co2
+    label: Cumulative CO2 production through day 30
+    node_type: COMMUNITY_PROCESS
+    description: Measured cumulative microcosm respiration, separate from the respiration
+      rate in the final interval.
+  edges:
+  - edge_id: pine_litter_has_initial_dilution_experiment
+    subject: pine_litter_on_sand_microcosm
+    predicate: has_studied_experimental_factor
+    object: pine_litter_initial_high_dilution
+    evidence:
+    - reference: PMID:32059014
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Experiment 1 Methods identify the litter-on-sand setup and three
+        dilution levels within twelve source communities. Albright et al. 2020, PLoS
+        ONE, Experiment 1 used microbial suspensions from twelve southwest-US surface
+        soils. One gram of each soil was suspended in 9 mL PBS with NH4NO3 at 1 mg/mL,
+        centrifuged and resuspended before serial dilution to 10^-1, 10^-2 and 10^-3.
+        Each 125-mL bottle contained approximately 5 g sand and 0.1 g sterilized milled
+        Pinus ponderosa litter and received 1.3 mL inoculum. Two microcosms per soil
+        and dilution yielded 72 bottles, incubated in the dark at 25 C. CO2 was sampled
+        on days 2, 5, 9, 16, 23 and 30, with sterile-air headspace replacement.
+  - edge_id: pine_litter_initial_dilution_reduces_early_co2
+    subject: pine_litter_initial_high_dilution
+    predicate: decreases
+    object: pine_litter_early_co2
+    evidence:
+    - reference: PMID:32059014
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Experiment 1 Results report lower early respiration with greater
+        dilution and an initial dilution-within-community effect (nested ANOVA F24,36=13.7,
+        P<0.001). The exact first-two-day percentage is inconsistent between Results
+        and Discussion and is not assigned. This is a dilution intervention on a community
+        suspension, not an independent manipulation of biomass at fixed composition.
+        The companion experiment detected bacterial composition and diversity changes
+        with dilution. Washing was intended to reduce carried soil chemistry but does
+        not prove its complete elimination. Cumulative CO2 is distinct from each later
+        interval respiration rate; the latter no longer differed significantly by
+        dilution from days 9–16 onward. The 3-year trajectory and biomass convergence
+        are model outputs, not measured field or microcosm endpoints. The source reports
+        inconsistent exact day-2 percentage differences between Results and Discussion;
+        no reconciled early effect size is invented. This separate experiment is linked
+        to PRJNA601499, not the source-associated invasion study PRJNA557183.
+  - edge_id: pine_litter_initial_dilution_reduces_day30_co2
+    subject: pine_litter_initial_high_dilution
+    predicate: decreases
+    object: pine_litter_day30_cumulative_co2
+    evidence:
+    - reference: PMID:32059014
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Original Results and SOC-model comparison separately report the experimental
+        endpoint: 10^-3 versus 10^-1 inoculum gave 14.1 +/- 2.1 percent lower cumulative
+        CO2 on average by day 30, with source-community differences ranging from 1.7
+        to 25.5 percent. This is the measured endpoint; the 14.4 percent SOMIC prediction
+        is a separate model result. This is a dilution intervention on a community
+        suspension, not an independent manipulation of biomass at fixed composition.
+        The companion experiment detected bacterial composition and diversity changes
+        with dilution. Washing was intended to reduce carried soil chemistry but does
+        not prove its complete elimination. Cumulative CO2 is distinct from each later
+        interval respiration rate; the latter no longer differed significantly by
+        dilution from days 9–16 onward. The 3-year trajectory and biomass convergence
+        are model outputs, not measured field or microcosm endpoints. The source reports
+        inconsistent exact day-2 percentage differences between Results and Discussion;
+        no reconciled early effect size is invented. This separate experiment is linked
+        to PRJNA601499, not the source-associated invasion study PRJNA557183.'
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: UNGROUNDED.'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: codex-gpt-6
   action: CONFIRM_UNGROUNDED
   changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
-    GOLD ''Engineered > Artificial ecosystem > Nutrient-poor > Pine litter on sand''
-    denotes an experimental pine litter on sand microcosm (PMID 25609818; DOI:10.1111/1462-2920.12749).
-    Path: Engineered > Artificial ecosystem > Nutrient-poor > Pine litter on sand
-    (source concept habitatmech:GOLD.1d6e2dd200)'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
+    the exact GOLD path Engineered > Artificial ecosystem > Nutrient-poor > Pine litter
+    on sand denotes an experimental environment with milled pine needle litter on
+    sand and a soil-derived community. The inspected primary microcosm Methods are
+    PMID 33109758; DOI:10.1128/mBio.02089-20, with a separate dilution experiment
+    in PMID 32059014; DOI:10.1371/journal.pone.0224641. Replace the unrelated PMID/DOI
+    pair. The inspected Methods do not establish quartz as the sand identity; the
+    nutrient comparison is relative to R2A, not a demonstrated intrinsic limitation
+    of every such microcosm. Preserve the minted identity, CONFIRM_UNGROUNDED decision,
+    ITEM review depth, anthropogenic-environment genus, native status and zero-count
+    omission. See issue #2396. (source concept habitatmech:GOLD.1d6e2dd200)'
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: codex-gpt-6
   action: DEFINED
   changes: 'Defined as ''pine needle litter on sand microcosm'' under ENVO:01000313
-    ''anthropogenic environment''. ITEM curation: GOLD ''Engineered > Artificial ecosystem
-    > Nutrient-poor > Pine litter on sand'' denotes an experimental pine litter on
-    sand microcosm (PMID 25609818; DOI:10.1111/1462-2920.12749). Path: Engineered
-    > Artificial ecosystem > Nutrient-poor > Pine litter on sand'
+    ''anthropogenic environment''. ITEM curation: the exact GOLD path Engineered >
+    Artificial ecosystem > Nutrient-poor > Pine litter on sand denotes an experimental
+    environment with milled pine needle litter on sand and a soil-derived community.
+    The inspected primary microcosm Methods are PMID 33109758; DOI:10.1128/mBio.02089-20,
+    with a separate dilution experiment in PMID 32059014; DOI:10.1371/journal.pone.0224641.
+    Replace the unrelated PMID/DOI pair. The inspected Methods do not establish quartz
+    as the sand identity; the nutrient comparison is relative to R2A, not a demonstrated
+    intrinsic limitation of every such microcosm. Preserve the minted identity, CONFIRM_UNGROUNDED
+    decision, ITEM review depth, anthropogenic-environment genus, native status and
+    zero-count omission. See issue #2396.'
+- timestamp: '2026-12-10T16:04:50Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'Add two scoped primary-experiment graphs for invasion dose and initial
+    inoculum dilution, using measured whole-microcosm carbon endpoints. Keep dilution
+    separate from isolated biomass effects, interaction types, exact taxa/proteins
+    and long-term model projections. Corrected habitat-specific references and definition
+    are maintained separately under issue #2396.'
+  llm_assisted: true

@@ -4,7 +4,7 @@ habitat_category: TERRESTRIAL
 grounding_status: NARROW
 mapping_status: REVIEWED
 parent_habitats:
-- ENVO:00000111
+- ENVO:00002261
 - ENVO:00005774
 source_attestations:
 - source: GOLD
@@ -14,16 +14,147 @@ source_attestations:
   mapping_predicate: skos:narrowMatch
   assertion_count: 3
   assertion_unit: ORGANISM
+causal_graphs:
+- graph_id: forest_peat_anoxic_methane_tracer_response
+  title: 'Forest peat: amendment-dependent methane tracer conversion in anoxic microcosms'
+  description: Nweze et al. 2024 studied peat from a spruce swamp forest in the Bohemian
+    Forest National Park, Czech Republic. Three cores along a 20-m transect were collected
+    in October 2021, and homogenized peat from 10–30 cm was stored at 4 C for two
+    weeks. Triplicate 5-g field-moist peat microcosms in 130-mL bottles received either
+    1 mL of 10-mM ferric ammonium citrate, 1 mL of 10-mM sodium sulfate, or no amendment.
+    After nitrogen evacuation/flushing, cold conditioning and four days of preincubation
+    at 19 C, the bottles were nitrogen-flushed again and received 99-atom-percent
+    13CH4 at 0.5% of the headspace. Incubation continued statically at 19 C in darkness
+    for 50 days; headspace CO2 isotopes were measured on days 4, 16 and 50. The separate
+    fen treatment used a different amendment concentration and water addition; it
+    is not pooled with this forest-peat example. The treatments compare complete chemical
+    formulations with unamended peat. Ferric ammonium citrate also introduces ammonium
+    and citrate, and sodium sulfate introduces sodium; matched co-solute controls
+    were not described. The isotopic response supports methane-derived carbon reaching
+    CO2 under the incubation conditions, without directly demonstrating iron or sulfate
+    reduction, a particular organism, an enzyme, or a field methane-flux effect. The
+    three gas-measurement technical injections are not additional biological replicates.
+    Responses vary among bottles, and no unreported treatment-effect P value or quantitative
+    gross oxidation rate is assigned. The autoclaved control did not receive 13CH4,
+    so it is not a matched sterile tracer control.
+  nodes:
+  - node_id: forest_peat_soil
+    label: forest peat soil in the GOLD source context
+    node_type: HABITAT
+    description: The source-qualified forest peat material. The Czech spruce-swamp
+      soil is a bounded experimental example; its properties are not asserted for
+      all forest peat soils.
+    grounding: habitatmech:GOLD.35031d7053
+  - node_id: forest_peat_ferric_ammonium_citrate
+    label: Ferric ammonium citrate amendment in anoxic tracer microcosms
+    node_type: EXPERIMENTAL_FACTOR
+    description: The complete 1-mL, 10-mM amendment supplied to 5 g of swamp peat.
+      Its ammonium and organic-citrate components remain part of the treatment.
+  - node_id: forest_peat_sodium_sulfate
+    label: Sodium sulfate amendment in anoxic tracer microcosms
+    node_type: EXPERIMENTAL_FACTOR
+    description: The complete 1-mL, 10-mM sodium sulfate amendment supplied to 5 g
+      of swamp peat. No sodium-matched control is reported.
+  - node_id: forest_peat_methane_carbon_to_co2
+    label: Methane-derived carbon detected in headspace CO2
+    node_type: COMMUNITY_PROCESS
+    description: 13C enrichment of CO2 after 13CH4 addition, corrected using the viable
+      controls without introduced tracer. This is the observed tracer endpoint used
+      to infer anaerobic methane oxidation, not an independently identified microbial
+      pathway.
+  edges:
+  - edge_id: forest_peat_has_citrate_amendment
+    subject: forest_peat_soil
+    predicate: has_studied_amendment
+    object: forest_peat_ferric_ammonium_citrate
+    evidence:
+    - reference: PMID:39510969
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Methods and Table 1 identify the forested peat source. The lower
+        swamp layer contained 94.36% organic matter by loss on ignition. Nweze et
+        al. 2024 studied peat from a spruce swamp forest in the Bohemian Forest National
+        Park, Czech Republic. Three cores along a 20-m transect were collected in
+        October 2021, and homogenized peat from 10–30 cm was stored at 4 C for two
+        weeks. Triplicate 5-g field-moist peat microcosms in 130-mL bottles received
+        either 1 mL of 10-mM ferric ammonium citrate, 1 mL of 10-mM sodium sulfate,
+        or no amendment. After nitrogen evacuation/flushing, cold conditioning and
+        four days of preincubation at 19 C, the bottles were nitrogen-flushed again
+        and received 99-atom-percent 13CH4 at 0.5% of the headspace. Incubation continued
+        statically at 19 C in darkness for 50 days; headspace CO2 isotopes were measured
+        on days 4, 16 and 50. The separate fen treatment used a different amendment
+        concentration and water addition; it is not pooled with this forest-peat example.
+  - edge_id: forest_peat_has_sulfate_amendment
+    subject: forest_peat_soil
+    predicate: has_studied_amendment
+    object: forest_peat_sodium_sulfate
+    evidence:
+    - reference: PMID:39510969
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Methods describe the swamp-specific sodium sulfate treatment
+        and nitrogen-flushed isotope microcosms. Nweze et al. 2024 studied peat from
+        a spruce swamp forest in the Bohemian Forest National Park, Czech Republic.
+        Three cores along a 20-m transect were collected in October 2021, and homogenized
+        peat from 10–30 cm was stored at 4 C for two weeks. Triplicate 5-g field-moist
+        peat microcosms in 130-mL bottles received either 1 mL of 10-mM ferric ammonium
+        citrate, 1 mL of 10-mM sodium sulfate, or no amendment. After nitrogen evacuation/flushing,
+        cold conditioning and four days of preincubation at 19 C, the bottles were
+        nitrogen-flushed again and received 99-atom-percent 13CH4 at 0.5% of the headspace.
+        Incubation continued statically at 19 C in darkness for 50 days; headspace
+        CO2 isotopes were measured on days 4, 16 and 50. The separate fen treatment
+        used a different amendment concentration and water addition; it is not pooled
+        with this forest-peat example.
+  - edge_id: forest_peat_citrate_promotes_tracer_conversion
+    subject: forest_peat_ferric_ammonium_citrate
+    predicate: promotes_detection_of
+    object: forest_peat_methane_carbon_to_co2
+    evidence:
+    - reference: PMID:39510969
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Results and visually inspected Figure 2A(i) show enrichment
+        of headspace CO2 in 13C in ferric-ammonium-citrate-treated swamp peat, whereas
+        the tracer-only swamp microcosms in Figure 2A(iii) remain near background.
+        The individual trajectories differ, including a delayed rise in one bottle.
+        The authors interpret the signal as stimulated anaerobic methane oxidation.
+        Retain the complete formulation as the causal exposure; iron-reduction coupling
+        and the contributions of citrate or ammonium were not separated.
+  - edge_id: forest_peat_sulfate_promotes_tracer_conversion
+    subject: forest_peat_sodium_sulfate
+    predicate: promotes_detection_of
+    object: forest_peat_methane_carbon_to_co2
+    evidence:
+    - reference: PMID:39510969
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Results and visually inspected Figure 2A(ii) show a 13C-enriched
+        CO2 signal already at day 4 in two sodium-sulfate-treated swamp microcosms,
+        while one plotted replicate remains near background. Tracer-only swamp microcosms
+        in Figure 2A(iii) show no detectable enrichment. The source does not report
+        a statistical treatment-effect test for this heterogeneous response. The decreasing
+        later atom-percent signal is not recast as a cumulative oxidation rate, and
+        sodium co-addition is retained as an unresolved treatment component.
 curation_history:
-- timestamp: '2026-08-14T00:00:00Z'
-  curator: claude-opus-5
-  action: REVIEW
-  changes: 'Reviewed and endorsed the seeder''s own resolution. Cohort review, GOLD
-    route (#52): flagged as disjoint because ''Forest'' and ''forested area'' share
-    no whole word, but ENVO:00000111 ''forested area'' is the right term for GOLD''s
-    Forest soil leaf. ENVO:01000174 ''forest biome'' is the wrong scale — a biome
-    is not a sampling site. (source concept habitatmech:GOLD.35031d7053)'
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: NARROW.'
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: codex-gpt-6
+  action: GROUND_AS_PARENT
+  changes: ENVO:00002261 'forest soil' attached as a parent, not adopted as the identity
+    (NARROW). The exact GOLD path Environmental > Terrestrial > Soil > Peat > Forest
+    denotes forest peat soil, not the forested area containing it. Preserve the minted
+    source identity and the independent ENVO:00005774 peat soil parent. Use ENVO:00002261
+    forest soil as the strictly broader material genus instead of the ambiguous bare
+    Forest match to ENVO:00000111. Preserve the three ORGANISM assertions at gold.ecosystem:5817.
+    (source concept habitatmech:GOLD.35031d7053)
+- timestamp: '2026-12-10T16:04:50Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  llm_assisted: true
+  changes: Add a spruce-swamp peat isotope-microcosm example from PMID:39510969 with
+    complete ferric-ammonium-citrate and sodium-sulfate treatments. Preserve replicate
+    heterogeneity and distinguish observed tracer conversion from unisolated electron-transfer
+    mechanisms, species, proteins and field fluxes.

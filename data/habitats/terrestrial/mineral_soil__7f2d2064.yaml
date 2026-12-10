@@ -12,35 +12,110 @@ synonyms:
   source: HabitatMech curation
 parent_habitats:
 - ENVO:00001998
-- ENVO:01000250
 source_attestations:
 - source: GOLD
   source_id: gold.ecosystem:6025
   source_label: Mineral soil
   source_path: Environmental > Terrestrial > Soil > Boreal forest/Taiga > Mineral
     soil
+causal_graphs:
+- graph_id: boreal_mineral_fertigation_respiration
+  title: 'Boreal mineral soil: nutrient legacy and laboratory respiration'
+  description: Coucheney et al. 2013 sampled the upper 10 cm of the mineral eluvial
+    E horizon in the Flakaliden Norway spruce forest in northern Sweden in September
+    2009. The complete nutrient-fertigation treatment began in 1987, supplying NH4NO3
+    and other macro- and micronutrients; an irrigation-only treatment controls the
+    water addition. The selected comparison uses the field-unwarmed plots. Two field
+    replicates each supplied three soil cores, rather than six independently treated
+    plots. Samples were sieved at 4 mm, retaining finer roots, stored frozen, thawed
+    for five hours at 4 C, adjusted to 60% water-holding capacity and preincubated
+    for three weeks at 15 C. Forty-gram mineral-soil subsamples were then incubated
+    for ten days at 2, 5, 10 or 15 C. CO2 was trapped in NaOH and measured by titration,
+    with soil-free jars as blanks. The reported mineralization response is normalized
+    per gram of soil carbon. The experiment supports a legacy effect of complete field
+    nutrient fertilization on subsequent laboratory CO2 production and fitted temperature
+    sensitivity. It does not isolate nitrogen from the other supplied nutrients, assign
+    a particular microbial taxon or enzyme, or establish a causal mediator from the
+    correlated soil or PLFA measurements. The E-horizon example is not a B-horizon
+    experiment. Field respiration, laboratory mineralization per gram of soil carbon,
+    and mineralization per gram of soil are distinct endpoints; they are not pooled.
+  nodes:
+  - node_id: boreal_mineral_soil
+    label: Boreal forest mineral soil
+    node_type: HABITAT
+    description: The GOLD material habitat, illustrated by mineral E-horizon soil
+      from a Swedish boreal spruce forest.
+    grounding: habitatmech:GOLD.cf61f100c6
+  - node_id: boreal_mineral_complete_fertigation
+    label: Legacy of complete nutrient fertigation
+    node_type: EXPERIMENTAL_FACTOR
+    description: Field treatment from 1987 to 2009 supplying nitrogen and other nutrients,
+      compared with irrigation alone; laboratory samples come from the field-unwarmed
+      arms.
+  - node_id: boreal_mineral_low_temperature_co2
+    label: Laboratory CO2 production per gram of soil carbon at 2 and 5 C
+    node_type: COMMUNITY_PROCESS
+    description: Ten-day incubation endpoint from sieved, frozen and preincubated
+      mineral E-horizon samples. It is not the field soil-surface carbon flux.
+  - node_id: boreal_mineral_fitted_q10
+    label: Fitted laboratory temperature sensitivity of carbon mineralization
+    node_type: STATE
+    description: Q10 fitted from CO2 production measured at 2, 5, 10 and 15 C. This
+      parameter summarizes the laboratory response over that temperature range.
+  edges:
+  - edge_id: boreal_mineral_has_fertigation_experiment
+    subject: boreal_mineral_soil
+    predicate: has_studied_treatment
+    object: boreal_mineral_complete_fertigation
+    evidence:
+    - reference: PMID:24455147
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Materials and Methods identify the boreal Haplic podzol, separately
+        sampled mineral E horizon, complete nutrient addition and irrigation control.
+        Coucheney et al. 2013 sampled the upper 10 cm of the mineral eluvial E horizon
+        in the Flakaliden Norway spruce forest in northern Sweden in September 2009.
+        The complete nutrient-fertigation treatment began in 1987, supplying NH4NO3
+        and other macro- and micronutrients; an irrigation-only treatment controls
+        the water addition. The selected comparison uses the field-unwarmed plots.
+        Two field replicates each supplied three soil cores, rather than six independently
+        treated plots. Samples were sieved at 4 mm, retaining finer roots, stored
+        frozen, thawed for five hours at 4 C, adjusted to 60% water-holding capacity
+        and preincubated for three weeks at 15 C. Forty-gram mineral-soil subsamples
+        were then incubated for ten days at 2, 5, 10 or 15 C. CO2 was trapped in NaOH
+        and measured by titration, with soil-free jars as blanks. The reported mineralization
+        response is normalized per gram of soil carbon.
+  - edge_id: boreal_mineral_fertigation_reduces_cold_co2
+    subject: boreal_mineral_complete_fertigation
+    predicate: decreases
+    object: boreal_mineral_low_temperature_co2
+    evidence:
+    - reference: PMID:24455147
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Results and visually inspected Figure 2B report lower carbon-normalized
+        mineralization in fertilized-irrigated than irrigation-only E-horizon soils
+        at 2 and 5 C, with P < 0.05. The differences at 10 and 15 C are not significant.
+        Do not generalize this direction to the field flux, all temperatures, or a
+        per-gram-soil denominator.
+  - edge_id: boreal_mineral_fertigation_increases_q10
+    subject: boreal_mineral_complete_fertigation
+    predicate: increases
+    object: boreal_mineral_fitted_q10
+    evidence:
+    - reference: PMID:24455147
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Original Results and Table 2 report a significantly higher fitted laboratory
+        Q10 in fertilized-irrigated mineral E-horizon soil: 3.6 ± 0.3 versus 2.8 ±
+        0.2 in the irrigation control, mean ± SE, P < 0.05. This is a fitted response
+        parameter from the controlled incubations, not a measured increase in field
+        carbon loss or a separated nitrogen-only mechanism.'
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: UNGROUNDED.'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
-  action: CONFIRM_UNGROUNDED
-  changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
-    GOLD ''Environmental > Terrestrial > Soil > Boreal forest/Taiga > Mineral soil''
-    denotes mineral soil in a boreal forest. Define under ENVO:00001998 (soil) and
-    exclude bare ''Mineral soil'' (PMID 26283369; DOI:10.1038/ismej.2015.145). Path:
-    Environmental > Terrestrial > Soil > Boreal forest/Taiga > Mineral soil (source
-    concept habitatmech:GOLD.cf61f100c6)'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
-  action: DEFINED
-  changes: 'Defined as ''boreal forest mineral soil'' under ENVO:00001998 ''soil''.
-    ITEM curation: GOLD ''Environmental > Terrestrial > Soil > Boreal forest/Taiga
-    > Mineral soil'' denotes mineral soil in a boreal forest. Define under ENVO:00001998
-    (soil) and exclude bare ''Mineral soil'' (PMID 26283369; DOI:10.1038/ismej.2015.145).
-    Path: Environmental > Terrestrial > Soil > Boreal forest/Taiga > Mineral soil'
 - timestamp: '2026-10-17T00:00:00Z'
   curator: antigravity
   action: SOURCE_SYNONYM_EXCLUDED
@@ -51,3 +126,48 @@ curation_history:
     is context-dependent, ambiguous, or names a host/disease/process rather than the
     defined habitat 'boreal forest mineral soil'; suppress automatic exact-synonym
     retention while preserving verbatim source provenance.
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: codex-gpt-6
+  action: CONFIRM_UNGROUNDED
+  changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
+    the exact GOLD path Environmental > Terrestrial > Soil > Boreal forest/Taiga >
+    Mineral soil denotes forest-associated mineral material. Preserve the minted source
+    identity, confirmed UNGROUNDED status, ENVO:00001998 (soil) genus and context-dependent
+    bare-label exclusion. The GOLD forest-biome parent is environmental context rather
+    than a strictly broader material and is separately excluded with an exact-path
+    guard. Mineral E-horizon soil below the forest floor in the Flakaliden boreal
+    spruce experiment is documented in PMID 24455147; DOI:10.1002/ece3.895. The graph
+    retains the complete long-term nutrient treatment and laboratory-assay scope.
+    Replace the previously mismatched PMID/DOI pair; neither member supports the original
+    habitat claim. See issue #2399. (source concept habitatmech:GOLD.cf61f100c6)'
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: codex-gpt-6
+  action: DEFINED
+  changes: 'Defined as ''boreal forest mineral soil'' under ENVO:00001998 ''soil''.
+    ITEM curation: the exact GOLD path Environmental > Terrestrial > Soil > Boreal
+    forest/Taiga > Mineral soil denotes forest-associated mineral material. Preserve
+    the minted source identity, confirmed UNGROUNDED status, ENVO:00001998 (soil)
+    genus and context-dependent bare-label exclusion. The GOLD forest-biome parent
+    is environmental context rather than a strictly broader material and is separately
+    excluded with an exact-path guard. Mineral E-horizon soil below the forest floor
+    in the Flakaliden boreal spruce experiment is documented in PMID 24455147; DOI:10.1002/ece3.895.
+    The graph retains the complete long-term nutrient treatment and laboratory-assay
+    scope. Replace the previously mismatched PMID/DOI pair; neither member supports
+    the original habitat claim. See issue #2399.'
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: codex-gpt-6
+  action: SOURCE_PARENT_EXCLUDED
+  changes: 'Excluded GOLD source-path parent contribution ENVO:01000250 for habitatmech:GOLD.cf61f100c6
+    (Environmental > Terrestrial > Soil > Boreal forest/Taiga > Mineral soil). The
+    exact GOLD forest-subsoil leaf denotes mineral soil material. Its forest-biome
+    source parent is environmental context, not a strictly broader material. Exclude
+    only this source contribution; preserve the independent curated material genus,
+    minted identity, reviewed status, verbatim attestation and omission of zero ORGANISM
+    counts. See issue #2399.'
+- timestamp: '2026-12-10T16:04:50Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  llm_assisted: true
+  changes: Add a bounded E-horizon nutrient-fertigation legacy experiment from PMID:24455147,
+    retaining the carbon-normalized low-temperature CO2 endpoint, fitted Q10, complete
+    nutrient mixture and nested field sampling.

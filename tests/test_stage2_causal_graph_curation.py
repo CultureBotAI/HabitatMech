@@ -37,9 +37,12 @@ def test_forested_area_stursova_edges_use_fems_doi_not_schneider_pmid():
         for edge in doc["causal_graphs"][0]["edges"]
     }
     for edge_id in (
-        "forest_litter_contains_lignocellulose",
-        "lignocellulose_selects_saprotrophs",
-        "forest_bacteria_contribute_to_decomposition",
+        "forested_area_litter_cellulose_carbon_reaches_co2",
+        "forested_area_litter_cellulose_carbon_reaches_fungal_dna",
+        "forested_area_litter_cellulose_carbon_reaches_bacterial_dna",
+        "forested_area_organic_soil_cellulose_carbon_reaches_co2",
+        "forested_area_organic_soil_cellulose_carbon_reaches_fungal_dna",
+        "forested_area_organic_soil_cellulose_carbon_reaches_bacterial_dna",
     ):
         refs = [ev["reference"] for ev in edges[edge_id]["evidence"]]
         assert "PMID:22402400" not in refs

@@ -1,0 +1,177 @@
+identifier: habitatmech:GOLD.355d101579
+causal_graphs:
+- graph_id: loam_forest_soil_exudate_mixture_nitrogen_response
+  title: 'Loam forest soil: exudate-mixture effects on measured nitrogen pools and mineralization'
+  description: Rumeau et al. 2025 applied two artificial root-exudate mixtures and a water/CaCl2
+    control in an oak-dominated forest at BIFoR, Staffordshire, UK. The sampled O-horizon is
+    reported as 41% sand, 43% silt and 16% clay, matching the native loam definition of approximately
+    equal sand and silt with less clay; the paper calls this material sandy loam. Four blocks
+    each contained three 0.96-square-metre plots near oak trees. Solutions were delivered through
+    24 needles at approximately 2-cm depth, at 0.29 L per day per plot. The authors report six
+    months of delivery and a May-to-December 2022 interval. Three cores from the approximately
+    7-cm O horizon were combined per plot in December; n=4 plots per treatment. This graph uses
+    the undisturbed O-horizon samples, not the separate autoclaved-soil mesh bags. The mixtures
+    differ in sugars, organic acids, amino acids, total carbon and total nitrogen; their effects
+    do not isolate C:N ratio alone. The experiment is adjacent to FACE infrastructure but does
+    not itself manipulate atmospheric CO2. Extractable nitrogen concentrations and subsequent
+    isotope-pool-dilution estimates are distinct endpoints, not direct measurements of tree
+    uptake or soil-carbon priming. No bacterial-versus-fungal partition, particular enzyme,
+    nitrification inhibitor or isolated nitrogen-mining mediator is assigned.
+  nodes:
+  - node_id: loam_forest_soil
+    label: forest soil in the GOLD loam context
+    node_type: HABITAT
+    description: The BIFoR soil is a bounded example supported by its reported particle fractions.
+      Preserve the source-relative forest/loam identity and do not generalize its pH or treatment
+      response to every forest loam.
+    grounding: habitatmech:GOLD.355d101579
+  - node_id: loam_forest_lower_cn_mixture
+    label: Field delivery of the lower-C:N exudate mixture
+    node_type: EXPERIMENTAL_FACTOR
+    description: 'Table 1 mixture: C:N 4.4, total C 1222 mg/L and total N 276 mg/L. Relative
+      to the other mixture it has twice the amino-acid concentrations and lower sugar and organic-acid
+      concentrations. The comparison is the complete mixture versus the matched water/CaCl2
+      control.'
+  - node_id: loam_forest_higher_cn_mixture
+    label: Field delivery of the higher-C:N exudate mixture
+    node_type: EXPERIMENTAL_FACTOR
+    description: 'Table 1 mixture: C:N 7.4, total C 1023 mg/L and total N 138 mg/L. Sugar and
+      organic-acid concentrations are 1.5 times the lower-C:N mixture and amino-acid concentrations
+      are half. This is not an equal-carbon or single-factor C:N manipulation.'
+  - node_id: loam_forest_higher_extractable_ammonium
+    label: Higher extractable ammonium-N concentration
+    node_type: CHEMICAL
+    description: O-horizon NH4-N extracted with 0.5-M potassium sulfate and measured colorimetrically
+      after the field treatment. It is a concentration endpoint, not a microbial production
+      rate or plant uptake.
+  - node_id: loam_forest_higher_extractable_nitrate
+    label: Higher extractable nitrate-N concentration
+    node_type: CHEMICAL
+    description: O-horizon NO3-N concentration after the field treatment. Gross nitrification
+      was almost always undetectable in the separate endpoint assay, so this pool is not connected
+      to an asserted contemporaneous nitrification increase.
+  - node_id: loam_forest_higher_mean_gross_mineralization
+    label: Higher mean assay-estimated gross N mineralization
+    node_type: COMMUNITY_PROCESS
+    description: 15N-pool-dilution estimate from post-treatment soil incubated in the laboratory.
+      The reported overall treatment ANOVA P=0.05 is not relabelled as a pairwise treatment-control
+      P value.
+  edges:
+  - edge_id: loam_forest_has_lower_cn_mixture
+    subject: loam_forest_soil
+    predicate: has_studied_treatment
+    object: loam_forest_lower_cn_mixture
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2025.109856
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Original Methods and Table 1, visually inspected. Rumeau et al. 2025 applied two
+        artificial root-exudate mixtures and a water/CaCl2 control in an oak-dominated forest
+        at BIFoR, Staffordshire, UK. The sampled O-horizon is reported as 41% sand, 43% silt
+        and 16% clay, matching the native loam definition of approximately equal sand and silt
+        with less clay; the paper calls this material sandy loam. Four blocks each contained
+        three 0.96-square-metre plots near oak trees. Solutions were delivered through 24 needles
+        at approximately 2-cm depth, at 0.29 L per day per plot. The authors report six months
+        of delivery and a May-to-December 2022 interval. Three cores from the approximately
+        7-cm O horizon were combined per plot in December; n=4 plots per treatment. This graph
+        uses the undisturbed O-horizon samples, not the separate autoclaved-soil mesh bags.
+        Mixture concentrations refer to the delivered solution, not measured rhizosphere concentrations.
+  - edge_id: loam_forest_lower_mixture_increases_extractable_ammonium
+    subject: loam_forest_lower_cn_mixture
+    predicate: increases
+    object: loam_forest_higher_extractable_ammonium
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2025.109856
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: 'Original Results section 3.1 and Figure 2a, visually inspected: each exudate mixture
+        has higher O-horizon extractable NH4-N than the control (reported P<0.05), while the
+        two mixtures do not differ significantly. Two grams of wet soil were extracted with
+        10 mL of 0.5-M K2SO4, filtered at 0.45 micrometres and measured by the Berthelot reaction;
+        gravimetric water was measured for mass correction. Added amino-acid nitrogen and native
+        soil nitrogen were not separately traced into this concentration pool.'
+  - edge_id: loam_forest_lower_mixture_increases_extractable_nitrate
+    subject: loam_forest_lower_cn_mixture
+    predicate: increases
+    object: loam_forest_higher_extractable_nitrate
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2025.109856
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: 'Original Results section 3.1 and Figure 2a, visually inspected: each exudate mixture
+        has higher O-horizon extractable NO3-N than the control (reported P<0.05), with no significant
+        difference between mixtures. Potassium-sulfate extraction and cadmium-reduction colorimetry
+        quantify the pool. No causal link from this endpoint to a specific nitrifier, enhanced
+        plant acquisition or a measured contemporaneous nitrification rate is inferred.'
+  - edge_id: loam_forest_has_higher_cn_mixture
+    subject: loam_forest_soil
+    predicate: has_studied_treatment
+    object: loam_forest_higher_cn_mixture
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2025.109856
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Original Methods and Table 1, visually inspected. Rumeau et al. 2025 applied two
+        artificial root-exudate mixtures and a water/CaCl2 control in an oak-dominated forest
+        at BIFoR, Staffordshire, UK. The sampled O-horizon is reported as 41% sand, 43% silt
+        and 16% clay, matching the native loam definition of approximately equal sand and silt
+        with less clay; the paper calls this material sandy loam. Four blocks each contained
+        three 0.96-square-metre plots near oak trees. Solutions were delivered through 24 needles
+        at approximately 2-cm depth, at 0.29 L per day per plot. The authors report six months
+        of delivery and a May-to-December 2022 interval. Three cores from the approximately
+        7-cm O horizon were combined per plot in December; n=4 plots per treatment. This graph
+        uses the undisturbed O-horizon samples, not the separate autoclaved-soil mesh bags.
+        Mixture concentrations refer to the delivered solution, not measured rhizosphere concentrations.
+  - edge_id: loam_forest_higher_mixture_increases_extractable_ammonium
+    subject: loam_forest_higher_cn_mixture
+    predicate: increases
+    object: loam_forest_higher_extractable_ammonium
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2025.109856
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: 'Original Results section 3.1 and Figure 2a, visually inspected: each exudate mixture
+        has higher O-horizon extractable NH4-N than the control (reported P<0.05), while the
+        two mixtures do not differ significantly. Two grams of wet soil were extracted with
+        10 mL of 0.5-M K2SO4, filtered at 0.45 micrometres and measured by the Berthelot reaction;
+        gravimetric water was measured for mass correction. Added amino-acid nitrogen and native
+        soil nitrogen were not separately traced into this concentration pool.'
+  - edge_id: loam_forest_higher_mixture_increases_extractable_nitrate
+    subject: loam_forest_higher_cn_mixture
+    predicate: increases
+    object: loam_forest_higher_extractable_nitrate
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2025.109856
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: 'Original Results section 3.1 and Figure 2a, visually inspected: each exudate mixture
+        has higher O-horizon extractable NO3-N than the control (reported P<0.05), with no significant
+        difference between mixtures. Potassium-sulfate extraction and cadmium-reduction colorimetry
+        quantify the pool. No causal link from this endpoint to a specific nitrifier, enhanced
+        plant acquisition or a measured contemporaneous nitrification rate is inferred.'
+  - edge_id: loam_forest_higher_mixture_has_higher_mean_mineralization
+    subject: loam_forest_higher_cn_mixture
+    predicate: has_measured_post_treatment_response
+    object: loam_forest_higher_mean_gross_mineralization
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2025.109856
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Original Results section 3.2 and Figure 3, visually inspected: mean O-horizon
+        gross mineralization is approximately twice the control and three times the lower-C:N
+        treatment; the overall treatment ANOVA is reported as P=0.05. No separate pairwise P
+        value is claimed. Ten-gram subsamples were acclimated for two days at 15 C, labelled
+        with 15NH4Cl and extracted immediately and after 24 hours at 15 C in darkness. This
+        is a laboratory estimate after field mixture application, not an in-situ annual flux
+        or isotope-resolved mineralization of pre-existing SOM. A differing fold statement in
+        Discussion is not adopted.'
+curation_history:
+- timestamp: '2026-12-10T16:04:50Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  llm_assisted: true
+  changes: Add a bounded BIFoR field-mixture example from DOI:10.1016/j.soilbio.2025.109856.
+    Preserve the reported particle fractions supporting the loam context and distinguish extractable
+    nitrogen pools from post-field laboratory gross-mineralization estimates. Do not infer isolated
+    C:N causality, fungal nitrification, nitrogen-mining mediation, tree uptake or an atmospheric-CO2
+    treatment.

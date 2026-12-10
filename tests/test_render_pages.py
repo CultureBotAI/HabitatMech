@@ -251,14 +251,14 @@ def test_record_pages_render_curated_causal_graphs(repo_root):
             "PMID:29880913",
         ),
         "forested-area-envo-00000111.html": (
-            "Forested area tree litter deadwood mosaic",
-            "forest_bacteria_contribute_to_decomposition",
-            "PMID:33436515",
+            "Forested area: cellulose-carbon tracing in litter and organic soil",
+            "forested_area_litter_cellulose_carbon_reaches_co2",
+            "DOI:10.1111/j.1574-6941.2012.01343.x",
         ),
         "plant-litter-envo-01000628.html": (
-            "Plant litter lignocellulose decomposition",
-            "decomposing_litter_selects_cellulolytic_bacteria",
-            "PMID:27543318",
+            "Plant litter: fungal hydrolase detection and extract activity",
+            "plant_litter_extract_has_cmc_hydrolytic_activity",
+            "PMID:22402400",
         ),
         "terrestrial-biome-envo-00000446.html": (
             "Terrestrial biome root-litter soil pulses",

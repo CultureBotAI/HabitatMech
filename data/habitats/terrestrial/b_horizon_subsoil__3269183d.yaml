@@ -11,36 +11,101 @@ synonyms:
   synonym_type: EXACT_SYNONYM
   source: HabitatMech curation
 parent_habitats:
-- ENVO:01001803
 - ENVO:03600030
 source_attestations:
 - source: GOLD
   source_id: gold.ecosystem:6021
   source_label: B horizon/Subsoil
   source_path: Environmental > Terrestrial > Soil > Tropical forest > B horizon/Subsoil
+causal_graphs:
+- graph_id: tropical_b_horizon_incubation_carbon_mineralization
+  title: 'Tropical forest B horizon: carbon mineralization in root-free soil incubations'
+  description: Schwendenmann and Pendall 2008 sampled the explicitly described B horizon
+    at 30–40 cm in an undisturbed tropical moist forest on Barro Colorado Island,
+    Panama. The forest soil was a sandy clay loam Oxisol with B-horizon pH 4.9. Three
+    profiles at upper, middle and toe-slope positions were sampled in January 2004.
+    Duplicate aliquots of 20 g field-moist soil per profile were sieved at 8 mm, had
+    roots removed, and were incubated in darkness at 25 C for 180 days. Soil-filled
+    and blank jars were flushed with compressed air, carbon dioxide was measured repeatedly
+    by infrared gas analysis, and water was added when needed to maintain the initial
+    30–50% field moisture content. The cumulative endpoint was integrated from the
+    sampled daily rates; the three profiles, rather than the duplicate aliquots, are
+    the reported n = 3. This module records the study authors' interpretation of measured
+    carbon dioxide production as soil-carbon mineralization under the laboratory conditions.
+    Roots were removed, but no matched sterilized-soil control is described; microbial
+    versus abiotic contributions and the responsible organisms or enzymes were not
+    experimentally partitioned. No response to warming, water addition, forest conversion
+    or soil depth is asserted as a causal edge. The adjacent grassland comparison
+    is observational and is excluded from the mechanism. The incubation does not measure
+    an in situ annual flux or a field residence time. Respired-carbon isotope analyses
+    were restricted to 0–5 cm and do not establish the substrate origin of the B-horizon
+    gas. The published erratum, DOI:10.1007/s00374-008-0343-x, corrects Equation 2
+    by including the pool-specific rate coefficients. This graph uses the measured
+    cumulative CO2 endpoint and does not adopt the two-pool model, inferred residence
+    times or acid-hydrolysis fractions as causal mechanisms.
+  nodes:
+  - node_id: tropical_b_horizon_soil
+    label: Tropical forest soil B horizon
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.8f75400740
+    description: The source-qualified mineral B horizon, illustrated by the separately
+      sampled 30–40-cm layer of a Panamanian tropical forest soil.
+  - node_id: tropical_b_incubation_carbon_mineralization
+    label: Soil-carbon mineralization inferred in root-free incubations
+    node_type: COMMUNITY_PROCESS
+    description: The authors interpret repeated CO2 production in the air-flushed,
+      root-removed soil as microbial carbon mineralization. A sterilized-soil comparison
+      and taxon-specific functional attribution are unavailable.
+  - node_id: tropical_b_incubation_carbon_dioxide
+    label: Carbon dioxide accumulated during the incubation assay
+    node_type: CHEMICAL
+    description: The measured headspace CO2 endpoint integrated over the 180-day laboratory
+      incubation, expressed as carbon mass per oven-dry soil mass.
+  edges:
+  - edge_id: tropical_b_supports_assayed_mineralization
+    subject: tropical_b_horizon_soil
+    predicate: supports_observed_process
+    object: tropical_b_incubation_carbon_mineralization
+    evidence:
+    - reference: DOI:10.1007/s00374-008-0294-2
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Methods explicitly distinguish the forest B horizon at 30–40
+        cm from the two A-horizon samples and the grassland samples. Original Figure
+        1 shows the forest subsoil incubation time series. Schwendenmann and Pendall
+        2008 sampled the explicitly described B horizon at 30–40 cm in an undisturbed
+        tropical moist forest on Barro Colorado Island, Panama. The forest soil was
+        a sandy clay loam Oxisol with B-horizon pH 4.9. Three profiles at upper, middle
+        and toe-slope positions were sampled in January 2004. Duplicate aliquots of
+        20 g field-moist soil per profile were sieved at 8 mm, had roots removed,
+        and were incubated in darkness at 25 C for 180 days. Soil-filled and blank
+        jars were flushed with compressed air, carbon dioxide was measured repeatedly
+        by infrared gas analysis, and water was added when needed to maintain the
+        initial 30–50% field moisture content. The cumulative endpoint was integrated
+        from the sampled daily rates; the three profiles, rather than the duplicate
+        aliquots, are the reported n = 3.
+  - edge_id: tropical_b_mineralization_yields_carbon_dioxide
+    subject: tropical_b_incubation_carbon_mineralization
+    predicate: produces
+    object: tropical_b_incubation_carbon_dioxide
+    evidence:
+    - reference: DOI:10.1007/s00374-008-0294-2
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Table 1 reports 84 ± 20 micrograms of C per gram of oven-dry
+        forest B-horizon soil over 180 days, mean ± standard deviation across three
+        profiles. The reported fraction of initial total C is 0.9 ± 0.4%. This is
+        integrated measured CO2 production, interpreted as carbon mineralization;
+        a microbial-versus-abiotic partition was not established with a sterilized-soil
+        control. The graph makes no significant treatment contrast, tracer-derived
+        substrate identification or extrapolation to a field carbon-loss rate. The
+        separately read erratum corrects the model equation, not this reported cumulative
+        measurement.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: UNGROUNDED.'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
-  action: CONFIRM_UNGROUNDED
-  changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
-    GOLD ''Environmental > Terrestrial > Soil > Tropical forest > B horizon/Subsoil''
-    denotes the mineral B horizon of a tropical forest soil. Define under ENVO:03600030
-    (soil horizon) and exclude bare ''B horizon/Subsoil'' (PMID 20581834; DOI:10.1038/ismej.2010.87).
-    Path: Environmental > Terrestrial > Soil > Tropical forest > B horizon/Subsoil
-    (source concept habitatmech:GOLD.8f75400740)'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
-  action: DEFINED
-  changes: 'Defined as ''tropical forest soil B horizon'' under ENVO:03600030 ''soil
-    horizon''. ITEM curation: GOLD ''Environmental > Terrestrial > Soil > Tropical
-    forest > B horizon/Subsoil'' denotes the mineral B horizon of a tropical forest
-    soil. Define under ENVO:03600030 (soil horizon) and exclude bare ''B horizon/Subsoil''
-    (PMID 20581834; DOI:10.1038/ismej.2010.87). Path: Environmental > Terrestrial
-    > Soil > Tropical forest > B horizon/Subsoil'
 - timestamp: '2026-10-17T00:00:00Z'
   curator: antigravity
   action: SOURCE_SYNONYM_EXCLUDED
@@ -51,3 +116,61 @@ curation_history:
     is context-dependent, ambiguous, or names a host/disease/process rather than the
     defined habitat 'tropical forest soil B horizon'; suppress automatic exact-synonym
     retention while preserving verbatim source provenance.
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: codex-gpt-6
+  action: CONFIRM_UNGROUNDED
+  changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
+    the exact GOLD path Environmental > Terrestrial > Soil > Tropical forest > B horizon/Subsoil
+    denotes forest-associated mineral material. Preserve the minted source identity,
+    confirmed UNGROUNDED status, ENVO:03600030 (soil horizon) genus and context-dependent
+    bare-label exclusion. The GOLD forest-biome parent is environmental context rather
+    than a strictly broader material and is separately excluded with an exact-path
+    guard. An explicitly sampled 30–40-cm B horizon in the tropical moist forest on
+    Barro Colorado Island is documented in DOI:10.1007/s00374-008-0294-2. Its erratum,
+    DOI:10.1007/s00374-008-0343-x, corrects the model equation; the scoped graph uses
+    the measured incubation endpoint. USDA NRCS Soil Survey Manual chapter 3, B Horizons,
+    describes several alternative diagnostic developments, including illuviation,
+    residual enrichment, coatings and pedogenic alteration. It does not require illuviation
+    for every B horizon: https://www.nrcs.usda.gov/sites/default/files/2022-09/SSM-ch3.pdf.
+    The original PDF was inaccessible; the publisher text of the B-horizon section
+    was inspected through the recorded extraction, with corroboration at https://www.fao.org/4/w8594e/w8594e0g.htm.
+    Replace the previously mismatched PMID/DOI pair; neither member supports the original
+    habitat claim. See issue #2399. (source concept habitatmech:GOLD.8f75400740)'
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: codex-gpt-6
+  action: DEFINED
+  changes: 'Defined as ''tropical forest soil B horizon'' under ENVO:03600030 ''soil
+    horizon''. ITEM curation: the exact GOLD path Environmental > Terrestrial > Soil
+    > Tropical forest > B horizon/Subsoil denotes forest-associated mineral material.
+    Preserve the minted source identity, confirmed UNGROUNDED status, ENVO:03600030
+    (soil horizon) genus and context-dependent bare-label exclusion. The GOLD forest-biome
+    parent is environmental context rather than a strictly broader material and is
+    separately excluded with an exact-path guard. An explicitly sampled 30–40-cm B
+    horizon in the tropical moist forest on Barro Colorado Island is documented in
+    DOI:10.1007/s00374-008-0294-2. Its erratum, DOI:10.1007/s00374-008-0343-x, corrects
+    the model equation; the scoped graph uses the measured incubation endpoint. USDA
+    NRCS Soil Survey Manual chapter 3, B Horizons, describes several alternative diagnostic
+    developments, including illuviation, residual enrichment, coatings and pedogenic
+    alteration. It does not require illuviation for every B horizon: https://www.nrcs.usda.gov/sites/default/files/2022-09/SSM-ch3.pdf.
+    The original PDF was inaccessible; the publisher text of the B-horizon section
+    was inspected through the recorded extraction, with corroboration at https://www.fao.org/4/w8594e/w8594e0g.htm.
+    Replace the previously mismatched PMID/DOI pair; neither member supports the original
+    habitat claim. See issue #2399.'
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: codex-gpt-6
+  action: SOURCE_PARENT_EXCLUDED
+  changes: 'Excluded GOLD source-path parent contribution ENVO:01001803 for habitatmech:GOLD.8f75400740
+    (Environmental > Terrestrial > Soil > Tropical forest > B horizon/Subsoil). The
+    exact GOLD forest-subsoil leaf denotes mineral soil material. Its forest-biome
+    source parent is environmental context, not a strictly broader material. Exclude
+    only this source contribution; preserve the independent curated material genus,
+    minted identity, reviewed status, verbatim attestation and omission of zero ORGANISM
+    counts. See issue #2399.'
+- timestamp: '2026-12-10T16:04:50Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  llm_assisted: true
+  changes: Add a bounded Panamanian tropical forest B-horizon incubation example from
+    DOI:10.1007/s00374-008-0294-2. Preserve measured CO2 production, the limits of
+    microbial attribution and the lack of a causal forest-conversion contrast; inspect
+    and account for the linked model-equation erratum.
