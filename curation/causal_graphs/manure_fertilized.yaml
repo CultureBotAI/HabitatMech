@@ -1,0 +1,89 @@
+identifier: habitatmech:GOLD.f4b3e65e7c
+causal_graphs:
+- graph_id: manure_hartmann2015_integrated_fertilization
+  title: Integrated manure and mineral fertilization shifts sampled soil communities
+  description: Hartmann et al. compared long-term farming systems in the randomized DOK field
+    experiment at Therwil, Switzerland. This graph selects the conventional integrated farmyard-manure
+    plus mineral-fertilizer regime (CONFYM) versus conventional mineral-only fertilization (CONMIN).
+    These regimes share the conventional plant-protection scheme but differ in organic inputs
+    and nutrient quantities. The response belongs to the combined management regime; manure
+    composition, nutrient supply and microbial introduction were not isolated as independent
+    causes. Repeated samples from the same plots do not constitute independent field replicates.
+    Community differences may include changes in dispersion as well as composition.
+  nodes:
+  - node_id: manure_fertilized_soil
+    label: manure-fertilized soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.f4b3e65e7c
+    description: Manure-amended DOK agricultural soil, sampled as pooled cores from 0-20 cm
+      depth, with mineral-only plots providing the experimental comparison.
+  - node_id: manure_hartmann2015_integrated_regime
+    label: Conventional farmyard-manure plus mineral fertilization
+    node_type: EXPERIMENTAL_FACTOR
+    description: CONFYM received stacked farmyard manure and slurry at 1.4 livestock units per
+      hectare per year plus synthetic mineral fertilizer; CONMIN received synthetic mineral
+      fertilizer without manure. Mean annual total nitrogen input in 1992-2007 was 181 versus
+      133 kg per hectare, respectively. This is not a nutrient-matched manure addition experiment.
+  - node_id: manure_hartmann2015_bacterial_community
+    label: Sampled DOK soil bacterial community
+    node_type: COMMUNITY
+    description: Bacterial assemblage represented by relative 16S rRNA marker abundances clustered
+      into 97%-identity operational taxonomic units. The structural endpoint is based on Bray-Curtis
+      similarities of normalized, square-root-transformed abundances; it does not measure absolute
+      biomass or metabolic activity.
+  - node_id: manure_hartmann2015_fungal_community
+    label: Sampled DOK soil fungal community
+    node_type: COMMUNITY
+    description: Fungal assemblage represented by relative ITS2 marker abundances clustered
+      into 97%-identity operational taxonomic units and analyzed with the same Bray-Curtis framework.
+      No particular fungal guild is assigned as a causal mediator.
+  edges:
+  - edge_id: manure_hartmann2015_has_management_comparison
+    subject: manure_fertilized_soil
+    predicate: has_experimental_management
+    object: manure_hartmann2015_integrated_regime
+    evidence:
+    - reference: PMID:25350160
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Original Methods, The DOK long-term experiment, and Table 1 identify the randomized
+        split-split block design and management inputs. Four replicate plots per system and
+        crop were sampled in March 2000 and March 2007. Each sample pooled 8-14 cores; the entire
+        five-system, two-crop study comprised 40 plots and 80 repeated plot samples. This context
+        edge does not imply that the habitat label itself causes the management treatment.
+  - edge_id: manure_hartmann2015_shifts_bacterial_structure
+    subject: manure_hartmann2015_integrated_regime
+    predicate: changes_community_structure
+    object: manure_hartmann2015_bacterial_community
+    evidence:
+    - reference: PMID:25350160
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: 'Original Statistics, Results on bacterial and fungal diversity, and Table 2 report
+        a bacterial-community difference for CONMIN versus CONFYM: pairwise t = 1.7, Benjamini-Hochberg-adjusted
+        P = 0.013. Plot and sampling time were included in the analysis. The paper warns that
+        between-system differences can include unequal dispersion. The edge therefore denotes
+        the measured community-structure response to the combined regime, without asserting
+        increased richness, bacterial growth or a manure-borne colonization mechanism.'
+  - edge_id: manure_hartmann2015_shifts_fungal_structure
+    subject: manure_hartmann2015_integrated_regime
+    predicate: changes_community_structure
+    object: manure_hartmann2015_fungal_community
+    evidence:
+    - reference: PMID:25350160
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: 'Original Statistics, Results on bacterial and fungal diversity, and Table 2 report
+        a fungal-community difference for CONMIN versus CONFYM: pairwise t = 2.0, Benjamini-Hochberg-adjusted
+        P < 0.001. This repeated-plot field comparison supports a structural response under
+        the stated management conditions. It does not isolate an enzyme, microbial interaction,
+        plant-protection effect or nutrient-specific mediator.'
+curation_history:
+- timestamp: '2026-12-10T19:37:17Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  llm_assisted: true
+  changes: Add the DOK integrated farmyard-manure plus mineral-fertilization comparison and
+    bacterial/fungal community-structure responses. Preserve unequal nutrient inputs, repeated
+    plots, operational marker endpoints and possible dispersion effects; do not infer isolated
+    manure, taxon or nutrient mediation.
