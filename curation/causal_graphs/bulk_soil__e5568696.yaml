@@ -1,0 +1,92 @@
+identifier: habitatmech:GOLD.041f853bab
+causal_graphs:
+- graph_id: agricultural_bulk_cardinale2020_mineral_nitrogen
+  title: Long-term mineral nitrogen changes ammonium and nirK markers in agricultural bulk soil
+  description: Cardinale et al. sampled the Giessen long-term field trial during sugar-beet
+    growth in September 2015. This graph selects mineral nitrogen without manure (N) versus
+    no added nitrogen or manure (0), with both treatments receiving phosphate and potassium.
+    The authors operationally sampled bulk soil beneath the beet separately from root-adhering
+    rhizosphere soil. The parallel ammonium and DNA-marker responses do not establish that one
+    mediates the other. Soil pH did not differ significantly among treatments, and correlation-network
+    associations are not used as causal links.
+  nodes:
+  - node_id: agricultural_bulk_soil
+    label: agricultural bulk soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.041f853bab
+    description: The studied bulk-soil compartment of a Fluvic Gleyic Cambisol at the Weilburger
+      Grenze experimental station, Giessen, Germany. The source defines this compartment by
+      sampling beneath the sugar beet, in contrast to soil firmly attached to small roots; a
+      particular root distance is not asserted.
+  - node_id: agricultural_bulk_cardinale2020_nitrogen_regime
+    label: Long-term lime ammonium nitrate fertilization
+    node_type: EXPERIMENTAL_FACTOR
+    description: The trial began in 1954 and rotates sugar beet, winter wheat and summer barley.
+      The selected N regime uses lime ammonium nitrate containing 27% N, at 100 kg N per hectare
+      for sugar beet and 60 kg N per hectare for cereal crops. The comparison receives no added
+      N; both receive mineral P and K and neither receives manure. This represents the continuing
+      field-management regime, not a single laboratory dose.
+  - node_id: agricultural_bulk_cardinale2020_extractable_ammonium
+    label: KCl-extractable soil ammonium nitrogen
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Ammonium-N quantified colorimetrically after extracting 2 g soil with 8 mL
+      of 1 M KCl, expressed per gram of dry soil. This is a sampled pool, not a gross mineralization,
+      nitrification or transport rate.
+  - node_id: agricultural_bulk_cardinale2020_nirk_markers
+    label: nirK marker gene family
+    node_type: GENE_OR_PROTEIN
+    description: Environmental nirK DNA markers detected with nirK876/nirK5R qPCR primers and
+      normalized to 16S rRNA gene copy number. The node denotes the assayed gene family, not
+      an identified protein, species, transcript or enzyme activity. Bradyrhizobium japonicum
+      provided standard DNA; this does not establish its presence in the sampled soil.
+  edges:
+  - edge_id: agricultural_bulk_cardinale2020_has_field_comparison
+    subject: agricultural_bulk_soil
+    predicate: has_experimental_management
+    object: agricultural_bulk_cardinale2020_nitrogen_regime
+    evidence:
+    - reference: PMID:32331348
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Original Methods 2.1 and Supplementary Table S1 identify the four-block randomized
+        complete block design, fertilizer inputs and operational bulk-soil sampling. Each 4
+        x 4.5 m plot contributed four subsamples pooled into one sample. The entire four-treatment
+        study had 16 plots and 32 samples across bulk soil and rhizosphere; those compartments
+        and subsamples are not additional independent field replicates. The selected comparison
+        has four replicate plots per treatment.
+  - edge_id: agricultural_bulk_cardinale2020_raises_ammonium_pool
+    subject: agricultural_bulk_cardinale2020_nitrogen_regime
+    predicate: increases
+    object: agricultural_bulk_cardinale2020_extractable_ammonium
+    evidence:
+    - reference: PMID:32331348
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Original Methods 2.5, Results 3.3 and Table 4 report bulk-soil ammonium-N means
+        of 8.38 for N versus 0.95 for 0, in micrograms NH4-N per gram dry soil. Their Tukey
+        groups A and B differ at P < 0.05. The table does not identify the type of its reported
+        error term; no SD or SE interpretation is assigned. Bulk nitrate means share a Tukey
+        group and are not used as a separate significant pairwise response.
+  - edge_id: agricultural_bulk_cardinale2020_lowers_nirk_marker_ratio
+    subject: agricultural_bulk_cardinale2020_nitrogen_regime
+    predicate: decreases_relative_DNA_marker_abundance_of
+    object: agricultural_bulk_cardinale2020_nirk_markers
+    evidence:
+    - reference: PMID:32331348
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Original Methods 2.6 and Supplementary Table S2 describe the DNA-qPCR assay and
+        standards. Results 3.4 and visually inspected Figure 3 show a lower nirK-to-16S rRNA
+        gene-copy ratio in N than 0, with distinct Tukey groups B and A at P < 0.05. No exact
+        ratio is digitized from the bars. This supports the relative DNA-marker response only,
+        not reduced transcription, nitrite-reductase activity, denitrification flux, absolute
+        cell number or exclusion of a named taxon.
+curation_history:
+- timestamp: '2026-12-10T19:51:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  llm_assisted: true
+  changes: Add the long-term mineral-nitrogen field comparison and parallel extractable-ammonium
+    and relative nirK DNA-marker responses. Preserve four independent plots per treatment, shared
+    P/K inputs, operational bulk-soil sampling and DNA-assay scope; do not infer pH mediation,
+    enzyme activity or denitrification flux.
