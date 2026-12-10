@@ -1,9 +1,7 @@
 identifier: habitatmech:GOLD.52092cfbb2
 label: dry permafrost
-definition: A permafrost containing negligible ice cement and extremely low liquid
-  water availability (characteristic of hyperarid polar cold deserts such as the McMurdo
-  Dry Valleys), where ice-free pore spaces create cold, hyperarid conditions for cryophilic
-  microorganisms.
+definition: A permafrost consisting of dry soil or ground without substantial ice
+  cement.
 definition_source: HabitatMech
 habitat_category: TERRESTRIAL
 grounding_status: UNGROUNDED
@@ -17,26 +15,105 @@ source_attestations:
   source_path: Environmental > Terrestrial > Soil > Desert > Dry permafrost
   assertion_count: 1
   assertion_unit: ORGANISM
+causal_graphs:
+- graph_id: dry_permafrost_or1_radiorespiration_response
+  title: 'Dry permafrost: response to an introduced cold-tolerant isolate'
+  description: A controlled addition of Arctic isolate biomass to Antarctic dry-permafrost
+    material provides a source-scoped radiorespiration response. It does not identify
+    OR1 as an indigenous Antarctic member or establish field activity. The author-described
+    dry surface sample is used here; ice-cemented samples and sandstone cryptoendoliths
+    in the same paper are separate habitats. The Methods sentence mixes ice-cemented
+    terminology with the parenthetical dry-surface sample, while Results explicitly
+    names dry soil and Figure 4 reports the amendment assay.
+  nodes:
+  - node_id: dry_permafrost
+    label: dry permafrost
+    node_type: HABITAT
+    description: Perennially cryotic soil lacking substantial ice cement; the example
+      is University Valley dry surface material.
+    grounding: habitatmech:GOLD.52092cfbb2
+  - node_id: dry_permafrost_or1_biomass_addition
+    label: addition of washed Planococcus halocryophilus OR1 biomass
+    node_type: EXPERIMENTAL_FACTOR
+    description: 'Goordial et al. 2016, radiorespiration Methods and Figure 4: University
+      Valley surface dry-permafrost material from the IT-12 profile was tested in
+      triplicate for 30 days at -5 C with 14C-labelled acetate. Washed stationary-phase
+      Planococcus halocryophilus OR1 biomass, cultured at -5 C, was added in pyrophosphate
+      buffer. Sterilized-soil controls and unamended soil were included. Methods and
+      figure caption describe 10^6 cells added, while the Results phrase the amount
+      per gram; the exact normalized dose is therefore not asserted.'
+  - node_id: dry_permafrost_acetate_radiorespiration
+    label: 14C-acetate mineralization to trapped CO2
+    node_type: COMMUNITY_PROCESS
+    description: Percentage of added labelled acetate recovered as respired CO2 in
+      the assay, not native soil-organic-carbon turnover or total field respiration.
+  edges:
+  - edge_id: dry_permafrost_has_or1_amendment_example
+    subject: dry_permafrost
+    predicate: has_studied_perturbation
+    object: dry_permafrost_or1_biomass_addition
+    evidence:
+    - reference: PMID:27323892
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Goordial et al. 2016, radiorespiration Methods and Figure 4: University
+        Valley surface dry-permafrost material from the IT-12 profile was tested in
+        triplicate for 30 days at -5 C with 14C-labelled acetate. Washed stationary-phase
+        Planococcus halocryophilus OR1 biomass, cultured at -5 C, was added in pyrophosphate
+        buffer. Sterilized-soil controls and unamended soil were included. Methods
+        and figure caption describe 10^6 cells added, while the Results phrase the
+        amount per gram; the exact normalized dose is therefore not asserted.'
+  - edge_id: or1_biomass_addition_increases_dry_permafrost_radiorespiration
+    subject: dry_permafrost_or1_biomass_addition
+    predicate: increases
+    object: dry_permafrost_acetate_radiorespiration
+    evidence:
+    - reference: PMID:27323892
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Results and Figure 4, visually inspected: the OR1 biomass amendment
+        gave higher labelled-acetate mineralization than unamended and killed controls
+        after 30 days at -5 C. Triplicate means and standard-error bars are shown.
+        No exact effect size or significance test is invented. This is a biomass-plus-buffer
+        perturbation, not evidence that indigenous taxa resumed activity or that an
+        individual protein caused the response.'
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: UNGROUNDED.'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: codex-gpt-6
   action: CONFIRM_UNGROUNDED
-  changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
-    GOLD ''Environmental > Terrestrial > Soil > Desert > Dry permafrost'' denotes
-    ice-free dry permafrost soil/ground rather than a whole desert biome. Define under
-    ENVO:00000134 (permafrost) with parent_mode REPLACE (PMID 26785172; DOI:10.1038/ismej.2015.239).
-    Path: Environmental > Terrestrial > Soil > Desert > Dry permafrost (source concept
-    habitatmech:GOLD.52092cfbb2)'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
+  changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. Retained the
+    minted soil/ground identity for GOLD ''Environmental > Terrestrial > Soil > Desert
+    > Dry permafrost'', with permafrost (ENVO:00000134) as the material genus and
+    parent_mode REPLACE. Corrected the unrelated chemistry PMID 26785172 to Goordial
+    et al. 2016 (PMID 27323892; DOI:10.1038/ismej.2015.239). Inspected original Methods,
+    Results and Figure 4 distinguish dry cryotic soil from underlying ice-cemented
+    material. Simplified the definition to the material distinction without assuming
+    indigenous microbial activity. The separate graph records an introduced-isolate
+    isotope-respiration response under explicit laboratory conditions. See issue #2386.
+    This is a scoped citation and definition correction, not a new exhaustive ontology
+    search. (source concept habitatmech:GOLD.52092cfbb2)'
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: codex-gpt-6
   action: DEFINED
-  changes: 'Defined as ''dry permafrost'' under ENVO:00000134 ''permafrost''. ITEM
-    curation: GOLD ''Environmental > Terrestrial > Soil > Desert > Dry permafrost''
-    denotes ice-free dry permafrost soil/ground rather than a whole desert biome.
-    Define under ENVO:00000134 (permafrost) with parent_mode REPLACE (PMID 26785172;
-    DOI:10.1038/ismej.2015.239). Path: Environmental > Terrestrial > Soil > Desert
-    > Dry permafrost'
+  changes: 'Defined as ''dry permafrost'' under ENVO:00000134 ''permafrost''. Retained
+    the minted soil/ground identity for GOLD ''Environmental > Terrestrial > Soil
+    > Desert > Dry permafrost'', with permafrost (ENVO:00000134) as the material genus
+    and parent_mode REPLACE. Corrected the unrelated chemistry PMID 26785172 to Goordial
+    et al. 2016 (PMID 27323892; DOI:10.1038/ismej.2015.239). Inspected original Methods,
+    Results and Figure 4 distinguish dry cryotic soil from underlying ice-cemented
+    material. Simplified the definition to the material distinction without assuming
+    indigenous microbial activity. The separate graph records an introduced-isolate
+    isotope-respiration response under explicit laboratory conditions. See issue #2386.
+    This is a scoped citation and definition correction, not a new exhaustive ontology
+    search.'
+- timestamp: '2026-12-10T12:16:24Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Added the source-scoped OR1 biomass amendment response from Goordial et
+    al. 2016 (PMID:27323892; DOI:10.1038/ismej.2015.239). Keep introduced isolate,
+    native habitat and tracer endpoint distinct.
+  llm_assisted: true

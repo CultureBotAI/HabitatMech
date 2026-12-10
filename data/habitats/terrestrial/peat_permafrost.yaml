@@ -15,30 +15,154 @@ synonyms:
   source: HabitatMech curation
 parent_habitats:
 - ENVO:00000134
-- ENVO:00000489
 source_attestations:
 - source: GOLD
   source_id: gold.ecosystem:7689
   source_label: Peat permafrost
   source_path: Environmental > Terrestrial > Soil > Palsa > Peat permafrost
+causal_graphs:
+- graph_id: palsa_peat_permafrost_pond_water_incubation_response
+  title: 'Palsa peat permafrost: response to thermokarst pond water'
+  description: 'The example is the separately sampled permafrost horizon of the Intact
+    Palsa at Peera, Finland. Table 1 places this organic matter-rich frozen horizon
+    below the active layer, about 54-66 cm deep; Table 2 reports about 49% total organic
+    carbon. It is not the palsa landform, its active layer or an already thawed wetland.
+    Methods 2.2-2.5: equal portions from three spatial cores were pooled within each
+    horizon and thaw stage, then the pooled homogenate was split into three laboratory
+    replicates. Each 120 ml vial contained 20 g soil plus water at 1:1 mass ratio.
+    At 20 C under N2, natural unfiltered thermokarst pond water replaced the same
+    amount of autoclaved tap water. Gases were measured by chromatography over 384
+    days, with headspace flushing when CO2 or CH4 reached 10000 ppm. These are three
+    incubation replicates of one pooled material, not three independent field-site
+    treatment replicates. The treatment differs in both chemistry and microbial input.
+    No particular organism, enzyme, iron reduction pathway or microbial immigration
+    mechanism is isolated. The gas outcomes concern thawed experimental material from
+    permafrost, not flux from still-frozen ground or a universal response to thaw.'
+  nodes:
+  - node_id: palsa_peat_permafrost
+    label: palsa peat permafrost
+    node_type: HABITAT
+    description: The example is the separately sampled permafrost horizon of the Intact
+      Palsa at Peera, Finland. Table 1 places this organic matter-rich frozen horizon
+      below the active layer, about 54-66 cm deep; Table 2 reports about 49% total
+      organic carbon. It is not the palsa landform, its active layer or an already
+      thawed wetland.
+    grounding: habitatmech:GOLD.78b905bd97
+  - node_id: palsa_peat_permafrost_pond_water_treatment
+    label: thermokarst pond water versus autoclaved tap water
+    node_type: EXPERIMENTAL_FACTOR
+    description: 'Methods 2.2-2.5: equal portions from three spatial cores were pooled
+      within each horizon and thaw stage, then the pooled homogenate was split into
+      three laboratory replicates. Each 120 ml vial contained 20 g soil plus water
+      at 1:1 mass ratio. At 20 C under N2, natural unfiltered thermokarst pond water
+      replaced the same amount of autoclaved tap water. Gases were measured by chromatography
+      over 384 days, with headspace flushing when CO2 or CH4 reached 10000 ppm. These
+      are three incubation replicates of one pooled material, not three independent
+      field-site treatment replicates.'
+  - node_id: palsa_peat_permafrost_cumulative_co2
+    label: cumulative CO2 production over 384 days
+    node_type: COMMUNITY_PROCESS
+    description: Chromatography-derived CO2-C production normalized to dry soil; not
+      a landscape flux.
+  - node_id: palsa_peat_permafrost_cumulative_methane
+    label: cumulative methane production over 384 days
+    node_type: COMMUNITY_PROCESS
+    description: Chromatography-derived CH4-C production normalized to dry soil; not
+      an mcrA gene-abundance endpoint.
+  edges:
+  - edge_id: palsa_peat_permafrost_has_peera_pond_water_example
+    subject: palsa_peat_permafrost
+    predicate: has_studied_perturbation
+    object: palsa_peat_permafrost_pond_water_treatment
+    evidence:
+    - reference: DOI:10.1029/2025JG008847
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'The example is the separately sampled permafrost horizon of the Intact
+        Palsa at Peera, Finland. Table 1 places this organic matter-rich frozen horizon
+        below the active layer, about 54-66 cm deep; Table 2 reports about 49% total
+        organic carbon. It is not the palsa landform, its active layer or an already
+        thawed wetland. Methods 2.2-2.5: equal portions from three spatial cores were
+        pooled within each horizon and thaw stage, then the pooled homogenate was
+        split into three laboratory replicates. Each 120 ml vial contained 20 g soil
+        plus water at 1:1 mass ratio. At 20 C under N2, natural unfiltered thermokarst
+        pond water replaced the same amount of autoclaved tap water. Gases were measured
+        by chromatography over 384 days, with headspace flushing when CO2 or CH4 reached
+        10000 ppm. These are three incubation replicates of one pooled material, not
+        three independent field-site treatment replicates.'
+  - edge_id: palsa_peat_permafrost_pond_water_decreases_cumulative_co2
+    subject: palsa_peat_permafrost_pond_water_treatment
+    predicate: decreases
+    object: palsa_peat_permafrost_cumulative_co2
+    evidence:
+    - reference: DOI:10.1029/2025JG008847
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Results 3.3 and Figure 5, visually inspected: pond-water treatment lowered
+        cumulative CO2 from the permafrost horizon relative to autoclaved tap water.
+        The text reports about 60% lower CO2 and P=0.02. Figure bars summarize three
+        laboratory replicates with standard deviations. This contrast does not isolate
+        microbial inoculation from water chemistry.'
+  - edge_id: palsa_peat_permafrost_pond_water_decreases_cumulative_methane
+    subject: palsa_peat_permafrost_pond_water_treatment
+    predicate: decreases
+    object: palsa_peat_permafrost_cumulative_methane
+    evidence:
+    - reference: DOI:10.1029/2025JG008847
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Results 3.3 and Figure 5, visually inspected: cumulative CH4 was lower
+        with pond water after 384 days. The source reports nearly 90% less CH4. No
+        absolute CH4 quantity is adopted because the printed value in the prose differs
+        in scale from Figure 5. The lower cumulative endpoint is distinct from the
+        separately reported shorter lag before detectable CH4 production; no specific
+        methanogen or electron-acceptor mechanism is inferred.'
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: UNGROUNDED.'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: codex-gpt-6
   action: CONFIRM_UNGROUNDED
-  changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
-    GOLD ''Environmental > Terrestrial > Soil > Palsa > Peat permafrost'' denotes
-    perennially frozen peat within a palsa mound. Define under ENVO:00000134 (permafrost)
-    (PMID 24603570; DOI:10.1038/nature13164). Path: Environmental > Terrestrial >
-    Soil > Palsa > Peat permafrost (source concept habitatmech:GOLD.78b905bd97)'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
+  changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. Retained the
+    minted palsa-peat material identity for GOLD ''Environmental > Terrestrial > Soil
+    > Palsa > Peat permafrost'', with permafrost (ENVO:00000134) as the genus. Replaced
+    the unrelated medical PMID 24603570 and the separate methane-temperature meta-analysis
+    DOI:10.1038/nature13164 with directly inspected Baysinger et al. 2025 (DOI:10.1029/2025JG008847),
+    Methods 2.1-2.5 and Tables 1-2. The original identifies organic-rich frozen peat
+    beneath the active layer of the Peera palsa. The definition and exact synonyms
+    are unchanged; the enclosing palsa landform is excluded separately as a context-only
+    GOLD parent. The meta-analysis full methods were not inspected and are not asserted
+    to lack relevant peat data. See issue #2386. This is a scoped evidence correction,
+    not a new exhaustive ontology search. (source concept habitatmech:GOLD.78b905bd97)'
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: codex-gpt-6
   action: DEFINED
   changes: 'Defined as ''palsa peat permafrost'' under ENVO:00000134 ''permafrost''.
-    ITEM curation: GOLD ''Environmental > Terrestrial > Soil > Palsa > Peat permafrost''
-    denotes perennially frozen peat within a palsa mound. Define under ENVO:00000134
-    (permafrost) (PMID 24603570; DOI:10.1038/nature13164). Path: Environmental > Terrestrial
-    > Soil > Palsa > Peat permafrost'
+    Retained the minted palsa-peat material identity for GOLD ''Environmental > Terrestrial
+    > Soil > Palsa > Peat permafrost'', with permafrost (ENVO:00000134) as the genus.
+    Replaced the unrelated medical PMID 24603570 and the separate methane-temperature
+    meta-analysis DOI:10.1038/nature13164 with directly inspected Baysinger et al.
+    2025 (DOI:10.1029/2025JG008847), Methods 2.1-2.5 and Tables 1-2. The original
+    identifies organic-rich frozen peat beneath the active layer of the Peera palsa.
+    The definition and exact synonyms are unchanged; the enclosing palsa landform
+    is excluded separately as a context-only GOLD parent. The meta-analysis full methods
+    were not inspected and are not asserted to lack relevant peat data. See issue
+    #2386. This is a scoped evidence correction, not a new exhaustive ontology search.'
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: codex-gpt-6
+  action: SOURCE_PARENT_EXCLUDED
+  changes: 'Excluded GOLD source-path parent contribution ENVO:00000489 for habitatmech:GOLD.78b905bd97
+    (Environmental > Terrestrial > Soil > Palsa > Peat permafrost). Palsa is the enclosing
+    frost-heave landform, not a strictly broader class of frozen peat material. Preserve
+    permafrost ENVO:00000134 and the original source attestation. Baysinger et al.
+    2025 (DOI:10.1029/2025JG008847) distinguishes permafrost peat beneath the active
+    layer from the whole palsa landform. See issue #2386.'
+- timestamp: '2026-12-10T12:16:24Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Added controlled Peera palsa permafrost pond-water responses from DOI:10.1029/2025JG008847.
+    Separate gas endpoints and preserve the pooled-replicate design and joint chemical/microbial
+    treatment scope.
+  llm_assisted: true

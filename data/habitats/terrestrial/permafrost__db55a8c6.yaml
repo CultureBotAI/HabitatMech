@@ -4,7 +4,6 @@ habitat_category: TERRESTRIAL
 grounding_status: NARROW
 mapping_status: SEEDED
 parent_habitats:
-- ENVO:00000112
 - ENVO:00000134
 source_attestations:
 - source: GOLD
@@ -14,8 +13,92 @@ source_attestations:
   mapping_predicate: skos:narrowMatch
   assertion_count: 1
   assertion_unit: ORGANISM
+causal_graphs:
+- graph_id: tundra_soil_permafrost_barrow_anoxic_temperature_response
+  title: 'Tundra-associated soil permafrost: anoxic temperature response'
+  description: The primary paper explicitly identifies the sampled site as wet tundra
+    at Barrow. The example applies to that tundra permafrost material, not every tundra
+    type or the one organism assertion in GOLD. Roy Chowdhury et al. 2015 incubated
+    separately identified active-layer and permafrost horizons from a low-centered
+    polygon in Barrow, Alaska. This graph uses only the permafrost-horizon response
+    in Figure 1c. The samples were processed from frozen cores and homogenized before
+    incubation; the 8 versus -2 C contrast includes changes associated with the water
+    freezing regime. It is not an isolated enzyme-temperature effect or a whole-landscape
+    emission forecast. Three bottle replicates do not represent three independent
+    field sites. Exact depth and carbon concentration are omitted because the paper
+    contains inconsistent descriptions for the permafrost material.
+  nodes:
+  - node_id: tundra_soil_permafrost
+    label: tundra-associated soil permafrost
+    node_type: HABITAT
+    description: Exact retained GOLD source-concept owner. The primary paper explicitly
+      identifies the sampled site as wet tundra at Barrow. The example applies to
+      that tundra permafrost material, not every tundra type or the one organism assertion
+      in GOLD.
+    grounding: habitatmech:GOLD.83818dd6ed
+  - node_id: barrow_permafrost_8_versus_minus2c
+    label: 8 C versus -2 C anoxic incubation of Barrow permafrost
+    node_type: EXPERIMENTAL_FACTOR
+    description: Homogenized permafrost-horizon material from the center of a low-centered
+      polygon; 15 g wet soil in 60 ml serum bottles, N2 headspace, darkness, three
+      incubation replicates per condition. A 4 C treatment was also measured but is
+      not merged into the stated contrast.
+  - node_id: barrow_permafrost_cumulative_carbon_dioxide
+    label: cumulative CO2 production from the permafrost incubation
+    node_type: COMMUNITY_PROCESS
+    description: Gas measured by chromatography and corrected for headspace and dissolved
+      concentrations during the nominal 60-day incubation; expressed per gram dry
+      soil.
+  edges:
+  - edge_id: tundra_soil_permafrost_permafrost_has_barrow_anoxic_temperature_example
+    subject: tundra_soil_permafrost
+    predicate: has_studied_perturbation
+    object: barrow_permafrost_8_versus_minus2c
+    evidence:
+    - reference: DOI:10.1111/gcb.12762
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Methods pp. 724-726: field-frozen cores were kept frozen during shipping/storage,
+        processed under anoxia, divided into horizons and homogenized. Permafrost
+        material from the polygon center was incubated at -2, +4 or +8 C in dark,
+        N2-flushed bottles. The experiment distinguishes that material from the overlying
+        active-layer organic and mineral soils. Habitat attachment: The primary paper
+        explicitly identifies the sampled site as wet tundra at Barrow. The example
+        applies to that tundra permafrost material, not every tundra type or the one
+        organism assertion in GOLD.'
+  - edge_id: tundra_soil_permafrost_warmer_barrow_incubation_increases_permafrost_carbon_dioxide
+    subject: barrow_permafrost_8_versus_minus2c
+    predicate: increases
+    object: barrow_permafrost_cumulative_carbon_dioxide
+    evidence:
+    - reference: DOI:10.1111/gcb.12762
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'CO2 Results pp. 729-730 and Fig. 1c, visually inspected: the +8 C permafrost
+        samples show a higher cumulative CO2 time course than the -2 C samples. Points
+        are means of three incubation replicates with standard-deviation bars. No
+        exact effect size, significance at every time point or permafrost-specific
+        pairwise P value is asserted; Table 3 tests temperature across center horizons
+        together. Permafrost methane remained only trace, and the observation does
+        not establish causal competition by iron reducers.'
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: NARROW.'
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: codex-gpt-6
+  action: SOURCE_PARENT_EXCLUDED
+  changes: Excluded GOLD source-path parent contribution ENVO:00000112 for habitatmech:GOLD.83818dd6ed
+    (Environmental > Terrestrial > Soil > Tundra > Permafrost). The GOLD source path
+    locates permafrost soil within a vegetated area; that whole area is not a strictly
+    broader material class. Preserve the permafrost parent ENVO:00000134 and every
+    source attestation. Roy Chowdhury et al. 2015 (DOI:10.1111/gcb.12762) distinguishes
+    the sampled frozen soil horizon from its wet-tundra site.
+- timestamp: '2026-12-10T12:16:24Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Added a source-scoped Barrow permafrost incubation example from DOI:10.1111/gcb.12762.
+    Preserve minted identity, source paths, assertion units and SEEDED status; no
+    original GOLD source membership is inferred.
+  llm_assisted: true

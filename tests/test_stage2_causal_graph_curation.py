@@ -335,10 +335,9 @@ def test_cycle3_stage2_ten_new_causal_graph_overlays_are_present_and_grounded():
             "permafrost_subzero_cryoadaptation_and_thaw_methanogenesis",
             {
                 "PMID:20154119",
-                "PMID:25739499",
-                "PMID:38860762",
-                "PMID:34310124",
-                "PMID:37766397",
+                "UniProtKB:Q4FVA1",
+                "UniProtKB:Q4FUB4",
+                "UniProtKB:Q4FT63",
             },
             REPO_ROOT / "data" / "habitats" / "terrestrial" / "permafrost.yaml",
         ),
@@ -441,7 +440,7 @@ def test_cycle3_stage2_ten_new_causal_graph_overlays_are_present_and_grounded():
         assert hab_doc["identifier"] == expected_id
         assert hab_doc["causal_graphs"] == doc["causal_graphs"]
         graphs = doc["causal_graphs"]
-        assert len(graphs) == 1
+        assert len(graphs) == (2 if slug == "permafrost" else 1)
         graph = graphs[0]
         assert graph["graph_id"] == expected_graph_id
         nodes = {n["node_id"]: n for n in graph["nodes"]}
@@ -472,11 +471,9 @@ def test_cycle3_stage3_protein_examples_and_source_limited_notes_are_present():
     }
     expected_protein_nodes = {
         "permafrost": {
-            "psychrobacter_cold_shock_and_acetate_utilization_proteins": [
-                "UniProtKB:Q4FVA1",
-                "UniProtKB:Q4FUB4",
-                "UniProtKB:Q4FT63",
-            ],
+            "psychrobacter_273_4_acsa": ["UniProtKB:Q4FVA1"],
+            "psychrobacter_273_4_cspa": ["UniProtKB:Q4FUB4"],
+            "psychrobacter_273_4_capb": ["UniProtKB:Q4FT63"],
         },
         "peatland": {
             "methanoregula_potassium_uptake_and_bioenergetics_proteins": [
@@ -503,14 +500,18 @@ def test_cycle3_stage3_protein_examples_and_source_limited_notes_are_present():
                 assert ex.get("crc64") and len(ex["crc64"]) == 16
                 assert ex.get("sequence_length", 0) > 0
                 assert ex.get("evidence")
+            if slug == "permafrost":
+                assert examples[0]["accession"] == expected_ids[0]
+                assert all(ex["role_in_node"] == "strain_exemplar" for ex in examples)
+                assert all(ex["taxon_id"] == "NCBITaxon:259536" for ex in examples)
             new_examples += len(examples)
     assert new_examples == 7
 
     expected_documented_nodes = {
         "permafrost": (
-            "permafrost_mcrA_methanogenesis",
-            "COMMUNITY_PROCESS",
-            "environmental mcrA amplicon OTUs and high-throughput qPCR",
+            "psychrobacter_specific_growth_rate_acetate",
+            "BIOLOGICAL_PROCESS",
+            "OD600-derived growth rate",
         ),
         "peatland": (
             "acidophilic_alphaproteobacterial_methanotroph_guild",
@@ -720,9 +721,7 @@ def test_cycle5_stage2_ten_new_causal_graph_overlays_are_present_and_grounded():
             "ENVO:01000180",
             "tundra_permafrost_thaw_iron_redox_and_methanogenesis_partitioning",
             {
-                "PMID:31285347",
                 "PMID:33084697",
-                "PMID:37996661",
             },
             REPO_ROOT / "data" / "habitats" / "terrestrial" / "tundra_biome.yaml",
         ),
@@ -824,7 +823,7 @@ def test_cycle5_stage2_ten_new_causal_graph_overlays_are_present_and_grounded():
         assert hab_doc["identifier"] == expected_id
         assert hab_doc["causal_graphs"] == doc["causal_graphs"]
         graphs = doc["causal_graphs"]
-        assert len(graphs) == 1
+        assert len(graphs) == (2 if slug == "tundra_biome" else 1)
         graph = graphs[0]
         assert graph["graph_id"] == expected_graph_id
         nodes = {n["node_id"]: n for n in graph["nodes"]}
@@ -1042,9 +1041,9 @@ def test_cycle5_stage3_protein_examples_and_source_limited_notes_are_present():
 
     expected_documented_nodes = {
         "tundra_biome": (
-            "outer_membrane_cytochrome_mtre_and_iron_oxidase_cyc1",
-            "GENE_OR_PROTEIN",
-            "Source-limited for UniProtKB protein_examples: PMID:37996661",
+            "cipehr_transition_methanosarcinales_dna_relative_abundance",
+            "ENVIRONMENTAL_PARAMETER",
+            "a community composition measure",
         ),
         "diffuse_flow": (
             "sulrs_two_component_system_and_soxabxy1z1_soxcdy2z2_clusters",
@@ -1062,7 +1061,8 @@ def test_cycle5_stage3_protein_examples_and_source_limited_notes_are_present():
         hab_doc = yaml.safe_load(habitat_paths[slug].read_text(encoding="utf-8"))
         assert hab_doc["causal_graphs"] == doc["causal_graphs"]
         assert doc["curation_history"][-1]["action"] == "REVISE_CAUSAL_GRAPH"
-        nodes = {n["node_id"]: n for n in doc["causal_graphs"][0]["nodes"]}
+        graph = doc["causal_graphs"][1 if slug == "tundra_biome" else 0]
+        nodes = {n["node_id"]: n for n in graph["nodes"]}
         node = nodes[node_id]
         assert node["node_type"] == expected_type
         assert expected_substr in node.get("description", "")
