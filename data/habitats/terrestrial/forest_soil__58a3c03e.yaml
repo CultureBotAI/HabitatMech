@@ -12,8 +12,167 @@ source_attestations:
   source_label: Forest soil
   source_path: Environmental > Terrestrial > Soil > Organic layer > Forest soil
   mapping_predicate: skos:narrowMatch
+causal_graphs:
+- graph_id: organic_forest_soil_root_disruption_responses
+  title: 'Forest soil in the organic layer: measured responses to disruption of tree-root
+    connections'
+  description: Sterkenburg et al. 2018 studied a mixed Scots-pine/Norway-spruce forest
+    near Sala, Sweden. The podzol had an approximately 10-cm organic horizon over
+    mineral soil. Eight 1-by-1-m trenched plots and eight controls were distributed
+    within one hectare. This is one forest experiment, not eight independent forest
+    sites; the Methods do not state randomized treatment allocation. The source explicitly
+    identifies its organic horizon; this is the Organic layer > Forest soil owner,
+    not a mineral-horizon or soil-texture claim. In October 2009, root connections
+    around each treatment plot were severed and steel barriers inserted to 0.7 m.
+    The intervention disrupts tree-root carbon supply and associated fungi together;
+    it does not isolate nitrogen competition, a named fungal taxon or a single enzyme.
+    Understory vegetation and its associated roots/fungi were not wholly eliminated,
+    so the treated plots are not evidence of universally root-free bulk soil. Field
+    treatment responses are separate endpoints. No edge asserts measured nitrogen
+    competition, overall mor decomposition, net carbon storage, universal fungal-guild
+    behavior or a direct protein-specific mechanism.
+  nodes:
+  - node_id: organic_forest_soil_habitat
+    label: Forest soil in the organic layer
+    node_type: HABITAT
+    description: Sterkenburg et al. 2018 studied a mixed Scots-pine/Norway-spruce
+      forest near Sala, Sweden. The podzol had an approximately 10-cm organic horizon
+      over mineral soil. Eight 1-by-1-m trenched plots and eight controls were distributed
+      within one hectare. This is one forest experiment, not eight independent forest
+      sites; the Methods do not state randomized treatment allocation. The source
+      explicitly identifies its organic horizon; this is the Organic layer > Forest
+      soil owner, not a mineral-horizon or soil-texture claim.
+    grounding: habitatmech:GOLD.037e9fd186
+  - node_id: organic_forest_soil_root_connection_disruption
+    label: Tree-root connection disruption by trenching and barriers
+    node_type: EXPERIMENTAL_FACTOR
+    description: In October 2009, root connections around each treatment plot were
+      severed and steel barriers inserted to 0.7 m. The intervention disrupts tree-root
+      carbon supply and associated fungi together; it does not isolate nitrogen competition,
+      a named fungal taxon or a single enzyme. Understory vegetation and its associated
+      roots/fungi were not wholly eliminated, so the treated plots are not evidence
+      of universally root-free bulk soil.
+  - node_id: organic_forest_soil_needle_litter_mass_loss
+    label: Mass loss of introduced pine needles in litter bags
+    node_type: BIOLOGICAL_PROCESS
+    description: Freeze-dried needle mass loss after 4 or 16 months in 50-micrometre
+      mesh bags at the forest floor. This early-litter endpoint is separate from decomposition
+      of deeper mor material.
+  - node_id: organic_forest_soil_needle_litter_delta15n
+    label: Delta15N of introduced pine-needle litter
+    node_type: ENVIRONMENTAL_FACTOR
+    description: Stable-isotope composition of the harvested litter bags; this is
+      not a direct tracer measurement of nitrogen transfer from a particular fungus.
+  - node_id: organic_forest_soil_mor_potential_mn_peroxidase_activity
+    label: Potential manganese-peroxidase activity in mor material
+    node_type: COMMUNITY_PROCESS
+    description: Activity in soil extracts four years after treatment, assayed with
+      DMAB/MBTH and manganese/peroxide. This community assay does not identify a particular
+      protein, producer or field carbon flux.
+  - node_id: organic_forest_soil_mor_ergosterol_concentration
+    label: Ergosterol concentration in the mor layer
+    node_type: ENVIRONMENTAL_FACTOR
+    description: Measured fungal biomarker four years after trenching; used as a fungal-biomass
+      proxy, not an absolute count of ectomycorrhizal cells.
+  - node_id: organic_forest_soil_ectomycorrhizal_its2_fraction
+    label: Fraction of fungal ITS2 reads assigned to ectomycorrhizal taxa
+    node_type: COMMUNITY
+    description: Relative DNA-marker abundance after four years, not transcription,
+      absolute abundance or enzyme expression. Functional assignment is based on reference
+      annotation.
+  edges:
+  - edge_id: organic_forest_soil_has_root_disruption_experiment
+    subject: organic_forest_soil_habitat
+    predicate: has_studied_perturbation
+    object: organic_forest_soil_root_connection_disruption
+    evidence:
+    - reference: PMID:29880913
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: 'Methods, Field experiment: eight treatment and eight control plots at
+        one mixed coniferous site; steel barriers maintain disruption of surrounding
+        tree-root connections. Sterkenburg et al. 2018 studied a mixed Scots-pine/Norway-spruce
+        forest near Sala, Sweden. The podzol had an approximately 10-cm organic horizon
+        over mineral soil. Eight 1-by-1-m trenched plots and eight controls were distributed
+        within one hectare. This is one forest experiment, not eight independent forest
+        sites; the Methods do not state randomized treatment allocation.'
+  - edge_id: organic_forest_soil_root_disruption_increases_needle_mass_loss
+    subject: organic_forest_soil_root_connection_disruption
+    predicate: increases
+    object: organic_forest_soil_needle_litter_mass_loss
+    evidence:
+    - reference: PMID:29880913
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods, Litter decomposition assay; Results; original Figure 4a visually
+        inspected; Table 4. Four 2-g bags per plot were installed in June 2011, with
+        two harvested after 4 months and two after 16 months. The source reports 11%
+        greater mass loss across the treatment comparison, not 11 percentage points
+        at each harvest. The treatment main-effect P is 0.007; no separate harvest-specific
+        P is assigned. Figure 4 gives n=8 except 16-month controls n=6.
+  - edge_id: organic_forest_soil_root_disruption_increases_needle_delta15n
+    subject: organic_forest_soil_root_connection_disruption
+    predicate: increases
+    object: organic_forest_soil_needle_litter_delta15n
+    evidence:
+    - reference: PMID:29880913
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Original Figure 4b, visually inspected, and Table 4 show more positive
+        litter delta15N with trenching, averaging 1.2 per mille across harvests, treatment
+        P < 0.0001. This supports an isotopic response; release and upward redistribution
+        of nitrogen from dead mycelium are proposed interpretations, not independently
+        isolated causal steps.
+  - edge_id: organic_forest_soil_root_disruption_decreases_mor_mn_peroxidase
+    subject: organic_forest_soil_root_connection_disruption
+    predicate: decreases
+    object: organic_forest_soil_mor_potential_mn_peroxidase_activity
+    evidence:
+    - reference: PMID:29880913
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods, Enzyme activity analyses; Results; original Figure 3f visually
+        inspected. Four-year mor extracts had sharply lower manganese-dependent potential
+        peroxidase activity. The assay subtracts the manganese-independent response
+        using an EDTA comparison. Table 3 tests the depth-dependent response; no whole-soil
+        carbon-stock effect or specific fungal producer is inferred. The paper explicitly
+        leaves the extent of consequent nitrogen release or carbon solubilization
+        unresolved.
+  - edge_id: organic_forest_soil_root_disruption_decreases_mor_ergosterol
+    subject: organic_forest_soil_root_connection_disruption
+    predicate: decreases
+    object: organic_forest_soil_mor_ergosterol_concentration
+    evidence:
+    - reference: PMID:29880913
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: 'Results and original Figure 3h, visually inspected: four-year mor ergosterol
+        was reported 62% lower after trenching. Figure 3g and Table 3 show no significant
+        fungal-biomarker response after one year, so this edge is restricted to four
+        years. Biomarker concentration is distinct from gene-marker fractions.'
+  - edge_id: organic_forest_soil_root_disruption_decreases_ecm_read_fraction
+    subject: organic_forest_soil_root_connection_disruption
+    predicate: decreases
+    object: organic_forest_soil_ectomycorrhizal_its2_fraction
+    evidence:
+    - reference: PMID:29880913
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods, ITS2 metabarcoding; Results, Figure 2b and Table 3. After four
+        years the ectomycorrhizal share of fungal DNA markers declined from approximately
+        17% to 3%. This compositional endpoint is not an absolute population count.
+        The relative abundance and vertical distribution of saprotrophic Agaricomycetes
+        did not significantly change, so no compensating saprotroph-proliferation
+        edge is asserted.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: NARROW.'
+- timestamp: '2026-12-10T15:46:11Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add a scoped forest organic-horizon root-disruption experiment with separate
+    measured litter, isotope, potential-enzyme, biomarker and DNA-composition responses.
+    Preserve identity, source assertions, parent semantics and native status.
+  llm_assisted: true

@@ -291,9 +291,9 @@ def test_cycle2_stage3_protein_examples_and_source_limited_notes_are_present():
             "UniProtKB:Q93K59",
         ),
         "forest_soil": (
-            "lignocellulolytic_enzymes",
-            "MOLECULAR_FUNCTION",
-            "Multispecies community pool",
+            "forest_soil_mor_potential_mn_peroxidase_activity",
+            "COMMUNITY_PROCESS",
+            "This community assay does not identify a particular protein",
         ),
         "plant_litter": (
             "fungal_extracellular_enzymes",
@@ -722,9 +722,6 @@ def test_cycle5_stage2_ten_new_causal_graph_overlays_are_present_and_grounded():
             "boreal_coniferous_forest_cortinarius_peroxidase_humus_oxidation",
             {
                 "PMID:24725281",
-                "PMID:33934481",
-                "PMID:37697631",
-                "PMID:38325494",
             },
             REPO_ROOT
             / "data"

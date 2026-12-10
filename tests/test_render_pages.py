@@ -246,8 +246,8 @@ def test_record_pages_render_curated_causal_graphs(repo_root):
             "PMID:23055998",
         ),
         "forest-soil-envo-00002261.html": (
-            "Forest soil root-litter fungal cycling",
-            "saprotrophs_contribute_to_guild_competition",
+            "forest soil: measured responses to disruption of tree-root connections",
+            "forest_soil_root_disruption_decreases_mor_mn_peroxidase",
             "PMID:29880913",
         ),
         "forested-area-envo-00000111.html": (
