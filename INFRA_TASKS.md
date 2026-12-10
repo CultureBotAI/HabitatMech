@@ -39,6 +39,11 @@ tasks:
   status: resolved
   issue_url: https://github.com/CultureBotAI/HabitatMech/issues/2250
   disposition: Implemented ProteinExample and ProteinExampleRoleEnum in src/habitatmech/schema/habitatmech.yaml, added GENE_OR_PROTEIN and uniqueness/evidence validation in src/habitatmech/curate/causal_graphs.py, added HTML rendering in scripts/render_pages.py and src/habitatmech/templates/habitat.html, and populated all 15 verified UniProtKB protein exemplars across curation/causal_graphs/fresh_water.yaml, curation/causal_graphs/root_nodule.yaml, and curation/causal_graphs/sea_water.yaml (#2250).
+- task_id: habitatmech-infra-0002
+  summary: Continue legal full-text acquisition after an early candidate fails during download or payload validation.
+  status: open
+  issue_url: https://github.com/CultureBotAI/HabitatMech/issues/2382
+  disposition: Confirmed during soil causal-graph curation; existing authorized Wiley TDM functions retrieved both selected papers. The CLI control-flow repair remains pending.
 ```
 <!-- mech-infra-tasks:end -->
 
@@ -67,4 +72,14 @@ tasks:
   - `curation/causal_graphs/biofilm.yaml`
   - `curation/causal_graphs/grassland_soil.yaml`
   - `curation/causal_graphs/marine_water_body.yaml`
+
+### `habitatmech-infra-0002` — Continue after failed full-text acquisition
+
+- **Origin:** User-directed soil causal-graph goal, 2026-12-10; no supervisor cycle or stage is inferred.
+- **Status:** `open`; [issue #2382](https://github.com/CultureBotAI/HabitatMech/issues/2382).
+- **Priority:** Medium. Evidence acquisition can proceed through existing authorized functions, but the CLI can report failure before trying a working route.
+- **Observation:** At `880494e7f5d035c1821efb0245330c9d82afee09`, `scripts/fulltext_access.py --fetch-to` selected an OpenAlex-linked Wiley candidate, then exited on HTTP 403. Existing `try_wiley_tdm` and `fetch_to_staging` functions retrieved valid, identity-checked PDFs for DOI `10.1111/j.1462-2920.2009.01891.x` and DOI `10.1111/j.1574-6941.2009.00725.x` using the configured institutional route. The issue retains the reproduction and inspected byte/page counts; licensed originals and acquisition logs remain private.
+- **Desired outcome:** Validate each downloaded candidate and continue through the legal access ladder after acquisition failure. Preserve route diagnostics, distinguish access failure from absence of a legal source, and keep credentials out of logs.
+- **Acceptance:** A deterministic test covers an early download failure followed by successful authorized TDM acquisition; invalid or incomplete payloads are never promoted. Existing access-policy and provenance checks remain intact.
+- **Dependencies and disposition:** No schema change is needed. Implementation is deferred while domain curation continues; this intake entry does not claim a code fix or successful CLI regression test.
 
