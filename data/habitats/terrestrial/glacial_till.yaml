@@ -18,6 +18,69 @@ source_attestations:
   source_label: Glacial till
   source_path: Environmental > Terrestrial > Soil > Glacial till
   notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: till_knelman2014_fertilization
+  title: Combined fertilization changes bacterial composition in young till-derived
+    soil
+  description: One-year randomized field treatment at the Puca Glacier forefield,
+    Peru. The measured outcome is a bacterial compositional shift, not a general succession
+    rate or a measured biochemical pathway.
+  nodes:
+  - node_id: till_knelman2014_soil
+    label: glacial till soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.2629126433
+    description: Initially unvegetated, approximately three-year-old Puca forefield
+      soil sampled at 0–5 cm. The earlier cited site description identifies soils
+      inside the Little Ice Age boundary as undeveloped glacial till; continuity of
+      site context is not identity of sampling years or plots.
+  - node_id: till_knelman2014_np
+    label: Combined ammonium-nitrate and potassium-phosphate addition
+    node_type: EXPERIMENTAL_FACTOR
+    description: A single field dose of 5.25 g N/m2 as NH4NO3 and 0.5 g P/m2 as KH2PO4
+      versus glacier-stream-water control. Sixteen 1 m2 plots were randomized among
+      N, P, NP and water, with four plots per arm. The selected contrast includes
+      all constituents of the fertilizer mixture.
+  - node_id: till_knelman2014_change
+    label: One-year bacterial community compositional shift
+    node_type: COMMUNITY_PROCESS
+    description: A treatment-related shift assessed by comparing paired pre/post-treatment
+      weighted UniFrac distances from 16S rRNA gene amplicons. This compositional
+      result does not measure absolute population growth, nitrogen fixation, phosphatase
+      activity or ecosystem maturation.
+  edges:
+  - edge_id: till_knelman2014_context
+    subject: till_knelman2014_soil
+    predicate: has_experimental_assay
+    object: till_knelman2014_np
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0102609
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: 'Methods: sixteen randomized field plots, four per treatment/control
+        arm, sampled before August 2010 fertilization and one year later. Two 0–5
+        cm samples were combined per plot. Habitat-to-experiment context only.'
+    - reference: DOI:10.1098/rspb.2008.0808
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods 2a of the earlier site study explicitly identifies Puca soils
+        inside the Little Ice Age boundary as glacial till. Knelman et al. cite this
+        source for site details. This supports the till-derived context, not the 2014
+        treatment response or identical plots.
+  - edge_id: till_knelman2014_composition_response
+    subject: till_knelman2014_np
+    predicate: induces
+    object: till_knelman2014_change
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0102609
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: 'Results: paired pre/post weighted-UniFrac changes in NP plots differed
+        from water-control changes (Tukey HSD P=0.037), using treatment analyses rarefied
+        to 407 sequences. Four plots per arm; some sparse vegetation appeared after
+        fertilization. No exclusive direct microbial mediation, isolated N/P effect,
+        absolute taxon growth, or biochemical pathway is inferred. Older-reference
+        comparisons used only 71 sequences and are not the selected endpoint.'
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -28,19 +91,19 @@ curation_history:
   action: CONFIRM_UNGROUNDED
   changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
     GOLD ''Environmental > Terrestrial > Soil > Glacial till'' denotes soil developed
-    on glacial till rather than raw unweathered glacial till parent material (ENVO:01001362).
-    Define under ENVO:00001998 (soil) and exclude bare ''Glacial till'' (PMID 26283369;
-    DOI:10.1038/ismej.2015.145). Path: Environmental > Terrestrial > Soil > Glacial
-    till (source concept habitatmech:GOLD.2629126433)'
+    on glacial till rather than raw unweathered glacial till parent material. Define
+    under ENVO:00001998 (soil) and exclude bare ''Glacial till'' (Puca till-soil context:
+    DOI:10.1098/rspb.2008.0808; field fertilization: PMID 25050551; DOI:10.1371/journal.pone.0102609).
+    Path: Environmental > Terrestrial > Soil > Glacial till (source concept habitatmech:GOLD.2629126433)'
 - timestamp: '2026-10-17T00:00:00Z'
   curator: antigravity
   action: DEFINED
   changes: 'Defined as ''glacial till soil'' under ENVO:00001998 ''soil''. ITEM curation:
     GOLD ''Environmental > Terrestrial > Soil > Glacial till'' denotes soil developed
-    on glacial till rather than raw unweathered glacial till parent material (ENVO:01001362).
-    Define under ENVO:00001998 (soil) and exclude bare ''Glacial till'' (PMID 26283369;
-    DOI:10.1038/ismej.2015.145). Path: Environmental > Terrestrial > Soil > Glacial
-    till'
+    on glacial till rather than raw unweathered glacial till parent material. Define
+    under ENVO:00001998 (soil) and exclude bare ''Glacial till'' (Puca till-soil context:
+    DOI:10.1098/rspb.2008.0808; field fertilization: PMID 25050551; DOI:10.1371/journal.pone.0102609).
+    Path: Environmental > Terrestrial > Soil > Glacial till'
 - timestamp: '2026-10-17T00:00:00Z'
   curator: antigravity
   action: SOURCE_SYNONYM_EXCLUDED
@@ -50,3 +113,10 @@ curation_history:
     > Terrestrial > Soil > Glacial till' is context-dependent, ambiguous, or names
     a host/disease/process rather than the defined habitat 'glacial till soil'; suppress
     automatic exact-synonym retention while preserving verbatim source provenance.
+- timestamp: '2026-12-10T23:23:32Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  llm_assisted: true
+  changes: Add two scoped field-experiment edges for combined fertilization and one-year
+    bacterial compositional change in young till-derived soils. Preserve source-site
+    scope and mixture, sequencing and mediation limitations.
