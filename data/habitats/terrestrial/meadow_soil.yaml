@@ -170,8 +170,142 @@ characteristic_taxa:
   score: 4.0
   rank: 25
   candidate_pool: 232
+causal_graphs:
+- graph_id: meadow_soil_drought_carbon_pools
+  title: 'Meadow soil: drought responses of extractable carbon and microbial tracer
+    uptake'
+  description: Karlowsky et al. 2018 used planted mesocosms made from subsoil collected
+    at a mountain hay meadow near Neustift in the Austrian Stubai Valley. The site
+    was cut annually and lightly manured every two to three years. The experiment
+    represents a constructed meadow-derived soil compartment embedded at that site,
+    not intact undisturbed meadow topsoil. Drought increased extractable soil carbon
+    and plant-derived tracer in that pool while reducing tracer incorporation into
+    chloroform-extractable microbial biomass carbon. These are parallel treatment
+    responses. They do not establish root exudation rate, selective growth of a named
+    microbial taxon, nitrogen mineralization or the fate of drought-accumulated carbon
+    after rewetting. The study changed plant photosynthesis and belowground conditions
+    together; microbial uptake responses are not interpreted as an isolated microbial
+    physiological effect. Pots were arranged in randomized blocks, but control/drought
+    pairs for canopy labeling were chosen visually for similar plant growth; this
+    qualification is retained. The same experiment is represented in the grassland-soil
+    graph and is not independent replication or a response established for all meadow
+    soils.
+  nodes:
+  - node_id: meadow_soil
+    label: meadow soil
+    node_type: HABITAT
+    grounding: ENVO:00005761
+    description: Soil that is part of a meadow; represented by constructed planted
+      mesocosms using local sieved meadow subsoil, embedded at the meadow site.
+  - node_id: meadow_intermittent_drought
+    label: four-week drought treatment in planted grassland mesocosms
+    node_type: EXPERIMENTAL_FACTOR
+    description: Karlowsky et al. 2018 constructed mesocosms at a hay meadow near
+      Neustift in the Austrian Stubai Valley. Pots contained sieved subsoil collected
+      below 10 cm at that site and six transplanted grass/forb/legume species. In
+      June-July 2015, rainout shelters covered the experiment; controls were watered
+      to soil water contents above 19%, whereas drought mesocosms received no water.
+      At the first labeling, after four weeks of treatment, drought soil water content
+      was approximately 6% at 5 cm and 10% at 15 cm. Six paired control/drought mesocosms
+      received 75-minute canopy 13CO2 pulses; 0-7 cm soil was sampled 15 minutes,
+      24, 72 and 120 hours later. These constructed plant-soil systems are a grassland-soil
+      example, not intact undisturbed topsoil or a microbial-only exposure.
+  - node_id: meadow_soluble_carbon_pulse
+    label: extractable soil organic carbon concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Carbon extracted with aqueous 0.5 M K2SO4, normalized to soil dry
+      mass. This operational carbon pool is not a direct root-exudation rate or a
+      chemically identified exudate.
+  - node_id: meadow_eoc_plant_carbon_tracer
+    label: plant-derived 13C incorporated into extractable soil carbon
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Tracer recovered in the soil EOC fraction after canopy pulse labeling,
+      expressed per soil surface area for the 0-7 cm sampled layer.
+  - node_id: meadow_mbc_plant_carbon_tracer
+    label: plant-derived 13C incorporated into microbial biomass carbon
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Tracer in chloroform-fumigation-extractable microbial biomass carbon,
+      calculated by isotopic mass balance and a 0.45 extraction factor. This is not
+      microbial cell abundance, total biomass loss or a direct ecosystem respiration
+      flux.
+  edges:
+  - edge_id: meadow_soil_has_controlled_drought_example
+    subject: meadow_soil
+    predicate: has_studied_perturbation
+    object: meadow_intermittent_drought
+    evidence:
+    - reference: PMID:30464767
+      supports: SUPPORT
+      evidence_source: MESOCOSM
+      notes: Karlowsky et al. 2018 constructed mesocosms at a hay meadow near Neustift
+        in the Austrian Stubai Valley. Pots contained sieved subsoil collected below
+        10 cm at that site and six transplanted grass/forb/legume species. In June-July
+        2015, rainout shelters covered the experiment; controls were watered to soil
+        water contents above 19%, whereas drought mesocosms received no water. At
+        the first labeling, after four weeks of treatment, drought soil water content
+        was approximately 6% at 5 cm and 10% at 15 cm. Six paired control/drought
+        mesocosms received 75-minute canopy 13CO2 pulses; 0-7 cm soil was sampled
+        15 minutes, 24, 72 and 120 hours later. These constructed plant-soil systems
+        are a grassland-soil example, not intact undisturbed topsoil or a microbial-only
+        exposure. This edge records experimental context rather than the habitat causing
+        an imposed drought.
+  - edge_id: meadow_controlled_drought_increases_eoc_concentration
+    subject: meadow_intermittent_drought
+    predicate: increases
+    object: meadow_soluble_carbon_pulse
+    evidence:
+    - reference: PMID:30464767
+      supports: SUPPORT
+      evidence_source: MESOCOSM
+      notes: 'Karlowsky et al. 2018, Methods, peak-drought Results and Table 3 (PDF
+        p. 9, visually inspected): extractable organic carbon was 34 +/- 4 in controls
+        and 102 +/- 8 micrograms C per gram dry soil under drought (mean +/- SE, six
+        mesocosms per treatment, permutational ANOVA P < 0.001). Each mesocosm value
+        averaged the four post-labeling sampling times. Total microbial biomass carbon
+        did not differ significantly (402 +/- 33 versus 429 +/- 20). The contrast
+        does not isolate increased exudation from altered consumption or other pool
+        processes.'
+  - edge_id: meadow_controlled_drought_increases_eoc_tracer
+    subject: meadow_intermittent_drought
+    predicate: increases
+    object: meadow_eoc_plant_carbon_tracer
+    evidence:
+    - reference: PMID:30464767
+      supports: SUPPORT
+      evidence_source: MESOCOSM
+      notes: 'Karlowsky et al. 2018, peak-drought Results and Fig. 2A (PDF p. 10,
+        visually inspected): plant-derived 13C incorporated into EOC increased more
+        strongly after the 75-minute canopy labeling in drought than control mesocosms
+        (six per treatment; drought effect P < 0.001 in the time-course mixed model).
+        Samples were collected 15 minutes and 24, 72 and 120 hours after labeling.
+        This is tracer accumulation in an extracted pool, not proof that its subsequent
+        disappearance after rewetting reflects microbial consumption.'
+  - edge_id: meadow_controlled_drought_decreases_mbc_tracer
+    subject: meadow_intermittent_drought
+    predicate: decreases
+    object: meadow_mbc_plant_carbon_tracer
+    evidence:
+    - reference: PMID:30464767
+      supports: SUPPORT
+      evidence_source: MESOCOSM
+      notes: 'Karlowsky et al. 2018, Methods, peak-drought Results and Fig. 2B (PDF
+        p. 10, visually inspected): drought reduced the 13C incorporated into fumigation-extractable
+        microbial biomass carbon across the sampling series (drought P < 0.001; drought-by-time
+        P < 0.05, six mesocosms per treatment). The result concerns plant-derived
+        tracer incorporation under a treatment that also reduced canopy assimilation.
+        It does not demonstrate a decrease in total microbial biomass, a uniform microbial
+        growth response or a particular taxon''s uptake. Absolute tracer values are
+        not compared to the separate recovery cohort, which received a shorter 30-minute
+        labeling pulse.'
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-10T17:44:18Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  llm_assisted: true
+  changes: Add a primary-source intervention-response graph scoped to the sampled
+    soil, full treatment, measured endpoints and replication limits; preserve source
+    identity, associations and native status.

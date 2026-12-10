@@ -1,0 +1,92 @@
+identifier: ENVO:00005749
+causal_graphs:
+- graph_id: farm_soil_acetylene_nitrogen_pools
+  title: 'Farm soil: acetylene treatment and extractable nitrogen pools'
+  description: Jia and Conrad 2009 collected soil from maize plots near Giessen, Germany, where
+    maize, wheat and barley were rotated annually. This graph selects the 40-50 cm soil layer
+    and 28-day NH4HCO3-fed incubation, not the separate surface-soil stable-isotope-probing
+    experiment. Soil was homogenized and sieved at 1 mm. Five grams dry-weight equivalent were
+    incubated in 60 ml serum bottles at 25 degrees C in darkness and 60% maximum water-holding
+    capacity. Following one day of preincubation at approximately 48% water-holding capacity
+    with or without 100 Pa acetylene, NH4HCO3 solution supplied a nominal 100 micrograms ammonium-N
+    per gram dry soil. Headspaces were flushed weekly with synthetic air, water loss was replaced
+    and stated treatments were renewed. The selected contrast is acetylene present versus absent
+    under the same ammonium-fed conditions. Three incubation replicates supplied each chemical
+    assay; molecular samples were pooled across replicates and their qPCR repeats are not independent
+    biological replication. At day 28, acetylene-treated samples had less KCl-extractable nitrate-N
+    and more extractable ammonium-N than untreated controls. These are soil nitrogen pools,
+    not gross nitrification rates, nitrogen leaching or gas fluxes. The graph does not infer
+    the contribution of a particular taxon, amoA copy number or an isolated enzyme-inhibition
+    mechanism from this contrast. This cropped-soil case meets the broad farm-soil class; representation
+    of the same paper in agricultural soil does not constitute independent replication.
+  nodes:
+  - node_id: farm_soil
+    label: farm soil
+    node_type: HABITAT
+    description: Cropland or rangeland soil, represented by a prepared subsurface soil from
+      a maize-wheat-barley rotation.
+    grounding: ENVO:00005749
+  - node_id: farm_acetylene
+    label: 100 Pa acetylene in ammonium-fed soil incubation
+    node_type: EXPERIMENTAL_FACTOR
+    description: Acetylene present versus absent in the selected 40-50 cm soil incubation with
+      NH4HCO3; the full exposure is retained.
+  - node_id: farm_nitrate_pool
+    label: Day-28 KCl-extractable nitrate nitrogen
+    node_type: STATE
+    description: Nitrate-N measured colorimetrically after extraction of each incubation replicate
+      with 1 M KCl; an operational pool, not a gross process rate.
+  - node_id: farm_ammonium_pool
+    label: Day-28 KCl-extractable ammonium nitrogen
+    node_type: STATE
+    description: Ammonium-N measured colorimetrically after 1 M KCl extraction of each incubation
+      replicate; residual extractable nitrogen, not a mass balance for every nitrogen form.
+  edges:
+  - edge_id: farm_soil_has_acetylene_experiment
+    subject: farm_soil
+    predicate: has_studied_treatment
+    object: farm_acetylene
+    evidence:
+    - reference: PMID:19236445
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Experimental procedures, including collection and Ammonia oxidation activity,
+        pages 1666-1667, specify cropped plot origin, preparation, layer, NH4HCO3 treatment
+        and three replicates. The original Methods image confirms the nominal dose is 100 micrograms
+        N per gram dry soil; text extraction can corrupt the micro symbol. This context edge
+        does not assert that farm soil causes the imposed exposure.
+  - edge_id: farm_acetylene_decreases_nitrate_pool
+    subject: farm_acetylene
+    predicate: decreases
+    object: farm_nitrate_pool
+    evidence:
+    - reference: PMID:19236445
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Results and visually inspected Figure 1A, page 1660, show a smaller nitrate-N
+        pool after 28 days with acetylene than without it; different significance letters denote
+        P < 0.001 by ANOVA. Error bars are standard deviations of three incubation replicates.
+        The graph selects the endpoint contrast without assigning an exact effect size or asserting
+        an unmeasured gross nitrification rate.
+  - edge_id: farm_acetylene_increases_ammonium_pool
+    subject: farm_acetylene
+    predicate: increases
+    object: farm_ammonium_pool
+    evidence:
+    - reference: PMID:19236445
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Results and visually inspected Figure 1B, page 1660, show more residual
+        ammonium-N after 28 days with acetylene than without it; distinct significance letters
+        denote P < 0.001 by ANOVA. Three biological incubation replicates support the chemical
+        endpoint. Nominal nitrogen addition is not equated with the measured starting extractable
+        pool, and molecular assays pooled across replicates are not used as independent causal
+        evidence.
+curation_history:
+- timestamp: '2026-12-10T17:44:18Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  llm_assisted: true
+  changes: Add a primary-source intervention-response graph scoped to the sampled soil, full
+    treatment, measured endpoints and replication limits; preserve source identity, associations
+    and native status.
