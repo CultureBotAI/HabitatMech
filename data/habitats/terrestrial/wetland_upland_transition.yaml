@@ -19,6 +19,98 @@ source_attestations:
   source_label: Wetland-upland transition
   source_path: Environmental > Terrestrial > Soil > Wetland-upland transition
   notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: wetland_transition_wilson2025_nitrate_tracer_products
+  title: Nitrate tracer nitrogen reaches dinitrogen and ammonium in coastal transition
+    soil
+  description: Wilson and Megonigal measured nitrogen-15 nitrate conversion in anaerobic
+    soil incubations. This graph selects the Goodwin Islands forest-to-tidal-marsh
+    transition zone, one coastal example of wetland-upland transition soil. Three
+    independent cores and duplicate analytical subsamples per core are not six habitat
+    replicates. Product labeling supports nitrogen transfer under the assay conditions;
+    observational differences among landscape zones do not isolate a causal flooding,
+    sulfide or organic-matter effect.
+  nodes:
+  - node_id: wetland_transition_wilson2025_soil
+    label: wetland-upland transition soil
+    node_type: HABITAT
+    description: September 2022 top-10-cm soils from three randomly located cores
+      in the Goodwin Islands transition zone, at the mouth of the York River Estuary,
+      Chesapeake Bay. The zone lies between maritime loblolly-pine upland forest and
+      tidal marsh and has a substantial Phragmites understory. Cores were kept on
+      ice, homogenized separately and cleared of roots, leaves and woody debris. Vegetation
+      names describe context and do not identify microbial mediators.
+    grounding: habitatmech:GOLD.7465227149
+  - node_id: wetland_transition_wilson2025_nitrate
+    label: Nitrogen-15 nitrate added to anaerobically preincubated soil
+    node_type: EXPERIMENTAL_FACTOR
+    description: Duplicate approximately 1-g subsamples per homogenized core were
+      held in sealed helium-flushed 12-mL vials for 24 hours, reflushed and held another
+      6-8 hours, then flushed again and amended with 100 nmol nitrate enriched to
+      99 atom percent nitrogen-15. Incubations used in situ soil temperature. Transition-soil
+      samples were terminated at 0, 2 and 4 hours with zinc chloride. These are amended
+      anaerobic potential assays, not in situ field fluxes.
+  - node_id: wetland_transition_wilson2025_n2
+    label: Dinitrogen containing nitrate-derived tracer nitrogen
+    node_type: CHEMICAL
+    description: Production of nitrogen-29 and nitrogen-30 dinitrogen was measured
+      by gas-bench isotope-ratio mass spectrometry. The paper reports their combined
+      production as denitrification, including a small estimated anammox contribution.
+      This node retains the measured aggregate endpoint without assigning every molecule
+      to a single biological route or excluding abiotic contributions.
+  - node_id: wetland_transition_wilson2025_ammonium
+    label: Ammonium containing nitrate-derived tracer nitrogen
+    node_type: CHEMICAL
+    description: Nitrogen-15 ammonium was extracted after gas analysis with 2 M potassium
+      chloride. Hypobromite converted extracted ammonium to dinitrogen for membrane-inlet
+      mass-spectrometric quantification. This analytical dinitrogen is distinct from
+      the incubation-produced gas endpoint. The increase in labeled ammonium is consistent
+      with dissimilatory nitrate reduction to ammonium; organisms and enzymes were
+      not identified.
+  edges:
+  - edge_id: wetland_transition_wilson2025_has_assay
+    subject: wetland_transition_wilson2025_soil
+    predicate: has_experimental_assay
+    object: wetland_transition_wilson2025_nitrate
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2025.109904
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Original Methods 2.1, 2.4 and 2.5, pages 3-4: the selected Goodwin Islands
+        transition zone supplied three cores; each homogenized core had duplicate
+        analytical subsamples. The habitat-to-assay edge records experimental context,
+        not that habitat identity causes a laboratory treatment. The other sites and
+        zones are outside this selected graph.'
+  - edge_id: wetland_transition_wilson2025_nitrate_to_n2
+    subject: wetland_transition_wilson2025_nitrate
+    predicate: contributes_tracer_nitrogen_to
+    object: wetland_transition_wilson2025_n2
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2025.109904
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Original Methods 2.5, Results 3.2, Figure 3c and Table 2: the Goodwin
+        Islands transition soil produced labeled dinitrogen over the 0-4-hour assay.
+        The source reports a mean potential aggregate N2-production rate of 12 +/-
+        2.3 nmol N per g wet soil per hour, mean +/- SE, n=3 cores. Its denitrification
+        calculation includes anammox-derived N2; the study-wide anammox fraction is
+        not assigned as an exact correction to this site. No killed-control estimate
+        of a uniquely microbial fraction is inferred.'
+  - edge_id: wetland_transition_wilson2025_nitrate_to_ammonium
+    subject: wetland_transition_wilson2025_nitrate
+    predicate: contributes_tracer_nitrogen_to
+    object: wetland_transition_wilson2025_ammonium
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2025.109904
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Original Methods 2.5, Results 3.2, Figure 6c and Table 2: labeled ammonium
+        accumulated during the Goodwin Islands transition-soil assay, with source-reported
+        potential DNRA rate 4.8 +/- 0.38 nmol N per g wet soil per hour, mean +/-
+        SE, n=3 cores. The hypobromite step is an analytical conversion of extracted
+        ammonium. Zone comparisons were not significant for DNRA and are not represented
+        as a causal increase. No exclusive enzyme sequence, organism identity or gene
+        requirement is assigned.'
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -29,7 +121,7 @@ curation_history:
   action: CONFIRM_UNGROUNDED
   changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
     GOLD ''Environmental > Terrestrial > Soil > Wetland-upland transition'' denotes
-    soil in a wetland-upland transition zone (PMID 29599963; DOI:10.3389/fmicb.2018.00516).
+    soil in a wetland-upland transition zone (coastal transition-soil example: DOI:10.1016/j.soilbio.2025.109904).
     Path: Environmental > Terrestrial > Soil > Wetland-upland transition (source concept
     habitatmech:GOLD.7465227149)'
 - timestamp: '2026-10-17T00:00:00Z'
@@ -37,8 +129,9 @@ curation_history:
   action: DEFINED
   changes: 'Defined as ''wetland-upland transition soil'' under ENVO:00001998 ''soil''.
     ITEM curation: GOLD ''Environmental > Terrestrial > Soil > Wetland-upland transition''
-    denotes soil in a wetland-upland transition zone (PMID 29599963; DOI:10.3389/fmicb.2018.00516).
-    Path: Environmental > Terrestrial > Soil > Wetland-upland transition'
+    denotes soil in a wetland-upland transition zone (coastal transition-soil example:
+    DOI:10.1016/j.soilbio.2025.109904). Path: Environmental > Terrestrial > Soil >
+    Wetland-upland transition'
 - timestamp: '2026-10-17T00:00:00Z'
   curator: antigravity
   action: SOURCE_SYNONYM_EXCLUDED
@@ -49,3 +142,12 @@ curation_history:
     is context-dependent, ambiguous, or names a host/disease/process rather than the
     defined habitat 'wetland-upland transition soil'; suppress automatic exact-synonym
     retention while preserving verbatim source provenance.
+- timestamp: '2026-12-10T21:46:06Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  llm_assisted: true
+  changes: Add source-scoped nitrate tracer transfer into dinitrogen and ammonium
+    in three Goodwin Islands coastal transition-soil cores. Preserve analytical replicate
+    structure, anaerobic potential-assay conditions and aggregate N2 endpoint. Do
+    not infer isolated flooding effects, in situ rates, exclusive microbial pathways
+    or protein examples.
