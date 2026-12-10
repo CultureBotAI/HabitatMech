@@ -149,6 +149,111 @@ causal_graphs:
         germination to 91.4%, statistically grouped with the untreated control. These
         are bioactivity observations, not a directly quantified lipid-degradation
         rate or proof that this pathway alone mediates seedling protection.
+- graph_id: potting_carvalhais2013_extract_inoculation
+  title: Potting-mixture extract inoculation increases Arabidopsis shoot mass and
+    rhizosphere extractable iron
+  description: Carvalhais et al. tested a microbial extract from commercial Greenfingers
+    B2 potting mix, described in the paper as compost soil, in a sterilized 1:1 University
+    of California mix and commercial potting-mixture substrate. This graph represents
+    that defined laboratory preparation. The study does not establish a universal
+    response of compost-derived soils or identify a particular taxon, protein or iron-solubilizing
+    molecule as the cause. Shoot mass and DTPA-extractable iron are parallel measured
+    endpoints; iron addition alone did not reproduce the growth response, so iron
+    is not represented as a sufficient growth mediator. The unfiltered-versus-filtered
+    extract comparison does not separately identify every filter-retained biological
+    or particulate component.
+  nodes:
+  - node_id: potting_carvalhais2013_medium
+    label: agricultural potting mixture
+    node_type: HABITAT
+    grounding: ENVO:03000133
+    description: The selected commercial Greenfingers B2 potting mix and its 1:1 blend
+      with University of California mix are experimental plant-growth materials. The
+      commercial compost-soil wording does not supply a compositional characterization
+      or establish equivalence to every soil derived from compost.
+  - node_id: potting_carvalhais2013_community
+    label: Potting-mixture extract microbial community
+    node_type: COMMUNITY
+    description: Mixed microorganisms recovered in a 3.3% weight/volume aqueous extract,
+      after removing large particles through 11 micrometre filter paper. The study
+      did not resolve which organism caused the selected responses; preliminary cultured
+      genera and unpublished sequence profiles are not added as causal taxa.
+  - node_id: potting_carvalhais2013_inoculation
+    label: Unfiltered extract inoculation of sterilized growth substrate
+    node_type: EXPERIMENTAL_FACTOR
+    description: Each Arabidopsis thaliana Col-0 seedling received 1.2 mL of the microbial
+      extract; the selected control received the same extract passed through a 0.22
+      micrometre filter. Both used the initially gamma-irradiated substrate. Five
+      seedlings shared each jar; ten jars contributed to each of three reported biological
+      replicates. Outcomes were measured after two weeks of treatment, at plant age
+      four weeks.
+  - node_id: potting_carvalhais2013_shoot_mass
+    label: Arabidopsis shoot growth measured by fresh mass
+    node_type: BIOLOGICAL_PROCESS
+    description: Plant shoot growth assessed using harvested shoot fresh mass after
+      two weeks of treatment. This is a cross-sectional mass endpoint, not a directly
+      measured growth rate, field yield, dry biomass or root-growth response.
+  - node_id: potting_carvalhais2013_rhizosphere_iron
+    label: DTPA-extractable iron in the experimental rhizosphere
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Operationally extractable iron in soil shaken from roots and sieved
+      through 2 mm mesh, measured using the DTPA extraction method. This represents
+      the root-associated experimental substrate, not bulk compost chemistry or a
+      directly measured siderophore pathway.
+  edges:
+  - edge_id: potting_carvalhais2013_has_extracted_community
+    subject: potting_carvalhais2013_medium
+    predicate: has_experimentally_extracted_community
+    object: potting_carvalhais2013_community
+    evidence:
+    - reference: PMID:23847639
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Plant cultivation Methods identify the commercial potting mix
+        and the aqueous extraction/filtering protocol. This source-context edge links
+        the tested preparation to the plant-growth material; it does not claim that
+        all potting mixtures contain an identical community.
+  - edge_id: potting_carvalhais2013_community_tested_in_inoculation
+    subject: potting_carvalhais2013_community
+    predicate: tested_in
+    object: potting_carvalhais2013_inoculation
+    evidence:
+    - reference: PMID:23847639
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Plant cultivation Methods specify microbial extract versus 0.22-micrometre-filtered
+        extract in the same initially irradiated 50 g substrate, with three biological
+        replicates of ten jars and fifty plants each. Pooled plants and jars are not
+        promoted to independent replicate counts. The separate autoclaving confirmation
+        experiment is not pooled into this selected contrast.
+  - edge_id: potting_carvalhais2013_increases_shoot_mass
+    subject: potting_carvalhais2013_inoculation
+    predicate: increases
+    object: potting_carvalhais2013_shoot_mass
+    evidence:
+    - reference: PMID:23847639
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Plant harvest Methods, shoot-growth Results and visually inspected
+        Figure 1 report approximately twice the shoot fresh mass with microbial extract
+        versus filtered extract, P < 0.05. Figure 1 shows means with SE from three
+        biological replicates, each pooling fifty plants; exact bar heights are not
+        digitized. Root biomass was not significantly different. Fe-EDTA did not reproduce
+        the shoot response in the separate control comparison.
+  - edge_id: potting_carvalhais2013_increases_extractable_iron
+    subject: potting_carvalhais2013_inoculation
+    predicate: increases
+    object: potting_carvalhais2013_rhizosphere_iron
+    evidence:
+    - reference: PMID:23847639
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original element-analysis Methods, nutritional-status Results and visually
+        inspected Figure 4 show higher DTPA-extractable rhizosphere iron in the microbial-extract
+        treatment, P < 0.05. The caption specifies three independent replicates pooling
+        rhizosphere material from fifty plants each, with SE bars. No exact iron concentration
+        is digitized. The measurement does not establish the causal contribution of
+        siderophores, a named taxon or this iron pool to the shoot response.
 curation_history:
 - timestamp: '2026-08-16T00:00:00Z'
   curator: claude-opus-5
@@ -185,3 +290,12 @@ curation_history:
     bioactivity experiments. Keep recovery from seed surfaces, separate assay conditions
     and operational readouts explicit; do not infer a single biochemical mediator
     or universal potting-mixture suppressiveness.
+- timestamp: '2026-12-10T20:02:40Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  llm_assisted: true
+  changes: Add the commercial potting-mixture extract-inoculation experiment and parallel
+    shoot fresh-mass and DTPA-extractable rhizosphere iron responses. Preserve the
+    existing five-edge graph, mixed-community/filter-control scope and pooled replicate
+    units; do not infer a sufficient iron mediator or transfer this evidence to the
+    narrower compost-soil identity.
