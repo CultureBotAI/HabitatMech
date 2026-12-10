@@ -347,8 +347,10 @@ def test_cycle3_stage2_ten_new_causal_graph_overlays_are_present_and_grounded():
             {
                 "PMID:20154331",
                 "PMID:25998264",
-                "PMID:18093158",
-                "PMID:19719661",
+                "UniProtKB:A7I5F0",
+                "UniProtKB:A7I822",
+                "UniProtKB:A7IAU8",
+                "UniProtKB:A7I5T0",
             },
             REPO_ROOT / "data" / "habitats" / "terrestrial" / "peatland.yaml",
         ),
@@ -440,7 +442,7 @@ def test_cycle3_stage2_ten_new_causal_graph_overlays_are_present_and_grounded():
         assert hab_doc["identifier"] == expected_id
         assert hab_doc["causal_graphs"] == doc["causal_graphs"]
         graphs = doc["causal_graphs"]
-        assert len(graphs) == (2 if slug == "permafrost" else 1)
+        assert len(graphs) == (2 if slug in {"permafrost", "peatland"} else 1)
         graph = graphs[0]
         assert graph["graph_id"] == expected_graph_id
         nodes = {n["node_id"]: n for n in graph["nodes"]}
@@ -452,6 +454,18 @@ def test_cycle3_stage2_ten_new_causal_graph_overlays_are_present_and_grounded():
             for ev in edge.get("evidence", [])
         }
         assert refs == expected_refs
+        if slug == "peatland":
+            tracer = graphs[1]
+            assert tracer["graph_id"] == "peatland_moor_house_methane_carbon_into_plfa"
+            assert {ev["reference"] for e in tracer["edges"] for ev in e["evidence"]} == {
+                "PMID:18093158"
+            }
+            assert {e["predicate"] for e in tracer["edges"]} == {
+                "has_studied_perturbation", "supplies_carbon_to"
+            }
+            assert all(e["predicate"] not in {"expresses", "selects for"} for e in graph["edges"])
+            assert "AtpC/K" in nodes["methanoregula_6a8_atpa"]["description"]
+            assert "unresolved" in nodes["methanoregula_6a8_mtre"]["description"]
         assert doc["curation_history"][0]["action"] == "ADD_CAUSAL_GRAPH"
         for edge in graph["edges"]:
             for ev in edge.get("evidence", []):
@@ -476,12 +490,10 @@ def test_cycle3_stage3_protein_examples_and_source_limited_notes_are_present():
             "psychrobacter_273_4_capb": ["UniProtKB:Q4FT63"],
         },
         "peatland": {
-            "methanoregula_potassium_uptake_and_bioenergetics_proteins": [
-                "UniProtKB:A7I5F0",
-                "UniProtKB:A7I822",
-                "UniProtKB:A7IAU8",
-                "UniProtKB:A7I5T0",
-            ],
+            "methanoregula_6a8_kdpa": ["UniProtKB:A7I5F0"],
+            "methanoregula_6a8_kup": ["UniProtKB:A7I822"],
+            "methanoregula_6a8_atpa": ["UniProtKB:A7IAU8"],
+            "methanoregula_6a8_mtre": ["UniProtKB:A7I5T0"],
         },
     }
     new_examples = 0
@@ -504,6 +516,9 @@ def test_cycle3_stage3_protein_examples_and_source_limited_notes_are_present():
                 assert examples[0]["accession"] == expected_ids[0]
                 assert all(ex["role_in_node"] == "strain_exemplar" for ex in examples)
                 assert all(ex["taxon_id"] == "NCBITaxon:259536" for ex in examples)
+            if slug == "peatland":
+                assert all(ex["role_in_node"] == "strain_exemplar" for ex in examples)
+                assert all(ex["taxon_id"] == "NCBITaxon:456442" for ex in examples)
             new_examples += len(examples)
     assert new_examples == 7
 
@@ -514,9 +529,9 @@ def test_cycle3_stage3_protein_examples_and_source_limited_notes_are_present():
             "OD600-derived growth rate",
         ),
         "peatland": (
-            "acidophilic_alphaproteobacterial_methanotroph_guild",
-            "COMMUNITY",
-            "UniProtKB:Q93K59",
+            "methanoregula_6a8_salt_growth_rate",
+            "BIOLOGICAL_PROCESS",
+            "Growth rate inferred from methanogenesis",
         ),
         # The current paddy graph records directly measured greenhouse emissions;
         # the former community-network causal claim was retired in issue #2377.
