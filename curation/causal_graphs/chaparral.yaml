@@ -1,0 +1,106 @@
+identifier: habitatmech:GOLD.0d8c6b3ef1
+causal_graphs:
+- graph_id: chaparral_krichels2022_nitrogen_tracers_to_no
+  title: Nitrate and ammonium tracer nitrogen reaches nitric oxide after wetting chaparral soil
+  description: Krichels et al. traced added nitrogen into nitric oxide emitted from chamise-understory
+    soils at a coastal sage scrub to chaparral transition site. The selected passive-sampler
+    experiment identifies nitrogen-source conversion under water and substrate amendment. It
+    does not isolate enzymatic from chemical steps, quantify microbial contributions, or identify
+    organisms, genes or proteins. The separate dose-gradient experiment and desert site are
+    not additional replicates of these four chaparral shrubs.
+  nodes:
+  - node_id: chaparral_krichels2022_soil
+    label: chaparral soil
+    node_type: HABITAT
+    description: Chamise-understory sandy loam in the Box Springs Reserve, Southern California,
+      sampled in August 2018 after a month without rainfall. The site is a transition between
+      coastal sage scrub and chaparral, dominated by Adenostoma fasciculatum. Interspace soils
+      were not sampled; plant identity describes source context only.
+    grounding: habitatmech:GOLD.0d8c6b3ef1
+  - node_id: chaparral_krichels2022_nitrate
+    label: Wetting with nitrogen-15-labeled nitrate
+    node_type: EXPERIMENTAL_FACTOR
+    description: Passive-sampler collars beneath a separate group of four shrubs received 500
+      mL solution containing nitrate enriched to 2 atom percent nitrogen-15, at the source-stated
+      nitrogen addition of 15 kg N per hectare. Water-only collars were also present. The source
+      rainfall-equivalence conversion is not repeated. No random treatment allocation is asserted.
+  - node_id: chaparral_krichels2022_ammonium
+    label: Wetting with nitrogen-15-labeled ammonium
+    node_type: EXPERIMENTAL_FACTOR
+    description: The corresponding passive-sampler experiment supplied ammonium enriched to
+      2 atom percent nitrogen-15 with 500 mL water at the source-stated 15 kg N per hectare.
+      The source describes four shrubs, repeated collection windows and water-only collars.
+      Timing is not treated as a controlled chemical-form-only comparison between independent
+      sites.
+  - node_id: chaparral_krichels2022_no
+    label: Emitted nitric oxide containing tracer nitrogen
+    node_type: CHEMICAL
+    description: Nitric oxide was collected on passive Ogawa pads during 0-15 minutes, 15 minutes-12
+      hours and 12-24 hours after wetting. Isotopic enrichment identifies transfer of tracer
+      nitrogen. Collection and analytical fractionation mean the reported isotope index is not
+      the absolute isotopic composition of soil-emitted gas, a transformation rate or the fraction
+      of total emissions from one pathway. Pseudomonas aureofaciens was used in the laboratory
+      analytical method and is not evidence of its presence in this habitat.
+  edges:
+  - edge_id: chaparral_krichels2022_has_nitrate_assay
+    subject: chaparral_krichels2022_soil
+    predicate: has_experimental_comparison
+    object: chaparral_krichels2022_nitrate
+    evidence:
+    - reference: DOI:10.1007/s10533-022-00896-x
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: 'Original Methods, Experimental design: the passive-sampler study used a separate
+        group of four shrubs and nitrate, ammonium and water-only collars. Permanently closed
+        chambers collected NO during three intervals. This context edge identifies the soil
+        experiment and does not assert that habitat identity causes treatment. Eight shrubs
+        in the automated dose-gradient study form a separate experimental set.'
+  - edge_id: chaparral_krichels2022_has_ammonium_assay
+    subject: chaparral_krichels2022_soil
+    predicate: has_experimental_comparison
+    object: chaparral_krichels2022_ammonium
+    evidence:
+    - reference: DOI:10.1007/s10533-022-00896-x
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Original Methods describe the ammonium-labeled passive-sampler treatment and water-only
+        collars beneath the four shrubs. The automated nitrate and ammonium series occurred
+        on successive days; their gas-flux dose relationships are not substituted for the selected
+        passive-sampler isotope result.
+  - edge_id: chaparral_krichels2022_nitrate_to_no
+    subject: chaparral_krichels2022_nitrate
+    predicate: contributes_tracer_nitrogen_to
+    object: chaparral_krichels2022_no
+    evidence:
+    - reference: DOI:10.1007/s10533-022-00896-x
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Original Results and visually inspected Figure 4b show nitrate tracer nitrogen
+        in chaparral NO during the first 0-15-minute collection interval; the reported comparison
+        with ambient isotope background has P < 0.0001. This supports nitrate-derived nitrogen
+        reaching NO under wetting and amendment. It does not establish the exact onset within
+        that interval, an exclusive biological denitrification route, or increased total NO
+        flux proportional to nitrate addition.
+  - edge_id: chaparral_krichels2022_ammonium_to_no
+    subject: chaparral_krichels2022_ammonium
+    predicate: contributes_tracer_nitrogen_to
+    object: chaparral_krichels2022_no
+    evidence:
+    - reference: DOI:10.1007/s10533-022-00896-x
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Original Results and visually inspected Figure 4d show ammonium tracer nitrogen
+        in chaparral NO in the 15-minute to 12-hour collection window. The source reports a
+        time effect F(3,9) = 60.4, P < 0.001. This is nitrogen-source conversion consistent
+        with ammonia oxidation, with possible subsequent chemical reactions; it does not isolate
+        a microbial mediator or identify the precise reaction sequence. A collection-window
+        detection is not a precise onset time.
+curation_history:
+- timestamp: '2026-12-10T21:06:08Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  llm_assisted: true
+  changes: Add nitrate and ammonium tracer-nitrogen transfer to emitted nitric oxide in wetted
+    chamise-understory chaparral soil. Preserve the four-shrub passive-sampler experiment, collection
+    windows and isotope-index limitations. Do not isolate microbial from chemical mediation,
+    assign a taxon/protein, or infer a nitrogen budget or universal fire/drought mechanism.
