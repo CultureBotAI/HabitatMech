@@ -744,9 +744,8 @@ def test_cycle5_stage2_ten_new_causal_graph_overlays_are_present_and_grounded():
             "ENVO:00002875",
             "oil_contaminated_soil_rhodococcus_biosurfactant_and_alkb_hydrocarbon_catabolism",
             {
-                "PMID:24031544",
                 "PMID:25288551",
-                "PMID:39191326",
+                "https://rest.uniprot.org/uniprotkb/S5Z076.json",
             },
             REPO_ROOT
             / "data"
@@ -838,7 +837,7 @@ def test_cycle5_stage2_ten_new_causal_graph_overlays_are_present_and_grounded():
         assert hab_doc["identifier"] == expected_id
         assert hab_doc["causal_graphs"] == doc["causal_graphs"]
         graphs = doc["causal_graphs"]
-        assert len(graphs) == (2 if slug == "tundra_biome" else 1)
+        assert len(graphs) == (2 if slug in {"tundra_biome", "oil_contaminated_soil"} else 1)
         graph = graphs[0]
         assert graph["graph_id"] == expected_graph_id
         nodes = {n["node_id"]: n for n in graph["nodes"]}
@@ -850,6 +849,22 @@ def test_cycle5_stage2_ten_new_causal_graph_overlays_are_present_and_grounded():
             for ev in edge.get("evidence", [])
         }
         assert refs == expected_refs
+        if slug == "oil_contaminated_soil":
+            isolate = nodes["oil_soil_ibbpo1_isolate"]
+            assert isolate["label"] == "Rhodococcus erythropolis IBBPo1"
+            assert isolate["xrefs"] == ["NCBITaxon:1833"]
+            assert "grounding" not in isolate
+            assert {edge["predicate"] for edge in graph["edges"]} == {
+                "has_reported_isolate", "has_annotated_genomic_sequence",
+            }
+            washing = graphs[1]
+            assert washing["graph_id"] == "oil_soil_atcc4277_product_washing"
+            assert {
+                ev["reference"] for edge in washing["edges"] for ev in edge["evidence"]
+            } == {"PMID:24031544"}
+            assert all(not node.get("protein_examples") for node in washing["nodes"])
+            assert set(hab_doc["parent_habitats"]) == {"ENVO:00001998", "ENVO:00002116"}
+            assert "PMID:31546635" not in yaml.safe_dump(graphs)
         assert doc["curation_history"][0]["action"] == "ADD_CAUSAL_GRAPH"
         for edge in graph["edges"]:
             for ev in edge.get("evidence", []):
@@ -1001,7 +1016,7 @@ def test_cycle5_stage3_protein_examples_and_source_limited_notes_are_present():
             ],
         },
         "oil_contaminated_soil": {
-            "alkb_todc1_nid_pcag_oxygenases_and_otsa1_hae1_tolerance_system": [
+            "oil_soil_ibbpo1_otsa1_genomic_annotation": [
                 "UniProtKB:S5Z076",
             ],
         },
@@ -1051,6 +1066,14 @@ def test_cycle5_stage3_protein_examples_and_source_limited_notes_are_present():
                 assert ex.get("crc64") and len(ex["crc64"]) == 16
                 assert ex.get("sequence_length", 0) > 0
                 assert ex.get("evidence")
+                if slug == "oil_contaminated_soil":
+                    assert ex["sequence_length"] == 151
+                    assert ex["crc64"] == "FC5587C204985205"
+                    assert ex["gene_symbol"] == "otsA1"
+                    assert ex["taxon_id"] == "NCBITaxon:1833"
+                    assert ex["role_in_node"] == "strain_exemplar"
+                    assert "predicted" in node["description"]
+                    assert "fragment" in node["description"]
             new_examples += len(examples)
     assert new_examples == 20
 

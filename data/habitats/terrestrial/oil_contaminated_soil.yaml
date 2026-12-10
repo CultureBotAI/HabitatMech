@@ -12,8 +12,6 @@ synonyms:
 parent_habitats:
 - ENVO:00001998
 - ENVO:00002116
-- ENVO:01000017
-- habitatmech:GOLD.ceceb38473
 source_attestations:
 - source: GOLD
   source_id: gold.ecosystem:4204
@@ -45,51 +43,39 @@ source_attestations:
   assertion_unit: ORGANISM
 causal_graphs:
 - graph_id: oil_contaminated_soil_rhodococcus_biosurfactant_and_alkb_hydrocarbon_catabolism
-  title: Oil-contaminated soil biosurfactant emulsification and Rhodococcus/Actinobacteria
-    alkB-todC1-pcaG hydrocarbon biodegradation mechanism
-  description: Crude-oil- and petroleum-hydrocarbon-contaminated soils impose hydrophobic
-    organic solvent toxicity and low aqueous hydrocarbon bioavailability, selecting
-    for solvent-tolerant Actinobacteria (notably Rhodococcus erythropolis) and Proteobacteria.
-    These degraders produce glycolipid biosurfactants that lower surface tension to
-    38 mN/m to emulsify and mobilize crude oil while expressing alkane monooxygenases
-    (alkB, alkB1), aromatic ring-hydroxylating dioxygenases (todC1, nidA, pcaG), RND
-    efflux transporters (HAE1), and trehalose-6-phosphate synthase (otsA1) to catabolize
-    aliphatic and polycyclic aromatic hydrocarbons.
+  title: Oil-soil isolate IBBPo1 and an annotated otsA1 genomic fragment
+  description: Stancu 2014 reports isolation of Rhodococcus erythropolis IBBPo1 from
+    crude-oil-contaminated soil by enrichment culture. Its abstract describes genomic
+    gene presence and cultured-cell solvent responses. The retained exact example
+    is the predicted 151-residue otsA1 translation fragment S5Z076, linked to genomic
+    DNA KF059973 / AGT29728.1. This graph records isolation context and sequence annotation
+    only. It does not establish field community selection or dominance, expression
+    of the encoded protein, a complete OtsA1 enzyme, or causal mediation of solvent
+    tolerance or hydrocarbon degradation. The original stable graph identifier is
+    retained, but the former mixed expression/catalysis chain is replaced. The full
+    Stancu Methods were unavailable; no new detailed culture assay claim is added.
   nodes:
   - node_id: oil_contaminated_soil
     label: oil contaminated soil
     node_type: HABITAT
     grounding: ENVO:00002875
-    description: Terrestrial soil environment contaminated with crude oil or refined
-      petroleum hydrocarbons including aliphatic alkanes and mono-/polycyclic aromatic
-      hydrocarbons.
-  - node_id: hydrophobic_petroleum_hydrocarbon_and_solvent_stress
-    label: hydrophobic crude oil alkanes, aromatic hydrocarbons, and low aqueous bioavailability
-    node_type: ENVIRONMENTAL_FACTOR
-    description: High concentrations of hydrophobic aliphatic alkanes (cyclohexane,
-      n-hexane, n-decane) and aromatic hydrocarbons (toluene, styrene, ethylbenzene,
-      PAHs) with logPOW 2.64-5.98 requiring surfactant emulsification for bioavailability.
-  - node_id: rhodococcus_erythropolis_and_actinobacteria_proteobacteria_degrader_guild
-    label: Rhodococcus erythropolis and hydrocarbonoclastic Actinobacteria/Proteobacteria
-      guild
-    node_type: COMMUNITY
-    description: Solvent-tolerant hydrocarbon-degrading soil bacterial community dominated
-      by Rhodococcus erythropolis (e.g. strain IBBPo1) alongside other Actinobacteria
-      and Proteobacteria.
-  - node_id: alkb_todc1_nid_pcag_oxygenases_and_otsa1_hae1_tolerance_system
-    label: alkane monooxygenases (alkB, alkB1), aromatic dioxygenases (todC1, nidA,
-      pcaG), HAE1 transporter, and otsA1 trehalose synthase
+    description: Soil with elevated oil concentration. The two graphs below distinguish
+      a reported soil isolate and genomic annotation from a separately sourced laboratory
+      soil-washing experiment.
+  - node_id: oil_soil_ibbpo1_isolate
+    label: Rhodococcus erythropolis IBBPo1
+    node_type: TAXON
+    description: The cited observation concerns strain IBBPo1 isolated by enrichment
+      from crude-oil-contaminated soil. NCBITaxon:1833 identifies its species, not
+      a strain-specific taxon and not a whole soil community.
+    xrefs:
+    - NCBITaxon:1833
+  - node_id: oil_soil_ibbpo1_otsa1_genomic_annotation
+    label: Genomic otsA1 annotation in IBBPo1
     node_type: GENE_OR_PROTEIN
-    description: Catabolic oxygenase genes (alkB, alkB1, todC1, todM, xylM, nidA,
-      pcaG), hydrophobic efflux transporter (HAE1), and trehalose-6-phosphate synthase
-      (otsA1) enabling solvent tolerance and hydrocarbon oxidation. Verified protein_examples
-      is attached for the Rhodococcus erythropolis IBBPo1 (NCBITaxon:1833) trehalose-6-phosphate
-      synthase OtsA1 sequence deposited directly by PMID:25288551 (UniProtKB:S5Z076,
-      GenBank KF059973.1 / AGT29728.1); alkB, alkB1, todC1, todM, xylM, and HAE1 in
-      strain IBBPo1 (PMID:25288551) were detected by PCR amplification without deposited
-      protein translations, and alkB, nidA/B, and pcaG/H in PMID:31546635 were profiled
-      as community-wide metagenomic gene pools without isolate-resolved UniProtKB
-      accessions.
+    description: The deposited genomic sequence has a predicted OtsA1 translation
+      fragment. The exact protein example preserves the submitted annotation and sequence
+      identity; no measured expression, complete protein or enzyme activity is asserted.
     protein_examples:
     - accession: UniProtKB:S5Z076
       entry_name: S5Z076_RHOER
@@ -97,106 +83,127 @@ causal_graphs:
       gene_symbol: otsA1
       taxon_id: NCBITaxon:1833
       taxon_name: Rhodococcus erythropolis
-      role_in_node: family_member
+      role_in_node: strain_exemplar
       sequence_length: 151
       crc64: FC5587C204985205
       evidence:
+      - reference: https://rest.uniprot.org/uniprotkb/S5Z076.json
+        supports: SUPPORT
+        evidence_source: DATABASE
+        notes: 'Original live entry version 16 and sequence version 1: S5Z076_RHOER
+          is an unreviewed predicted otsA1 translation fragment, 151 residues, CRC64
+          FC5587C204985205. Genomic DNA KF059973 / protein AGT29728.1 and the reference
+          strain IBBPo1 identify the sequence. Both ends are non-terminal. The submitted
+          trehalose-6-phosphate synthase annotation is not proof of a complete protein,
+          expression, purified activity or hydrocarbon-degrading function.'
       - reference: PMID:25288551
-        snippet: The high organic solvent tolerance of R. erythropolis IBBPo1 could
-          be due to the presence in their large genome of some catabolic (alkB, alkB1,
-          todC1, todM, xylM), transporter (HAE1) and trehalose-6-phosphate synthase
-          (otsA1, KF059973.1) genes.
-        notes: UniProtKB:S5Z076 (S5Z076_RHOER, otsA1, EMBL KF059973.1 / AGT29728.1)
-          is the exact Rhodococcus erythropolis IBBPo1 (NCBITaxon:1833) trehalose-6-phosphate
-          synthase sequence deposited by Stancu 2014 (PMID:25288551).
-  - node_id: biosurfactant_emulsification_and_petroleum_hydrocarbon_biodegradation
-    label: biosurfactant-mediated oil emulsification and aliphatic/PAH biodegradation
-    node_type: COMMUNITY_PROCESS
-    description: Reduction of interfacial tension to 38 mN/m by glycolipid biosurfactants
-      (removing up to 97-99% crude oil at 2-4x CMC) coupled with enzymatic oxidation
-      of fatty acids, alkanes, and polycyclic aromatic hydrocarbons.
+        supports: SUPPORT
+        notes: The inspected Stancu 2014 abstract reports genomic otsA1 sequence KF059973.1
+          from IBBPo1; the live UniProt reference explicitly records nucleotide sequence
+          and links that strain and publication. Detailed paper Methods were unavailable
+          in this pass. Retained as a genomic sequence example, not as evidence of
+          enzyme activity or causal solvent tolerance.
   edges:
-  - edge_id: oil_contaminated_soil_imposes_hydrophobic_petroleum_and_solvent_stress
+  - edge_id: oil_soil_has_reported_ibbpo1_isolate
     subject: oil_contaminated_soil
-    predicate: maintains
-    object: hydrophobic_petroleum_hydrocarbon_and_solvent_stress
-    description: Crude oil contamination introduces toxic hydrophobic alkanes and
-      aromatic solvents into the soil matrix whose biodegradation is constrained by
-      low aqueous bioavailability.
+    predicate: has_reported_isolate
+    object: oil_soil_ibbpo1_isolate
     evidence:
     - reference: PMID:25288551
-      snippet: A new Gram-positive bacterium, Rhodococcus erythropolis IBBPo1 (KF059972.1)
-        was isolated from a crude oil-contaminated soil sample by enrichment culture
-        method. R. erythropolis IBBPo1 was able to tolerate a wide range of toxic
-        compounds, such as antibiotics (800-1000μg/mL), synthetic surfactants (50-200μg/mL),
-        and organic solvents (40%-100%).
-      notes: Stancu 2014 (PMID:25288551) isolated Rhodococcus erythropolis IBBPo1
-        from crude oil-contaminated soil and characterized its tolerance to toxic
-        alkanes and aromatics.
-    - reference: PMID:39191326
-      snippet: Meanwhile, the emulsification and solubilization of SLs promoted the
-        bioavailability of PHs.
-      notes: Hydrophobic petroleum hydrocarbons in contaminated soil require surfactant-mediated
-        emulsification and solubilization to increase bioavailability (PMID:39191326).
-  - edge_id: petroleum_hydrocarbons_select_for_rhodococcus_and_actinobacteria_proteobacteria_guild
-    subject: hydrophobic_petroleum_hydrocarbon_and_solvent_stress
-    predicate: selects for
-    object: rhodococcus_erythropolis_and_actinobacteria_proteobacteria_degrader_guild
-    description: Crude oil and petroleum hydrocarbons in soil select for solvent-tolerant
-      Rhodococcus erythropolis and petroleum-degrading Actinobacteria and Proteobacteria
-      that modify cell surface hydrophobicity and produce biosurfactants.
+      supports: SUPPORT
+      notes: The inspected original publication abstract reports enrichment-culture
+        isolation of R. erythropolis IBBPo1 from a crude-oil-contaminated soil sample.
+        This is an isolation observation, not a field-selection experiment or evidence
+        that the organism dominates oil-soil communities.
+  - edge_id: oil_soil_ibbpo1_has_otsa1_genomic_fragment
+    subject: oil_soil_ibbpo1_isolate
+    predicate: has_annotated_genomic_sequence
+    object: oil_soil_ibbpo1_otsa1_genomic_annotation
     evidence:
+    - reference: https://rest.uniprot.org/uniprotkb/S5Z076.json
+      supports: SUPPORT
+      evidence_source: DATABASE
+      notes: 'Original live entry version 16 and sequence version 1: S5Z076_RHOER
+        is an unreviewed predicted otsA1 translation fragment, 151 residues, CRC64
+        FC5587C204985205. Genomic DNA KF059973 / protein AGT29728.1 and the reference
+        strain IBBPo1 identify the sequence. Both ends are non-terminal. The submitted
+        trehalose-6-phosphate synthase annotation is not proof of a complete protein,
+        expression, purified activity or hydrocarbon-degrading function.'
     - reference: PMID:25288551
-      snippet: R. erythropolis IBBPo1 cells adapt to 1% organic solvents by changing
-        surface hydrophobicity, morphology and their metabolic fingerprinting.
-      notes: Rhodococcus erythropolis IBBPo1 adapts to organic solvents via surface
-        hydrophobicity and morphological remodeling (PMID:25288551).
-    - reference: PMID:39191326
-      snippet: The combined metagenomic and metabolomic analysis demonstrated the
-        strong positive correlations between PHs metabolites and PHs-degrading bacteria,
-        such as lauric acid vs. Actinobacteria, benzoic vs. Proteobacteria.
-      notes: Metagenomic and metabolomic profiling of petroleum-contaminated soil
-        linked Actinobacteria and Proteobacteria directly to hydrocarbon intermediate
-        turnover (PMID:39191326).
-  - edge_id: rhodococcus_degrader_guild_encodes_alkb_todc1_and_otsa1_genes
-    subject: rhodococcus_erythropolis_and_actinobacteria_proteobacteria_degrader_guild
-    predicate: expresses
-    object: alkb_todc1_nid_pcag_oxygenases_and_otsa1_hae1_tolerance_system
-    description: Rhodococcus erythropolis IBBPo1 and soil hydrocarbonoclastic consortia
-      harbor catabolic oxygenases (alkB, alkB1, todC1, todM, xylM, nidA, pcaG), efflux
-      transporter HAE1, and trehalose-6-phosphate synthase otsA1.
-    evidence:
-    - reference: PMID:25288551
-      snippet: The high organic solvent tolerance of R. erythropolis IBBPo1 could
-        be due to the presence in their large genome of some catabolic (alkB, alkB1,
-        todC1, todM, xylM), transporter (HAE1) and trehalose-6-phosphate synthase
-        (otsA1, KF059973.1) genes.
-      notes: Genome and PCR analysis of R. erythropolis IBBPo1 from oil-contaminated
-        soil identified alkB, alkB1, todC1, todM, xylM, HAE1, and otsA1 (PMID:25288551).
-  - edge_id: oxygenases_and_biosurfactants_drive_crude_oil_mobilization_and_biodegradation
-    subject: alkb_todc1_nid_pcag_oxygenases_and_otsa1_hae1_tolerance_system
-    predicate: catalyzes
-    object: biosurfactant_emulsification_and_petroleum_hydrocarbon_biodegradation
-    description: Combined glycolipid biosurfactant production by Rhodococcus erythropolis
-      (reducing surface tension to 38 mN/m and removing 97-99% of oil) and alkane/PAH
-      oxygenase activity drive petroleum hydrocarbon degradation in soil.
+      supports: SUPPORT
+      notes: The inspected Stancu 2014 abstract reports genomic otsA1 sequence KF059973.1
+        from IBBPo1; the live UniProt reference explicitly records nucleotide sequence
+        and links that strain and publication. Detailed paper Methods were unavailable
+        in this pass. Retained as a genomic sequence example, not as evidence of enzyme
+        activity or causal solvent tolerance.
+- graph_id: oil_soil_atcc4277_product_washing
+  title: 'Oil-contaminated soil: washing with an ATCC 4277 extracellular product'
+  description: Pacheco et al. 2010 produced a biosurfactant preparation with Rhodococcus
+    erythropolis ATCC 4277, a different strain from IBBPo1. They precipitated polysaccharide
+    from cell-free spent medium with ethanol. This graph selects the 0.9 g/L preparation,
+    twice the reported 0.45 g/L critical micellar concentration, compared with water-only
+    washing of material aged for one month after oil contamination. The Methods call
+    the material crude-oil-contaminated soil; Figure 5 calls it sandy sediments. Collection
+    provenance and initial oil loading are not specified in the inspected text, so
+    no field site or soil horizon is inferred. Five grams of material were washed
+    with 25 mL solution for 120 minutes at 30 degrees C and 300 rpm. After three minutes
+    of settling, an aliquot of supernatant was extracted with hexane and measured
+    at 294 nm. The endpoint is the authors' oil-removal estimate from washing, not
+    biodegradation, mineralization or an enzyme activity measurement. The one-month
+    interval is pre-assay aging, not treatment duration. Washing replicate count and
+    the meaning of Figure 5 error bars are not specified; no unreported significance
+    is assigned. The reported 38 mN/m value belongs to a separate fermentation-medium
+    measurement and is not an endpoint of this soil graph.
+  nodes:
+  - node_id: oil_contaminated_soil
+    label: oil contaminated soil
+    node_type: HABITAT
+    grounding: ENVO:00002875
+    description: Soil with elevated oil concentration. The two graphs below distinguish
+      a reported soil isolate and genomic annotation from a separately sourced laboratory
+      soil-washing experiment.
+  - node_id: oil_soil_atcc4277_product_wash
+    label: 0.9 g/L ATCC 4277 product wash versus water
+    node_type: EXPERIMENTAL_FACTOR
+    description: Complete laboratory washing treatment with the extracellular polysaccharide
+      preparation, using one-month-aged oil-contaminated material; comparator is the
+      same washing procedure with water only.
+  - node_id: oil_soil_washing_oil_removal
+    label: Oil-removal estimate after 120-minute washing
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Percentage oil removal reported from the supernatant hexane-extraction
+      and absorbance assay. Recovery in the washing liquid is not microbial destruction
+      of the oil or a closed carbon mass balance.
+  edges:
+  - edge_id: oil_soil_has_atcc4277_product_washing_experiment
+    subject: oil_contaminated_soil
+    predicate: has_studied_treatment
+    object: oil_soil_atcc4277_product_wash
     evidence:
     - reference: PMID:24031544
-      snippet: Reduction in the surface tension, which indicates the presence of biosurfactant,
-        reached a value of 38 mN/m at the end of 35 hours. Use of the produced biosurfactant
-        for washing crude oil-contaminated soil showed that 2 and 4 times the critical
-        micellar concentration (CMC) were able to remove 97 and 99% of the oil, respectively,
-        after 1 month of impregnation.
-      notes: Pacheco et al. 2010 (PMID:24031544) demonstrated 97-99% crude oil removal
-        from oil-contaminated soil using Rhodococcus erythropolis biosurfactants.
-    - reference: PMID:39191326
-      snippet: The metabolomic analysis showed that BC-SLs facilitated the metabolic
-        process of PHs, the microbial metabolism of petroleum hydrocarbons (PHs) became
-        more active. Fatty acid degradation and polycyclic aromatic hydrocarbons (PAHs)
-        degradation were up-regulated, indicating the promoting effect of the BC-SLs
-        for PHs metabolism.
-      notes: Glycolipid biosurfactant enhancement in petroleum-contaminated soil upregulates
-        fatty acid and PAH degradation pathways (PMID:39191326).
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Materials and Methods, Microorganism and growth conditions,
+        Analytical methods and Washing experiments identify ATCC 4277, the cell-free-medium
+        polysaccharide preparation, concentrations, aged contaminated material and
+        the 120-minute protocol. The article alternates soil and sandy-sediment wording;
+        this edge preserves its prepared-material scope and does not establish field
+        provenance.
+  - edge_id: oil_soil_product_washing_increases_oil_recovery
+    subject: oil_soil_atcc4277_product_wash
+    predicate: increases
+    object: oil_soil_washing_oil_removal
+    evidence:
+    - reference: PMID:24031544
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original washing Results and the visually inspected original Figure 5
+        show approximately 97 percent removal with 0.9 g/L preparation versus about
+        7 percent with water in the one-month-aged cohort. These are descriptive reported
+        contrasts; no P value or washing replicate count is supplied. The separate
+        two-month cohort has substantially lower recovery. No IBBPo1 oxygenase activity,
+        in situ biosurfactant production or petroleum biodegradation follows from
+        this washing endpoint.
 curation_history:
 - timestamp: '2026-08-12T00:00:00Z'
   curator: claude-opus-5
@@ -241,3 +248,46 @@ curation_history:
     KF059973.1) backed by PMID:25288551, and documented PCR-only / community-metagenomic
     source limits for the remaining catabolic and efflux genes.'
   llm_assisted: true
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: codex-gpt-6
+  action: SOURCE_PARENT_EXCLUDED
+  changes: 'Excluded GOLD source-path parent contribution habitatmech:GOLD.ceceb38473
+    for habitatmech:GOLD.1987807a0b (Environmental > Terrestrial > Soil > Clay > Oil-contaminated).
+    Scientific audit https://github.com/CultureBotAI/HabitatMech/issues/2402: this
+    exact GOLD source path contributes a texture-specific context parent to canonical
+    oil contaminated soil ENVO:00002875. Sand or clay soil is not strictly broader
+    than every oil-contaminated soil. Exclude only this guarded contribution; preserve
+    independent soil and contaminated-soil parents, four source paths and 7/96/7/1
+    ORGANISM assertions, identity and native status.'
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: codex-gpt-6
+  action: SOURCE_PARENT_EXCLUDED
+  changes: 'Excluded GOLD source-path parent contribution ENVO:01000017 for habitatmech:GOLD.b689001db7
+    (Environmental > Terrestrial > Soil > Sand > Oil-contaminated). Scientific audit
+    https://github.com/CultureBotAI/HabitatMech/issues/2402: this exact GOLD source
+    path contributes a texture-specific context parent to canonical oil contaminated
+    soil ENVO:00002875. Sand or clay soil is not strictly broader than every oil-contaminated
+    soil. Exclude only this guarded contribution; preserve independent soil and contaminated-soil
+    parents, four source paths and 7/96/7/1 ORGANISM assertions, identity and native
+    status.'
+- timestamp: '2026-12-10T17:56:54Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  llm_assisted: true
+  changes: 'Retain the original graph identifier and habitat node; replace the mixed
+    chain with reported isolate/genomic-fragment context and a separate ATCC 4277
+    product-washing contrast. Preserve S5Z076, species, 151-residue length and CRC64
+    FC5587C204985205; scope it as predicted genomic fragment and change its role to
+    strain_exemplar in the narrower node. Remove unrelated PMID 31546635 and unsupported
+    expression, enzyme mediation, universal community selection and biodegradation
+    claims. Retire mixed nodes hydrophobic_petroleum_hydrocarbon_and_solvent_stress,
+    rhodococcus_erythropolis_and_actinobacteria_proteobacteria_degrader_guild, alkb_todc1_nid_pcag_oxygenases_and_otsa1_hae1_tolerance_system,
+    biosurfactant_emulsification_and_petroleum_hydrocarbon_biodegradation and edges
+    oil_contaminated_soil_imposes_hydrophobic_petroleum_and_solvent_stress, petroleum_hydrocarbons_select_for_rhodococcus_and_actinobacteria_proteobacteria_guild,
+    rhodococcus_degrader_guild_encodes_alkb_todc1_and_otsa1_genes, oxygenases_and_biosurfactants_drive_crude_oil_mobilization_and_biodegradation.
+    Detailed Stancu 2014/Chen 2024 full texts remain unavailable; no uninspected claims
+    are added. See issue #2402. Represent the isolate as strain IBBPo1 with the species
+    NCBITaxon:1833 in the native xrefs field, rather than claiming the strain is identical
+    to that species class; the protein example retains its verified species taxon_id.
+    The current correspondence target does not support NCBITaxon as a primary node
+    grounding.'
