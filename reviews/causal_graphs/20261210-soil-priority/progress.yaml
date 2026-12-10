@@ -5,7 +5,7 @@ baseline_records_with_graphs: 113
 current_records_with_graphs: 125
 soil_priority_candidates: 225
 scientifically_completed_records: 0
-unassessed_records: 3185
+unassessed_records: 3183
 records:
 - identifier: habitatmech:GOLD.6d518b2c16
   path: data/habitats/terrestrial/acid_sulfate_soil.yaml
@@ -304,6 +304,36 @@ records:
   - PMID:33084697
   draft: 'Two separately scoped graphs and nine edges are privately prepared: laboratory
     acetate responses and field snow-warming DNA endpoints. Not applied.'
+- identifier: ENVO:00000112
+  path: data/habitats/terrestrial/area_of_tundra.yaml
+  status: assessed_needs_curation
+  graph_count: 0
+  edge_count: 0
+  review: reviews/structured/20261210T121425Z-tundra-material-identity-audit/review.yaml
+  issue: https://github.com/CultureBotAI/HabitatMech/issues/2388
+  finding: A GOLD soil-path concept is merged into a vegetated-area identity, producing
+    a false soil superclass. Unmerge the existing source-derived concept and preserve
+    units, children and historical URL continuity.
+  evidence:
+  - PMID:31285347
+  - PMID:19363072
+  draft: A three-edge area-specific field-warming graph and a separate eight-edge
+    soil draft are privately prepared. The soil owner does not yet exist as a live
+    record.
+- identifier: habitatmech:GOLD.9c5489a2c7
+  path: data/habitats/terrestrial/organic_layer.yaml
+  status: assessed_needs_curation
+  graph_count: 0
+  edge_count: 0
+  review: reviews/structured/20261210T121425Z-tundra-material-identity-audit/review.yaml
+  issue: https://github.com/CultureBotAI/HabitatMech/issues/2388
+  finding: Wrong medical PMID, an unsupported universal vertical profile, and a containing-area
+    parent. Inspected organic-horizon evidence supports a narrower definition and
+    a material-layer genus.
+  evidence:
+  - PMID:19363072
+  - PMID:31285347
+  draft: One five-edge lipid-isotope-incorporation graph privately prepared; not applied.
 prepared_next_batch:
   status: applied and regenerated; final checks and scientific assessment pending
   target_count: 16
@@ -385,12 +415,20 @@ source_acquisition: 'Selected original sources are validated and registered with
   eight prepared overlays. Johnston original HTML and Figures 1/3, Philben original
   accepted manuscript and tundra Valency metadata have durable local receipts with
   Drive publication pending. Romanowicz original catalog PDF was locally reused after
-  independent checksum verification; current Drive availability is unverified.'
+  independent checksum verification; current Drive availability is unverified. Rinnan
+  and Baath 2009 original PMC HTML, original Figures 1/3 and selected tundra-material
+  citation metadata are locally durable with Drive publication pending; no open reuse
+  license is asserted for the ASM article.'
 workflow_findings:
 - issue: https://github.com/CultureBotAI/HabitatMech/issues/2382
   summary: A failed early full-text download can prevent the CLI from trying a working
     authorized TDM route. Existing native TDM functions retrieved the selected papers;
     no access-policy bypass or credential disclosure was needed.
+- issue: https://github.com/CultureBotAI/HabitatMech/issues/2389
+  summary: The identifier-management skill describes an obsolete sequential scheme.
+    Native mint() reproduces the existing source-derived identifier; correction is
+    tracked in INFRA_TASKS.md without changing identifiers or the skill pending governance
+    review.
 limitations:
 - 225 is a priority screen, not a scientifically verified category boundary.
 - Existing graph presence does not establish evidence support.
@@ -418,6 +456,10 @@ publication_pending:
   required_tag: record-review-base/926652231c82a03f5be438ff17f08e4e61102bb5
   status: Awaiting the pending explicit approval for provenance-tag publication; no
     retry attempted.
+- review: reviews/structured/20261210T121425Z-tundra-material-identity-audit/review.yaml
+  required_tag: record-review-base/470dd5166c3c8c863fec0c1f7422f74a9a3ef8eb
+  status: Awaiting the pending explicit approval for provenance-tag publication; no
+    retry attempted.
 prepared_permafrost_batch:
   status: private drafts only; no authoritative changes applied
   target_count: 8
@@ -442,3 +484,23 @@ prepared_permafrost_batch:
   source_limits: Goordial normalized inoculum dose and Baysinger absolute methane
     quantity are internally inconsistent and are not encoded. Natural pond water changes
     chemistry as well as microbial input; no organism-specific cause is isolated.
+prepared_tundra_material_batch:
+  status: Private drafts only; identity corrections and live soil owner remain prerequisites.
+    Apply after the eight-target cold-soil batch.
+  current_target_count: 2
+  proposed_new_live_record: habitatmech:GOLD.d808a23d62
+  proposed_new_slug: tundra_soil
+  graph_count: 4
+  edge_count: 16
+  validation: All three individual overlay schemas passed. The native all-overlay
+    check correctly fails because the proposed soil owner is not yet a live record.
+  dependencies:
+  - Unmerge the exact GOLD soil source; preserve PREGO area identity and separate
+    source counts/units.
+  - Correct the organic-horizon citations, definition and strictly broader genus.
+  - Reconcile child parents and the pending permafrost context exclusion after source
+    resolution changes.
+  - Regenerate the existing historical source-identifier redirect to the live soil
+    owner, using native builders.
+  - Extend current coverage accounting for the added live record while retaining the
+    frozen baseline.

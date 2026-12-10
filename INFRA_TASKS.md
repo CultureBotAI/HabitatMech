@@ -44,6 +44,11 @@ tasks:
   status: open
   issue_url: https://github.com/CultureBotAI/HabitatMech/issues/2382
   disposition: Confirmed during soil causal-graph curation; existing authorized Wiley TDM functions retrieved both selected papers. The CLI control-flow repair remains pending.
+- task_id: habitatmech-infra-0003
+  summary: Reconcile the identifier-management skill's repository-specific examples with the native content-derived identifier contract.
+  status: open
+  issue_url: https://github.com/CultureBotAI/HabitatMech/issues/2389
+  disposition: Native source-derived identifiers remain authoritative. Determine the skill section's governance owner before repairing its obsolete sequential-allocation instructions.
 ```
 <!-- mech-infra-tasks:end -->
 
@@ -82,4 +87,13 @@ tasks:
 - **Desired outcome:** Validate each downloaded candidate and continue through the legal access ladder after acquisition failure. Preserve route diagnostics, distinguish access failure from absence of a legal source, and keep credentials out of logs.
 - **Acceptance:** A deterministic test covers an early download failure followed by successful authorized TDM acquisition; invalid or incomplete payloads are never promoted. Existing access-policy and provenance checks remain intact.
 - **Dependencies and disposition:** No schema change is needed. Implementation is deferred while domain curation continues; this intake entry does not claim a code fix or successful CLI regression test.
+
+### `habitatmech-infra-0003` — Correct identifier skill examples
+
+- **Origin:** User-directed soil causal-graph goal, 2026-12-10; found while preparing the GOLD tundra-soil unmerge.
+- **Status:** `open`; [issue #2389](https://github.com/CultureBotAI/HabitatMech/issues/2389).
+- **Priority:** High for agents following the skill. Its repository-specific section describes sequential `HabitatMech:NNNNNN` allocation and obsolete grounding values, while the current seeder, schema and records use source-derived identities such as `habitatmech:GOLD.d808a23d62`.
+- **Evidence:** `.claude/skills/manage-identifiers/SKILL.md`, `src/habitatmech/seed.py::mint`, and `src/habitatmech/schema/habitatmech.yaml`. Native `mint('GOLD', 'Environmental > Terrestrial > Soil > Tundra')` reproduced the existing source identifier. The all-state issue search also found #1398; that concerns mapping-predicate endpoints and does not duplicate this skill-prose defect.
+- **Acceptance:** Resolve the governance owner, correct that source and re-adopt if required, then verify examples against current native identifier/status behavior and applicable synchronization checks. Preserve generic identifier invariants and existing source identities.
+- **Disposition:** Documentation correction pending; no second allocator or scientific-identifier migration is proposed.
 
