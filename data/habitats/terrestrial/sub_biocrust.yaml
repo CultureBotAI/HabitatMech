@@ -22,6 +22,91 @@ source_attestations:
   source_label: Sub-biocrust
   source_path: Environmental > Terrestrial > Soil > Sub-biocrust
   notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: subcrust_witzgall2024_carbon_assays
+  title: Carbon accumulation and tracer incorporation beneath laboratory-grown biocrusts
+  description: Selected ambient-temperature, normal-water responses in reconstructed
+    Chilean soil mesocosms. Light exclusion is part of the bare-soil control. Tracer
+    recovery does not identify an exclusive transport route or fungal mediator.
+  nodes:
+  - node_id: subcrust_witzgall2024_soil
+    label: sub-biocrust soil
+    node_type: HABITAT
+    description: The 0–1 cm mineral layer collected after removal of the laboratory-grown
+      crust and adhering surface soil at day 133. Starting material combined five
+      field subplots.
+    grounding: habitatmech:GOLD.10fdf7ff5a
+  - node_id: subcrust_witzgall2024_light_crust
+    label: Light-enabled biocrust growth versus shaded bare soil
+    node_type: EXPERIMENTAL_FACTOR
+    description: Ambient chamber, 10.5–21.5 degrees C; 60-day establishment followed
+      by 73 days at normal watering. Figures report n=3; Methods describe eight incubation
+      replicates pooled by two to four analytical replicates. This reporting difference
+      remains unresolved.
+  - node_id: subcrust_witzgall2024_bulk_c
+    label: Higher bulk carbon content in underlying 0–1 cm soil
+    node_type: CHEMICAL
+    description: Carbon content at harvest, not a field carbon flux or an isolated
+      measure of persistent mineral-associated carbon.
+  - node_id: subcrust_witzgall2024_pulse
+    label: Repeated 13CO2 pulses to biocrust–soil mesocosms
+    node_type: EXPERIMENTAL_FACTOR
+    description: Five-hour labeling exposures during incubation; the selected endpoint
+      is from ambient-temperature, normal-water samples. No warming-effect edge is
+      inferred from the single chamber per temperature.
+  - node_id: subcrust_witzgall2024_plfa
+    label: Excess 13C in underlying-soil microbial phospholipid biomarkers
+    node_type: CHEMICAL
+    description: 13C-PLFA recovery in the 0–1 cm mineral layer, corrected against
+      unlabeled baseline. This endpoint does not separately exclude direct dark carbon
+      fixation or identify the transfer pathway.
+  edges:
+  - edge_id: subcrust_witzgall2024_growth_context
+    subject: subcrust_witzgall2024_soil
+    predicate: has_experimental_assay
+    object: subcrust_witzgall2024_light_crust
+    evidence:
+    - reference: DOI:10.1111/gcb.17519
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Methods 2.1, 2.2 and 2.6: reconstructed mesocosms and separated underlying
+        mineral soil. Habitat-to-assay context only; light and crust development vary
+        together.'
+  - edge_id: subcrust_witzgall2024_bulk_c_response
+    subject: subcrust_witzgall2024_light_crust
+    predicate: increases
+    object: subcrust_witzgall2024_bulk_c
+    evidence:
+    - reference: DOI:10.1111/gcb.17519
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Results 3.2 and original Figure 2: ambient, normally watered samples
+        beneath light-grown crusts have higher bulk C than shaded bare controls (reported
+        P=0.033). No biocrust-only effect, warming effect or mineral-associated carbon
+        significance is asserted.'
+  - edge_id: subcrust_witzgall2024_tracer_context
+    subject: subcrust_witzgall2024_soil
+    predicate: has_experimental_assay
+    object: subcrust_witzgall2024_pulse
+    evidence:
+    - reference: DOI:10.1111/gcb.17519
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Methods 2.3, 2.6 and 2.9: repeated 13CO2 pulses and isotope analysis
+        of phospholipid-derived fatty acids in separated soil layers. Figure 6 reports
+        n=3; the Methods pooling account differs.'
+  - edge_id: subcrust_witzgall2024_tracer_recovery
+    subject: subcrust_witzgall2024_pulse
+    predicate: labels
+    object: subcrust_witzgall2024_plfa
+    evidence:
+    - reference: DOI:10.1111/gcb.17519
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Results 3.5 and visually inspected Figure 6 show excess label in underlying-soil
+        PLFA biomarkers. No exact amount, significance contrast, causal fungal transport,
+        leaching mechanism or exclusive biocrust origin is assigned; the caption comparison
+        labels are inconsistent with the plotted treatment groups.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -33,13 +118,20 @@ curation_history:
   changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
     GOLD ''Environmental > Terrestrial > Soil > Sub-biocrust'' denotes the mineral
     soil layer directly beneath a biological soil crust. Define under ENVO:00001998
-    (soil) (PMID 26283369; DOI:10.1038/ismej.2015.145). Path: Environmental > Terrestrial
-    > Soil > Sub-biocrust (source concept habitatmech:GOLD.10fdf7ff5a)'
+    (soil) (Biocrust–soil studies: PMID 39381885; DOI:10.1111/gcb.17519; DOI:10.1016/j.geoderma.2021.115495).
+    Path: Environmental > Terrestrial > Soil > Sub-biocrust (source concept habitatmech:GOLD.10fdf7ff5a)'
 - timestamp: '2026-10-17T00:00:00Z'
   curator: antigravity
   action: DEFINED
   changes: 'Defined as ''sub-biocrust soil'' under ENVO:00001998 ''soil''. ITEM curation:
     GOLD ''Environmental > Terrestrial > Soil > Sub-biocrust'' denotes the mineral
     soil layer directly beneath a biological soil crust. Define under ENVO:00001998
-    (soil) (PMID 26283369; DOI:10.1038/ismej.2015.145). Path: Environmental > Terrestrial
-    > Soil > Sub-biocrust'
+    (soil) (Biocrust–soil studies: PMID 39381885; DOI:10.1111/gcb.17519; DOI:10.1016/j.geoderma.2021.115495).
+    Path: Environmental > Terrestrial > Soil > Sub-biocrust'
+- timestamp: '2026-12-10T23:09:45Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  llm_assisted: true
+  changes: Add four scoped edges for underlying-soil bulk carbon and 13C-PLFA assays.
+    Preserve the light/shading contrast, reported replication discrepancy and unresolved
+    transfer mechanism; do not infer chamber-replicated warming or fungal causation.
