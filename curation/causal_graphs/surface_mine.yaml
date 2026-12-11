@@ -1,0 +1,80 @@
+identifier: habitatmech:GOLD.6dcf5c1705
+causal_graphs:
+- graph_id: surface_mine_kong2021_biochar
+  title: Biochar amendment and microbial assay responses in opencast coal-mine soil
+  description: A controlled laboratory incubation of one homogenized soil composite from a tailing
+    slope in the Qilian Mountains. The selected contrast is biochar alone versus unamended soil,
+    without the additional urea or commercial microbial agent. It does not establish field reclamation,
+    metal remediation or a universal amendment optimum.
+  nodes:
+  - node_id: surface_mine_kong2021_soil
+    label: surface mine soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.6dcf5c1705
+    description: Alkaline soil sampled at 0–30 cm from a tailing slope in an opencast coal-mining
+      area at Datan, China. Twenty-five samples from five plots were pooled into one composite.
+      The three incubation replicates per treatment are not independent field sites.
+  - node_id: surface_mine_kong2021_biochar
+    label: Maize-residue biochar without added urea or microbial agent
+    node_type: EXPERIMENTAL_FACTOR
+    description: The C-N0 arm versus unamended CK soil, with three 1-kg beakers per treatment.
+      Biochar was prepared at 500 degrees Celsius. The paper reports its dose as 30 g carbon
+      per kg soil. Aerobic dark incubation lasted 90 days at 50% water-holding capacity with
+      a daily 5–22 degree Celsius cycle. Random treatment allocation was not stated.
+  - node_id: surface_mine_kong2021_mbc
+    label: Fumigation-extraction estimate of microbial biomass carbon
+    node_type: CHEMICAL
+    description: Operational biomass-carbon estimate measured repeatedly across the incubation,
+      using fumigated minus nonfumigated extractable carbon and the reported conversion factor.
+      This is not a measured growth rate, taxon count or carbon flux.
+  - node_id: surface_mine_kong2021_chao1
+    label: Estimated bacterial 16S OTU richness after incubation
+    node_type: COMMUNITY_PROCESS
+    description: Chao1 estimate from endpoint 16S amplicon sequencing and 97% OTU clustering.
+      Estimated richness is not observed organism abundance, gene expression or functional recovery.
+  edges:
+  - edge_id: surface_mine_kong2021_context
+    subject: surface_mine_kong2021_soil
+    predicate: has_experimental_assay
+    object: surface_mine_kong2021_biochar
+    evidence:
+    - reference: DOI:10.1002/ece3.7715
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods 2.1–2.2 identify the opencast mine tailing slope and one pooled soil composite.
+        Three beakers per arm received the selected contrast within a 13-treatment experiment.
+        Habitat-to-assay context only; no graded, topsoil-replaced and revegetated reclaimed
+        field was demonstrated.
+  - edge_id: surface_mine_kong2021_mbc_response
+    subject: surface_mine_kong2021_biochar
+    predicate: increases
+    object: surface_mine_kong2021_mbc
+    evidence:
+    - reference: DOI:10.1002/ece3.7715
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Results 3.2 and Table 2 distinguish the C arm from CK for microbial biomass carbon
+        across the incubation, with different significance letters. This is the repeated-time
+        aggregate comparison, not an assigned day-90 effect size. The operational assay and
+        single-composite laboratory scope are retained; no pore-habitat, toxicity-adsorption
+        or nitrogen-cycling mechanism was isolated.
+  - edge_id: surface_mine_kong2021_chao1_response
+    subject: surface_mine_kong2021_biochar
+    predicate: increases
+    object: surface_mine_kong2021_chao1
+    evidence:
+    - reference: DOI:10.1002/ece3.7715
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Results 3.3 and Table 4 report higher bacterial Chao1 in C-N0 than CK at the endpoint,
+        with nonoverlapping significance letters under the stated ANOVA/LSD procedure. This
+        is estimated amplicon richness in three beakers from one soil composite. Neither restored
+        field diversity nor an increased abundance of a named organism is established.
+curation_history:
+- timestamp: '2026-12-11T00:07:36Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  llm_assisted: true
+  changes: Add a scoped biochar-incubation graph for biomass-carbon and estimated bacterial
+    richness responses in surface-mine soil. Preserve laboratory replication and assay limits;
+    no field reclamation or molecular mediator is inferred.
