@@ -1,0 +1,65 @@
+identifier: habitatmech:GOLD.aa6bf27e0e
+causal_graphs:
+- graph_id: riparian_tree_jordan1998_nitrate_solution
+  title: Nitrate-solution addition and transient nitrous-oxide efflux in riparian forest soil
+  description: A field amendment sequence in one Maryland riparian forest. The selected comparison
+    uses chambers without acetylene and fluxes before their water/nitrate treatment sequence.
+    It supports a response to nitrate solution under the tested conditions; the design does
+    not isolate nitrate from solution water and treatment timing or measure total denitrification.
+  nodes:
+  - node_id: riparian_tree_jordan1998_soil
+    label: riparian tree stand soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.aa6bf27e0e
+    description: Fine sandy loam beneath tulip poplar and sweetgum beside a Rhode River headwater
+      stream, Maryland. Surface soil receives drainage from adjacent cornfields. Chambers sampled
+      different positions in two areas of the same forest in 1993 and 1994.
+  - node_id: riparian_tree_jordan1998_solution
+    label: Nitrate-solution addition to chambers without acetylene
+    node_type: EXPERIMENTAL_FACTOR
+    description: Nitrate solution was sprinkled onto in situ soil after baseline monitoring
+      and, except in April, an earlier equal-volume water addition. The selected chambers received
+      nitrogen-sparged solution and no acetylene. Treatments were sequential, without a simultaneous
+      randomized water-only comparison.
+  - node_id: riparian_tree_jordan1998_n2o
+    label: Transient nitrous-oxide efflux above the pretreatment baseline
+    node_type: COMMUNITY_PROCESS
+    description: Nitrous-oxide flux calculated from continuous flow-through chamber gas measurements.
+      The endpoint is emitted nitrous oxide, not directly measured dinitrogen, a complete nitrogen
+      balance, a named enzyme response or a pathway-specific production rate.
+  edges:
+  - edge_id: riparian_tree_jordan1998_context
+    subject: riparian_tree_jordan1998_soil
+    predicate: has_experimental_comparison
+    object: riparian_tree_jordan1998_solution
+    evidence:
+    - reference: DOI:10.1016/S0038-0717(98)00013-3
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods and Table 1 identify the wooded streamside soil and eight experimental
+        campaigns, with two nitrate-treated chamber pairs in April and one in each other campaign.
+        The graph selects the nine chambers without acetylene. These are treatment locations
+        in one forest, not nine independent forest sites.
+  - edge_id: riparian_tree_jordan1998_response
+    subject: riparian_tree_jordan1998_solution
+    predicate: increases
+    object: riparian_tree_jordan1998_n2o
+    evidence:
+    - reference: DOI:10.1016/S0038-0717(98)00013-3
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Results and Table 5 report positive additional nitrous-oxide efflux in all nine
+        no-acetylene nitrate treatments, calculated against continuation of pretreatment flux
+        before water or nitrate addition. Responses were transient. Earlier water additions
+        are sequential context, not simultaneous controls. No nitrate-only effect, statistical
+        significance, seasonal contrast or ambient dinitrogen-production rate is inferred.
+curation_history:
+- timestamp: '2026-12-11T01:41:40Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add two scoped field-study edges for the nitrate-solution response in riparian tree
+    stand soil. Preserve sequential water addition, pretreatment baseline calculation, nine
+    no-acetylene chamber locations in one forest and the measured nitrous-oxide endpoint. Leave
+    nitrate-only mediation, ambient dinitrogen production and individual molecular pathways
+    unresolved.
+  llm_assisted: true
