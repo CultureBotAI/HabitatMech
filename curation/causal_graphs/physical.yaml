@@ -1,0 +1,84 @@
+identifier: habitatmech:GOLD.e7812ea290
+causal_graphs:
+- graph_id: physical_crust_canton2014_removal
+  title: Physical crust removal changes carbon export during simulated rainfall
+  description: Paired field plots on marl regolith at El Cautivo, Spain, received one hour of
+    simulated rainfall at 50 millimetres per hour. The selected comparison concerns physical
+    crusts, with no measured cyanobacterial or lichen cover. It does not represent the contrasting
+    biological-crust removal results in the same study.
+  nodes:
+  - node_id: physical_crust_canton2014_habitat
+    label: physical soil crust
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.e7812ea290
+    description: Structural surface crust on marl regolith at the Tabernas Desert study site.
+  - node_id: physical_crust_canton2014_scraping
+    label: Surface crust scraping before simulated rainfall
+    node_type: EXPERIMENTAL_FACTOR
+    description: One plot in each of four physical-crust pairs was scraped to about half a centimetre;
+      its partner remained intact. Runoff was collected from a quarter-square-metre ring within
+      each plot. Random treatment allocation was not reported.
+  - node_id: physical_crust_canton2014_doc
+    label: Dissolved organic carbon export in runoff
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Event export calculated from runoff volume and organic carbon measured in the
+      fraction passing a 0.75-micrometre filter. This is export per area, not concentration
+      alone, microbial production or carbon mineralization.
+  - node_id: physical_crust_canton2014_sdoc
+    label: Sediment-bound organic carbon export
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Event export calculated from sediment yield and sediment organic carbon content.
+      The endpoint does not establish catchment-scale carbon loss or carbon origin.
+  edges:
+  - edge_id: physical_crust_canton2014_context
+    subject: physical_crust_canton2014_habitat
+    predicate: has_experimental_comparison
+    object: physical_crust_canton2014_scraping
+    evidence:
+    - reference: DOI:10.2478/johh-2014-0033
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods and Table 1 identify four physical-crust plot pairs and the rainfall treatment.
+        Zero cyanobacterial and lichen cover does not establish sterility.
+  - edge_id: physical_crust_canton2014_doc_response
+    subject: physical_crust_canton2014_scraping
+    predicate: increases
+    object: physical_crust_canton2014_doc
+    evidence:
+    - reference: DOI:10.2478/johh-2014-0033
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Results and Table 3 report greater event dissolved-carbon export after physical
+        crust removal. The physical-crust comparison is marked significant by the reported post-hoc
+        test; the pooled treatment main effect for dissolved carbon in Table 2 is not significant.
+        No universal crust-removal effect is inferred.
+  - edge_id: physical_crust_canton2014_sdoc_response
+    subject: physical_crust_canton2014_scraping
+    predicate: decreases
+    object: physical_crust_canton2014_sdoc
+    evidence:
+    - reference: DOI:10.2478/johh-2014-0033
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Results and Table 3 report lower event sediment-bound carbon export after physical
+        crust removal, marked significant in the within-type comparison. Total-carbon export
+        is not marked significant for this crust type. Scraping changes several surface properties,
+        so no isolated mediator is assigned.
+curation_history:
+- timestamp: '2026-12-11T01:58:51Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add three scoped field-study edges for physical-crust scraping and dissolved versus
+    sediment-bound carbon export. Preserve the four paired plots, single site, simulated rainfall
+    and separate carbon fractions. Leave isolated infiltration mediation, microbial pathways
+    and catchment carbon balance unresolved.
+  llm_assisted: true
+- timestamp: '2026-12-11T02:10:53Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: 'Retype the two measured carbon-export endpoints from COMMUNITY_PROCESS to ENVIRONMENTAL_PARAMETER.
+    The Canton field experiment measures physical transport and does not establish a microbial-community
+    process causing either flux. Preserve all node/edge IDs, labels, evidence, treatment scope
+    and directions. See issue #2451. This corrects the unpublished draft after separate same-agent
+    adversarial review.'
+  llm_assisted: true
