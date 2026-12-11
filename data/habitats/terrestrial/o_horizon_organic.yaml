@@ -1,8 +1,8 @@
 identifier: habitatmech:GOLD.3d33a253af
 label: boreal forest soil O horizon
-definition: A soil horizon forming the surface organic (O) layer of a boreal forest
-  (taiga) soil profile, rich in coniferous needle litter, feather moss detritus, and
-  ectomycorrhizal mycelium.
+definition: A soil horizon of a boreal forest (taiga) profile dominated by organic
+  soil materials, which may occur at the surface or be buried; it excludes limnic
+  layers and mineral subsoil enriched by illuvial organic matter.
 definition_source: HabitatMech
 habitat_category: TERRESTRIAL
 grounding_status: UNGROUNDED
@@ -12,36 +12,112 @@ synonyms:
   synonym_type: EXACT_SYNONYM
   source: HabitatMech curation
 parent_habitats:
-- ENVO:01000250
 - ENVO:03600030
 source_attestations:
 - source: GOLD
   source_id: gold.ecosystem:6027
   source_label: O horizon/Organic
   source_path: Environmental > Terrestrial > Soil > Boreal forest/Taiga > O horizon/Organic
+causal_graphs:
+- graph_id: boreal_o_ahmed2015_isolate_siderophores
+  title: Siderophore recovery from selected boreal O-horizon isolate cultures
+  description: Ahmed and Holmström selected siderophore-producing isolates from a
+    Swedish conifer-forest podzol. Two culture-assay products were recovered after
+    seven days in iron-limited glucose broth. The graph preserves the O-horizon provenance
+    and distinguishes processed filtrate observations from environmental mechanisms.
+  nodes:
+  - node_id: boreal_o_ahmed2015_habitat
+    label: boreal forest soil O horizon
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.3d33a253af
+    description: The organic horizon of one haplic podzol sampled near Bispgården,
+      Sweden, beneath Norway spruce and Scots pine. This source context is not a replicated
+      comparison of boreal forest types.
+  - node_id: boreal_o_ahmed2015_pseudomonas_culture
+    label: Seven-day culture of the reported Pseudomonas stutzeri O-horizon isolate
+    node_type: EXPERIMENTAL_FACTOR
+    description: A selected isolate with a large CAS color-change zone was grown in
+      iron-limited glucose broth with shaking. The source-paper marker accession is
+      KJ081751. This denotes the assay, not the abundance or activity of the named
+      species in intact soil.
+  - node_id: boreal_o_ahmed2015_pseudomonas_ferrioxamine_b
+    label: Ferrioxamine B recovered from the Pseudomonas culture filtrate
+    node_type: CHEMICAL
+    description: Reported hydroxamate recovery after ferric-chloride addition and
+      extract concentration, with identification by standard retention time and selected-ion
+      HPLC-ESI-MS. This is not a soil concentration, biosynthetic rate, or claim that
+      the culture produces only this siderophore.
+  - node_id: boreal_o_ahmed2015_thielavia_culture
+    label: Seven-day culture of the reported Thielavia terrestris O-horizon isolate
+    node_type: EXPERIMENTAL_FACTOR
+    description: A selected isolate with a large CAS color-change zone was grown in
+      iron-limited glucose broth with shaking. The source-paper marker accession is
+      KJ081755. This denotes the assay, not the abundance or activity of the named
+      species in intact soil.
+  - node_id: boreal_o_ahmed2015_thielavia_ferricrocin
+    label: Ferricrocin recovered from the Thielavia culture filtrate
+    node_type: CHEMICAL
+    description: Reported hydroxamate recovery after ferric-chloride addition and
+      extract concentration, with identification by standard retention time and selected-ion
+      HPLC-ESI-MS. This is not a soil concentration, biosynthetic rate, or claim that
+      the culture produces only this siderophore.
+  edges:
+  - edge_id: boreal_o_ahmed2015_pseudomonas_context
+    subject: boreal_o_ahmed2015_habitat
+    predicate: has_derived_culture_assay
+    object: boreal_o_ahmed2015_pseudomonas_culture
+    evidence:
+    - reference: DOI:10.1080/01490451.2014.925011
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods 2.1–2.3, Table 3 and Figure 5 identify the selected O-horizon
+        isolate and its source-paper name. Selection favored strong CAS responses.
+        Horizon provenance and marker accession are retained without independent taxon
+        validation; this is not an unbiased community sample.
+  - edge_id: boreal_o_ahmed2015_pseudomonas_recovery
+    subject: boreal_o_ahmed2015_pseudomonas_culture
+    predicate: yields
+    object: boreal_o_ahmed2015_pseudomonas_ferrioxamine_b
+    evidence:
+    - reference: DOI:10.1080/01490451.2014.925011
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods 2.5–2.6, Results 3.4 and Table 3 report ferrioxamine B in the
+        processed O-horizon Pseudomonas stutzeri culture filtrate. The inspected accepted
+        manuscript does not specify replication or uncertainty for this endpoint.
+        No iron-replete comparison establishes induction by iron limitation; recovery
+        does not demonstrate cellular iron uptake, mineral weathering or a field production
+        rate.
+  - edge_id: boreal_o_ahmed2015_thielavia_context
+    subject: boreal_o_ahmed2015_habitat
+    predicate: has_derived_culture_assay
+    object: boreal_o_ahmed2015_thielavia_culture
+    evidence:
+    - reference: DOI:10.1080/01490451.2014.925011
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods 2.1–2.3, Table 3 and Figure 5 identify the selected O-horizon
+        isolate and its source-paper name. Selection favored strong CAS responses.
+        Horizon provenance and marker accession are retained without independent taxon
+        validation; this is not an unbiased community sample.
+  - edge_id: boreal_o_ahmed2015_thielavia_recovery
+    subject: boreal_o_ahmed2015_thielavia_culture
+    predicate: yields
+    object: boreal_o_ahmed2015_thielavia_ferricrocin
+    evidence:
+    - reference: DOI:10.1080/01490451.2014.925011
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods 2.5–2.6, Results 3.4 and Table 3 report ferricrocin in the processed
+        O-horizon Thielavia terrestris culture filtrate. The inspected accepted manuscript
+        does not specify replication or uncertainty for this endpoint. No iron-replete
+        comparison establishes induction by iron limitation; recovery does not demonstrate
+        cellular iron uptake, mineral weathering or a field production rate.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: UNGROUNDED.'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
-  action: CONFIRM_UNGROUNDED
-  changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
-    GOLD ''Environmental > Terrestrial > Soil > Boreal forest/Taiga > O horizon/Organic''
-    denotes the organic O horizon of a boreal forest soil. Define under ENVO:03600030
-    (soil horizon) and exclude bare ''O horizon/Organic'' (PMID 26283369; DOI:10.1038/ismej.2015.145).
-    Path: Environmental > Terrestrial > Soil > Boreal forest/Taiga > O horizon/Organic
-    (source concept habitatmech:GOLD.3d33a253af)'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
-  action: DEFINED
-  changes: 'Defined as ''boreal forest soil O horizon'' under ENVO:03600030 ''soil
-    horizon''. ITEM curation: GOLD ''Environmental > Terrestrial > Soil > Boreal forest/Taiga
-    > O horizon/Organic'' denotes the organic O horizon of a boreal forest soil. Define
-    under ENVO:03600030 (soil horizon) and exclude bare ''O horizon/Organic'' (PMID
-    26283369; DOI:10.1038/ismej.2015.145). Path: Environmental > Terrestrial > Soil
-    > Boreal forest/Taiga > O horizon/Organic'
 - timestamp: '2026-10-17T00:00:00Z'
   curator: antigravity
   action: SOURCE_SYNONYM_EXCLUDED
@@ -52,3 +128,56 @@ curation_history:
     is context-dependent, ambiguous, or names a host/disease/process rather than the
     defined habitat 'boreal forest soil O horizon'; suppress automatic exact-synonym
     retention while preserving verbatim source provenance.
+- timestamp: '2026-12-11T00:00:00Z'
+  curator: codex-gpt-6
+  action: CONFIRM_UNGROUNDED
+  changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
+    the exact GOLD path Environmental > Terrestrial > Soil > Boreal forest/Taiga >
+    O horizon/Organic denotes a boreal soil horizon. Preserve the minted identity,
+    confirmed UNGROUNDED status, ENVO:03600030 (soil horizon) genus, exact synonym
+    and bare-label exclusion. Its source-path biome is environmental context and is
+    separately excluded with an exact-path guard. USDA Soil Survey Manual 2017 chapter3,
+    O Horizons or Layers pp.93–94 describes dominance by organic soil materials, including
+    buried horizons. A fixed conifer-needle, feather-moss and mycorrhizal composition
+    is not required. Primary section inspected through preserved extraction; direct
+    PDF returned HTTP403: https://www.nrcs.usda.gov/sites/default/files/2022-09/SSM-ch3.pdf.
+    Selected horizon-derived culture products are documented in DOI:10.1080/01490451.2014.925011;
+    these laboratory assays do not establish field weathering or an iron-limitation
+    treatment effect. Replace the mismatched citation pair covered by issue #2424.
+    Parent and definition correction: https://github.com/CultureBotAI/HabitatMech/issues/2453.
+    (source concept habitatmech:GOLD.3d33a253af)'
+- timestamp: '2026-12-11T00:00:00Z'
+  curator: codex-gpt-6
+  action: DEFINED
+  changes: 'Defined as ''boreal forest soil O horizon'' under ENVO:03600030 ''soil
+    horizon''. ITEM curation: the exact GOLD path Environmental > Terrestrial > Soil
+    > Boreal forest/Taiga > O horizon/Organic denotes a boreal soil horizon. Preserve
+    the minted identity, confirmed UNGROUNDED status, ENVO:03600030 (soil horizon)
+    genus, exact synonym and bare-label exclusion. Its source-path biome is environmental
+    context and is separately excluded with an exact-path guard. USDA Soil Survey
+    Manual 2017 chapter3, O Horizons or Layers pp.93–94 describes dominance by organic
+    soil materials, including buried horizons. A fixed conifer-needle, feather-moss
+    and mycorrhizal composition is not required. Primary section inspected through
+    preserved extraction; direct PDF returned HTTP403: https://www.nrcs.usda.gov/sites/default/files/2022-09/SSM-ch3.pdf.
+    Selected horizon-derived culture products are documented in DOI:10.1080/01490451.2014.925011;
+    these laboratory assays do not establish field weathering or an iron-limitation
+    treatment effect. Replace the mismatched citation pair covered by issue #2424.
+    Parent and definition correction: https://github.com/CultureBotAI/HabitatMech/issues/2453.'
+- timestamp: '2026-12-11T00:00:00Z'
+  curator: codex-gpt-6
+  action: SOURCE_PARENT_EXCLUDED
+  changes: Excluded GOLD source-path parent contribution ENVO:01000250 for habitatmech:GOLD.3d33a253af
+    (Environmental > Terrestrial > Soil > Boreal forest/Taiga > O horizon/Organic).
+    The exact GOLD leaf denotes soil-horizon material. Its forest-biome source-path
+    parent is environmental context, not a broader kind of material. Exclude only
+    this contribution and retain the independent soil-horizon genus, source mint,
+    exact synonym, attestation and zero-count omission. https://github.com/CultureBotAI/HabitatMech/issues/2453
+- timestamp: '2026-12-11T02:53:58Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add two horizon-derived culture contexts and two selected siderophore recoveries
+    from Ahmed and Holmström, DOI:10.1080/01490451.2014.925011. Preserve reported
+    isolate, marker accession, seven-day iron-limited broth and processed-filtrate
+    scope. No iron-limitation treatment effect, cellular iron uptake, field weathering
+    or quantitative graph value is inferred.
+  llm_assisted: true

@@ -1,7 +1,9 @@
 identifier: habitatmech:GOLD.7bbfe1f8d2
 label: boreal forest soil E horizon
-definition: A soil horizon forming the bleached eluvial (E) layer of a boreal forest
-  (taiga) podzol soil profile.
+definition: A mineral soil horizon of a boreal forest (taiga) profile characterized
+  by eluvial loss of silicate clay, iron, aluminum, or a combination of these, leaving
+  a concentration of sand and silt particles, with all or much of the original rock
+  structure obliterated.
 definition_source: HabitatMech
 habitat_category: TERRESTRIAL
 grounding_status: UNGROUNDED
@@ -11,36 +13,112 @@ synonyms:
   synonym_type: EXACT_SYNONYM
   source: HabitatMech curation
 parent_habitats:
-- ENVO:01000250
 - ENVO:03600030
 source_attestations:
 - source: GOLD
   source_id: gold.ecosystem:6030
   source_label: E horizon/Subsurface
   source_path: Environmental > Terrestrial > Soil > Boreal forest/Taiga > E horizon/Subsurface
+causal_graphs:
+- graph_id: boreal_e_ahmed2015_isolate_siderophores
+  title: Siderophore recovery from selected boreal E-horizon isolate cultures
+  description: Ahmed and Holmström selected siderophore-producing isolates from a
+    Swedish conifer-forest podzol. Two culture-assay products were recovered after
+    seven days in iron-limited glucose broth. The graph preserves the E-horizon provenance
+    and distinguishes processed filtrate observations from environmental mechanisms.
+  nodes:
+  - node_id: boreal_e_ahmed2015_habitat
+    label: boreal forest soil E horizon
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.7bbfe1f8d2
+    description: The eluvial mineral horizon of one haplic podzol sampled near Bispgården,
+      Sweden, beneath Norway spruce and Scots pine. This source context is not a replicated
+      comparison of boreal forest types.
+  - node_id: boreal_e_ahmed2015_streptomyces_culture
+    label: Seven-day culture of the reported Streptomyces pilosus E-horizon isolate
+    node_type: EXPERIMENTAL_FACTOR
+    description: A selected isolate with a large CAS color-change zone was grown in
+      iron-limited glucose broth with shaking. The source-paper marker accession is
+      KJ081766. This denotes the assay, not the abundance or activity of the named
+      species in intact soil.
+  - node_id: boreal_e_ahmed2015_streptomyces_ferrioxamine_b
+    label: Ferrioxamine B recovered from the Streptomyces culture filtrate
+    node_type: CHEMICAL
+    description: Reported hydroxamate recovery after ferric-chloride addition and
+      extract concentration, with identification by standard retention time and selected-ion
+      HPLC-ESI-MS. This is not a soil concentration, biosynthetic rate, or claim that
+      the culture produces only this siderophore.
+  - node_id: boreal_e_ahmed2015_penicillium_culture
+    label: Seven-day culture of the reported Penicillium melinii E-horizon isolate
+    node_type: EXPERIMENTAL_FACTOR
+    description: A selected isolate with a large CAS color-change zone was grown in
+      iron-limited glucose broth with shaking. The source-paper marker accession is
+      KJ081757. This denotes the assay, not the abundance or activity of the named
+      species in intact soil.
+  - node_id: boreal_e_ahmed2015_penicillium_coprogen
+    label: Coprogen recovered from the Penicillium culture filtrate
+    node_type: CHEMICAL
+    description: Reported hydroxamate recovery after ferric-chloride addition and
+      extract concentration, with identification by standard retention time and selected-ion
+      HPLC-ESI-MS. This is not a soil concentration, biosynthetic rate, or claim that
+      the culture produces only this siderophore.
+  edges:
+  - edge_id: boreal_e_ahmed2015_streptomyces_context
+    subject: boreal_e_ahmed2015_habitat
+    predicate: has_derived_culture_assay
+    object: boreal_e_ahmed2015_streptomyces_culture
+    evidence:
+    - reference: DOI:10.1080/01490451.2014.925011
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods 2.1–2.3, Table 3 and Figure 5 identify the selected E-horizon
+        isolate and its source-paper name. Selection favored strong CAS responses.
+        Horizon provenance and marker accession are retained without independent taxon
+        validation; this is not an unbiased community sample.
+  - edge_id: boreal_e_ahmed2015_streptomyces_recovery
+    subject: boreal_e_ahmed2015_streptomyces_culture
+    predicate: yields
+    object: boreal_e_ahmed2015_streptomyces_ferrioxamine_b
+    evidence:
+    - reference: DOI:10.1080/01490451.2014.925011
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods 2.5–2.6, Results 3.4 and Table 3 report ferrioxamine B in the
+        processed E-horizon Streptomyces pilosus culture filtrate. The inspected accepted
+        manuscript does not specify replication or uncertainty for this endpoint.
+        No iron-replete comparison establishes induction by iron limitation; recovery
+        does not demonstrate cellular iron uptake, mineral weathering or a field production
+        rate.
+  - edge_id: boreal_e_ahmed2015_penicillium_context
+    subject: boreal_e_ahmed2015_habitat
+    predicate: has_derived_culture_assay
+    object: boreal_e_ahmed2015_penicillium_culture
+    evidence:
+    - reference: DOI:10.1080/01490451.2014.925011
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods 2.1–2.3, Table 3 and Figure 5 identify the selected E-horizon
+        isolate and its source-paper name. Selection favored strong CAS responses.
+        Horizon provenance and marker accession are retained without independent taxon
+        validation; this is not an unbiased community sample.
+  - edge_id: boreal_e_ahmed2015_penicillium_recovery
+    subject: boreal_e_ahmed2015_penicillium_culture
+    predicate: yields
+    object: boreal_e_ahmed2015_penicillium_coprogen
+    evidence:
+    - reference: DOI:10.1080/01490451.2014.925011
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods 2.5–2.6, Results 3.4 and Table 3 report coprogen in the processed
+        E-horizon Penicillium melinii culture filtrate. The inspected accepted manuscript
+        does not specify replication or uncertainty for this endpoint. No iron-replete
+        comparison establishes induction by iron limitation; recovery does not demonstrate
+        cellular iron uptake, mineral weathering or a field production rate.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: UNGROUNDED.'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
-  action: CONFIRM_UNGROUNDED
-  changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
-    GOLD ''Environmental > Terrestrial > Soil > Boreal forest/Taiga > E horizon/Subsurface''
-    denotes the eluvial E horizon of a boreal forest soil. Define under ENVO:03600030
-    (soil horizon) and exclude bare ''E horizon/Subsurface'' (PMID 26283369; DOI:10.1038/ismej.2015.145).
-    Path: Environmental > Terrestrial > Soil > Boreal forest/Taiga > E horizon/Subsurface
-    (source concept habitatmech:GOLD.7bbfe1f8d2)'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
-  action: DEFINED
-  changes: 'Defined as ''boreal forest soil E horizon'' under ENVO:03600030 ''soil
-    horizon''. ITEM curation: GOLD ''Environmental > Terrestrial > Soil > Boreal forest/Taiga
-    > E horizon/Subsurface'' denotes the eluvial E horizon of a boreal forest soil.
-    Define under ENVO:03600030 (soil horizon) and exclude bare ''E horizon/Subsurface''
-    (PMID 26283369; DOI:10.1038/ismej.2015.145). Path: Environmental > Terrestrial
-    > Soil > Boreal forest/Taiga > E horizon/Subsurface'
 - timestamp: '2026-10-17T00:00:00Z'
   curator: antigravity
   action: SOURCE_SYNONYM_EXCLUDED
@@ -51,3 +129,55 @@ curation_history:
     is context-dependent, ambiguous, or names a host/disease/process rather than the
     defined habitat 'boreal forest soil E horizon'; suppress automatic exact-synonym
     retention while preserving verbatim source provenance.
+- timestamp: '2026-12-11T00:00:00Z'
+  curator: codex-gpt-6
+  action: CONFIRM_UNGROUNDED
+  changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
+    the exact GOLD path Environmental > Terrestrial > Soil > Boreal forest/Taiga >
+    E horizon/Subsurface denotes a boreal soil horizon. Preserve the minted identity,
+    confirmed UNGROUNDED status, ENVO:03600030 (soil horizon) genus, exact synonym
+    and bare-label exclusion. Its source-path biome is environmental context and is
+    separately excluded with an exact-path guard. USDA Soil Survey Manual 2017 chapter3,
+    E Horizons p.95 describes eluvial mineral material. Light color is common but
+    can be masked, and the definition is not restricted to podzols. Primary section
+    inspected through preserved extraction; direct PDF returned HTTP403: https://www.nrcs.usda.gov/sites/default/files/2022-09/SSM-ch3.pdf.
+    Selected horizon-derived culture products are documented in DOI:10.1080/01490451.2014.925011;
+    these laboratory assays do not establish field weathering or an iron-limitation
+    treatment effect. Replace the mismatched citation pair covered by issue #2424.
+    Parent and definition correction: https://github.com/CultureBotAI/HabitatMech/issues/2453.
+    (source concept habitatmech:GOLD.7bbfe1f8d2)'
+- timestamp: '2026-12-11T00:00:00Z'
+  curator: codex-gpt-6
+  action: DEFINED
+  changes: 'Defined as ''boreal forest soil E horizon'' under ENVO:03600030 ''soil
+    horizon''. ITEM curation: the exact GOLD path Environmental > Terrestrial > Soil
+    > Boreal forest/Taiga > E horizon/Subsurface denotes a boreal soil horizon. Preserve
+    the minted identity, confirmed UNGROUNDED status, ENVO:03600030 (soil horizon)
+    genus, exact synonym and bare-label exclusion. Its source-path biome is environmental
+    context and is separately excluded with an exact-path guard. USDA Soil Survey
+    Manual 2017 chapter3, E Horizons p.95 describes eluvial mineral material. Light
+    color is common but can be masked, and the definition is not restricted to podzols.
+    Primary section inspected through preserved extraction; direct PDF returned HTTP403:
+    https://www.nrcs.usda.gov/sites/default/files/2022-09/SSM-ch3.pdf. Selected horizon-derived
+    culture products are documented in DOI:10.1080/01490451.2014.925011; these laboratory
+    assays do not establish field weathering or an iron-limitation treatment effect.
+    Replace the mismatched citation pair covered by issue #2424. Parent and definition
+    correction: https://github.com/CultureBotAI/HabitatMech/issues/2453.'
+- timestamp: '2026-12-11T00:00:00Z'
+  curator: codex-gpt-6
+  action: SOURCE_PARENT_EXCLUDED
+  changes: Excluded GOLD source-path parent contribution ENVO:01000250 for habitatmech:GOLD.7bbfe1f8d2
+    (Environmental > Terrestrial > Soil > Boreal forest/Taiga > E horizon/Subsurface).
+    The exact GOLD leaf denotes soil-horizon material. Its forest-biome source-path
+    parent is environmental context, not a broader kind of material. Exclude only
+    this contribution and retain the independent soil-horizon genus, source mint,
+    exact synonym, attestation and zero-count omission. https://github.com/CultureBotAI/HabitatMech/issues/2453
+- timestamp: '2026-12-11T02:53:58Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add two horizon-derived culture contexts and two selected siderophore recoveries
+    from Ahmed and Holmström, DOI:10.1080/01490451.2014.925011. Preserve reported
+    isolate, marker accession, seven-day iron-limited broth and processed-filtrate
+    scope. No iron-limitation treatment effect, cellular iron uptake, field weathering
+    or quantitative graph value is inferred.
+  llm_assisted: true
