@@ -8,6 +8,8 @@ the tests that matter here are the ones proving the validator *rejects* things.
 
 from __future__ import annotations
 
+import re
+
 import pytest
 
 from habitatmech.curate.decisions import (
@@ -329,6 +331,24 @@ def test_the_recorded_sample_is_the_one_the_sampler_draws(repo_root):
     assert all(r["verdict"] for r in rows), "recorded sample has unjudged rows"
 
 
+# PubMed identifiers cite publications, not ontology terms. Keep all other
+# candidate namespaces in this scan so unknown ontology-like CURIEs still fail.
+_NOTE_TERM_CURIE = re.compile(
+    r"\b((?!PMID:)(?:[A-Z][A-Za-z]{1,9}|mesh):(?:C\d+|D\d+|\d{4,}))\b"
+)
+
+
+@pytest.mark.parametrize("note, expected", [
+    ("ENVO:00001998 PMID:31953507", ["ENVO:00001998"]),
+    ("UBERON:0001988 'feces' PMID:28198425", ["UBERON:0001988"]),
+    ("PMID:23424661; PMID:32537377", []),
+    ("mesh:D012345 NCBITaxon:4762", ["mesh:D012345", "NCBITaxon:4762"]),
+    ("PMIDX:31953507 ENVO:9999999", ["PMIDX:31953507", "ENVO:9999999"]),
+])
+def test_curation_note_identifier_scan_distinguishes_literature(note, expected):
+    assert _NOTE_TERM_CURIE.findall(note) == expected
+
+
 def test_curation_notes_do_not_cite_evidence_that_does_not_exist(repo_root, raw_tsv):
     """`object_id` and `object_label` are verified; `notes` are prose and were
     verified by nothing — yet they are the only record of WHY a decision was
@@ -351,7 +371,7 @@ def test_curation_notes_do_not_cite_evidence_that_does_not_exist(repo_root, raw_
     labels = {r["term_id"]: r["label"] for r in raw_tsv("ontology_terms.tsv")}
     external = load_external_xrefs(repo_root / "curation" / "external_xrefs.tsv")
     labels.update({xref.term_id: xref.label for xref in external.values()})
-    curie = re.compile(r"\b((?:[A-Z][A-Za-z]{1,9}|mesh):(?:C\d+|D\d+|\d{4,}))\b")
+    curie = _NOTE_TERM_CURIE
 
     # A term can be real without being in the vendored slice: Madin names its
     # habitats *by* ontology id, and some of those ids are not in kg-microbe's
