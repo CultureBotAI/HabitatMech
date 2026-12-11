@@ -1,0 +1,97 @@
+identifier: habitatmech:GOLD.debc272058
+causal_graphs:
+- graph_id: pasture_mineral_jahangir2012_carbon_amendment
+  title: Carbon-amendment responses in nitrate-supplemented pasture subsoil cores
+  description: A laboratory comparison of glucose and soil-water-extract additions with nitrate-only
+    controls, restricted to the B and C mineral-soil horizons of one grazed pasture. Treatment
+    sets were incubated consecutively, so treatment and incubation batch are not independently
+    replicated.
+  nodes:
+  - node_id: pasture_mineral_jahangir2012_soil
+    label: pasture mineral soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.debc272058
+    description: Intact cores from 0.45–0.55 and 1.20–1.30 m at the Johnstown Castle dairy pasture
+      in Ireland. The study sampled three locations within one plot; the surface horizon is
+      outside this graph.
+  - node_id: pasture_mineral_jahangir2012_glucose
+    label: Glucose addition in the nitrate-supplemented incubation treatment
+    node_type: EXPERIMENTAL_FACTOR
+    description: Treatment T2 received 150 mg glucose-carbon per kg dry soil in addition to
+      the 90 mg nitrate-nitrogen per kg supplied to every treatment. Cores were incubated for
+      17 days at 15 degrees Celsius, with 85% and 88% water-filled pore space in B and C horizons.
+  - node_id: pasture_mineral_jahangir2012_extract
+    label: Topsoil-water-extract addition in the nitrate-supplemented incubation treatment
+    node_type: EXPERIMENTAL_FACTOR
+    description: Treatment T3 received a filtered aqueous pasture-topsoil extract supplying
+      150 mg dissolved organic carbon per kg dry soil, with the same nitrate addition and horizon-specific
+      moisture as the control. The extract is a mixture; the treatment does not isolate an individual
+      carbon compound.
+  - node_id: pasture_mineral_jahangir2012_gas_sum
+    label: Cumulative N2O-nitrogen plus N2-nitrogen emitted during the incubation
+    node_type: COMMUNITY_PROCESS
+    description: Sum of separately measured gas fluxes over 17 days, normalized to dry soil
+      mass. Three cores per treatment and horizon remained for the final endpoint. The gases
+      were not isotope-traced to the added nitrate; this operational endpoint is not a field
+      nitrate-leaching rate.
+  edges:
+  - edge_id: pasture_mineral_jahangir2012_glucose_context
+    subject: pasture_mineral_jahangir2012_soil
+    predicate: has_experimental_assay
+    object: pasture_mineral_jahangir2012_glucose
+    evidence:
+    - reference: DOI:10.1016/j.agee.2011.04.015
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods 2.1–2.6 describe pasture sampling, amendment and gas measurements. Four
+        cores per treatment and horizon began incubation; one was removed around the emission
+        peak, leaving three for the endpoint. Context only; pasture identity or depth was not
+        independently manipulated.
+  - edge_id: pasture_mineral_jahangir2012_extract_context
+    subject: pasture_mineral_jahangir2012_soil
+    predicate: has_experimental_assay
+    object: pasture_mineral_jahangir2012_extract
+    evidence:
+    - reference: DOI:10.1016/j.agee.2011.04.015
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods 2.3–2.5 describe the aqueous topsoil extract and the consecutively incubated
+        treatment sets. This is a laboratory addition of a prepared extract, not measured transport
+        of root exudates into subsoil.
+  - edge_id: pasture_mineral_jahangir2012_glucose_gas_response
+    subject: pasture_mineral_jahangir2012_glucose
+    predicate: increases
+    object: pasture_mineral_jahangir2012_gas_sum
+    evidence:
+    - reference: DOI:10.1016/j.agee.2011.04.015
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Results 3.2 report approximately 26.2 versus 10.3 mg nitrogen per kg in B cores
+        and 16.7 versus 2.82 in C cores for glucose versus nitrate-only treatment. The reported
+        multiple comparison across the experiment gives p below 0.01; this is not a separately
+        reported within-horizon test. Consecutive treatment runs limit separation of amendment
+        from batch effects. No significant treatment effect on N2 alone or the N2O mole fraction
+        was established.
+  - edge_id: pasture_mineral_jahangir2012_extract_gas_response
+    subject: pasture_mineral_jahangir2012_extract
+    predicate: increases
+    object: pasture_mineral_jahangir2012_gas_sum
+    evidence:
+    - reference: DOI:10.1016/j.agee.2011.04.015
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Results 3.2 report approximately 25.5 versus 10.3 mg nitrogen per kg in B cores
+        and 15.5 versus 2.82 in C cores for the extract versus nitrate-only treatment. The reported
+        experiment-wide multiple comparison gives p below 0.05. The two carbon treatments were
+        not significantly different. This contrast does not establish a named enzyme, a taxon-specific
+        pathway, or mitigation of nitrate leaching in the field; treatment and batch remain
+        coupled.
+curation_history:
+- timestamp: '2026-12-11T01:11:53Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add four scoped laboratory edges for glucose and topsoil-water-extract contrasts
+    in nitrate-supplemented pasture subsoil cores. Retain the measured N2O-plus-N2 endpoint,
+    experimental units and consecutive treatment batches; leave individual enzymes, isotope-resolved
+    nitrogen fate and field mitigation unresolved.
+  llm_assisted: true
