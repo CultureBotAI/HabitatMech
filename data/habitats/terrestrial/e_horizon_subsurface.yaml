@@ -11,36 +11,100 @@ synonyms:
   synonym_type: EXACT_SYNONYM
   source: HabitatMech curation
 parent_habitats:
-- ENVO:01001805
 - ENVO:03600030
 source_attestations:
 - source: GOLD
   source_id: gold.ecosystem:6009
   source_label: E horizon/Subsurface
   source_path: Environmental > Terrestrial > Soil > Temperate forest > E horizon/Subsurface
+causal_graphs:
+- graph_id: temperate_e_forstner2019_assay_responses
+  title: E-horizon lipid-marker and phosphatase responses in a nitrogen-addition experiment
+  description: A long-term nitrogen-addition area at Klosterhede was compared with
+    adjacent controls. Its separately sampled E horizon had a lower relative fungal
+    lipid-marker fraction and higher potential acid-phosphatase activity. The comparison
+    retains the single treated area, nested sampling and assay endpoints; it does
+    not establish fungal population loss, phosphorus supply or carbon-stock change.
+  nodes:
+  - node_id: temperate_e_forstner2019_habitat
+    label: Temperate forest soil E horizon
+    node_type: HABITAT
+    description: The explicitly designated E horizon of a Haplic Podzol under Norway
+      spruce at Klosterhede, Denmark, sampled separately from AE, Bh, Bs and organic
+      horizons within the upper 30 cm. Results from the Alptal Gleysol are outside
+      this context.
+    grounding: habitatmech:GOLD.41da7f710b
+  - node_id: temperate_e_forstner2019_nitrogen
+    label: Long-term ammonium-nitrate treatment at Klosterhede
+    node_type: EXPERIMENTAL_FACTOR
+    description: The original design had one 15 by 15 m nitrogen-treated area and
+      two adjacent control areas. Nominal additions were 35 kg nitrogen per hectare
+      per year from 1992, with interruptions. At the 22-year sampling, treated and
+      combined control areas were divided into four paired subplots; these are not
+      independent treatment-area replicates.
+  - node_id: temperate_e_forstner2019_fungal_marker
+    label: Relative fraction of the fungal PLFA marker 18:2ω6,9
+    node_type: CHEMICAL
+    description: The marker concentration was normalized to total phospholipid fatty
+      acids and reported in mol percent. This compositional lipid proxy does not measure
+      taxon-specific cell counts, absolute fungal biomass, viability of a particular
+      species or gene expression.
+  - node_id: temperate_e_forstner2019_phosphatase
+    label: Potential acid-phosphatase activity in E-horizon soil
+    node_type: MOLECULAR_FUNCTION
+    description: Activity was measured in a buffered soil suspension using a fluorogenic
+      substrate at 20 degrees Celsius. This laboratory potential, expressed per soil
+      mass and time, does not identify an enzyme sequence or quantify in-situ phosphorus
+      release or microbial growth limitation.
+  edges:
+  - edge_id: temperate_e_forstner2019_context
+    subject: temperate_e_forstner2019_habitat
+    predicate: has_experimental_nitrogen_context
+    object: temperate_e_forstner2019_nitrogen
+    evidence:
+    - reference: DOI:10.3389/ffgc.2019.00073
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods, Sites and Experimental Design and Soil Sampling and Analysis,
+        and Table 1 distinguish the Klosterhede E horizon from other horizons and
+        sites. Samples from four cores were pooled by horizon at each of three locations
+        per subplot. The original single treatment area limits spatial replication
+        and causal generalization.
+  - edge_id: temperate_e_forstner2019_marker_decrease
+    subject: temperate_e_forstner2019_nitrogen
+    predicate: decreases_relative_abundance_of
+    object: temperate_e_forstner2019_fungal_marker
+    evidence:
+    - reference: DOI:10.3389/ffgc.2019.00073
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Results, Viable Microbial Biomass and Microbial Community Composition,
+        and Table 4 report an E-horizon decrease of approximately 24 percent in the
+        fungal marker fraction, with a within-horizon post-hoc P value of 0.01. Table
+        means are 9.6 and 7.4 mol percent for control and nitrogen addition. The twelve
+        sampled composites per treatment do not represent twelve independently randomized
+        treatment areas; the relative marker change is not absolute fungal population
+        loss.
+  - edge_id: temperate_e_forstner2019_phosphatase_increase
+    subject: temperate_e_forstner2019_nitrogen
+    predicate: increases_potential_activity_of
+    object: temperate_e_forstner2019_phosphatase
+    evidence:
+    - reference: DOI:10.3389/ffgc.2019.00073
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Table 6 reports E-horizon acid-phosphatase means of 0.38 and 0.78 micromoles
+        per gram soil per hour for control and nitrogen addition. Bold within-horizon
+        means indicate post-hoc P below 0.05. Methods use fluorogenic assays in buffered
+        suspensions, with twelve composite samples per treatment. This treatment-associated
+        assay increase is not proof of increased phosphorus supply or of a specific
+        fungal mechanism; mineral-matrix effects and plant-derived enzymes are not
+        separately resolved.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: UNGROUNDED.'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
-  action: CONFIRM_UNGROUNDED
-  changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
-    GOLD ''Environmental > Terrestrial > Soil > Temperate forest > E horizon/Subsurface''
-    denotes the eluvial E horizon of a temperate forest soil. Define under ENVO:03600030
-    (soil horizon) and exclude bare ''E horizon/Subsurface'' (PMID 27528554; DOI:10.1038/ismej.2016.107).
-    Path: Environmental > Terrestrial > Soil > Temperate forest > E horizon/Subsurface
-    (source concept habitatmech:GOLD.41da7f710b)'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
-  action: DEFINED
-  changes: 'Defined as ''temperate forest soil E horizon'' under ENVO:03600030 ''soil
-    horizon''. ITEM curation: GOLD ''Environmental > Terrestrial > Soil > Temperate
-    forest > E horizon/Subsurface'' denotes the eluvial E horizon of a temperate forest
-    soil. Define under ENVO:03600030 (soil horizon) and exclude bare ''E horizon/Subsurface''
-    (PMID 27528554; DOI:10.1038/ismej.2016.107). Path: Environmental > Terrestrial
-    > Soil > Temperate forest > E horizon/Subsurface'
 - timestamp: '2026-10-17T00:00:00Z'
   curator: antigravity
   action: SOURCE_SYNONYM_EXCLUDED
@@ -51,3 +115,63 @@ curation_history:
     is context-dependent, ambiguous, or names a host/disease/process rather than the
     defined habitat 'temperate forest soil E horizon'; suppress automatic exact-synonym
     retention while preserving verbatim source provenance.
+- timestamp: '2026-12-11T00:00:00Z'
+  curator: codex-gpt-6
+  action: CONFIRM_UNGROUNDED
+  changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
+    the exact GOLD path Environmental > Terrestrial > Soil > Temperate forest > E
+    horizon/Subsurface denotes temperate forest soil-horizon material. Preserve the
+    minted identity, confirmed UNGROUNDED status, ENVO:03600030 (soil horizon) genus,
+    exact synonym and bare-label exclusion. Its source-path forest ecosystem is context
+    and is excluded through an exact-path guard. USDA Soil Survey Manual 2017 chapter3,
+    E Horizons p.95 describes mineral material characterized by eluvial loss of silicate
+    clay, iron, aluminum or a combination. The current definition and exact synonym
+    retain that distinction. Forstner et al. DOI:10.3389/ffgc.2019.00073 separately
+    sampled the Klosterhede E horizon in a long-term nitrogen-addition comparison.
+    Its relative fungal lipid marker and potential phosphatase assay do not establish
+    absolute fungal loss or in-situ phosphorus supply. The original single treated
+    area limits spatial replication. The pedological primary section was inspected
+    through preserved extraction; direct PDF returned HTTP403: https://www.nrcs.usda.gov/sites/default/files/2022-09/SSM-ch3.pdf.
+    Replace the unrelated citation pair covered by issue #2424. Parent and C-definition
+    correction: https://github.com/CultureBotAI/HabitatMech/issues/2455. Zero vocabulary
+    counts remain omitted; no exact-path BioSample or triad rows were found in the
+    inspected inventories. (source concept habitatmech:GOLD.41da7f710b)'
+- timestamp: '2026-12-11T00:00:00Z'
+  curator: codex-gpt-6
+  action: DEFINED
+  changes: 'Defined as ''temperate forest soil E horizon'' under ENVO:03600030 ''soil
+    horizon''. ITEM curation: the exact GOLD path Environmental > Terrestrial > Soil
+    > Temperate forest > E horizon/Subsurface denotes temperate forest soil-horizon
+    material. Preserve the minted identity, confirmed UNGROUNDED status, ENVO:03600030
+    (soil horizon) genus, exact synonym and bare-label exclusion. Its source-path
+    forest ecosystem is context and is excluded through an exact-path guard. USDA
+    Soil Survey Manual 2017 chapter3, E Horizons p.95 describes mineral material characterized
+    by eluvial loss of silicate clay, iron, aluminum or a combination. The current
+    definition and exact synonym retain that distinction. Forstner et al. DOI:10.3389/ffgc.2019.00073
+    separately sampled the Klosterhede E horizon in a long-term nitrogen-addition
+    comparison. Its relative fungal lipid marker and potential phosphatase assay do
+    not establish absolute fungal loss or in-situ phosphorus supply. The original
+    single treated area limits spatial replication. The pedological primary section
+    was inspected through preserved extraction; direct PDF returned HTTP403: https://www.nrcs.usda.gov/sites/default/files/2022-09/SSM-ch3.pdf.
+    Replace the unrelated citation pair covered by issue #2424. Parent and C-definition
+    correction: https://github.com/CultureBotAI/HabitatMech/issues/2455. Zero vocabulary
+    counts remain omitted; no exact-path BioSample or triad rows were found in the
+    inspected inventories.'
+- timestamp: '2026-12-11T00:00:00Z'
+  curator: codex-gpt-6
+  action: SOURCE_PARENT_EXCLUDED
+  changes: Excluded GOLD source-path parent contribution ENVO:01001805 for habitatmech:GOLD.41da7f710b
+    (Environmental > Terrestrial > Soil > Temperate forest > E horizon/Subsurface).
+    The exact GOLD leaf denotes soil-horizon material. Its forest-ecosystem source
+    parent is context, not a broader kind of material. Exclude only this guarded contribution
+    and retain the independent soil-horizon genus, minted identity, synonym and raw
+    attestation. https://github.com/CultureBotAI/HabitatMech/issues/2455
+- timestamp: '2026-12-11T03:34:57Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add an E-horizon field nitrogen-treatment context and relative fungal lipid-marker
+    and potential acid-phosphatase responses from DOI:10.3389/ffgc.2019.00073. Preserve
+    the single treated area, nested composites, compositional marker and artificial-substrate
+    assay. No absolute fungal loss, enzyme-specific sequence or nutrient-flux mechanism
+    is inferred.
+  llm_assisted: true

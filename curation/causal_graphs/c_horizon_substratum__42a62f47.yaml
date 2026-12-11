@@ -1,0 +1,83 @@
+identifier: habitatmech:GOLD.a84290851a
+causal_graphs:
+- graph_id: temperate_c_pastore2022_assay_responses
+  title: Calcium release and organic-acid recovery in a C-horizon extract incubation
+  description: A glucose-amended incubation of dolomite and its forest C-horizon soil extract
+    yielded a positive calcium-release rate after subtraction of a sterile control and contained
+    D-gluconic acid. These are laboratory endpoints from one sampled profile. The experiment
+    does not isolate an organic-acid mediator or establish net phosphorus supply in intact soil.
+  nodes:
+  - node_id: temperate_c_pastore2022_habitat
+    label: Temperate forest soil C horizon
+    node_type: HABITAT
+    description: C-horizon material sampled at 22–37 cm from one forest soil profile developed
+      on dolomite in the Mangfallgebirge, Germany, in September 2018. The other site and AC
+      horizon are not pooled into this source context.
+    grounding: habitatmech:GOLD.a84290851a
+  - node_id: temperate_c_pastore2022_incubation
+    label: Glucose-amended dolomite incubation with C-horizon soil extract
+    node_type: EXPERIMENTAL_FACTOR
+    description: Coarse-filtered water extract passed microorganisms and fine organic particles.
+      One gram of 0.2–0.63 mm weathered parent material was incubated with 99 mL extract and
+      added glucose, at 20 degrees Celsius with shaking for 14 days. Three laboratory replicates
+      represent one soil profile, not three independently sampled forests.
+  - node_id: temperate_c_pastore2022_calcium
+    label: Dissolved calcium released above the sterile control
+    node_type: CHEMICAL
+    description: Dissolved calcium measured by ICP-OES was converted to a day-0-to-day-14 rate,
+      with sterile-control release subtracted and normalization to rock surface area. The endpoint
+      was not corrected for microbial calcium uptake and is not an in-situ weathering flux.
+  - node_id: temperate_c_pastore2022_gluconic
+    label: D-gluconic acid recovered from the incubation solution
+    node_type: CHEMICAL
+    description: The selected organic acid was identified by HPLC retention time against standards
+      in filtered incubation samples at days 7 and 14. Other organic acids were also present;
+      this node is not an exclusive product or an independently manipulated weathering agent.
+  edges:
+  - edge_id: temperate_c_pastore2022_context
+    subject: temperate_c_pastore2022_habitat
+    predicate: has_derived_incubation
+    object: temperate_c_pastore2022_incubation
+    evidence:
+    - reference: DOI:10.1016/j.geoderma.2021.115408
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods 2.1 and 2.5 identify the dolomite C horizon at 22–37 cm and use its soil
+        extract with weathered rock from the same horizon. Extract preparation, sieving and
+        glucose amendment separate this laboratory reconstruction from intact field soil. Methods
+        describe one sampled profile per site and triplicate incubations.
+  - edge_id: temperate_c_pastore2022_calcium_release
+    subject: temperate_c_pastore2022_incubation
+    predicate: yields
+    object: temperate_c_pastore2022_calcium
+    evidence:
+    - reference: DOI:10.1016/j.geoderma.2021.115408
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods 2.6 and 2.10, equations 1–2, Results 3.1 and Figure 1 show positive net
+        calcium solubilization for the dolomite subsoil incubation. The rate subtracts sterile-control
+        release; the plotted uncertainty is the standard deviation of three laboratory replicates.
+        No exact value was digitized. Between-site comparisons confound rock, inoculum and solution
+        chemistry and are not used as mineral-only treatment effects.
+  - edge_id: temperate_c_pastore2022_gluconic_recovery
+    subject: temperate_c_pastore2022_incubation
+    predicate: yields
+    object: temperate_c_pastore2022_gluconic
+    evidence:
+    - reference: DOI:10.1016/j.geoderma.2021.115408
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods 2.7, Results 3.3 and Figure 2a show D-gluconic acid in the dolomite subsoil
+        solution at days 7 and 14. Its recovery alongside calcium release does not isolate causal
+        mediation by this acid. Gross phosphorus release was estimated from calcium release
+        and rock stoichiometry, whereas solution phosphate declined; neither phosphorus availability
+        nor a gluconic-acid-to-weathering causal edge is asserted.
+curation_history:
+- timestamp: '2026-12-11T03:34:57Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add a C-horizon-derived glucose-amended dolomite incubation and measured calcium
+    and D-gluconic-acid endpoints from DOI:10.1016/j.geoderma.2021.115408. Preserve one-profile
+    laboratory replication, sterile-control subtraction and analytical scope. No acid-mediation
+    or phosphorus-availability mechanism is inferred.
+  llm_assisted: true
