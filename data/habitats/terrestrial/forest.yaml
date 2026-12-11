@@ -1,8 +1,14 @@
 identifier: habitatmech:GOLD.35031d7053
-label: Forest
+label: forested peat soil
+definition: A peat soil in a forested peatland.
+definition_source: HabitatMech
 habitat_category: TERRESTRIAL
-grounding_status: NARROW
+grounding_status: UNGROUNDED
 mapping_status: REVIEWED
+synonyms:
+- synonym_text: forest peat soil
+  synonym_type: EXACT_SYNONYM
+  source: HabitatMech curation
 parent_habitats:
 - ENVO:00002261
 - ENVO:00005774
@@ -11,7 +17,6 @@ source_attestations:
   source_id: gold.ecosystem:5817
   source_label: Forest
   source_path: Environmental > Terrestrial > Soil > Peat > Forest
-  mapping_predicate: skos:narrowMatch
   assertion_count: 3
   assertion_unit: ORGANISM
 causal_graphs:
@@ -139,17 +144,25 @@ curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
-  changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: NARROW.'
+  changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: UNGROUNDED.'
 - timestamp: '2026-12-10T00:00:00Z'
   curator: codex-gpt-6
-  action: GROUND_AS_PARENT
-  changes: ENVO:00002261 'forest soil' attached as a parent, not adopted as the identity
-    (NARROW). The exact GOLD path Environmental > Terrestrial > Soil > Peat > Forest
-    denotes forest peat soil, not the forested area containing it. Preserve the minted
-    source identity and the independent ENVO:00005774 peat soil parent. Use ENVO:00002261
-    forest soil as the strictly broader material genus instead of the ambiguous bare
-    Forest match to ENVO:00000111. Preserve the three ORGANISM assertions at gold.ecosystem:5817.
-    (source concept habitatmech:GOLD.35031d7053)
+  action: DEFINED
+  changes: Defined as 'forested peat soil' under ENVO:00005774 'peat soil'. Defined
+    'forested peat soil' under ENVO:00005774 'peat soil' (parent_mode ADD) for GOLD
+    path 'Environmental > Terrestrial > Soil > Peat > Forest'; Define GOLD forested
+    peat soil under ENVO:00005774 'peat soil' (CONFIRM_UNGROUNDED drops ENVO:00000111
+    'forested area' while retaining ENVO:00005774 'peat soil'). The authors studied
+    tree and mycorrhizal associations at drained peatland sites (PMID 37148190; DOI:10.1111/nph.18954).
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: antigravity
+  action: SOURCE_SYNONYM_EXCLUDED
+  changes: Omitted automatic retention of displaced source label 'Forest' when defining
+    habitatmech:GOLD.35031d7053 as 'forested peat soil'. Verbatim source attestations
+    are preserved. Displaced GOLD leaf label 'Forest' in path 'Environmental > Terrestrial
+    > Soil > Peat > Forest' is broader or context-dependent outside its GOLD path
+    and is not an exact synonym of 'forested peat soil'; suppress automatic exact-synonym
+    retention while preserving verbatim source provenance.
 - timestamp: '2026-12-10T16:04:50Z'
   curator: codex-gpt-6
   action: ADD_CAUSAL_GRAPH
@@ -158,3 +171,15 @@ curation_history:
     complete ferric-ammonium-citrate and sodium-sulfate treatments. Preserve replicate
     heterogeneity and distinguish observed tracer conversion from unisolated electron-transfer
     mechanisms, species, proteins and field fluxes.
+- timestamp: '2026-12-11T00:00:00Z'
+  curator: codex-gpt-6
+  action: CONFIRM_UNGROUNDED
+  changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. Nearest broader
+    term ENVO:00002261 ''forest soil'' attached as a parent. ITEM reconciliation of
+    GOLD Environmental > Terrestrial > Soil > Peat > Forest: accept the native forested
+    peat soil definition from upstream PR #2421 and retain ENVO:00002261 (forest soil)
+    as an additional strictly broader material parent. The definition supplies ENVO:00005774
+    (peat soil) with ADD. Preserve the source mint, three ORGANISM assertions and
+    existing scoped graph. The forested area is contextual and does not become a superclass
+    of the material. The lifecycle changes from NARROW to CONFIRM_UNGROUNDED to support
+    the native definition; no new mechanism evidence is claimed. (source concept habitatmech:GOLD.35031d7053)'

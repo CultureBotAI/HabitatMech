@@ -301,7 +301,9 @@ an explicit `input_retirements_path` to `build_corpus`.
 
 `curation/record_annotation_corrections.tsv` holds reviewed, record-scoped
 corrections to an ontology or GOLD synonym's `synonym_type` or an imported taxon's
-`taxon_label`. It is not a general YAML patch mechanism. Each row pins a stable
+`taxon_label`. It is not a general YAML patch mechanism. A GOLD correction can scope
+the bare leaf `Forest` on the forest soil record while preserving the mapping of
+its full source path. Each row pins a stable
 `correction_id`, generated record `identifier`, `field`, exact `item` (synonym
 text or NCBITaxon CURIE), `source`, `expected` old value, `replacement`, curator,
 ISO date, evidence URL and rationale. Record upstream disagreements explicitly.

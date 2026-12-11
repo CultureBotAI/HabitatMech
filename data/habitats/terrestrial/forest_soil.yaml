@@ -4,8 +4,11 @@ definition: A portion of soil which is found in a forested area.
 definition_source: ENVO
 habitat_category: TERRESTRIAL
 grounding_status: EXACT
-mapping_status: SEEDED
+mapping_status: REVIEWED
 synonyms:
+- synonym_text: Forest
+  synonym_type: RELATED_SYNONYM
+  source: GOLD
 - synonym_text: forest soils
   synonym_type: RELATED_SYNONYM
   source: PREGO
@@ -16,6 +19,21 @@ source_attestations:
   source_id: soil_forest
   source_label: soil_forest
   notes: Physicochemical parameter bands from kg-microbe's environment table.
+- source: GOLD
+  source_id: gold.ecosystem:4205
+  source_label: Forest Soil
+  source_path: Environmental > Terrestrial > Soil > Unclassified > Forest Soil
+  mapping_predicate: skos:exactMatch
+  assertion_count: 105
+  assertion_unit: ORGANISM
+- source: GOLD
+  source_id: gold.ecosystem:5864
+  source_label: Forest
+  source_path: Environmental > Terrestrial > Soil > Forest
+  mapping_predicate: skos:exactMatch
+  assertion_count: 433
+  assertion_unit: ORGANISM
+  notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
 - source: MADIN
   source_id: ENVO:00002261
   source_label: forest soil
@@ -484,8 +502,8 @@ curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
-  changes: 'Seeded from data/raw/ inventories; attested by ENVIRONMENTS_TABLE, MADIN,
-    PREGO. Grounding: EXACT.'
+  changes: 'Seeded from data/raw/ inventories; attested by ENVIRONMENTS_TABLE, GOLD,
+    MADIN, PREGO. Grounding: EXACT.'
 - timestamp: '2026-09-04T00:00:00Z'
   curator: codex
   action: ADD_CAUSAL_GRAPH
@@ -505,6 +523,45 @@ curation_history:
   changes: Documented multispecies enzyme-pool scope and protein_examples inapplicability
     on lignocellulolytic_enzymes.
   llm_assisted: true
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: antigravity
+  action: REVIEW
+  changes: Reviewed and endorsed the seeder's own resolution. ITEM review of kg-microbe
+    ENVIRONMENTS_TABLE 'soil_forest' row self-grounded to ENVO:00002261 'forest soil'.
+    (source concept habitatmech:ENVIRONMENTS_TABLE.2ea78612fc)
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: antigravity
+  action: GROUND
+  changes: 'Grounded to ENVO:00002261 ''forest soil'' (EXACT). ITEM curation: Re-ground
+    433-organism GOLD soil-branch Forest path from ENVO:00000111 ''forested area''
+    to exact ENVO:00002261 ''forest soil'', cleaning false soil parent off forested
+    area. (PMID 21776033; DOI:10.1038/ismej.2011.95). Path: Environmental > Terrestrial
+    > Soil > Forest (source concept habitatmech:GOLD.d7f0578b0b)'
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: antigravity
+  action: GROUND
+  changes: 'Grounded to ENVO:00002261 ''forest soil'' (EXACT). ITEM curation: Ground
+    interior-Unclassified 105-organism Forest Soil path directly to exact ENVO:00002261
+    ''forest soil''. (PMID 21776033; DOI:10.1038/ismej.2011.95). Path: Environmental
+    > Terrestrial > Soil > Unclassified > Forest Soil (source concept habitatmech:GOLD.dfa9d6e21a)'
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: antigravity
+  action: REVIEW
+  changes: Reviewed and endorsed the seeder's own resolution. ITEM review of Madin
+    self-grounded ENVO:00002261 'forest soil' co-attestor. (source concept habitatmech:MADIN.cf75bbaced)
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: antigravity
+  action: REVIEW
+  changes: Reviewed and endorsed the seeder's own resolution. ITEM review of PREGO
+    self-grounded ENVO:00002261 'forest soil' co-attestor alongside reviewed GOLD
+    forest soil paths. (source concept habitatmech:PREGO.c7c64ebab5)
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: codex-gpt-6
+  action: ANNOTATION_CORRECTED
+  changes: 'Corrected synonym_type for ''Forest'' (GOLD) from ''EXACT_SYNONYM'' to
+    ''RELATED_SYNONYM''. Evidence: https://github.com/CultureBotAI/HabitatMech/blob/01c5b20ba65fe77ec10003af58fc13b578b7e53c/data/raw/gold_ecosystem_paths.tsv#L75.
+    A forest includes organisms, vegetation and terrain. Soil is the material identified
+    by its position in this GOLD path.'
 - timestamp: '2026-12-10T15:46:11Z'
   curator: codex-gpt-6
   action: REVISE_CAUSAL_GRAPH
@@ -522,4 +579,47 @@ curation_history:
     are not represented as disproved; the replacement distinguishes measured endpoints
     from proposed mediation. No protein_examples existed in the retired enzyme-pool
     node.'
+  llm_assisted: true
+- timestamp: '2026-12-10T15:46:11Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add a scoped forest organic-horizon root-disruption experiment with separate
+    measured litter, isotope, potential-enzyme, biomarker and DNA-composition responses.
+    Preserve identity, source assertions, parent semantics and native status.
+  llm_assisted: true
+- timestamp: '2026-12-11T00:00:00Z'
+  curator: codex-gpt-6
+  action: CURATION_INPUT_RETIRED
+  changes: 'Retired application of gold_parent_exclusions.tsv row habitatmech:GOLD.d7f0578b0b;
+    the original row remains preserved with SHA256 a9933d6607de01682a342fe60b5eaa624ddb62f61ef4eed343de4819102ef6b5.
+    Current owner: ENVO:00002261. Expected restored parent: ENVO:00001998. Evidence:
+    https://github.com/CultureBotAI/HabitatMech/pull/2421. The upstream source owner
+    now grounds exactly to forest soil rather than forested area. Soil is a valid
+    broader material, consistent with the independent ontology parent.'
+- timestamp: '2026-12-11T12:04:22Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: 'Upstream PR #2421 grounds source owner habitatmech:GOLD.dfa9d6e21a exactly
+    to ENVO:00002261. Retire duplicate source graph source_forest_soil_root_disruption_responses
+    in favor of existing graph forest_soil_root_litter_fungal_cycling. Both represent
+    the same experiment and measured endpoints, not independent replication. Preserve
+    every surviving graph and evidence statement unchanged and carry forward the original
+    source graph event. Old node IDs map to existing IDs: source_forest_soil_habitat
+    -> forest_soil; source_forest_soil_needle_litter_mass_loss -> litter_decomposition;
+    source_forest_soil_root_connection_disruption -> forest_soil_root_connection_disruption;
+    source_forest_soil_needle_litter_delta15n -> forest_soil_needle_litter_delta15n;
+    source_forest_soil_mor_potential_mn_peroxidase_activity -> forest_soil_mor_potential_mn_peroxidase_activity;
+    source_forest_soil_mor_ergosterol_concentration -> forest_soil_mor_ergosterol_concentration;
+    source_forest_soil_ectomycorrhizal_its2_fraction -> forest_soil_ectomycorrhizal_its2_fraction.
+    Old edge IDs map to existing IDs: source_forest_soil_has_root_disruption_experiment
+    -> forest_soil_has_root_disruption_experiment; source_forest_soil_root_disruption_increases_needle_mass_loss
+    -> forest_soil_root_disruption_increases_needle_mass_loss; source_forest_soil_root_disruption_increases_needle_delta15n
+    -> forest_soil_root_disruption_increases_needle_delta15n; source_forest_soil_root_disruption_decreases_mor_mn_peroxidase
+    -> forest_soil_root_disruption_decreases_mor_mn_peroxidase; source_forest_soil_root_disruption_decreases_mor_ergosterol
+    -> forest_soil_root_disruption_decreases_mor_ergosterol; source_forest_soil_root_disruption_decreases_ecm_read_fraction
+    -> forest_soil_root_disruption_decreases_ecm_read_fraction. Source-specific graph
+    text remains in git history. Source observations remain separate attestations
+    on the canonical owner; the cited experiment does not identify the original GOLD
+    organisms. No protein example or mechanism edge is added or removed from the surviving
+    graph set.'
   llm_assisted: true

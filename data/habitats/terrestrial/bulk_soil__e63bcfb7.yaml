@@ -1,16 +1,18 @@
 identifier: habitatmech:GOLD.e2ed60169c
-label: Bulk soil
+label: tropical forest bulk soil
+definition: A bulk soil from a tropical forest.
+definition_source: HabitatMech
 habitat_category: TERRESTRIAL
-grounding_status: NARROW
-mapping_status: SEEDED
+grounding_status: UNGROUNDED
+mapping_status: REVIEWED
 parent_habitats:
 - ENVO:00005802
+- habitatmech:GOLD.afbd4f90f7
 source_attestations:
 - source: GOLD
   source_id: gold.ecosystem:6016
   source_label: Bulk soil
   source_path: Environmental > Terrestrial > Soil > Tropical forest > Bulk soil
-  mapping_predicate: skos:narrowMatch
   assertion_count: 20
   assertion_unit: ORGANISM
 causal_graphs:
@@ -92,17 +94,37 @@ curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
-  changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: NARROW.'
+  changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: UNGROUNDED.'
 - timestamp: '2026-12-10T00:00:00Z'
   curator: codex-gpt-6
-  action: SOURCE_PARENT_EXCLUDED
-  changes: 'Excluded GOLD source-path parent contribution ENVO:01001803 for habitatmech:GOLD.e2ed60169c
-    (Environmental > Terrestrial > Soil > Tropical forest > Bulk soil). The exact
-    GOLD leaf denotes forest-qualified bulk soil material. The source-path forest
-    area, ecosystem or biome is environmental context, not a strictly broader material
-    class. Exclude only this guarded contribution; preserve the independent bulk-soil
-    parent ENVO:00005802, minted identity, NARROW and SEEDED statuses, verbatim source
-    path and ORGANISM assertion count. See issue #2400.'
+  action: CONFIRM_UNGROUNDED
+  changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
+    Define 20-organism / 484-biosample GOLD tropical forest bulk soil under ENVO:00005802
+    ''bulk soil'' (ADD also retains tropical forest soil). Define as ''tropical forest
+    bulk soil'' under ENVO:00005802 ''bulk soil'' (parent_mode ADD). Path: Environmental
+    > Terrestrial > Soil > Tropical forest > Bulk soil. The study examined tropical
+    forest soil microbiomes (PMID 40370343; DOI:10.1002/ece3.71425). GOLD specifies
+    the bulk compartment. (source concept habitatmech:GOLD.e2ed60169c)'
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: codex-gpt-6
+  action: DEFINED
+  changes: Defined as 'tropical forest bulk soil' under ENVO:00005802 'bulk soil'.
+    Defined 'tropical forest bulk soil' under ENVO:00005802 'bulk soil' (parent_mode
+    ADD) for GOLD path 'Environmental > Terrestrial > Soil > Tropical forest > Bulk
+    soil'; Define 20-organism / 484-biosample GOLD tropical forest bulk soil under
+    ENVO:00005802 'bulk soil' (ADD also retains tropical forest soil). The study examined
+    tropical forest soil microbiomes (PMID 40370343; DOI:10.1002/ece3.71425). GOLD
+    specifies the bulk compartment.
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: antigravity
+  action: SOURCE_SYNONYM_EXCLUDED
+  changes: Omitted automatic retention of displaced source label 'Bulk soil' when
+    defining habitatmech:GOLD.e2ed60169c as 'tropical forest bulk soil'. Verbatim
+    source attestations are preserved. Displaced GOLD leaf label 'Bulk soil' in path
+    'Environmental > Terrestrial > Soil > Tropical forest > Bulk soil' is broader
+    or context-dependent outside its GOLD path and is not an exact synonym of 'tropical
+    forest bulk soil'; suppress automatic exact-synonym retention while preserving
+    verbatim source provenance.
 - timestamp: '2026-12-10T17:16:27Z'
   curator: codex-gpt-6
   action: ADD_CAUSAL_GRAPH
@@ -110,3 +132,11 @@ curation_history:
   changes: Add a scoped whole-profile warming experiment from PMID:32788738, preserving
     the root-exclusion/ingrowth partition estimator, paired field design and uncertainty
     about specific microbial mediators.
+- timestamp: '2026-12-11T00:00:00Z'
+  curator: codex-gpt-6
+  action: CURATION_INPUT_RETIRED
+  changes: 'Retired application of gold_parent_exclusions.tsv row habitatmech:GOLD.e2ed60169c;
+    the original row remains preserved with SHA256 c63e710f73941272c1952af411ce6fa122f252c5c96b143a96bd8568d1e16a2a.
+    Current owner: habitatmech:GOLD.e2ed60169c. Expected restored parent: habitatmech:GOLD.afbd4f90f7.
+    Evidence: https://github.com/CultureBotAI/HabitatMech/pull/2421. Tropical forest
+    bulk soil is both bulk soil and tropical forest soil material.'

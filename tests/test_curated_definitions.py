@@ -8,6 +8,7 @@ from habitatmech.curate.definitions import (
     DefinitionError,
     load_curated_definitions,
 )
+from habitatmech.curate.input_retirements import load_input_retirements
 
 
 def test_authored_definitions_are_applied_to_generated_concepts(repo_root):
@@ -17,8 +18,27 @@ def test_authored_definitions_are_applied_to_generated_concepts(repo_root):
     concepts = {concept.identifier: concept for concept in corpus.concepts}
     authored = load_curated_definitions(repo_root / "curation" / "term_requests.tsv")
     assert authored
+    retired = {
+        item.identifier: item
+        for item in load_input_retirements(repo_root / "curation" / "input_retirements.tsv").entries
+        if item.input_table == "term_requests.tsv"
+    }
+    assert retired.keys() <= authored.keys()  # Historical definitions stay inspectable.
 
     for identifier, definition in authored.items():
+        if identifier in retired:
+            retirement = retired[identifier]
+            assert identifier not in concepts  # Do not recreate a duplicate native owner.
+            successor = concepts[retirement.replacement_identifier]
+            assert successor.grounding_status == "EXACT"
+            doc = build_document(successor)
+            assert any(
+                event["action"] == "CURATION_INPUT_RETIRED"
+                and retirement.row_sha256 in event["changes"]
+                and "term_requests.tsv" in event["changes"]
+                for event in doc["curation_history"]
+            )
+            continue
         concept = concepts[identifier]
         assert concept.label == definition.label
         assert concept.definition == definition.definition

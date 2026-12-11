@@ -6,15 +6,21 @@ definition: An environmental material which is 1) composed primarily of soil or 
 definition_source: ENVO
 habitat_category: TERRESTRIAL
 grounding_status: EXACT
-mapping_status: SEEDED
+mapping_status: REVIEWED
 synonyms:
 - synonym_text: permafrosts
   synonym_type: RELATED_SYNONYM
   source: PREGO
 parent_habitats:
-- ENVO:00001998
 - ENVO:00010483
 source_attestations:
+- source: GOLD
+  source_id: gold.ecosystem:4206
+  source_label: Permafrost
+  source_path: Environmental > Terrestrial > Soil > Unclassified > Permafrost
+  mapping_predicate: skos:exactMatch
+  assertion_count: 67
+  assertion_unit: ORGANISM
 - source: GOLD
   source_id: gold.ecosystem:8236
   source_label: Permafrost
@@ -626,6 +632,34 @@ curation_history:
     on permafrost_mcrA_methanogenesis while preserving all existing node and edge
     IDs.
   llm_assisted: true
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: codex-gpt-6
+  action: GROUND
+  changes: 'Grounded to ENVO:00000134 ''permafrost'' (EXACT). Review #2434. The GOLD
+    hierarchy and leaf support permafrost. In the normalized Soil > Permafrost group,
+    99% of 198 complete MIxS triads report permafrost as medium. Normalization removes
+    interior Unclassified levels, so the aggregate cannot apportion measurements to
+    individual GOLD nodes. Path: Environmental > Terrestrial > Soil > Unclassified
+    > Permafrost (source concept habitatmech:GOLD.6821e96263)'
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: antigravity
+  action: REVIEW
+  changes: Reviewed and endorsed the seeder's own resolution. ITEM review of Madin
+    self-grounded ENVO:00000134 'permafrost' co-attestor. (source concept habitatmech:MADIN.fdfe8610cb)
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: codex-gpt-6
+  action: SOURCE_PARENT_EXCLUDED
+  changes: 'Excluded GOLD source-path parent contribution ENVO:00001998 for habitatmech:GOLD.6821e96263
+    (Environmental > Terrestrial > Soil > Unclassified > Permafrost). Review #2433.
+    ENVO:00000134 permafrost includes frozen rock and soil. The interior-Unclassified
+    source contributes a second contextual soil edge to the same record.'
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: codex-gpt-6
+  action: SOURCE_PARENT_EXCLUDED
+  changes: 'Excluded GOLD source-path parent contribution ENVO:00001998 for habitatmech:GOLD.ee8e52b0b5
+    (Environmental > Terrestrial > Soil > Permafrost). Review #2433. ENVO:00000134
+    permafrost includes frozen rock and soil. This path supplies soil as context for
+    the source node, not as a superclass of all permafrost.'
 - timestamp: '2026-12-10T12:16:24Z'
   curator: codex-gpt-6
   action: REVISE_CAUSAL_GRAPH
@@ -643,6 +677,13 @@ curation_history:
     permafrost_mcrA_methanogenesis. The Li, Tang, Song and Hultman source observations
     are not asserted false; unsupported mediation and scope transfers are removed.'
   llm_assisted: true
+- timestamp: '2026-12-10T12:16:24Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Added a source-scoped Barrow permafrost incubation example from DOI:10.1111/gcb.12762.
+    Preserve minted identity, source paths, assertion units and SEEDED status; no
+    original GOLD source membership is inferred.
+  llm_assisted: true
 - timestamp: '2026-12-10T12:25:52Z'
   curator: codex-gpt-6
   action: REVISE_CAUSAL_GRAPH
@@ -652,4 +693,23 @@ curation_history:
     loci and evidence in the native protein_examples surface. The strain label and
     description remain explicit. No scientific edge, protein example, ontology gate,
     schema or prefix policy changed.
+  llm_assisted: true
+- timestamp: '2026-12-11T12:04:23Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: 'Upstream PR #2421 grounds source owner habitatmech:GOLD.6821e96263 exactly
+    to ENVO:00000134. Retire duplicate source graph unclassified_soil_permafrost_barrow_anoxic_temperature_response
+    in favor of existing graph permafrost_anoxic_temperature_carbon_dioxide_response.
+    Both represent the same experiment and measured endpoints, not independent replication.
+    Preserve every surviving graph and evidence statement unchanged and carry forward
+    the original source graph event. Old node IDs map to existing IDs: unclassified_soil_permafrost
+    -> permafrost; barrow_permafrost_8_versus_minus2c -> barrow_permafrost_8_versus_minus2c;
+    barrow_permafrost_cumulative_carbon_dioxide -> barrow_permafrost_cumulative_carbon_dioxide.
+    Old edge IDs map to existing IDs: unclassified_soil_permafrost_permafrost_has_barrow_anoxic_temperature_example
+    -> permafrost_has_barrow_anoxic_temperature_example; unclassified_soil_permafrost_warmer_barrow_incubation_increases_permafrost_carbon_dioxide
+    -> warmer_barrow_incubation_increases_permafrost_carbon_dioxide. Source-specific
+    graph text remains in git history. Source observations remain separate attestations
+    on the canonical owner; the cited experiment does not identify the original GOLD
+    organisms. No protein example or mechanism edge is added or removed from the surviving
+    graph set.'
   llm_assisted: true

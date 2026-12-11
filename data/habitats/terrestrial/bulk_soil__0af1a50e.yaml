@@ -1,16 +1,18 @@
 identifier: habitatmech:GOLD.452b64e218
-label: Bulk soil
+label: temperate forest bulk soil
+definition: A bulk soil from a temperate forest.
+definition_source: HabitatMech
 habitat_category: TERRESTRIAL
-grounding_status: NARROW
-mapping_status: SEEDED
+grounding_status: UNGROUNDED
+mapping_status: REVIEWED
 parent_habitats:
 - ENVO:00005802
+- habitatmech:GOLD.fa541933af
 source_attestations:
 - source: GOLD
   source_id: gold.ecosystem:6005
   source_label: Bulk soil
   source_path: Environmental > Terrestrial > Soil > Temperate forest > Bulk soil
-  mapping_predicate: skos:narrowMatch
   assertion_count: 127
   assertion_unit: ORGANISM
 causal_graphs:
@@ -86,17 +88,37 @@ curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
-  changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: NARROW.'
+  changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: UNGROUNDED.'
 - timestamp: '2026-12-10T00:00:00Z'
   curator: codex-gpt-6
-  action: SOURCE_PARENT_EXCLUDED
-  changes: 'Excluded GOLD source-path parent contribution ENVO:01001805 for habitatmech:GOLD.452b64e218
-    (Environmental > Terrestrial > Soil > Temperate forest > Bulk soil). The exact
-    GOLD leaf denotes forest-qualified bulk soil material. The source-path forest
-    area, ecosystem or biome is environmental context, not a strictly broader material
-    class. Exclude only this guarded contribution; preserve the independent bulk-soil
-    parent ENVO:00005802, minted identity, NARROW and SEEDED statuses, verbatim source
-    path and ORGANISM assertion count. See issue #2400.'
+  action: CONFIRM_UNGROUNDED
+  changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
+    Define 127-organism / 2,572-biosample GOLD temperate forest bulk soil under ENVO:00005802
+    ''bulk soil'' (ADD also retains temperate forest soil). Define as ''temperate
+    forest bulk soil'' under ENVO:00005802 ''bulk soil'' (parent_mode ADD). Path:
+    Environmental > Terrestrial > Soil > Temperate forest > Bulk soil. The authors
+    compared bulk and rhizosphere soils in five temperate forests (PMID 41754358;
+    DOI:10.3390/plants15040652). (source concept habitatmech:GOLD.452b64e218)'
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: codex-gpt-6
+  action: DEFINED
+  changes: Defined as 'temperate forest bulk soil' under ENVO:00005802 'bulk soil'.
+    Defined 'temperate forest bulk soil' under ENVO:00005802 'bulk soil' (parent_mode
+    ADD) for GOLD path 'Environmental > Terrestrial > Soil > Temperate forest > Bulk
+    soil'; Define 127-organism / 2,572-biosample GOLD temperate forest bulk soil under
+    ENVO:00005802 'bulk soil' (ADD also retains temperate forest soil). The authors
+    compared bulk and rhizosphere soils in five temperate forests (PMID 41754358;
+    DOI:10.3390/plants15040652).
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: antigravity
+  action: SOURCE_SYNONYM_EXCLUDED
+  changes: Omitted automatic retention of displaced source label 'Bulk soil' when
+    defining habitatmech:GOLD.452b64e218 as 'temperate forest bulk soil'. Verbatim
+    source attestations are preserved. Displaced GOLD leaf label 'Bulk soil' in path
+    'Environmental > Terrestrial > Soil > Temperate forest > Bulk soil' is broader
+    or context-dependent outside its GOLD path and is not an exact synonym of 'temperate
+    forest bulk soil'; suppress automatic exact-synonym retention while preserving
+    verbatim source provenance.
 - timestamp: '2026-12-10T16:58:27Z'
   curator: codex-gpt-6
   action: ADD_CAUSAL_GRAPH
@@ -114,3 +136,11 @@ curation_history:
     and separate root-adjacent and bulk soil, but do not identify a mineral horizon.
     All graph, node and edge IDs, treatment contrasts and source attestations are
     preserved.
+- timestamp: '2026-12-11T00:00:00Z'
+  curator: codex-gpt-6
+  action: CURATION_INPUT_RETIRED
+  changes: 'Retired application of gold_parent_exclusions.tsv row habitatmech:GOLD.452b64e218;
+    the original row remains preserved with SHA256 b771c0b3cb982d0a898afec6265c2210c091daa85a836ffbafdf1f06b96f8657.
+    Current owner: habitatmech:GOLD.452b64e218. Expected restored parent: habitatmech:GOLD.fa541933af.
+    Evidence: https://github.com/CultureBotAI/HabitatMech/pull/2421. Temperate forest
+    bulk soil is both bulk soil and temperate forest soil material.'

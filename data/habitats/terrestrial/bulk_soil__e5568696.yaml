@@ -1,16 +1,22 @@
 identifier: habitatmech:GOLD.041f853bab
-label: Bulk soil
+label: agricultural bulk soil
+definition: A bulk soil from land used for agriculture.
+definition_source: HabitatMech
 habitat_category: TERRESTRIAL
-grounding_status: NARROW
-mapping_status: SEEDED
+grounding_status: UNGROUNDED
+mapping_status: REVIEWED
+synonyms:
+- synonym_text: agricultural land bulk soil
+  synonym_type: EXACT_SYNONYM
+  source: HabitatMech curation
 parent_habitats:
+- ENVO:00002259
 - ENVO:00005802
 source_attestations:
 - source: GOLD
   source_id: gold.ecosystem:5861
   source_label: Bulk soil
   source_path: Environmental > Terrestrial > Soil > Agricultural land > Bulk soil
-  mapping_predicate: skos:narrowMatch
   assertion_count: 96
   assertion_unit: ORGANISM
 causal_graphs:
@@ -106,17 +112,36 @@ curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
-  changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: NARROW.'
+  changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: UNGROUNDED.'
 - timestamp: '2026-12-10T00:00:00Z'
   curator: codex-gpt-6
-  action: SOURCE_PARENT_EXCLUDED
-  changes: Excluded GOLD source-path parent contribution ENVO:00000077 for habitatmech:GOLD.041f853bab
-    (Environmental > Terrestrial > Soil > Agricultural land > Bulk soil). Scientific
-    audit https://github.com/CultureBotAI/HabitatMech/issues/2408 confirms this exact
-    GOLD agricultural-ecosystem contribution denotes landscape context rather than
-    a strictly broader material class. Exclude only this guarded contribution; preserve
-    the independent ENVO:00005802 bulk-soil parent, minted NARROW/SEEDED identity
-    and 96 ORGANISM assertions.
+  action: CONFIRM_UNGROUNDED
+  changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
+    Define 96-organism / 4,306-biosample GOLD agricultural bulk soil under ENVO:00005802
+    ''bulk soil'' (ADD also retains ENVO:00002259 ''agricultural soil''). Define as
+    ''agricultural bulk soil'' under ENVO:00005802 ''bulk soil'' (parent_mode ADD).
+    Path: Environmental > Terrestrial > Soil > Agricultural land > Bulk soil. The
+    authors compared bulk soils under different agricultural management systems (PMID
+    30058369; DOI:10.1139/cjm-2018-0134). (source concept habitatmech:GOLD.041f853bab)'
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: codex-gpt-6
+  action: DEFINED
+  changes: Defined as 'agricultural bulk soil' under ENVO:00005802 'bulk soil'. Defined
+    'agricultural bulk soil' under ENVO:00005802 'bulk soil' (parent_mode ADD) for
+    GOLD path 'Environmental > Terrestrial > Soil > Agricultural land > Bulk soil';
+    Define 96-organism / 4,306-biosample GOLD agricultural bulk soil under ENVO:00005802
+    'bulk soil' (ADD also retains ENVO:00002259 'agricultural soil'). The authors
+    compared bulk soils under different agricultural management systems (PMID 30058369;
+    DOI:10.1139/cjm-2018-0134).
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: antigravity
+  action: SOURCE_SYNONYM_EXCLUDED
+  changes: Omitted automatic retention of displaced source label 'Bulk soil' when
+    defining habitatmech:GOLD.041f853bab as 'agricultural bulk soil'. Verbatim source
+    attestations are preserved. Displaced GOLD leaf label 'Bulk soil' in path 'Environmental
+    > Terrestrial > Soil > Agricultural land > Bulk soil' is broader or context-dependent
+    outside its GOLD path and is not an exact synonym of 'agricultural bulk soil';
+    suppress automatic exact-synonym retention while preserving verbatim source provenance.
 - timestamp: '2026-12-10T19:51:23Z'
   curator: codex-gpt-6
   action: ADD_CAUSAL_GRAPH
@@ -125,3 +150,12 @@ curation_history:
     and relative nirK DNA-marker responses. Preserve four independent plots per treatment,
     shared P/K inputs, operational bulk-soil sampling and DNA-assay scope; do not
     infer pH mediation, enzyme activity or denitrification flux.
+- timestamp: '2026-12-11T00:00:00Z'
+  curator: codex-gpt-6
+  action: CURATION_INPUT_RETIRED
+  changes: 'Retired application of gold_parent_exclusions.tsv row habitatmech:GOLD.041f853bab;
+    the original row remains preserved with SHA256 b4ed8afa9bfb69ac26d19e16fe96b320a9660ec7e741d196bcb87cc94d03f928.
+    Current owner: habitatmech:GOLD.041f853bab. Expected restored parent: ENVO:00002259.
+    Evidence: https://github.com/CultureBotAI/HabitatMech/pull/2421. Agricultural
+    bulk soil is both bulk soil and agricultural soil material; the former agricultural-ecosystem
+    setting parent no longer applies.'

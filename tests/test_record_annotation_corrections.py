@@ -148,6 +148,32 @@ def test_gold_full_path_identity_can_keep_bare_label_related(tmp_path):
     assert store.concepts == before
 
 
+def test_gold_leaf_scope_on_grounded_and_merged_records():
+    docs = {c.identifier: c for c in seed.build_corpus().concepts}
+    forest = seed.build_document(docs["ENVO:00002261"])
+    boreal = seed.build_document(docs["habitatmech:GOLD.a653b66a73"])
+    for doc, leaf in ((forest, "Forest"), (boreal, "Boreal forest")):
+        assert [s for s in doc["synonyms"] if s["synonym_text"] == leaf] == [
+            {"synonym_text": leaf, "synonym_type": "RELATED_SYNONYM", "source": "GOLD"}
+        ]
+        assert doc["mapping_status"] == "REVIEWED"
+        assert any(e["action"] == "ANNOTATION_CORRECTED" and leaf in e["changes"]
+                   for e in doc["curation_history"])
+    assert any(a.get("source_path") == "Environmental > Terrestrial > Soil > Forest"
+               and a.get("mapping_predicate") == "skos:exactMatch" for a in forest["source_attestations"])
+    boreal_labels = {a["source_label"] for a in boreal["source_attestations"]}
+    assert boreal_labels == {"Boreal forest", "Boreal forest/Taiga"}
+    assert {"synonym_text": "taiga soil", "synonym_type": "EXACT_SYNONYM",
+            "source": "HabitatMech curation"} in boreal["synonyms"]
+    arable = seed.build_document(docs["ENVO:01001177"])
+    assert [s for s in arable["synonyms"] if s["synonym_text"] == "Agricultural land"] == [
+        {"synonym_text": "Agricultural land", "synonym_type": "BROAD_SYNONYM", "source": "GOLD"}
+    ]
+    ecosystem = seed.build_document(docs["ENVO:00000077"])
+    assert {"synonym_text": "agricultural land", "synonym_type": "EXACT_SYNONYM",
+            "source": "ENVO"} in ecosystem["synonyms"]
+
+
 @pytest.mark.parametrize("change", [
     "missing-record", "synonym-source", "synonym-scope", "conflicting-scope",
     "missing-taxon", "taxon-source", "taxon-label",
