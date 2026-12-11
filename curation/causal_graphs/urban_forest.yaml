@@ -1,0 +1,112 @@
+identifier: habitatmech:GOLD.47755865da
+causal_graphs:
+- graph_id: urban_raciti2008_nitrogen_label
+  title: Added nitrogen reaches the measured microbial-biomass pool in urban forest soil
+  description: A field isotope-tracer study in four forest plots in Baltimore metropolitan parks.
+    Label recovery identifies an input contribution to an operational microbial-biomass pool;
+    it does not isolate the chemical route of uptake or a response to urbanization.
+  nodes:
+  - node_id: urban_raciti2008_soil
+    label: urban forest soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.47755865da
+    description: Surface mineral soil at 0–10 cm in mixed hardwood forest plots at Gwynns Falls/Leakin
+      Park and Oregon Ridge Park in the Baltimore metropolitan area.
+  - node_id: urban_raciti2008_pulse
+    label: Field pulse of 15N-labeled nitrate
+    node_type: EXPERIMENTAL_FACTOR
+    description: In July 2004, 99% 15N nitrate as KNO3 was applied at 0.3 kg N per hectare in
+      0.5 cm simulated rainfall to one 3 by 3 m subplot in each of four forest plots. Natural-abundance
+      soil was sampled before labeling; subsequent samples were collected after 1, 5, 10, 70
+      and 365 days. Two cores per subplot were composited at each sampling time.
+  - node_id: urban_raciti2008_biomass_label
+    label: 15N recovered in measured soil microbial-biomass nitrogen
+    node_type: CHEMICAL
+    description: Isotopic recovery in the chloroform direct-extraction microbial-biomass nitrogen
+      pool, measured after digestion and isotope-ratio mass spectrometry. This operational endpoint
+      does not identify individual taxa or demonstrate increased microbial biomass.
+  edges:
+  - edge_id: urban_raciti2008_context
+    subject: urban_raciti2008_soil
+    predicate: has_experimental_assay
+    object: urban_raciti2008_pulse
+    evidence:
+    - reference: DOI:10.1890/07-1062.1
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: 'Methods, printed pages 1616–1617: four forest plots in two metropolitan parks;
+        pre-label baselines and repeated composite soil samples. Habitat-to-tracer context only.
+        Lawn plots are a separate vegetation comparison, not a randomized forest conversion.'
+  - edge_id: urban_raciti2008_label_recovery
+    subject: urban_raciti2008_pulse
+    predicate: labels
+    object: urban_raciti2008_biomass_label
+    evidence:
+    - reference: DOI:10.1890/07-1062.1
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Results and original Figure 2d, printed page 1620, show forest microbial-biomass
+        recovery of added 15N over the sampling series. The dashed forest series has four plot
+        replicates; repeated samples and composited cores are not additional independent plots.
+        Nitrogen transformations before incorporation remain unresolved, so direct nitrate uptake,
+        a particular enzyme and an increase in biomass or process rate are not asserted.
+- graph_id: urban_rompato2025_amendment_respiration
+  title: Cork and compost amendment increases assayed basal respiration in an urban tree stand
+  description: A randomized block field experiment in an urban holm-oak stand in Florence, followed
+    by a July laboratory soil-respiration assay. The selected contrast is the combined amendment
+    versus unamended soil under the same tillage and compaction protocol.
+  nodes:
+  - node_id: urban_rompato2025_soil
+    label: urban forest soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.47755865da
+    description: Soil beneath an experimental Quercus ilex stand at the University of Florence.
+      The study describes an urban soil and a Eutric Cambisol; this graph concerns the sampled
+      tree-stand setting, not all soils within cities.
+  - node_id: urban_rompato2025_mixture
+    label: 5% cork plus 10% compost amendment before soil compaction
+    node_type: EXPERIMENTAL_FACTOR
+    description: The CRK + CMP arm received 5% w/w chipped cork and 10% w/w municipal organic/green-waste
+      compost. Both this arm and the unamended C comparator were tilled to 10 cm and compacted
+      three times with a vibrating plate in April and May. The reported randomized block design
+      included five treatments with three selected trees per treatment at one stand.
+  - node_id: urban_rompato2025_respiration
+    label: Basal CO2 production in a 72-hour soil incubation
+    node_type: COMMUNITY_PROCESS
+    description: July samples taken about 70 cm from the tree trunk were assayed as 20 g fresh
+      soil at field moisture, incubated for 72 hours at 25 degrees Celsius in darkness. CO2
+      was trapped in NaOH and quantified by titration. This is a laboratory basal-respiration
+      endpoint after a field treatment, not a field ecosystem gas flux or a taxon-specific rate.
+  edges:
+  - edge_id: urban_rompato2025_context
+    subject: urban_rompato2025_soil
+    predicate: has_experimental_assay
+    object: urban_rompato2025_mixture
+    evidence:
+    - reference: DOI:10.3390/urbansci9010005
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: 'Methods 2.1–2.2: urban holm-oak stand, five treatment arms and three trees per
+        arm. The selected C and CRK + CMP arms share tillage and compaction. The untreated B
+        arm also differs in tillage, so a B-versus-C pure compaction effect is not assigned.'
+  - edge_id: urban_rompato2025_respiration_response
+    subject: urban_rompato2025_mixture
+    predicate: increases
+    object: urban_rompato2025_respiration
+    evidence:
+    - reference: DOI:10.3390/urbansci9010005
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: 'Results 3.2 and original Table 1: basal respiration is 6.04 versus 2.44 mg C-CO2
+        per kg soil per day for CRK + CMP versus C, with different Fisher LSD letters at p below
+        0.05. Methods report three trees per treatment and one-way ANOVA despite the block-design
+        description; no raw-data reanalysis is claimed. This whole-mixture response does not
+        isolate nutrient supply, inoculum, porosity or synergy between ingredients.'
+curation_history:
+- timestamp: '2026-12-11T00:34:46Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  llm_assisted: true
+  changes: Add four scoped edges for field nitrogen-label recovery and the basal-respiration
+    response to a cork-and-compost treatment. Preserve the operational assays and experimental
+    units; leave chemical uptake routes, amendment mediation and urbanization effects unresolved.
