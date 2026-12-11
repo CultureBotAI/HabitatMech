@@ -114,6 +114,18 @@ def test_allow_loss_reports_but_does_not_fail(repo):
     assert "habitatmech:B" in done.stderr, done.stderr
 
 
+def test_retirement_dispositions_are_also_protected(repo):
+    cwd, _ = repo
+    path = cwd / "curation" / "input_retirements.tsv"
+    path.write_text("retirement_id\nreviewed-parent-retirement\n", encoding="utf-8")
+    subprocess.run(["git", "add", str(path)], cwd=cwd, check=True)
+    subprocess.run(["git", "commit", "-qm", "retain retirement evidence"], cwd=cwd, check=True)
+    path.write_text("retirement_id\n", encoding="utf-8")
+    done = run(cwd, "--base", "HEAD")
+    assert done.returncode == 1
+    assert "reviewed-parent-retirement" in done.stderr
+
+
 @pytest.mark.parametrize("table", [
     "gold_parent_exclusions.tsv", "definition_source_label_exclusions.tsv",
 ])

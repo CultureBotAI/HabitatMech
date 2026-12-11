@@ -53,7 +53,7 @@ tasks:
   summary: Retain superseded curation input rows as hash-verified inactive provenance while validating their current replacement or restored parent contribution.
   status: open
   issue_url: https://github.com/CultureBotAI/HabitatMech/issues/2460
-  disposition: Required for reconciling causal-graph curation with soil changes in PR 2421. Preserve active-row validation and the curation floor; do not choose a scientific resolution merely to keep an obsolete row active. Implementation and per-row scientific dispositions are pending.
+  disposition: Retirement loading, exact-row hash checks, final-resolution validation, provenance events, export filtering and floor protection are implemented with an empty registry. Scientific application and complete post-integration quality gates remain pending; no actual input retirement is committed yet.
 ```
 <!-- mech-infra-tasks:end -->
 
@@ -66,10 +66,11 @@ tasks:
 - **Priority:** high; prerequisite for a scientifically correct integration of PR #2421.
 - **Observed evidence:** The full quality check at `d14b0d2af73c50e6e360023132c4942c75685bda` passed 1,283 tests with 27 skips, then failed the curation-floor check after `origin/main` advanced to `b90814a97`. A private row union stopped on a stale parent guard for `habitatmech:GOLD.452b64e218`; a read-only GOLD-route diagnostic identified 24 changed guard targets. This does not establish that every guard should retire.
 - **Concrete cases:** The forest-bulk-soil exclusion for `habitatmech:GOLD.bcf29a5536` previously rejected a forested-area context; the new parent resolves to forest soil and needs a fresh strictly-broader assessment. The desert source `habitatmech:GOLD.5470920883` has an exact desert-sand grounding on this branch but a native definition and label exclusion upstream; retaining the exact grounding requires explicit retirement of those conflicting authored rows.
-- **Current limitation:** Active stale guards and inactive-owner definitions correctly fail native validation. Deleting the original rows also fails the curation floor. No inactive-row representation was found in an ignored- and hidden-file-inclusive search of the maintained loaders, scripts, tests, curation inputs and documentation.
+- **Initial limitation:** Active stale guards and inactive-owner definitions correctly failed native validation. Deleting the original rows also failed the curation floor. No inactive-row representation was found in an ignored- and hidden-file-inclusive search of the maintained loaders, scripts, tests, curation inputs and documentation before this implementation.
 - **Bounded outcome:** Preserve the original authoritative row and verify its hash, curator, date, evidence, reason, and current replacement/resolution through an explicit retirement input. Reject stale, duplicate, unmatched or unrelated retirements. Keep active validation strict and record the actual operation in append-only history. Private projection must receive explicit inputs rather than hidden global state.
 - **Acceptance:** Accidental row loss still fails; original row or replacement changes invalidate the retirement; definitions and associated label exclusions retire consistently; restoring a reviewed GOLD parent preserves independent parents; scientific resolutions, graph IDs and evidence survive reconciliation; corpus, site and full quality gates pass afterward.
-- **Status:** Open. The intake issue and reproducible diagnostics exist; no retirement or scientific integration has been applied.
+- **Implementation:** `curation/input_retirements.tsv` is header-only. The new loader preserves native structural validation and checks row hashes, exact reviewed canonical successors, paired label exclusions and restored parents after cycle removal. `build_corpus` accepts an explicit retirement path; native events, term export, research worklists and the curation floor support the operation. Twenty-six focused tests pass, and the empty registry reproduces all 3,209 maintained records byte-for-byte. Session provenance is in `history/infrastructure/curation_input_retirements/`.
+- **Status:** Open. Scientific application, actual retirement histories, site regeneration and the complete post-integration quality gates remain pending. Private reconciliation projections are evidence for the next step, not applied corpus changes.
 
 ### `habitatmech-infra-0001` — Typed `protein_examples` representation on `CausalNode`
 

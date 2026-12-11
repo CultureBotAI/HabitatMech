@@ -314,10 +314,13 @@ def undefined_novel_terms() -> list[tuple]:
     """
     from habitatmech.assertion_counts import assertion_totals, sort_worklist
     from habitatmech.curate.definitions import load_curated_definitions
+    from habitatmech.curate.input_retirements import load_input_retirements
 
-    authored = set(
-        load_curated_definitions(REPO_ROOT / "curation" / "term_requests.tsv")
-    )
+    definitions_path = REPO_ROOT / "curation" / "term_requests.tsv"
+    retirements = load_input_retirements(REPO_ROOT / "curation" / "input_retirements.tsv")
+    authored = set(retirements.filter_loaded(
+        "term_requests.tsv", definitions_path, load_curated_definitions(definitions_path),
+    ))
     excluded_path = REPO_ROOT / "curation" / "term_requests_excluded.tsv"
     excluded: set[str] = set()
     if excluded_path.exists():

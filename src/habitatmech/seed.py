@@ -106,6 +106,10 @@ from habitatmech.curate.gold_parent_exclusions import (  # noqa: E402
     GoldParentExclusionError,
     load_gold_parent_exclusions,
 )
+from habitatmech.curate.input_retirements import (  # noqa: E402
+    InputRetirement,
+    load_input_retirements,
+)
 from habitatmech.curate.record_annotation_corrections import (  # noqa: E402
     RecordAnnotationCorrection,
     apply_record_annotation_corrections,
@@ -123,6 +127,7 @@ DECISIONS_PATH = REPO_ROOT / "curation" / "decisions.tsv"
 CURATED_DEFINITIONS_PATH = REPO_ROOT / "curation" / "term_requests.tsv"
 EXTERNAL_XREFS_PATH = REPO_ROOT / "curation" / "external_xrefs.tsv"
 GOLD_PARENT_EXCLUSIONS_PATH = REPO_ROOT / "curation" / "gold_parent_exclusions.tsv"
+INPUT_RETIREMENTS_PATH = REPO_ROOT / "curation" / "input_retirements.tsv"
 RECORD_ANNOTATION_CORRECTIONS_PATH = REPO_ROOT / "curation" / "record_annotation_corrections.tsv"
 DEFINITION_SOURCE_LABEL_EXCLUSIONS_PATH = (
     REPO_ROOT / "curation" / "definition_source_label_exclusions.tsv"
@@ -376,6 +381,7 @@ class Concept:
     decisions_applied: list[Decision] = field(default_factory=list)
     definitions_applied: list[CuratedDefinition] = field(default_factory=list)
     gold_parent_exclusions_applied: list[GoldParentExclusion] = field(default_factory=list)
+    input_retirements_applied: list[InputRetirement] = field(default_factory=list)
     annotation_corrections_applied: list[RecordAnnotationCorrection] = field(default_factory=list)
     gold_broader_synonyms: set[tuple[str, str]] = field(default_factory=set)
     close_source_synonyms: set[tuple[str, str]] = field(default_factory=set)
@@ -1609,6 +1615,22 @@ def build_document(concept: Concept) -> dict[str, Any]:
             ),
             timestamp=f"{correction.date}T00:00:00Z",
         )
+    for retirement in sorted(
+        concept.input_retirements_applied, key=lambda item: (item.date, item.retirement_id)
+    ):
+        record_curation_event(
+            doc,
+            curator=retirement.curator,
+            action="CURATION_INPUT_RETIRED",
+            changes=(
+                f"Retired application of {retirement.input_table} row {retirement.identifier}; "
+                f"the original row remains preserved with SHA256 {retirement.row_sha256}. "
+                f"Current owner: {retirement.replacement_identifier}. "
+                f"Expected restored parent: {retirement.expected_parent_id or 'not applicable'}. "
+                f"Evidence: {retirement.evidence}. {retirement.notes}"
+            ),
+            timestamp=f"{retirement.date}T00:00:00Z",
+        )
     for text, ancestor in sorted(concept.gold_broader_synonyms):
         record_curation_event(
             doc,
@@ -2011,6 +2033,7 @@ class Corpus:
 
 def build_corpus(
     causal_graphs_root: Path = CURATED_CAUSAL_GRAPHS_DIR,
+    *, input_retirements_path: Path | None = None,
 ) -> Corpus:
     """Read data/raw/ and harmonize it into the full concept set."""
     ontology = OntologyIndex(read_tsv("ontology_terms.tsv"), read_tsv("ontology_subclass_edges.tsv"))
@@ -2057,8 +2080,14 @@ def build_corpus(
     _SAME_AS_TARGETS.update(resolve_same_as(decisions))
     stats["curation_same_as_merges"] = len(_SAME_AS_TARGETS)
 
-    parent_exclusions = load_gold_parent_exclusions(GOLD_PARENT_EXCLUSIONS_PATH)
-    ingest_gold(store, gold_rows, mapping, routes, decisions, stats, parent_exclusions)
+    retirements = load_input_retirements(
+        INPUT_RETIREMENTS_PATH if input_retirements_path is None else input_retirements_path
+    )
+    parent_exclusions = retirements.filter_loaded(
+        "gold_parent_exclusions.tsv", GOLD_PARENT_EXCLUSIONS_PATH,
+        load_gold_parent_exclusions(GOLD_PARENT_EXCLUSIONS_PATH),
+    )
+    gold_paths = ingest_gold(store, gold_rows, mapping, routes, decisions, stats, parent_exclusions)
     stats["curation_gold_parent_exclusions_loaded"] = len(parent_exclusions)
     ingest_bacdive(store, bacdive_rows, mapping, routes, decisions,
                    taxa_rows=read_tsv("bacdive_source_taxa.tsv"), stats=stats)
@@ -2066,9 +2095,13 @@ def build_corpus(
     ingest_madin(store, madin_rows, madin_taxa, routes, decisions, stats=stats)
     ingest_parameters(store, parameter_rows, stats, decisions)
 
-    definitions = load_curated_definitions(CURATED_DEFINITIONS_PATH)
-    source_label_exclusions = load_definition_source_label_exclusions(
-        DEFINITION_SOURCE_LABEL_EXCLUSIONS_PATH
+    definitions = retirements.filter_loaded(
+        "term_requests.tsv", CURATED_DEFINITIONS_PATH,
+        load_curated_definitions(CURATED_DEFINITIONS_PATH),
+    )
+    source_label_exclusions = retirements.filter_loaded(
+        "definition_source_label_exclusions.tsv", DEFINITION_SOURCE_LABEL_EXCLUSIONS_PATH,
+        load_definition_source_label_exclusions(DEFINITION_SOURCE_LABEL_EXCLUSIONS_PATH),
     )
     apply_curated_definitions(store, definitions, source_label_exclusions)
     stats["curated_definitions_loaded"] = len(definitions)
@@ -2114,6 +2147,23 @@ def build_corpus(
             concept.category = infer_category(concept.identifier, ontology)
 
     stats["parent_edges_dropped_to_break_cycles"] = break_parent_cycles(concepts, ontology)
+
+    # Check the final parent graph, including any removals made to break cycles.
+    retirements.validate_resolutions(
+        gold_sources={mint("GOLD", row["canonical_path"]): row for row in gold_rows},
+        gold_parent_paths={
+            mint("GOLD", row["canonical_path"]): " > ".join(
+                [row[level] for level in GOLD_LEVELS if row[level]][:-1]
+            ) for row in gold_rows
+        },
+        path_to_identifier=gold_paths,
+        concepts=store.concepts,
+        ontology_labels={term_id: term["label"] for term_id, term in ontology.terms.items()},
+        decisions=decisions,
+    )
+    for retirement in retirements.entries:
+        store.concepts[retirement.replacement_identifier].input_retirements_applied.append(retirement)
+    stats["curation_input_retirements_loaded"] = len(retirements.entries)
 
     counts = {"GOLD": len(gold_rows), "BacDive": len(bacdive_rows), "PREGO": len(prego_rows)}
     return Corpus(

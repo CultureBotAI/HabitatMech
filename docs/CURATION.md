@@ -258,6 +258,45 @@ They do not assert a replacement relation or settle an unresolved definition.
 Run `just seed`, inspect `just seed-canary <IDENTIFIER> --force`, add session
 history targeting this table, then regenerate and run the normal QC gates.
 
+### Retiring superseded GOLD curation inputs
+
+`curation/input_retirements.tsv` records reviewed cases where an original input
+must remain inspectable but must no longer apply. It currently supports GOLD
+rows in `gold_parent_exclusions.tsv`, `term_requests.tsv`, and
+`definition_source_label_exclusions.tsv`. Keep the original row in its table;
+retirement does not relax its structural or uniqueness checks. The curation
+floor protects both the original identifiers and the retirement IDs.
+
+Each retirement pins the input table, source identifier, exact parsed-row
+SHA256, current replacement identifier, curator, date, evidence URL and reason.
+Compute the hash with `habitatmech.curate.input_retirements.row_sha256` on the
+original `csv.DictReader` row. Column ordering is irrelevant; column names and
+values, including empty strings and whitespace, are preserved in the hash.
+Changes to the original row invalidate the retirement until re-reviewed.
+
+A retired GOLD parent exclusion also pins `expected_parent_id`. The seeder
+checks the exact source path, current child and parent resolutions, and presence
+of the restored parent in the final concept. Independent ontology and curator
+parents remain intact. Parent resolution uses GOLD's populated hierarchy fields,
+which can omit an interior `Unclassified` level retained in the verbatim source
+path. Assess both endpoints scientifically: an unchanged parent identifier can
+still require a new disposition when the child changes from a setting to a
+material, and a changed parent identifier alone does not justify retirement.
+
+A retired native definition requires an ITEM-reviewed `GROUND` decision with
+`EXACT` identity to the pinned canonical ontology owner. Retiring its displaced
+source-label exclusion also requires the matching retired definition, source
+label and requested label. Other lifecycle changes are not supported by this
+bounded operation. Stale, duplicate, unmatched or inconsistent retirements stop
+regeneration.
+
+The current owner receives a deterministic `CURATION_INPUT_RETIRED` event via
+the normal event writer. Append session history, inspect whole forced canaries,
+and run the normal regeneration and validation gates. Term export and research
+worklists omit retired definitions while checking their original-row hashes;
+the seeder validates the full current resolution. Private projections can pass
+an explicit `input_retirements_path` to `build_corpus`.
+
 ### Correcting imported record annotations
 
 `curation/record_annotation_corrections.tsv` holds reviewed, record-scoped

@@ -65,10 +65,12 @@ from habitatmech.assertion_counts import (
     worklist_sort_key,
 )
 from habitatmech.curate.definitions import load_curated_definitions
+from habitatmech.curate.input_retirements import load_input_retirements
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 HABITATS_DIR = REPO_ROOT / "data" / "habitats"
 REQUESTS_TSV = REPO_ROOT / "curation" / "term_requests.tsv"
+INPUT_RETIREMENTS_TSV = REPO_ROOT / "curation" / "input_retirements.tsv"
 # Concepts examined and deliberately NOT asked for. Without this, the pending
 # count conflates "nobody has written this yet" with "this will never be a
 # term", and a backlog that cannot reach zero stops being read.
@@ -140,6 +142,10 @@ def load_requests() -> list[dict]:
     if not REQUESTS_TSV.exists():
         return []
     definitions = load_curated_definitions(REQUESTS_TSV)
+    # Retained historical rows are not active native terms. The seeder checks
+    # their current source resolution; export also verifies the original hash.
+    retirements = load_input_retirements(INPUT_RETIREMENTS_TSV)
+    definitions = retirements.filter_loaded("term_requests.tsv", REQUESTS_TSV, definitions)
     return [
         {
             "identifier": definition.identifier,

@@ -1,0 +1,39 @@
+history_version: 1
+target:
+  kind: infrastructure
+  path: src/habitatmech/curate/input_retirements.py
+  slug: curation_input_retirements
+session:
+  id: 2026-12-11T114848Z-codex-gpt-6-894e9b
+  timestamp: '2026-12-11T11:48:48Z'
+  actors:
+  - type: ai_agent
+    name: codex-gpt-6
+    model: gpt-6
+    agent_tool: codex
+links:
+  issues:
+  - https://github.com/CultureBotAI/HabitatMech/issues/2460
+events:
+- type: CREATE
+  outcome: changed
+  sections:
+  - curation_inputs
+  - validation
+  - provenance
+  summary: Support audited retirement of superseded GOLD curation inputs
+  details: Add a header-only retirement registry and hash-bound application filtering after
+    unchanged native row loaders validate original inputs. Original rows remain inspectable
+    and protected by the curation floor. Parent retirements pin the current child and restored
+    parent and validate the final graph after cycle removal. Native-definition retirement
+    requires reviewed exact canonical grounding; paired source-label exclusions must agree.
+    The normal event writer records deterministic CURATION_INPUT_RETIRED events. Exports and
+    research worklists verify original hashes and omit retired definitions. An explicit build_corpus
+    input path supports private projections. The initial 26 focused tests passed, including
+    stale parent, source-label, exact review, hash, missing row, export and floor safeguards.
+    The empty table reproduced all 3209 maintained records byte-for-byte before the final
+    validation-order adjustment. Legacy regressions, final byte reproduction and upstream
+    scientific reconciliation remain separate required checks. No actual retirement entry
+    or scientific curation is included in this infrastructure change. The earlier full QC
+    passed 1283 tests but failed the curation floor after upstream main advanced; this change
+    does not waive that gate.
