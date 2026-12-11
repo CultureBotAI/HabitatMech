@@ -1,7 +1,8 @@
 identifier: habitatmech:GOLD.7c2bcf233e
 label: temperate forest soil O horizon
-definition: A soil horizon forming the surface organic (O) layer of a temperate forest
-  soil profile.
+definition: A soil horizon in a temperate forest profile dominated by organic soil
+  materials, occurring at the surface or buried, and classified as O rather than as
+  a limnic layer or a mineral subsoil horizon enriched by illuviated organic matter.
 definition_source: HabitatMech
 habitat_category: TERRESTRIAL
 grounding_status: UNGROUNDED
@@ -11,36 +12,99 @@ synonyms:
   synonym_type: EXACT_SYNONYM
   source: HabitatMech curation
 parent_habitats:
-- ENVO:01001805
 - ENVO:03600030
 source_attestations:
 - source: GOLD
   source_id: gold.ecosystem:6006
   source_label: O horizon/Organic
   source_path: Environmental > Terrestrial > Soil > Temperate forest > O horizon/Organic
+causal_graphs:
+- graph_id: temperate_o_pold2016_warming_gene_pools
+  title: Organic-horizon gene-family shifts under chronic forest warming
+  description: A field-warming contrast links the joint analysis of three Harvard
+    Forest experiments to two changes in relative metagenomic gene-family abundance.
+    It preserves the organic-horizon sampling, experiment-specific design and compositional
+    DNA endpoint. No gene-expression, enzyme-activity, decomposition-rate or uniform
+    warming-duration response is asserted.
+  nodes:
+  - node_id: temperate_o_pold2016_habitat
+    label: Temperate forest soil O horizon
+    node_type: HABITAT
+    description: Organic horizon material sampled separately from underlying mineral
+      soil in three mixed deciduous forest warming experiments at Harvard Forest,
+      Massachusetts. This source context is narrower than every temperate O horizon.
+    grounding: habitatmech:GOLD.7c2bcf233e
+  - node_id: temperate_o_pold2016_warming
+    label: Chronic field warming by 5 degrees Celsius in the three experiments
+    node_type: EXPERIMENTAL_FACTOR
+    description: Resistance cables maintained warmed plots 5 degrees Celsius above
+      controls. Organic-horizon metagenomes sampled in October 2011 were analyzed
+      jointly across SWaN, Barre Woods and Prospect Hill, warmed for 5, 8 and 20 years
+      respectively. Sites and durations are confounded; this node is not a controlled
+      temporal sequence.
+  - node_id: temperate_o_pold2016_gh48
+    label: GH48-annotated genes in the organic-horizon metagenomes
+    node_type: GENE_OR_PROTEIN
+    description: The gene-family pool annotated through Pfam-to-CAZy mapping and described
+      by the paper as cellobiohydrolase genes. Relative abundance is the fraction
+      of Pfam-annotated reads assigned to this family, not absolute copy number, expression,
+      enzyme abundance or measured cellulose hydrolysis.
+  - node_id: temperate_o_pold2016_gh75
+    label: GH75-annotated genes in the organic-horizon metagenomes
+    node_type: GENE_OR_PROTEIN
+    description: The gene-family pool described as chitosanase genes. The endpoint
+      is its relative fraction among Pfam-annotated metagenomic reads. No individual
+      protein sequence, organism assignment, transcription or chitosan-degradation
+      rate is established.
+  edges:
+  - edge_id: temperate_o_pold2016_context
+    subject: temperate_o_pold2016_habitat
+    predicate: has_experimental_warming_context
+    object: temperate_o_pold2016_warming
+    evidence:
+    - reference: DOI:10.1128/AEM.02012-16
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: 'Materials and Methods, site description and metagenomic sampling: organic
+        blocks were sampled separately from mineral soil in the three Harvard Forest
+        experiments on October 25–27, 2011. Four samples per treatment and experiment
+        were collected; one warmed Prospect Hill organic sample was excluded from
+        functional analysis because of a different annotation cutoff. Barre Woods
+        used subplots in a single warmed plot. This edge identifies the experimental
+        context, not a habitat-caused perturbation.'
+  - edge_id: temperate_o_pold2016_gh48_increase
+    subject: temperate_o_pold2016_warming
+    predicate: increases_relative_abundance_of
+    object: temperate_o_pold2016_gh48
+    evidence:
+    - reference: DOI:10.1128/AEM.02012-16
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: 'Results, chronic warming effects, and original Figure 1A, All sites:
+        the pooled organic-horizon analysis found increased GH48 relative abundance
+        under warming. Colored coefficients use a negative-binomial Wald test with
+        Benjamini–Hochberg correction, P < 0.05 for the joint analysis. Individual
+        experiments do not all show a significant increase. The comparison is compositional
+        DNA abundance; no enzyme activity or intact-soil carbon flux is inferred.'
+  - edge_id: temperate_o_pold2016_gh75_decrease
+    subject: temperate_o_pold2016_warming
+    predicate: decreases_relative_abundance_of
+    object: temperate_o_pold2016_gh75
+    evidence:
+    - reference: DOI:10.1128/AEM.02012-16
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: 'Results and original Figure 1A, All sites: the pooled organic-horizon
+        analysis found decreased GH75 relative abundance under warming using the same
+        corrected P < 0.05 criterion. This direction is not asserted for every experiment.
+        The single sampling period and linked moisture or substrate changes prevent
+        isolation of a direct thermal molecular mechanism; metagenomes also include
+        inactive or dead-cell DNA.'
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: UNGROUNDED.'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
-  action: CONFIRM_UNGROUNDED
-  changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
-    GOLD ''Environmental > Terrestrial > Soil > Temperate forest > O horizon/Organic''
-    denotes the surface organic O horizon of a temperate forest soil. Define under
-    ENVO:03600030 (soil horizon) and exclude bare ''O horizon/Organic'' (PMID 27528554;
-    DOI:10.1038/ismej.2016.107). Path: Environmental > Terrestrial > Soil > Temperate
-    forest > O horizon/Organic (source concept habitatmech:GOLD.7c2bcf233e)'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
-  action: DEFINED
-  changes: 'Defined as ''temperate forest soil O horizon'' under ENVO:03600030 ''soil
-    horizon''. ITEM curation: GOLD ''Environmental > Terrestrial > Soil > Temperate
-    forest > O horizon/Organic'' denotes the surface organic O horizon of a temperate
-    forest soil. Define under ENVO:03600030 (soil horizon) and exclude bare ''O horizon/Organic''
-    (PMID 27528554; DOI:10.1038/ismej.2016.107). Path: Environmental > Terrestrial
-    > Soil > Temperate forest > O horizon/Organic'
 - timestamp: '2026-10-17T00:00:00Z'
   curator: antigravity
   action: SOURCE_SYNONYM_EXCLUDED
@@ -51,3 +115,59 @@ curation_history:
     is context-dependent, ambiguous, or names a host/disease/process rather than the
     defined habitat 'temperate forest soil O horizon'; suppress automatic exact-synonym
     retention while preserving verbatim source provenance.
+- timestamp: '2026-12-11T00:00:00Z'
+  curator: codex-gpt-6
+  action: CONFIRM_UNGROUNDED
+  changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
+    the exact GOLD path Environmental > Terrestrial > Soil > Temperate forest > O
+    horizon/Organic denotes organic O-horizon material in a temperate forest profile.
+    Preserve the minted identity, confirmed UNGROUNDED status, ENVO:03600030 (soil
+    horizon) genus, exact synonym and bare-label exclusion. Exclude the guarded source-path
+    forest ecosystem parent as context. USDA Soil Survey Manual chapter 3, O Horizons
+    or Layers, pp. 93–94, permits surface or buried organic soil material and excludes
+    limnic layers and mineral subsoil with illuviated organic matter: https://www.nrcs.usda.gov/sites/default/files/2022-09/SSM-ch3.pdf.
+    The primary section was inspected through preserved extraction; direct PDF access
+    returned HTTP403. Pold et al. DOI:10.1128/AEM.02012-16 sampled temperate forest
+    organic horizons separately in three field-warming experiments; the selected graph
+    records relative metagenomic gene abundance, not enzyme activity or decomposition.
+    Replace the unrelated citation pair reported in issue #2424. Parent and definition
+    correction: https://github.com/CultureBotAI/HabitatMech/issues/2454. Separate
+    vocabulary, BioSample and triad counts retain their distinct units and roles.
+    (source concept habitatmech:GOLD.7c2bcf233e)'
+- timestamp: '2026-12-11T00:00:00Z'
+  curator: codex-gpt-6
+  action: DEFINED
+  changes: 'Defined as ''temperate forest soil O horizon'' under ENVO:03600030 ''soil
+    horizon''. ITEM curation: the exact GOLD path Environmental > Terrestrial > Soil
+    > Temperate forest > O horizon/Organic denotes organic O-horizon material in a
+    temperate forest profile. Preserve the minted identity, confirmed UNGROUNDED status,
+    ENVO:03600030 (soil horizon) genus, exact synonym and bare-label exclusion. Exclude
+    the guarded source-path forest ecosystem parent as context. USDA Soil Survey Manual
+    chapter 3, O Horizons or Layers, pp. 93–94, permits surface or buried organic
+    soil material and excludes limnic layers and mineral subsoil with illuviated organic
+    matter: https://www.nrcs.usda.gov/sites/default/files/2022-09/SSM-ch3.pdf. The
+    primary section was inspected through preserved extraction; direct PDF access
+    returned HTTP403. Pold et al. DOI:10.1128/AEM.02012-16 sampled temperate forest
+    organic horizons separately in three field-warming experiments; the selected graph
+    records relative metagenomic gene abundance, not enzyme activity or decomposition.
+    Replace the unrelated citation pair reported in issue #2424. Parent and definition
+    correction: https://github.com/CultureBotAI/HabitatMech/issues/2454. Separate
+    vocabulary, BioSample and triad counts retain their distinct units and roles.'
+- timestamp: '2026-12-11T00:00:00Z'
+  curator: codex-gpt-6
+  action: SOURCE_PARENT_EXCLUDED
+  changes: Excluded GOLD source-path parent contribution ENVO:01001805 for habitatmech:GOLD.7c2bcf233e
+    (Environmental > Terrestrial > Soil > Temperate forest > O horizon/Organic). The
+    exact GOLD leaf denotes organic soil-horizon material. The forest ecosystem is
+    its context, not a broader kind of the material. Exclude only this source-path
+    contribution; retain the independent soil-horizon genus, minted identity, synonym
+    and raw attestations. https://github.com/CultureBotAI/HabitatMech/issues/2454
+- timestamp: '2026-12-11T03:15:59Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add one field-warming context edge and two relative metagenomic gene-family
+    response edges from Pold et al., DOI:10.1128/AEM.02012-16. Preserve joint organic-horizon
+    analysis across three distinct field experiments, annotation denominator, sample
+    exclusion and site-specific limitations. No gene expression, enzyme activity,
+    direct thermal molecular mechanism or decomposition rate is inferred.
+  llm_assisted: true

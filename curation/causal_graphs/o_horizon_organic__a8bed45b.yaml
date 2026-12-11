@@ -1,0 +1,88 @@
+identifier: habitatmech:GOLD.7c2bcf233e
+causal_graphs:
+- graph_id: temperate_o_pold2016_warming_gene_pools
+  title: Organic-horizon gene-family shifts under chronic forest warming
+  description: A field-warming contrast links the joint analysis of three Harvard Forest experiments
+    to two changes in relative metagenomic gene-family abundance. It preserves the organic-horizon
+    sampling, experiment-specific design and compositional DNA endpoint. No gene-expression,
+    enzyme-activity, decomposition-rate or uniform warming-duration response is asserted.
+  nodes:
+  - node_id: temperate_o_pold2016_habitat
+    label: Temperate forest soil O horizon
+    node_type: HABITAT
+    description: Organic horizon material sampled separately from underlying mineral soil in
+      three mixed deciduous forest warming experiments at Harvard Forest, Massachusetts. This
+      source context is narrower than every temperate O horizon.
+    grounding: habitatmech:GOLD.7c2bcf233e
+  - node_id: temperate_o_pold2016_warming
+    label: Chronic field warming by 5 degrees Celsius in the three experiments
+    node_type: EXPERIMENTAL_FACTOR
+    description: Resistance cables maintained warmed plots 5 degrees Celsius above controls.
+      Organic-horizon metagenomes sampled in October 2011 were analyzed jointly across SWaN,
+      Barre Woods and Prospect Hill, warmed for 5, 8 and 20 years respectively. Sites and durations
+      are confounded; this node is not a controlled temporal sequence.
+  - node_id: temperate_o_pold2016_gh48
+    label: GH48-annotated genes in the organic-horizon metagenomes
+    node_type: GENE_OR_PROTEIN
+    description: The gene-family pool annotated through Pfam-to-CAZy mapping and described by
+      the paper as cellobiohydrolase genes. Relative abundance is the fraction of Pfam-annotated
+      reads assigned to this family, not absolute copy number, expression, enzyme abundance
+      or measured cellulose hydrolysis.
+  - node_id: temperate_o_pold2016_gh75
+    label: GH75-annotated genes in the organic-horizon metagenomes
+    node_type: GENE_OR_PROTEIN
+    description: The gene-family pool described as chitosanase genes. The endpoint is its relative
+      fraction among Pfam-annotated metagenomic reads. No individual protein sequence, organism
+      assignment, transcription or chitosan-degradation rate is established.
+  edges:
+  - edge_id: temperate_o_pold2016_context
+    subject: temperate_o_pold2016_habitat
+    predicate: has_experimental_warming_context
+    object: temperate_o_pold2016_warming
+    evidence:
+    - reference: DOI:10.1128/AEM.02012-16
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: 'Materials and Methods, site description and metagenomic sampling: organic blocks
+        were sampled separately from mineral soil in the three Harvard Forest experiments on
+        October 25–27, 2011. Four samples per treatment and experiment were collected; one warmed
+        Prospect Hill organic sample was excluded from functional analysis because of a different
+        annotation cutoff. Barre Woods used subplots in a single warmed plot. This edge identifies
+        the experimental context, not a habitat-caused perturbation.'
+  - edge_id: temperate_o_pold2016_gh48_increase
+    subject: temperate_o_pold2016_warming
+    predicate: increases_relative_abundance_of
+    object: temperate_o_pold2016_gh48
+    evidence:
+    - reference: DOI:10.1128/AEM.02012-16
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: 'Results, chronic warming effects, and original Figure 1A, All sites: the pooled
+        organic-horizon analysis found increased GH48 relative abundance under warming. Colored
+        coefficients use a negative-binomial Wald test with Benjamini–Hochberg correction, P
+        < 0.05 for the joint analysis. Individual experiments do not all show a significant
+        increase. The comparison is compositional DNA abundance; no enzyme activity or intact-soil
+        carbon flux is inferred.'
+  - edge_id: temperate_o_pold2016_gh75_decrease
+    subject: temperate_o_pold2016_warming
+    predicate: decreases_relative_abundance_of
+    object: temperate_o_pold2016_gh75
+    evidence:
+    - reference: DOI:10.1128/AEM.02012-16
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: 'Results and original Figure 1A, All sites: the pooled organic-horizon analysis
+        found decreased GH75 relative abundance under warming using the same corrected P < 0.05
+        criterion. This direction is not asserted for every experiment. The single sampling
+        period and linked moisture or substrate changes prevent isolation of a direct thermal
+        molecular mechanism; metagenomes also include inactive or dead-cell DNA.'
+curation_history:
+- timestamp: '2026-12-11T03:15:59Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add one field-warming context edge and two relative metagenomic gene-family response
+    edges from Pold et al., DOI:10.1128/AEM.02012-16. Preserve joint organic-horizon analysis
+    across three distinct field experiments, annotation denominator, sample exclusion and site-specific
+    limitations. No gene expression, enzyme activity, direct thermal molecular mechanism or
+    decomposition rate is inferred.
+  llm_assisted: true
