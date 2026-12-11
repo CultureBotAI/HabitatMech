@@ -23,10 +23,10 @@
 # drift. Checking it would either force the quotes to be rewritten or fill the
 # report with accepted residuals until nobody reads it.
 #
-# `characteristic_taxa` is not checked either: its 13,181 pairs are NCBITaxon,
-# whose sqlite is over a gigabyte, and the labels come from the same sources
-# that supplied the ids. Adopting it applies here; it needs the taxon labels to
-# be treated as curated rather than quoted first.
+# `characteristic_taxa` remains outside the declared targets: its labels are
+# source assertions rather than curated ontology labels. The NCBITaxon adapter
+# below checks explicit causal-node groundings only; it does not expand the
+# targets to source-derived characteristic taxa or protein-example fields.
 
 adapters:
   ENVO: sqlite:obo:envo
@@ -34,6 +34,7 @@ adapters:
   FOODON: sqlite:obo:foodon
   BTO: sqlite:obo:bto
   PO: sqlite:obo:po
+  NCBITaxon: sqlite:obo:ncbitaxon  # explicitly curated causal-node identities (#2470)
 
 ignored_prefixes:
   - habitatmech   # minted content-hashed ids for concepts with no ontology term

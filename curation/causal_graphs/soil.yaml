@@ -2,9 +2,11 @@ identifier: ENVO:00001998
 causal_graphs:
 - graph_id: soil_pore_organic_matter_microhabitats
   title: Soil pore organic-matter microhabitats
-  description: Soil pore geometry, dynamic water films, patchy organic resources,
-    and mineral occlusion create microscale habitats that constrain microbial
-    dispersal and organic-matter turnover.
+  description: A synthesis of soil pore-water organization, resource patchiness and physical
+    access to organic matter. These relationships summarize the cited reviews and are conditional
+    mechanisms, not a single experimentally established causal chain or universal rate-limiting
+    law. Separate graphs retain directly inspected laboratory examples and their experimental
+    scope.
   nodes:
   - node_id: soil
     label: soil
@@ -16,9 +18,15 @@ causal_graphs:
   - node_id: dynamic_aqueous_phase
     label: dynamic soil aqueous phase
     node_type: ENVIRONMENTAL_PARAMETER
+    description: The spatial configuration and connectivity of pore water vary with pore geometry
+      and hydration. Both increased connection during wetting and fragmentation during drainage
+      are relevant; the node does not encode a universally decreasing effect.
   - node_id: microbial_dispersal_constraints
-    label: microbial dispersal constraints
-    node_type: ENVIRONMENTAL_FACTOR
+    label: Microbial dispersal through soil pore water
+    node_type: BIOLOGICAL_PROCESS
+    description: Movement of microbial cells through connected aqueous habitats. The stable
+      historical identifier is retained, but the node denotes dispersal itself rather than constraints
+      on dispersal.
   - node_id: patchy_organic_resources
     label: patchy organic resources
     node_type: ENVIRONMENTAL_PARAMETER
@@ -26,18 +34,21 @@ causal_graphs:
     label: microscale environmental conditions
     node_type: ENVIRONMENTAL_PARAMETER
   - node_id: mineral_occlusion
-    label: mineral occlusion
+    label: Physical protection by aggregate occlusion or sorption
     node_type: ENVIRONMENTAL_FACTOR
+    description: 'Two related but distinct routes of physical protection discussed by the synthesis:
+      enclosure within aggregates and interactions with mineral surfaces. Neither implies that
+      all protected organic matter is inaccessible.'
   - node_id: organic_matter_access
     label: organic-matter access
     node_type: ENVIRONMENTAL_FACTOR
   - node_id: extracellular_enzyme_activity
     label: extracellular enzyme activity
     node_type: MOLECULAR_FUNCTION
-    description: Multispecies community pool of soil extracellular enzyme
-      activities controlling organic-matter depolymerization; cited synthesis
-      evidence (PMID:23055998) does not isolate a single organism-specific
-      UniProtKB protein accession, so protein_examples are inapplicable.
+    description: Community extracellular enzyme activities that depolymerize accessible organic
+      substrates. These are not one exact protein or a universally rate-limiting control on
+      mineral-soil carbon turnover; no single-organism UniProt exemplar is warranted for this
+      synthesis node.
   - node_id: soil_carbon_turnover
     label: soil carbon turnover
     node_type: BIOLOGICAL_PROCESS
@@ -46,35 +57,37 @@ causal_graphs:
     subject: soil
     predicate: has structure
     object: soil_pore_network
-    description: Soil pore geometry creates microscale physical structure across
-      the soil habitat.
+    description: Soil pore geometry creates microscale physical structure across the soil habitat.
     evidence:
     - reference: PMID:28961933
       snippet: soil pores to landscapes
-      notes: Tecon and Or treat soil pores as the fine spatial scale at which
-        soil physical processes shape microbial life.
+      notes: Tecon and Or treat soil pores as the fine spatial scale at which soil physical
+        processes shape microbial life.
   - edge_id: soil_pores_structure_aqueous_phase
     subject: soil_pore_network
     predicate: organizes
     object: dynamic_aqueous_phase
-    description: Soil pore geometry organizes the dynamic water phase that
-      connects or isolates microbial cells.
+    description: Soil pore geometry organizes the dynamic water phase that connects or isolates
+      microbial cells.
     evidence:
     - reference: PMID:28961933
       snippet: highly dynamic soil aqueous phase
-      notes: Tecon and Or review how water organization in pores links soil
-        physics to microbial life.
+      notes: Tecon and Or review how water organization in pores links soil physics to microbial
+        life.
   - edge_id: aqueous_phase_limits_dispersal
     subject: dynamic_aqueous_phase
-    predicate: constrains
+    predicate: modulates
     object: microbial_dispersal_constraints
-    description: The spatial organization of pore water constrains how soil
-      microbes move and disperse.
+    description: Pore-water configuration can facilitate or restrict microbial dispersal as
+      aqueous habitats connect or fragment. This corrects the former constraints-on-constraints
+      wording.
     evidence:
     - reference: PMID:28961933
       snippet: microbial dispersion ranges
-      notes: Tecon and Or identify the spatially organized, dynamic aqueous
-        phase as a determinant of microbial dispersal ranges in soil.
+      notes: Tecon and Or (2017), Soil as microbial habitat, synthesizes water-dependent motility
+        and dispersion. Hydration, geometry and organism traits matter; this is not a universal
+        threshold or a claim that all microbes swim. The separately represented 2016 experiment
+        directly tests a porous-surface model.
   - edge_id: soil_contains_patchy_organic_resources
     subject: soil
     predicate: has condition
@@ -83,68 +96,287 @@ causal_graphs:
     evidence:
     - reference: PMID:28961933
       snippet: patchy distribution of organic resources
-      notes: Tecon and Or describe patchy organic-resource distribution as one
-        of the biophysical features that makes soil a microbial habitat.
+      notes: Tecon and Or describe patchy organic-resource distribution as one of the biophysical
+        features that makes soil a microbial habitat.
   - edge_id: patchy_resources_create_microscale_conditions
     subject: patchy_organic_resources
-    predicate: creates
+    predicate: can contribute to
     object: microscale_environmental_conditions
-    description: Patchy organic substrates and pore-water variation create local
-      environmental conditions for soil microbes.
+    description: Resource patchiness can contribute to local nutritional and environmental heterogeneity,
+      together with pore-water and physical variation. This is a synthesis relationship, not
+      an isolated resource-patchiness intervention.
     evidence:
     - reference: PMID:28961933
       snippet: unique environmental conditions
-      notes: Tecon and Or connect resource patchiness and water-organization
-        variation to microscale environmental conditions in soil.
+      notes: Tecon and Or connect resource patchiness and water-organization variation to microscale
+        environmental conditions in soil.
   - edge_id: mineral_occlusion_limits_organic_access
     subject: mineral_occlusion
-    predicate: reduces
+    predicate: can reduce
     object: organic_matter_access
-    description: Occlusion and sorption on mineral particles can limit microbial
-      physical access to organic substrates.
+    description: Aggregate occlusion or mineral sorption can reduce physical access to some
+      organic substrates; effects depend on material and environmental conditions.
     evidence:
     - reference: PMID:23055998
       snippet: physical access to occluded or sorbed substrates
-      notes: Schimel and Schaeffer describe physical access to protected
-        substrates as a rate-limiting control on mineral-soil carbon turnover.
+      notes: Schimel and Schaeffer describe physical access to protected substrates as a rate-limiting
+        control on mineral-soil carbon turnover.
   - edge_id: enzyme_activity_controls_carbon_turnover
     subject: extracellular_enzyme_activity
-    predicate: controls
+    predicate: can contribute to
     object: soil_carbon_turnover
-    description: Extracellular enzymes are microbial controls on decomposition
-      and carbon turnover in soil.
+    description: Extracellular enzymes can contribute to turnover by depolymerizing accessible
+      organic substrates. The synthesis distinguishes this biological step from physical access
+      limitations in mineral soils.
     evidence:
     - reference: PMID:23055998
       snippet: extracellular enzymes and extracellular polysaccharides
-      notes: Schimel and Schaeffer identify extracellular enzymes as key
-        microbial controls over soil structure, function, and carbon fate.
+      notes: 'Schimel and Schaeffer (2012), Extracellular enzymes and Rate limiting step: catabolism
+        vs. access, distinguishes polymer breakdown from access to protected material. The source
+        does not establish extracellular enzymes as the universal rate-limiting control on soil
+        carbon turnover.'
   - edge_id: organic_access_modulates_carbon_turnover
     subject: organic_matter_access
     predicate: modulates
     object: soil_carbon_turnover
-    description: Physical access to protected organic matter modulates microbial
-      organic-matter breakdown in mineral soil.
+    description: Physical access can affect the rate at which protected organic material is
+      processed, while subsequent microbial allocation also affects carbon fate. This is a conditional
+      synthesis, not proof that access is always the sole limiting process.
     evidence:
     - reference: PMID:23055998
       snippet: rate-limiting process
-      notes: Schimel and Schaeffer argue that physical access, rather than only
-        decomposer identity, can limit mineral-soil organic-matter turnover.
+      notes: Schimel and Schaeffer argue that physical access, rather than only decomposer identity,
+        can limit mineral-soil organic-matter turnover.
+- graph_id: soil_en76_ammonia_oxidation_and_genomic_subunits
+  title: 'Garden-soil isolate EN76: ammonia oxidation and genomic AMO subunits'
+  description: The Vienna garden-soil isolate Nitrososphaera viennensis EN76 oxidizes ammonia
+    to nitrite in laboratory culture and encodes annotated ammonia-monooxygenase subunits. These
+    are separate whole-cell and genomic observations. Sampling depth was not reported in the
+    inspected sources, so this graph belongs to generic soil rather than specifically surface
+    soil.
+  nodes:
+  - node_id: soil_en76_isolation_soil
+    label: soil
+    node_type: HABITAT
+    grounding: ENVO:00001998
+    description: Garden soil from Vienna, Austria, from which EN76 was isolated. An isolation
+      source is not evidence that the strain is characteristic of all soils or restricted to
+      this habitat.
+  - node_id: soil_en76_isolate
+    label: Nitrososphaera viennensis EN76
+    node_type: TAXON
+    grounding: NCBITaxon:926571
+    description: The cultivated strain DSM 26422 / JCM 19564 / EN76. Laboratory culture properties
+      are not field rates, gene expression in environmental samples or the behavior of every
+      Nitrososphaera population.
+  - node_id: soil_en76_genomic_amo_subunits
+    label: EN76 annotated ammonia-monooxygenase subunits AmoA, AmoB and AmoC1
+    node_type: GENE_OR_PROTEIN
+    description: A group of genomic AMO-subunit annotations, with exact organism-specific protein
+      examples. The three polypeptides are not all subunit A. Sequence identity and annotation
+      are supported separately from the whole-cell oxidation phenotype; the graph makes no individual-subunit
+      catalytic, expression or complete-complex stoichiometry claim.
+    protein_examples:
+    - accession: UniProtKB:A0A060HNG6
+      entry_name: A0A060HNG6_NITV7
+      recommended_name: Ammonia monooxygenase subunit A
+      gene_symbol: amoA
+      locus_tag: NVIE_027270
+      taxon_id: NCBITaxon:926571
+      taxon_name: Nitrososphaera viennensis (strain DSM 26422 / JCM 19564 / EN76)
+      role_in_node: subunit
+      sequence_length: 216
+      crc64: B6579C3CC10E950E
+      evidence:
+      - reference: PMID:24907263
+        supports: SUPPORT
+        notes: Stieglmeier et al. (2014) reports genome CP007536 and the garden-soil isolate.
+          The current active, unreviewed UniProtKB entry, its submitted name, exact locus, taxon,
+          length and sequence checksums were verified against the original API response. This
+          is a genomic subunit annotation, not an isolated-protein catalytic assay. The schema
+          field recommended_name permits submitted names; it does not imply reviewed UniProt
+          status.
+    - accession: UniProtKB:A0A060HVN7
+      entry_name: A0A060HVN7_NITV7
+      recommended_name: Ammonia monooxygenase subunit B
+      gene_symbol: amoB
+      locus_tag: NVIE_028430
+      taxon_id: NCBITaxon:926571
+      taxon_name: Nitrososphaera viennensis (strain DSM 26422 / JCM 19564 / EN76)
+      role_in_node: subunit
+      sequence_length: 185
+      crc64: 0DDCD533219A6128
+      evidence:
+      - reference: PMID:24907263
+        supports: SUPPORT
+        notes: Stieglmeier et al. (2014) reports genome CP007536 and the garden-soil isolate.
+          The current active, unreviewed UniProtKB entry, its submitted name, exact locus, taxon,
+          length and sequence checksums were verified against the original API response. This
+          is a genomic subunit annotation, not an isolated-protein catalytic assay. The schema
+          field recommended_name permits submitted names; it does not imply reviewed UniProt
+          status.
+    - accession: UniProtKB:A0A060HM27
+      entry_name: A0A060HM27_NITV7
+      recommended_name: Ammonia monooxygenase subunit C
+      gene_symbol: amoC1
+      locus_tag: NVIE_000540
+      taxon_id: NCBITaxon:926571
+      taxon_name: Nitrososphaera viennensis (strain DSM 26422 / JCM 19564 / EN76)
+      role_in_node: subunit
+      sequence_length: 187
+      crc64: DD6066426C1F5477
+      evidence:
+      - reference: PMID:24907263
+        supports: SUPPORT
+        notes: Stieglmeier et al. (2014) reports genome CP007536 and the garden-soil isolate.
+          The current active, unreviewed UniProtKB entry, its submitted name, exact locus, taxon,
+          length and sequence checksums were verified against the original API response. This
+          is a genomic subunit annotation, not an isolated-protein catalytic assay. The schema
+          field recommended_name permits submitted names; it does not imply reviewed UniProt
+          status.
+  - node_id: soil_en76_ammonia_oxidation
+    label: Ammonia-to-nitrite conversion by EN76 in laboratory culture
+    node_type: BIOLOGICAL_PROCESS
+    description: The isolated strain converted ammonium to nitrite in defined medium; the pure-culture
+      characterization reports complete conversion at initial 1 and 3 mM ammonium with pyruvate
+      supplementation. This is the whole-cell phenotype, not organic-nitrogen mineralization,
+      complete nitrification to nitrate or a measured soil flux.
+  edges:
+  - edge_id: soil_en76_isolation_context
+    subject: soil_en76_isolation_soil
+    predicate: is_isolation_source_for
+    object: soil_en76_isolate
+    evidence:
+    - reference: PMID:24907263
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods isolation section and species description identify the original garden-soil
+        source. Neither the inspected 2014 source nor the 2011 characterization reports a soil-sampling
+        depth; do not infer a surface-soil identity.
+  - edge_id: soil_en76_encodes_amo_subunits
+    subject: soil_en76_isolate
+    predicate: encodes
+    object: soil_en76_genomic_amo_subunits
+    evidence:
+    - reference: PMID:24907263
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Genome accession CP007536 and Methods genome sequencing establish the strain-level
+        genomic source. Current original UniProtKB records link the three exact locus annotations
+        to this genomic evidence. This edge does not assert transcription, protein abundance,
+        isolated enzyme activity or that every member of a soil community encodes these proteins.
+    - reference: PMID:21525411
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original page 8421 reports these genes in the draft EN76 genome from an enriched
+        culture. The later strain genome and current active UniProtKB records supply the exact
+        protein identities; gene order and contiguity are not inferred for the selected later
+        loci.
+  - edge_id: soil_en76_performs_ammonia_oxidation
+    subject: soil_en76_isolate
+    predicate: performs
+    object: soil_en76_ammonia_oxidation
+    evidence:
+    - reference: PMID:21525411
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original pure-culture Results, page 8422, distinguishes purified EN76 from the
+        earlier mixed enrichments and reports conversion at 1 and 3 mM starting ammonium. No
+        numerical effect size, replicate count or significance is assigned to this qualitative
+        metabolic-capability edge. This observation does not prove the catalytic action of any
+        one annotated AMO subunit. The unavailable supplementary table is not used for an acetylene,
+        urea, pyruvate-growth-effect or inhibitor-specific causal edge.
+- graph_id: soil_tecon2016_hydration_and_model_surface_dispersal
+  title: Hydration and bacterial dispersal on a porous model of soil surfaces
+  description: A sequential drainage and rewetting experiment on ceramic surfaces representing
+    unsaturated soil measured the dispersal of selected swimming Pseudomonas protegens CHA0
+    cells. It is a model-surface experiment, not a natural-soil field experiment or a universal
+    bacterial hydration threshold.
+  nodes:
+  - node_id: soil_tecon2016_soil_context
+    label: soil
+    node_type: HABITAT
+    grounding: ENVO:00001998
+    description: The unsaturated-soil surface context represented by the ceramic porous-surface
+      model. Natural soil was not the experimental substrate.
+  - node_id: soil_tecon2016_hydration_sequence
+    label: Sequential lowering of model-surface matric potential from 0 to -2 kPa
+    node_type: EXPERIMENTAL_FACTOR
+    description: A medium reservoir controlled suction on a 14-mm porous ceramic disc. Matric
+      potential was changed from 0 through -0.5 to -2 kPa, with about 5 minutes equilibration
+      before each imaging step. Pseudomonas protegens CHA0 had been cultured and stained with
+      Syto9; the selected contrast uses the untreated rough surface. Later rewetting supplied
+      a reversibility check, with incomplete restoration.
+  - node_id: soil_tecon2016_ten_second_dispersal
+    label: Ten-second maximal dispersal radius of selected swimming CHA0 cells
+    node_type: TRAIT
+    description: Radius from each cell starting position to its most distant observed position
+      in 36 images over 10 seconds. Figure 5b averages 20 trajectories at 0 kPa and 17 at -2
+      kPa on the rough surface, with SD bars. These are cell trajectories, not 20 and 17 independent
+      soil samples or ceramic-disc treatment replicates. More than 90 percent of cells were
+      immobilized and the analysis focused on the swimming subset.
+  edges:
+  - edge_id: soil_tecon2016_model_context
+    subject: soil_tecon2016_soil_context
+    predicate: is_represented_by
+    object: soil_tecon2016_hydration_sequence
+    evidence:
+    - reference: PMID:26757676
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Methods and supplementary Figure S2 describe the model apparatus. This
+        edge records model context, not the use of natural soil as experimental material. CHA0
+        is identified in the source as a soil bacterium; no characteristic-taxon list or exact
+        protein is added.
+  - edge_id: soil_tecon2016_drainage_reduces_dispersal
+    subject: soil_tecon2016_hydration_sequence
+    predicate: decreases
+    object: soil_tecon2016_ten_second_dispersal
+    evidence:
+    - reference: PMID:26757676
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Results and Figure 5b, visually inspected, show shorter ten-second dispersal
+        radii as the rough surface was drained from 0 to -2 kPa. Original Figure 4 and its caption
+        were inspected; cells in different hydration panels are not the same tracked individuals.
+        This is a sequential intervention with a later rewetting check, not randomized independent
+        treatment allocation. No pairwise P value, independent-disc replicate count or universal
+        effect size is assigned. Glass-slide controls at the end show retained swimming capacity;
+        the return to 0 kPa did not restore every metric fully. Film thickness, pinning forces,
+        connectedness and community diversity are not encoded as separately isolated mediators.
 curation_history:
 - timestamp: '2026-09-04T00:00:00Z'
   curator: codex
   action: ADD_CAUSAL_GRAPH
-  changes: Added a soil pore and organic-matter microhabitat graph backed by
-    PMID:28961933 and PMID:23055998.
+  changes: Added a soil pore and organic-matter microhabitat graph backed by PMID:28961933 and
+    PMID:23055998.
   llm_assisted: true
 - timestamp: '2026-10-20T00:00:00Z'
   curator: antigravity-claude-opus-4-6
   action: REVISE_CAUSAL_GRAPH
-  changes: Retyped microbial_dispersal_constraints and organic_matter_access from
-    STATE to ENVIRONMENTAL_FACTOR while retaining stable node and edge IDs.
+  changes: Retyped microbial_dispersal_constraints and organic_matter_access from STATE to ENVIRONMENTAL_FACTOR
+    while retaining stable node and edge IDs.
   llm_assisted: true
 - timestamp: '2026-10-25T05:46:00Z'
   curator: antigravity-claude-opus-4-6
   action: REVISE_CAUSAL_GRAPH
-  changes: 'Documented multispecies enzyme-pool scope and protein_examples
-    inapplicability on extracellular_enzyme_activity.'
+  changes: Documented multispecies enzyme-pool scope and protein_examples inapplicability on
+    extracellular_enzyme_activity.
+  llm_assisted: true
+- timestamp: '2026-12-11T21:41:23Z'
+  curator: codex-gpt-6
+  action: CORRECT_CAUSAL_GRAPH
+  changes: Correct the conditional soil synthesis, add the directly inspected ceramic-model
+    dispersal experiment, and preserve the three exact EN76 protein identities in their supported
+    generic-soil culture/genomic context. Distinguish genomic subunit annotation, whole-cell
+    phenotype and experimental/model scope.
+  llm_assisted: true
+- timestamp: '2026-12-11T22:12:49Z'
+  curator: codex-gpt-6
+  action: CORRECT_CAUSAL_GRAPH
+  changes: 'Remove 9 optional full-text snippet fields under the abstract-only quotation contract
+    documented in issues #2284 and #2394, addressing #2471. Retain every cited evidence item,
+    detailed source locator and explanation, scientific claim, experimental scope and stable
+    graph/node/edge identifier. These items are NO_QUOTE, not validated abstract quotations.
+    No evidence exception is added; strict evidence revalidation is pending.'
   llm_assisted: true

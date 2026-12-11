@@ -1,0 +1,100 @@
+identifier: habitatmech:GOLD.61fa6361ee
+curation_history:
+- timestamp: '2026-12-11T21:41:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph stem_tuber_soil_sarikhani2017_combined_amendment.
+    A 2012 pot experiment with potato cultivar Agria in common-scab-conducive soil from Vyklantice,
+    Czech Republic. The combined amendment reduced the observed tuber symptom score and tuberosphere
+    pH relative to the same soil without those amendments. These are parallel treatment outcomes;
+    the graph does not establish pH, community composition, plant defense or pathogen abundance
+    as the mediator of disease suppression. Preserve the cited intervention, endpoint, inference
+    and access limitations; this example is not comprehensive habitat mechanism coverage.
+  llm_assisted: true
+- timestamp: '2026-12-11T22:12:49Z'
+  curator: codex-gpt-6
+  action: CORRECT_CAUSAL_GRAPH
+  changes: 'Remove 3 optional full-text snippet fields under the abstract-only quotation contract
+    documented in issues #2284 and #2394, addressing #2471. Retain every cited evidence item,
+    detailed source locator and explanation, scientific claim, experimental scope and stable
+    graph/node/edge identifier. These items are NO_QUOTE, not validated abstract quotations.
+    No evidence exception is added; strict evidence revalidation is pending.'
+  llm_assisted: true
+causal_graphs:
+- graph_id: stem_tuber_soil_sarikhani2017_combined_amendment
+  title: Combined peat and chelated-iron amendment in potato tuberosphere pots
+  description: A 2012 pot experiment with potato cultivar Agria in common-scab-conducive soil
+    from Vyklantice, Czech Republic. The combined amendment reduced the observed tuber symptom
+    score and tuberosphere pH relative to the same soil without those amendments. These are
+    parallel treatment outcomes; the graph does not establish pH, community composition, plant
+    defense or pathogen abundance as the mediator of disease suppression.
+  nodes:
+  - node_id: stem_tuber_soil_sarikhani2017_soil
+    label: stem-tuber-associated soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.61fa6361ee
+    description: The experimental example is the 3 mm layer of soil collected around potato
+      tubers 89 days after planting. Soil and periderm were separate samples; periderm findings
+      are not attributed to soil.
+  - node_id: stem_tuber_soil_sarikhani2017_combined_amendment
+    label: Peat plus DTPA-chelated iron versus unamended conducive soil
+    node_type: EXPERIMENTAL_FACTOR
+    description: The reported combined VHPFe treatment added 2.5 L peat and 815 mg DTPA-chelated
+      iron per 10 L conducive VH soil in 12 L pots planted with susceptible Agria potatoes.
+      The iron dose is retained as reported, without recasting it as elemental-iron mass. Five
+      replicate pots per treatment were submerged in field soil, without irrigation and with
+      regular pesticide treatment. The compound amendment changes organic material, chelated
+      iron and pot composition together; treatment randomization is not reported in the inspected
+      Methods.
+  - node_id: stem_tuber_soil_sarikhani2017_scab_severity
+    label: Potato common-scab severity score at day 89
+    node_type: TRAIT
+    description: The tuber symptom endpoint was scored on the reported nine-degree scale, from
+      1 for no scab to 9 for the largest affected-area category. Figure 1A summarizes five replicate
+      pots with SD. Symptom reduction is not direct measurement of bacterial killing, pathogen
+      density or virulence-gene expression.
+  - node_id: stem_tuber_soil_sarikhani2017_soil_ph
+    label: Tuberosphere soil pH at day 89
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Soil pH measured after overnight incubation of 5 g soil in 20 mL deionized
+      water. Figure 1B reports the endpoint for the same treatment groups. A parallel pH response
+      does not establish causal mediation of the symptom response.
+  edges:
+  - edge_id: stem_tuber_soil_sarikhani2017_context
+    subject: stem_tuber_soil_sarikhani2017_soil
+    predicate: is_experimental_context_for
+    object: stem_tuber_soil_sarikhani2017_combined_amendment
+    evidence:
+    - reference: PMID:27794015
+      supports: SUPPORT
+      evidence_source: MESOCOSM
+      notes: Original publisher Methods, Pot experiment and Sampling, distinguishes tuberosphere
+        soil from the separately sampled approximately 1 mm periderm. Five pots per treatment
+        and the 89-day harvest are reported. The independent naturally suppressive VL soil is
+        a reference group, not the selected treatment control.
+  - edge_id: stem_tuber_soil_sarikhani2017_reduces_scab
+    subject: stem_tuber_soil_sarikhani2017_combined_amendment
+    predicate: decreases
+    object: stem_tuber_soil_sarikhani2017_scab_severity
+    evidence:
+    - reference: PMID:27794015
+      supports: SUPPORT
+      evidence_source: MESOCOSM
+      notes: Original Results and Figure 1A, visually inspected, report lower severity for VHPFe
+        than VH, P < 0.001. Figure caption gives five replicates and SD. No precise effect size
+        is inferred from the plot. Microbial-community associations and hypothesized defense,
+        competition or antibiotic mechanisms do not supply additional causal edges; no decrease
+        in soil txtB copy number is asserted.
+  - edge_id: stem_tuber_soil_sarikhani2017_reduces_ph
+    subject: stem_tuber_soil_sarikhani2017_combined_amendment
+    predicate: decreases
+    object: stem_tuber_soil_sarikhani2017_soil_ph
+    evidence:
+    - reference: PMID:27794015
+      supports: SUPPORT
+      evidence_source: MESOCOSM
+      notes: Original Results and Figure 1B, visually inspected, report lower pH for VHPFe than
+        VH, P < 0.001. Methods specifies ANOVA with multiplicity-adjusted pairwise comparisons
+        using the Max-abs-t distribution. Peat alone and iron alone are separate arms; neither
+        is used to assign this combined-treatment effect to one component. Supplementary Table
+        S1 was not acquired, and no extra statistic is inferred from it.

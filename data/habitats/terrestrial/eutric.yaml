@@ -1,15 +1,15 @@
 identifier: habitatmech:GOLD.bfd28de801
 label: eutric leptosol
-definition: A leptosol which has an effective base saturation of 50% or more in mineral
-  material below 20 cm of the mineral soil surface.
+definition: A leptosol with exchangeable calcium, magnesium, potassium and sodium
+  together at least equal to exchangeable aluminium, expressed as charge per unit
+  soil mass, in the majority of the lowest 5 cm of mineral material above a limiting
+  layer that starts within 25 cm of the mineral soil surface, or, for other leptosols,
+  in the majority of the combined mineral-layer thickness between 20 cm and the shallower
+  of 100 cm or a limiting layer that starts below 25 cm.
 definition_source: HabitatMech
 habitat_category: TERRESTRIAL
 grounding_status: UNGROUNDED
 mapping_status: REVIEWED
-synonyms:
-- synonym_text: Eutric
-  synonym_type: EXACT_SYNONYM
-  source: HabitatMech curation
 parent_habitats:
 - ENVO:00002241
 source_attestations:
@@ -17,32 +17,178 @@ source_attestations:
   source_id: gold.ecosystem:6002
   source_label: Eutric
   source_path: Environmental > Terrestrial > Soil > Leptosol > Eutric
+causal_graphs:
+- graph_id: eutric_henault2001_acetylene_assays
+  title: Acetylene responses in anaerobic Eutric Leptosol slurries
+  description: Two paired laboratory gas assays compare acetylene addition with its
+    absence in the study's Eutric Leptosol. The response is confined to these nitrate-amended
+    and N2O-amended slurries. The field ranking of soil emissions, the Gleyic Luvisol
+    carbon-addition experiment, and proposed enzyme or gene mechanisms are not causal
+    edges for this habitat. The source's historical classification is preserved without
+    claiming a retrospective WRB-2022 diagnosis.
+  nodes:
+  - node_id: eutric_henault2001_habitat
+    label: Study-classified Eutric Leptosol from a rapeseed field
+    node_type: HABITAT
+    description: The Champagne-Burgundy soil was classified as Eutric Leptosol by
+      Hénault et al. and grown with rapeseed in the 1994-1995 field comparison. Table
+      I reports water pH 7.9 and organic carbon 30.9 g/kg. The complete modern Eutric
+      diagnostic chemistry and horizon measurements are not provided; this is an author-classified
+      example.
+    grounding: habitatmech:GOLD.bfd28de801
+  - node_id: eutric_henault2001_acetylene_nitrate
+    label: Acetylene versus no acetylene in nitrate-amended slurries
+    node_type: EXPERIMENTAL_FACTOR
+    description: Fresh 5-mm-sieved soil equivalent to 50 g dry mass in 565 mL flasks,
+      three replicate flasks per condition, 20 degrees C with continuous shaking for
+      approximately one week. Anaerobiosis was established by three evacuation/N2-refill
+      cycles. Acetylene comprised 2.5% of the gas atmosphere; the contemporaneous
+      pre-1996 protocol washed acetone-stabilized acetylene in water before use. No
+      exogenous carbon or chloramphenicol was added. Each flask in this arm received
+      50 mL KNO3 solution containing 100 mg N/L. The matched acetylene comparison,
+      not nitrate versus water, is selected.
+  - node_id: eutric_henault2001_nitrate_n2o
+    label: Accumulated N2O in the nitrate-amended assay
+    node_type: TRAIT
+    description: Gas-chromatographic N2O-N accumulation during the nitrate-amended
+      anaerobic incubation. It is not a direct N2 measurement or a field emission
+      flux.
+  - node_id: eutric_henault2001_acetylene_n2o
+    label: Acetylene versus no acetylene in N2O-amended slurries
+    node_type: EXPERIMENTAL_FACTOR
+    description: Fresh 5-mm-sieved soil equivalent to 50 g dry mass in 565 mL flasks,
+      three replicate flasks per condition, 20 degrees C with continuous shaking for
+      approximately one week. Anaerobiosis was established by three evacuation/N2-refill
+      cycles. Acetylene comprised 2.5% of the gas atmosphere; the contemporaneous
+      pre-1996 protocol washed acetone-stabilized acetylene in water before use. No
+      exogenous carbon or chloramphenicol was added. Each flask in this separate arm
+      received 50 mL water and 5 mL N2O. It is compared with the otherwise matched
+      N2O arm without acetylene.
+  - node_id: eutric_henault2001_n2o_disappearance
+    label: Net disappearance of added N2O
+    node_type: BIOLOGICAL_PROCESS
+    description: Loss of added N2O from the measured flask atmosphere during the N2O-amended
+      assay. The experiment supports acetylene-sensitive N2O consumption under these
+      conditions; the graph does not assign it to an exact enzyme, nosZ allele, taxon,
+      or directly measured N2 product.
+  edges:
+  - edge_id: eutric_henault2001_nitrate_context
+    subject: eutric_henault2001_habitat
+    predicate: is_experimental_context_for
+    object: eutric_henault2001_acetylene_nitrate
+    evidence:
+    - reference: DOI:10.1051/agro:2001165
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: Original Methods 2.1 and 2.3, Table I and Figure 3 identify the soil
+        and separate nitrate/N2O treatments. The carbon-amendment experiment in section
+        2.4 concerns a Gleyic Luvisol and is not evidence for this owner.
+  - edge_id: eutric_henault2001_n2o_context
+    subject: eutric_henault2001_habitat
+    predicate: is_experimental_context_for
+    object: eutric_henault2001_acetylene_n2o
+    evidence:
+    - reference: DOI:10.1051/agro:2001165
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: Original Methods 2.3 specifies the matched N2O-spiked treatment with
+        and without acetylene, distinct from the nitrate assay and the field measurements.
+  - edge_id: eutric_henault2001_nitrate_response
+    subject: eutric_henault2001_acetylene_nitrate
+    predicate: increases
+    object: eutric_henault2001_nitrate_n2o
+    evidence:
+    - reference: DOI:10.1051/agro:2001165
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: 'Original Figure 3, top-left Eutric Leptosol panel A, visually inspected:
+        solid acetylene curves accumulate N2O while the no-acetylene curve remains
+        near baseline at the later 96-168-hour observations. Results 3.2 corroborates
+        low transient N2O accumulation without the inhibitor. Symbols are means of
+        three replicates and error bars are standard errors or smaller than symbols.
+        No exact digitized effect size or significance test is inferred.'
+  - edge_id: eutric_henault2001_consumption_response
+    subject: eutric_henault2001_acetylene_n2o
+    predicate: decreases
+    object: eutric_henault2001_n2o_disappearance
+    evidence:
+    - reference: DOI:10.1051/agro:2001165
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: 'Original Figure 3, Eutric Leptosol panel B, visually inspected: added
+        N2O disappears by about 48 hours without acetylene, whereas the acetylene
+        treatment retains high N2O through the measured period. Results 3.2 corroborates
+        the efficient N2O-reduction capacity in this soil. The edge describes the
+        observed gas response; field sink behavior and a molecular inhibition mechanism
+        are not directly established.'
 curation_history:
-- timestamp: '2026-08-16T00:00:00Z'
-  curator: claude-opus-5
-  action: CONFIRM_UNGROUNDED
-  changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. Soil-classification
-    review: ''Eutric'' is a WRB QUALIFIER (base saturation >=50%), not a reference
-    soil group, so there is no term for it and there should not be — the same reading
-    already recorded for Acidic, Humid, Arid and the climatic zones. The concept the
-    path names is a eutric leptosol, which is a real habitat, and ENVO:00002241 ''leptosol''
-    is already attached as its parent. Confirmed rather than grounded. Path: Environmental
-    > Terrestrial > Soil > Leptosol > Eutric (source concept habitatmech:GOLD.bfd28de801)'
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: UNGROUNDED.'
-- timestamp: '2026-09-11T00:00:00Z'
-  curator: codex-gpt-5
+- timestamp: '2026-12-11T00:00:00Z'
+  curator: codex-gpt-6
+  action: CONFIRM_UNGROUNDED
+  changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM identity:
+    retain the source mint and qualified eutric-leptosol scope under ENVO:00002241
+    leptosol. The bare Eutric qualifier also applies to other soil groups, so it is
+    not an exact synonym or a stand-alone habitat identity. No new exact ontology
+    target is established by this bounded source and ontology inspection; do not repeat
+    the historical universal claim that no term can or should exist. The source GOLD
+    classification edition is not recorded. The updated definition states the current
+    WRB 2022 criterion with September 2024 corrections, including the shallow limiting-layer
+    case; it does not reclassify historical samples from incomplete chemical data.
+    Preserve node 6002 and its omitted frozen zero assertion count. A later committed
+    inventory reports three BioSamples and study Gs0154329, which must not replace
+    the frozen count or be described as no samples ever assigned. (source concept
+    habitatmech:GOLD.bfd28de801)'
+- timestamp: '2026-12-11T00:00:00Z'
+  curator: codex-gpt-6
   action: DEFINED
-  changes: Defined as 'eutric leptosol' under ENVO:00002241 'leptosol'. Definition
-    authored from the record's committed deep-research report under research/habitats/,
-    read in full; no new paid research was commissioned. GOLD's Environmental > Terrestrial
-    > Soil > Leptosol > Eutric source is interpreted as a eutric leptosol rather than
-    the bare WRB Eutric qualifier. ENVO:00002241 'leptosol' is the strictly broader
-    parent already inherited from GOLD's Leptosol path; grounding to that unqualified
-    parent would merge this path-qualified source with GOLD's broader Leptosol sibling.
-    The definition distinguishes eutric leptosol from eutrophic water bodies, calcaric,
-    rendzic, or lithic leptosols, calcisol, and other eutric reference soil groups.
-    No exact synonyms were authored because Eutric is context-dependent and base-rich
-    shallow soil phrases are descriptive rather than exact.
+  changes: Defined as 'eutric leptosol' under ENVO:00002241 'leptosol'. Use the Eutric
+    criterion for non-Histosols in the official World Reference Base for Soil Resources,
+    fourth edition 2022, corrected 24 September 2024, page 133; the original standard
+    and page image were inspected. Exchangeable cations are expressed in cmolc/kg.
+    The corrected definition includes the shallow-soil branch omitted from the prior
+    below-20-cm definition. Page 99 permits Eutric as a Leptosol qualifier. The GOLD
+    classification edition is unknown; this is an explicit modern definition, not
+    proof that historical Eutric classifications used the same depth or analytical
+    convention. The Eutric, Rendzic, Calcaric and Lithic concepts are not asserted
+    chemically disjoint merely because naming rules differ. Hénault et al. (2001),
+    DOI:10.1051/agro:2001165, supplies an experiment in soil identified by the authors
+    as Eutric Leptosol; its table lacks the complete exchangeable-cation and horizon
+    data needed to rediagnose that soil under WRB 2022. Keep the existing genus and
+    source mint; exclude the displaced bare qualifier as an exact alias.
+- timestamp: '2026-12-11T00:00:00Z'
+  curator: codex-gpt-6
+  action: SOURCE_SYNONYM_EXCLUDED
+  changes: Omitted automatic retention of displaced source label 'Eutric' when defining
+    habitatmech:GOLD.bfd28de801 as 'eutric leptosol'. Verbatim source attestations
+    are preserved. The standalone WRB qualifier Eutric is applicable to multiple reference
+    soil groups and is not coextensive with the full GOLD Soil > Leptosol > Eutric
+    habitat. Official WRB 2022 corrected 2024 pages 99 and 133 support the scoped
+    interpretation. Suppress only automatic exact-alias retention, preserving the
+    original GOLD label/path, mint, qualified definition and leptosol parent.
+- timestamp: '2026-12-11T21:41:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph eutric_henault2001_acetylene_assays. Two
+    paired laboratory gas assays compare acetylene addition with its absence in the
+    study's Eutric Leptosol. The response is confined to these nitrate-amended and
+    N2O-amended slurries. The field ranking of soil emissions, the Gleyic Luvisol
+    carbon-addition experiment, and proposed enzyme or gene mechanisms are not causal
+    edges for this habitat. The source's historical classification is preserved without
+    claiming a retrospective WRB-2022 diagnosis. Preserve the cited intervention,
+    endpoint, inference and access limitations; this example is not comprehensive
+    habitat mechanism coverage.
+  llm_assisted: true
+- timestamp: '2026-12-11T22:12:49Z'
+  curator: codex-gpt-6
+  action: CORRECT_CAUSAL_GRAPH
+  changes: 'Remove 4 optional full-text snippet fields under the abstract-only quotation
+    contract documented in issues #2284 and #2394, addressing #2471. Retain every
+    cited evidence item, detailed source locator and explanation, scientific claim,
+    experimental scope and stable graph/node/edge identifier. These items are NO_QUOTE,
+    not validated abstract quotations. No evidence exception is added; strict evidence
+    revalidation is pending.'
+  llm_assisted: true

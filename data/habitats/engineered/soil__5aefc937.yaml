@@ -1,8 +1,10 @@
 identifier: habitatmech:GOLD.e9844fc187
-label: Soil
+label: plant growth chamber soil
+definition: A soil that is contained within a plant growth chamber.
+definition_source: HabitatMech
 habitat_category: ENGINEERED
-grounding_status: NARROW
-mapping_status: SEEDED
+grounding_status: UNGROUNDED
+mapping_status: REVIEWED
 parent_habitats:
 - ENVO:00001998
 source_attestations:
@@ -10,13 +12,72 @@ source_attestations:
   source_id: gold.ecosystem:7692
   source_label: Soil
   source_path: Engineered > Artificial ecosystem > Plant growth chamber > Soil
-  mapping_predicate: skos:narrowMatch
   notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: plant_growth_chamber_soil_bowya2020_extract_colonization
+  title: A foliar cell-extract formulation increases recovery of an inoculated rhizobacterium
+  description: A growth-chamber pot experiment in non-autoclaved clay-loam soil provides
+    one example of this material. Rice cultivar Co51 grew in soil pre-inoculated with
+    the fluorescently tagged Pseudomonas chlororaphis strain ZSB15-M2. The selected
+    comparison is the complete Corynebacterium glutamicum cell-extract formulation
+    versus water, ten days after foliar spraying. It does not isolate an extract constituent,
+    root exudation, migration or growth as the mediator.
+  nodes:
+  - node_id: plant_growth_chamber_soil_bowya2020_soil
+    label: plant growth chamber soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.e9844fc187
+    description: Contained soil material, represented by the rice rhizosphere compartment
+      of agricultural soil in pots at 28 C, 90% relative humidity and a 12-hour photoperiod.
+      This is the second, soil-based experiment, not the separate sterile vermiculite/coco-peat
+      experiment.
+  - node_id: plant_growth_chamber_soil_bowya2020_foliar_extract
+    label: Foliar application of the specified 0.2% CGCE formulation
+    node_type: EXPERIMENTAL_FACTOR
+    description: Ten-day-old rice seedlings received 0.2% w/v CGCE, the filtered,
+      lyophilized sonication supernatant of washed C. glutamicum ATCC13032 cells,
+      reconstituted in water. The comparator is water spray. This is a whole preparation,
+      including any retained preparation constituents; no single molecule is assigned
+      the effect. The paper reports four replicates per treatment and pot repositioning,
+      but does not state random treatment allocation or independent destructive pots
+      at every sampling time.
+  - node_id: plant_growth_chamber_soil_bowya2020_colonization
+    label: ZSB15-M2 rhizosphere colonization measured by culturable cells
+    node_type: BIOLOGICAL_PROCESS
+    description: Endpoint recovery of fluorescent colonies on kanamycin-containing
+      LB, expressed as log CFU per gram soil dry weight. This measures the recoverable
+      introduced strain, not the total bacterial community, a growth rate or expression
+      of the fluorescent marker.
+  edges:
+  - edge_id: plant_growth_chamber_soil_bowya2020_context
+    subject: plant_growth_chamber_soil_bowya2020_soil
+    predicate: is_experimental_context_for
+    object: plant_growth_chamber_soil_bowya2020_foliar_extract
+    evidence:
+    - reference: PMID:32537377
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods, second experiment, and Figure 2 identify the soil-based chamber
+        setting. Soil provides context for the intervention; it does not cause spraying.
+        The study does not reconstruct original GOLD-bin membership.
+  - edge_id: plant_growth_chamber_soil_bowya2020_colonization_response
+    subject: plant_growth_chamber_soil_bowya2020_foliar_extract
+    predicate: increases
+    object: plant_growth_chamber_soil_bowya2020_colonization
+    evidence:
+    - reference: PMID:32537377
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Figure 2, left panel, shows higher day-10 rhizosphere recovery
+        for CGCE than water, with nonoverlapping Duncan-test letters a versus cd at
+        P<0.05. Select this same-day treatment contrast, not a before/after effect
+        or a claim that every non-rhizosphere treatment is indistinguishable. No numeric
+        fold change, plant-growth mediation or universal field effect is assigned.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
-  changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: NARROW.'
+  changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: UNGROUNDED.'
 - timestamp: '2026-10-11T00:00:00Z'
   curator: codex-gpt-5
   action: SOURCE_PARENT_EXCLUDED
@@ -29,3 +90,61 @@ curation_history:
     Preserve other fields, frozen source nodes/count units or omissions, independent
     parents and native lifecycle. Later source examples do not reconstruct original
     membership; shared endpoint #1398 is unchanged.'
+- timestamp: '2026-12-11T00:00:00Z'
+  curator: codex-gpt-6
+  action: CONFIRM_UNGROUNDED
+  changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM material
+    identity: soil contained in a plant growth chamber is distinct from the containing
+    apparatus. Preserve the source mint and soil genus ENVO:00001998. A bounded OLS
+    ENVO query for plant growth chamber returns no hits; it does not establish global
+    ontology absence. Carvalhais et al. PMID:23424661, DOI:10.1371/journal.pone.0056457,
+    explicitly describes natural soil in a controlled growth chamber. Bowya and Balachandar
+    PMID:32537377, DOI:10.1007/s13205-020-02275-5, supplies a separate soil-based
+    rice-chamber intervention. Preserve both frozen source nodes and omitted zero
+    ORGANISM count/unit, and the prior apparatus-parent exclusion. This decision removes
+    this witness from the implicit mapping route without resolving shared issue #1398.
+    Path: Engineered > Artificial ecosystem > Plant growth chamber > Soil (source
+    concept habitatmech:GOLD.e9844fc187)'
+- timestamp: '2026-12-11T00:00:00Z'
+  curator: codex-gpt-6
+  action: DEFINED
+  changes: 'Defined as ''plant growth chamber soil'' under ENVO:00001998 ''soil''.
+    The complete GOLD path identifies the soil material rather than the chamber or
+    whole experimental ecosystem. Inspected examples are Carvalhais et al. PMID:23424661
+    and Bowya and Balachandar PMID:32537377. Retain the source mint and independent
+    soil genus; ADD preserves the existing guarded apparatus-parent exclusion for
+    habitatmech:GOLD.86cf49cefb. Do not generalize a particular host plant, rhizosphere
+    compartment, soil origin, amendment or chamber setting into the habitat definition.
+    Path: Engineered > Artificial ecosystem > Plant growth chamber > Soil'
+- timestamp: '2026-12-11T00:00:00Z'
+  curator: codex-gpt-6
+  action: SOURCE_SYNONYM_EXCLUDED
+  changes: Omitted automatic retention of displaced source label 'Soil' when defining
+    habitatmech:GOLD.e9844fc187 as 'plant growth chamber soil'. Verbatim source attestations
+    are preserved. Unqualified Soil is broader than the material qualified by its
+    complete plant-growth-chamber path. Exclude the automatic exact alias while retaining
+    source wording, path, source nodes and zero-count omission. The experimental apparatus
+    and the soil microcosm system are not exact material synonyms.
+- timestamp: '2026-12-11T21:41:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph plant_growth_chamber_soil_bowya2020_extract_colonization.
+    A growth-chamber pot experiment in non-autoclaved clay-loam soil provides one
+    example of this material. Rice cultivar Co51 grew in soil pre-inoculated with
+    the fluorescently tagged Pseudomonas chlororaphis strain ZSB15-M2. The selected
+    comparison is the complete Corynebacterium glutamicum cell-extract formulation
+    versus water, ten days after foliar spraying. It does not isolate an extract constituent,
+    root exudation, migration or growth as the mediator. Preserve the cited intervention,
+    endpoint, inference and access limitations; this example is not comprehensive
+    habitat mechanism coverage.
+  llm_assisted: true
+- timestamp: '2026-12-11T22:12:49Z'
+  curator: codex-gpt-6
+  action: CORRECT_CAUSAL_GRAPH
+  changes: 'Remove 2 optional full-text snippet fields under the abstract-only quotation
+    contract documented in issues #2284 and #2394, addressing #2471. Retain every
+    cited evidence item, detailed source locator and explanation, scientific claim,
+    experimental scope and stable graph/node/edge identifier. These items are NO_QUOTE,
+    not validated abstract quotations. No evidence exception is added; strict evidence
+    revalidation is pending.'
+  llm_assisted: true

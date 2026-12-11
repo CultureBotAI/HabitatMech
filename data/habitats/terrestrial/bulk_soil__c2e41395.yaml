@@ -15,6 +15,75 @@ source_attestations:
   source_path: Environmental > Terrestrial > Soil > Grasslands > Bulk soil
   assertion_count: 2
   assertion_unit: ORGANISM
+causal_graphs:
+- graph_id: grassland_bulk_soil_nuccio2020_detritus_functional_diversity
+  title: Root detritus increases expressed functional diversity in a root-excluded
+    bulk-soil compartment
+  description: Nuccio et al. (2020) used Hopland Avena-native soil in oat microcosms
+    with paired root-excluding bulk-soil bags. The selected comparison is whole aged
+    root detritus versus no detritus within these bags at the final 22-day marked-root-age
+    harvest. Three biological replicates were destructively sampled per treatment
+    and timepoint. The endpoint is KEGG transcript Shannon diversity, not taxonomic
+    diversity or measured decomposition. This is the same experiment used for the
+    prepared rhizosphere-soil and microcosm-soil graphs; representing its distinct
+    bulk compartment does not provide independent replication.
+  nodes:
+  - node_id: grassland_bulk_soil_nuccio2020_soil
+    label: grassland bulk soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.af0455b502
+    description: Hopland soil collected beneath Avena barbata and packed into 1 micrometre
+      mesh bags on top of oat-microcosm sidecars. The bags excluded roots and rhizosphere
+      development while allowing moisture equilibration. The cited earlier soil protocol
+      describes annual-grassland origin; it is contextual evidence, not a claim that
+      separate studies used identical aliquots or original GOLD members.
+  - node_id: grassland_bulk_soil_nuccio2020_detritus
+    label: Whole aged oat-root detritus amendment in bulk-soil bags
+    node_type: EXPERIMENTAL_FACTOR
+    description: Each root-excluding bag contained 2 g soil, with 0.016 g Avena fatua
+      root detritus in the amended treatment and no added detritus in controls. Roots
+      were grown in sand, triple washed, dried, aged one year and chopped to approximately
+      1 mm. The full material amendment does not isolate carbon, nutrients or possible
+      inoculum. Random allocation was not stated in the inspected Methods.
+  - node_id: grassland_bulk_soil_nuccio2020_community
+    label: Bulk-soil microbial community profiled by expressed functional diversity
+    node_type: COMMUNITY
+    description: Shannon diversity of KEGG functional genes represented in community
+      mRNA transcripts, with reads rarefied for diversity analysis. This transcript-profile
+      summary does not measure absolute microbial abundance, organism richness, enzyme
+      catalytic rates or carbon flux. Transcript mapping aggregated related populations
+      at a relaxed 80 percent sequence-identity cutoff; no exact isolate or protein
+      activity is assigned.
+  edges:
+  - edge_id: grassland_bulk_soil_nuccio2020_context
+    subject: grassland_bulk_soil_nuccio2020_soil
+    predicate: is_experimental_context_for
+    object: grassland_bulk_soil_nuccio2020_detritus
+    evidence:
+    - reference: PMID:31953507
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Main Experimental design describes root-excluding 1 micrometre mesh bags,
+        2 g soil and the 0.016 g detritus treatment. The paired bulk-soil bags, not
+        the separate root-accessible sidecar surface, define the selected compartment.
+        Soil provides context and does not cause amendment application.
+  - edge_id: grassland_bulk_soil_nuccio2020_functional_diversity
+    subject: grassland_bulk_soil_nuccio2020_detritus
+    predicate: increases_expressed_functional_Shannon_diversity_of
+    object: grassland_bulk_soil_nuccio2020_community
+    evidence:
+    - reference: PMID:31953507
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Figure 2b at the final 22-day marked-root-age harvest assigns
+        bulk-plus-detritus letter b and unamended bulk letter c, supporting higher
+        KEGG transcript Shannon diversity by the reported Tukey HSD comparison. Three
+        biological replicates per treatment/timepoint and one-standard-error bars
+        are reported. No exact effect size or pairwise P value is supplied. Figure
+        2a bulk groups ab and b overlap, so no taxonomic Shannon increase is inferred.
+        The time axis is marked-root age, not assumed time since detritus application.
+        Moisture also changes with time; no causal moisture, enzyme activity, decomposition,
+        cross-feeding or plant-benefit pathway follows.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -49,3 +118,27 @@ curation_history:
     > Terrestrial > Soil > Grasslands > Bulk soil' is broader or context-dependent
     outside its GOLD path and is not an exact synonym of 'grassland bulk soil'; suppress
     automatic exact-synonym retention while preserving verbatim source provenance.
+- timestamp: '2026-12-11T21:41:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph grassland_bulk_soil_nuccio2020_detritus_functional_diversity.
+    Nuccio et al. (2020) used Hopland Avena-native soil in oat microcosms with paired
+    root-excluding bulk-soil bags. The selected comparison is whole aged root detritus
+    versus no detritus within these bags at the final 22-day marked-root-age harvest.
+    Three biological replicates were destructively sampled per treatment and timepoint.
+    The endpoint is KEGG transcript Shannon diversity, not taxonomic diversity or
+    measured decomposition. This is the same experiment used for the prepared rhizosphere-soil
+    and microcosm-soil graphs; representing its distinct bulk compartment does not
+    provide independent replication. Preserve the cited intervention, endpoint, inference
+    and access limitations; this example is not comprehensive habitat mechanism coverage.
+  llm_assisted: true
+- timestamp: '2026-12-11T22:12:49Z'
+  curator: codex-gpt-6
+  action: CORRECT_CAUSAL_GRAPH
+  changes: 'Remove 2 optional full-text snippet fields under the abstract-only quotation
+    contract documented in issues #2284 and #2394, addressing #2471. Retain every
+    cited evidence item, detailed source locator and explanation, scientific claim,
+    experimental scope and stable graph/node/edge identifier. These items are NO_QUOTE,
+    not validated abstract quotations. No evidence exception is added; strict evidence
+    revalidation is pending.'
+  llm_assisted: true

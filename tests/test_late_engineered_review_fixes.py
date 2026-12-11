@@ -80,17 +80,21 @@ def test_frozen_source_nodes_and_count_units_are_preserved(source, documents):
         assert "assertion_count" not in attestation and "assertion_unit" not in attestation
 
 
-def test_independent_genera_and_unresolved_mapping_contract_remain(documents):
-    for identifier in (
-        "habitatmech:GOLD.b1d707114a",
-        "habitatmech:GOLD.e9844fc187",
-        "habitatmech:GOLD.3e86b794ef",
-    ):
-        assert documents[identifier]["parent_habitats"] == ["ENVO:00001998"]
-        assert documents[identifier]["grounding_status"] == "NARROW"
-        assert documents[identifier]["mapping_status"] == "SEEDED"
-        # Hierarchy curation deliberately does not silently resolve shared #1398.
-        assert documents[identifier]["source_attestations"][0]["mapping_predicate"] == "skos:narrowMatch"
+def test_independent_genera_and_explicit_engineered_soil_identities(documents):
+    labels = {
+        "habitatmech:GOLD.b1d707114a": "microcosm soil",
+        "habitatmech:GOLD.e9844fc187": "plant growth chamber soil",
+        "habitatmech:GOLD.3e86b794ef": "mesocosm soil",
+    }
+    for identifier, label in labels.items():
+        doc = documents[identifier]
+        assert doc["parent_habitats"] == ["ENVO:00001998"]
+        assert doc["label"] == label
+        assert doc["grounding_status"] == "UNGROUNDED"
+        assert doc["mapping_status"] == "REVIEWED"
+        # Explicit material curation removes these witnesses from the implicit
+        # route; the shared endpoint contract remains a separate issue (#1398).
+        assert "mapping_predicate" not in doc["source_attestations"][0]
     assert documents["ENVO:01000653"]["parent_habitats"] == ["ENVO:01000658"]
     assert documents["ENVO:01003000"]["parent_habitats"] == ["ENVO:01000604"]
     assert documents["habitatmech:GOLD.8c6192908f"]["parent_habitats"] == ["ENVO:0010001"]

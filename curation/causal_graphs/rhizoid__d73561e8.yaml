@@ -1,0 +1,101 @@
+identifier: PO:0030078
+curation_history:
+- timestamp: '2026-12-11T21:41:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph rhizoid_kowal2018_fungal_colonization_growth. A resynthesized
+    Cephalozia bicuspidata–Pezoloma ericae association in axenic/monoxenic culture. The fungus
+    colonized liverwort rhizoids, and fungus-associated plants grew more than fungus-free controls.
+    Separate phosphorus and carbon tracer experiments support nutrient exchange but do not establish
+    the mediator of the growth response. This example does not assert the same response for
+    all plant rhizoids or for fungal rhizoids. Preserve the cited intervention, endpoint, inference
+    and access limitations; this example is not comprehensive habitat mechanism coverage.
+  llm_assisted: true
+- timestamp: '2026-12-11T22:12:49Z'
+  curator: codex-gpt-6
+  action: CORRECT_CAUSAL_GRAPH
+  changes: 'Remove 3 optional full-text snippet fields under the abstract-only quotation contract
+    documented in issues #2284 and #2394, addressing #2471. Retain every cited evidence item,
+    detailed source locator and explanation, scientific claim, experimental scope and stable
+    graph/node/edge identifier. These items are NO_QUOTE, not validated abstract quotations.
+    No evidence exception is added; strict evidence revalidation is pending.'
+  llm_assisted: true
+causal_graphs:
+- graph_id: rhizoid_kowal2018_fungal_colonization_growth
+  title: Growth responses to a rhizoid-colonizing fungus in cultured liverworts
+  description: A resynthesized Cephalozia bicuspidata–Pezoloma ericae association in axenic/monoxenic
+    culture. The fungus colonized liverwort rhizoids, and fungus-associated plants grew more
+    than fungus-free controls. Separate phosphorus and carbon tracer experiments support nutrient
+    exchange but do not establish the mediator of the growth response. This example does not
+    assert the same response for all plant rhizoids or for fungal rhizoids.
+  nodes:
+  - node_id: rhizoid_kowal2018_habitat
+    label: rhizoid
+    node_type: HABITAT
+    description: The colonized anatomical structure is the rhizoid of the leafy liverwort Cephalozia
+      bicuspidata. Figure 1B directly depicts the resynthesized fungal association in a rhizoid.
+      The graph uses this plant-rhizoid example within the broader PO class.
+    grounding: PO:0030078
+  - node_id: rhizoid_kowal2018_fungus
+    label: Rhizoid colonization by Pezoloma ericae versus fungus-free culture
+    node_type: EXPERIMENTAL_FACTOR
+    description: The fungal isolate came from the same Thursley Common liverwort collection
+      as the host, collected in autumn 2012. Approximately 7 mm2 fungal fragments were introduced
+      to axenically grown plants on 1.5% Phytagel without added nutrients. After microscopic
+      confirmation of rhizoid colonization, colonized and fungus-free plants were replated individually
+      for the six-week assay. A separate six-month culture comparison measured plant dry biomass.
+      The treatment represents the whole fungal association, not a specific gene, metabolite
+      or nutrient-transfer step. Randomization and blinded measurement are not reported in the
+      inspected Methods.
+  - node_id: rhizoid_kowal2018_surface
+    label: Six-week increase in liverwort stem-and-leaf surface area
+    node_type: BIOLOGICAL_PROCESS
+    description: Growth was calculated from photographs taken before and after six weeks, measuring
+      each leafy stem including its leaves with ImageJ. The measured host outcome is not fungal
+      biomass or the area of the rhizoid alone. The reported group sizes are 16 and 22.
+  - node_id: rhizoid_kowal2018_biomass
+    label: Liverwort dry biomass after six months
+    node_type: TRAIT
+    description: Freeze-dried host biomass in the fungus-associated and liverwort-only cultures,
+      six replicates per group. Initial stems were weighed to ensure comparable starting masses.
+      The three fungus-only vessels used as radiotracer controls are not the plant-growth control
+      group.
+  edges:
+  - edge_id: rhizoid_kowal2018_context
+    subject: rhizoid_kowal2018_habitat
+    predicate: is_experimental_context_for
+    object: rhizoid_kowal2018_fungus
+    evidence:
+    - reference: PMID:29300826
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: Accepted manuscript original PDF pp7-10 and Figure 1B on p24, visually inspected,
+        place the resynthesized association within the rhizoids. The publisher version rendered
+        through PMC independently states the same tissue localization. This is a culture experiment;
+        a field-wide benefit or whole-moss community mechanism is not claimed.
+  - edge_id: rhizoid_kowal2018_surface_growth
+    subject: rhizoid_kowal2018_fungus
+    predicate: increases
+    object: rhizoid_kowal2018_surface
+    evidence:
+    - reference: PMID:29300826
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: Original accepted manuscript pp10-12 and Figure 3A/caption on pp22 and26, visually
+        inspected, support increased surface-area growth relative to fungus-free controls after
+        six weeks, P < 0.01 by t-test. The caption reports group sizes 16 and22; no exact effect
+        size or unreported allocation of those sample sizes is inferred. The published PMC text
+        corroborates the direction and endpoint.
+  - edge_id: rhizoid_kowal2018_dry_biomass
+    subject: rhizoid_kowal2018_fungus
+    predicate: increases
+    object: rhizoid_kowal2018_biomass
+    evidence:
+    - reference: PMID:29300826
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: Original accepted manuscript pp11-12 and Figure 3B/caption on pp22 and26 report
+        greater dry biomass with the fungus, Mann-Whitney U = 2, two-tailed P = 0.0087, six
+        plants per group. Discussion on p13 explicitly leaves open whether growth reflects fungal
+        remineralization rather than increased uptake of fungal-acquired phosphorus. No phosphorus-transfer-to-growth
+        causal edge is asserted. Supplementary protocols and Table S1 were not acquired.

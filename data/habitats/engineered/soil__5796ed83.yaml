@@ -1,8 +1,10 @@
 identifier: habitatmech:GOLD.b1d707114a
-label: Soil
+label: microcosm soil
+definition: A soil that is contained in an experimentally controlled microcosm.
+definition_source: HabitatMech
 habitat_category: ENGINEERED
-grounding_status: NARROW
-mapping_status: SEEDED
+grounding_status: UNGROUNDED
+mapping_status: REVIEWED
 parent_habitats:
 - ENVO:00001998
 source_attestations:
@@ -10,13 +12,88 @@ source_attestations:
   source_id: gold.ecosystem:8234
   source_label: Soil
   source_path: Engineered > Artificial ecosystem > Microcosm > Soil
-  mapping_predicate: skos:narrowMatch
   notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: microcosm_soil_nuccio2020_detritus_diversity
+  title: Root detritus amendment increases bacterial diversity in an oat rhizosphere
+    experiment
+  description: A rhizosphere compartment in a soil-filled oat microcosm represents
+    one example of this material. Nuccio et al. (2020) grew Avena fatua in microcosms
+    containing Bearwallow-Hellman loam collected beneath Avena barbata at Hopland,
+    California. The selected contrast compares root-detritus-amended and unamended
+    rhizosphere soil at the final, 22-day root-age timepoint. It represents one controlled
+    soil experiment, with three biological replicates per treatment and timepoint.
+    The measured response is bacterial taxonomic Shannon diversity, not a decomposition
+    rate, a functional-diversity increase, or a molecular mechanism. The independent
+    harvests at earlier times are not repeated measurements of the same soil sample.
+    The rhizosphere-soil graph uses the same experiment; reuse does not provide independent
+    replication.
+  nodes:
+  - node_id: microcosm_soil
+    label: microcosm soil
+    node_type: HABITAT
+    description: 'Soil contained in an experimental microcosm, represented here by
+      the oat rhizosphere compartment: Soil directly influenced by living plant roots,
+      represented here by soil collected within approximately 2 mm of marked oat-root
+      segments and separated from the roots before analysis.'
+    grounding: habitatmech:GOLD.b1d707114a
+  - node_id: microcosm_soil_nuccio2020_root_detritus
+    label: Aged oat-root detritus amendment of the root-accessible soil layer
+    node_type: EXPERIMENTAL_FACTOR
+    description: The sidecar surface layer contained 0.4 g of Avena fatua root detritus
+      mixed into 50 g soil above 100 g unamended sidecar soil. The root material had
+      been grown in sand, triple washed, dried, aged one year and chopped to approximately
+      1 mm. Controls received the same surface layer without added root detritus.
+      This is the complete detritus amendment, not an isolated carbon, nutrient or
+      microbial-inoculum factor.
+  - node_id: microcosm_soil_nuccio2020_bacterial_community
+    label: Sampled bacterial community in rhizosphere soil
+    node_type: COMMUNITY
+    description: The community profiled with 16S rRNA gene amplicons for the taxonomic
+      Shannon diversity endpoint in Figure 2a. Reads were rarefied for diversity analysis.
+      The Shannon index summarizes the sampled assemblage; it does not measure absolute
+      bacterial population size or a microbial process rate.
+  edges:
+  - edge_id: microcosm_soil_nuccio2020_detritus_context
+    subject: microcosm_soil
+    predicate: is_experimental_context_for
+    object: microcosm_soil_nuccio2020_root_detritus
+    evidence:
+    - reference: PMID:31953507
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Main Methods, Experimental design and Sample collection, and original
+        Supplementary Figure S1 identify the soil, amendment, marked root segments
+        and destructive sampling. Roots were removed before soil analysis. The separate
+        root-excluding mesh bags are not the comparator for this selected within-rhizosphere
+        amendment contrast. The habitat provides experimental context and does not
+        itself cause addition of detritus.
+  - edge_id: microcosm_soil_nuccio2020_detritus_increases_shannon
+    subject: microcosm_soil_nuccio2020_root_detritus
+    predicate: increases_Shannon_diversity_of
+    object: microcosm_soil_nuccio2020_bacterial_community
+    evidence:
+    - reference: PMID:31953507
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Figure 2a at the final 22-day root-age timepoint assigns the
+        amended rhizosphere group letter a and the unamended rhizosphere group letter
+        b, supporting higher taxonomic Shannon diversity by the reported Tukey HSD
+        comparison. There are three biological replicates per treatment and timepoint,
+        and plotted error bars denote one standard error. The Results and caption
+        explicitly identify this endpoint as 16S rRNA gene-based taxonomic diversity,
+        distinct from the RNA-based composition and transcript analyses elsewhere
+        in the study. Random assignment is not stated in the inspected Methods. No
+        exact effect size or pairwise P value is supplied. The x-axis tracks marked-root
+        age and is not equated to days since detritus addition. Figure 2b does not
+        establish a significant functional-diversity increase for this same rhizosphere
+        comparison; neither decomposition rates, niche mediation, cross-feeding nor
+        a general field-soil response is inferred.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
-  changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: NARROW.'
+  changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: UNGROUNDED.'
 - timestamp: '2026-10-11T00:00:00Z'
   curator: codex-gpt-5
   action: SOURCE_PARENT_EXCLUDED
@@ -28,3 +105,65 @@ curation_history:
     source-path contribution. Preserve other fields, frozen source nodes/count units
     or omissions, independent parents and native lifecycle. Later source examples
     do not reconstruct original membership; shared endpoint #1398 is unchanged.'
+- timestamp: '2026-12-11T00:00:00Z'
+  curator: codex-gpt-6
+  action: CONFIRM_UNGROUNDED
+  changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM material
+    identity: the complete GOLD path denotes soil contained in a microcosm, not the
+    whole experimental vivarium. Preserve the qualified source mint and soil genus
+    ENVO:00001998. A current bounded OLS ENVO search for microcosm returns only ENVO:01000621
+    microcosm, a vivarium rather than its soil material; no exact soil-material equivalent
+    is established. Nuccio et al. PMID:31953507, DOI:10.1038/s41396-019-0582-x, describes
+    soil packed into experimental oat microcosms. Preserve both frozen source nodes
+    and omitted zero ORGANISM count/unit; later sample descriptions do not reconstruct
+    original membership. Keep the prior guarded apparatus-parent exclusion and its
+    event. This explicit ITEM decision removes this witness from the implicit mapping
+    route, without repairing shared issue #1398. Path: Engineered > Artificial ecosystem
+    > Microcosm > Soil (source concept habitatmech:GOLD.b1d707114a)'
+- timestamp: '2026-12-11T00:00:00Z'
+  curator: codex-gpt-6
+  action: DEFINED
+  changes: 'Defined as ''microcosm soil'' under ENVO:00001998 ''soil''. The complete
+    GOLD path distinguishes contained soil material from the system called soil microcosm.
+    Nuccio et al. PMID:31953507, DOI:10.1038/s41396-019-0582-x, provides an inspected
+    soil-filled microcosm example. ADD retains the independent soil genus and the
+    existing guarded exclusion of the apparatus parent ENVO:01000621. Do not require
+    oats, rhizosphere sampling, a particular soil origin, amendments or the reported
+    apparatus dimensions in the general identity. Path: Engineered > Artificial ecosystem
+    > Microcosm > Soil'
+- timestamp: '2026-12-11T00:00:00Z'
+  curator: codex-gpt-6
+  action: SOURCE_SYNONYM_EXCLUDED
+  changes: Omitted automatic retention of displaced source label 'Soil' when defining
+    habitatmech:GOLD.b1d707114a as 'microcosm soil'. Verbatim source attestations
+    are preserved. Unqualified Soil is broader than the material qualified by the
+    complete microcosm path. Exclude its automatic exact alias while preserving original
+    source wording, path, source nodes and zero-count omission. The experimental system
+    soil microcosm is also not an exact synonym of its material.
+- timestamp: '2026-12-11T21:41:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph microcosm_soil_nuccio2020_detritus_diversity.
+    A rhizosphere compartment in a soil-filled oat microcosm represents one example
+    of this material. Nuccio et al. (2020) grew Avena fatua in microcosms containing
+    Bearwallow-Hellman loam collected beneath Avena barbata at Hopland, California.
+    The selected contrast compares root-detritus-amended and unamended rhizosphere
+    soil at the final, 22-day root-age timepoint. It represents one controlled soil
+    experiment, with three biological replicates per treatment and timepoint. The
+    measured response is bacterial taxonomic Shannon diversity, not a decomposition
+    rate, a functional-diversity increase, or a molecular mechanism. The independent
+    harvests at earlier times are not repeated measurements of the same soil sample.
+    The rhizosphere-soil graph uses the same experiment; reuse does not provide independent
+    replication. Preserve the cited intervention, endpoint, inference and access limitations;
+    this example is not comprehensive habitat mechanism coverage.
+  llm_assisted: true
+- timestamp: '2026-12-11T22:12:49Z'
+  curator: codex-gpt-6
+  action: CORRECT_CAUSAL_GRAPH
+  changes: 'Remove 2 optional full-text snippet fields under the abstract-only quotation
+    contract documented in issues #2284 and #2394, addressing #2471. Retain every
+    cited evidence item, detailed source locator and explanation, scientific claim,
+    experimental scope and stable graph/node/edge identifier. These items are NO_QUOTE,
+    not validated abstract quotations. No evidence exception is added; strict evidence
+    revalidation is pending.'
+  llm_assisted: true

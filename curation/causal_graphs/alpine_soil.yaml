@@ -1,0 +1,110 @@
+identifier: ENVO:00005741
+causal_graphs:
+- graph_id: alpine_soil_zhong2018_warming_assays
+  title: Alpine meadow warming, bacterial markers and N2O assay potential
+  description: A randomized field-warming experiment provides a bounded alpine-soil example.
+    Soil moisture, bacterial ribosomal-gene abundance and a later inhibitor-sensitive N2O assay
+    are separate measured responses; the graph does not turn their correlation into a causal
+    sequence. Preserve management history, plot replication, assay conditions and the source
+    text/figure inconsistencies.
+  nodes:
+  - node_id: alpine_soil_zhong2018_habitat
+    label: alpine soil
+    node_type: HABITAT
+    description: A bounded example from Gelic Cambisol soil in an alpine meadow at Haibei, Tibetan
+      Plateau, 3250 m elevation. Five 0-20 cm cores, including the organic layer, were composited
+      per plot on 15 August 2015. The experiment does not represent every alpine soil.
+    grounding: ENVO:00005741
+  - node_id: alpine_soil_zhong2018_warming
+    label: Long-term infrared field warming
+    node_type: EXPERIMENTAL_FACTOR
+    description: Warming began in May 2006 in sixteen randomized 3 m plots, four per warming-by-grazing
+      combination. Summer canopy targets were 1.2 degrees C above controls by day and 1.7 degrees
+      C at night; winter heater output was set manually. Earlier summer grazing was replaced
+      in 2011-2015 by approximately 50% litter cutting and removal in October and March, described
+      by the authors as simulated winter grazing. Warming effects are assessed across these
+      management strata.
+  - node_id: alpine_soil_zhong2018_moisture
+    label: Gravimetric soil water content
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Water content measured by drying soil at 105 degrees C for 24 hours. This is
+      the sampled soil moisture response, not an independently manipulated mediator of the microbial
+      endpoints.
+  - node_id: alpine_soil_zhong2018_bacterial_marker
+    label: Bacterial 16S ribosomal-gene copy abundance
+    node_type: QUALITY
+    description: qPCR using primers 341F and 534R quantified bacterial ribosomal DNA copies
+      per gram of dry soil. The marker is not a nitrogen-cycle functional gene, gene expression
+      measurement, viable-cell count or exact protein example.
+  - node_id: alpine_soil_zhong2018_n2o_potential
+    label: Streptomycin-sensitive potential N2O production
+    node_type: BIOLOGICAL_PROCESS
+    description: 'Operational BDEA endpoint: the difference between uninhibited and streptomycin-supplemented
+      N2O production rates in soil amended with nitrate, glucose and glutamate, at 100% water-holding
+      capacity under N2 headspace and 28 degrees C for 48 hours. It estimates an inhibitor-sensitive
+      component under standardized assay conditions; it does not directly measure bacterial
+      field N2O flux or establish inhibitor specificity.'
+  edges:
+  - edge_id: alpine_soil_zhong2018_context
+    subject: alpine_soil_zhong2018_habitat
+    predicate: is_experimental_context_for
+    object: alpine_soil_zhong2018_warming
+    evidence:
+    - reference: DOI:10.5194/bg-15-4447-2018
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods sections 2.1-2.2 identify the alpine meadow, Gelic Cambisols and randomized
+        factorial field treatments. The 2015 sample pools five cores within each plot; the experimental
+        replication is four plots per treatment, not twenty independent cores. This edge records
+        experimental context rather than habitat-caused warming.
+  - edge_id: alpine_soil_zhong2018_moisture_response
+    subject: alpine_soil_zhong2018_warming
+    predicate: decreases
+    object: alpine_soil_zhong2018_moisture
+    evidence:
+    - reference: DOI:10.5194/bg-15-4447-2018
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Original Figure 1c and Table 1 agree that field warming reduced gravimetric moisture
+        (warming P<0.01; interaction P=0.72). The graph retains the treatment response without
+        asserting that this moisture change mediates either microbial endpoint.
+  - edge_id: alpine_soil_zhong2018_marker_response
+    subject: alpine_soil_zhong2018_warming
+    predicate: increases
+    object: alpine_soil_zhong2018_bacterial_marker
+    evidence:
+    - reference: DOI:10.5194/bg-15-4447-2018
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Original Figure 3a shows higher bacterial marker abundance in both warmed management
+        strata, consistent with the Table 1 warming effect (P<0.01; interaction P=0.75). Section
+        2.3 establishes a 16S qPCR assay despite the Results heading calling these functional
+        genes. The prose grazing direction and stated abundance range conflict with the plot;
+        no grazing-response edge or digitized effect size is selected.
+  - edge_id: alpine_soil_zhong2018_potential_response
+    subject: alpine_soil_zhong2018_warming
+    predicate: increases_assay_potential_of
+    object: alpine_soil_zhong2018_n2o_potential
+    evidence:
+    - reference: DOI:10.5194/bg-15-4447-2018
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Table 1 reports a warming main effect on BDEA (P=0.04; interaction P=0.07), and
+        the original Figure 4 panel labeled BDEA shows increased assay potential. The caption
+        assigns the panel letters inconsistently with its axes, so identification uses the BDEA
+        axis and Table 1. Section 2.4 defines the endpoint by subtraction of the streptomycin
+        treatment from the uninhibited assay. Total potential N2O production did not show a
+        significant warming effect (TDEA P=0.34). No total field-emission increase, fungal dominance,
+        archaeal exclusion or protein-specific mechanism is inferred.
+curation_history:
+- timestamp: '2026-12-11T21:41:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph alpine_soil_zhong2018_warming_assays. A randomized
+    field-warming experiment provides a bounded alpine-soil example. Soil moisture, bacterial
+    ribosomal-gene abundance and a later inhibitor-sensitive N2O assay are separate measured
+    responses; the graph does not turn their correlation into a causal sequence. Preserve management
+    history, plot replication, assay conditions and the source text/figure inconsistencies.
+    Preserve the cited intervention, endpoint, inference and access limitations; this example
+    is not comprehensive habitat mechanism coverage.
+  llm_assisted: true

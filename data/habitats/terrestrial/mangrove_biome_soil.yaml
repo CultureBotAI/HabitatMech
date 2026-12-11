@@ -68,16 +68,14 @@ causal_graphs:
     description: Chloroform fumigation-extraction estimate per dry soil mass, using
       0.5 M K2SO4 extraction and conversion coefficient 0.45; five incubation jars
       per treatment combination.
-  - node_id: mangrove_biome_soil_craig_shannon
-    label: Bacterial Shannon diversity at day 15
-    node_type: ENVIRONMENTAL_PARAMETER
-    description: Shannon index from rarefied 16S rRNA V4 amplicon data, 11993 reads
-      per library, from three jars per nutrient-by-oxygen combination.
-  - node_id: mangrove_biome_soil_craig_simpson
-    label: Bacterial Simpson diversity at day 15
-    node_type: ENVIRONMENTAL_PARAMETER
-    description: Simpson index from the same rarefied 16S rRNA V4 dataset as the Shannon
-      endpoint; these two indices are correlated summaries, not independent experiments.
+  - node_id: mangrove_biome_soil_craig_bacterial_community
+    label: Sampled bacterial community after 15 days of incubation
+    node_type: COMMUNITY
+    description: Bacterial assemblage sampled from three jars per nutrient-by-oxygen
+      combination. Shannon and Simpson diversity summarize the same DNA-based 16S
+      rRNA V4 amplicon dataset, rarefied to 11993 reads per library; they are correlated
+      measures of this assemblage, not separate communities, physicochemical habitat
+      axes or independent experiments.
   edges:
   - edge_id: mangrove_biome_soil_has_craig_nitrogen_experiment
     subject: mangrove_biome_soil
@@ -106,8 +104,8 @@ causal_graphs:
         decline under ambient oxygen is asserted.
   - edge_id: mangrove_biome_soil_n_decreases_shannon
     subject: mangrove_biome_soil_craig_n_addition
-    predicate: decreases
-    object: mangrove_biome_soil_craig_shannon
+    predicate: decreases_Shannon_diversity_of
+    object: mangrove_biome_soil_craig_bacterial_community
     evidence:
     - reference: DOI:10.1016/j.soilbio.2020.108076
       supports: SUPPORT
@@ -119,8 +117,8 @@ causal_graphs:
         community, not an absolute cell count or a measured ecosystem process.
   - edge_id: mangrove_biome_soil_n_decreases_simpson
     subject: mangrove_biome_soil_craig_n_addition
-    predicate: decreases
-    object: mangrove_biome_soil_craig_simpson
+    predicate: decreases_Simpson_diversity_of
+    object: mangrove_biome_soil_craig_bacterial_community
     evidence:
     - reference: DOI:10.1016/j.soilbio.2020.108076
       supports: SUPPORT
@@ -156,3 +154,10 @@ curation_history:
     separate day-15 responses. Preserve reduced-oxygen scope for microbial biomass
     and the distinct five-jar versus three-jar assay replication. Do not infer biochemical
     or taxon mediation.
+- timestamp: '2026-12-11T21:41:23Z'
+  curator: codex-gpt-6
+  action: CORRECT_CAUSAL_GRAPH
+  changes: Correct the Craig diversity representation to a sampled COMMUNITY with
+    separate Shannon- and Simpson-specific response predicates. Preserve every graph/edge
+    ID, evidence, experimental scope, prior events and current material identity.
+  llm_assisted: true
