@@ -13,6 +13,119 @@ source_attestations:
   source_id: gold.ecosystem:7691
   source_label: Mineral soil core
   source_path: Environmental > Terrestrial > Soil > Palsa > Mineral soil core
+causal_graphs:
+- graph_id: palsa_mineral_patzner2020_chemical_extraction
+  title: Chemical release of extractable organic carbon from palsa mineral soil
+  description: A controlled laboratory extraction of dried mineral-horizon subsamples
+    from one palsa core. The operational carbon pool is defined by reagent and blank
+    corrections; the experiment does not measure microbial carbon mineralization or
+    field thaw-driven emissions.
+  nodes:
+  - node_id: palsa_mineral_patzner2020_soil
+    label: palsa mineral soil core
+    node_type: HABITAT
+    description: Mineral-horizon material below peat in Palsa A at Stordalen mire,
+      Sweden, sampled in July 2018. The core represents the seasonally thawed active
+      layer; predominantly ice-containing bottom material was excluded. Core compaction
+      limits interpretation of reported depths.
+    grounding: habitatmech:GOLD.d732aac660
+  - node_id: palsa_mineral_patzner2020_extraction
+    label: Dithionite-citrate extraction of dried mineral soil
+    node_type: EXPERIMENTAL_FACTOR
+    description: Duplicate 0.3 g dry-soil aliquots received 6.25 mL extractant containing
+      0.27 M citrate, 0.11 M bicarbonate and 0.1 M dithionite for 16 hours at room
+      temperature under nitrogen. Sodium-chloride/bicarbonate controls matched ionic
+      strength and pH.
+  - node_id: palsa_mineral_patzner2020_extract_carbon
+    label: Control-corrected organic carbon released into the extract
+    node_type: CHEMICAL
+    description: Dissolved organic carbon remaining after subtraction of the citrate
+      blank and sodium-chloride/bicarbonate extraction control. This is an operational
+      estimate of reactive-iron-associated carbon, not a measured in situ decomposition
+      rate.
+  edges:
+  - edge_id: palsa_mineral_patzner2020_chemical_context
+    subject: palsa_mineral_patzner2020_soil
+    predicate: has_experimental_assay
+    object: palsa_mineral_patzner2020_extraction
+    evidence:
+    - reference: DOI:10.1038/s41467-020-20102-6
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Methods, core splitting and selective extractions: Palsa A mineral material
+        was separated from the organic horizon and transition zone, frozen, then dried
+        at 20 degrees Celsius under nitrogen before duplicate chemical extractions.
+        Duplicate extractions are analytical replicates, not independent palsa sites.'
+  - edge_id: palsa_mineral_patzner2020_chemical_carbon_response
+    subject: palsa_mineral_patzner2020_extraction
+    predicate: increases
+    object: palsa_mineral_patzner2020_extract_carbon
+    evidence:
+    - reference: DOI:10.1038/s41467-020-20102-6
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Results, dissolution of reactive iron minerals; Figure 4a and Methods,
+        dithionite-citrate. Both mineral-horizon intervals in Palsa A show positive
+        corrected carbon release. The sodium-chloride control and citrate blank are
+        subtracted. No numerical percentage is encoded because the main-text concentration
+        and percentage ranges require clarification from the unavailable supplementary
+        table. This chemical contrast does not demonstrate microbial release or nanoscale
+        Fe-C colocalization in the mineral horizon.
+- graph_id: palsa_mineral_patzner2020_iron_reduction_enrichment
+  title: Iron-reduction endpoint in palsa mineral-soil enrichment cultures
+  description: Growth-dependent most-probable-number cultures inoculated from the
+    palsa mineral horizon. The endpoint shows iron-reduction potential under the supplied
+    medium; the field thaw gradient and the separately isolated fen bacterium are
+    outside this graph.
+  nodes:
+  - node_id: palsa_mineral_patzner2020_soil
+    label: palsa mineral soil core
+    node_type: HABITAT
+    description: Mineral-horizon material below peat in Palsa A at Stordalen mire,
+      Sweden, sampled in July 2018. The core represents the seasonally thawed active
+      layer; predominantly ice-containing bottom material was excluded. Core compaction
+      limits interpretation of reported depths.
+    grounding: habitatmech:GOLD.d732aac660
+  - node_id: palsa_mineral_patzner2020_inoculation
+    label: Mineral-soil inoculation of anoxic ferrihydrite enrichment medium
+    node_type: EXPERIMENTAL_FACTOR
+    description: A soil dilution series was incubated in freshwater medium containing
+      acetate, lactate and two-line ferrihydrite for eight weeks at 20 degrees Celsius
+      in the dark. Each dilution had seven inoculated wells and an uninoculated medium
+      control.
+  - node_id: palsa_mineral_patzner2020_reduction_endpoint
+    label: Visible reduced-iron endpoint in positive enrichment wells
+    node_type: COMMUNITY_PROCESS
+    description: Black reduced-iron mineral formation was used as the positive endpoint
+      for most-probable-number estimation. It does not identify an individual enzyme,
+      species or field iron-reduction rate.
+  edges:
+  - edge_id: palsa_mineral_patzner2020_enrichment_context
+    subject: palsa_mineral_patzner2020_soil
+    predicate: has_experimental_assay
+    object: palsa_mineral_patzner2020_inoculation
+    evidence:
+    - reference: DOI:10.1038/s41467-020-20102-6
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods, MPN counts, and Figure 2b include the palsa mineral horizon.
+        Seven wells per dilution provide technical culture replication. The palsa
+        material is distinct from the fen isolate later assigned by 16S similarity
+        to Cupriavidus metallidurans.
+  - edge_id: palsa_mineral_patzner2020_enrichment_reduction_response
+    subject: palsa_mineral_patzner2020_inoculation
+    predicate: enables
+    object: palsa_mineral_patzner2020_reduction_endpoint
+    evidence:
+    - reference: DOI:10.1038/s41467-020-20102-6
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Methods, MPN counts: inoculated positive wells developed black reduced-iron
+        minerals while uninoculated amended-medium controls remained rusty-orange.
+        Figure 2b and Results report approximately 2000 culturable Fe(III)-reducing
+        cells per g in mineral horizons, with no detected increase across the thaw
+        stages. The assay does not separate specific carbon donors, identify a pure
+        palsa isolate, or provide a sterile-soil-inoculum comparison for abiotic carryover.'
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -23,7 +136,7 @@ curation_history:
   action: CONFIRM_UNGROUNDED
   changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
     GOLD ''Environmental > Terrestrial > Soil > Palsa > Mineral soil core'' denotes
-    mineral soil beneath a permafrost palsa mound (PMID 24614055; DOI:10.1038/nature13005).
+    mineral soil beneath a permafrost palsa mound (Palsa mineral-soil study: DOI:10.1038/s41467-020-20102-6).
     Path: Environmental > Terrestrial > Soil > Palsa > Mineral soil core (source concept
     habitatmech:GOLD.d732aac660)'
 - timestamp: '2026-10-17T00:00:00Z'
@@ -31,8 +144,9 @@ curation_history:
   action: DEFINED
   changes: 'Defined as ''palsa mineral soil core'' under ENVO:00001998 ''soil''. ITEM
     curation: GOLD ''Environmental > Terrestrial > Soil > Palsa > Mineral soil core''
-    denotes mineral soil beneath a permafrost palsa mound (PMID 24614055; DOI:10.1038/nature13005).
-    Path: Environmental > Terrestrial > Soil > Palsa > Mineral soil core'
+    denotes mineral soil beneath a permafrost palsa mound (Palsa mineral-soil study:
+    DOI:10.1038/s41467-020-20102-6). Path: Environmental > Terrestrial > Soil > Palsa
+    > Mineral soil core'
 - timestamp: '2026-10-17T00:00:00Z'
   curator: antigravity
   action: SOURCE_SYNONYM_EXCLUDED
@@ -43,3 +157,11 @@ curation_history:
     ambiguous, or names a host/disease/process rather than the defined habitat 'palsa
     mineral soil core'; suppress automatic exact-synonym retention while preserving
     verbatim source provenance.
+- timestamp: '2026-12-11T01:26:10Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add four scoped laboratory edges in separate chemical-extraction and iron-reduction
+    enrichment graphs for palsa mineral soil. Preserve active-layer sampling, analytical
+    and culture replication, operational endpoints and controls; leave field thaw
+    causation, individual pathways and taxon-specific mechanisms unresolved.
+  llm_assisted: true
