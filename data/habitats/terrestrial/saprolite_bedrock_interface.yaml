@@ -1,8 +1,7 @@
 identifier: habitatmech:GOLD.e69b79f3ef
 label: saprolite-bedrock interface
-definition: An environmental system located at the deep critical-zone weathering front
-  where chemically weathered saprolite transitions into coherent parent bedrock, supporting
-  chemolithoautotrophic iron- and sulfur-oxidizing microorganisms.
+definition: An environmental system at the weathering transition between chemically
+  weathered saprolite and its parent bedrock.
 definition_source: HabitatMech
 habitat_category: TERRESTRIAL
 grounding_status: UNGROUNDED
@@ -18,26 +17,168 @@ source_attestations:
   source_id: gold.ecosystem:6084
   source_label: Saprolite–Bedrock interface
   source_path: Environmental > Terrestrial > Saprolite–Bedrock interface
+causal_graphs:
+- graph_id: saprolite_interface_napieralski_oxidation_acid_assay
+  title: Interface-derived microbial oxidation and subsequent acid extractability
+  description: A bounded laboratory experiment links natural interface inocula to
+    quartz-diorite iron oxidation and later ion-specific acid-extraction responses.
+    The fresh ground substrate, near-neutral incubation and subsequent acid challenge
+    remain distinct. Results do not establish field weathering rates, universal interface
+    responses, a sulfur-oxidation requirement, or protein-specific causality.
+  nodes:
+  - node_id: saprolite_interface_napieralski_habitat
+    label: Saprolite-bedrock interface
+    node_type: HABITAT
+    description: The rindlet-saprolite transition at Guaba Ridge, Luquillo Critical
+      Zone Observatory, Puerto Rico. Three interface samples supplied inocula for
+      a laboratory experiment using fresh ground quartz diorite. The experiment does
+      not measure an in-situ weathering rate or establish a vadose-zone water-table
+      position.
+    grounding: habitatmech:GOLD.e69b79f3ef
+  - node_id: saprolite_interface_napieralski_inoculation
+    label: Live interface inocula in quartz-diorite enrichment cultures
+    node_type: EXPERIMENTAL_FACTOR
+    description: Duplicate cultures for each of three natural inocula were incubated
+      in the dark for 864 days with 5 g of fresh quartz diorite ground below 45 micrometres,
+      50 mL artificial groundwater, sterile air and 5% carbon dioxide at near-neutral
+      pH. Sterile uninoculated controls distinguish the biotic treatment. These cultures
+      are not intact interface material.
+  - node_id: saprolite_interface_napieralski_fe_ratio
+    label: Dilute-HCl-extractable Fe(II) fraction of total iron
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The molar Fe(II)/total-Fe ratio in the solid-phase pool extracted
+      using 0.5 M HCl. A lower ratio indicates oxidation within this extractable pool;
+      it is not the fraction of all iron in the rock that was oxidized.
+  - node_id: saprolite_interface_napieralski_calcium
+    label: Calcium released in the subsequent nitric-acid extraction
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Calcium measured by ICP-OES after 864-day culture material was extracted
+      for 24 hours with 10 mM nitric acid. This is an acid-challenge endpoint, not
+      elevated dissolved calcium during the near-neutral incubation or a field flux.
+  - node_id: saprolite_interface_napieralski_magnesium
+    label: Magnesium released in the subsequent nitric-acid extraction
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Magnesium measured in the same 24-hour, 10 mM nitric-acid extraction
+      of endpoint culture material. The comparison tests subsequent acid susceptibility,
+      without identifying a unique mineral source for each ion.
+  - node_id: saprolite_interface_napieralski_potassium
+    label: Potassium released in the subsequent nitric-acid extraction
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Potassium measured in the same post-incubation nitric-acid assay.
+      Its direction differs from calcium and magnesium, so the result is not generalized
+      as increased release of every major cation.
+  edges:
+  - edge_id: saprolite_interface_napieralski_context
+    subject: saprolite_interface_napieralski_habitat
+    predicate: supplies_inocula_for
+    object: saprolite_interface_napieralski_inoculation
+    evidence:
+    - reference: DOI:10.1073/pnas.1909970117
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods, sample collection and enrichment cultivation; original Figure
+        1 distinguishes saprolite, the weathering rindlet zone and bedrock. The three
+        inocula came from the rindlet-saprolite interface at depths of 248, 785 and
+        627 cm. This edge records sampling provenance, not a habitat-caused treatment.
+  - edge_id: saprolite_interface_napieralski_oxidation
+    subject: saprolite_interface_napieralski_inoculation
+    predicate: decreases
+    object: saprolite_interface_napieralski_fe_ratio
+    evidence:
+    - reference: DOI:10.1073/pnas.1909970117
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Results and original Figure 2A: the extractable Fe(II)/total-Fe ratio
+        declined in live diorite cultures, whereas sterile abiotic controls did not
+        show significant oxidation. Points and ranges summarize duplicate cultures
+        for each inoculum. The largest ratio decrease represents about 0.6% of total
+        rock Fe(II), not oxidation of that whole bulk pool. No specific Cyc2 protein
+        or exclusive metabolic pathway is established.'
+  - edge_id: saprolite_interface_napieralski_calcium_response
+    subject: saprolite_interface_napieralski_inoculation
+    predicate: increases_subsequent_acid_extractability_of
+    object: saprolite_interface_napieralski_calcium
+    evidence:
+    - reference: DOI:10.1073/pnas.1909970117
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Results, simulated weathering Methods and original Figure 7B: calcium
+        extraction was greater after microbial oxidation than in the pooled unoxidized
+        comparison. The text reports P=0.0120, while the figure uses two stars defined
+        as P<0.01; retain this discrepancy and claim only the shared P<0.05 direction.
+        Six endpoint biotic cultures are duplicates nested within three inocula; ten
+        unoxidized observations combine time-zero materials and abiotic endpoint controls.
+        This is not a direct field-release or iron-only mediation test.'
+  - edge_id: saprolite_interface_napieralski_magnesium_response
+    subject: saprolite_interface_napieralski_inoculation
+    predicate: increases_subsequent_acid_extractability_of
+    object: saprolite_interface_napieralski_magnesium
+    evidence:
+    - reference: DOI:10.1073/pnas.1909970117
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Results and original Figure 7B report greater magnesium extraction after
+        microbial oxidation (text P=0.0470). The 24-hour acid challenge follows the
+        864-day incubation. Preserve the same nested six-culture and pooled ten-observation
+        comparison as for calcium. No significant increase in aqueous major cations
+        was detected during incubation itself.
+  - edge_id: saprolite_interface_napieralski_potassium_response
+    subject: saprolite_interface_napieralski_inoculation
+    predicate: decreases_subsequent_acid_extractability_of
+    object: saprolite_interface_napieralski_potassium
+    evidence:
+    - reference: DOI:10.1073/pnas.1909970117
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Results and original Figure 7B show lower potassium release in the later
+        acid extraction from microbially oxidized material. The authors interpret
+        retention in oxidized biotite, but the graph retains the measured treatment
+        response without asserting a directly isolated structural mechanism. Sodium
+        showed no significant difference; aqueous silicon was also unchanged despite
+        higher desorbable and total silicon.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: UNGROUNDED.'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
+- timestamp: '2026-12-11T00:00:00Z'
+  curator: codex-gpt-6
   action: CONFIRM_UNGROUNDED
   changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
-    GOLD ''Environmental > Terrestrial > Saprolite–Bedrock interface'' denotes the
-    deep weathering front between saprolite and bedrock rather than a surface terrestrial
-    biome (ENVO:00000446). Define under ENVO:01000254 (environmental system) with
-    parent_mode REPLACE (PMID 27528551; DOI:10.1038/ismej.2016.103). Path: Environmental
-    > Terrestrial > Saprolite–Bedrock interface (source concept habitatmech:GOLD.e69b79f3ef)'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
+    retain the minted saprolite-bedrock interface as an environmental system, ENVO:01000254
+    (environmental system), with REPLACE parent mode. Define the weathering transition
+    without making depth or iron- and sulfur-oxidizing microorganisms obligatory identity
+    criteria. Napieralski et al. DOI:10.1073/pnas.1909970117, PMID 31843926, sampled
+    the rindlet-saprolite interface and cultured its natural inocula on fresh ground
+    quartz diorite. Original main text and Figures 1, 2, 6 and 7 support a bounded
+    laboratory oxidation and subsequent acid-extraction graph, not a field flux, sulfur-oxidation
+    requirement or protein-specific mechanism. Replace the unrelated citation pair
+    recorded in the predecessor curation; the saved scientific review documents the
+    metadata mismatch. https://github.com/CultureBotAI/HabitatMech/issues/2439. Preserve
+    the exact synonym and raw source attestation. Path: Environmental > Terrestrial
+    > Saprolite–Bedrock interface (source concept habitatmech:GOLD.e69b79f3ef)'
+- timestamp: '2026-12-11T00:00:00Z'
+  curator: codex-gpt-6
   action: DEFINED
   changes: 'Defined as ''saprolite-bedrock interface'' under ENVO:01000254 ''environmental
-    system''. ITEM curation: GOLD ''Environmental > Terrestrial > Saprolite–Bedrock
-    interface'' denotes the deep weathering front between saprolite and bedrock rather
-    than a surface terrestrial biome (ENVO:00000446). Define under ENVO:01000254 (environmental
-    system) with parent_mode REPLACE (PMID 27528551; DOI:10.1038/ismej.2016.103).
-    Path: Environmental > Terrestrial > Saprolite–Bedrock interface'
+    system''. ITEM curation: retain the minted saprolite-bedrock interface as an environmental
+    system, ENVO:01000254 (environmental system), with REPLACE parent mode. Define
+    the weathering transition without making depth or iron- and sulfur-oxidizing microorganisms
+    obligatory identity criteria. Napieralski et al. DOI:10.1073/pnas.1909970117,
+    PMID 31843926, sampled the rindlet-saprolite interface and cultured its natural
+    inocula on fresh ground quartz diorite. Original main text and Figures 1, 2, 6
+    and 7 support a bounded laboratory oxidation and subsequent acid-extraction graph,
+    not a field flux, sulfur-oxidation requirement or protein-specific mechanism.
+    Replace the unrelated citation pair recorded in the predecessor curation; the
+    saved scientific review documents the metadata mismatch. https://github.com/CultureBotAI/HabitatMech/issues/2439.
+    Preserve the exact synonym and raw source attestation. Path: Environmental > Terrestrial
+    > Saprolite–Bedrock interface'
+- timestamp: '2026-12-11T05:10:28Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add a bounded interface-inoculum experiment from DOI:10.1073/pnas.1909970117.
+    Preserve fresh ground quartz diorite, dilute-HCl iron fraction, subsequent nitric-acid
+    extraction, increased calcium/magnesium and decreased potassium, nested reactors
+    and the calcium text/figure significance discrepancy. No field weathering flux,
+    universal microbiota or protein-specific mechanism is asserted.
+  llm_assisted: true
