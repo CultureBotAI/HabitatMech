@@ -1,0 +1,94 @@
+identifier: habitatmech:GOLD.3bbb8de388
+causal_graphs:
+- graph_id: boreal_c_ahmed2015_isolate_siderophores
+  title: Siderophore recovery from selected boreal C-horizon isolate cultures
+  description: Ahmed and Holmström sampled a Swedish conifer-forest podzol and selected siderophore-producing
+    isolates. This graph records two culture-assay products after seven days in iron-limited
+    glucose broth. It preserves the C-horizon origin and distinguishes processed filtrate measurements
+    from environmental flux, iron-limitation effects and mineral weathering.
+  nodes:
+  - node_id: boreal_c_ahmed2015_habitat
+    label: boreal forest soil C horizon
+    node_type: HABITAT
+    description: The parent-material horizon of a haplic podzol sampled near Bispgården, Sweden,
+      beneath Norway spruce and Scots pine. This is one sampled profile, not all boreal substrata.
+    grounding: habitatmech:GOLD.3bbb8de388
+  - node_id: boreal_c_ahmed2015_micrococcus_culture
+    label: Seven-day culture of the reported Micrococcus luteus C-horizon isolate
+    node_type: EXPERIMENTAL_FACTOR
+    description: An isolate selected for a large CAS color-change zone was grown in iron-limited
+      glucose broth with shaking. Its source-paper marker accession is KJ081777. This node denotes
+      the selected culture assay, not every member of the named species.
+  - node_id: boreal_c_ahmed2015_epicoccum_culture
+    label: Seven-day culture of the reported Epicoccum nigrum C-horizon isolate
+    node_type: EXPERIMENTAL_FACTOR
+    description: The selected fungal isolate was cultured in iron-limited glucose broth with
+      shaking. The source-paper marker accession is KJ081775. The assay does not represent the
+      abundance or activity of fungi in intact soil.
+  - node_id: boreal_c_ahmed2015_ferrioxamine_e
+    label: Ferrioxamine E recovered from the bacterial culture filtrate
+    node_type: CHEMICAL
+    description: A hydroxamate identified after ferric-chloride addition and extract concentration
+      by standard retention time and selected-ion HPLC-ESI-MS. Recovery is not a soil concentration
+      or a biosynthetic rate.
+  - node_id: boreal_c_ahmed2015_coprogen
+    label: Coprogen recovered from the fungal culture filtrate
+    node_type: CHEMICAL
+    description: A hydroxamate identified in the processed fungal filtrate. Other reported products
+      are outside this selected graph; coprogen is not asserted to be the isolate’s only siderophore.
+  edges:
+  - edge_id: boreal_c_ahmed2015_bacterial_context
+    subject: boreal_c_ahmed2015_habitat
+    predicate: has_derived_culture_assay
+    object: boreal_c_ahmed2015_micrococcus_culture
+    evidence:
+    - reference: DOI:10.1080/01490451.2014.925011
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods 2.1–2.3 and Figure 5 locate the selected bacterial isolate in the C horizon.
+        Selection favored strong CAS responses; it is not an unbiased community sample. The
+        paper’s isolate name and marker accession are retained without an independently verified
+        taxon grounding.
+  - edge_id: boreal_c_ahmed2015_fungal_context
+    subject: boreal_c_ahmed2015_habitat
+    predicate: has_derived_culture_assay
+    object: boreal_c_ahmed2015_epicoccum_culture
+    evidence:
+    - reference: DOI:10.1080/01490451.2014.925011
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods 2.1–2.3 and Figure 5 identify a selected C-horizon fungal isolate. The
+        laboratory production assay is separate from the field source context and from the semiquantitative
+        iron-halo screen.
+  - edge_id: boreal_c_ahmed2015_ferrioxamine_recovery
+    subject: boreal_c_ahmed2015_micrococcus_culture
+    predicate: yields
+    object: boreal_c_ahmed2015_ferrioxamine_e
+    evidence:
+    - reference: DOI:10.1080/01490451.2014.925011
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods 2.5–2.6, Results 3.4 and Table 3 report ferrioxamine E in the processed
+        C-horizon Micrococcus culture filtrate. No iron-replete comparison establishes induction
+        by iron limitation. Replication and uncertainty for this chemical endpoint are not specified;
+        no quantitative treatment effect or in-soil weathering is inferred.
+  - edge_id: boreal_c_ahmed2015_coprogen_recovery
+    subject: boreal_c_ahmed2015_epicoccum_culture
+    predicate: yields
+    object: boreal_c_ahmed2015_coprogen
+    evidence:
+    - reference: DOI:10.1080/01490451.2014.925011
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods 2.5–2.6, Results 3.4 and Table 3 report coprogen in the processed C-horizon
+        Epicoccum culture filtrate. Chromatographic identification does not demonstrate mineral
+        dissolution, cellular iron uptake, competitive benefit or a production rate in the habitat.
+curation_history:
+- timestamp: '2026-12-11T02:27:42Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add two C-horizon-derived culture context edges and two measured siderophore recovery
+    edges from Ahmed and Holmström, DOI:10.1080/01490451.2014.925011. Preserve selected-isolate,
+    culture, analytical and horizon scope. No iron-limitation treatment effect, cellular iron
+    uptake or field-weathering mechanism is inferred.
+  llm_assisted: true
