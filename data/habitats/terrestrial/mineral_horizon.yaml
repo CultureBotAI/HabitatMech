@@ -4,9 +4,8 @@ definition: A soil horizon which is primarily composed of mineral material.
 definition_source: ENVO
 habitat_category: TERRESTRIAL
 grounding_status: EXACT
-mapping_status: SEEDED
+mapping_status: REVIEWED
 parent_habitats:
-- ENVO:00001998
 - ENVO:01001275
 - ENVO:03600030
 source_attestations:
@@ -15,8 +14,131 @@ source_attestations:
   source_label: Mineral horizon
   source_path: Environmental > Terrestrial > Soil > Mineral horizon
   mapping_predicate: skos:exactMatch
+causal_graphs:
+- graph_id: mineral_horizon_forstner2019_assay_responses
+  title: E-horizon lipid-marker and phosphatase responses in a nitrogen-addition experiment
+  description: A long-term nitrogen-addition area at Klosterhede was compared with
+    adjacent controls. Its separately sampled E horizon had a lower relative fungal
+    lipid-marker fraction and higher potential acid-phosphatase activity. The comparison
+    retains the single treated area, nested sampling and assay endpoints; it does
+    not establish fungal population loss, phosphorus supply or carbon-stock change.
+    The broader habitat owner records this bounded experimental example, not a universal
+    habitat-wide response.
+  nodes:
+  - node_id: mineral_horizon_forstner2019_habitat
+    label: Mineral horizon
+    node_type: HABITAT
+    description: The explicitly designated mineral E horizon of a Haplic Podzol under
+      Norway spruce at Klosterhede, Denmark, sampled separately from AE, Bh, Bs and
+      organic horizons within the upper 30 cm. This eluvial mineral horizon is one
+      narrow example of the broader mineral-horizon owner. Other horizon types and
+      the Alptal Gleysol are outside the experimental scope.
+    grounding: ENVO:03600011
+  - node_id: mineral_horizon_forstner2019_nitrogen
+    label: Long-term ammonium-nitrate treatment at Klosterhede
+    node_type: EXPERIMENTAL_FACTOR
+    description: The original design had one 15 by 15 m nitrogen-treated area and
+      two adjacent control areas. Nominal additions were 35 kg nitrogen per hectare
+      per year from 1992, with interruptions. At the 22-year sampling, treated and
+      combined control areas were divided into four paired subplots; these are not
+      independent treatment-area replicates.
+  - node_id: mineral_horizon_forstner2019_fungal_marker
+    label: Relative fraction of the fungal PLFA marker 18:2ω6,9
+    node_type: CHEMICAL
+    description: The marker concentration was normalized to total phospholipid fatty
+      acids and reported in mol percent. This compositional lipid proxy does not measure
+      taxon-specific cell counts, absolute fungal biomass, viability of a particular
+      species or gene expression.
+  - node_id: mineral_horizon_forstner2019_phosphatase
+    label: Potential acid-phosphatase activity in E-horizon soil
+    node_type: MOLECULAR_FUNCTION
+    description: Activity was measured in a buffered soil suspension using a fluorogenic
+      substrate at 20 degrees Celsius. This laboratory potential, expressed per soil
+      mass and time, does not identify an enzyme sequence or quantify in-situ phosphorus
+      release or microbial growth limitation.
+  edges:
+  - edge_id: mineral_horizon_forstner2019_context
+    subject: mineral_horizon_forstner2019_habitat
+    predicate: has_experimental_nitrogen_context
+    object: mineral_horizon_forstner2019_nitrogen
+    evidence:
+    - reference: DOI:10.3389/ffgc.2019.00073
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods, Sites and Experimental Design and Soil Sampling and Analysis,
+        and Table 1 distinguish the Klosterhede E horizon from other horizons and
+        sites. Samples from four cores were pooled by horizon at each of three locations
+        per subplot. The original single treatment area limits spatial replication
+        and causal generalization.
+  - edge_id: mineral_horizon_forstner2019_marker_decrease
+    subject: mineral_horizon_forstner2019_nitrogen
+    predicate: decreases_relative_abundance_of
+    object: mineral_horizon_forstner2019_fungal_marker
+    evidence:
+    - reference: DOI:10.3389/ffgc.2019.00073
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Results, Viable Microbial Biomass and Microbial Community Composition,
+        and Table 4 report an E-horizon decrease of approximately 24 percent in the
+        fungal marker fraction, with a within-horizon post-hoc P value of 0.01. Table
+        means are 9.6 and 7.4 mol percent for control and nitrogen addition. The twelve
+        sampled composites per treatment do not represent twelve independently randomized
+        treatment areas; the relative marker change is not absolute fungal population
+        loss.
+  - edge_id: mineral_horizon_forstner2019_phosphatase_increase
+    subject: mineral_horizon_forstner2019_nitrogen
+    predicate: increases_potential_activity_of
+    object: mineral_horizon_forstner2019_phosphatase
+    evidence:
+    - reference: DOI:10.3389/ffgc.2019.00073
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Table 6 reports E-horizon acid-phosphatase means of 0.38 and 0.78 micromoles
+        per gram soil per hour for control and nitrogen addition. Bold within-horizon
+        means indicate post-hoc P below 0.05. Methods use fluorogenic assays in buffered
+        suspensions, with twelve composite samples per treatment. This treatment-associated
+        assay increase is not proof of increased phosphorus supply or of a specific
+        fungal mechanism; mineral-matrix effects and plant-derived enzymes are not
+        separately resolved.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: EXACT.'
+- timestamp: '2026-12-11T00:00:00Z'
+  curator: codex-gpt-6
+  action: REVIEW
+  changes: Reviewed and endorsed the seeder's own resolution. ITEM curation of Environmental
+    > Terrestrial > Soil > Mineral horizon. Endorse the existing EXACT mapping to
+    ENVO:03600011 (mineral horizon). The source leaf and ontology definition agree
+    on a soil horizon primarily composed of mineral material. Preserve the definition,
+    solid-layer superclass and omitted zero vocabulary counts. Forstner et al. DOI:10.3389/ffgc.2019.00073
+    explicitly sampled a mineral E horizon at Klosterhede. Its nitrogen-treatment
+    comparison supports a bounded lipid-marker and potential-phosphatase assay example.
+    One treated area and nested subplots limit causal generalization; relative markers
+    do not establish population loss, and potential enzyme activity does not establish
+    field phosphorus supply. Exclude only the guarded GOLD contribution of soil material
+    ENVO:00001998; the native ENVO definitions distinguish a soil horizon, a soil
+    layer and its constituent soil material. Retain independent ENVO:03600030 (soil
+    horizon). https://github.com/CultureBotAI/HabitatMech/issues/2458. Primary main
+    texts and selected original results were inspected in the preceding narrower-horizon
+    curation; verified local copies are reused without asserting successful Drive
+    publication. (source concept habitatmech:GOLD.f0d39229ec)
+- timestamp: '2026-12-11T00:00:00Z'
+  curator: codex-gpt-6
+  action: SOURCE_PARENT_EXCLUDED
+  changes: Excluded GOLD source-path parent contribution ENVO:00001998 for habitatmech:GOLD.f0d39229ec
+    (Environmental > Terrestrial > Soil > Mineral horizon). The source leaf denotes
+    a soil-horizon layer. ENVO defines a soil layer as composed primarily of soil,
+    not as a narrower environmental-material class. Exclude only this exact GOLD nesting
+    contribution; retain independent ontology superclass contributions and all raw
+    source provenance. https://github.com/CultureBotAI/HabitatMech/issues/2458
+- timestamp: '2026-12-11T04:41:16Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add one bounded mineral E-horizon nitrogen-treatment example from Forstner
+    et al., DOI:10.3389/ffgc.2019.00073. Preserve the single treated Klosterhede area,
+    nested composite samples, relative fungal lipid-marker fraction and potential
+    phosphatase assay. No absolute fungal population loss, field phosphorus supply,
+    carbon-stock mechanism or universal mineral-horizon response is asserted.
+  llm_assisted: true

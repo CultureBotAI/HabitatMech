@@ -58,7 +58,7 @@ parameters rather than flattening them into one unsupported claim.
 
 175 records are attested by at least two sources; 16 are attested by four or more.
 
-**1,304 records (40.6%) are `REVIEWED`;** the remaining 1,905 are `SEEDED`.
+**1,305 records (40.7%) are `REVIEWED`;** the remaining 1,904 are `SEEDED`.
 <!-- END GENERATED CORPUS STATS -->
 
 Run `just report` for the detailed live report. Class-level decisions deliberately
