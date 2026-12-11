@@ -28,7 +28,11 @@ CASES = {
     "habitatmech:GOLD.2a6cc2b868": ("habitatmech:GOLD.2a6cc2b868", "habitatmech:GOLD.90a084a03e", []),
     "habitatmech:GOLD.41f771c2b4": ("habitatmech:GOLD.41f771c2b4", "habitatmech:GOLD.90a084a03e", []),
     "habitatmech:GOLD.4a2e9ede31": ("ENVO:01001898", "habitatmech:GOLD.22a80cbd14", ["ENVO:00000027"]),
-    "habitatmech:GOLD.245555f695": ("habitatmech:GOLD.245555f695", "habitatmech:GOLD.09350714a0", []),
+    "habitatmech:GOLD.245555f695": (
+        "habitatmech:GOLD.245555f695",
+        "habitatmech:GOLD.09350714a0",
+        ["ENVO:00001998"],
+    ),
     "habitatmech:GOLD.a16a79bd0c": ("habitatmech:GOLD.a16a79bd0c", "ENVO:00002011", ["ENVO:00000114"]),
     "habitatmech:GOLD.b3f000fa4a": ("ENVO:2000004", "ENVO:00000021", ["ENVO:00000012"]),
     "habitatmech:GOLD.784eaddd71": ("ENVO:01001894", "habitatmech:GOLD.22a80cbd14", ["ENVO:00000125"]),

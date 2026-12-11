@@ -4,8 +4,11 @@ definition: A portion of soil which is found in a forested area.
 definition_source: ENVO
 habitat_category: TERRESTRIAL
 grounding_status: EXACT
-mapping_status: SEEDED
+mapping_status: REVIEWED
 synonyms:
+- synonym_text: Forest
+  synonym_type: RELATED_SYNONYM
+  source: GOLD
 - synonym_text: forest soils
   synonym_type: RELATED_SYNONYM
   source: PREGO
@@ -16,6 +19,21 @@ source_attestations:
   source_id: soil_forest
   source_label: soil_forest
   notes: Physicochemical parameter bands from kg-microbe's environment table.
+- source: GOLD
+  source_id: gold.ecosystem:4205
+  source_label: Forest Soil
+  source_path: Environmental > Terrestrial > Soil > Unclassified > Forest Soil
+  mapping_predicate: skos:exactMatch
+  assertion_count: 105
+  assertion_unit: ORGANISM
+- source: GOLD
+  source_id: gold.ecosystem:5864
+  source_label: Forest
+  source_path: Environmental > Terrestrial > Soil > Forest
+  mapping_predicate: skos:exactMatch
+  assertion_count: 433
+  assertion_unit: ORGANISM
+  notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
 - source: MADIN
   source_id: ENVO:00002261
   source_label: forest soil
@@ -522,8 +540,8 @@ curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
-  changes: 'Seeded from data/raw/ inventories; attested by ENVIRONMENTS_TABLE, MADIN,
-    PREGO. Grounding: EXACT.'
+  changes: 'Seeded from data/raw/ inventories; attested by ENVIRONMENTS_TABLE, GOLD,
+    MADIN, PREGO. Grounding: EXACT.'
 - timestamp: '2026-09-04T00:00:00Z'
   curator: codex
   action: ADD_CAUSAL_GRAPH
@@ -543,3 +561,42 @@ curation_history:
   changes: Documented multispecies enzyme-pool scope and protein_examples inapplicability
     on lignocellulolytic_enzymes.
   llm_assisted: true
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: antigravity
+  action: REVIEW
+  changes: Reviewed and endorsed the seeder's own resolution. ITEM review of kg-microbe
+    ENVIRONMENTS_TABLE 'soil_forest' row self-grounded to ENVO:00002261 'forest soil'.
+    (source concept habitatmech:ENVIRONMENTS_TABLE.2ea78612fc)
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: antigravity
+  action: GROUND
+  changes: 'Grounded to ENVO:00002261 ''forest soil'' (EXACT). ITEM curation: Re-ground
+    433-organism GOLD soil-branch Forest path from ENVO:00000111 ''forested area''
+    to exact ENVO:00002261 ''forest soil'', cleaning false soil parent off forested
+    area. (PMID 21776033; DOI:10.1038/ismej.2011.95). Path: Environmental > Terrestrial
+    > Soil > Forest (source concept habitatmech:GOLD.d7f0578b0b)'
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: antigravity
+  action: GROUND
+  changes: 'Grounded to ENVO:00002261 ''forest soil'' (EXACT). ITEM curation: Ground
+    interior-Unclassified 105-organism Forest Soil path directly to exact ENVO:00002261
+    ''forest soil''. (PMID 21776033; DOI:10.1038/ismej.2011.95). Path: Environmental
+    > Terrestrial > Soil > Unclassified > Forest Soil (source concept habitatmech:GOLD.dfa9d6e21a)'
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: antigravity
+  action: REVIEW
+  changes: Reviewed and endorsed the seeder's own resolution. ITEM review of Madin
+    self-grounded ENVO:00002261 'forest soil' co-attestor. (source concept habitatmech:MADIN.cf75bbaced)
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: antigravity
+  action: REVIEW
+  changes: Reviewed and endorsed the seeder's own resolution. ITEM review of PREGO
+    self-grounded ENVO:00002261 'forest soil' co-attestor alongside reviewed GOLD
+    forest soil paths. (source concept habitatmech:PREGO.c7c64ebab5)
+- timestamp: '2026-12-10T00:00:00Z'
+  curator: codex-gpt-6
+  action: ANNOTATION_CORRECTED
+  changes: 'Corrected synonym_type for ''Forest'' (GOLD) from ''EXACT_SYNONYM'' to
+    ''RELATED_SYNONYM''. Evidence: https://github.com/CultureBotAI/HabitatMech/blob/01c5b20ba65fe77ec10003af58fc13b578b7e53c/data/raw/gold_ecosystem_paths.tsv#L75.
+    A forest includes organisms, vegetation and terrain. Soil is the material identified
+    by its position in this GOLD path.'
