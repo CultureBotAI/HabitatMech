@@ -1,0 +1,117 @@
+identifier: habitatmech:GOLD.65d0d2b2f2
+causal_graphs:
+- graph_id: oak_yuste2010_glucose_response
+  title: Glucose-solution addition increases high-temperature respiration in incubated oak savanna
+    soil
+  description: A before-and-after assay in five intact soil cores from Tonzi Ranch, California,
+    following 140 days of moist incubation at 30 degrees Celsius. The assigned intervention
+    is the complete glucose solution; a water-only addition control is not reported.
+  nodes:
+  - node_id: oak_yuste2010_soil
+    label: oak savanna soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.65d0d2b2f2
+    description: Surface soil at 0–5 cm from a blue-oak savanna with annual grasses and cattle
+      grazing. The original sampling included ten sublocations, with adjacent cores allocated
+      to warm incubation, cold incubation and initial soil analyses.
+  - node_id: oak_yuste2010_glucose
+    label: Addition of 1 mL glucose solution after warm incubation
+    node_type: EXPERIMENTAL_FACTOR
+    description: Five warm-incubated cores received 1 mL of 100 mg per mL glucose solution at
+      day 140. Repeated temperature cycles and measurements within cores are not independent
+      field replicates. Soil had been maintained near field capacity.
+  - node_id: oak_yuste2010_respiration
+    label: Soil CO2 efflux during the 30 and 40 degree assay steps
+    node_type: COMMUNITY_PROCESS
+    description: Infrared gas-analyzer measurements after temperature equilibration during the
+      pre-addition and post-addition cycles. This is a laboratory soil-respiration endpoint,
+      without isotopic partitioning of glucose versus native soil carbon.
+  edges:
+  - edge_id: oak_yuste2010_context
+    subject: oak_yuste2010_soil
+    predicate: has_experimental_assay
+    object: oak_yuste2010_glucose
+    evidence:
+    - reference: DOI:10.1007/s10533-009-9381-1
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods, printed pages 129–130, specify the oak-savanna sampling and five-core
+        glucose-addition assay. Habitat context only; the experiment does not assign oak presence
+        or compare savanna conversion.
+  - edge_id: oak_yuste2010_respiration_response
+    subject: oak_yuste2010_glucose
+    predicate: increases
+    object: oak_yuste2010_respiration
+    evidence:
+    - reference: DOI:10.1007/s10533-009-9381-1
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Figure 4, printed page 134, shows higher post-addition CO2 efflux at the
+        30 and 40 degree steps. The response is restricted to these assay steps and the whole
+        solution addition. Sequential cycles, lack of a reported water-only comparator and one
+        field site limit inference. No glucose-specific carbon flux, native-carbon priming or
+        particular enzyme pathway is established.
+- graph_id: oak_slessarev2020_trehalose_response
+  title: Laboratory wetting lowers the trehalose share of chloroform-labile carbon
+  description: Paired surface-soil measurements from 37 profiles at seven California annual-grass
+    and scattered-oak sites. The selected endpoint is a relative chemical pool measurement after
+    the wetting protocol, without tracing its carbon into respiration.
+  nodes:
+  - node_id: oak_slessarev2020_soil
+    label: oak savanna soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.65d0d2b2f2
+    description: Surface mineral soil at 0–10 cm from 37 profiles in landscapes dominated by
+      introduced annual grasses and scattered oaks, primarily Quercus douglasii. Profiles within
+      each parent material were at least 200 m apart; site and rock type were retained as grouping
+      factors in the analysis.
+  - node_id: oak_slessarev2020_wetting
+    label: Laboratory wetting to 40% water-holding capacity
+    node_type: EXPERIMENTAL_FACTOR
+    description: Sieved soil was first wetted and incubated for ten days, then dried for six
+      weeks near 20 degrees Celsius before the main wetting. Chemical pools measured during
+      the dry phase were compared with matched subsamples eight days after wetting.
+  - node_id: oak_slessarev2020_trehalose
+    label: Trehalose carbon as a percentage of chloroform-flush carbon
+    node_type: CHEMICAL
+    description: Trehalose measured with a compound-specific enzymatic assay in chloroform extracts,
+      corrected by parallel water extracts and expressed relative to the measured chloroform-flush
+      carbon pool. This operational fraction is not total microbial biomass or a directly measured
+      intracellular osmotic concentration.
+  edges:
+  - edge_id: oak_slessarev2020_context
+    subject: oak_slessarev2020_soil
+    predicate: has_experimental_assay
+    object: oak_slessarev2020_wetting
+    evidence:
+    - reference: DOI:10.1007/s10533-020-00645-y
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Accepted manuscript Field sampling and Incubations sections describe 37 surface-soil
+        profiles, the preliminary incubation and dry-down, and the main wetting. The comparison
+        contains 74 paired observations, not 74 independent profiles.
+  - edge_id: oak_slessarev2020_trehalose_response
+    subject: oak_slessarev2020_wetting
+    predicate: decreases
+    object: oak_slessarev2020_trehalose
+    evidence:
+    - reference: DOI:10.1007/s10533-020-00645-y
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Table 3, printed page 39, estimates a decrease of 8.22 percentage points
+        in the trehalose share, with adjusted p below 0.01; Figure 4a shows the same direction.
+        The paired model includes sample, site and rock-type grouping. This before-and-after
+        laboratory response does not establish trehalose consumption flux, direct trehalase
+        activity, cell lysis or an in-field rainfall effect. Methods, Table 3 and the figure
+        legend specify eight days; one sentence of the caption says seven. The dry baseline
+        was sampled after three weeks of the six-week dry-down, and no time-matched continuously
+        dry control was reported.
+curation_history:
+- timestamp: '2026-12-11T00:53:39Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add four scoped laboratory edges for the glucose-solution respiration response and
+    the wetting-associated decline in the trehalose share of chloroform-labile carbon. Retain
+    experimental units and operational endpoints; leave temporal controls, direct carbon pathways
+    and field generalization unresolved.
+  llm_assisted: true
