@@ -14,6 +14,56 @@ source_attestations:
   source_path: Environmental > Terrestrial > Soil > Unclassified > Mine drainage
   assertion_count: 6
   assertion_unit: ORGANISM
+causal_graphs:
+- graph_id: mine_drainage_material_ilin2022_glycerol_ph
+  title: Glycerol addition raises sediment pH in acidic mine-water columns
+  description: Sediment and water from Filon Centro and Guadiana pit lakes provide
+    a laboratory example of mine drainage-associated material. Comparisons use the
+    FC18, FC0 and GU0 samples, each with one amended and one unamended column. The
+    two Filon Centro samples are depths of the same lake. The observed response has
+    no within-source treatment replication and does not establish a universal remediation
+    effect or a specific microbial mediator.
+  nodes:
+  - node_id: mine_drainage_ilin2022_material
+    label: mine drainage-associated environmental material
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.acc3f2cd61
+  - node_id: mine_drainage_ilin2022_glycerol
+    label: 18 mM glycerol added to sediment and corresponding acidic mine water
+    node_type: EXPERIMENTAL_FACTOR
+    description: Homogenized, sealed columns incubated in darkness at room temperature
+      for 18 months. The comparator is the corresponding unamended column at room
+      temperature. The additional 4 degree Celsius column is a temperature comparison,
+      not a killed control.
+  - node_id: mine_drainage_ilin2022_sediment_ph
+    label: Sediment pH profile during column incubation
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: mine_drainage_ilin2022_context
+    subject: mine_drainage_ilin2022_material
+    predicate: has_experimental_model
+    object: mine_drainage_ilin2022_glycerol
+    evidence:
+    - reference: DOI:10.3389/fbioe.2022.978728
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Ilin et al. (2022), Methods 2.1-2.2, PDF pages 3-4: the selected columns
+        contain natural sediment and corresponding acidic pit-lake water. Their material
+        scope fits this owner without equating sediment with the whole lake or narrowing
+        all mine drainage to acidic water.'
+  - edge_id: mine_drainage_ilin2022_ph_response
+    subject: mine_drainage_ilin2022_glycerol
+    predicate: increases
+    object: mine_drainage_ilin2022_sediment_ph
+    evidence:
+    - reference: DOI:10.3389/fbioe.2022.978728
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Figure 2A-C, PDF page 6, and Results 3.1.1-3.1.2, pages 7-8,
+        show higher sediment pH in the amended columns than their unamended comparisons.
+        This is a qualitative experimental response without within-source replication
+        or a statistical effect estimate. Technical sequencing replicates do not replicate
+        treatments; endpoint taxon abundance does not identify the causal mediator.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -52,3 +102,16 @@ curation_history:
     leaf ''Mine drainage'' from ''Environmental > Terrestrial > Soil > Unclassified
     > Mine drainage'' lacks the full habitat scope of ''mine drainage-associated environmental
     material''. Retain the original attestation and exclude this automatic exact synonym.'
+- timestamp: '2026-12-12T13:17:53Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the scoped experiment mine_drainage_material_ilin2022_glycerol_ph.
+    Sediment and water from Filon Centro and Guadiana pit lakes provide a laboratory
+    example of mine drainage-associated material. Comparisons use the FC18, FC0 and
+    GU0 samples, each with one amended and one unamended column. The two Filon Centro
+    samples are depths of the same lake. The observed response has no within-source
+    treatment replication and does not establish a universal remediation effect or
+    a specific microbial mediator. Retain the intervention, measurement and inference
+    limits in the reviewed overlay. This example does not establish comprehensive
+    habitat mechanism coverage.
+  llm_assisted: true

@@ -15,6 +15,89 @@ source_attestations:
   source_path: Environmental > Aquatic > Marine > Marine lake
   mapping_predicate: skos:exactMatch
   notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: marine_lake_wilson2017_nutrient_oxygen_response
+  title: Combined ammonium and sucrose addition changes oxygen metabolism in marine-lake
+    water
+  description: A surface-water bottle experiment in Ongeim'l Tketau, Palau, measures
+    the response to a combined nutrient amendment. Oxygen consumption increases in
+    dark bottles, while net oxygen production decreases in light bottles. These are
+    separate measured community endpoints. The result does not identify a microbial
+    mediator or describe every marine lake.
+  nodes:
+  - node_id: marine_lake_wilson2017_habitat
+    label: marine lake
+    node_type: HABITAT
+    grounding: ENVO:03600041
+    description: The owner is a lake connected to the sea through porous substrate.
+      The selected study uses surface water from the meromictic lake Ongeim'l Tketau,
+      also called Jellyfish Lake. Extracted water and incubation bottles are experimental
+      samples within this setting, not the whole habitat identity.
+  - node_id: marine_lake_wilson2017_amendment
+    label: Combined ammonium chloride and sucrose amendment
+    node_type: EXPERIMENTAL_FACTOR
+    description: Water collected at 1 m on 17 November 2015 receives 5 micromolar
+      ammonium chloride and 100 micromolar sucrose, compared with no amendment. The
+      study uses 300 mL glass BOD bottles filled by overflowing to exclude bubbles,
+      suspended at 1 m for 24 hours. Each treatment has three light and three dark
+      bottles. These assay replicates do not represent independent lakes or sampling
+      dates. Random allocation and blinding were not established in the inspected
+      methods. The selected contrast concerns the complete co-amendment, without isolating
+      its components or demonstrating synergy.
+  - node_id: marine_lake_wilson2017_dark_oxygen_consumption
+    label: Dark-bottle community oxygen-consumption rate
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The community-respiration endpoint is operationally measured from
+      dissolved oxygen loss during the dark incubation. It is not converted to carbon
+      flux and does not isolate bacterial respiration, nitrification, a specific taxon
+      or an enzyme.
+  - node_id: marine_lake_wilson2017_light_net_oxygen_production
+    label: Light-bottle net community oxygen-production rate
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Net oxygen change integrates production and consumption in the light
+      bottle. A lower or negative value does not by itself establish inhibition of
+      photosynthesis. No direct causal edge is assigned between the two separately
+      measured oxygen endpoints.
+  edges:
+  - edge_id: marine_lake_wilson2017_context
+    subject: marine_lake_wilson2017_habitat
+    predicate: has_surface_water_bottle_experiment
+    object: marine_lake_wilson2017_amendment
+    evidence:
+    - reference: DOI:10.3389/fmars.2017.00012
+      supports: SUPPORT
+      evidence_source: OTHER
+      notes: 'Wilson et al. (2017), original Methods and Table 1, pages 3-5: the selected
+        OTM nutrient experiment uses surface water incubated in bottles at its collection
+        depth. OTHER denotes a field bottle assay, not an untreated whole-lake observation.
+        This example does not reconstruct the record''s separate GOLD source membership.'
+  - edge_id: marine_lake_wilson2017_dark_response
+    subject: marine_lake_wilson2017_amendment
+    predicate: increases
+    object: marine_lake_wilson2017_dark_oxygen_consumption
+    evidence:
+    - reference: DOI:10.3389/fmars.2017.00012
+      supports: SUPPORT
+      evidence_source: OTHER
+      notes: 'Original Results page 9 and Figure 6B page 10, visually inspected: the
+        OTM combined-treatment mean exceeds the unamended control, with distinct Tukey
+        HSD letters. Retain a qualitative direction rather than a general effect size.
+        The response is not universal across lakes, and the experiment does not isolate
+        microbial-only mediation.'
+  - edge_id: marine_lake_wilson2017_light_response
+    subject: marine_lake_wilson2017_amendment
+    predicate: decreases
+    object: marine_lake_wilson2017_light_net_oxygen_production
+    evidence:
+    - reference: DOI:10.3389/fmars.2017.00012
+      supports: SUPPORT
+      evidence_source: OTHER
+      notes: 'Original Results page 9 and Figure 6C page 10, visually inspected: the
+        OTM combined-treatment mean is negative and below the positive control, with
+        distinct Tukey HSD letters. This establishes the selected net oxygen response,
+        not its unique biochemical cause. The later Wilson et al. (2024) community
+        analysis reuses these functional data and is not an independent replication
+        of this experiment.'
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -34,3 +117,15 @@ curation_history:
     GOLD contribution named here. Preserve source identity, node/path provenance,
     counts/units, native status and independent parents. Unresolved source identity,
     genus, synonym and mapping-endpoint findings remain separate.
+- timestamp: '2026-12-12T13:17:53Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the scoped experiment marine_lake_wilson2017_nutrient_oxygen_response.
+    A surface-water bottle experiment in Ongeim'l Tketau, Palau, measures the response
+    to a combined nutrient amendment. Oxygen consumption increases in dark bottles,
+    while net oxygen production decreases in light bottles. These are separate measured
+    community endpoints. The result does not identify a microbial mediator or describe
+    every marine lake. Retain the intervention, measurement and inference limits in
+    the reviewed overlay. This example does not establish comprehensive habitat mechanism
+    coverage.
+  llm_assisted: true

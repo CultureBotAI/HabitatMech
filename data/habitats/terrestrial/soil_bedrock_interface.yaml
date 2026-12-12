@@ -19,6 +19,62 @@ source_attestations:
   source_label: Soil-bedrock interface
   source_path: Environmental > Terrestrial > Soil-bedrock interface
   notes: 3 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: soilbedrock_olsson2015_isolate_basalt_assay
+  title: Basalt silicon-release response to an interface-derived isolate inoculum
+  description: An experiment with an isolate from soil contacting basaltic bedrock.
+    The reported inoculated preparation increases initial dissolved-silicon release
+    relative to the abiotic preparation. This is a laboratory assay, not an in situ
+    interface-weathering rate or a community-wide response.
+  nodes:
+  - node_id: soilbedrock_olsson2015_habitat
+    label: soil-bedrock interface
+    node_type: HABITAT
+    description: Soil contacting basalt outcrops at Cadair Idris, Snowdonia, sampled
+      approximately 15 cm below the surface and below visible roots. The rock-contacting
+      portion supplied the cultured isolates.
+  - node_id: soilbedrock_olsson2015_inoculation
+    label: B_32 inoculum treatment versus the reported abiotic preparation
+    node_type: EXPERIMENTAL_FACTOR
+    description: The paper identifies B_32 as Pseudomonas sp. A 0.5 percent inoculum
+      of washed cells resuspended in Tris buffer is added to batch cultures containing
+      2 g/L glucose, 0.06 g/L ammonium chloride and 200 g/L milled basalt. The reported
+      comparison uses triplicate treatments. Exact buffer matching of the abiotic
+      preparation is not established; the contrast therefore represents the reported
+      inoculum preparation.
+  - node_id: soilbedrock_olsson2015_initial_si_release
+    label: Initial linear rate of dissolved silicon release from basalt
+    node_type: QUALITY
+    description: Table 3 reports 2.10 +/- 0.23 with B_32 and 1.05 +/- 0.06 for the
+      abiotic control, in units of 10^-12 mol m^-2 s^-1. The B_32 value carries the
+      table's p<0.01 comparison marker. The initial fitting interval and meaning of
+      the table's uncertainty are not specified.
+  edges:
+  - edge_id: soilbedrock_olsson2015_isolate_context
+    subject: soilbedrock_olsson2015_habitat
+    predicate: has_soil_derived_isolate_experiment
+    object: soilbedrock_olsson2015_inoculation
+    evidence:
+    - reference: DOI:10.4236/aim.2015.513089
+      supports: SUPPORT
+      evidence_source: OTHER
+      notes: Methods 2.1 and 2.4-2.5 and Table 2 establish isolate provenance and
+        assay context. This edge is contextual, not causal. B_32 is the paper-specific
+        isolate label; no independently verified sequence accession or taxon identifier
+        is assigned.
+  - edge_id: soilbedrock_olsson2015_si_release_response
+    subject: soilbedrock_olsson2015_inoculation
+    predicate: increases
+    object: soilbedrock_olsson2015_initial_si_release
+    evidence:
+    - reference: DOI:10.4236/aim.2015.513089
+      supports: SUPPORT
+      evidence_source: OTHER
+      notes: Methods 2.5 and 2.8, Results 3.5 and visually inspected Table 3 support
+        this preparation-level comparison. OTHER denotes a laboratory inoculation
+        intervention. The article contains conflicting labels for other isolates,
+        but its B_32 identity and selected table row are consistent. No acidification,
+        oxalate or siderophore mediator is isolated by this comparison.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -42,3 +98,15 @@ curation_history:
     biome (ENVO:00000446). Define under ENVO:01000254 (environmental system) with
     parent_mode REPLACE (Arizona forest soil-bedrock field study: DOI:10.1029/2019JG005216).
     Path: Environmental > Terrestrial > Soil-bedrock interface'
+- timestamp: '2026-12-12T13:23:25Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'Add graph soilbedrock_olsson2015_isolate_basalt_assay from inspected Olsson-Francis
+    et al. (2015), DOI:10.4236/aim.2015.513089, Methods 2.1 and 2.4-2.10, Results
+    3.2-3.5 and visually checked Tables 2 and 3. The B_32 inoculum preparation increases
+    the reported initial dissolved-silicon release relative to the abiotic preparation.
+    Preserve the paper-specific isolate label, incomplete carrier matching and assay
+    scope. No canonical sequence identity, molecular mediator, in situ rate or community-wide
+    response is inferred. Preserve the existing interface identity, hierarchy and
+    repaired citations. Scientific assessment: reviews/structured/20261212T053417Z-soilbedrock-isolate-silicon-release/review.yaml.'
+  llm_assisted: true

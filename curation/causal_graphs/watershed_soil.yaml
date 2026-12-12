@@ -1,0 +1,92 @@
+identifier: habitatmech:GOLD.2b005cd432
+causal_graphs:
+- graph_id: watershed_soil_roley2012_streamwater_assay
+  title: Stream-water addition increases assayed denitrification in one catchment soil setting
+  description: This graph uses the corrected catchment-soil meaning of the GOLD Watershed source
+    concept. The identity evidence is the East River study Gs0149986, but the experimental example
+    is a different catchment, Shatto Ditch in Indiana; no experiment on the GOLD study samples
+    is claimed. The retained Watershed and Drainage basin source identifiers have overlapping
+    habitat meanings pending native equivalence reconciliation. The studied source is constructed
+    floodplain soil within the Shatto Ditch catchment, a specific example of the broader watershed
+    soil material. Original Methods describe an agriculturally influenced drainage stream with
+    more than 80% of its catchment in tile-drained row crops. This graph does not measure catchment-wide
+    nitrogen removal or treat the whole drainage-basin landform as soil. Roley et al. tested
+    surface soil from constructed lateral floodplains along Shatto Ditch, an agricultural headwater
+    stream in Indiana. This graph selects the laboratory Dry versus stream-water addition comparison
+    at base flow in Experiment 2. It does not represent the observational before/during/after
+    flood sequence as a randomized field intervention. Added unfiltered stream water changes
+    several factors together, including moisture and nutrient supply; neither nitrate nor anoxia
+    is isolated as the causal mediator. The endpoint is acetylene-block denitrification under
+    the reported redox-optimized assay, not a directly measured field nitrogen-removal flux
+    or natural nitrous-oxide emission. This is the same experiment represented in the existing
+    drainage-basin-soil, riverside, riparian-zone and floodplain-soil graphs, not independent
+    experimental replication.
+  nodes:
+  - node_id: watershed_soil_roley2012_soil
+    label: watershed soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.2b005cd432
+    description: 'The top 5 cm of constructed lateral floodplain soil inside the Shatto Ditch
+      catchment: one sampled instance of soil within a drainage basin. It is not the East River
+      GOLD sample cohort, the drainage-divide ridge, channel sediment or the whole landform.'
+  - node_id: watershed_soil_roley2012_addition
+    label: Stream-water addition to base-flow floodplain-soil assays
+    node_type: EXPERIMENTAL_FACTOR
+    description: The +SW treatment received unfiltered stream water; the Dry comparison received
+      no surface-water addition and retained field soil moisture. Fifteen cores from each of
+      five evenly spaced sites were pooled within site before allocating soil to assay bottles.
+      Site composites are the sampling units; individual pooled cores and nutrient-amendment
+      bottles are not independent field replicates.
+  - node_id: watershed_soil_roley2012_denitrification
+    label: Denitrification measured by acetylene-block soil assay
+    node_type: BIOLOGICAL_PROCESS
+    description: Rate inferred from nitrous-oxide accumulation over approximately four hours
+      at room temperature in nitrogen-sparged, chloramphenicol-treated assay bottles containing
+      acetylene. The operational assay suppresses nitrous-oxide reduction and new enzyme synthesis;
+      its response does not identify a taxon, protein, gene-expression change or field gas flux.
+  edges:
+  - edge_id: watershed_soil_roley2012_has_assay
+    subject: watershed_soil_roley2012_soil
+    predicate: has_experimental_comparison
+    object: watershed_soil_roley2012_addition
+    evidence:
+    - reference: DOI:10.1029/2012JG001950
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Methods 2.1 explicitly locates the restored lateral floodplain in the
+        Shatto Ditch catchment. Original Methods 2.1-2.2 and 2.4 identify the constructed streamside
+        floodplains, five sites, fifteen pooled 5-cm cores per site, 45 mL soil aliquots for
+        Experiment 2, and an additional Dry treatment at base flow. Assays were completed within
+        sixteen hours of soil collection. This context edge identifies the tested material and
+        treatment; it does not imply that habitat identity causes the treatment. Transfer is
+        limited to the corrected generic catchment-soil identity; it does not attribute these
+        experimental results to the East River study.
+  - edge_id: watershed_soil_roley2012_increases_denitrification
+    subject: watershed_soil_roley2012_addition
+    predicate: increases
+    object: watershed_soil_roley2012_denitrification
+    evidence:
+    - reference: DOI:10.1029/2012JG001950
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Results 3.2 paragraph 39 and visually inspected Figure 4a report higher
+        denitrification with +SW than Dry on both base-flow sampling dates, with within-date
+        ANOVA and Tukey comparisons reported as P < 0.02 in the text. Figure 4a shows distinct
+        letter groups and SE bars; exact bar heights are not digitized. Its post-flood date
+        is July 2010, whereas Methods 2.4 says one month after the 5 May flood; the graph does
+        not resolve this source inconsistency or infer an exact elapsed time. Additional nitrate/glucose
+        amendments did not further increase rates at these base-flow dates. The stream-water
+        contrast does not isolate nutrient supply, water content, inoculation or field redox
+        change.
+curation_history:
+- timestamp: '2026-12-12T13:20:32Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'Add one source-scoped graph of stream-water addition and acetylene-block denitrification
+    in constructed Shatto Ditch catchment soil, based on independently inspected Roley et al.
+    (2012), DOI:10.1029/2012JG001950, Methods 2.1-2.4 and Figure 4a. The corrected watershed-soil
+    identity is supported separately by exact GOLD study Gs0149986 and DOI:10.15485/2587101;
+    no experiment on the East River cohort, isolated mediator, field gas flux, or independent
+    replication across overlapping habitat graphs is claimed. Native equivalence with drainage-basin
+    soil remains unresolved. See issue #2488 and reviews/structured/20261212T045738Z-watershed-soil-scope-and-assay-proposal/review.yaml.'
+  llm_assisted: true

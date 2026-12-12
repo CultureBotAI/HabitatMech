@@ -17,6 +17,74 @@ source_attestations:
   assertion_count: 3
   assertion_unit: ORGANISM
   notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: silt_zha2021_culture_preparation_strength
+  title: Culture preparation increases the reported strength of treated silt specimens
+  description: A laboratory experiment with silt collected from a foundation pit in
+    Bozhou, China, compares a bacterial culture preparation with blank medium during
+    cementation treatment. At the selected 0.1 percent lead loading, treated specimens
+    have greater reported unconfined compressive strength. This is a bounded whole-preparation
+    comparison with incomplete replication reporting, not a resolved biochemical pathway
+    or a universal silt response.
+  nodes:
+  - node_id: silt_zha2021_habitat
+    label: silt
+    node_type: HABITAT
+    grounding: ENVO:01000016
+    description: The study classifies the material from a 1.5-2.0 m-deep foundation
+      pit as silt and reports a mean particle size of 13.48 micrometers. It is dried,
+      crushed and passed through a 0.5 mm sieve before artificial lead loading. A
+      pure isolated grain fraction is not claimed. The owner remains a particulate
+      environmental material, not a soil ecosystem.
+  - node_id: silt_zha2021_culture_preparation
+    label: Culture preparation replacing blank medium in cementation treatment
+    node_type: EXPERIMENTAL_FACTOR
+    description: At 0.1 percent lead mass per dry soil, the reported Sporosarcina
+      pasteurii culture preparation at OD600 2.0 replaces blank growth medium. Both
+      preparations receive the subsequent cementing solution containing 1 M calcium
+      chloride and 1 M urea. Equal volumes of preparation and cementing solution are
+      added three hours apart. Compacted cylindrical specimens are cured for two weeks.
+      The factor includes the whole culture preparation; cell, enzyme and spent-medium
+      effects are not separated. The source's inoculation and sterilization sequence
+      is ambiguous, so no viability-specific interpretation is assigned.
+  - node_id: silt_zha2021_compressive_strength
+    label: Unconfined compressive strength of cured silt specimens
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Qualitative direction of the measured strength comparison in Figure
+      8. Replicate number, error-bar definition and the figure-specific dry density
+      are not established. The four portions used to compact each specimen are not
+      four independent replicates. No numerical effect, statistical significance,
+      lead safety conclusion or carbonate-mediated mechanism is inferred.
+  edges:
+  - edge_id: silt_zha2021_experiment_context
+    subject: silt_zha2021_habitat
+    predicate: has_material_treatment_experiment
+    object: silt_zha2021_culture_preparation
+    evidence:
+    - reference: DOI:10.3390/cryst11111303
+      supports: SUPPORT
+      evidence_source: OTHER
+      notes: 'Zha et al. (2021), original Methods pages 3-4 and Table 1: source-classified
+        silt is prepared for a culture-versus-blank-medium treatment comparison. OTHER
+        denotes this laboratory intervention. The reported particle size supports
+        the material context; the inconsistent liquid and plastic limits are not adopted.
+        Native GOLD source counts independently attest the habitat and do not prove
+        this experimental response.'
+  - edge_id: silt_zha2021_strength_response
+    subject: silt_zha2021_culture_preparation
+    predicate: increases
+    object: silt_zha2021_compressive_strength
+    evidence:
+    - reference: DOI:10.3390/cryst11111303
+      supports: SUPPORT
+      evidence_source: OTHER
+      notes: 'Original Figure 8, page 11, visually inspected: the MICP-treatment bar
+        exceeds the blank-medium control at Pb0.1; Methods page 4 defines the medium-substitution
+        control and Results page 10 describes the strength response. Retain only this
+        reported qualitative comparison. Unknown replication and error-bar meaning,
+        incompletely specified density and ambiguous culture preparation limit reproducibility
+        and inference. Carbonate-strength covariation does not establish a unique
+        mediator, gene or protein pathway.'
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -36,3 +104,16 @@ curation_history:
     (Environmental > Terrestrial > Soil > Silt). ENVO:01000016 'silt' is a particulate
     mineral material (ENVO:01000060), not a subclass of whole ENVO:00001998 'soil';
     suppress contextual GOLD parent.
+- timestamp: '2026-12-12T13:17:53Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the scoped experiment silt_zha2021_culture_preparation_strength. A
+    laboratory experiment with silt collected from a foundation pit in Bozhou, China,
+    compares a bacterial culture preparation with blank medium during cementation
+    treatment. At the selected 0.1 percent lead loading, treated specimens have greater
+    reported unconfined compressive strength. This is a bounded whole-preparation
+    comparison with incomplete replication reporting, not a resolved biochemical pathway
+    or a universal silt response. Retain the intervention, measurement and inference
+    limits in the reviewed overlay. This example does not establish comprehensive
+    habitat mechanism coverage.
+  llm_assisted: true

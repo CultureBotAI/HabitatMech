@@ -71,6 +71,68 @@ characteristic_taxa:
   score: 4.0
   rank: 5
   candidate_pool: 5
+causal_graphs:
+- graph_id: agricultural_waste_min2022_quebracho_extract_methane
+  title: Quebracho extract reduces methane emissions in incubated dairy manure
+  description: A laboratory example using pooled fresh dairy-cattle feces as an agricultural
+    waste material. Commercial quebracho condensed-tannin extract was added at the
+    reported 4% volume/volume dose and compared with no added tannin during a 14-day
+    incubation at 39 degrees Celsius. The response is cumulative methane emission
+    from the manure chambers. Three chambers per treatment represent replication within
+    one pooled manure batch, not independent cattle or farms. The experiment does
+    not identify a purified tannin molecule, microbial taxon or protein as the mediator,
+    or establish a response for all agricultural wastes.
+  nodes:
+  - node_id: agricultural_waste_min2022_habitat
+    label: agricultural waste material
+    node_type: HABITAT
+    grounding: ENVO:01000371
+  - node_id: agricultural_waste_min2022_extract_addition
+    label: 4% quebracho condensed-tannin extract added to fresh dairy manure
+    node_type: EXPERIMENTAL_FACTOR
+    description: Commercial extract added at the reported volume/volume dose to pooled
+      fresh dairy manure in 710 ml chambers containing 220 g manure. Chambers were
+      held at 39 degrees Celsius for 14 days with ambient-air flow between gas measurements.
+      The comparator received no tannin addition. No matched vehicle, carbon-addition
+      or killed-manure control is established by the inspected methods.
+  - node_id: agricultural_waste_min2022_cumulative_methane
+    label: Cumulative methane emission over 14 days
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Methane emission calculated by integrating chamber flux measurements
+      over the incubation period, expressed per surface area. This is a manure-assay
+      endpoint, not enteric methane emission or an annual field-scale flux.
+  edges:
+  - edge_id: agricultural_waste_min2022_experimental_context
+    subject: agricultural_waste_min2022_habitat
+    predicate: has_experimental_model
+    object: agricultural_waste_min2022_extract_addition
+    evidence:
+    - reference: DOI:10.3390/ani12202876
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Min et al. (2022), original Methods sections 2.1-2.3, PDF pages 2-3,
+        identify fresh dairy feces pooled as a stock manure batch, commercial quebracho
+        extract, reported 4% volume/volume addition, no-addition controls and three
+        chambers per treatment. The manure material is an explicit agricultural-waste
+        example; the living cattle and the chamber apparatus are not equated with
+        the habitat identity.
+  - edge_id: agricultural_waste_min2022_methane_response
+    subject: agricultural_waste_min2022_extract_addition
+    predicate: decreases
+    object: agricultural_waste_min2022_cumulative_methane
+    evidence:
+    - reference: DOI:10.3390/ani12202876
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Figure 3 and its caption, PDF page 10, show lower 14-day cumulative
+        methane for 4% quebracho extract than for the no-tannin control. The means
+        carry different comparison letters; n = 3 and error bars are standard errors.
+        Methods section 2.6, PDF page 4, describes numerical integration of flux curves.
+        This is the effect of adding the commercial extract under the stated chamber
+        conditions; it does not isolate a particular constituent or molecular pathway.
+        The community-relative-abundance measurements elsewhere in the paper do not
+        establish a microbial mediator. No exact pairwise p-value, independent farm
+        replication or field mitigation effect is inferred.
 curation_history:
 - timestamp: '2026-08-16T00:00:00Z'
   curator: claude-opus-5
@@ -116,3 +178,18 @@ curation_history:
   action: SOURCE_ATTESTATION_CORRECTED
   changes: Preserved curated PREGO source-to-record mapping ENVO:00002265 skos:broadMatch
     ENVO:01000371; source counts and taxa are unchanged (#1888).
+- timestamp: '2026-12-12T13:17:53Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the scoped experiment agricultural_waste_min2022_quebracho_extract_methane.
+    A laboratory example using pooled fresh dairy-cattle feces as an agricultural
+    waste material. Commercial quebracho condensed-tannin extract was added at the
+    reported 4% volume/volume dose and compared with no added tannin during a 14-day
+    incubation at 39 degrees Celsius. The response is cumulative methane emission
+    from the manure chambers. Three chambers per treatment represent replication within
+    one pooled manure batch, not independent cattle or farms. The experiment does
+    not identify a purified tannin molecule, microbial taxon or protein as the mediator,
+    or establish a response for all agricultural wastes. Retain the intervention,
+    measurement and inference limits in the reviewed overlay. This example does not
+    establish comprehensive habitat mechanism coverage.
+  llm_assisted: true

@@ -1,0 +1,90 @@
+identifier: habitatmech:GOLD.a73e965336
+causal_graphs:
+- graph_id: saltmine_thanakarn2026_isolate_medium_response
+  title: Medium-dependent optical-density response of a salt-mine-soil isolate
+  description: A culture-collection isolate originally obtained from salt-mine tunnel-wall soil
+    is compared under two laboratory cultivation regimes. For DSM 26770, replacing the recommended
+    marine-broth regime with LB containing 2 percent NaCl lowers the reported maximum optical
+    density. This graph concerns a soil-derived isolate in broth, not an experiment on intact
+    salt-mine soil or a response shared by its microbial community.
+  nodes:
+  - node_id: saltmine_thanakarn2026_habitat
+    label: salt mine soil
+    node_type: HABITAT
+    description: The DSMZ curator record in BacDive identifies the original source of DSM 26770,
+      also designated YIM QH88 and CCTCC AB 2012965, as salt-mine soil from a tunnel wall at
+      Qiaohou, Yunnan, China. Thanakarn et al. obtained the collection strain for cultivation
+      experiments and call it Halomonas qiaohouensis. The source designation links this experiment
+      to one soil-derived isolate; it is not evidence of abundance, activity, or representative
+      occurrence throughout salt-mine soils.
+  - node_id: saltmine_thanakarn2026_lb20_regime
+    label: LB20 cultivation regime replacing recommended marine broth
+    node_type: EXPERIMENTAL_FACTOR
+    description: DSM 26770 is cultured at 28 degrees Celsius in LB broth containing 20 g/L NaCl
+      instead of the collection-recommended Medium 514 regime, reported for this strain as marine
+      broth at nominal 2 percent NaCl. The respective media are also used for preculture. The
+      comparison therefore changes the complete medium and cultivation history, not a single
+      nutrient or isolated salt concentration. Fresh cultures start at OD600 0.05 in 200-microliter
+      wells with gas-permeable seals and double-orbital shaking at 200 rpm. The study uses 46-136-hour
+      runs to stationary phase; an exact DSM 26770 run duration is not established. Six replicate
+      wells per condition are reported as biological replicates; independent preculture replication
+      is not established.
+  - node_id: saltmine_thanakarn2026_maximum_od
+    label: Maximum measured optical density of DSM 26770 cultures
+    node_type: QUALITY
+    description: 'Supplementary Tables S5 and S7 report maximum OD600 of 3.394 +/- 0.624 in
+      recommended medium and 1.862 +/- 0.180 in LB20, respectively (mean +/- SD, n=6). Table
+      S7 classifies this as a significant decrease at its p<0.01 threshold. Optical density
+      is a proxy: measurements above the instrument''s linear range were retained without dilution
+      or correction, and CFU, dry mass and metabolic viability were not measured. Specific growth
+      rate was classified as similar, so reduced growth rate or cell viability is not inferred.'
+  edges:
+  - edge_id: saltmine_thanakarn2026_isolate_assay_context
+    subject: saltmine_thanakarn2026_habitat
+    predicate: has_soil_derived_isolate_experiment
+    object: saltmine_thanakarn2026_lb20_regime
+    evidence:
+    - reference: https://bacdive.dsmz.de/strain/130352
+      supports: SUPPORT
+      evidence_source: OTHER
+      notes: BacDive strain 130352, DSMZ curator reference 21898, links DSM 26770 to YIM QH88
+        and to salt-mine tunnel-wall soil at Qiaohou. This is isolate-provenance evidence, not
+        experimental evidence for the optical-density response. Other strains, genome predictions
+        and atlas sample counts on the page are excluded.
+    - reference: DOI:10.3389/fbioe.2026.1923905
+      supports: SUPPORT
+      evidence_source: OTHER
+      notes: Original Methods 2.1-2.3 and Supplementary Tables S1, S5 and S7 identify DSM 26770,
+        its 28-degree-Celsius recommended condition, and the matched-temperature medium comparison.
+        OTHER denotes a laboratory cultivation intervention. The habitat edge records source
+        provenance and assay context; habitat identity is not an experimental cause.
+  - edge_id: saltmine_thanakarn2026_maximum_od_response
+    subject: saltmine_thanakarn2026_lb20_regime
+    predicate: decreases
+    object: saltmine_thanakarn2026_maximum_od
+    evidence:
+    - reference: DOI:10.3389/fbioe.2026.1923905
+      supports: SUPPORT
+      evidence_source: OTHER
+      notes: Supplementary Table S7 explicitly labels the DSM 26770 maximum-OD comparison with
+        recommended medium as Decrease; its footnote specifies p<0.01. Table S5 supplies the
+        recommended-medium values. Main Methods 2.6 describes six replicates, two-tailed unpaired
+        tests, a Welch sensitivity analysis and Benjamini-Hochberg adjustment with q=0.10; no
+        exact strain-specific adjusted p value is supplied in these tables. Medium-specific
+        parallel blanks and initial-reading normalization are described in Methods 2.3. Uncontrolled
+        pH and aeration, medium-dependent oxygen transfer, uncorrected high-OD nonlinearity
+        and uncertain independent preculture replication limit interpretation. No single ingredient,
+        osmoadaptation pathway, protein mediator, viable-cell loss, salt-mine field process
+        or community response is assigned.
+curation_history:
+- timestamp: '2026-12-12T13:17:53Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the scoped experiment saltmine_thanakarn2026_isolate_medium_response. A culture-collection
+    isolate originally obtained from salt-mine tunnel-wall soil is compared under two laboratory
+    cultivation regimes. For DSM 26770, replacing the recommended marine-broth regime with LB
+    containing 2 percent NaCl lowers the reported maximum optical density. This graph concerns
+    a soil-derived isolate in broth, not an experiment on intact salt-mine soil or a response
+    shared by its microbial community. Retain the complete intervention, measurement and inference
+    limits. This example does not establish comprehensive habitat mechanism coverage.
+  llm_assisted: true

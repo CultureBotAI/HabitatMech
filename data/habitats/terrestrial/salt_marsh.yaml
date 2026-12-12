@@ -14,6 +14,112 @@ source_attestations:
   source_label: Salt marsh
   source_path: Environmental > Terrestrial > Soil > Wetland-upland transition > Salt
     marsh
+causal_graphs:
+- graph_id: saltmarsh_transition_wilson2025_nitrate_tracer_products
+  title: Nitrate tracer transfer in soil at a salt-marsh and upland-forest boundary
+  description: Wilson and Megonigal measured nitrogen-15 nitrate conversion in anaerobic
+    soil incubations. This graph selects September 2022 Goodwin Islands transition-zone
+    cores between maritime upland forest and a saline tidal marsh. The original site
+    description and the reserve authority support this salt-marsh/upland boundary
+    example. The same three cores are represented in the broader wetland-upland transition-soil
+    graph; these are not independent evidence or additional replicates. Duplicate
+    analytical subsamples per core are not six habitat replicates. Product labeling
+    supports nitrogen transfer under the assay conditions; observational differences
+    among zones do not isolate salinity, flooding, sulfide or organic-matter effects.
+  nodes:
+  - node_id: saltmarsh_transition_wilson2025_soil
+    label: wetland-upland transition salt marsh soil
+    node_type: HABITAT
+    description: September 2022 top-10-cm soils from three randomly located cores
+      in the Goodwin Islands transition zone at the mouth of the York River Estuary,
+      Chesapeake Bay. This zone lies between maritime loblolly-pine upland forest
+      and a tidal salt marsh dominated by Spartina patens and Distichlis spicata;
+      its understory includes Phragmites. The paper reports adjacent estuarine surface-water
+      salinity of approximately 18-25 psu, which is not assigned as soil porewater
+      salinity or laboratory salinity. Cores were kept on ice, homogenized separately
+      and cleared of roots, leaves and woody debris. Vegetation names describe context,
+      not microbial mediators.
+    grounding: habitatmech:GOLD.0bf8cdd127
+  - node_id: saltmarsh_transition_wilson2025_nitrate
+    label: Nitrogen-15 nitrate added to anaerobically preincubated soil
+    node_type: EXPERIMENTAL_FACTOR
+    description: Duplicate approximately 1-g subsamples per homogenized core were
+      held in sealed helium-flushed 12-mL vials for 24 hours, reflushed and held another
+      6-8 hours, then flushed again and amended with 100 nmol nitrate enriched to
+      99 atom percent nitrogen-15. Incubations used in situ soil temperature. Transition-soil
+      samples were terminated at 0, 2 and 4 hours with zinc chloride. These are amended
+      anaerobic potential assays, not in situ field fluxes.
+  - node_id: saltmarsh_transition_wilson2025_n2
+    label: Dinitrogen containing nitrate-derived tracer nitrogen
+    node_type: CHEMICAL
+    description: Production of nitrogen-29 and nitrogen-30 dinitrogen was measured
+      by gas-bench isotope-ratio mass spectrometry. The paper reports their combined
+      production as denitrification, including a small estimated anammox contribution.
+      This node retains the measured aggregate endpoint without assigning every molecule
+      to a single biological route or excluding abiotic contributions.
+  - node_id: saltmarsh_transition_wilson2025_ammonium
+    label: Ammonium containing nitrate-derived tracer nitrogen
+    node_type: CHEMICAL
+    description: Nitrogen-15 ammonium was extracted after gas analysis with 2 M potassium
+      chloride. Hypobromite converted extracted ammonium to dinitrogen for membrane-inlet
+      mass-spectrometric quantification. This analytical dinitrogen is distinct from
+      the incubation-produced gas endpoint. The increase in labeled ammonium is consistent
+      with dissimilatory nitrate reduction to ammonium; organisms and enzymes were
+      not identified.
+  edges:
+  - edge_id: saltmarsh_transition_wilson2025_has_assay
+    subject: saltmarsh_transition_wilson2025_soil
+    predicate: has_experimental_assay
+    object: saltmarsh_transition_wilson2025_nitrate
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2025.109904
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Original Methods 2.1, 2.4 and 2.5, pages 3-4: the Goodwin Islands transition
+        zone lies between maritime upland forest and a saline tidal marsh and supplied
+        three top-10-cm cores. Each separately homogenized core supplied duplicate
+        analytical subsamples. This edge records the sampled habitat and laboratory
+        assay, not a causal effect of habitat identity. Other sites and zones are
+        excluded; the parent record uses this same experiment and is not independent
+        replication.'
+    - reference: https://www.vims.edu/cbnerr/about/reserve_components/goodwin/
+      supports: SUPPORT
+      evidence_source: OTHER
+      notes: The Virginia reserve authority describes the Goodwin Islands as salt-marsh
+        islands with maritime upland forest. This site description corroborates only
+        the habitat setting of the paper's sampled boundary; the Wilson and Megonigal
+        paper supplies sample selection, assay methods and outcomes. No laboratory
+        result is attributed to this reserve page.
+  - edge_id: saltmarsh_transition_wilson2025_nitrate_to_n2
+    subject: saltmarsh_transition_wilson2025_nitrate
+    predicate: contributes_tracer_nitrogen_to
+    object: saltmarsh_transition_wilson2025_n2
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2025.109904
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Original Methods 2.5, Results 3.2, Figure 3c and Table 2: the Goodwin
+        Islands transition soil produced labeled dinitrogen over the 0-4-hour assay.
+        The source reports a mean potential aggregate N2-production rate of 12 +/-
+        2.3 nmol N per g wet soil per hour, mean +/- SE, n=3 cores. Its denitrification
+        calculation includes anammox-derived N2; the study-wide anammox fraction is
+        not assigned as an exact correction to this site. No killed-control estimate
+        of a uniquely microbial fraction is inferred.'
+  - edge_id: saltmarsh_transition_wilson2025_nitrate_to_ammonium
+    subject: saltmarsh_transition_wilson2025_nitrate
+    predicate: contributes_tracer_nitrogen_to
+    object: saltmarsh_transition_wilson2025_ammonium
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2025.109904
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Original Methods 2.5, Results 3.2, Figure 6c and Table 2: labeled ammonium
+        accumulated during the Goodwin Islands transition-soil assay, with source-reported
+        potential DNRA rate 4.8 +/- 0.38 nmol N per g wet soil per hour, mean +/-
+        SE, n=3 cores. The hypobromite step is an analytical conversion of extracted
+        ammonium. Zone comparisons were not significant for DNRA and are not represented
+        as a causal increase. No exclusive enzyme sequence, organism identity or gene
+        requirement is assigned.'
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -51,3 +157,19 @@ curation_history:
     > Salt marsh' is broader or context-dependent outside its GOLD path and is not
     an exact synonym of 'wetland-upland transition salt marsh soil'; suppress automatic
     exact-synonym retention while preserving verbatim source provenance.
+- timestamp: '2026-12-12T13:17:53Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the scoped experiment saltmarsh_transition_wilson2025_nitrate_tracer_products.
+    Wilson and Megonigal measured nitrogen-15 nitrate conversion in anaerobic soil
+    incubations. This graph selects September 2022 Goodwin Islands transition-zone
+    cores between maritime upland forest and a saline tidal marsh. The original site
+    description and the reserve authority support this salt-marsh/upland boundary
+    example. The same three cores are represented in the broader wetland-upland transition-soil
+    graph; these are not independent evidence or additional replicates. Duplicate
+    analytical subsamples per core are not six habitat replicates. Product labeling
+    supports nitrogen transfer under the assay conditions; observational differences
+    among zones do not isolate salinity, flooding, sulfide or organic-matter effects.
+    Retain the complete intervention, measurement and inference limits. This example
+    does not establish comprehensive habitat mechanism coverage.
+  llm_assisted: true
