@@ -316,9 +316,9 @@ def test_record_pages_render_curated_causal_graphs(repo_root):
             "PMID:30464767",
         ),
         "groundwater-envo-01001004.html": (
-            "Groundwater subsurface fermentation and redox handoffs",
-            "subsurface_aquifer_hosts_ultra_small_candidate_phyla",
-            "PMID:26121419",
+            "Initial groundwater response to acetate injection at Rifle",
+            "acetate_injection_decreases_early_groundwater_uranium",
+            "PMID:14532040",
         ),
     }
 

@@ -16,17 +16,35 @@ def test_groundwater_causal_graph_overlay_is_present_and_grounded():
     graphs = doc["causal_graphs"]
     assert len(graphs) == 1
     graph = graphs[0]
-    assert graph["graph_id"] == "groundwater_subsurface_fermentation_handoffs"
+    assert graph["graph_id"] == "groundwater_rifle_acetate_initial_field_response"
     nodes = {n["node_id"]: n for n in graph["nodes"]}
-    assert nodes["groundwater"]["node_type"] == "HABITAT"
-    assert nodes["groundwater"]["grounding"] == "ENVO:01001004"
-    assert nodes["ultra_small_candidate_phyla_bacteria"]["node_type"] == "COMMUNITY"
+    treatment = "rifle_groundwater_acetate_injection"
+    assert nodes[treatment]["node_type"] == "EXPERIMENTAL_FACTOR"
+    assert set(nodes) == {
+        treatment,
+        "rifle_groundwater_early_dissolved_uranium",
+        "rifle_groundwater_early_geobacteraceae_dna_fraction",
+    }
+    # The field intervention has parallel measured endpoints, not an isolated
+    # microbial mechanism connecting community composition to uranium removal.
+    assert {
+        (edge["subject"], edge["predicate"], edge["object"])
+        for edge in graph["edges"]
+    } == {
+        (treatment, "decreases", "rifle_groundwater_early_dissolved_uranium"),
+        (treatment, "increases", "rifle_groundwater_early_geobacteraceae_dna_fraction"),
+    }
     refs = {
         ev["reference"]
         for edge in graph["edges"]
         for ev in edge.get("evidence", [])
     }
-    assert refs == {"PMID:26121419", "PMID:23019650", "PMID:27779183"}
+    assert refs == {"PMID:14532040"}
+    for edge in graph["edges"]:
+        assert edge["evidence"]
+        for evidence in edge["evidence"]:
+            assert evidence["evidence_source"] == "FIELD_STUDY"
+            assert evidence["supports"] == "SUPPORT"
 
 
 def test_forested_area_stursova_edges_use_fems_doi_not_schneider_pmid():
