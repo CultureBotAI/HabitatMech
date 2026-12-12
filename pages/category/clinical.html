@@ -7,7 +7,7 @@
 <meta name="description" content="Microbial habitats harmonized from GOLD, BacDive, PREGO and Madin et al., grounded in ENVO/UBERON/FOODON/BTO/PO.">
 <link rel="stylesheet" href="../style.css">
 <script src="../theme-toggle.js"></script>
-</head>
+<link rel="stylesheet" href="../record-facets.css"><script src="../record-facets.js"></script></head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <div class="wrap wide">
@@ -42,6 +42,10 @@ record's own page — the link already carries it.</p>
 <div class="browse-layout">
   <aside class="facet-sidebar" aria-label="Filter CLINICAL habitats">
     <h2>Filter CLINICAL</h2>
+<script type="application/json" id="habitat-content-profile">{"features": [{"key": "broader", "label": "Broader habitats", "short": "Parent"}, {"key": "related", "label": "Related terms", "short": "Term"}, {"key": "aliases", "label": "Alternative names", "short": "Alias"}], "version": 1}</script>
+<fieldset class="mech-content-filters"><legend>Record content</legend><label><span>Broader habitats</span><select data-content-filter="broader" name="content-broader"><option value="">Any</option><option value="present">Recorded (2)</option><option value="missing">Not recorded (2)</option></select></label><label><span>Related terms</span><select data-content-filter="related" name="content-related"><option value="">Any</option><option value="present">Recorded (1)</option><option value="missing">Not recorded (3)</option></select></label><label><span>Alternative names</span><select data-content-filter="aliases" name="content-aliases"><option value="">Any</option><option value="present">Recorded (2)</option><option value="missing">Not recorded (2)</option></select></label></fieldset>
+<p hidden id="habitat-content-unavailable">Content filters could not load. Reload to retry or reset the filters.</p>
+<div class="mech-content-legend"><p>Parent = Broader habitats · Term = Related terms · Alias = Alternative names</p><p>+ Recorded · − Not recorded · ? Not assessed · / Inapplicable</p></div>
     <div class="facet-group">
       <label class="facet-label" for="q">Search category</label>
       <input class="facet-input searchbox" id="q" type="search" data-index="clinical.json" data-total="4" placeholder="Filter all 4 records…" aria-label="Filter records">
@@ -128,29 +132,29 @@ record's own page — the link already carries it.</p>
       <caption>CLINICAL habitats</caption>
       <thead><tr><th scope="col">Habitat</th><th scope="col">Source path</th><th scope="col">Grounding</th><th scope="col" class="num">Assertions</th><th scope="col">Sources</th></tr></thead>
       <tbody>
-      <tr>
-        <td><a href="../habitats/medical-environment-habitatmech-bacdive-5e52ea1bba.html">Medical-environment</a></td>
+      <tr data-vector="---">
+        <td><a href="../habitats/medical-environment-habitatmech-bacdive-5e52ea1bba.html">Medical-environment</a><br><small class="vector-text">−Parent −Term −Alias</small></td>
         <td class="meta">Medical-environment</td>
         <td><span class="pill warn">UNGROUNDED</span></td>
         <td class="num">438</td>
         <td class="meta">BACDIVE</td>
       </tr>
-      <tr>
-        <td><a href="../habitats/biopsy-habitatmech-bacdive-3d4fdc29fb.html">Biopsy</a></td>
+      <tr data-vector="-+-">
+        <td><a href="../habitats/biopsy-habitatmech-bacdive-3d4fdc29fb.html">Biopsy</a><br><small class="vector-text">−Parent +Term −Alias</small></td>
         <td class="meta">Biopsy</td>
         <td><span class="pill warn">NOT_APPLICABLE</span></td>
         <td class="num">95</td>
         <td class="meta">BACDIVE</td>
       </tr>
-      <tr>
-        <td><a href="../habitats/catheter-device-ncit-c50344.html">Catheter Device</a></td>
+      <tr data-vector="+-+">
+        <td><a href="../habitats/catheter-device-ncit-c50344.html">Catheter Device</a><br><small class="vector-text">+Parent −Term +Alias</small></td>
         <td class="meta">Catheter</td>
         <td><span class="pill">CLOSE</span></td>
         <td class="num">75</td>
         <td class="meta">BACDIVE</td>
       </tr>
-      <tr>
-        <td><a href="../habitats/endotracheal-fluid-ncit-c171504.html">Endotracheal Fluid</a></td>
+      <tr data-vector="+-+">
+        <td><a href="../habitats/endotracheal-fluid-ncit-c171504.html">Endotracheal Fluid</a><br><small class="vector-text">+Parent −Term +Alias</small></td>
         <td class="meta">Tracheal-aspirate</td>
         <td><span class="pill">CLOSE</span></td>
         <td class="num">3</td>
@@ -162,14 +166,70 @@ record's own page — the link already carries it.</p>
   </div>
 </div>
 <script>
-(function () {
+/* Bind the shared content profile to HabitatMech's query-string browsers. */
+function habitatContentFilters(onChange) {
+  const profile = JSON.parse(document.getElementById('habitat-content-profile').textContent);
+  const facets = window.MechContentFacets && window.MechContentFacets.create(profile);
+  const controls = [...document.querySelectorAll('[data-content-filter]')];
+  const states = {present: 'Recorded', missing: 'Not recorded', unassessed: 'Not assessed', inapplicable: 'Inapplicable'};
+  const params = new URLSearchParams(location.search);
+  document.getElementById('habitat-content-unavailable').hidden = Boolean(facets);
+  for (const control of controls) {
+    const value = params.get('content-' + control.dataset.contentFilter);
+    if (Object.hasOwn(states, value)) {
+      if (![...control.options].some(option => option.value === value)) {
+        const option = new Option(states[value] + ' (0)', value);
+        option.disabled = true;
+        control.add(option);
+      }
+      control.value = value;
+    }
+    control.addEventListener('change', onChange);
+    control.disabled = !facets;
+  }
+  function selection() {
+    return Object.fromEntries(controls.filter(c => c.value).map(c => [c.dataset.contentFilter, c.value]));
+  }
+  return {
+    active: () => controls.some(c => c.value),
+    reset: () => controls.forEach(c => { c.value = ''; }),
+    available: Boolean(facets),
+    rows(data, expected) {
+      if (!Array.isArray(data) || data.length !== expected ||
+          !data.every(row => Array.isArray(row) && typeof row[6] === 'string' &&
+          row[6].length === profile.features.length && /^[+?/-]+$/.test(row[6]))) {
+        throw new Error('Incompatible category index. Reload to retry.');
+      }
+      return data;
+    },
+    matches: () => facets ? facets.matching(selection()) : () => true,
+    strip(vector) {
+      if (facets) return facets.strip(vector);
+      const text = document.createElement('small');
+      text.textContent = profile.features.map((f, i) => (vector[i] === '-' ? '−' : vector[i]) + f.short).join(' ');
+      return text.outerHTML;
+    },
+    sync(url) {
+      for (const control of controls) {
+        const key = 'content-' + control.dataset.contentFilter;
+        if (control.value) url.searchParams.set(key, control.value);
+        else url.searchParams.delete(key);
+      }
+    }
+  };
+}(function () {
   var box = document.getElementById('q'), out = document.getElementById('count');
   var gFilter = document.getElementById('grounding-filter');
   var sFilter = document.getElementById('source-filter');
   var sortSelect = document.getElementById('sort-select');
   var body = document.querySelector('#tbl tbody');
+  var content = habitatContentFilters(triggerFilter);
+  body.querySelectorAll('tr[data-vector]').forEach(function (row) {
+    row.querySelector('.vector-text').outerHTML = content.strip(row.dataset.vector);
+  });
   var original = body.innerHTML;
   var index = null, pending = null, resultLimit = 300;
+  var loading = false;
   var more = document.getElementById('show-more');
   var clear = document.getElementById('clear-filter');
   var pager = document.querySelector('.pager');
@@ -183,6 +243,7 @@ record's own page — the link already carries it.</p>
   function syncUrl(q, g, s, sort) {
     if (!window.history || !window.history.replaceState) return;
     var url = new URL(window.location.href);
+    content.sync(url);
     if (q) url.searchParams.set('q', q);
     else url.searchParams.delete('q');
     if (g) url.searchParams.set('grounding', g);
@@ -200,7 +261,7 @@ record's own page — the link already carries it.</p>
     body.innerHTML = rows.map(function (r) {
       var warn = (r[3] === 'UNGROUNDED' || r[3] === 'NOT_APPLICABLE') ? ' warn' : '';
       return '<tr><td><a href="../habitats/' + esc(r[1]) + '.html">' + esc(r[0]) +
-             '</a></td><td class="meta">' + esc(r[2]) +
+             '</a><br>' + content.strip(r[6]) + '</td><td class="meta">' + esc(r[2]) +
              '</td><td><span class="pill' + warn + '">' + esc(r[3]) +
              '</span></td><td class="num">' + esc(r[4]) +
              '</td><td class="meta">' + esc(r[5]) + '</td></tr>';
@@ -212,14 +273,33 @@ record's own page — the link already carries it.</p>
     var gVal = gFilter ? gFilter.value : '';
     var sVal = sFilter ? sFilter.value.toLowerCase() : '';
     var sortVal = sortSelect ? sortSelect.value : 'assertions-desc';
-    var active = !!(raw || gVal || sVal || (sortVal && sortVal !== 'assertions-desc'));
+    var active = !!(raw || gVal || sVal || (sortVal && sortVal !== 'assertions-desc') || content.active());
     syncUrl(box.value.trim(), gVal, sFilter ? sFilter.value : '', sortVal);
     if (pager) pager.hidden = active;
     if (unfilteredCount) unfilteredCount.hidden = active;
     clear.hidden = !active;
     if (!active) { body.innerHTML = original; out.textContent = ''; more.hidden = true; return; }
+    if (!content.available && content.active()) { body.innerHTML = ''; out.textContent = 'Content-filtered results unavailable.'; more.hidden = true; return; }
+    if (index === null) {
+      body.innerHTML = ''; more.hidden = true;
+      if (loading) return;
+      loading = true; out.textContent = 'Loading category index…';
+      fetch(box.getAttribute('data-index')).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (rows) { return content.rows(rows, Number(box.dataset.total)); })
+        .then(function (data) { index = data; loading = false; apply(); })
+        .catch(function () {
+          loading = false;
+          if (clear.hidden) return;
+          out.textContent = 'Category index unavailable. ';
+          var retry = document.createElement('button'); retry.type = 'button'; retry.textContent = 'Retry';
+          retry.addEventListener('click', apply); out.appendChild(retry);
+        });
+      return;
+    }
+    var matchesContent = content.matches();
     var slugged = raw.replace(/[^a-z0-9]+/g, '-');
     var hits = index.filter(function (r) {
+      if (!matchesContent(r[6])) return false;
       if (gVal && r[3] !== gVal) return false;
       if (sVal && String(r[5]).toLowerCase().indexOf(sVal) === -1) return false;
       if (!raw) return true;
@@ -249,22 +329,13 @@ record's own page — the link already carries it.</p>
   if (rendered >= parseInt(box.getAttribute('data-total'), 10)) {
     index = [].slice.call(body.querySelectorAll('tr')).map(function (tr) {
       var td = tr.querySelectorAll('td'), a = tr.querySelector('a');
-      return [td[0].textContent, a ? a.getAttribute('href').replace(/.*\/|\.html$/g, '') : '',
-              td[1].textContent, td[2].textContent, td[3].textContent, td[4].textContent];
+      return [a.textContent, a.getAttribute('href').replace(/.*\/|\.html$/g, ''),
+              td[1].textContent, td[2].textContent, td[3].textContent, td[4].textContent, tr.dataset.vector];
     });
   }
 
   function triggerFilter() {
     resultLimit = 300;
-    if (index === null) {
-      // Fetched once, on the first keystroke — a reader who only browses never
-      // pays for it.
-      out.textContent = 'loading…';
-      fetch(box.getAttribute('data-index')).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-        .then(function (data) { index = data; apply(); })
-        .catch(function () { out.textContent = 'filter unavailable'; });
-      return;
-    }
     if (pending === null) { pending = requestAnimationFrame(apply); }
   }
 
@@ -274,6 +345,7 @@ record's own page — the link already carries it.</p>
   if (sortSelect) sortSelect.addEventListener('change', triggerFilter);
   more.addEventListener('click', function () { resultLimit += 300; apply(); });
   clear.addEventListener('click', function () {
+    content.reset();
     box.value = '';
     if (gFilter) gFilter.value = '';
     if (sFilter) sFilter.value = '';
@@ -292,7 +364,7 @@ record's own page — the link already carries it.</p>
   if (initialG && gFilter) gFilter.value = initialG;
   if (initialS && sFilter) sFilter.value = initialS;
   if (initialSort && sortSelect) sortSelect.value = initialSort;
-  if (initialQ || initialG || initialS || initialSort) {
+  if (initialQ || initialG || initialS || initialSort || content.active()) {
     triggerFilter();
   }
 })();

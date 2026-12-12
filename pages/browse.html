@@ -7,7 +7,7 @@
 <meta name="description" content="Microbial habitats harmonized from GOLD, BacDive, PREGO and Madin et al., grounded in ENVO/UBERON/FOODON/BTO/PO.">
 <link rel="stylesheet" href="style.css">
 <script src="theme-toggle.js"></script>
-</head>
+<link rel="stylesheet" href="record-facets.css"><script src="record-facets.js"></script></head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <div class="wrap wide">
@@ -30,6 +30,10 @@
 <div class="browse-layout">
   <aside class="facet-sidebar" aria-label="Filter habitats">
     <h2>Filter habitats</h2>
+<script type="application/json" id="habitat-content-profile">{"features": [{"key": "broader", "label": "Broader habitats", "short": "Parent"}, {"key": "related", "label": "Related terms", "short": "Term"}, {"key": "aliases", "label": "Alternative names", "short": "Alias"}], "version": 1}</script>
+<fieldset class="mech-content-filters"><legend>Record content</legend><label><span>Broader habitats</span><select data-content-filter="broader" name="content-broader"><option value="">Any</option><option value="present">Recorded (2791)</option><option value="missing">Not recorded (429)</option></select></label><label><span>Related terms</span><select data-content-filter="related" name="content-related"><option value="">Any</option><option value="present">Recorded (84)</option><option value="missing">Not recorded (3136)</option></select></label><label><span>Alternative names</span><select data-content-filter="aliases" name="content-aliases"><option value="">Any</option><option value="present">Recorded (1583)</option><option value="missing">Not recorded (1637)</option></select></label></fieldset>
+<p hidden id="habitat-content-unavailable">Content filters could not load. Reload to retry or reset the filters.</p>
+<div class="mech-content-legend"><p>Parent = Broader habitats · Term = Related terms · Alias = Alternative names</p><p>+ Recorded · − Not recorded · ? Not assessed · / Inapplicable</p></div>
     <div class="facet-group">
       <label class="facet-label" for="browse-q">Search corpus</label>
       <input id="browse-q" class="facet-input" type="search" placeholder="Name, path, source, or category…" aria-label="Search habitats across all categories">
@@ -164,11 +168,63 @@
       <tbody></tbody>
     </table>
     </div>
+    <button type="button" id="global-more" hidden>Show more matching habitats</button>
   </div>
 </div>
 
 <script>
-(function () {
+/* Bind the shared content profile to HabitatMech's query-string browsers. */
+function habitatContentFilters(onChange) {
+  const profile = JSON.parse(document.getElementById('habitat-content-profile').textContent);
+  const facets = window.MechContentFacets && window.MechContentFacets.create(profile);
+  const controls = [...document.querySelectorAll('[data-content-filter]')];
+  const states = {present: 'Recorded', missing: 'Not recorded', unassessed: 'Not assessed', inapplicable: 'Inapplicable'};
+  const params = new URLSearchParams(location.search);
+  document.getElementById('habitat-content-unavailable').hidden = Boolean(facets);
+  for (const control of controls) {
+    const value = params.get('content-' + control.dataset.contentFilter);
+    if (Object.hasOwn(states, value)) {
+      if (![...control.options].some(option => option.value === value)) {
+        const option = new Option(states[value] + ' (0)', value);
+        option.disabled = true;
+        control.add(option);
+      }
+      control.value = value;
+    }
+    control.addEventListener('change', onChange);
+    control.disabled = !facets;
+  }
+  function selection() {
+    return Object.fromEntries(controls.filter(c => c.value).map(c => [c.dataset.contentFilter, c.value]));
+  }
+  return {
+    active: () => controls.some(c => c.value),
+    reset: () => controls.forEach(c => { c.value = ''; }),
+    available: Boolean(facets),
+    rows(data, expected) {
+      if (!Array.isArray(data) || data.length !== expected ||
+          !data.every(row => Array.isArray(row) && typeof row[6] === 'string' &&
+          row[6].length === profile.features.length && /^[+?/-]+$/.test(row[6]))) {
+        throw new Error('Incompatible category index. Reload to retry.');
+      }
+      return data;
+    },
+    matches: () => facets ? facets.matching(selection()) : () => true,
+    strip(vector) {
+      if (facets) return facets.strip(vector);
+      const text = document.createElement('small');
+      text.textContent = profile.features.map((f, i) => (vector[i] === '-' ? '−' : vector[i]) + f.short).join(' ');
+      return text.outerHTML;
+    },
+    sync(url) {
+      for (const control of controls) {
+        const key = 'content-' + control.dataset.contentFilter;
+        if (control.value) url.searchParams.set(key, control.value);
+        else url.searchParams.delete(key);
+      }
+    }
+  };
+}(function () {
   var qInput = document.getElementById('browse-q');
   var gSelect = document.getElementById('browse-grounding');
   var sSelect = document.getElementById('browse-sort');
@@ -180,6 +236,9 @@
   var hitsBody = document.querySelector('#global-hits tbody');
   var allRecords = null;
   var loading = false;
+  var resultLimit = 200;
+  var more = document.getElementById('global-more');
+  var content = habitatContentFilters(filtersChanged);
 
   function esc(t) {
     return String(t).replace(/[&<>"]/g, function (c) {
@@ -190,6 +249,7 @@
   function syncUrl(q, g, s) {
     if (!window.history || !window.history.replaceState) return;
     var url = new URL(window.location.href);
+    content.sync(url);
     if (q) url.searchParams.set('q', q);
     else url.searchParams.delete('q');
     if (g) url.searchParams.set('grounding', g);
@@ -214,25 +274,32 @@
     sorted.forEach(function (tr) { catBody.appendChild(tr); });
   }
 
-  function loadAllCategories(cb) {
-    if (allRecords !== null) { cb(); return; }
+  function loadAllCategories() {
     if (loading) return;
     loading = true;
     countEl.textContent = 'Loading category indexes…';
     var cats = catRows.map(function (tr) {
-      return { slug: tr.getAttribute('data-slug'), label: tr.getAttribute('data-label') };
+      return { slug: tr.dataset.slug, label: tr.dataset.label, count: Number(tr.dataset.count) };
     });
     Promise.all(cats.map(function (c) {
       return fetch('category/' + c.slug + '.json')
-        .then(function (r) { return r.ok ? r.json() : []; })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (rows) { return content.rows(rows, c.count); })
         .then(function (rows) {
           return rows.map(function (r) { return { catSlug: c.slug, catLabel: c.label, row: r }; });
-        })
-        .catch(function () { return []; });
+        });
     })).then(function (chunks) {
       allRecords = [].concat.apply([], chunks);
       loading = false;
-      cb();
+      apply();
+    }).catch(function () {
+      loading = false;
+      if (!qInput.value.trim() && !gSelect.value && !content.active()) return;
+      countEl.textContent = 'Category indexes unavailable. ';
+      var retry = document.createElement('button');
+      retry.type = 'button'; retry.textContent = 'Retry';
+      retry.addEventListener('click', apply);
+      countEl.appendChild(retry);
     });
   }
 
@@ -249,55 +316,62 @@
       tr.classList.toggle('is-hidden', !show);
     });
 
-    if (!q && !g) {
+    more.hidden = true;
+    if (!content.available && content.active()) { hitsWrap.hidden = true; countEl.textContent = 'Content-filtered results unavailable.'; return; }
+    if (!q && !g && !content.active()) {
       hitsWrap.hidden = true;
       hitsBody.innerHTML = '';
       countEl.textContent = '';
       return;
     }
 
-    loadAllCategories(function () {
-      var slugged = q.replace(/[^a-z0-9]+/g, '-');
-      var matches = (allRecords || []).filter(function (item) {
-        var r = item.row;
-        if (g && r[3] !== g) return false;
-        if (!q) return true;
-        var hay = (r[0] + ' ' + r[2] + ' ' + r[1] + ' ' + r[5] + ' ' + item.catLabel).toLowerCase();
-        return hay.indexOf(q) !== -1 || hay.indexOf(slugged) !== -1;
-      });
-      matches.sort(function (a, b) {
-        var ra = a.row, rb = b.row;
-        if (s === 'name-asc') return String(ra[0]).localeCompare(String(rb[0]));
-        if (s === 'name-desc') return String(rb[0]).localeCompare(String(ra[0]));
-        if (s === 'grounding-asc') return String(ra[3]).localeCompare(String(rb[3])) || (Number(rb[4]) - Number(ra[4]));
-        if (s === 'assertions-asc') return (Number(ra[4]) - Number(rb[4])) || String(ra[0]).localeCompare(String(rb[0]));
-        return (Number(rb[4]) - Number(ra[4])) || String(ra[0]).localeCompare(String(rb[0]));
-      });
-      var shown = matches.slice(0, 200);
-      hitsBody.innerHTML = shown.map(function (item) {
-        var r = item.row;
-        var warn = (r[3] === 'UNGROUNDED' || r[3] === 'NOT_APPLICABLE') ? ' warn' : '';
-        return '<tr><td><a href="habitats/' + esc(r[1]) + '.html">' + esc(r[0]) + '</a></td>' +
-               '<td><a href="category/' + esc(item.catSlug) + '.html">' + esc(item.catLabel) + '</a></td>' +
-               '<td class="meta">' + esc(r[2]) + '</td>' +
-               '<td><span class="pill' + warn + '">' + esc(r[3]) + '</span></td>' +
-               '<td class="num">' + esc(r[4]) + '</td>' +
-               '<td class="meta">' + esc(r[5]) + '</td></tr>';
-      }).join('');
-      hitsWrap.hidden = false;
-      countEl.textContent = 'Showing ' + shown.length + ' of ' + matches.length + ' matching habitats';
-      if (q && catRows.every(function (tr) { return tr.classList.contains('is-hidden'); })) {
-        catRows.forEach(function (tr) { tr.classList.remove('is-hidden'); });
-      }
+    if (allRecords === null) { hitsWrap.hidden = true; loadAllCategories(); return; }
+    var matchesContent = content.matches();
+    var slugged = q.replace(/[^a-z0-9]+/g, '-');
+    var matches = (allRecords || []).filter(function (item) {
+      var r = item.row;
+      if (!matchesContent(r[6])) return false;
+      if (g && r[3] !== g) return false;
+      if (!q) return true;
+      var hay = (r[0] + ' ' + r[2] + ' ' + r[1] + ' ' + r[5] + ' ' + item.catLabel).toLowerCase();
+      return hay.indexOf(q) !== -1 || hay.indexOf(slugged) !== -1;
     });
+    matches.sort(function (a, b) {
+      var ra = a.row, rb = b.row;
+      if (s === 'name-asc') return String(ra[0]).localeCompare(String(rb[0]));
+      if (s === 'name-desc') return String(rb[0]).localeCompare(String(ra[0]));
+      if (s === 'grounding-asc') return String(ra[3]).localeCompare(String(rb[3])) || (Number(rb[4]) - Number(ra[4]));
+      if (s === 'assertions-asc') return (Number(ra[4]) - Number(rb[4])) || String(ra[0]).localeCompare(String(rb[0]));
+      return (Number(rb[4]) - Number(ra[4])) || String(ra[0]).localeCompare(String(rb[0]));
+    });
+    var shown = matches.slice(0, resultLimit);
+    more.hidden = shown.length >= matches.length;
+    hitsBody.innerHTML = shown.map(function (item) {
+      var r = item.row;
+      var warn = (r[3] === 'UNGROUNDED' || r[3] === 'NOT_APPLICABLE') ? ' warn' : '';
+      return '<tr><td><a href="habitats/' + esc(r[1]) + '.html">' + esc(r[0]) + '</a><br>' + content.strip(r[6]) + '</td>' +
+             '<td><a href="category/' + esc(item.catSlug) + '.html">' + esc(item.catLabel) + '</a></td>' +
+             '<td class="meta">' + esc(r[2]) + '</td>' +
+             '<td><span class="pill' + warn + '">' + esc(r[3]) + '</span></td>' +
+             '<td class="num">' + esc(r[4]) + '</td>' +
+             '<td class="meta">' + esc(r[5]) + '</td></tr>';
+    }).join('');
+    hitsWrap.hidden = false;
+    countEl.textContent = 'Showing ' + shown.length + ' of ' + matches.length + ' matching habitats';
+    if (q && catRows.every(function (tr) { return tr.classList.contains('is-hidden'); })) {
+      catRows.forEach(function (tr) { tr.classList.remove('is-hidden'); });
+    }
   }
 
-  qInput.addEventListener('input', apply);
-  gSelect.addEventListener('change', apply);
-  if (sSelect) sSelect.addEventListener('change', apply);
+  function filtersChanged() { resultLimit = 200; apply(); }
+  more.addEventListener('click', function () { resultLimit += 200; apply(); });
+  qInput.addEventListener('input', filtersChanged);
+  gSelect.addEventListener('change', filtersChanged);
+  if (sSelect) sSelect.addEventListener('change', filtersChanged);
   resetBtn.addEventListener('click', function () {
     qInput.value = '';
     gSelect.value = '';
+    content.reset(); resultLimit = 200;
     if (sSelect) sSelect.value = 'assertions-desc';
     apply();
     qInput.focus();
@@ -310,7 +384,7 @@
   if (initialQ) qInput.value = initialQ;
   if (initialG && gSelect) gSelect.value = initialG;
   if (initialS && sSelect) sSelect.value = initialS;
-  if (initialQ || initialG || initialS) {
+  if (initialQ || initialG || initialS || content.active()) {
     apply();
   }
 })();

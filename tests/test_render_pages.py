@@ -13,6 +13,24 @@ from pathlib import Path
 from scripts import render_pages
 
 
+def test_record_content_canary_persists_category_scope_and_vector(monkeypatch, tmp_path):
+    import json
+
+    record = {"identifier": "TEST:1", "label": "Example", "mapping_status": "REVIEWED",
+              "grounding_status": "EXACT", "parent_habitats": ["TEST:0"],
+              "synonyms": [{"synonym_text": "Alternative"}]}
+    records = [(render_pages.REPO_ROOT / "example.yaml", record)]
+    monkeypatch.setattr(render_pages, "load_records", lambda: records)
+    out = tmp_path / "site"
+    render_pages._build(out, None)
+    row, = json.loads((out / "category/other.json").read_bytes())
+    assert row[6] == "+-+"
+    assert 'data-vector="+-+"' in (out / "category/other.html").read_text()
+    assert "+Parent −Term +Alias" in (out / "category/other.html").read_text()
+    assert 'data-content-filter="aliases"' in (out / "browse.html").read_text()
+    assert (out / "record-facets.js").stat().st_size > 1000
+
+
 def test_site_is_in_step_with_the_corpus():
     """pages/ is committed, so it drifts exactly as records could drift from
     data/raw/. Same gate as verify-corpus, for the site."""

@@ -14,6 +14,8 @@ HabitatMech is the habitat counterpart of
 ontology-grounded, evidence-backed, schema-validated, curated incrementally.
 
 **[Browse the corpus online →](https://culturebotai.github.io/HabitatMech/)**
+
+Filter habitat records by broader habitats, related terms or alternative names. Each result shows which of those sections its record contains. [Catalogue content fields](docs/RECORD_CONTENT.md)
 — every record, browsable by category, plus the
 [ENVO term requests](https://culturebotai.github.io/HabitatMech/pages/term-requests.html)
 this project is asking the ontology community for.

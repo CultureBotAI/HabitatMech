@@ -38,6 +38,8 @@ else:
     from mechanism_graph import graph_svg
 
 from habitatmech.assertion_counts import assertion_totals, sort_worklist
+from habitatmech.record_content.facets import Facets
+from habitatmech.record_content.facets import verify as verify_record_content
 from habitatmech.text_map_site import PreparedTextMap, prepare_text_map
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -46,6 +48,13 @@ TEMPLATES_DIR = REPO_ROOT / "src" / "habitatmech" / "templates"
 PAGES_DIR = REPO_ROOT / "pages"
 DECISIONS_PATH = REPO_ROOT / "curation" / "decisions.tsv"
 MANIFEST_PATH = REPO_ROOT / "data" / "raw" / "MANIFEST.yaml"
+CONTENT_DIR = TEMPLATES_DIR.parent / "record_content"
+CONTENT_PROFILE = {"version": 1, "features": [
+    {"key": "broader", "short": "Parent", "label": "Broader habitats"},
+    {"key": "related", "short": "Term", "label": "Related terms"},
+    {"key": "aliases", "short": "Alias", "label": "Alternative names"},
+]}
+CONTENT = Facets(CONTENT_PROFILE)
 
 # Per-record taxon lists are capped in the extractor at 25; showing all of them
 # on the page is fine, but the cap is worth naming where a reader sees it.
@@ -217,6 +226,7 @@ def build(out_dir: Path) -> None:
 
 
 def _build(out_dir: Path, text_map: PreparedTextMap | None) -> None:
+    verify_record_content(CONTENT_DIR)
     if text_map is not None:
         text_map.stage(out_dir, directory="text-map-source")
     records = load_records()
@@ -234,6 +244,7 @@ def _build(out_dir: Path, text_map: PreparedTextMap | None) -> None:
     env.filters["graph_svg"] = graph_svg
 
     env.globals["text_map_enabled"] = text_map is not None
+    env.globals.update(content_profile=CONTENT_PROFILE, content=CONTENT)
 
     slug_of = {doc["identifier"]: slugify(f"{doc['label']}-{doc['identifier']}") for _, doc in records}
     label_of = {doc["identifier"]: doc["label"] for _, doc in records}
@@ -353,6 +364,7 @@ def _build(out_dir: Path, text_map: PreparedTextMap | None) -> None:
 
         by_category[record["category"]].append(
             {
+                "vector": "".join("+" if record[key] else "-" for key in ("parents", "xrefs", "synonyms")),
                 "label": doc["label"],
                 "identifier": identifier,
                 "slug": slug_of[identifier],
@@ -468,6 +480,7 @@ def _build(out_dir: Path, text_map: PreparedTextMap | None) -> None:
             {"n": n, "href": f"{slug}.html" if n == 1 else f"{slug}-{n}.html"}
             for n in range(1, len(chunks) + 1)
         ]
+        content_counts = CONTENT.counts(row["vector"] for row in ordered)
         for n, chunk in enumerate(chunks, start=1):
             target = out_dir / "category" / (f"{slug}.html" if n == 1 else f"{slug}-{n}.html")
             target.write_text(
@@ -483,6 +496,7 @@ def _build(out_dir: Path, text_map: PreparedTextMap | None) -> None:
                     stats=stats,
                     categories=categories,
                     groundings=groundings,
+                    content_counts=content_counts,
                 ),
                 encoding="utf-8",
             )
@@ -493,7 +507,7 @@ def _build(out_dir: Path, text_map: PreparedTextMap | None) -> None:
         (out_dir / "category" / f"{slug}.json").write_text(
             json.dumps(
                 [[r["label"], r["slug"], r["short_path"], r["grounding"],
-                  r["assertions"], ", ".join(r["sources"])] for r in ordered],
+                  r["assertions"], ", ".join(r["sources"]), r["vector"]] for r in ordered],
                 separators=(",", ":"), ensure_ascii=False,
             ),
             encoding="utf-8",
@@ -508,7 +522,8 @@ def _build(out_dir: Path, text_map: PreparedTextMap | None) -> None:
     )
     (out_dir / "browse.html").write_text(
         env.get_template("browse.html").render(
-            stats=stats, categories=categories, groundings=groundings, root=""
+            stats=stats, categories=categories, groundings=groundings, root="",
+            content_counts=CONTENT.counts(row["vector"] for group in by_category.values() for row in group),
         ),
         encoding="utf-8",
     )
@@ -531,6 +546,8 @@ def _build(out_dir: Path, text_map: PreparedTextMap | None) -> None:
     )
     shutil.copyfile(TEMPLATES_DIR / "style.css", out_dir / "style.css")
     shutil.copyfile(TEMPLATES_DIR / "theme-toggle.js", out_dir / "theme-toggle.js")
+    for asset in ("record-facets.css", "record-facets.js"):
+        shutil.copyfile(CONTENT_DIR / asset, out_dir / asset)
     # Without this, Pages runs Jekyll over the site and silently drops any path
     # beginning with an underscore — a 404 rather than a visible error. Slugs
     # come from habitat labels, so that is not guaranteed to stay impossible
@@ -616,6 +633,7 @@ def _build(out_dir: Path, text_map: PreparedTextMap | None) -> None:
         out_dir / "sitemap.xml", out_dir / "robots.txt", out_dir / "404.html",
     }
     written |= retired_written
+    written |= {out_dir / name for name in ("record-facets.css", "record-facets.js")}
     if text_map is not None:
         written |= {out_dir / "text-map-source" / name
                     for name in ("index.html", "points.json", "manifest.json")}
