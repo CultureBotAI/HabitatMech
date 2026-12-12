@@ -806,11 +806,14 @@ def test_biochar_exclusion_changes_only_production_context_parent_and_audit(monk
     old, new = before[identifier], after[identifier]
     assert old["parent_habitats"] == ["ENVO:01000560", parent]
     assert new["parent_habitats"] == ["ENVO:01000560"]
-    assert new["curation_history"][:-1] == old["curation_history"]
-    event = new["curation_history"][-1]
+    additions = [e for e in new["curation_history"] if e not in old["curation_history"]]
+    assert len(additions) == 1
+    event = additions[0]
+    assert [e for e in new["curation_history"] if e != event] == old["curation_history"]
     assert event["action"] == "SOURCE_PARENT_EXCLUDED"
     assert event["timestamp"] == "2026-10-07T00:00:00Z"
     assert event["curator"] == "codex-gpt-5"
+    assert source in event["changes"]
     for field in (old.keys() | new.keys()) - {"parent_habitats", "curation_history"}:
         assert new.get(field) == old.get(field), field
     assert new["grounding_status"] == "EXACT"
