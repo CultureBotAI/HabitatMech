@@ -18,6 +18,8 @@ ontology-grounded, evidence-backed, schema-validated, curated incrementally.
 [ENVO term requests](https://culturebotai.github.io/HabitatMech/pages/term-requests.html)
 this project is asking the ontology community for.
 
+Filter habitat records by broader habitats, related terms or alternative names. Each result shows which sections its record contains. [Catalogue content fields](docs/RECORD_CONTENT.md).
+
 ## The problem it solves
 
 The same habitat has different names depending on who is describing it:

@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% block wrapclass %} wide{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ root }}record-facets.css"><script src="{{ root }}record-facets.js"></script>{% endblock %}
 {% block title %}Browse — HabitatMech{% endblock %}
 {% block content %}
 <h1>Browse</h1>
@@ -8,6 +9,7 @@
 <div class="browse-layout">
   <aside class="facet-sidebar" aria-label="Filter habitats">
     <h2>Filter habitats</h2>
+    {% include 'content_filters.html' %}
     <div class="facet-group">
       <label class="facet-label" for="browse-q">Search corpus</label>
       <input id="browse-q" class="facet-input" type="search" placeholder="Name, path, source, or category…" aria-label="Search habitats across all categories">
@@ -73,10 +75,12 @@
       <tbody></tbody>
     </table>
     </div>
+    <button type="button" id="global-more" hidden>Show more matching habitats</button>
   </div>
 </div>
 
 <script>
+{% include 'record-content.js' %}
 (function () {
   var qInput = document.getElementById('browse-q');
   var gSelect = document.getElementById('browse-grounding');
@@ -89,6 +93,9 @@
   var hitsBody = document.querySelector('#global-hits tbody');
   var allRecords = null;
   var loading = false;
+  var resultLimit = 200;
+  var more = document.getElementById('global-more');
+  var content = habitatContentFilters(filtersChanged);
 
   function esc(t) {
     return String(t).replace(/[&<>"]/g, function (c) {
@@ -99,6 +106,7 @@
   function syncUrl(q, g, s) {
     if (!window.history || !window.history.replaceState) return;
     var url = new URL(window.location.href);
+    content.sync(url);
     if (q) url.searchParams.set('q', q);
     else url.searchParams.delete('q');
     if (g) url.searchParams.set('grounding', g);
@@ -123,25 +131,29 @@
     sorted.forEach(function (tr) { catBody.appendChild(tr); });
   }
 
-  function loadAllCategories(cb) {
-    if (allRecords !== null) { cb(); return; }
+  function loadAllCategories() {
+    countEl.textContent = 'Loading category indexes…';
     if (loading) return;
     loading = true;
-    countEl.textContent = 'Loading category indexes…';
     var cats = catRows.map(function (tr) {
-      return { slug: tr.getAttribute('data-slug'), label: tr.getAttribute('data-label') };
+      return { slug: tr.dataset.slug, label: tr.dataset.label, count: Number(tr.dataset.count) };
     });
     Promise.all(cats.map(function (c) {
-      return fetch('category/' + c.slug + '.json')
-        .then(function (r) { return r.ok ? r.json() : []; })
+      return fetch('category/' + c.slug + '.json', {cache: 'no-cache'})
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (rows) { return content.rows(rows, c.count); })
         .then(function (rows) {
           return rows.map(function (r) { return { catSlug: c.slug, catLabel: c.label, row: r }; });
-        })
-        .catch(function () { return []; });
+        });
     })).then(function (chunks) {
       allRecords = [].concat.apply([], chunks);
+      content.assessVectors(allRecords.map(function (item) { return item.row; }));
       loading = false;
-      cb();
+      apply();
+    }).catch(function (error) {
+      loading = false;
+      if (!qInput.value.trim() && !gSelect.value && !content.active()) return;
+      showIndexFailure(countEl, error, 'Category indexes unavailable. ', apply);
     });
   }
 
@@ -158,55 +170,62 @@
       tr.classList.toggle('is-hidden', !show);
     });
 
-    if (!q && !g) {
+    more.hidden = true;
+    if (!content.available && content.active()) { hitsWrap.hidden = true; countEl.textContent = 'Content-filtered results unavailable.'; return; }
+    if (!q && !g && !content.active()) {
       hitsWrap.hidden = true;
       hitsBody.innerHTML = '';
       countEl.textContent = '';
       return;
     }
 
-    loadAllCategories(function () {
-      var slugged = q.replace(/[^a-z0-9]+/g, '-');
-      var matches = (allRecords || []).filter(function (item) {
-        var r = item.row;
-        if (g && r[3] !== g) return false;
-        if (!q) return true;
-        var hay = (r[0] + ' ' + r[2] + ' ' + r[1] + ' ' + r[5] + ' ' + item.catLabel).toLowerCase();
-        return hay.indexOf(q) !== -1 || hay.indexOf(slugged) !== -1;
-      });
-      matches.sort(function (a, b) {
-        var ra = a.row, rb = b.row;
-        if (s === 'name-asc') return String(ra[0]).localeCompare(String(rb[0]));
-        if (s === 'name-desc') return String(rb[0]).localeCompare(String(ra[0]));
-        if (s === 'grounding-asc') return String(ra[3]).localeCompare(String(rb[3])) || (Number(rb[4]) - Number(ra[4]));
-        if (s === 'assertions-asc') return (Number(ra[4]) - Number(rb[4])) || String(ra[0]).localeCompare(String(rb[0]));
-        return (Number(rb[4]) - Number(ra[4])) || String(ra[0]).localeCompare(String(rb[0]));
-      });
-      var shown = matches.slice(0, 200);
-      hitsBody.innerHTML = shown.map(function (item) {
-        var r = item.row;
-        var warn = (r[3] === 'UNGROUNDED' || r[3] === 'NOT_APPLICABLE') ? ' warn' : '';
-        return '<tr><td><a href="habitats/' + esc(r[1]) + '.html">' + esc(r[0]) + '</a></td>' +
-               '<td><a href="category/' + esc(item.catSlug) + '.html">' + esc(item.catLabel) + '</a></td>' +
-               '<td class="meta">' + esc(r[2]) + '</td>' +
-               '<td><span class="pill' + warn + '">' + esc(r[3]) + '</span></td>' +
-               '<td class="num">' + esc(r[4]) + '</td>' +
-               '<td class="meta">' + esc(r[5]) + '</td></tr>';
-      }).join('');
-      hitsWrap.hidden = false;
-      countEl.textContent = 'Showing ' + shown.length + ' of ' + matches.length + ' matching habitats';
-      if (q && catRows.every(function (tr) { return tr.classList.contains('is-hidden'); })) {
-        catRows.forEach(function (tr) { tr.classList.remove('is-hidden'); });
-      }
+    if (allRecords === null) { hitsWrap.hidden = true; loadAllCategories(); return; }
+    var matchesContent = content.matches();
+    var slugged = q.replace(/[^a-z0-9]+/g, '-');
+    var matches = (allRecords || []).filter(function (item) {
+      var r = item.row;
+      if (!matchesContent(r[6])) return false;
+      if (g && r[3] !== g) return false;
+      if (!q) return true;
+      var hay = (r[0] + ' ' + r[2] + ' ' + r[1] + ' ' + r[5] + ' ' + item.catLabel).toLowerCase();
+      return hay.indexOf(q) !== -1 || hay.indexOf(slugged) !== -1;
     });
+    matches.sort(function (a, b) {
+      var ra = a.row, rb = b.row;
+      if (s === 'name-asc') return String(ra[0]).localeCompare(String(rb[0]));
+      if (s === 'name-desc') return String(rb[0]).localeCompare(String(ra[0]));
+      if (s === 'grounding-asc') return String(ra[3]).localeCompare(String(rb[3])) || (Number(rb[4]) - Number(ra[4]));
+      if (s === 'assertions-asc') return (Number(ra[4]) - Number(rb[4])) || String(ra[0]).localeCompare(String(rb[0]));
+      return (Number(rb[4]) - Number(ra[4])) || String(ra[0]).localeCompare(String(rb[0]));
+    });
+    var shown = matches.slice(0, resultLimit);
+    more.hidden = shown.length >= matches.length;
+    hitsBody.innerHTML = shown.map(function (item) {
+      var r = item.row;
+      var warn = (r[3] === 'UNGROUNDED' || r[3] === 'NOT_APPLICABLE') ? ' warn' : '';
+      return '<tr><td><a href="habitats/' + esc(r[1]) + '.html">' + esc(r[0]) + '</a><br>' + content.strip(r[6]) + '</td>' +
+             '<td><a href="category/' + esc(item.catSlug) + '.html">' + esc(item.catLabel) + '</a></td>' +
+             '<td class="meta">' + esc(r[2]) + '</td>' +
+             '<td><span class="pill' + warn + '">' + esc(r[3]) + '</span></td>' +
+             '<td class="num">' + esc(r[4]) + '</td>' +
+             '<td class="meta">' + esc(r[5]) + '</td></tr>';
+    }).join('');
+    hitsWrap.hidden = false;
+    countEl.textContent = 'Showing ' + shown.length + ' of ' + matches.length + ' matching habitats';
+    if (q && catRows.every(function (tr) { return tr.classList.contains('is-hidden'); })) {
+      catRows.forEach(function (tr) { tr.classList.remove('is-hidden'); });
+    }
   }
 
-  qInput.addEventListener('input', apply);
-  gSelect.addEventListener('change', apply);
-  if (sSelect) sSelect.addEventListener('change', apply);
+  function filtersChanged() { resultLimit = 200; apply(); }
+  more.addEventListener('click', function () { resultLimit += 200; apply(); });
+  qInput.addEventListener('input', filtersChanged);
+  gSelect.addEventListener('change', filtersChanged);
+  if (sSelect) sSelect.addEventListener('change', filtersChanged);
   resetBtn.addEventListener('click', function () {
     qInput.value = '';
     gSelect.value = '';
+    content.reset(); resultLimit = 200;
     if (sSelect) sSelect.value = 'assertions-desc';
     apply();
     qInput.focus();
@@ -219,7 +238,7 @@
   if (initialQ) qInput.value = initialQ;
   if (initialG && gSelect) gSelect.value = initialG;
   if (initialS && sSelect) sSelect.value = initialS;
-  if (initialQ || initialG || initialS) {
+  if (initialQ || initialG || initialS || content.active()) {
     apply();
   }
 })();

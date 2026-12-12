@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% block wrapclass %} wide{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ root }}record-facets.css"><script src="{{ root }}record-facets.js"></script>{% endblock %}
 {% block title %}{{ category }} — HabitatMech{% endblock %}
 {% block content %}
 <div class="page-top-bar">
@@ -20,6 +21,7 @@ record's own page — the link already carries it.</p>
 <div class="browse-layout">
   <aside class="facet-sidebar" aria-label="Filter {{ category }} habitats">
     <h2>Filter {{ category }}</h2>
+    {% include 'content_filters.html' %}
     <div class="facet-group">
       <label class="facet-label" for="q">Search category</label>
       <input class="facet-input searchbox" id="q" type="search" data-index="{{ index_url }}" data-total="{{ total }}" placeholder="Filter all {{ total }} records…" aria-label="Filter records">
@@ -83,8 +85,8 @@ record's own page — the link already carries it.</p>
       <thead><tr><th scope="col">Habitat</th><th scope="col">Source path</th><th scope="col">Grounding</th><th scope="col" class="num">Assertions</th><th scope="col">Sources</th></tr></thead>
       <tbody>
       {% for r in records %}
-      <tr>
-        <td><a href="../habitats/{{ r.slug }}.html">{{ r.label }}</a></td>
+      <tr data-vector="{{ r.vector }}">
+        <td><a href="../habitats/{{ r.slug }}.html">{{ r.label }}</a><br><small class="vector-text">{% for f in content_profile.features %}{{ r.vector[loop.index0] | replace('-', '−') }}{{ f.short }}{{ ' ' if not loop.last }}{% endfor %}</small></td>
         <td class="meta">{{ r.short_path }}</td>
         <td><span class="pill{{ ' warn' if r.grounding in ('UNGROUNDED','NOT_APPLICABLE') else '' }}">{{ r.grounding }}</span></td>
         <td class="num">{{ r.assertions }}</td>
@@ -104,14 +106,20 @@ record's own page — the link already carries it.</p>
   </div>
 </div>
 <script>
+{% include 'record-content.js' %}
 (function () {
   var box = document.getElementById('q'), out = document.getElementById('count');
   var gFilter = document.getElementById('grounding-filter');
   var sFilter = document.getElementById('source-filter');
   var sortSelect = document.getElementById('sort-select');
   var body = document.querySelector('#tbl tbody');
+  var content = habitatContentFilters(triggerFilter);
+  body.querySelectorAll('tr[data-vector]').forEach(function (row) {
+    if (content.available) row.querySelector('.vector-text').outerHTML = content.strip(row.dataset.vector);
+  });
   var original = body.innerHTML;
   var index = null, pending = null, resultLimit = 300;
+  var loading = false;
   var more = document.getElementById('show-more');
   var clear = document.getElementById('clear-filter');
   var pager = document.querySelector('.pager');
@@ -125,6 +133,7 @@ record's own page — the link already carries it.</p>
   function syncUrl(q, g, s, sort) {
     if (!window.history || !window.history.replaceState) return;
     var url = new URL(window.location.href);
+    content.sync(url);
     if (q) url.searchParams.set('q', q);
     else url.searchParams.delete('q');
     if (g) url.searchParams.set('grounding', g);
@@ -142,7 +151,7 @@ record's own page — the link already carries it.</p>
     body.innerHTML = rows.map(function (r) {
       var warn = (r[3] === 'UNGROUNDED' || r[3] === 'NOT_APPLICABLE') ? ' warn' : '';
       return '<tr><td><a href="../habitats/' + esc(r[1]) + '.html">' + esc(r[0]) +
-             '</a></td><td class="meta">' + esc(r[2]) +
+             '</a><br>' + content.strip(r[6]) + '</td><td class="meta">' + esc(r[2]) +
              '</td><td><span class="pill' + warn + '">' + esc(r[3]) +
              '</span></td><td class="num">' + esc(r[4]) +
              '</td><td class="meta">' + esc(r[5]) + '</td></tr>';
@@ -154,14 +163,32 @@ record's own page — the link already carries it.</p>
     var gVal = gFilter ? gFilter.value : '';
     var sVal = sFilter ? sFilter.value.toLowerCase() : '';
     var sortVal = sortSelect ? sortSelect.value : 'assertions-desc';
-    var active = !!(raw || gVal || sVal || (sortVal && sortVal !== 'assertions-desc'));
+    var active = !!(raw || gVal || sVal || (sortVal && sortVal !== 'assertions-desc') || content.active());
     syncUrl(box.value.trim(), gVal, sFilter ? sFilter.value : '', sortVal);
     if (pager) pager.hidden = active;
     if (unfilteredCount) unfilteredCount.hidden = active;
     clear.hidden = !active;
     if (!active) { body.innerHTML = original; out.textContent = ''; more.hidden = true; return; }
+    if (!content.available && content.active()) { body.innerHTML = ''; out.textContent = 'Content-filtered results unavailable.'; more.hidden = true; return; }
+    if (index === null) {
+      body.innerHTML = ''; more.hidden = true;
+      out.textContent = 'Loading category index…';
+      if (loading) return;
+      loading = true;
+      fetch(box.getAttribute('data-index'), {cache: 'no-cache'}).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (rows) { return content.rows(rows, Number(box.dataset.total)); })
+        .then(function (data) { content.assessVectors(data); index = data; loading = false; apply(); })
+        .catch(function (error) {
+          loading = false;
+          if (clear.hidden) return;
+          showIndexFailure(out, error, 'Category index unavailable. ', apply);
+        });
+      return;
+    }
+    var matchesContent = content.matches();
     var slugged = raw.replace(/[^a-z0-9]+/g, '-');
     var hits = index.filter(function (r) {
+      if (!matchesContent(r[6])) return false;
       if (gVal && r[3] !== gVal) return false;
       if (sVal && String(r[5]).toLowerCase().indexOf(sVal) === -1) return false;
       if (!raw) return true;
@@ -191,22 +218,15 @@ record's own page — the link already carries it.</p>
   if (rendered >= parseInt(box.getAttribute('data-total'), 10)) {
     index = [].slice.call(body.querySelectorAll('tr')).map(function (tr) {
       var td = tr.querySelectorAll('td'), a = tr.querySelector('a');
-      return [td[0].textContent, a ? a.getAttribute('href').replace(/.*\/|\.html$/g, '') : '',
-              td[1].textContent, td[2].textContent, td[3].textContent, td[4].textContent];
+      return [a.textContent, a.getAttribute('href').replace(/.*\/|\.html$/g, ''),
+              td[1].textContent, td[2].textContent, Number(td[3].textContent), td[4].textContent, tr.dataset.vector];
     });
+    index = content.rows(index, Number(box.dataset.total));
+    content.assessVectors(index);
   }
 
   function triggerFilter() {
     resultLimit = 300;
-    if (index === null) {
-      // Fetched once, on the first keystroke — a reader who only browses never
-      // pays for it.
-      out.textContent = 'loading…';
-      fetch(box.getAttribute('data-index')).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-        .then(function (data) { index = data; apply(); })
-        .catch(function () { out.textContent = 'filter unavailable'; });
-      return;
-    }
     if (pending === null) { pending = requestAnimationFrame(apply); }
   }
 
@@ -216,6 +236,7 @@ record's own page — the link already carries it.</p>
   if (sortSelect) sortSelect.addEventListener('change', triggerFilter);
   more.addEventListener('click', function () { resultLimit += 300; apply(); });
   clear.addEventListener('click', function () {
+    content.reset();
     box.value = '';
     if (gFilter) gFilter.value = '';
     if (sFilter) sFilter.value = '';
@@ -234,7 +255,7 @@ record's own page — the link already carries it.</p>
   if (initialG && gFilter) gFilter.value = initialG;
   if (initialS && sFilter) sFilter.value = initialS;
   if (initialSort && sortSelect) sortSelect.value = initialSort;
-  if (initialQ || initialG || initialS || initialSort) {
+  if (initialQ || initialG || initialS || initialSort || content.active()) {
     triggerFilter();
   }
 })();
