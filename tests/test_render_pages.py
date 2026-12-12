@@ -19,16 +19,27 @@ def test_record_content_canary_persists_category_scope_and_vector(monkeypatch, t
     record = {"identifier": "TEST:1", "label": "Example", "mapping_status": "REVIEWED",
               "grounding_status": "EXACT", "parent_habitats": ["TEST:0"],
               "synonyms": [{"synonym_text": "Alternative"}]}
-    records = [(render_pages.REPO_ROOT / "example.yaml", record)]
+    related = {"identifier": "TEST:2", "label": "Related example", "mapping_status": "REVIEWED",
+               "grounding_status": "EXACT", "xrefs": ["TEST:1"]}
+    records = [(render_pages.REPO_ROOT / "example.yaml", record),
+               (render_pages.REPO_ROOT / "related.yaml", related)]
     monkeypatch.setattr(render_pages, "load_records", lambda: records)
     out = tmp_path / "site"
     render_pages._build(out, None)
-    row, = json.loads((out / "category/other.json").read_bytes())
-    assert row[6] == "+-+"
-    assert 'data-vector="+-+"' in (out / "category/other.html").read_text()
-    assert "+Parent −Term +Alias" in (out / "category/other.html").read_text()
-    assert 'data-content-filter="aliases"' in (out / "browse.html").read_text()
-    assert (out / "record-facets.js").stat().st_size > 1000
+    rows = json.loads((out / "category/other.json").read_bytes())
+    assert {r[0]: r[6] for r in rows} == {"Example": "+-+", "Related example": "-+-"}
+    for row in rows:
+        detail = (out / "habitats" / (row[1] + ".html")).read_text()
+        for state, title in zip(row[6], ("Broader habitats", "Related terms", "Also called"), strict=True):
+            assert (f"<h2>{title}</h2>" in detail) == (state == "+")
+    category = (out / "category/other.html").read_text()
+    assert 'data-vector="+-+"' in category and "+Parent −Term +Alias" in category
+    assert 'data-vector="-+-"' in category and "−Parent +Term −Alias" in category
+    for page in (category, (out / "browse.html").read_text()):
+        assert page.count(">Recorded (1)</option>") == 3
+        assert page.count(">Not recorded (1)</option>") == 3
+    for asset in ("record-facets.css", "record-facets.js"):
+        assert (out / asset).read_bytes() == (render_pages.CONTENT_DIR / asset).read_bytes()
 
 
 def test_site_is_in_step_with_the_corpus():

@@ -6,7 +6,7 @@ The catalogue and category browsers filter records by documentation readers can 
 |---|---|---|---:|---:|
 | Parent | Broader habitats | `parent_habitats` | 2,791 | 429 |
 | Term | Related terms | `xrefs` | 84 | 3,136 |
-| Alias | Also called | `synonyms` | 1,583 | 1,637 |
+| Alias (Alternative names filter) | Also called | `synonyms` | 1,583 | 1,637 |
 
 These counts describe the 3,220 habitat records in source tree `de3ebe62e926ed8043980fe3f49a86dd47d226b4`. A field is recorded if its list has an entry in the detail view. The generator inspects the whole source record, so an empty or omitted list means no entry was recorded. All three fields could be assessed in this release. A failed category download offers a retry before reporting matches. A bookmarked unassessed or inapplicable state retains its constraint and can be cleared.
 

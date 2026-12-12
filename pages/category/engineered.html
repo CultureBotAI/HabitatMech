@@ -45,6 +45,7 @@ record's own page — the link already carries it.</p>
 <script type="application/json" id="habitat-content-profile">{"features": [{"key": "broader", "label": "Broader habitats", "short": "Parent"}, {"key": "related", "label": "Related terms", "short": "Term"}, {"key": "aliases", "label": "Alternative names", "short": "Alias"}], "version": 1}</script>
 <fieldset class="mech-content-filters"><legend>Record content</legend><label><span>Broader habitats</span><select data-content-filter="broader" name="content-broader"><option value="">Any</option><option value="present">Recorded (422)</option><option value="missing">Not recorded (66)</option></select></label><label><span>Related terms</span><select data-content-filter="related" name="content-related"><option value="">Any</option><option value="present">Recorded (5)</option><option value="missing">Not recorded (483)</option></select></label><label><span>Alternative names</span><select data-content-filter="aliases" name="content-aliases"><option value="">Any</option><option value="present">Recorded (204)</option><option value="missing">Not recorded (284)</option></select></label></fieldset>
 <p hidden id="habitat-content-unavailable">Content filters could not load. Reload to retry or reset the filters.</p>
+<p id="habitat-content-static">Filtering requires JavaScript. Category pages list the recorded fields beside each habitat.</p>
 <div class="mech-content-legend"><p>Parent = Broader habitats · Term = Related terms · Alias = Alternative names</p><p>+ Recorded · − Not recorded · ? Not assessed · / Inapplicable</p></div>
     <div class="facet-group">
       <label class="facet-label" for="q">Search category</label>
@@ -2243,9 +2244,23 @@ record's own page — the link already carries it.</p>
 </div>
 <script>
 /* Bind the shared content profile to HabitatMech's query-string browsers. */
+class HabitatIndexMismatch extends Error {}
+
+function showIndexFailure(status, error, message, retry) {
+  const mismatch = error instanceof HabitatIndexMismatch;
+  status.textContent = mismatch ? 'The page and category index are from different releases. ' : message;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = mismatch ? 'Reload page' : 'Retry';
+  button.addEventListener('click', mismatch ? () => location.reload() : retry);
+  status.appendChild(button);
+}
+
 function habitatContentFilters(onChange) {
   const controls = [...document.querySelectorAll('[data-content-filter]')];
   const warning = document.getElementById('habitat-content-unavailable');
+  const staticNotice = document.getElementById('habitat-content-static');
+  if (staticNotice) staticNotice.hidden = true;
   let profile, facets, complete = true;
   try {
     const candidate = JSON.parse(document.getElementById('habitat-content-profile')?.textContent || 'null');
@@ -2292,7 +2307,7 @@ function habitatContentFilters(onChange) {
       if (!Array.isArray(data) || data.length !== expected ||
           !data.every(row => Array.isArray(row) && row.length >= 6 &&
           [0, 1, 2, 3, 5].every(i => typeof row[i] === 'string') && Number.isFinite(row[4]))) {
-        throw new Error('Incompatible category index. Reload to retry.');
+        throw new HabitatIndexMismatch('Incompatible category index.');
       }
       if (complete && !data.every(row => validVector(row[6]))) {
         complete = false;
@@ -2305,6 +2320,7 @@ function habitatContentFilters(onChange) {
       if (!validVector(vector)) return '<small>Content details unavailable</small>';
       if (facets) return facets.strip(vector);
       const text = document.createElement('small');
+      text.className = 'vector-text';
       text.textContent = profile.features.map((f, i) => (vector[i] === '-' ? '−' : vector[i]) + f.short).join(' ');
       return text.outerHTML;
     },
@@ -2324,7 +2340,7 @@ function habitatContentFilters(onChange) {
   var body = document.querySelector('#tbl tbody');
   var content = habitatContentFilters(triggerFilter);
   body.querySelectorAll('tr[data-vector]').forEach(function (row) {
-    row.querySelector('.vector-text').outerHTML = content.strip(row.dataset.vector);
+    if (content.available) row.querySelector('.vector-text').outerHTML = content.strip(row.dataset.vector);
   });
   var original = body.innerHTML;
   var index = null, pending = null, resultLimit = 300;
@@ -2381,17 +2397,16 @@ function habitatContentFilters(onChange) {
     if (!content.available && content.active()) { body.innerHTML = ''; out.textContent = 'Content-filtered results unavailable.'; more.hidden = true; return; }
     if (index === null) {
       body.innerHTML = ''; more.hidden = true;
+      out.textContent = 'Loading category index…';
       if (loading) return;
-      loading = true; out.textContent = 'Loading category index…';
-      fetch(box.getAttribute('data-index')).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      loading = true;
+      fetch(box.getAttribute('data-index'), {cache: 'no-cache'}).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(function (rows) { return content.rows(rows, Number(box.dataset.total)); })
         .then(function (data) { index = data; loading = false; apply(); })
-        .catch(function () {
+        .catch(function (error) {
           loading = false;
           if (clear.hidden) return;
-          out.textContent = 'Category index unavailable. ';
-          var retry = document.createElement('button'); retry.type = 'button'; retry.textContent = 'Retry';
-          retry.addEventListener('click', apply); out.appendChild(retry);
+          showIndexFailure(out, error, 'Category index unavailable. ', apply);
         });
       return;
     }
@@ -2429,8 +2444,9 @@ function habitatContentFilters(onChange) {
     index = [].slice.call(body.querySelectorAll('tr')).map(function (tr) {
       var td = tr.querySelectorAll('td'), a = tr.querySelector('a');
       return [a.textContent, a.getAttribute('href').replace(/.*\/|\.html$/g, ''),
-              td[1].textContent, td[2].textContent, td[3].textContent, td[4].textContent, tr.dataset.vector];
+              td[1].textContent, td[2].textContent, Number(td[3].textContent), td[4].textContent, tr.dataset.vector];
     });
+    index = content.rows(index, Number(box.dataset.total));
   }
 
   function triggerFilter() {

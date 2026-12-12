@@ -132,14 +132,14 @@
   }
 
   function loadAllCategories() {
+    countEl.textContent = 'Loading category indexes…';
     if (loading) return;
     loading = true;
-    countEl.textContent = 'Loading category indexes…';
     var cats = catRows.map(function (tr) {
       return { slug: tr.dataset.slug, label: tr.dataset.label, count: Number(tr.dataset.count) };
     });
     Promise.all(cats.map(function (c) {
-      return fetch('category/' + c.slug + '.json')
+      return fetch('category/' + c.slug + '.json', {cache: 'no-cache'})
         .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(function (rows) { return content.rows(rows, c.count); })
         .then(function (rows) {
@@ -149,14 +149,10 @@
       allRecords = [].concat.apply([], chunks);
       loading = false;
       apply();
-    }).catch(function () {
+    }).catch(function (error) {
       loading = false;
       if (!qInput.value.trim() && !gSelect.value && !content.active()) return;
-      countEl.textContent = 'Category indexes unavailable. ';
-      var retry = document.createElement('button');
-      retry.type = 'button'; retry.textContent = 'Retry';
-      retry.addEventListener('click', apply);
-      countEl.appendChild(retry);
+      showIndexFailure(countEl, error, 'Category indexes unavailable. ', apply);
     });
   }
 

@@ -115,7 +115,7 @@ record's own page — the link already carries it.</p>
   var body = document.querySelector('#tbl tbody');
   var content = habitatContentFilters(triggerFilter);
   body.querySelectorAll('tr[data-vector]').forEach(function (row) {
-    row.querySelector('.vector-text').outerHTML = content.strip(row.dataset.vector);
+    if (content.available) row.querySelector('.vector-text').outerHTML = content.strip(row.dataset.vector);
   });
   var original = body.innerHTML;
   var index = null, pending = null, resultLimit = 300;
@@ -172,17 +172,16 @@ record's own page — the link already carries it.</p>
     if (!content.available && content.active()) { body.innerHTML = ''; out.textContent = 'Content-filtered results unavailable.'; more.hidden = true; return; }
     if (index === null) {
       body.innerHTML = ''; more.hidden = true;
+      out.textContent = 'Loading category index…';
       if (loading) return;
-      loading = true; out.textContent = 'Loading category index…';
-      fetch(box.getAttribute('data-index')).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      loading = true;
+      fetch(box.getAttribute('data-index'), {cache: 'no-cache'}).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(function (rows) { return content.rows(rows, Number(box.dataset.total)); })
         .then(function (data) { index = data; loading = false; apply(); })
-        .catch(function () {
+        .catch(function (error) {
           loading = false;
           if (clear.hidden) return;
-          out.textContent = 'Category index unavailable. ';
-          var retry = document.createElement('button'); retry.type = 'button'; retry.textContent = 'Retry';
-          retry.addEventListener('click', apply); out.appendChild(retry);
+          showIndexFailure(out, error, 'Category index unavailable. ', apply);
         });
       return;
     }
@@ -220,8 +219,9 @@ record's own page — the link already carries it.</p>
     index = [].slice.call(body.querySelectorAll('tr')).map(function (tr) {
       var td = tr.querySelectorAll('td'), a = tr.querySelector('a');
       return [a.textContent, a.getAttribute('href').replace(/.*\/|\.html$/g, ''),
-              td[1].textContent, td[2].textContent, td[3].textContent, td[4].textContent, tr.dataset.vector];
+              td[1].textContent, td[2].textContent, Number(td[3].textContent), td[4].textContent, tr.dataset.vector];
     });
+    index = content.rows(index, Number(box.dataset.total));
   }
 
   function triggerFilter() {

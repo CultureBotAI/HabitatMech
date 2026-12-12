@@ -1,7 +1,21 @@
 /* Bind the shared content profile to HabitatMech's query-string browsers. */
+class HabitatIndexMismatch extends Error {}
+
+function showIndexFailure(status, error, message, retry) {
+  const mismatch = error instanceof HabitatIndexMismatch;
+  status.textContent = mismatch ? 'The page and category index are from different releases. ' : message;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = mismatch ? 'Reload page' : 'Retry';
+  button.addEventListener('click', mismatch ? () => location.reload() : retry);
+  status.appendChild(button);
+}
+
 function habitatContentFilters(onChange) {
   const controls = [...document.querySelectorAll('[data-content-filter]')];
   const warning = document.getElementById('habitat-content-unavailable');
+  const staticNotice = document.getElementById('habitat-content-static');
+  if (staticNotice) staticNotice.hidden = true;
   let profile, facets, complete = true;
   try {
     const candidate = JSON.parse(document.getElementById('habitat-content-profile')?.textContent || 'null');
@@ -48,7 +62,7 @@ function habitatContentFilters(onChange) {
       if (!Array.isArray(data) || data.length !== expected ||
           !data.every(row => Array.isArray(row) && row.length >= 6 &&
           [0, 1, 2, 3, 5].every(i => typeof row[i] === 'string') && Number.isFinite(row[4]))) {
-        throw new Error('Incompatible category index. Reload to retry.');
+        throw new HabitatIndexMismatch('Incompatible category index.');
       }
       if (complete && !data.every(row => validVector(row[6]))) {
         complete = false;
@@ -61,6 +75,7 @@ function habitatContentFilters(onChange) {
       if (!validVector(vector)) return '<small>Content details unavailable</small>';
       if (facets) return facets.strip(vector);
       const text = document.createElement('small');
+      text.className = 'vector-text';
       text.textContent = profile.features.map((f, i) => (vector[i] === '-' ? '−' : vector[i]) + f.short).join(' ');
       return text.outerHTML;
     },

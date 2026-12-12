@@ -34,6 +34,15 @@ def check_browser(site, pages, states, screenshots=None):
     category = max(category_ids, key=lambda c: len(category_ids[c]))
     selected = mixed & category_ids[category]
     assert len(mixed) > 200 and len(selected) > 300
+
+    def check_counts(form, slugs):
+        for i, key in enumerate(("broader", "related", "aliases")):
+            field = form.locator(f'[data-content-filter="{key}"]')
+            for state, code, label in (("present", "+", "Recorded"), ("missing", "-", "Not recorded")):
+                count = sum(states[slug][i] == code for slug in slugs)
+                if count:
+                    expect(field.locator(f'option[value="{state}"]')).to_have_text(f"{label} ({count})")
+
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel="chrome")
         for width in (1280, 390, 320):
@@ -42,6 +51,7 @@ def check_browser(site, pages, states, screenshots=None):
             page.on("pageerror", lambda err, errors=errors: errors.append(str(err)))
             page.goto(site)
             form = page.get_by_role("group", name="Record content")
+            check_counts(form, states)
             form.get_by_label("Broader habitats").select_option("present")
             form.get_by_label("Alternative names").select_option("missing")
             rows = page.locator("#global-hits tbody tr")
@@ -54,10 +64,12 @@ def check_browser(site, pages, states, screenshots=None):
                     rows.nth(i)
                     .locator("[data-feature]")
                     .evaluate_all(
-                        "cells => cells.map(c => c.dataset.state === 'present' ? '+' : '-').join('')"
+                        "cells => cells.map(c => ({present:'+', missing:'-', unassessed:'?', "
+                        "inapplicable:'/'}[c.dataset.state])).join('')"
                     )
                 )
                 assert vector == states[slug]
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             if screenshots:
                 screenshots.mkdir(parents=True, exist_ok=True)
                 rows.first.scroll_into_view_if_needed()
@@ -88,6 +100,7 @@ def check_browser(site, pages, states, screenshots=None):
             category_url = urljoin(site, "category/" + category + "-2.html")
             page.goto(category_url + "?content-broader=present&content-aliases=missing")
             table = page.locator("#tbl tbody tr")
+            check_counts(form, category_ids[category])
             expect(page.locator("#count")).to_contain_text(f"of {len(selected)} matching records")
             page.get_by_role("button", name="Show more matches").click()
             while page.get_by_role("button", name="Show more matches").is_visible():
@@ -107,13 +120,6 @@ def check_browser(site, pages, states, screenshots=None):
         expect(failed.locator("#browse-count")).to_contain_text(
             f"of {sum(v[0] == '+' for v in states.values())} matching habitats"
         )
-        stale = browser.new_page()
-        stale.route("**/" + category + ".json", lambda r: r.fulfill(json=[]), times=1)
-        stale.goto(urljoin(site, "category/" + category + ".html?content-broader=present"))
-        expect(stale.get_by_role("button", name="Retry")).to_be_visible()
-        expect(stale.locator("#tbl tbody tr")).to_have_count(0)
-        stale.get_by_role("button", name="Retry").click()
-        expect(stale.locator("#count")).to_contain_text("matching records")
         failed.route("**/record-facets.js", lambda r: r.abort())
         failed.goto(site + "?content-broader=present")
         failed.reload()
@@ -121,12 +127,42 @@ def check_browser(site, pages, states, screenshots=None):
         expect(failed.locator("#global-hits-wrap")).to_be_hidden()
         failed.get_by_role("button", name="Reset filters").click()
         assert "content-" not in failed.url
-        native_row = json.loads((pages / "category" / (category + ".json")).read_bytes())[0]
+        category_rows = json.loads((pages / "category" / (category + ".json")).read_bytes())
+        native_row = category_rows[0]
         records_url = urljoin(site, "category/" + category + ".html")
         for target, search, reset, result, status in [
             (site, "#browse-q", "#browse-reset", "#global-hits tbody tr", "#browse-count"),
             (records_url, "#q", "#clear-filter", "#tbl tbody tr", "#count"),
         ]:
+            scope = states if target == site else category_ids[category]
+            present = sum(states[slug][0] == "+" for slug in scope)
+            shard = "**/category/" + category + ".json"
+            stale = browser.new_page()
+            stale.route(shard, lambda route: route.fulfill(json=category_rows[:-1]), times=1)
+            stale.goto(target + "?content-broader=present")
+            reload_page = stale.get_by_role("button", name="Reload page")
+            expect(reload_page).to_be_visible()
+            expect(stale.locator(result)).to_have_count(0)
+            reload_page.click()
+            expect(stale.locator(status)).to_contain_text(f"of {present} matching")
+            assert "content-broader=present" in stale.url
+            stale.close()
+
+            slow = browser.new_page()
+            held = []
+            slow.route(shard, held.append)
+            slow.goto(target)
+            broader = slow.locator('[data-content-filter="broader"]')
+            broader.select_option("present")
+            expect(slow.locator(status)).to_contain_text("Loading category")
+            slow.locator(reset).click()
+            broader.select_option("present")
+            expect(slow.locator(status)).to_contain_text("Loading category")
+            assert len(held) == 1
+            held[0].continue_()
+            expect(slow.locator(status)).to_contain_text(f"of {present} matching")
+            slow.close()
+
             for fault in ("unsupported-profile", "six-column-index", "invalid-vector"):
                 sample = browser.new_page()
                 if fault == "unsupported-profile":
@@ -162,9 +198,44 @@ def check_browser(site, pages, states, screenshots=None):
                 expect(sample.locator(result)).to_have_count(1)
                 expect(sample.locator(result + " a").first).to_have_text(native_row[0])
                 sample.close()
+        small = min(category_ids, key=lambda c: len(category_ids[c]))
+        inline = browser.new_page()
+        inline.route("**/category/*.json", lambda route: route.abort())
+        inline.goto(urljoin(site, "category/" + small + ".html"))
+        check_counts(inline.get_by_role("group", name="Record content"), category_ids[small])
+        state = "present" if any(states[slug][0] == "+" for slug in category_ids[small]) else "missing"
+        inline.locator('[data-content-filter="broader"]').select_option(state)
+        expected = {slug for slug in category_ids[small] if (states[slug][0] == "+") == (state == "present")}
+        expect(inline.locator("#count")).to_contain_text(f"of {len(expected)} matching records")
+        assert set(get_ids(inline.locator("#tbl tbody tr"))) == expected
+        inline.close()
+        fallback = browser.new_page()
+        fallback.route("**/record-facets.js", lambda route: route.abort())
+        fallback.goto(records_url)
+        expect(fallback.locator("#tbl .vector-text").first).to_be_visible()
+        fallback.goto(records_url + "?content-broader=present")
+        expect(fallback.locator("#count")).to_contain_text("Content-filtered results unavailable")
+        fallback.locator("#clear-filter").click()
+        fallback.locator("#q").fill(native_row[1])
+        expect(fallback.locator("#count")).to_contain_text("of 1 matching records")
+        expect(fallback.locator("#tbl tbody tr")).to_have_count(1)
+        expect(fallback.locator("#tbl .vector-text")).to_be_visible()
+        fallback.close()
         offline = browser.new_page(java_script_enabled=False)
-        offline.goto(urljoin(site, "category/" + category + ".html"))
-        expect(offline.locator("td small.vector-text").first).to_be_visible()
+        for suffix in (".html", "-2.html"):
+            offline.goto(urljoin(site, "category/" + category + suffix))
+            expect(offline.get_by_text("Filtering requires JavaScript.", exact=False)).to_be_visible()
+            rows = offline.locator("tr[data-vector]")
+            slugs = get_ids(rows)
+            assert slugs
+            assert rows.evaluate_all("rs => rs.map(r => r.dataset.vector)") == [states[s] for s in slugs]
+            assert rows.locator(".vector-text").all_text_contents() == [
+                " ".join(
+                    code.replace("-", "−") + label
+                    for code, label in zip(states[s], ("Parent", "Term", "Alias"), strict=True)
+                )
+                for s in slugs
+            ]
         browser.close()
 
 
