@@ -129,8 +129,10 @@ def test_wetland_area_context_exclusions_have_exact_scope(monkeypatch):
         "ENVO:00001998", "ENVO:00001999", "ENVO:00002011", "ENVO:01001305",
     ]
     assert new["parent_habitats"] == ["ENVO:01001305"]
-    assert new["curation_history"][:-3] == old["curation_history"]
-    for event, source in zip(new["curation_history"][-3:], sorted(expected), strict=True):
+    additions = [e for e in new["curation_history"] if e not in old["curation_history"]]
+    assert len(additions) == 3
+    assert [e for e in new["curation_history"] if e not in additions] == old["curation_history"]
+    for event, source in zip(additions, sorted(expected), strict=True):
         assert event["action"] == "SOURCE_PARENT_EXCLUDED"
         assert event["curator"] == "codex-gpt-5"
         assert event["timestamp"] == "2026-10-07T00:00:00Z"

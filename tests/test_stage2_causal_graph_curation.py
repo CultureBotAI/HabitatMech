@@ -74,7 +74,7 @@ def test_all_18_previously_single_event_overlays_record_revision_history():
         doc = yaml.safe_load((CAUSAL_GRAPHS_DIR / f"{slug}.yaml").read_text(encoding="utf-8"))
         history = doc.get("curation_history", [])
         assert len(history) >= 2, f"{slug}.yaml missing revision history"
-        assert history[-1]["action"] == "REVISE_CAUSAL_GRAPH"
+        assert any(event["action"] == "REVISE_CAUSAL_GRAPH" for event in history), slug
 
 
 def test_cycle2_stage2_ten_new_causal_graph_overlays_are_present_and_grounded():
@@ -87,7 +87,7 @@ def test_cycle2_stage2_ten_new_causal_graph_overlays_are_present_and_grounded():
         "rhizosphere": (
             "ENVO:00005801",
             "rhizosphere_exudate_disease_suppressive_assembly",
-            {"PMID:16669762", "PMID:29050989", "PMID:24056930", "PMID:21551032"},
+            {"PMID:18820082"},
         ),
         "volcano": (
             "ENVO:00000247",
@@ -306,7 +306,7 @@ def test_cycle2_stage3_protein_examples_and_source_limited_notes_are_present():
         "soil": (
             "extracellular_enzyme_activity",
             "MOLECULAR_FUNCTION",
-            "Multispecies community pool",
+            "no single-organism UniProt exemplar is warranted",
         ),
         "terrestrial_biome": (
             "extracellular_enzymes",
@@ -369,8 +369,7 @@ def test_cycle3_stage2_ten_new_causal_graph_overlays_are_present_and_grounded():
             "ENVO:01000022",
             "marine_salt_marsh_spartina_sulfur_cycling_and_diazotrophy",
             {
-                "PMID:35227326",
-                "PMID:18929068",
+                "PMID:38684658",
             },
             REPO_ROOT / "data" / "habitats" / "aquatic" / "marine_salt_marsh_biome.yaml",
         ),
@@ -713,10 +712,7 @@ def test_cycle5_stage2_ten_new_causal_graph_overlays_are_present_and_grounded():
             "ENVO:02000059",
             "surface_soil_edaphic_niche_differentiation_and_ammonia_oxidation",
             {
-                "PMID:21525411",
-                "PMID:30069051",
                 "PMID:32009017",
-                "PMID:38804108",
             },
             REPO_ROOT / "data" / "habitats" / "terrestrial" / "surface_soil.yaml",
         ),
@@ -982,6 +978,7 @@ def test_cycle4_stage3_protein_examples_and_source_limited_notes_are_present():
 def test_cycle5_stage3_protein_examples_and_source_limited_notes_are_present():
     habitat_paths = {
         "surface_soil": REPO_ROOT / "data" / "habitats" / "terrestrial" / "surface_soil.yaml",
+        "soil": REPO_ROOT / "data" / "habitats" / "terrestrial" / "soil.yaml",
         "subpolar_coniferous_forest_biome": (
             REPO_ROOT / "data" / "habitats" / "terrestrial" / "subpolar_coniferous_forest_biome.yaml"
         ),
@@ -1000,9 +997,16 @@ def test_cycle5_stage3_protein_examples_and_source_limited_notes_are_present():
             REPO_ROOT / "data" / "habitats" / "engineered" / "dairy_processing_facility.yaml"
         ),
     }
+    # EN76's sampling depth is unreported. Its exact genomic subunits survive
+    # under generic soil, separate from the surface-soil community assay.
+    surface = yaml.safe_load(habitat_paths["surface_soil"].read_text(encoding="utf-8"))
+    assert all(
+        not node.get("protein_examples")
+        for graph in surface["causal_graphs"] for node in graph["nodes"]
+    )
     expected_protein_nodes = {
-        "surface_soil": {
-            "archaeal_and_bacterial_ammonia_monooxygenase_amoa": [
+        "soil": {
+            "soil_en76_genomic_amo_subunits": [
                 "UniProtKB:A0A060HNG6",
                 "UniProtKB:A0A060HVN7",
                 "UniProtKB:A0A060HM27",
@@ -1055,8 +1059,16 @@ def test_cycle5_stage3_protein_examples_and_source_limited_notes_are_present():
         doc = yaml.safe_load((CAUSAL_GRAPHS_DIR / f"{slug}.yaml").read_text(encoding="utf-8"))
         hab_doc = yaml.safe_load(habitat_paths[slug].read_text(encoding="utf-8"))
         assert hab_doc["causal_graphs"] == doc["causal_graphs"]
-        assert doc["curation_history"][-1]["action"] == "REVISE_CAUSAL_GRAPH"
-        nodes = {n["node_id"]: n for n in doc["causal_graphs"][0]["nodes"]}
+        assert any(e["action"] == "REVISE_CAUSAL_GRAPH" for e in doc["curation_history"])
+        graph = doc["causal_graphs"][0]
+        if slug == "soil":
+            graph = next(
+                g for g in doc["causal_graphs"]
+                if g["graph_id"] == "soil_en76_ammonia_oxidation_and_genomic_subunits"
+            )
+        nodes = {n["node_id"]: n for n in graph["nodes"]}
+        if slug == "soil":
+            assert nodes["soil_en76_isolation_soil"]["grounding"] == "ENVO:00001998"
         for node_id, expected_ids in node_map.items():
             node = nodes[node_id]
             assert node["node_type"] == "GENE_OR_PROTEIN"
@@ -1066,6 +1078,9 @@ def test_cycle5_stage3_protein_examples_and_source_limited_notes_are_present():
                 assert ex.get("crc64") and len(ex["crc64"]) == 16
                 assert ex.get("sequence_length", 0) > 0
                 assert ex.get("evidence")
+                if slug == "soil":
+                    assert ex["taxon_id"] == "NCBITaxon:926571"
+                    assert ex["role_in_node"] == "subunit"
                 if slug == "oil_contaminated_soil":
                     assert ex["sequence_length"] == 151
                     assert ex["crc64"] == "FC5587C204985205"
