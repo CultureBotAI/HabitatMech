@@ -1,6 +1,6 @@
 """Chrome acceptance check for the HabitatMech shared map pilot, CLAW #426, 2026-12-12.
 
-Inputs: a site URL ending in /pages/, and a baseline HabitatMech git commit.
+Inputs: a site URL ending in /pages/, the local pages/ build, and a baseline HabitatMech git commit.
 Output: parity and interaction results, and optional desktop/mobile screenshots.
 Run: uv run --no-project --with playwright python scripts/adhoc/check_shared_map_pilot.py URL
 """
@@ -53,14 +53,24 @@ def verify_assets(client, site, revision):
     # Equality includes ordered IDs, original XY, labels, record routes and data provenance.
     assert points == old_points
     assert len({record["identifier"] for record in points}) == len(points)
+    assert len({record["page"] for record in points}) == len(points)
+    pages = (ROOT / "pages").resolve()
+    for record in points:
+        destination = (pages / record["page"]).resolve()
+        assert destination.is_relative_to(pages), f"Record route outside local build: {record['page']}"
+        assert destination.is_file() and destination.stat().st_size > 0, (
+            f"Missing or empty record page: {record['page']}"
+        )
     assert selected["point_format"] == "governed-text-v1"
     for key, original in (("shown", "displayed"), ("eligible", "eligible"), ("total", "total")):
         assert selected["coverage"][key] == old_manifest["coverage"][original]
     assert selected["coverage"]["shown"] == len(points)
-    assert selected["coverage"]["embedded"] == old_manifest["source_vectors"]["shape"][0]
+    assert selected["coverage"]["embedded"] == old_manifest["coverage"]["eligible"]
+    assert selected["coverage"]["shown"] == old_manifest["source_vectors"]["shape"][0]
     assert selected["encoder"] == old_manifest["encoder"]
     assert selected["projection"] == old_manifest["projection"]
     print(f"Verified {len(points):,} unique IDs, coordinate pairs and record routes; SHA-256 {digest}")
+    print(f"Verified nonempty local HTML destinations for all {len(points):,} plotted records.")
     return points, selected["coverage"]["total"], points_url
 
 
@@ -80,13 +90,20 @@ def keyboard_open(page, search, link, target):
 
 def lake_position(canvas, points, lake):
     bounds = canvas.evaluate("el => ({width: el.clientWidth, height: el.clientHeight})")
-    result = {}
-    for axis, dimension in (("x", "width"), ("y", "height")):
-        values = [point[axis] for point in points]
-        fraction = (lake[axis] - min(values)) / (max(values) - min(values))
-        # The published Habitat projection increases downwards on the screen.
-        result[axis] = 18 + fraction * (bounds[dimension] - 36)
-    return result
+    xs = [point["x"] for point in points]
+    ys = [point["y"] for point in points]
+    width, height = bounds["width"], bounds["height"]
+    span_x, span_y = max(xs) - min(xs), max(ys) - min(ys)
+    scale = min((width - 36) / span_x, (height - 36) / span_y)
+    # Habitat's saved frame increases downward. Equal axis units preserve its shape on a phone.
+    return {
+        "x": width / 2 + (lake["x"] - (min(xs) + max(xs)) / 2) * scale,
+        "y": height / 2 + (lake["y"] - (min(ys) + max(ys)) / 2) * scale,
+    }
+
+
+def count_matches(points, query):
+    return sum(query.lower() in (point["identifier"] + " " + point["label"]).lower() for point in points)
 
 
 def check_browser(page, site, points, total, screenshot_dir):
@@ -105,6 +122,21 @@ def check_browser(page, site, points, total, screenshot_dir):
     results = mount.locator("[data-map-results]")
     search = mount.get_by_role("searchbox")
     expect(status).to_contain_text(f"{len(points):,}")
+    shortcut = page.get_by_role("link", name="Search this map")
+    expect(shortcut).to_be_in_viewport(ratio=1)
+    filters = page.locator("#map-filters")
+    mobile = page.viewport_size["width"] == 390
+    expect(filters).to_have_js_property("open", not mobile)
+    if mobile:
+        expect(search).to_be_in_viewport(ratio=1)
+        expect(mount.locator("[data-map-canvas]")).to_be_in_viewport(ratio=.1)
+        if screenshot_dir:
+            page.screenshot(path=screenshot_dir / "habitat-map-entry-390.png")
+    page.get_by_role("search").get_by_role("button", name="Search", exact=True).focus()
+    page.keyboard.press("Tab")
+    expect(shortcut).to_be_focused()
+    page.keyboard.press("Enter")
+    expect(search).to_be_focused()
     expect(results.get_by_role("link").first).to_be_visible()
     expect(navigation.get_by_role("link", name="Browse")).to_be_visible()
     expect(page.locator("footer").get_by_role("link", name="CC BY 4.0")).to_be_visible()
@@ -116,10 +148,11 @@ def check_browser(page, site, points, total, screenshot_dir):
     expect(first_link).not_to_have_attribute("href", original)
     mount.get_by_role("button", name="Previous", exact=True).click()
     expect(first_link).to_have_attribute("href", original)
-    prefix_count = sum(
-        "envo:" in (record["label"] + " " + record["identifier"]).lower() for record in points
-    )
+    prefix_count = count_matches(points, "ENVO:")
     prefix = page.locator('#prefix-pills [data-prefix="ENVO:"]')
+    if mobile:
+        filters.locator("summary").click()
+    expect(filters.get_by_role("link", name=re.compile("HOST_ASSOCIATED"))).to_be_visible()
     prefix.click()
     expect(search).to_have_value("ENVO:")
     expect(status).to_contain_text(f"{prefix_count:,}")
@@ -157,6 +190,48 @@ def check_browser(page, site, points, total, screenshot_dir):
     expect(search).to_have_value(LAKE)
     keyboard_open(page, search, link, target)
     print(f"{page.viewport_size['width']} px: filter, bookmark, reset, pointer and keyboard route verified")
+
+
+def check_slow_module(page, site, points):
+    # Model a cold load where the HTML is usable before the viewer module has arrived.
+    map_url = urljoin(site, "text-map/")
+    held = []
+    page.route(urljoin(map_url, "viewer.js"), lambda route: held.append(route), times=1)
+    page.goto(map_url + "?ref=canary", wait_until="commit")
+    page.locator("#map-filters summary").click()
+    prefix = page.get_by_role("button", name="ENVO", exact=True)
+    expect(prefix).to_be_visible()
+    search = page.locator("[data-claw-map]").get_by_role("searchbox")
+    assert held and search.count() == 0
+    prefix.click()
+    assert parse_qs(urlsplit(page.url).query) == {"ref": ["canary"], "q": ["ENVO:"]}
+    expect(prefix).to_have_attribute("aria-pressed", "true")
+    page.get_by_role("button", name="All prefixes").click()
+    assert parse_qs(urlsplit(page.url).query) == {"ref": ["canary"]}
+    prefix.click()
+    page.get_by_role("link", name="Search this map").click()
+    expect(page.locator("#map-search")).to_be_focused()
+    held[0].continue_()
+    expect(search).to_be_focused()
+    expect(search).to_have_value("ENVO:")
+    expected_matches = count_matches(points, "ENVO:")
+    expect(page.locator("[data-map-status]")).to_contain_text(f"{expected_matches:,} matching")
+    expect(prefix).to_have_attribute("aria-pressed", "true")
+    print("Prefix, URL state and keyboard focus survived a delayed reader module.")
+
+
+def check_without_javascript(browser, site):
+    context = browser.new_context(java_script_enabled=False)
+    page = context.new_page()
+    page.goto(urljoin(site, "text-map/"))
+    page.locator("#map-filters summary").click()
+    expect(page.get_by_role("link", name=re.compile("HOST_ASSOCIATED"))).to_be_visible()
+    page.get_by_role("link", name="Search this map").click()
+    expect(page.locator("#map-search")).to_be_focused()
+    expect(page.get_by_role("link", name="Browse habitat records")).to_be_in_viewport()
+    expect(page.get_by_role("link", name="download all plotted points")).to_be_visible()
+    expect(page.get_by_role("button", name="ENVO", exact=True)).to_have_count(0)
+    context.close()
 
 
 def check_bad_asset(page, site, points_url, count):
@@ -201,8 +276,11 @@ def main():
             check_browser(page, site, points, total, args.screenshots)
             if width == 1280:
                 check_bad_asset(page, site, points_url, len(points))
+            else:
+                check_slow_module(page, site, points)
             assert not errors, errors
             context.close()
+        check_without_javascript(browser, site)
         browser.close()
 
 

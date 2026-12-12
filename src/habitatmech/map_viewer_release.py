@@ -23,7 +23,7 @@ def _revision(value: str) -> str:
 def _verify(manifest: dict, contents: dict[str, bytes]) -> None:
     files = manifest.get("files")
     if manifest.get("format_version") != 1 or not isinstance(files, dict) or set(files) != set(ASSETS):
-        raise ValueError("map viewer release must contain exactly viewer.js and viewer.css in format version 1")
+        raise ValueError("map viewer format version 1 requires exactly viewer.js and viewer.css")
     for name, data in contents.items():
         if hashlib.sha256(data).hexdigest() != files[name]:
             raise ValueError(f"map viewer checksum mismatch for {name}")

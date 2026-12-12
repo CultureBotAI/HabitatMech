@@ -11,7 +11,8 @@ from types import SimpleNamespace
 import pytest
 from jinja2 import Environment, FileSystemLoader
 
-from habitatmech import map_viewer_release, text_map_site as site
+from habitatmech import map_viewer_release
+from habitatmech import text_map_site as site
 
 
 def configure(root: Path, value="false"):
@@ -137,7 +138,8 @@ def test_viewer_index_uses_validated_hash_and_counts_without_reprojecting(tmp_pa
     for name in ("viewer.js", "viewer.css"):
         (local / name).write_text(name)
         digests[name] = hashlib.sha256(name.encode()).hexdigest()
-    (assets / "lock.json").write_text(json.dumps({"format_version": 1, "revision": revision, "files": digests}))
+    lock = {"format_version": 1, "revision": revision, "files": digests}
+    (assets / "lock.json").write_text(json.dumps(lock))
     site_root = tmp_path / "published"
     site_root.mkdir()
     with site.prepare_text_map(tmp_path) as ready:
@@ -152,7 +154,7 @@ def test_viewer_index_uses_validated_hash_and_counts_without_reprojecting(tmp_pa
     assert entry["path"] == "../text-map-source/points.json"
     assert entry["sha256"] == manifest["files"]["points.json"]
     assert entry["encoder"] == manifest["encoder"] and entry["projection"] == manifest["projection"]
-    assert entry["coverage"] == {"shown": 3, "eligible": 5, "embedded": 3, "total": 5}
+    assert entry["coverage"] == {"shown": 3, "eligible": 5, "embedded": 5, "total": 5}
     assert entry["provenance"]["bundle"] == "a" * 64
     assert summary == "The text map covers 3 of 5 habitat records."
     for name in ("viewer.js", "viewer.css"):

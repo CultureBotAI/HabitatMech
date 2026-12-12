@@ -45,7 +45,14 @@ runtime stages the selected `index.html`, `points.json` and `manifest.json` at
 `pages/text-map-source/`. The original standalone page and the existing data
 downloads remain available at those paths. Missing
 runtime or current pointer, stale inputs and invalid checksums fail an enabled
-build. A failed preflight preserves the existing published pages.
+build. The ordinary renderer builds the entire site in a sibling temporary
+directory. If validation, page rendering or installation fails, the prior
+landing page, map source and viewer stay together. Concurrent installs use the
+sibling `.pages-install.lock` directory. After a hard process kill, confirm
+that no renderer is running. If `pages/` is missing, rename the saved
+`.pages-render-*-previous` directory back to `pages/`. If both exist, retain
+the recovery copy while verifying the installed site. Then remove the stale
+lock directory and run `just render` and `just render-check`.
 
 `just render-check` uses the same validation and staging inside a temporary site.
 These checks do not download weights, encode text or fit PaCMAP. A canary cannot

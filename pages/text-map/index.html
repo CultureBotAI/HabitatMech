@@ -9,6 +9,10 @@
 <script src="../theme-toggle.js"></script>
 <link rel="stylesheet" href="viewer.css">
 <script type="module" src="viewer.js"></script>
+<style>
+  #map-filters > summary { cursor: pointer; font-weight: 600; }
+  #map-filters[open] > summary { margin-bottom: .75rem; }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -36,12 +40,12 @@
 
 <h1>Semantic text map</h1>
 <p data-map-coverage>The text map covers 3,220 of 3,220 habitat records.</p>
-<p><a href="../text-map-source/index.html">Open the original standalone map</a>.</p>
+<p><a href="#map-search">Search this map</a> · <a href="../text-map-source/index.html">Open the original standalone map</a>.</p>
 
 <div class="browse-layout">
-  <aside class="facet-sidebar" aria-label="Filter semantic text map">
-    <h2>Filter map</h2>
-    <div class="facet-group">
+  <details class="facet-sidebar" id="map-filters">
+    <summary>Map filters</summary>
+    <div class="facet-group" id="map-prefix-filter" hidden>
       <span class="facet-label">Namespace prefix</span>
       <div class="facet-pills" id="prefix-pills">
         <button type="button" class="facet-pill" data-prefix="" aria-pressed="true"><span>All prefixes</span></button>
@@ -90,9 +94,9 @@
         </a>
       </div>
     </div>
-  </aside>
+  </details>
 
-  <div class="browse-main">
+  <div class="browse-main" id="map-search" tabindex="-1">
     <div data-claw-map data-index="index.json" data-record-root="../"></div>
     <noscript><p>The interactive map uses JavaScript. <a href="../browse.html">Browse habitat records</a> or <a href="../text-map-source/points.json">download all plotted points</a>.</p></noscript>
   </div>
@@ -100,17 +104,48 @@
 
 <script>
 const map = document.querySelector('[data-claw-map]');
-const prefixes = document.querySelectorAll('#prefix-pills [data-prefix]');
-for (const button of prefixes) {
-  button.addEventListener('click', () => {
-    map.dispatchEvent(new CustomEvent('claw-map-query', {detail: {query: button.dataset.prefix}}));
-  });
+const searchRegion = document.getElementById('map-search');
+const filterDisclosure = document.getElementById('map-filters');
+const wideLayout = matchMedia('(min-width: 861px)');
+function setFilterLayout() {
+  filterDisclosure.open = wideLayout.matches;
 }
-map.addEventListener('claw-map-status', ({detail}) => {
-  const selected = Array.from(prefixes).find(button => button.dataset.prefix === detail.query);
+setFilterLayout();
+wideLayout.addEventListener('change', setFilterLayout);
+const prefixes = document.querySelectorAll('#prefix-pills [data-prefix]');
+let viewerStarted = false;
+
+function focusMapSearch() {
+  map.querySelector('input[type="search"]')?.focus();
+}
+searchRegion.addEventListener('focus', focusMapSearch);
+
+function showPrefix(query) {
+  const selected = Array.from(prefixes).find(button => button.dataset.prefix === query);
   for (const button of prefixes) {
     button.setAttribute('aria-pressed', String(button === (selected || prefixes[0])));
   }
+}
+document.getElementById('map-prefix-filter').hidden = false;
+showPrefix(new URL(location.href).searchParams.get('q') || '');
+for (const button of prefixes) {
+  button.addEventListener('click', () => {
+    const query = button.dataset.prefix;
+    showPrefix(query);
+    if (!viewerStarted) {
+      // The deferred reader restores q from the URL when it mounts.
+      const url = new URL(location.href);
+      if (query) url.searchParams.set('q', query);
+      else url.searchParams.delete('q');
+      history.replaceState(history.state, '', url);
+    }
+    map.dispatchEvent(new CustomEvent('claw-map-query', {detail: {query}}));
+  });
+}
+map.addEventListener('claw-map-status', ({detail}) => {
+  viewerStarted = true;
+  showPrefix(detail.query);
+  if (document.activeElement === searchRegion) focusMapSearch();
 });
 </script>
 </main>

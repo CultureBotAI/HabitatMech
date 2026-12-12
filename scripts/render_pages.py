@@ -24,6 +24,7 @@ import json
 import re
 import shutil
 import sys
+import tempfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -210,10 +211,63 @@ def extracted_at() -> str:
 
 
 def build(out_dir: Path) -> None:
-    # Validate enablement, current checksums and fresh full inputs before
-    # an ordinary site build can remove or replace existing pages.
+    # Resolve --out so a symlink to the Pages directory keeps its public name.
+    out_dir = out_dir.resolve()
+    if out_dir == REPO_ROOT or out_dir in REPO_ROOT.parents or (out_dir.exists() and not out_dir.is_dir()):
+        raise ValueError(f"unsafe site build destination: {out_dir}")
+    if next(out_dir.rglob(".git"), None) is not None:
+        raise ValueError(f"site destination contains a Git checkout: {out_dir}")
     with prepare_text_map(REPO_ROOT) as text_map:
-        _build(out_dir, text_map)
+        if text_map is not None:
+            for name in ("text-map", "text-map-source"):
+                directory = out_dir / name
+                if directory.is_symlink() or (directory.exists() and not directory.is_dir()):
+                    raise ValueError(f"unsafe map staging destination: {directory}")
+            source = text_map.source.resolve()
+            if (source.is_relative_to(out_dir) or out_dir.is_relative_to(source)
+                    or text_map.inputs.resolve().is_relative_to(out_dir)):
+                raise ValueError("site destination overlaps its map source")
+        out_dir.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix=f".{out_dir.name}-render-", dir=out_dir.parent) as tmp:
+            staging = Path(tmp)
+            candidate = staging / "site"
+            _build(candidate, text_map)
+            # Stage even the root copy of the 404 page before switching generations.
+            root_404 = (REPO_ROOT / "404.html").resolve() if out_dir == PAGES_DIR.resolve() else None
+            if root_404 == out_dir / "404.html":
+                root_404 = None
+            if root_404 is not None:
+                shutil.copyfile(candidate / "404.html", staging / "404.html")
+            _install_site(candidate, out_dir, root_404)
+
+
+def _install_site(candidate: Path, out_dir: Path, root_404: Path | None) -> None:
+    # The sibling backup survives even if a second disk error interrupts rollback.
+    staging = candidate.parent
+    backup = staging.with_name(staging.name + "-previous")
+    lock = out_dir.with_name(f".{out_dir.name}-install.lock")
+    try:
+        lock.mkdir()
+    except FileExistsError as error:
+        raise RuntimeError(f"another site installation holds {lock}; retry after it finishes") from error
+    try:
+        if out_dir.exists():
+            out_dir.rename(backup)
+        try:
+            candidate.rename(out_dir)
+            if root_404 is not None:
+                (staging / "404.html").replace(root_404)
+        except BaseException:
+            if out_dir.exists():
+                out_dir.rename(candidate)
+            if backup.exists():
+                backup.rename(out_dir)
+            raise
+    finally:
+        lock.rmdir()
+    if backup.exists():
+        shutil.rmtree(backup)
+    print(f"installed site at {out_dir}")
 
 
 def _build(out_dir: Path, text_map: PreparedTextMap | None) -> None:
@@ -652,15 +706,13 @@ def main(argv: list[str] | None = None) -> int:
 
     if not args.check:
         build(args.out)
-        if args.out.resolve() == PAGES_DIR.resolve():
-            shutil.copyfile(args.out / "404.html", REPO_ROOT / "404.html")
         return 0
-
-    import tempfile
 
     with tempfile.TemporaryDirectory() as tmp:
         target = Path(tmp) / "site"
-        build(target)
+        # This target is private to the check; it has no previous publication to replace.
+        with prepare_text_map(REPO_ROOT) as text_map:
+            _build(target, text_map)
         stale = []
         for rendered in sorted(target.rglob("*")):
             if rendered.is_dir():

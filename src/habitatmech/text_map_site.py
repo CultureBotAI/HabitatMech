@@ -55,7 +55,8 @@ class PreparedTextMap:
             "projection": manifest["projection"],
             "coverage": {
                 "shown": counts["displayed"], "eligible": counts["eligible"],
-                "embedded": manifest["source_vectors"]["shape"][0], "total": counts["total"],
+                # The producer verifies every eligible vector before sampling the displayed subset.
+                "embedded": counts["eligible"], "total": counts["total"],
             },
             "provenance": {
                 "path": "../text-map-source/manifest.json", "label": "Projection manifest",
