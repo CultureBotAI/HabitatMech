@@ -12,6 +12,114 @@ source_attestations:
   source_id: gold.ecosystem:6007
   source_label: Humus
   source_path: Environmental > Terrestrial > Soil > Temperate forest > Humus
+causal_graphs:
+- graph_id: temperate_humus_krieg2021_water_regime
+  title: Drying and rewetting treatment changes porewater chemistry in deciduous forest
+    humus
+  description: Krieg et al. separately incubated forest-floor humus from a Maryland
+    Piedmont deciduous forest under two stream-water addition schedules. The drying
+    and rewetting schedule produced higher nitrate-N and lower dissolved organic carbon
+    concentrations at day 50 than frequent wetting. The graph represents the complete
+    laboratory water-regime comparison, including its different water inputs. It does
+    not isolate microbial nitrification, mineralization, cell death or aggregate disruption
+    as the mediator, and does not transfer these results to tropical or boreal humus.
+  nodes:
+  - node_id: temperate_humus_krieg2021_material
+    label: temperate forest humus
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.415be372cd
+    description: The authors' forest-floor humus fraction, sampled separately from
+      upland mineral A-horizon soil in a deciduous forest watershed at Fair Hill,
+      Maryland. Material from three to six source locations was composited, with large
+      roots and debris removed, and mixed with baseflow stream water before incubation.
+      The temperate assignment follows the Maryland Piedmont deciduous-forest setting;
+      the experimental material is a prepared forest-floor sample rather than purified
+      humic compounds.
+  - node_id: temperate_humus_krieg2021_regime2
+    label: Drying to day 25 followed by rewetting, compared with frequent wetting
+    node_type: EXPERIMENTAL_FACTOR
+    description: Regime 2 was allowed to dry before a large day-25 rewetting event,
+      followed by smaller wetting events. Regime 1 received frequent small water additions
+      and the same day-25 inundation event. Filtered stream water supplied the additions;
+      total water and solute delivery were not independently matched. Incubations
+      ran in a greenhouse with mean temperatures of 20-22 degrees C. The deposited
+      chemistry data identify three forest-floor-humus buckets per regime, repeatedly
+      sampled; these are laboratory replicates from one watershed, not independent
+      forest sites.
+  - node_id: temperate_humus_krieg2021_nitrate
+    label: Porewater nitrate-N concentration on day 50
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Nitrate-N concentration in micro-rhizon-collected porewater measured
+      with a discrete analyzer. This endpoint is a concentration, distinct from the
+      paper's estimated porewater mass, cumulative export or a measured microbial
+      nitrification rate.
+  - node_id: temperate_humus_krieg2021_doc
+    label: Porewater dissolved organic carbon concentration on day 50
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Dissolved organic carbon concentration in the collected porewater
+      measured with a TOC analyzer. A decrease does not directly measure CO2 release,
+      humus mineralization or the amount of carbon exported from the incubation.
+  edges:
+  - edge_id: temperate_humus_krieg2021_has_comparison
+    subject: temperate_humus_krieg2021_material
+    predicate: has_experimental_comparison
+    object: temperate_humus_krieg2021_regime2
+    evidence:
+    - reference: DOI:10.3390/w13223182
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Methods 2.1, pages 2-4, and visually inspected Figure 1 describe
+        the separate forest-floor humus source, compositing, stream-water mixing and
+        two watering schedules. This context edge locates the experiment; the habitat
+        does not cause the treatment. The protocol changes water delivery as well
+        as drying history.
+    - reference: DOI:10.4211/hs.4478fc64e802496d86badefffe809ab4
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Krieg_Incubation_Master_Database.xlsx, Dissolved Chem Data sheet,
+        rows 2-13 and 82-93, identifies three humus buckets for each regime across
+        sampling days. Replicate numbers differ by material; the forty-column total
+        is not evidence of four replicates for every source.
+  - edge_id: temperate_humus_krieg2021_raises_nitrate
+    subject: temperate_humus_krieg2021_regime2
+    predicate: increases
+    object: temperate_humus_krieg2021_nitrate
+    evidence:
+    - reference: DOI:10.4211/hs.4478fc64e802496d86badefffe809ab4
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Dissolved Chem Data sheet P11:P13 contains regime-1 day-50 nitrate-N
+        values of 0.36, 0.76 and 2.32 ppm; P91:P93 contains regime-2 values of 34.88,
+        27.04 and 4.067 ppm. The higher treatment mean is a descriptive comparison
+        of three buckets per arm, without a newly calculated significance test.
+    - reference: DOI:10.3390/w13223182
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Results 3.3, Figure 4 and Discussion 4.1 report the corresponding
+        higher late-incubation porewater nitrate-N mass in regime 2. The graph selects
+        the deposited measured-concentration endpoint. The paper's proposed mineralization
+        and nitrification explanation is not made a separate experimentally isolated
+        causal edge.
+  - edge_id: temperate_humus_krieg2021_lowers_doc
+    subject: temperate_humus_krieg2021_regime2
+    predicate: decreases
+    object: temperate_humus_krieg2021_doc
+    evidence:
+    - reference: DOI:10.4211/hs.4478fc64e802496d86badefffe809ab4
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Dissolved Chem Data sheet M11:M13 contains regime-1 day-50 DOC
+        concentrations of approximately 260.90, 139.06 and 166.63 ppm; M91:M93 contains
+        regime-2 values of approximately 21.96, 22.55 and 20.92 ppm. These are measured
+        concentrations, not recalculated porewater masses or independent time-point
+        replicates. No exact pairwise P value is asserted.
+    - reference: DOI:10.3390/w13223182
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Results 3.3 and visually inspected Figure 7 show lower late-incubation
+        porewater DOC mass in regime 2. Discussion 4.1 treats CO2 loss through mineralization
+        as a hypothesis. The graph retains the concentration response without adding
+        an unmeasured respiration or aggregate-disruption mediator.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -44,3 +152,17 @@ curation_history:
     > Soil > Temperate forest > Humus' is broader or context-dependent outside its
     GOLD path and is not an exact synonym of 'temperate forest humus'; suppress automatic
     exact-synonym retention while preserving verbatim source provenance.
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph temperate_humus_krieg2021_water_regime.
+    Krieg et al. separately incubated forest-floor humus from a Maryland Piedmont
+    deciduous forest under two stream-water addition schedules. The drying and rewetting
+    schedule produced higher nitrate-N and lower dissolved organic carbon concentrations
+    at day 50 than frequent wetting. The graph represents the complete laboratory
+    water-regime comparison, including its different water inputs. It does not isolate
+    microbial nitrification, mineralization, cell death or aggregate disruption as
+    the mediator, and does not transfer these results to tropical or boreal humus.
+    Preserve the cited intervention, measured endpoint and inference limits; this
+    example does not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true

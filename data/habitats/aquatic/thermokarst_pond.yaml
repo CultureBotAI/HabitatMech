@@ -1,0 +1,114 @@
+identifier: habitatmech:GOLD.19733b3f98
+label: thermokarst pond
+definition: A pond occupying a depression formed by thawing and subsidence of ice-rich
+  permafrost.
+definition_source: HabitatMech
+habitat_category: AQUATIC
+grounding_status: UNGROUNDED
+mapping_status: REVIEWED
+parent_habitats:
+- ENVO:00000033
+source_attestations:
+- source: GOLD
+  source_id: gold.ecosystem:5818
+  source_label: Thermokarst pond
+  source_path: Environmental > Terrestrial > Soil > Peat > Thermokarst pond
+  assertion_count: 7
+  assertion_unit: ORGANISM
+causal_graphs:
+- graph_id: thermokarst_pond_negandhi2016_temperature
+  title: Temperature response of thermokarst-pond sediment incubations
+  description: A laboratory example from the sediment component of Bylot Island trough
+    ponds BYL24 and BYL38. Net headspace responses do not identify gross microbial
+    production, organism-specific mediation or whole-pond atmospheric fluxes. Polygonal
+    ponds are outside this graph's selected context.
+  nodes:
+  - node_id: thermokarst_pond_negandhi2016_habitat
+    label: thermokarst pond
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.19733b3f98
+  - node_id: thermokarst_pond_negandhi2016_temperature
+    label: Sediment incubation at 9 versus 4 degrees Celsius
+    node_type: EXPERIMENTAL_FACTOR
+    description: Sixteen days in darkness after three days of cold transport; three
+      bottles per temperature from one homogenized surface-sediment collection per
+      pond, with corresponding bottom water and helium-flushed headspace.
+  - node_id: thermokarst_pond_negandhi2016_co2
+    label: Sediment-normalized headspace carbon-dioxide accumulation rate
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: thermokarst_pond_negandhi2016_ch4
+    label: Sediment-normalized headspace methane accumulation rate
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: thermokarst_pond_negandhi2016_context
+    subject: thermokarst_pond_negandhi2016_habitat
+    predicate: has_component_sediment_experiment
+    object: thermokarst_pond_negandhi2016_temperature
+    evidence:
+    - reference: DOI:10.1093/femsec/fiw117
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods, Study site and Pond sediment collection, identify the trough
+        ponds as thermokarstic and describe sediment sampling.
+  - edge_id: thermokarst_pond_negandhi2016_co2_response
+    subject: thermokarst_pond_negandhi2016_temperature
+    predicate: increases
+    object: thermokarst_pond_negandhi2016_co2
+    evidence:
+    - reference: DOI:10.1093/femsec/fiw117
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Table 2, BYL24 and BYL38 rows, and Results report the higher-temperature
+        response. Absolute rates are omitted; bottles are laboratory replicates.
+  - edge_id: thermokarst_pond_negandhi2016_ch4_response
+    subject: thermokarst_pond_negandhi2016_temperature
+    predicate: increases
+    object: thermokarst_pond_negandhi2016_ch4
+    evidence:
+    - reference: DOI:10.1093/femsec/fiw117
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Table 2 reports increased rates in both selected ponds. The reported
+        significance test covers the full experiment; no separate trough-only test
+        is asserted.
+curation_history:
+- timestamp: '2026-08-16T05:58:02Z'
+  curator: seed_from_sources
+  action: SEEDED_FROM_SOURCES
+  changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: UNGROUNDED.'
+- timestamp: '2026-12-11T00:00:00Z'
+  curator: codex-gpt-6
+  action: CONFIRM_UNGROUNDED
+  changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
+    GOLD ''Environmental > Terrestrial > Soil > Peat > Thermokarst pond'' denotes
+    a pond water body, not peat soil. Retain ENVO:00000033 pond with parent_mode REPLACE
+    and use the AQUATIC category. Crevecoeur et al. (PMID 25926816; DOI:10.3389/fmicb.2015.00192),
+    Introduction and Study Sites and Sampling, describes thaw ponds over organic and
+    mineral permafrost. Retain formation as the defining condition without requiring
+    high dissolved organic carbon or particular microbial guilds. The former PMID
+    25852654 identifies a different fungal-expression paper and is corrected here.
+    Path: Environmental > Terrestrial > Soil > Peat > Thermokarst pond (source concept
+    habitatmech:GOLD.19733b3f98)'
+- timestamp: '2026-12-11T00:00:00Z'
+  curator: codex-gpt-6
+  action: DEFINED
+  changes: 'Defined as ''thermokarst pond'' under ENVO:00000033 ''pond''. ITEM curation:
+    GOLD ''Environmental > Terrestrial > Soil > Peat > Thermokarst pond'' denotes
+    a pond water body, not peat soil. Retain ENVO:00000033 pond with parent_mode REPLACE
+    and use the AQUATIC category. Crevecoeur et al. (PMID 25926816; DOI:10.3389/fmicb.2015.00192),
+    Introduction and Study Sites and Sampling, describes thaw ponds over organic and
+    mineral permafrost. Retain formation as the defining condition without requiring
+    high dissolved organic carbon or particular microbial guilds. The former PMID
+    25852654 identifies a different fungal-expression paper and is corrected here.
+    Path: Environmental > Terrestrial > Soil > Peat > Thermokarst pond'
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph thermokarst_pond_negandhi2016_temperature.
+    A laboratory example from the sediment component of Bylot Island trough ponds
+    BYL24 and BYL38. Net headspace responses do not identify gross microbial production,
+    organism-specific mediation or whole-pond atmospheric fluxes. Polygonal ponds
+    are outside this graph's selected context. Preserve the cited intervention, measured
+    endpoint and inference limits; this example does not establish comprehensive mechanism
+    coverage for the habitat.
+  llm_assisted: true

@@ -14,6 +14,77 @@ source_attestations:
   source_label: Botanical garden
   source_path: Environmental > Terrestrial > Soil > Botanical garden
   notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- description: A growth-chamber experiment used sandy soil collected from the Utrecht
+    University Botanical Garden, sieved at 2 mm, gamma irradiated above 25 kGray,
+    and reinoculated with a filtered protist-free microbial community for 11 weeks.
+    The selected comparison is the complete Vannella sp. P33 versus P147 inoculum
+    preparation at day 9, before lettuce seedlings were transferred at day 21. The
+    bacterial loads carried with the two preparations differ. This contrast does not
+    isolate protist identity, grazing, bacterial introduction or another mediator,
+    and does not establish an effect in an intact garden field community. This broader
+    botanical garden-soil application reuses the botanical-garden bulk-soil experiment;
+    it is not another independent study.
+  edges:
+  - edge_id: botanical_garden_soil_amacker2025_context
+    evidence:
+    - evidence_source: LABORATORY
+      notes: First-experiment Methods identify soil origin, microbial reconstitution,
+        200 g pots and 1 mL inoculation; the sampling paragraph places the selected
+        endpoint nine days after inoculation and before plant transfer. Soil is experimental
+        context, not a cause of inoculation.
+      reference: PMID:40162835
+      supports: SUPPORT
+    object: botanical_garden_soil_amacker2025_preparation
+    predicate: is_experimental_context_for
+    subject: botanical_garden_soil_amacker2025_soil
+  - edge_id: botanical_garden_soil_amacker2025_composition
+    evidence:
+    - evidence_source: LABORATORY
+      notes: Main Results, original PDF article page 11, report P33 versus P147 Bray-Curtis
+        pairwise F(1,23)=1.991 with Benjamini-Hochberg-adjusted P=0.021 before plant
+        transfer. Supplemental Table S5 reports the pre-plant omnibus treatment result,
+        F(6,76)=1.213, P=0.014, in the sequential model entering box first. The pairwise
+        permutation restrictions and dispersion checks are not established. Table
+        S1 shows unequal residual bacterial loads, so the effect belongs to the complete
+        preparations. Main Figure 1 and Table 1 concern harvest and are not used to
+        infer pre-plant diversity, plant growth or other treatment-versus-control
+        effects.
+      reference: PMID:40162835
+      supports: SUPPORT
+    object: botanical_garden_soil_amacker2025_community
+    predicate: changes_composition_of
+    subject: botanical_garden_soil_amacker2025_preparation
+  graph_id: botanical_garden_soil_amacker2025_inoculum_composition
+  nodes:
+  - description: Botanical-garden soil, represented by the Utrecht University Botanical
+      Garden material used in 200 g pots after sterilization and microbial reconstitution.
+      The selected day-9 sample precedes lettuce transfer. The prepared bulk fraction
+      is an example of this broader garden-soil material, not an intact garden-field
+      community or the original GOLD organisms.
+    grounding: habitatmech:GOLD.d47196cd59
+    label: botanical garden soil
+    node_id: botanical_garden_soil_amacker2025_soil
+    node_type: HABITAT
+  - description: Each pot received 1 mL of its specified preparation. Supplemental
+      Table S1 reports 6.09e3 active Vannella individuals/mL and no cysts for each
+      isolate, but accompanying bacterial plate counts of 8.65e5 CFU/mL for P33 and
+      1.74e6 CFU/mL for P147. Cultures were grown on E. coli OP50 and washed; residual
+      bacteria were not eliminated. The overall design included thirteen pots per
+      treatment distributed across eight lidded boxes, with every box representing
+      every treatment. Random allocation is not explicitly reported for this first
+      experiment.
+    label: Complete P33 versus P147 inoculum preparations
+    node_id: botanical_garden_soil_amacker2025_preparation
+    node_type: EXPERIMENTAL_FACTOR
+  - description: Day-9 amplicon composition compared by Bray-Curtis dissimilarity.
+      This is a community-profile endpoint, not absolute microbial abundance, active
+      predation, nutrient flux or a plant response. Pre-planting treatment tests for
+      richness, Shannon diversity, evenness and bacterial abundance were not significant.
+    label: Pre-planting prokaryotic community profiled by 16S DNA
+    node_id: botanical_garden_soil_amacker2025_community
+    node_type: COMMUNITY
+  title: Two inoculum preparations alter community composition before planting
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -44,3 +115,28 @@ curation_history:
     from ''Environmental > Terrestrial > Soil > Botanical garden'' lacks the full
     habitat scope of ''botanical garden soil''. Retain the original attestation and
     exclude this automatic exact synonym.'
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph botanical_garden_soil_amacker2025_inoculum_composition.
+    A growth-chamber experiment used sandy soil collected from the Utrecht University
+    Botanical Garden, sieved at 2 mm, gamma irradiated above 25 kGray, and reinoculated
+    with a filtered protist-free microbial community for 11 weeks. The selected comparison
+    is the complete Vannella sp. P33 versus P147 inoculum preparation at day 9, before
+    lettuce seedlings were transferred at day 21. The bacterial loads carried with
+    the two preparations differ. This contrast does not isolate protist identity,
+    grazing, bacterial introduction or another mediator, and does not establish an
+    effect in an intact garden field community. This broader botanical garden-soil
+    application reuses the same experiment prepared for botanical garden bulk soil;
+    it is not another independent study. Preserve the cited intervention, measured
+    endpoint and inference limits; this example does not establish comprehensive mechanism
+    coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-11T23:57:26Z'
+  curator: codex-gpt-6
+  action: CORRECT_CAUSAL_GRAPH
+  changes: 'Issue2475: replace stale preparation-status wording in graph botanical_garden_soil_amacker2025_inoculum_composition
+    with a stable reference to the shared experimental example. Preserve the non-independence
+    qualification, graph/node/edge identifiers, all scientific claims, evidence and
+    prior events.'
+  llm_assisted: true

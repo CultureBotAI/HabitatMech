@@ -12,6 +12,61 @@ source_attestations:
   source_id: gold.ecosystem:6018
   source_label: Humus
   source_path: Environmental > Terrestrial > Soil > Tropical forest > Humus
+causal_graphs:
+- graph_id: tropical_humus_truong2024_recombinant_chitin_assay
+  title: A humus-derived recombinant protein enhances chitinase product release in
+    vitro
+  description: This graph links a tropical humus metagenomic sequence to a biochemical
+    assay. It does not establish native protein expression, fungal antagonism or chitin
+    turnover in forest humus.
+  nodes:
+  - node_id: tropical_humus_truong2024_material
+    label: tropical forest humus
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.e2eda4df10
+    description: Pooled humus collected around white-rot fungi at degraded-deadwood
+      sites in Cuc Phuong forest, Vietnam, provided the metagenomic sequence source.
+  - node_id: tropical_humus_truong2024_gl0247266
+    label: Recombinant GL0247266
+    node_type: GENE_OR_PROTEIN
+    description: Paper-local ORF GL0247266, also called metE.1_LPMO_AA10. The mature
+      sequence was synthesized, expressed in Escherichia coli, released from a SUMO
+      fusion and purified. Its source organism was not isolated; a genus annotation
+      does not establish an exact strain.
+  - node_id: tropical_humus_truong2024_chitin_product_release
+    label: Chitinase-assisted beta-chitin depolymerization in vitro
+    node_type: MOLECULAR_FUNCTION
+    description: Qualitative chromatographic detection of soluble chitooligomers,
+      particularly diacetyl-chitobiose, under copper- and ascorbate-containing assay
+      conditions.
+  edges:
+  - edge_id: tropical_humus_truong2024_sequence_provenance
+    subject: tropical_humus_truong2024_material
+    predicate: provided_metagenomic_sequence_for
+    object: tropical_humus_truong2024_gl0247266
+    evidence:
+    - reference: DOI:10.3390/d14030220
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Sampling and extraction Methods identify the pooled deadwood-adjacent
+        humus source.
+    - reference: DOI:10.7717/peerj.17553
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Metagenomic-data and expression Methods, Table S1 and supplemental Article
+        S3 establish the selected ORF and mature N-terminal sequence.
+  - edge_id: tropical_humus_truong2024_enhances_chitinase_products
+    subject: tropical_humus_truong2024_gl0247266
+    predicate: enhances_product_release_in_vitro
+    object: tropical_humus_truong2024_chitin_product_release
+    evidence:
+    - reference: DOI:10.7717/peerj.17553
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Activity Results and Figure 7 compare GL0247266 plus chitinase with chitinase
+        alone and substrate controls. The diacetyl-chitobiose peak increases qualitatively.
+        No effect size, statistical significance or cellulose activity is asserted;
+        Methods and caption disagree on incubation duration.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -44,3 +99,13 @@ curation_history:
     > Soil > Tropical forest > Humus' is broader or context-dependent outside its
     GOLD path and is not an exact synonym of 'tropical forest humus'; suppress automatic
     exact-synonym retention while preserving verbatim source provenance.
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph tropical_humus_truong2024_recombinant_chitin_assay.
+    This graph links a tropical humus metagenomic sequence to a biochemical assay.
+    It does not establish native protein expression, fungal antagonism or chitin turnover
+    in forest humus. Preserve the cited intervention, measured endpoint and inference
+    limits; this example does not establish comprehensive mechanism coverage for the
+    habitat.
+  llm_assisted: true

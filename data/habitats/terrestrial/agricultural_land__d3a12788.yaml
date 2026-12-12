@@ -18,6 +18,83 @@ source_attestations:
   source_path: Environmental > Terrestrial > Soil > Clay > Agricultural land
   assertion_count: 11
   assertion_unit: ORGANISM
+causal_graphs:
+- graph_id: clay_agland_zhang2012_qj_dcd_response
+  title: Dicyandiamide responses in soil sampled from clay agricultural land
+  description: A laboratory example using Qujing agricultural soil. The original study
+    explicitly describes its five source soils as agricultural; the clay assignment
+    is a curator inference from Table 1. This ecosystem owner remains distinct from
+    soil material. Extracted-soil treatment responses do not establish field effectiveness,
+    a causal texture effect or a molecular inhibition mechanism. The Qujing incubation
+    is separate from the Hangzhou isotope-labeling experiment in the same publication.
+  nodes:
+  - node_id: clay_agland_zhang2012_habitat
+    label: clay-soil agricultural land
+    node_type: HABITAT
+    description: An agricultural ecosystem on clay-textured soil. The Qujing surface-soil
+      sample has 53.1% clay, 32.7% silt and 14.2% sand. The crop and original GOLD
+      organisms are not identified by the selected study.
+    grounding: habitatmech:GOLD.9f684e44fb
+  - node_id: clay_agland_zhang2012_dcd
+    label: Dicyandiamide treatment of Qujing soil microcosms
+    node_type: EXPERIMENTAL_FACTOR
+    description: The 0-20 cm sample was a composite of nine cores, sieved to 2 mm.
+      Qujing water pH was 4.36. Microcosms contained 10 g fresh soil in 120 ml bottles,
+      with or without 50 mg DCD per kg soil, incubated at 28 C in darkness. Bottles
+      were opened and moisture replenished every two days. Triplicate microcosms were
+      destructively sampled at 0, 7, 15 and 30 days. No isotope labeling was performed
+      for this selected Qujing contrast.
+  - node_id: clay_agland_zhang2012_nitrate
+    label: Extractable soil nitrate accumulation
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Nitrate in KCl extracts during the 30-day laboratory incubation.
+      This is a net pool response, not a gross nitrification rate or field nitrogen
+      loss.
+  - node_id: clay_agland_zhang2012_amoa
+    label: Soil thaumarchaeal amoA gene-copy abundance
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: qPCR copy abundance in extracted soil DNA. This endpoint does not
+      directly measure transcripts, enzyme activity, viable cell counts or a particular
+      protein accession.
+  edges:
+  - edge_id: clay_agland_zhang2012_context
+    subject: clay_agland_zhang2012_habitat
+    predicate: has_sampled_soil_experiment
+    object: clay_agland_zhang2012_dcd
+    evidence:
+    - reference: PMID:22134644
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: The final Introduction paragraph identifies five strongly acidic agricultural
+        soils. Soil sampling and Table 1 identify Qujing and its particle-size composition;
+        the Soil microcosm incubation Methods specify treatment and replication. Calling
+        the site clay agricultural land is an explicit bounded curator interpretation
+        of those source descriptions, not a tested land-use or texture effect.
+  - edge_id: clay_agland_zhang2012_nitrate_response
+    subject: clay_agland_zhang2012_dcd
+    predicate: decreases
+    object: clay_agland_zhang2012_nitrate
+    evidence:
+    - reference: PMID:22134644
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Original Microcosm incubation Results and Figure 1 QJ panel: untreated
+        nitrate rises over 30 days, while the DCD treatment does not show comparable
+        accumulation. Error bars represent standard errors of triplicate bottles.
+        No precise effect size or pairwise P value is inferred from the plot.'
+  - edge_id: clay_agland_zhang2012_amoa_response
+    subject: clay_agland_zhang2012_dcd
+    predicate: decreases
+    object: clay_agland_zhang2012_amoa
+    evidence:
+    - reference: PMID:22134644
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Original Microcosm incubation Results and Figure 2 QJ panel: DCD-treated
+        amoA gene-copy abundance falls and is below the untreated control at days
+        7, 15 and 30. The letter groups identify significant differences at P<0.05.
+        These are DNA-copy measurements, not proof of a specific inhibitor-binding
+        mechanism. The Hangzhou 13CO2 results are not transferred to Qujing.'
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -55,3 +132,16 @@ curation_history:
     or context-dependent outside its GOLD path and is not an exact synonym of 'clay-soil
     agricultural land'; suppress automatic exact-synonym retention while preserving
     verbatim source provenance.
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph clay_agland_zhang2012_qj_dcd_response. A
+    laboratory example using Qujing agricultural soil. The original study explicitly
+    describes its five source soils as agricultural; the clay assignment is a curator
+    inference from Table 1. This ecosystem owner remains distinct from soil material.
+    Extracted-soil treatment responses do not establish field effectiveness, a causal
+    texture effect or a molecular inhibition mechanism. The Qujing incubation is separate
+    from the Hangzhou isotope-labeling experiment in the same publication. Preserve
+    the cited intervention, measured endpoint and inference limits; this example does
+    not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true

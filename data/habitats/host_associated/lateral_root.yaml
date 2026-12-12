@@ -35,8 +35,81 @@ characteristic_taxa:
   score: 3.0
   rank: 2
   candidate_pool: 2
+causal_graphs:
+- graph_id: lateral_root_dietel2013_colonization_comparison
+  title: Lateral-root colonization in an FZB42 mutant comparison
+  description: A bounded qualitative strain-intervention response in gnotobiotic Arabidopsis.
+    The comparison does not establish that swarming or biofilm formation mediates
+    the lateral-root phenotype, exclude growth or other pleiotropic effects, or generalize
+    the response to the PREGO-associated taxa. Quantitative whole-root counts and
+    their replicate statistics are not reassigned to the lateral-root images.
+  nodes:
+  - node_id: lateral_root_dietel2013_habitat
+    label: lateral root
+    node_type: HABITAT
+    grounding: BTO:0005441
+    description: The lateral-root anatomical habitat. Arabidopsis thaliana Columbia-0
+      and the tested Bacillus FZB42 derivatives are experimental examples, not the
+      habitat identity.
+  - node_id: lateral_root_dietel2013_mutant
+    label: FZB42 degU-disrupted derivative versus GFP reference strain
+    node_type: EXPERIMENTAL_FACTOR
+    description: The BB3 degU-disrupted, GFP-labeled FZB42 derivative is compared
+      with the GFP-labeled reference FB01mut in gnotobiotic Arabidopsis seedling roots.
+      The selected observation is seven days after inoculation. This denotes the strain
+      contrast, without isolating a DegU protein action or assigning a verified protein
+      accession.
+  - node_id: lateral_root_dietel2013_colonization
+    label: Visible colonization of emerging lateral roots
+    node_type: BIOLOGICAL_PROCESS
+    description: Qualitative GFP confocal-microscopy colonization pattern at seven
+      days. The reference strain visibly colonizes the emerging lateral root, whereas
+      the degU-disrupted derivative shows reduced colonization in the selected images.
+      Whole-root CFU measurements are a separate endpoint and cannot quantify the
+      lateral-root response.
+  edges:
+  - edge_id: lateral_root_dietel2013_assay
+    subject: lateral_root_dietel2013_habitat
+    predicate: has_colonization_experiment
+    object: lateral_root_dietel2013_mutant
+    evidence:
+    - reference: PMID:25288929
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: DOI:10.5423/PPJ.OA.10.2012.0155. Original Methods and Table 1 identify
+        the GFP strain comparison in Arabidopsis seedlings. Figure 3B and 3H explicitly
+        show emerging lateral roots. This is experimental context, not causal evidence
+        from PREGO association.
+  - edge_id: lateral_root_dietel2013_response
+    subject: lateral_root_dietel2013_mutant
+    predicate: decreases
+    object: lateral_root_dietel2013_colonization
+    evidence:
+    - reference: PMID:25288929
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: DOI:10.5423/PPJ.OA.10.2012.0155. Monitoring of root colonization Results,
+        original Figure 3B versus 3H and Table 2. The Results mistakenly call these
+        microscopy panels Figure 2; the original PDF labels the image plate Figure
+        3 and the whole-root CFU plot Figure 2. The graph records the reported qualitative
+        lateral-root contrast, not a lateral-root CFU value, effect size, significance
+        test or proof of complete bacterial absence. No complementation rescue is
+        reported. The authors acknowledge that growth deficiencies could contribute
+        to mutant colonization phenotypes.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph lateral_root_dietel2013_colonization_comparison.
+    A bounded qualitative strain-intervention response in gnotobiotic Arabidopsis.
+    The comparison does not establish that swarming or biofilm formation mediates
+    the lateral-root phenotype, exclude growth or other pleiotropic effects, or generalize
+    the response to the PREGO-associated taxa. Quantitative whole-root counts and
+    their replicate statistics are not reassigned to the lateral-root images. Preserve
+    the cited intervention, measured endpoint and inference limits; this example does
+    not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true

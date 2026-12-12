@@ -13,6 +13,77 @@ source_attestations:
   source_id: gold.ecosystem:5903
   source_label: Bulk soil
   source_path: Environmental > Terrestrial > Soil > Tundra > Bulk soil
+causal_graphs:
+- graph_id: tundra_bulk_diakova2016_bare_peat_temperature
+  title: Higher incubation temperature increases carbon dioxide production from bare
+    tundra peat soil
+  description: Diakova et al. compared aerobic incubations of homogenized bulk soil
+    from bare peat circles in the East-European subarctic tundra at 4, 12 and 20 degrees
+    C. The selected graph represents the higher cumulative carbon dioxide production
+    at 20 versus 4 degrees C. It is restricted to the prepared organic soil from unvegetated
+    peat circles and does not describe a field warming treatment or a universal response
+    of all tundra soils.
+  nodes:
+  - node_id: tundra_bulk_diakova2016_material
+    label: tundra bulk soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.660a97fe3c
+    description: The selected old-peat material came from bare peat circles at Seida
+      near Vorkuta, Russia, in the southern subarctic tundra. Samples covered 2-15
+      cm depth. The study describes this as organic peat soil and as homogenized bulk
+      soil; visible living roots were removed if present and material was stored at
+      4 degrees C for four months to deplete labile root-derived substrates. The bare
+      setting and prepared root-separated material support this bounded bulk-soil
+      assignment. Residual historical root carbon is not asserted absent.
+  - node_id: tundra_bulk_diakova2016_temperature
+    label: Aerobic incubation at 20 versus 4 degrees C
+    node_type: EXPERIMENTAL_FACTOR
+    description: Fifty-gram soil portions were incubated for 23 weeks in gastight
+      one-liter vessels at 80% water-holding capacity. The study used four incubation
+      replicates per treatment and soil-free controls at each temperature. Aerobic
+      vessels were flushed with ambient air after gas sampling. A 12-degree treatment
+      was also measured; anaerobic treatments used a different water content and are
+      outside this contrast. The paper reports three field collections per habitat
+      but does not fully resolve their allocation to the four incubation replicates.
+  - node_id: tundra_bulk_diakova2016_co2_production
+    label: Carbon dioxide production during organic-soil mineralization
+    node_type: BIOLOGICAL_PROCESS
+    description: Headspace gas chromatography measured carbon dioxide at the beginning
+      and end of each sampling period, weekly during the first month and then biweekly,
+      for 13 sampling occasions. Production was integrated across the 23-week incubation.
+      In the selected aerobic treatment, the reported carbon-loss metric comprises
+      carbon dioxide production, rather than the carbon dioxide plus methane sum used
+      for anaerobic treatments. It is not a whole-ecosystem carbon balance.
+  edges:
+  - edge_id: tundra_bulk_diakova2016_has_temperature_comparison
+    subject: tundra_bulk_diakova2016_material
+    predicate: has_experimental_comparison
+    object: tundra_bulk_diakova2016_temperature
+    evidence:
+    - reference: DOI:10.1093/femsec/fiw140
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Methods, Study site and soil sampling and Experimental setup,
+        identify bare peat-circle organic soil, root separation, four-month cold storage,
+        homogenized bulk material and controlled aerobic incubations. Only the old
+        bare-peat soil is selected; neither the vegetated recent peat nor the mineral-tundra
+        material is used to infer root-free field sampling.
+  - edge_id: tundra_bulk_diakova2016_warming_increases_co2_production
+    subject: tundra_bulk_diakova2016_temperature
+    predicate: increases
+    object: tundra_bulk_diakova2016_co2_production
+    evidence:
+    - reference: DOI:10.1093/femsec/fiw140
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Results, Aerobic incubations, Soil carbon loss, state that carbon
+        loss increased with temperature. Visually inspected Figure 2 shows higher
+        cumulative aerobic production at 20 than at 4 degrees C in the old-peat panel,
+        with four incubation replicates and standard-deviation bars. The graph records
+        direction without digitizing a magnitude or asserting an unreported pairwise
+        P value. Regressions linking microbial biomass or enzyme pools to carbon loss
+        do not identify a necessary causal mediator and are not converted to additional
+        edges.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -46,3 +117,16 @@ curation_history:
     Terrestrial > Soil > Tundra > Bulk soil' is broader or context-dependent outside
     its GOLD path and is not an exact synonym of 'tundra bulk soil'; suppress automatic
     exact-synonym retention while preserving verbatim source provenance.
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph tundra_bulk_diakova2016_bare_peat_temperature.
+    Diakova et al. compared aerobic incubations of homogenized bulk soil from bare
+    peat circles in the East-European subarctic tundra at 4, 12 and 20 degrees C.
+    The selected graph represents the higher cumulative carbon dioxide production
+    at 20 versus 4 degrees C. It is restricted to the prepared organic soil from unvegetated
+    peat circles and does not describe a field warming treatment or a universal response
+    of all tundra soils. Preserve the cited intervention, measured endpoint and inference
+    limits; this example does not establish comprehensive mechanism coverage for the
+    habitat.
+  llm_assisted: true

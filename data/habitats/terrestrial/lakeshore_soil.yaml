@@ -17,6 +17,71 @@ source_attestations:
   source_label: Lakeshore
   source_path: Environmental > Terrestrial > Soil > Lakeshore
   notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: lakeshore_soil_qi2025_nitrogen_n2o
+  title: Ammonium-nitrate addition raises peak-season N2O flux in Daihai lakeshore
+    soil
+  description: A randomized field experiment in restored lakeshore grassland compared
+    ammonium-nitrate addition with a matched water control. Qi et al. report higher
+    N2O flux during the July-August 2021 peak growing season in the nitrogen-only
+    treatment. This graph retains that stage-specific contrast; it does not establish
+    a treatment effect across all seasons or identify the microbial pathway producing
+    the gas.
+  nodes:
+  - node_id: lakeshore_soil_qi2025_material
+    label: lakeshore soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.64aa5bc441
+    description: Soil of the Daihai Lake shore in Inner Mongolia, in former cropland
+      undergoing natural grassland restoration since 2010. This is one experimental
+      lakeshore setting within the broader owner; the record is not restricted to
+      this lake or vegetation.
+  - node_id: lakeshore_soil_qi2025_n_addition
+    label: Ammonium-nitrate addition at 100 kg N per hectare per year versus matched
+      water control
+    node_type: EXPERIMENTAL_FACTOR
+    description: The nitrogen-only N1P0 treatment and N0P0 control each comprised
+      four 3-by-3-m plots in the reported randomized block design. Treatments began
+      in 2019; ammonium nitrate was dissolved in 5 L water per plot and sprayed monthly
+      during April-July, with the same water volume on control plots. The stated annual
+      nitrogen rate is 100 kg per hectare. This graph selects measurements in 2021
+      and does not treat that annual rate as a monthly dose.
+  - node_id: lakeshore_soil_qi2025_peak_n2o
+    label: Peak-growing-season net soil N2O flux in July-August 2021
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Field net N2O flux calculated from static-chamber gas concentrations
+      at 0, 10, 20 and 30 minutes, measured by gas chromatography. Sampling was approximately
+      fortnightly. This endpoint is neither an annual cumulative emission nor a direct
+      nitrification or denitrification rate.
+  edges:
+  - edge_id: lakeshore_soil_qi2025_has_comparison
+    subject: lakeshore_soil_qi2025_material
+    predicate: has_experimental_comparison
+    object: lakeshore_soil_qi2025_n_addition
+    evidence:
+    - reference: DOI:10.3390/su17135987
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Original Methods 2.1-2.3, pages 3-4, identify the Daihai lakeshore soil,
+        land-use history, four replicated plots per treatment, matched water applications
+        and field chamber measurement. This edge locates the intervention; it does
+        not assert that habitat identity causes nitrogen addition.
+  - edge_id: lakeshore_soil_qi2025_raises_peak_n2o
+    subject: lakeshore_soil_qi2025_n_addition
+    predicate: increases
+    object: lakeshore_soil_qi2025_peak_n2o
+    evidence:
+    - reference: DOI:10.3390/su17135987
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Original Results 3.1 and Figure 1, page 6, report higher peak-season
+        flux in N1P0 than N0P0; the figure labels these treatments a and b under the
+        reported LSD p<0.05 criterion, with n=4 plots. The nitrogen-only mean is positive
+        and the control mean negative in this stage. Early- and late-season contrasts
+        are not significant. Table 1 gives nonsignificant overall treatment and treatment-by-stage
+        tests (p=0.336 and 0.343), so no overall seasonal effect or statistically
+        established change in treatment effect between stages is inferred. No pathway-specific
+        manipulation or process-rate assay identifies the source of N2O.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -48,3 +113,15 @@ curation_history:
     Terrestrial > Soil > Lakeshore' is broader or context-dependent outside its GOLD
     path and is not an exact synonym of 'lakeshore soil'; suppress automatic exact-synonym
     retention while preserving verbatim source provenance.
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph lakeshore_soil_qi2025_nitrogen_n2o. A randomized
+    field experiment in restored lakeshore grassland compared ammonium-nitrate addition
+    with a matched water control. Qi et al. report higher N2O flux during the July-August
+    2021 peak growing season in the nitrogen-only treatment. This graph retains that
+    stage-specific contrast; it does not establish a treatment effect across all seasons
+    or identify the microbial pathway producing the gas. Preserve the cited intervention,
+    measured endpoint and inference limits; this example does not establish comprehensive
+    mechanism coverage for the habitat.
+  llm_assisted: true

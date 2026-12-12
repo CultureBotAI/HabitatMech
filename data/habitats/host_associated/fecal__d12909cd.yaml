@@ -1,16 +1,11 @@
 identifier: habitatmech:GOLD.d43c16754a
 label: myriapod feces
-definition: A feces excreted from the hindgut of a myriapod, such as a millipede or
-  centipede, composed of compacted soil and leaf-litter detritus enriched in hindgut
-  microorganisms.
+definition: Feces excreted by a myriapod.
 definition_source: HabitatMech
 habitat_category: HOST_ASSOCIATED
 grounding_status: UNGROUNDED
 mapping_status: REVIEWED
 synonyms:
-- synonym_text: millipede fecal pellet
-  synonym_type: EXACT_SYNONYM
-  source: HabitatMech curation
 - synonym_text: myriapod fecal material
   synonym_type: EXACT_SYNONYM
   source: HabitatMech curation
@@ -24,29 +19,58 @@ source_attestations:
     > Fecal'
   assertion_count: 2
   assertion_unit: ORGANISM
+causal_graphs:
+- graph_id: myriapod_feces_sustr_pellet_methane
+  title: Methane production by experimentally incubated millipede fecal pellets
+  description: A measured process and product in the millipede subset of myriapod
+    feces. Fresh pellets were moistened and incubated under argon at 20 degrees C.
+    The study does not isolate an oxygen-treatment effect or establish a specific
+    microbial mediator, and it does not test centipede feces.
+  nodes:
+  - node_id: myriapod_feces_sustr_habitat
+    label: myriapod feces
+    node_type: HABITAT
+  - node_id: myriapod_feces_sustr_production
+    label: Methane production in incubated millipede fecal pellets
+    node_type: BIOLOGICAL_PROCESS
+    description: Fresh fecal pellets in 5 ml vessels with 100 microlitres of water,
+      an argon headspace and seven days at 20 degrees C; gas sampled after 24, 96
+      and 168 hours. These are assay conditions, not a demonstrated oxygen contrast
+      or a field emission estimate.
+  - node_id: myriapod_feces_sustr_methane
+    label: methane
+    node_type: CHEMICAL
+    description: Measured by calibrated gas chromatography.
+  edges:
+  - edge_id: myriapod_feces_sustr_context
+    subject: myriapod_feces_sustr_habitat
+    predicate: has_experimentally_observed_process_in_millipede_subset
+    object: myriapod_feces_sustr_production
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0102659
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Methods, page 3, describes the fecal-pellet assay separately
+        from whole-animal measurements. The represented material is millipede feces,
+        a subset of the host-defined habitat.
+  - edge_id: myriapod_feces_sustr_product
+    subject: myriapod_feces_sustr_production
+    predicate: produces
+    object: myriapod_feces_sustr_methane
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0102659
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Results, page 6, reports methane production from the tested
+        fecal pellets; visually inspected Figure 5, page 8, shows positive production-rate
+        curves during incubation. This process-product edge does not identify a necessary
+        gene or microbial taxon from marker detection, or claim an experimental effect
+        of oxygen removal.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: UNGROUNDED.'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
-  action: CONFIRM_UNGROUNDED
-  changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
-    GOLD ''Host-associated > Arthropoda: Myriapoda > Digestive system > Hindgut >
-    Fecal'' denotes myriapod fecal pellets rather than the hindgut organ. Define under
-    UBERON:0001988 (feces) with parent_mode REPLACE and exclude bare ''Fecal'' (PMID
-    21317325; DOI:10.1128/AEM.02419-10). Path: Host-associated > Arthropoda: Myriapoda
-    > Digestive system > Hindgut > Fecal (source concept habitatmech:GOLD.d43c16754a)'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
-  action: DEFINED
-  changes: 'Defined as ''myriapod feces'' under UBERON:0001988 ''feces''. ITEM curation:
-    GOLD ''Host-associated > Arthropoda: Myriapoda > Digestive system > Hindgut >
-    Fecal'' denotes myriapod fecal pellets rather than the hindgut organ. Define under
-    UBERON:0001988 (feces) with parent_mode REPLACE and exclude bare ''Fecal'' (PMID
-    21317325; DOI:10.1128/AEM.02419-10). Path: Host-associated > Arthropoda: Myriapoda
-    > Digestive system > Hindgut > Fecal'
 - timestamp: '2026-10-17T00:00:00Z'
   curator: antigravity
   action: SOURCE_SYNONYM_EXCLUDED
@@ -57,3 +81,48 @@ curation_history:
     ambiguous, or names a host/disease/process rather than the defined habitat ''myriapod
     feces''; suppress automatic exact-synonym retention while preserving verbatim
     source provenance.'
+- timestamp: '2026-12-11T00:00:00Z'
+  curator: codex-gpt-6
+  action: CONFIRM_UNGROUNDED
+  changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. Issue #2473.
+    ITEM curation: the GOLD source denotes feces excreted by a myriapod, not the hindgut
+    organ or only the millipede subset. Retain UBERON:0001988 (feces), REPLACE parent
+    policy, bare-label exclusion, minted identity and two ORGANISM assertions. MilliBase
+    (https://www.millibase.org/) and NCBI Taxonomy (https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=61985)
+    distinguish Diplopoda from the broader Myriapoda. Remove the narrower millipede
+    fecal pellet exact synonym and the unsupported universal soil/litter composition
+    and microbial-enrichment clauses. Replace the previous unrelated broiler-processing
+    and spore-protein citations. Sustr et al. DOI:10.1371/journal.pone.0102659, original
+    Methods p.3, Results p.6 and Figure5 p.8, directly measures methane production
+    in moist millipede fecal pellets incubated under argon at 20 degrees C. This bounded
+    example is not an oxygen-treatment contrast, a tested gene/taxon mediator or a
+    general centipede response. Path: Host-associated > Arthropoda: Myriapoda > Digestive
+    system > Hindgut > Fecal (source concept habitatmech:GOLD.d43c16754a)'
+- timestamp: '2026-12-11T00:00:00Z'
+  curator: codex-gpt-6
+  action: DEFINED
+  changes: 'Defined as ''myriapod feces'' under UBERON:0001988 ''feces''. Issue #2473.
+    ITEM curation: the GOLD source denotes feces excreted by a myriapod, not the hindgut
+    organ or only the millipede subset. Retain UBERON:0001988 (feces), REPLACE parent
+    policy, bare-label exclusion, minted identity and two ORGANISM assertions. MilliBase
+    (https://www.millibase.org/) and NCBI Taxonomy (https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=61985)
+    distinguish Diplopoda from the broader Myriapoda. Remove the narrower millipede
+    fecal pellet exact synonym and the unsupported universal soil/litter composition
+    and microbial-enrichment clauses. Replace the previous unrelated broiler-processing
+    and spore-protein citations. Sustr et al. DOI:10.1371/journal.pone.0102659, original
+    Methods p.3, Results p.6 and Figure5 p.8, directly measures methane production
+    in moist millipede fecal pellets incubated under argon at 20 degrees C. This bounded
+    example is not an oxygen-treatment contrast, a tested gene/taxon mediator or a
+    general centipede response. Path: Host-associated > Arthropoda: Myriapoda > Digestive
+    system > Hindgut > Fecal'
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph myriapod_feces_sustr_pellet_methane. A measured
+    process and product in the millipede subset of myriapod feces. Fresh pellets were
+    moistened and incubated under argon at 20 degrees C. The study does not isolate
+    an oxygen-treatment effect or establish a specific microbial mediator, and it
+    does not test centipede feces. Preserve the cited intervention, measured endpoint
+    and inference limits; this example does not establish comprehensive mechanism
+    coverage for the habitat.
+  llm_assisted: true

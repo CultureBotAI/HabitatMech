@@ -1,0 +1,91 @@
+identifier: ENVO:2000007
+causal_graphs:
+- graph_id: biochar_dai2017_recovered_char_composition
+  title: Bacterial composition on two char products incubated in Psammaquent soil
+  description: Dai et al. 2017 compared swine-manure char produced at 700 or 300 C. Two-to-three-millimetre
+    particles were applied at 3% by soil mass and incubated for 240 days at 25 C and 70% water-holding
+    capacity under aerobic conditions, with three replicates per treatment. Recovered, water-rinsed
+    particles retained some adherent soil. Sequenced communities therefore describe this operational
+    char-associated fraction. Triplicate PCR reactions were pooled and do not increase biological
+    replication. Pyrolysis altered several properties together, and particle recovery differed
+    between treatments (44% versus 31% in this soil). The graph retains only two directly measured
+    relative-abundance responses. Neither inferred carbon use, electron shuttling, a pore-mediated
+    mechanism nor taxon-specific activity is established by these data.
+  nodes:
+  - node_id: biochar_dai2017_habitat
+    label: biochar
+    node_type: HABITAT
+    grounding: ENVO:2000007
+    description: Swine-manure-derived char used as a soil amendment in the selected laboratory
+      incubation; the recovered char material is distinct from the surrounding soil.
+  - node_id: biochar_dai2017_regime
+    label: 700 C rather than 300 C pyrolysis for the tested char
+    node_type: EXPERIMENTAL_FACTOR
+    description: The two char products were separately incubated in the same Psammaquent soil.
+      The contrast changes a suite of material properties; it does not isolate pH, pore structure
+      or carbon chemistry.
+  - node_id: biochar_dai2017_actino
+    label: Actinobacteria relative abundance on recovered char
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The source-defined phylum fraction of 16S rRNA gene reads, using Greengenes
+      13.5 assignments; 40.0% for PyPs700 versus 71.8% for PyPs300. This is not absolute cell
+      abundance.
+  - node_id: biochar_dai2017_chloroflexi
+    label: Chloroflexi relative abundance on recovered char
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The source-defined phylum fraction of 16S rRNA gene reads, using Greengenes
+      13.5 assignments. The endpoint represents community composition, not measured halorespiration
+      or aromatic-carbon use.
+  edges:
+  - edge_id: biochar_dai2017_context
+    subject: biochar_dai2017_habitat
+    predicate: has_material_preparation_comparison
+    object: biochar_dai2017_regime
+    evidence:
+    - reference: PMID:28405627
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: DOI:10.1128/mSphere.00085-17. Original preparation, incubation and extraction Methods
+        identify the char particles applied to soil and recovered after 240 days. This experimental
+        example does not identify either frozen GOLD study.
+  - edge_id: biochar_dai2017_actino_response
+    subject: biochar_dai2017_regime
+    predicate: decreases
+    object: biochar_dai2017_actino
+    evidence:
+    - reference: PMID:28405627
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: DOI:10.1128/mSphere.00085-17. Original Bacterial composition Results and Figure
+        2a show PyPs700 below PyPs300, with distinct b and a significance groups (P < 0.05).
+        The comparison is restricted to recovered char from the Psammaquent treatment; each
+        treatment had three incubation replicates.
+  - edge_id: biochar_dai2017_chloroflexi_response
+    subject: biochar_dai2017_regime
+    predicate: increases
+    object: biochar_dai2017_chloroflexi
+    evidence:
+    - reference: PMID:28405627
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: DOI:10.1128/mSphere.00085-17. Original Bacterial composition Results and Figure
+        2c show PyPs700 above PyPs300, with distinct a and b significance groups (P < 0.05).
+        The Argiustoll comparison shares a significance letter and is not included. These are
+        compositional treatment outcomes, not independent absolute growth responses.
+curation_history:
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph biochar_dai2017_recovered_char_composition. Dai et
+    al. 2017 compared swine-manure char produced at 700 or 300 C. Two-to-three-millimetre particles
+    were applied at 3% by soil mass and incubated for 240 days at 25 C and 70% water-holding
+    capacity under aerobic conditions, with three replicates per treatment. Recovered, water-rinsed
+    particles retained some adherent soil. Sequenced communities therefore describe this operational
+    char-associated fraction. Triplicate PCR reactions were pooled and do not increase biological
+    replication. Pyrolysis altered several properties together, and particle recovery differed
+    between treatments (44% versus 31% in this soil). The graph retains only two directly measured
+    relative-abundance responses. Neither inferred carbon use, electron shuttling, a pore-mediated
+    mechanism nor taxon-specific activity is established by these data. Preserve the cited intervention,
+    measured endpoint and inference limits; this example does not establish comprehensive mechanism
+    coverage for the habitat.
+  llm_assisted: true

@@ -14,6 +14,127 @@ source_attestations:
   source_path: Environmental > Terrestrial > Soil > Unclassified > Creek
   assertion_count: 1
   assertion_unit: ORGANISM
+causal_graphs:
+- graph_id: creek_bank_soil_sitte2010_acetate_responses
+  title: Acetate amendment changes sulfate and soluble metal concentrations in contaminated
+    creek bank soil
+  description: Sitte et al. compared acetate-amended and unamended anoxic microcosms
+    of the reduced Br2 horizon from the bank of Gessen Creek. This graph selects the
+    stable-isotope-probing experiment. The treatment lowered sulfate, nickel and cobalt
+    concentrations and increased soluble uranium relative to the control. These are
+    treatment responses in prepared soil suspensions from one contaminated site. They
+    do not identify a unique microbial mediator or establish universal metal immobilization
+    in creek banks.
+  nodes:
+  - node_id: creek_bank_soil_sitte2010_soil
+    label: creek bank soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.59cb2c0cce
+    description: Groundwater-influenced reduced Br2 soil from the bank of Gessen Creek
+      near Ronneburg, Germany, contaminated by former uranium mining. The paper describes
+      the Br2 horizon at 102-110 cm depth within a luvic gleysol. This material is
+      bank soil, distinct from channel sediment or stream water.
+  - node_id: creek_bank_soil_sitte2010_acetate
+    label: Addition of 10 mM carbon-13-labelled acetate to anoxic Br2 soil microcosms
+    node_type: EXPERIMENTAL_FACTOR
+    description: Three replicate microcosms received carbon-13-labelled acetate, compared
+      with three without added carbon. Each contained 20 g fresh soil and mineral
+      solution at a 1 to 5 soil-mass to liquid-volume ratio, including 10 mM MgSO4,
+      in an argon-sealed 150 mL bottle. Initial pH was adjusted to 6.1; bottles were
+      incubated at 16 degrees C in darkness. The graph selects the Br2 SIP experiment
+      ending at day 34, not the separate Br1 experiments or the unlabelled Br2 experiment.
+      No inhibitor or sterile treatment isolates microbial mediation of these endpoints.
+  - node_id: creek_bank_soil_sitte2010_sulfate
+    label: Sulfate concentration at the end of the Br2 SIP incubation
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Sulfate measured in filtered supernatant by ion chromatography. The
+      late-incubation concentration reflects net solution chemistry, including consumption
+      and possible desorption. It is not the short radiotracer sulfate-reduction-rate
+      assay performed separately on field soil.
+  - node_id: creek_bank_soil_sitte2010_nickel
+    label: Soluble nickel concentration at the end of the Br2 SIP incubation
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Nickel in centrifuged and 0.2 micrometre-filtered soil suspension.
+      A lower concentration does not by itself distinguish sulfide precipitation,
+      surface adsorption or cellular binding.
+  - node_id: creek_bank_soil_sitte2010_cobalt
+    label: Soluble cobalt concentration at the end of the Br2 SIP incubation
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Cobalt in the filtered soil suspension at the incubation endpoint.
+      This is a solution concentration rather than a direct identification of a newly
+      formed cobalt-bearing mineral.
+  - node_id: creek_bank_soil_sitte2010_uranium
+    label: Soluble uranium concentration at the end of the Br2 SIP incubation
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Uranium in the filtered soil suspension. The selected response is
+      increased soluble concentration; the experiment does not establish uranium immobilization
+      or identify the chemical form responsible for its release.
+  edges:
+  - edge_id: creek_bank_soil_sitte2010_has_comparison
+    subject: creek_bank_soil_sitte2010_soil
+    predicate: has_experimental_comparison
+    object: creek_bank_soil_sitte2010_acetate
+    evidence:
+    - reference: DOI:10.1128/AEM.00051-10
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Methods, page 3144, identify the Gessen Creek bank horizons
+        and the Br2 stable-isotope-probing treatment with three bottles per arm. Figure
+        5 identifies the acetate time course. This edge locates the controlled comparison;
+        habitat identity does not cause amendment.
+  - edge_id: creek_bank_soil_sitte2010_lowers_sulfate
+    subject: creek_bank_soil_sitte2010_acetate
+    predicate: decreases
+    object: creek_bank_soil_sitte2010_sulfate
+    evidence:
+    - reference: DOI:10.1128/AEM.00051-10
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Visually inspected Figure 5A, page 3149, shows the acetate arm below
+        the unamended control at the late-incubation endpoint, with means and standard
+        deviations for three replicates. Results on page 3147 describe sulfate depletion
+        after a lag. No exact pairwise P value is supplied. The graph retains the
+        measured concentration contrast and does not equate it with the separate field-soil
+        radiotracer assay.
+  - edge_id: creek_bank_soil_sitte2010_lowers_nickel
+    subject: creek_bank_soil_sitte2010_acetate
+    predicate: decreases
+    object: creek_bank_soil_sitte2010_nickel
+    evidence:
+    - reference: DOI:10.1128/AEM.00051-10
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Table 3, page 3150, Br2 SIP endpoint reports mean soluble nickel
+        of 69 nM with acetate and 839 nM in the control, with three replicates per
+        arm. Initial reported means were equal. The direction is a descriptive treatment
+        contrast; no exact pairwise significance test or experimentally isolated sulfide-precipitation
+        mediator is reported.
+  - edge_id: creek_bank_soil_sitte2010_lowers_cobalt
+    subject: creek_bank_soil_sitte2010_acetate
+    predicate: decreases
+    object: creek_bank_soil_sitte2010_cobalt
+    evidence:
+    - reference: DOI:10.1128/AEM.00051-10
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Table 3, page 3150, Br2 SIP endpoint reports mean soluble cobalt
+        of 9 nM with acetate and 74 nM in the control, with three replicates per arm.
+        Initial reported means were equal. The Discussion explicitly allows passive
+        binding as well as proposed metal-sulfide formation; the graph does not select
+        either as a demonstrated mediator.
+  - edge_id: creek_bank_soil_sitte2010_raises_uranium
+    subject: creek_bank_soil_sitte2010_acetate
+    predicate: increases
+    object: creek_bank_soil_sitte2010_uranium
+    evidence:
+    - reference: DOI:10.1128/AEM.00051-10
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Table 3, page 3150, Br2 SIP endpoint reports mean soluble uranium
+        of 1407 nM with acetate and 8 nM in the control, from equal starting means
+        of 6 nM. Three replicate bottles supplied each mean. Results and Discussion
+        retain this uranium release despite reduced nickel and cobalt concentrations.
+        The graph makes no exact pairwise significance or uranium-speciation claim.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -47,3 +168,16 @@ curation_history:
     > Soil > Unclassified > Creek' is broader or context-dependent outside its GOLD
     path and is not an exact synonym of 'creek bank soil'; suppress automatic exact-synonym
     retention while preserving verbatim source provenance.
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph creek_bank_soil_sitte2010_acetate_responses.
+    Sitte et al. compared acetate-amended and unamended anoxic microcosms of the reduced
+    Br2 horizon from the bank of Gessen Creek. This graph selects the stable-isotope-probing
+    experiment. The treatment lowered sulfate, nickel and cobalt concentrations and
+    increased soluble uranium relative to the control. These are treatment responses
+    in prepared soil suspensions from one contaminated site. They do not identify
+    a unique microbial mediator or establish universal metal immobilization in creek
+    banks. Preserve the cited intervention, measured endpoint and inference limits;
+    this example does not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true

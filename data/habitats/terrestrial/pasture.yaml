@@ -55,6 +55,106 @@ characteristic_taxa:
   score: 3.0
   rank: 2
   candidate_pool: 2
+causal_graphs:
+- graph_id: pasture_ryals2013_field_compost_responses
+  title: Compost addition increases growing-season soil CO2 efflux and aboveground
+    production in grazed annual grassland
+  description: One field study by Ryals and Silver (2013) at two California cattle-grazed
+    annual grasslands, represented as a bounded example of this maintained habitat.
+    Each site had three randomized complete blocks comparing a single compost application
+    with untreated controls over three growing seasons. Soil CO2 efflux and aboveground
+    plant production are parallel measured responses. Their coexistence does not establish
+    mediation, microbial-only respiration, native-soil carbon priming or net carbon
+    sequestration. The pasture, grassland-area and agricultural-ecosystem graphs reuse
+    this same study and do not constitute three independent experiments.
+  nodes:
+  - node_id: pasture_ryals2013_habitat
+    label: pasture
+    node_type: HABITAT
+    grounding: ENVO:00000266
+    description: The native ecosystem or vegetated-area identity is retained. The
+      experimental example is cattle-grazed annual grassland in Browns Valley and
+      Nicasio, California. Livestock forage management supports its pasture and agricultural-ecosystem
+      context; grasses support its grassland-area context. This example neither changes
+      the record into soil material nor establishes a response shared by every subtype
+      or original PREGO sample.
+  - node_id: pasture_ryals2013_compost_application
+    label: Single surface application of compost to grazed annual grassland
+    node_type: EXPERIMENTAL_FACTOR
+    description: In December 2008, commercially composted green waste was applied
+      as an approximately 1.3 cm surface layer, equivalent to 7.0 kg dry matter per
+      square metre. The trial ran from October 2008 to August 2011. Each of two sites
+      had three randomized complete blocks, with 25 by 60 m plots and at least 5 m
+      buffers. Rotational cattle grazing continued across each block, with a target
+      residual dry matter near 130 g per square metre. Soil-flux collars and vegetation
+      quadrats are within-plot subsamples, not additional independent field plots.
+  - node_id: pasture_ryals2013_soil_co2
+    label: Higher growing-season total soil CO2 efflux
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Daytime opaque-chamber measurements recorded total soil CO2 efflux,
+      combining root and microbial sources. Five collars were measured per plot. Sampling
+      was weekly during growing seasons and every other week during summers in the
+      first two water years, then monthly in the third. The selected endpoint is the
+      growing-season treatment response. Cumulative annual totals were estimated by
+      interpolation and did not differ significantly in every year; they are not substituted
+      for this endpoint.
+  - node_id: pasture_ryals2013_aboveground_production
+    label: Greater aboveground net primary production
+    node_type: BIOLOGICAL_PROCESS
+    description: Aboveground plant production was estimated from peak standing biomass
+      plus biomass removed by cattle. Nine 200 square centimetre harvest areas per
+      plot were dried, weighed and analyzed for carbon, with additional measurements
+      around grazing. Coastal management required sampling before grazing at peak
+      growth and could slightly underestimate production. The measured aboveground
+      response is distinct from belowground production, microbial biomass and long-term
+      carbon storage.
+  edges:
+  - edge_id: pasture_ryals2013_context
+    subject: pasture_ryals2013_habitat
+    predicate: has_experimental_model
+    object: pasture_ryals2013_compost_application
+    evidence:
+    - reference: PMID:23495635
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Original Study sites and Experimental design Methods identify two long-standing
+        cattle-grazed annual grasslands and the randomized-block compost treatment.
+        The pasture, grassland-area and agricultural-ecosystem assignments are explicit,
+        bounded habitat interpretations of this managed field context. The study does
+        not identify the original PREGO samples or make a comparison among these three
+        database habitat labels.
+  - edge_id: pasture_ryals2013_co2_response
+    subject: pasture_ryals2013_compost_application
+    predicate: increases
+    object: pasture_ryals2013_soil_co2
+    evidence:
+    - reference: PMID:23495635
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: 'Original Soil greenhouse gas emissions Methods, Results on printed page
+        50 and visually inspected Figure 1g-h support higher growing-season total
+        soil respiration after compost addition at both sites; the stated growing-season
+        test is P < 0.0001. This includes root and microbial respiration without direct
+        source partition. Figure 2 and its Results distinguish cumulative annual values:
+        the second water year had no significant treatment difference, and the three-year
+        cumulative contrasts were P=0.06 and P=0.10. No uniform annual-significance
+        claim or microbial-only fraction is inferred.'
+  - edge_id: pasture_ryals2013_production_response
+    subject: pasture_ryals2013_compost_application
+    predicate: increases
+    object: pasture_ryals2013_aboveground_production
+    evidence:
+    - reference: PMID:23495635
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Original Aboveground and belowground net primary productivity Methods,
+        Results on printed page 51 and visually inspected Figure 4a support increased
+        aboveground production at both sites in each of three water years (reported
+        P < 0.05). Harvested biomass, its carbon concentration and estimated grazing
+        removal underpin this endpoint. Figure 4b concerns a separate belowground
+        endpoint and is not generalized from the aboveground result. No arrow links
+        plant production to the CO2 response, and no net ecosystem carbon-storage
+        claim is assigned.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -67,3 +167,18 @@ curation_history:
     ENVO:00000266 ''pasture'': preserve TERRESTRIAL category explicitly after un-merging
     conflated GOLD Soil > Pasture path onto ENVO:00005773 ''pasture soil''. (source
     concept habitatmech:PREGO.5f2e814820)'
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph pasture_ryals2013_field_compost_responses.
+    One field study by Ryals and Silver (2013) at two California cattle-grazed annual
+    grasslands, represented as a bounded example of this maintained habitat. Each
+    site had three randomized complete blocks comparing a single compost application
+    with untreated controls over three growing seasons. Soil CO2 efflux and aboveground
+    plant production are parallel measured responses. Their coexistence does not establish
+    mediation, microbial-only respiration, native-soil carbon priming or net carbon
+    sequestration. The pasture, grassland-area and agricultural-ecosystem graphs reuse
+    this same study and do not constitute three independent experiments. Preserve
+    the cited intervention, measured endpoint and inference limits; this example does
+    not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true

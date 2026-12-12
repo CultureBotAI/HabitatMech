@@ -82,6 +82,102 @@ characteristic_taxa:
   score: 3.0
   rank: 3
   candidate_pool: 3
+causal_graphs:
+- graph_id: nature_reserve_wang2019_field_soil_responses
+  title: Nitrogen-addition responses in meadow soil within a nature reserve
+  description: Honghe National Nature Reserve contains the experimental meadow-soil
+    plots. This graph preserves the designated area as the setting and records measured
+    soil responses within it. Reserve designation or management policy was not manipulated.
+    The same experiment also supports the distinct reserve-meadow-soil example; these
+    graphs are not independent replication. Wang et al. manipulated nitrogen supply
+    in rarely flooded plots along the wetland edge in Honghe National Nature Reserve.
+    The source identifies meadow soil at this site. This graph selects the 4 g N per
+    square metre per year treatment during 2009-2011 and its water-only control. It
+    represents one protected meadow-soil setting, not every nature reserve or meadow.
+    The measured soil CO2 efflux includes unresolved root and heterotrophic contributions,
+    and the dehydrogenase endpoint is an operational laboratory assay on field-treated
+    soil. The responses are parallel outcomes; neither assay activity nor a microbial
+    taxon is established as the mediator of CO2 efflux. The higher nitrogen dose showed
+    different temporal responses and is not generalized from the selected low-dose
+    contrast.
+  nodes:
+  - node_id: nature_reserve_wang2019_soil
+    label: area designated as a nature reserve
+    node_type: HABITAT
+    grounding: ENVO:00000363
+    description: Honghe National Nature Reserve is the explicitly named protected-area
+      setting of the randomized field experiment. The intervention and endpoints concern
+      meadow soil in its rarely flooded wetland-edge plots, not conservation designation
+      itself or every part of the reserve.
+  - node_id: nature_reserve_wang2019_low_n
+    label: Annual low-dose ammonium nitrate addition
+    node_type: EXPERIMENTAL_FACTOR
+    description: Annual May applications of ammonium nitrate solution supplying 4
+      g N per square metre per year in 2009, 2010 and 2011, compared with the same
+      water volume without added nitrogen. Nine 20 by 20 metre plots were randomly
+      assigned among control, low and high nitrogen treatments, with three plots per
+      arm and more than 10 metres between plots. Five collars within a plot are subsamples,
+      not five independent treatment replicates.
+  - node_id: nature_reserve_wang2019_co2
+    label: Growing-season mean soil CO2 efflux
+    node_type: BIOLOGICAL_PROCESS
+    description: Soil respiration measured by an infrared gas analyser and fixed shallow
+      collars during the 2009-2011 growing seasons, between 09:00 and 11:00 local
+      time. Means summarize these observations; they are not directly measured annual
+      carbon losses. Root and microbial respiration were not experimentally partitioned.
+  - node_id: nature_reserve_wang2019_dha
+    label: Soil dehydrogenase assay activity after three annual treatments
+    node_type: MOLECULAR_FUNCTION
+    description: Operational reduction of triphenyltetrazolium chloride to triphenylformazan
+      in field-moist soil sampled at 0-10 cm in September 2011. Sieved soil was incubated
+      with TTC-Tris buffer at 37 degrees C in darkness for 24 hours. This assay does
+      not identify a particular enzyme sequence, taxon, in situ reaction rate or total
+      microbial biomass.
+  edges:
+  - edge_id: nature_reserve_wang2019_has_treatment
+    subject: nature_reserve_wang2019_soil
+    predicate: has_field_soil_experiment
+    object: nature_reserve_wang2019_low_n
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0211456
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Original Methods pages 2-3 identify Honghe National Nature Reserve, meadow
+        soil, rarely flooded wetland-edge plots, random allocation of three plots
+        to each nitrogen level, annual ammonium nitrate application and equal water
+        addition to controls. This is a context edge identifying the experiment, not
+        a claim that habitat identity causes treatment.
+  - edge_id: nature_reserve_wang2019_increases_co2
+    subject: nature_reserve_wang2019_low_n
+    predicate: increases
+    object: nature_reserve_wang2019_co2
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0211456
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Original Results page 4, Table 1 and visually inspected Figure 2 show
+        increased mean soil respiration under Low-N in each of 2009, 2010 and 2011
+        relative to the same-year control. The reported increases are 11.8%, 12.7%
+        and 15.2%, respectively, with P < 0.05. These are measured growing-season
+        means, not annual integrated fluxes. Root, temperature, moisture and enzyme
+        relationships were not independently manipulated as mediators. High-N increased
+        the response in 2009, had no significant decrease in 2010, and decreased it
+        in 2011; no monotonic dose response is asserted.
+  - edge_id: nature_reserve_wang2019_increases_dha
+    subject: nature_reserve_wang2019_low_n
+    predicate: increases
+    object: nature_reserve_wang2019_dha
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0211456
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Original Results page 5 report a 40% increase in DHA after three annual
+        Low-N applications, with P < 0.01. Visually inspected Figure 3B shows Low-N
+        in a different significance group from control. Methods specify one-way ANOVA
+        with Tukey HSD and the TTC reduction assay. The separate High-N contrast was
+        P = 0.06 and does not establish a significant decline. This edge concerns
+        a laboratory endpoint after a randomized field treatment, not a direct measurement
+        of microbial biomass or mediation of field CO2 efflux.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -94,3 +190,32 @@ curation_history:
     ENVO:00000363 ''area designated as a nature reserve'': preserve TERRESTRIAL category
     explicitly after un-merging conflated GOLD Soil > Nature reserve path onto nature
     reserve soil. (source concept habitatmech:PREGO.e642a3c330)'
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph nature_reserve_wang2019_field_soil_responses.
+    Honghe National Nature Reserve contains the experimental meadow-soil plots. This
+    graph preserves the designated area as the setting and records measured soil responses
+    within it. Reserve designation or management policy was not manipulated. The same
+    experiment is prepared for the distinct reserve-meadow-soil owner; these attachments
+    are not independent replication. Wang et al. manipulated nitrogen supply in rarely
+    flooded plots along the wetland edge in Honghe National Nature Reserve. The source
+    identifies meadow soil at this site. This graph selects the 4 g N per square metre
+    per year treatment during 2009-2011 and its water-only control. It represents
+    one protected meadow-soil setting, not every nature reserve or meadow. The measured
+    soil CO2 efflux includes unresolved root and heterotrophic contributions, and
+    the dehydrogenase endpoint is an operational laboratory assay on field-treated
+    soil. The responses are parallel outcomes; neither assay activity nor a microbial
+    taxon is established as the mediator of CO2 efflux. The higher nitrogen dose showed
+    different temporal responses and is not generalized from the selected low-dose
+    contrast. Preserve the cited intervention, measured endpoint and inference limits;
+    this example does not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-11T23:57:26Z'
+  curator: codex-gpt-6
+  action: CORRECT_CAUSAL_GRAPH
+  changes: 'Issue2475: replace stale preparation-status wording in graph nature_reserve_wang2019_field_soil_responses
+    with a stable reference to the shared experimental example. Preserve the non-independence
+    qualification, graph/node/edge identifiers, all scientific claims, evidence and
+    prior events.'
+  llm_assisted: true

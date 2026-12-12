@@ -1,0 +1,139 @@
+identifier: habitatmech:GOLD.41a1abb4c2
+curation_history:
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph loam_agland_zhang2012_dcd_response. A laboratory example
+    from a long-established, fertilized tea plantation in Hangzhou, China. This agricultural-land
+    owner retains its ecosystem identity. The experiment tests extracted soil, not a field application
+    or a comparison among land uses. Loam texture is an explicit curator inference from Table
+    1 particle-size measurements. Four parallel responses concern extractable nitrogen pools,
+    DNA-copy abundance and isotope labeling. This reuses the experiment already represented
+    for loam and orchard soil and privately prepared for agricultural loam soil; those records
+    are not independent experiments. Preserve the cited intervention, measured endpoint and
+    inference limits; this example does not establish comprehensive mechanism coverage for the
+    habitat.
+  llm_assisted: true
+- timestamp: '2026-12-11T23:57:26Z'
+  curator: codex-gpt-6
+  action: CORRECT_CAUSAL_GRAPH
+  changes: 'Issue2475: replace stale preparation-status wording in graph loam_agland_zhang2012_dcd_response
+    with a stable reference to the shared experimental example. Preserve the non-independence
+    qualification, graph/node/edge identifiers, all scientific claims, evidence and prior events.'
+  llm_assisted: true
+causal_graphs:
+- graph_id: loam_agland_zhang2012_dcd_response
+  title: Dicyandiamide responses in soil sampled from loam agricultural land
+  description: A laboratory example from a long-established, fertilized tea plantation in Hangzhou,
+    China. This agricultural-land owner retains its ecosystem identity. The experiment tests
+    extracted soil, not a field application or a comparison among land uses. Loam texture is
+    an explicit curator inference from Table 1 particle-size measurements. Four parallel responses
+    concern extractable nitrogen pools, DNA-copy abundance and isotope labeling. This reuses
+    the experiment represented for loam, orchard soil and agricultural loam soil; these graphs
+    are not independent experiments.
+  nodes:
+  - node_id: loam_agland_loam
+    label: loam agricultural land
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.41a1abb4c2
+    description: An agricultural ecosystem on loam-textured soil. A fertilized, 50-year-old
+      tea plantation supplies the experimental example. Its sampled surface soil has 43.4% sand,
+      41.2% silt and 15.4% clay, supporting a loam assignment by curator inference. No original
+      GOLD organism observation is identified by this study.
+  - node_id: loam_agland_hangzhou_soil_dcd_treatment
+    label: dicyandiamide treatment of Hangzhou soil microcosms
+    node_type: EXPERIMENTAL_FACTOR
+    description: Zhang et al. 2012 studied Hangzhou soil from a 50-year-old tea orchard (the
+      source authors' habitat description), sampled at 0-20 cm as a composite of nine cores
+      and sieved to 2 mm. Water pH was 4.20. DNA-SIP incubations contained 10 g fresh soil in
+      120 ml bottles, 5% 12CO2 or 13CO2, with or without 50 mg dicyandiamide per kg soil. Bottles
+      were incubated at 28 C in darkness, aerated every two days with headspace CO2 restored,
+      and destructively sampled in triplicate at 0, 15 and 30 days. This is a specific acidic
+      tea-orchard-soil example, not all orchard soils.
+  - node_id: loam_agland_hangzhou_nitrate_accumulation
+    label: extractable soil nitrate accumulation
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Nitrate measured in a KCl extract during the DNA-SIP incubation, not field
+      leaching or gross nitrification.
+  - node_id: loam_agland_hangzhou_ammonium_accumulation
+    label: extractable soil ammonium accumulation
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Ammonium measured in a KCl extract; accumulation does not identify the gross
+      organic-nitrogen mineralization rate.
+  - node_id: loam_agland_hangzhou_archaeal_amoa_copy_abundance
+    label: soil thaumarchaeal amoA gene-copy abundance
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: qPCR copy number in extracted soil DNA. This is neither transcript expression
+      nor measured ammonia-monooxygenase protein activity.
+  - node_id: loam_agland_hangzhou_archaeal_amoa_heavy_dna_fraction
+    label: thaumarchaeal amoA signal in 13C-enriched DNA fractions
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Relative qPCR signal along the CsCl DNA-density gradient after 13CO2 labeling,
+      compared with 12CO2 controls. No particular active protein accession is resolved.
+  edges:
+  - edge_id: loam_agland_loam_has_hangzhou_dcd_example
+    subject: loam_agland_loam
+    predicate: has_sampled_soil_experiment
+    object: loam_agland_hangzhou_soil_dcd_treatment
+    evidence:
+    - reference: PMID:22134644
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Soil sampling, Table 1 and DNA-SIP Methods identify a fertilized tea plantation
+        and the sampled soil incubation. Tea cultivation supports the agricultural-land context;
+        measured particle-size fractions support a loam assignment by curator inference. The
+        intervention was performed on extracted soil, not in the field. All response edges are
+        limited to that laboratory experiment. This does not turn the maintained ecosystem into
+        soil material or establish a causal effect of texture or land use.
+  - edge_id: loam_agland_hangzhou_dcd_decreases_nitrate_accumulation
+    subject: loam_agland_hangzhou_soil_dcd_treatment
+    predicate: decreases
+    object: loam_agland_hangzhou_nitrate_accumulation
+    evidence:
+    - reference: PMID:22134644
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Zhang et al. 2012, DNA-SIP Results and Fig. 5A visually inspected: nitrate in
+        untreated HZ soil increased from 31.3 to approximately 45-46 micrograms NO3-N per gram
+        soil by day 30, whereas the matched DCD treatments showed no apparent accumulation.
+        Results are for this incubation; the broader five-soil experiment included only partial
+        inhibition in TY soil.'
+  - edge_id: loam_agland_hangzhou_dcd_increases_ammonium_accumulation
+    subject: loam_agland_hangzhou_soil_dcd_treatment
+    predicate: increases
+    object: loam_agland_hangzhou_ammonium_accumulation
+    evidence:
+    - reference: PMID:22134644
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Zhang et al. 2012, DNA-SIP Results and Fig. 5B visually inspected: DCD treatments
+        accumulated ammonium during incubation while matched untreated soil remained near its
+        initial pool. The observation is compatible with reduced ammonium consumption; it does
+        not isolate a stimulation of mineralization.'
+  - edge_id: loam_agland_hangzhou_dcd_decreases_archaeal_amoa_copy_abundance
+    subject: loam_agland_hangzhou_soil_dcd_treatment
+    predicate: decreases
+    object: loam_agland_hangzhou_archaeal_amoa_copy_abundance
+    evidence:
+    - reference: PMID:22134644
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Zhang et al. 2012, DNA-SIP Results and Fig. 5C visually inspected: thaumarchaeal
+        amoA copy abundance fell substantially in DCD-treated microcosms over 30 days, while
+        untreated labeled and unlabeled controls maintained high abundance. This measures a
+        DNA gene-copy pool, not enzyme inhibition directly. Bacterial amoA declined in all treatments
+        and is not assigned a DCD-specific response.'
+  - edge_id: loam_agland_hangzhou_dcd_decreases_archaeal_13c_dna_signal
+    subject: loam_agland_hangzhou_soil_dcd_treatment
+    predicate: decreases
+    object: loam_agland_hangzhou_archaeal_amoa_heavy_dna_fraction
+    evidence:
+    - reference: PMID:22134644
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Zhang et al. 2012, DNA-SIP Results and Fig. 6 visually inspected: 13CO2 incubation
+        shifted thaumarchaeal amoA signal toward heavier DNA fractions relative to the 12CO2
+        control. DCD reduced that heavy-fraction signal at day 15 and it was nearly absent at
+        day 30. Triplicate fractionation profiles have standard-error bars. This supports inhibitor-sensitive
+        carbon incorporation in the assayed population; it does not identify the molecular binding
+        target of DCD.'

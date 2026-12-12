@@ -1,0 +1,85 @@
+identifier: ENVO:00000279
+causal_graphs:
+- graph_id: saline_pan_mcgonigle2022_labeled_substrate_conversion
+  title: Labeled substrate conversion in salt-pan sediment incubations
+  description: A scoped ex situ carbon-tracing result from sediment within the Bonneville salt
+    pan. The experiment demonstrates potential substrate conversion under the reported medium
+    and incubation conditions. It does not establish in situ carbon fluxes, causal effects of
+    sediment mineralogy or seasonal flooding, or activity of a predicted metagenomic pathway.
+    The anaerobic block of Table 1 repeats a glucose-to-CO2 row label; only the unambiguous
+    aerobic glucose and acetate rows are used. Aerobic and anaerobic incubations also differ
+    in illumination, and oxygen exposure during field collection was unavoidable; no isolated
+    oxygen effect is claimed. Table 1 gives single presence/absence entries for the selected
+    rows, so replicate numbers or statistical treatment effects are not inferred.
+  nodes:
+  - node_id: saline_pan_mcgonigle2022_pan
+    label: saline pan
+    node_type: HABITAT
+    grounding: ENVO:00000279
+    description: 'Bonneville Salt Flats, Utah: the persistent salt pan is a landform containing
+      evaporite sediment layers. Sediments were collected from the upper 30 cm at sites 12B,
+      33, 41 and 56 in September 2016. This context does not equate the landform with sediment
+      material or with every GOLD source sample.'
+  - node_id: saline_pan_mcgonigle2022_incubation
+    label: Oxic sediment-slurry incubation with labeled glucose or acetate
+    node_type: EXPERIMENTAL_FACTOR
+    description: 'Separate glucose and acetate treatments: about 5 g sediment in 40 mL 18% artificial
+      seawater was vortexed; 2 mL slurry was combined with 2 mL amended saltwater medium in
+      an exetainer. The added medium was reported as 0.07 M carbon substrate with 25% carbon-13
+      labeling; this is not asserted as the final mixed concentration. Selected incubations
+      were conducted on a laboratory bench under light, nominally aerobic conditions at room
+      temperature for 60 days. Twelve site-layer combinations are shown for each selected substrate
+      in Table 1.'
+  - node_id: saline_pan_mcgonigle2022_co2
+    label: Detection of substrate-derived carbon-13-enriched headspace CO2
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Isotope-ratio mass spectrometry detected enriched headspace CO2 after 60 days.
+      Table 1 records positive glucose-to-CO2 and acetate-to-CO2 conversions for all twelve
+      site-layer combinations under the selected aerobic conditions. This is a binary conversion
+      endpoint, not a respiration rate, complete mineralization yield or an increase relative
+      to an unamended control.
+  edges:
+  - edge_id: saline_pan_mcgonigle2022_context
+    subject: saline_pan_mcgonigle2022_pan
+    predicate: has_sediment_incubation_experiment
+    object: saline_pan_mcgonigle2022_incubation
+    evidence:
+    - reference: PMID:36377900
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Introduction explicitly identifies the Bonneville salt pan; Methods Sampling
+        and DNA extraction and Stable isotope incubation experiments establish the sediment
+        source and laboratory context. The edge specifies an experiment on material from the
+        habitat, not a causal effect of landform identity.
+  - edge_id: saline_pan_mcgonigle2022_conversion
+    subject: saline_pan_mcgonigle2022_incubation
+    predicate: yields_labeled_carbon_dioxide
+    object: saline_pan_mcgonigle2022_co2
+    evidence:
+    - reference: PMID:36377900
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Results Stable isotope incubation experiments and the two aerobic CO2-conversion
+        rows of Table 1 report positive carbon-13 conversion for both substrates at every sampled
+        layer of the four incubation sites. The label traces the supplied substrate into CO2.
+        No isolated taxon, protein or electron-acceptor mechanism is established. Main-text
+        Methods do not describe a killed or sterile sediment control; the graph therefore retains
+        the measured conversion and does not quantify the biological share or infer a relative
+        stimulation effect.
+curation_history:
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph saline_pan_mcgonigle2022_labeled_substrate_conversion.
+    A scoped ex situ carbon-tracing result from sediment within the Bonneville salt pan. The
+    experiment demonstrates potential substrate conversion under the reported medium and incubation
+    conditions. It does not establish in situ carbon fluxes, causal effects of sediment mineralogy
+    or seasonal flooding, or activity of a predicted metagenomic pathway. The anaerobic block
+    of Table 1 repeats a glucose-to-CO2 row label; only the unambiguous aerobic glucose and
+    acetate rows are used. Aerobic and anaerobic incubations also differ in illumination, and
+    oxygen exposure during field collection was unavoidable; no isolated oxygen effect is claimed.
+    Table 1 gives single presence/absence entries for the selected rows, so replicate numbers
+    or statistical treatment effects are not inferred. Preserve the cited intervention, measured
+    endpoint and inference limits; this example does not establish comprehensive mechanism coverage
+    for the habitat.
+  llm_assisted: true

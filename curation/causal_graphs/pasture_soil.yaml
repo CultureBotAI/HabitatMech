@@ -1,0 +1,83 @@
+identifier: ENVO:00005773
+curation_history:
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph pasture_soil_ryals2013_wetting_co2_response. One laboratory
+    example from Ryals and Silver (2013), restricted to unamended valley annual-grassland soil
+    under cattle grazing at the Sierra Foothill Research and Extension Center in Browns Valley,
+    California. The manipulated factor is water addition to dry soil and the measured endpoint
+    is bulk CO2 efflux. This same experiment is represented in the compatible pasture and ranch
+    soil records; these graphs are not independent studies or evidence for different response
+    strengths among those habitat labels. The assay does not establish a microbial-only CO2
+    fraction, native-soil carbon priming, a named pathway or taxon, or an annual field emission
+    effect. Preserve the cited intervention, measured endpoint and inference limits; this example
+    does not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true
+causal_graphs:
+- graph_id: pasture_soil_ryals2013_wetting_co2_response
+  title: Wetting dry livestock-grazed soil produces a short carbon-dioxide pulse
+  description: One laboratory example from Ryals and Silver (2013), restricted to unamended
+    valley annual-grassland soil under cattle grazing at the Sierra Foothill Research and Extension
+    Center in Browns Valley, California. The manipulated factor is water addition to dry soil
+    and the measured endpoint is bulk CO2 efflux. This same experiment is represented in the
+    compatible pasture and ranch soil records; these graphs are not independent studies or evidence
+    for different response strengths among those habitat labels. The assay does not establish
+    a microbial-only CO2 fraction, native-soil carbon priming, a named pathway or taxon, or
+    an annual field emission effect.
+  nodes:
+  - node_id: pasture_soil_ryals2013_habitat
+    label: pasture soil
+    node_type: HABITAT
+    grounding: ENVO:00005773
+    description: The maintained soil-material identity and its native land-use qualifier are
+      retained. Cattle-grazed annual rangeland is an experimental example of soil supporting
+      livestock forage. It is not substituted for the original GOLD source path, and the study
+      does not identify the GOLD source samples.
+  - node_id: pasture_soil_ryals2013_wetting
+    label: Water addition to dry unamended cattle-grazed grassland soil
+    node_type: EXPERIMENTAL_FACTOR
+    description: Approximately 200 g of valley-site soil was incubated in 0.9 L jars. Dry-season
+      moisture was about 4% gravimetric; wetting added 40 mL water. Samples incubated in darkness
+      with daily air-temperature variation from 20 to 35 C, and gas fluxes were measured daily
+      for 30 days. Soil samples from field plots were composited by treatment, with five jars
+      per incubation treatment; these are not five independent field sites. Sampling depth and
+      root-removal details were not specified for this selected incubation and are not borrowed
+      from the separate soil-carbon protocol.
+  - node_id: pasture_soil_ryals2013_co2_pulse
+    label: Transient bulk-soil CO2 efflux after wetting
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The measured gas response rises sharply following wetting and then declines
+      over the incubation. Retain the qualitative response of unamended soil, without a digitized
+      peak, exact effect size or a significance value inferred from a different treatment contrast.
+      CO2 sources were not isotopically partitioned or isolated by a microbial-kill comparison.
+  edges:
+  - edge_id: pasture_soil_ryals2013_context
+    subject: pasture_soil_ryals2013_habitat
+    predicate: has_experimental_model
+    object: pasture_soil_ryals2013_wetting
+    evidence:
+    - reference: PMID:23495635
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Original Study sites, Experimental design and Soil greenhouse gas emissions Methods:
+        the valley site had long-standing cattle grazing; the study maintained rotational grazing
+        across experimental blocks. The laboratory wetting assay used valley-site soil. This
+        supports the livestock-grazed-soil context. Assignment to the maintained pasture/ranch
+        land-use qualifiers is a bounded habitat interpretation, not an assertion that the original
+        paper used each exact database label.'
+  - edge_id: pasture_soil_ryals2013_co2_response
+    subject: pasture_soil_ryals2013_wetting
+    predicate: induces_a_transient_increase_in
+    object: pasture_soil_ryals2013_co2_pulse
+    evidence:
+    - reference: PMID:23495635
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original wetting-incubation Methods, Results Greenhouse gas emissions during wet-up
+        events, and visually inspected Figure 3a on printed page 52 show a CO2 pulse after water
+        addition in unamended control soil. The graph represents water addition and this measured
+        response only. The caption P=0.018 for 22 days compares compost-amended versus control
+        soils, so it is not used as the wetting-effect significance. Five jars derived from
+        treatment-composited soil. No nitrogen-pathway, microbial-only respiration, priming
+        or field-wide flux claim is assigned.

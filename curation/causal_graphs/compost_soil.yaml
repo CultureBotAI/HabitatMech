@@ -1,0 +1,88 @@
+identifier: ENVO:00005747
+causal_graphs:
+- graph_id: compost_soil_pan2021_biofilm_assay
+  title: Compost-soil isolate amylase preparation reduces laboratory biofilm staining
+  description: Two parallel measured responses to one applied extracellular preparation from
+    Bacillus subtilis B1U/1. Compost soil supplies the source isolate; assay organisms and effects
+    are laboratory observations. Neither beta-amylase identity nor a field microbial interaction
+    is inferred.
+  nodes:
+  - node_id: compost_soil_pan2021_habitat
+    label: compost soil
+    node_type: HABITAT
+    grounding: ENVO:00005747
+    description: Source habitat of the Bacillus subtilis B1U/1 isolate in Pan 2021. The study
+      describes a compost-soil isolate enriched and cultured in the laboratory; its later biofilm
+      assays are outside soil.
+  - node_id: compost_soil_pan2021_preparation
+    label: Applied amylase preparation from compost-soil isolate B1U/1
+    node_type: EXPERIMENTAL_FACTOR
+    description: An extracellular amylase preparation from Bacillus subtilis B1U/1 was applied
+      at 1000 micrograms per milliliter to preformed laboratory biofilms for 24 hours at 37
+      C, compared with the no-enzyme control. The paper describes ammonium-sulfate precipitation,
+      dialysis and DEAE-cellulose purification. This node denotes the applied preparation, not
+      a sequence-verified enzyme or an isolated catalytic mechanism.
+  - node_id: compost_soil_pan2021_pseudomonas
+    label: Lower retained crystal-violet signal in the Pseudomonas assay
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Reduced absorbance at 595 nm after washing and crystal-violet staining in the
+      assay identified as Pseudomonas aeruginosa in Methods. Figure 5 labels the organism more
+      broadly as Pseudomonas sp. This is a retained-biofilm staining endpoint, not a viable-cell
+      count.
+  - node_id: compost_soil_pan2021_staphylococcus
+    label: Lower retained crystal-violet signal in the Staphylococcus assay
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Reduced absorbance at 595 nm after washing and crystal-violet staining in the
+      assay identified as Staphylococcus aureus in Methods. Figure 5 labels the organism more
+      broadly as Staphylococcus sp. This is a retained-biofilm staining endpoint, not a viable-cell
+      count.
+  edges:
+  - edge_id: compost_soil_pan2021_provenance
+    subject: compost_soil_pan2021_habitat
+    predicate: is_source_of_assay_preparation
+    object: compost_soil_pan2021_preparation
+    evidence:
+    - reference: PMID:34612670
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: DOI:10.1128/Spectrum.00647-21. Materials and Methods, Optimization of fermentation
+        conditions and Purification and characterization, explicitly identify compost-soil isolate
+        B1U/1 and the extracellular preparation. This is source provenance, not evidence of
+        native enzyme expression or biofilm removal in soil.
+  - edge_id: compost_soil_pan2021_pseudomonas_response
+    subject: compost_soil_pan2021_preparation
+    predicate: decreases
+    object: compost_soil_pan2021_pseudomonas
+    evidence:
+    - reference: PMID:34612670
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: DOI:10.1128/Spectrum.00647-21. Biofilm-degradation Methods, selected Results and
+        visually inspected Figure 5A-B show a lower retained crystal-violet signal at the selected
+        concentration versus control. Methods describe triplicates and mean plus/minus SD; no
+        contrast-specific P value is imported. The preparation comparison does not identify
+        which matrix polymer was cleaved or distinguish detachment from altered growth or killing.
+  - edge_id: compost_soil_pan2021_staphylococcus_response
+    subject: compost_soil_pan2021_preparation
+    predicate: decreases
+    object: compost_soil_pan2021_staphylococcus
+    evidence:
+    - reference: PMID:34612670
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: DOI:10.1128/Spectrum.00647-21. Biofilm-degradation Methods, selected Results and
+        visually inspected Figure 5A-B show a lower retained crystal-violet signal at the selected
+        concentration versus control. Methods describe triplicates and mean plus/minus SD; no
+        contrast-specific P value is imported. The preparation comparison does not identify
+        which matrix polymer was cleaved or distinguish detachment from altered growth or killing.
+curation_history:
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph compost_soil_pan2021_biofilm_assay. Two parallel measured
+    responses to one applied extracellular preparation from Bacillus subtilis B1U/1. Compost
+    soil supplies the source isolate; assay organisms and effects are laboratory observations.
+    Neither beta-amylase identity nor a field microbial interaction is inferred. Preserve the
+    cited intervention, measured endpoint and inference limits; this example does not establish
+    comprehensive mechanism coverage for the habitat.
+  llm_assisted: true

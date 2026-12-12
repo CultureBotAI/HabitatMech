@@ -1,0 +1,67 @@
+identifier: habitatmech:GOLD.19733b3f98
+causal_graphs:
+- graph_id: thermokarst_pond_negandhi2016_temperature
+  title: Temperature response of thermokarst-pond sediment incubations
+  description: A laboratory example from the sediment component of Bylot Island trough ponds
+    BYL24 and BYL38. Net headspace responses do not identify gross microbial production, organism-specific
+    mediation or whole-pond atmospheric fluxes. Polygonal ponds are outside this graph's selected
+    context.
+  nodes:
+  - node_id: thermokarst_pond_negandhi2016_habitat
+    label: thermokarst pond
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.19733b3f98
+  - node_id: thermokarst_pond_negandhi2016_temperature
+    label: Sediment incubation at 9 versus 4 degrees Celsius
+    node_type: EXPERIMENTAL_FACTOR
+    description: Sixteen days in darkness after three days of cold transport; three bottles
+      per temperature from one homogenized surface-sediment collection per pond, with corresponding
+      bottom water and helium-flushed headspace.
+  - node_id: thermokarst_pond_negandhi2016_co2
+    label: Sediment-normalized headspace carbon-dioxide accumulation rate
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: thermokarst_pond_negandhi2016_ch4
+    label: Sediment-normalized headspace methane accumulation rate
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: thermokarst_pond_negandhi2016_context
+    subject: thermokarst_pond_negandhi2016_habitat
+    predicate: has_component_sediment_experiment
+    object: thermokarst_pond_negandhi2016_temperature
+    evidence:
+    - reference: DOI:10.1093/femsec/fiw117
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods, Study site and Pond sediment collection, identify the trough ponds as
+        thermokarstic and describe sediment sampling.
+  - edge_id: thermokarst_pond_negandhi2016_co2_response
+    subject: thermokarst_pond_negandhi2016_temperature
+    predicate: increases
+    object: thermokarst_pond_negandhi2016_co2
+    evidence:
+    - reference: DOI:10.1093/femsec/fiw117
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Table 2, BYL24 and BYL38 rows, and Results report the higher-temperature response.
+        Absolute rates are omitted; bottles are laboratory replicates.
+  - edge_id: thermokarst_pond_negandhi2016_ch4_response
+    subject: thermokarst_pond_negandhi2016_temperature
+    predicate: increases
+    object: thermokarst_pond_negandhi2016_ch4
+    evidence:
+    - reference: DOI:10.1093/femsec/fiw117
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Table 2 reports increased rates in both selected ponds. The reported significance
+        test covers the full experiment; no separate trough-only test is asserted.
+curation_history:
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph thermokarst_pond_negandhi2016_temperature. A laboratory
+    example from the sediment component of Bylot Island trough ponds BYL24 and BYL38. Net headspace
+    responses do not identify gross microbial production, organism-specific mediation or whole-pond
+    atmospheric fluxes. Polygonal ponds are outside this graph's selected context. Preserve
+    the cited intervention, measured endpoint and inference limits; this example does not establish
+    comprehensive mechanism coverage for the habitat.
+  llm_assisted: true

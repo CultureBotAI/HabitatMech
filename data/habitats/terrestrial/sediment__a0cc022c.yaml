@@ -16,6 +16,51 @@ source_attestations:
   source_id: gold.ecosystem:6163
   source_label: Sediment
   source_path: Environmental > Terrestrial > Soil > Gravesite > Sediment
+causal_graphs:
+- graph_id: gravesite_sediment_vandegoot_burial_model
+  title: Rain-exposure regime and tissue decomposition in a sandy burial model
+  description: A pig-leg burial model using marine-origin sand matching a terrestrial
+    grave. This example represents a combined rain-exposure and covering intervention,
+    not isolated moisture or a demonstrated microbial mechanism.
+  nodes:
+  - node_id: gravesite_sediment_vandegoot_habitat
+    label: gravesite sediment
+    node_type: HABITAT
+  - node_id: gravesite_sediment_vandegoot_regime
+    label: Rain-exposed wet sand versus plastic-covered drier sand
+    node_type: EXPERIMENTAL_FACTOR
+    description: Outdoor containers with a pig leg below 25 cm of pressed sea sand;
+      15 containers per condition at the selected three-month endpoint. Covering and
+      rain exposure differ together.
+  - node_id: gravesite_sediment_vandegoot_decomposition
+    label: Dermal tissue decomposition in the buried pig-leg model
+    node_type: BIOLOGICAL_PROCESS
+    description: Extent assessed on a 0–3 ordinal histological scale using AZAN-stained
+      tissue. This endpoint does not measure microbial abundance, respiration or a
+      decay-rate constant.
+  edges:
+  - edge_id: gravesite_sediment_vandegoot_context
+    subject: gravesite_sediment_vandegoot_habitat
+    predicate: has_experimental_model
+    object: gravesite_sediment_vandegoot_regime
+    evidence:
+    - reference: DOI:10.4172/2157-7145.1000176
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods, pages 2–3, connect the sand to the grave and describe the container
+        experiment. This is a bounded material-specific model.
+  - edge_id: gravesite_sediment_vandegoot_response
+    subject: gravesite_sediment_vandegoot_regime
+    predicate: reduces_measured_extent_of
+    object: gravesite_sediment_vandegoot_decomposition
+    evidence:
+    - reference: DOI:10.4172/2157-7145.1000176
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Second-experiment Results, page 5, and inspected Figure 6d, page 7, show
+        lower dermal scores in wet than drier containers after three months. No isolated
+        oxygen, moisture, taxon or enzyme mediation is established. Random allocation
+        and blinded scoring are not reported in the inspected Methods.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -48,3 +93,13 @@ curation_history:
     > Soil > Gravesite > Sediment' is broader or context-dependent outside its GOLD
     path and is not an exact synonym of 'gravesite sediment'; suppress automatic exact-synonym
     retention while preserving verbatim source provenance.
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph gravesite_sediment_vandegoot_burial_model.
+    A pig-leg burial model using marine-origin sand matching a terrestrial grave.
+    This example represents a combined rain-exposure and covering intervention, not
+    isolated moisture or a demonstrated microbial mechanism. Preserve the cited intervention,
+    measured endpoint and inference limits; this example does not establish comprehensive
+    mechanism coverage for the habitat.
+  llm_assisted: true

@@ -18,6 +18,86 @@ source_attestations:
   source_label: Lignite
   source_path: Environmental > Terrestrial > Soil > Peat > Lignite
   mapping_predicate: skos:exactMatch
+causal_graphs:
+- graph_id: lignite_valero2014_csb3_broth_responses
+  title: CSB3-associated optical and gravimetric responses in a lignite assay
+  description: Valero et al. 2014 tested pre-grown bacterial cultures in nutrient
+    broth containing humic-substance inducer and autoclaved powdered lignite. The
+    selected comparison is CSB3 versus uninoculated medium with lignite, after seven
+    days at 30 plus or minus 2 C, in triplicate. Rich broth supplies other carbon
+    sources. Filtered-medium absorbance and recoverable dry-solid loss are operational
+    endpoints. These data do not establish coal as the sole growth substrate, complete
+    mineralization, enzyme identity, or a pH-mediated solubilization pathway. The
+    graph excludes field soil improvement and plant responses, which were not tested
+    in this experiment.
+  nodes:
+  - node_id: lignite_valero2014_habitat
+    label: lignite
+    node_type: HABITAT
+    grounding: ENVO:2000008
+    description: The low-rank coal from the Tajo Patilla pit, El Cerrejon mine, Colombia,
+      was explicitly characterized as lignite in the source Results. The experimental
+      powdered material is not a peat-soil identity.
+  - node_id: lignite_valero2014_inoculation
+    label: CSB3 inoculation of the lignite-containing broth assay
+    node_type: EXPERIMENTAL_FACTOR
+    description: The source-labeled CSB3 isolate was compared with uninoculated nutrient
+      broth containing the same lignite. Table1 gives a 98% 16S similarity assignment
+      to Microbacterium sp.; the reference accession is not treated as the isolate
+      sequence or an exact taxonomic identification.
+  - node_id: lignite_valero2014_optical
+    label: 465-nm optical signal in filtered culture medium
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The study estimated humic-substance concentration from filtrate absorbance
+      using a calibration curve. This graph retains only the direction of that optical
+      response, not a validated absolute concentration or uniquely coal-derived humic
+      carbon.
+  - node_id: lignite_valero2014_massloss
+    label: Loss of recoverable dry lignite mass
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The operational percentage of starting lignite mass not recovered
+      after centrifugation, water washing and drying. It is not a carbon mineralization
+      rate or proof of complete depolymerization.
+  edges:
+  - edge_id: lignite_valero2014_context
+    subject: lignite_valero2014_habitat
+    predicate: has_material_inoculation_experiment
+    object: lignite_valero2014_inoculation
+    evidence:
+    - reference: PMID:25477925
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: DOI:10.1590/S1517-83822014000300021. Original lignite characterization
+        and submerged-growth Methods identify the material and the inoculated-versus-uninoculated
+        comparison. This example does not identify the frozen GOLD sample or study.
+  - edge_id: lignite_valero2014_optical_response
+    subject: lignite_valero2014_inoculation
+    predicate: increases
+    object: lignite_valero2014_optical
+    evidence:
+    - reference: PMID:25477925
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: DOI:10.1590/S1517-83822014000300021. Original submerged-growth Results
+        and Figure2A place CSB3 in group d above the lignite-containing uninoculated
+        control in group a (reported Dunnet alpha=0.05, n=3). The reported estimate
+        is about 3000 mg/L, beyond the stated 100-1600 mg/L standard range, with no
+        dilution specified in the inspected Methods. Only direction is retained. No
+        inoculated coal-free comparator was reported, so all signal is not assigned
+        uniquely to coal-derived humic substances.
+  - edge_id: lignite_valero2014_mass_response
+    subject: lignite_valero2014_inoculation
+    predicate: increases
+    object: lignite_valero2014_massloss
+    evidence:
+    - reference: PMID:25477925
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: DOI:10.1590/S1517-83822014000300021. Original submerged-growth Methods,
+        Results and Figure2B place CSB3 in group c above the uninoculated lignite
+        control in group a (reported Dunnet alpha=0.05, n=3). The control itself loses
+        6.7% of recoverable mass. This gravimetric outcome is parallel to the optical
+        response; no causal mediation between them is asserted.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -37,3 +117,18 @@ curation_history:
     (Environmental > Terrestrial > Soil > Peat > Lignite). ENVO:2000008 'lignite'
     is brown coal (a carbonaceous rock / fossil fuel), not a subclass of ENVO:00005774
     'peat soil'; suppress contextual GOLD parent.
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph lignite_valero2014_csb3_broth_responses.
+    Valero et al. 2014 tested pre-grown bacterial cultures in nutrient broth containing
+    humic-substance inducer and autoclaved powdered lignite. The selected comparison
+    is CSB3 versus uninoculated medium with lignite, after seven days at 30 plus or
+    minus 2 C, in triplicate. Rich broth supplies other carbon sources. Filtered-medium
+    absorbance and recoverable dry-solid loss are operational endpoints. These data
+    do not establish coal as the sole growth substrate, complete mineralization, enzyme
+    identity, or a pH-mediated solubilization pathway. The graph excludes field soil
+    improvement and plant responses, which were not tested in this experiment. Preserve
+    the cited intervention, measured endpoint and inference limits; this example does
+    not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true

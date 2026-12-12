@@ -48,9 +48,9 @@ parameters rather than flattening them into one unsupported claim.
 | Category | Records | | Grounding | Records |
 |---|---:|---|---|---:|
 | HOST_ASSOCIATED | 1,655 | | EXACT | 1,041 |
-| ENGINEERED | 488 | | UNGROUNDED | 1,049 |
-| AQUATIC | 468 | | NARROW | 916 |
-| TERRESTRIAL | 364 | | NOT_APPLICABLE | 107 |
+| ENGINEERED | 488 | | UNGROUNDED | 1,050 |
+| AQUATIC | 469 | | NARROW | 916 |
+| TERRESTRIAL | 363 | | NOT_APPLICABLE | 106 |
 | OTHER | 173 | | CLOSE | 93 |
 | FOOD | 59 | | BROAD | 12 |
 | AIR | 7 | |  |  |

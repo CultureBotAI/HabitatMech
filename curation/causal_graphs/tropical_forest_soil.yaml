@@ -1,0 +1,92 @@
+identifier: habitatmech:GOLD.afbd4f90f7
+curation_history:
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph tropical_forest_soil_qiao2014_glucose_schedule_priming_response.
+    Qiao et al. 2014 compared equal total glucose-carbon inputs delivered once, in six monthly
+    portions, or in 24 weekly portions during a 170-day laboratory incubation. This graph concerns
+    the tropical forest arm from Xishuangbanna, Yunnan, China. Mineral soil from the upper 10
+    cm was sampled in July 2009 after litter removal, air dried, sieved at 2 mm and picked free
+    of roots. Thirty grams of prepared soil in each 250 mL bottle were preincubated for seven
+    days at 20 C and 60% water-holding capacity, then incubated at 20 C and 70% water-holding
+    capacity. Four bottle replicates per treatment do not establish independent forest-site
+    replication. NaOH traps collected CO2 weekly; carbon isotope ratios partitioned SOC-derived
+    from added-glucose-derived CO2 using an end-member mixing model. Cumulative priming is treated
+    SOC-derived CO2 minus the water-only control, expressed per unit starting SOC. It is a calculated
+    source-partition endpoint, not a directly identified enzyme pathway. The full delivery regimen
+    includes changing pulse sizes and exposure duration, so the contrast does not isolate frequency
+    independently of those properties. The same publication supplies separate tropical and subtropical
+    soil arms, not independent studies. No effect of climate zone, live roots, long-term field
+    sequestration, stabilized mineral-associated carbon, or a named microbial taxon is assigned.
+    Preserve the cited intervention, measured endpoint and inference limits; this example does
+    not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true
+causal_graphs:
+- graph_id: tropical_forest_soil_qiao2014_glucose_schedule_priming_response
+  title: 'Tropical forest soil: glucose delivery schedule changes cumulative priming'
+  description: Qiao et al. 2014 compared equal total glucose-carbon inputs delivered once, in
+    six monthly portions, or in 24 weekly portions during a 170-day laboratory incubation. This
+    graph concerns the tropical forest arm from Xishuangbanna, Yunnan, China. Mineral soil from
+    the upper 10 cm was sampled in July 2009 after litter removal, air dried, sieved at 2 mm
+    and picked free of roots. Thirty grams of prepared soil in each 250 mL bottle were preincubated
+    for seven days at 20 C and 60% water-holding capacity, then incubated at 20 C and 70% water-holding
+    capacity. Four bottle replicates per treatment do not establish independent forest-site
+    replication. NaOH traps collected CO2 weekly; carbon isotope ratios partitioned SOC-derived
+    from added-glucose-derived CO2 using an end-member mixing model. Cumulative priming is treated
+    SOC-derived CO2 minus the water-only control, expressed per unit starting SOC. It is a calculated
+    source-partition endpoint, not a directly identified enzyme pathway. The full delivery regimen
+    includes changing pulse sizes and exposure duration, so the contrast does not isolate frequency
+    independently of those properties. The same publication supplies separate tropical and subtropical
+    soil arms, not independent studies. No effect of climate zone, live roots, long-term field
+    sequestration, stabilized mineral-associated carbon, or a named microbial taxon is assigned.
+  nodes:
+  - node_id: tropical_forest_soil_qiao2014_habitat
+    label: tropical forest soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.afbd4f90f7
+    description: The sampled tropical forest at Xishuangbanna, Yunnan, China supplies this experimental
+      example. Top-10-cm mineral soil is not assumed to be a specific A horizon; laboratory
+      root removal does not prove native root-free bulk-soil provenance.
+  - node_id: tropical_forest_soil_qiao2014_single_glucose_input
+    label: Single glucose input versus monthly or weekly portions
+    node_type: EXPERIMENTAL_FACTOR
+    description: Total glucose-C equals 2% of initial SOC in every glucose treatment. All is
+      supplied initially in the single treatment, one sixth each month in the monthly treatment,
+      or one twenty-fourth each week in the weekly treatment. Other weekly additions are water;
+      the authors call weekly pulses continuous, but they are discrete additions.
+  - node_id: tropical_forest_soil_qiao2014_cumulative_priming
+    label: Cumulative SOC priming during 170 days
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Cumulative CO2 from native SOC above the water-only control, estimated with
+      the isotope mixing model after subtracting added-glucose-derived CO2. This quantity is
+      distinct from total CO2 production and from the calculated net carbon balance.
+  edges:
+  - edge_id: tropical_forest_soil_qiao2014_context
+    subject: tropical_forest_soil_qiao2014_habitat
+    predicate: has_studied_treatment
+    object: tropical_forest_soil_qiao2014_single_glucose_input
+    evidence:
+    - reference: PMID:24293210
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Materials and methods, Soils and Experimental design, pages 3-4 of the
+        institute-hosted advance PDF, identify the tropical forest at Xishuangbanna, Yunnan,
+        China, mineral-soil preparation, glucose dose and timing, four bottles per treatment,
+        and 20 C incubation. The sampled field site matches this climate-qualified soil owner.
+        No independent field replication or root-exudation manipulation is established.
+  - edge_id: tropical_forest_soil_qiao2014_single_input_increases_priming
+    subject: tropical_forest_soil_qiao2014_single_glucose_input
+    predicate: increases
+    object: tropical_forest_soil_qiao2014_cumulative_priming
+    evidence:
+    - reference: PMID:24293210
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Results, Dynamics of cumulative priming effects, page 5, report greater
+        cumulative priming under a single input than under monthly or weekly inputs in the tropical
+        arm. Original Figure 1e on page 6 and its page-7 caption were visually inspected. Calculations
+        on page 4 define priming by isotope partition and subtraction of the water-only control.
+        This selected treatment contrast does not imply positive priming for all input schedules
+        or a directly observed biochemical mechanism. No unreported point-specific significance
+        or numerical effect is assigned.

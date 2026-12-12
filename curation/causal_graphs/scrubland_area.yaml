@@ -1,0 +1,99 @@
+identifier: ENVO:00000300
+causal_graphs:
+- graph_id: scrubland_area_shen2021_rainout_soil_responses
+  title: Soil CO2 responses to precipitation exclusion within shrubland
+  description: Two operational field measurements in one semiarid shrubland decrease under the
+    selected PE60 shelter treatment. The graph does not make scrubland identity causal, merge
+    the area with its soil material, or infer mediation by moisture, microbial biomass or a
+    particular organism. Monthly mean Rs and root-excluded Rh are retained as separate outcomes;
+    Ra was calculated by subtraction and was not significantly changed in the detailed Results.
+    The abstract and conclusion overstate significance across components; Figure 3 and the detailed
+    Results govern this graph. Annual carbon totals were interpolated from monthly observations
+    and are not encoded as direct continuous measurements.
+  nodes:
+  - node_id: scrubland_area_shen2021_area
+    label: scrubland area
+    node_type: HABITAT
+    grounding: ENVO:00000300
+    description: Semiarid mountain shrubland at the Taihang Mountain experimental station in
+      Hebei, northern China, dominated by Vitex negundo var. heterophylla forming a relatively
+      closed canopy. This is the vegetated area containing the field plots, not the identity
+      of soil material, a host taxon or every shrubland.
+  - node_id: scrubland_area_shen2021_pe60
+    label: Field rainout-shelter treatment excluding 60% of precipitation
+    node_type: EXPERIMENTAL_FACTOR
+    description: PE60 plastic rainout shelters compared with ambient-precipitation CK plots.
+      The randomized block design started in June 2015, with three plots per arm, each 10 by
+      10 m and 10 m apart; measurements used the central 8 by 8 m. The third arm excluded 30%.
+      Within-plot collars are subsamples. The shelter package also intercepts some light; an
+      otherwise identical sham shelter is not reported.
+  - node_id: scrubland_area_shen2021_rs
+    label: Mean CO2 efflux from untrenched soil collars
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Rs measured monthly on clear days between August 2016 and July 2017, 08:00-11:00,
+      using a LI-COR 8100 and three collars per plot. Mean Rs was 1.48 ± 0.14 micromol CO2 per
+      square metre per second under CK and 18.8% lower under PE60. This endpoint includes unresolved
+      root and heterotrophic contributions and is not an annual integrated flux.
+  - node_id: scrubland_area_shen2021_rh
+    label: Mean CO2 efflux from root-excluded soil collars
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Operational Rh estimate from three root-removed mini-trenches per plot enclosed
+      in 0.038 mm nylon mesh, with vegetation repeatedly removed. Collars were installed about
+      one year before monthly measurements. The reported mean was 0.88 ± 0.04 under PE60 versus
+      1.07 ± 0.09 micromol CO2 per square metre per second under CK. Root exclusion alters substrate
+      supply, and this endpoint does not identify a particular microbial taxon or equal an unbiased
+      intact-soil heterotrophic flux.
+  edges:
+  - edge_id: scrubland_area_shen2021_experiment
+    subject: scrubland_area_shen2021_area
+    predicate: has_field_soil_experiment
+    object: scrubland_area_shen2021_pe60
+    evidence:
+    - reference: DOI:10.3389/fenvs.2021.712301
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Original Study Area and Plot Setting and Measurement Methods identify the shrubland
+        vegetation, randomized field shelter treatments and soil measurements. This is a context
+        edge, not a claim that habitat identity causes drought.
+  - edge_id: scrubland_area_shen2021_rs_response
+    subject: scrubland_area_shen2021_pe60
+    predicate: decreases
+    object: scrubland_area_shen2021_rs
+    evidence:
+    - reference: DOI:10.3389/fenvs.2021.712301
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: 'Original Results, Rs and Its Components, and visually inspected Figure 3B: CK
+        is significance group a and PE60 group b, p < 0.05. The PE30 group ab is not selected
+        as a significant mean-rate contrast. Three plots per treatment are experimental units.
+        The direction refers to the rainout-shelter package and the measured monthly mean endpoint.'
+  - edge_id: scrubland_area_shen2021_rh_response
+    subject: scrubland_area_shen2021_pe60
+    predicate: decreases
+    object: scrubland_area_shen2021_rh
+    evidence:
+    - reference: DOI:10.3389/fenvs.2021.712301
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Original Results explicitly identify the CK-versus-PE60 Rh difference as significant,
+        and Figure 3D has groups a versus b. Its caption identifies panel D as Rh even though
+        the printed axis repeats Rs; Methods, Results and the paired time-course panel C supply
+        the endpoint identity. Figure 3F and 3H are nonsignificant, so no autotrophic-rate or
+        Rh/Rs-ratio effect is encoded. The Discussion acknowledges substrate-supply bias from
+        root exclusion.
+curation_history:
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph scrubland_area_shen2021_rainout_soil_responses. Two
+    operational field measurements in one semiarid shrubland decrease under the selected PE60
+    shelter treatment. The graph does not make scrubland identity causal, merge the area with
+    its soil material, or infer mediation by moisture, microbial biomass or a particular organism.
+    Monthly mean Rs and root-excluded Rh are retained as separate outcomes; Ra was calculated
+    by subtraction and was not significantly changed in the detailed Results. The abstract and
+    conclusion overstate significance across components; Figure 3 and the detailed Results govern
+    this graph. Annual carbon totals were interpolated from monthly observations and are not
+    encoded as direct continuous measurements. Preserve the cited intervention, measured endpoint
+    and inference limits; this example does not establish comprehensive mechanism coverage for
+    the habitat.
+  llm_assisted: true

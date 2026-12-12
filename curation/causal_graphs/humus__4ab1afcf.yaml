@@ -1,0 +1,59 @@
+identifier: habitatmech:GOLD.68f93ab25d
+causal_graphs:
+- graph_id: boreal_humus_bodeker2016_placement_colonization
+  title: Incubation depth changes fungal recolonization of boreal humus
+  description: A field placement experiment identifies a community response in prepared humus.
+    It does not isolate interference competition from other depth-dependent conditions or establish
+    a humus decomposition response.
+  nodes:
+  - node_id: boreal_humus_bodeker2016_material
+    label: boreal forest humus
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.68f93ab25d
+    description: Well-decomposed humus from a boreal pine-spruce forest near Sala, Sweden, sampled
+      separately from fermentation and mineral-adjacent layers; dried and gamma-sterilized in
+      mesh bags before recolonization.
+  - node_id: boreal_humus_bodeker2016_placement
+    label: Humus-layer versus surface-litter placement
+    node_type: EXPERIMENTAL_FACTOR
+    description: Prepared humus bags were placed within corresponding forest layers in eight
+      replicate blocks and harvested after four or sixteen months. This is a composite placement
+      treatment.
+  - node_id: boreal_humus_bodeker2016_community
+    label: Fungi recolonizing prepared humus
+    node_type: COMMUNITY
+    description: The measured endpoint is relative fungal guild composition from ITS amplicons.
+      It does not measure absolute fungal biomass or directly identify competitive interactions.
+  edges:
+  - edge_id: boreal_humus_bodeker2016_has_placement_comparison
+    subject: boreal_humus_bodeker2016_material
+    predicate: has_experimental_comparison
+    object: boreal_humus_bodeker2016_placement
+    evidence:
+    - reference: DOI:10.1111/1365-2435.12677
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Original Methods, pages 1969-1970, describe separated humus, preparation and factorial
+        placement.
+  - edge_id: boreal_humus_bodeker2016_placement_shifts_community
+    subject: boreal_humus_bodeker2016_placement
+    predicate: shifts_relative_composition_toward_root_associated_fungi
+    object: boreal_humus_bodeker2016_community
+    evidence:
+    - reference: DOI:10.1111/1365-2435.12677
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Results and Figure 4, page 1973, show lower litter-saprotroph/root-associated amplicon
+        ratios for humus placed in the humus layer than at the surface at both harvests. Moulds
+        and yeasts are excluded from that ratio. No exact magnitude or unreported pairwise significance
+        is asserted.
+curation_history:
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph boreal_humus_bodeker2016_placement_colonization. A
+    field placement experiment identifies a community response in prepared humus. It does not
+    isolate interference competition from other depth-dependent conditions or establish a humus
+    decomposition response. Preserve the cited intervention, measured endpoint and inference
+    limits; this example does not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true

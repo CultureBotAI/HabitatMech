@@ -13,6 +13,77 @@ source_attestations:
   source_label: Palsa
   source_path: Environmental > Terrestrial > Soil > Palsa
   notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: palsa_soil_ayala2025_litter_co2_response
+  title: Litter addition increases CO2 production in a sampled palsa peat-soil context
+  description: Controlled addition of ground Eriophorum vaginatum litter to active-layer
+    palsa peat from Stordalen Mire, Sweden. The graph represents the bulk CO2 production
+    response measured during an oxic 40-day incubation. Native-peat priming, metabolic
+    mediation, responsible organisms and field greenhouse-gas effects are not resolved
+    by this graph. The gas data are credited to Hough (2020) in the selected 2025
+    article and are not counted as independent replication. This particular peat material
+    illustrates the broader native palsa-soil class; it does not characterize mineral
+    palsa soil. This graph and the separately prepared peat-palsa-soil graph reuse
+    one experiment, not independent studies.
+  nodes:
+  - node_id: palsa_soil_ayala2025_habitat
+    label: palsa soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.a369c928f0
+    description: Peat soil within a palsa. The selected experiment sampled the top
+      5 cm of active-layer peat from raised, semi-drained palsa sites at Stordalen
+      Mire. This is the thawed surface material above permafrost, not a frozen horizon
+      or pond-water system. The owner remains the broader soil concept with its soil
+      parent; no habitat identity or parent is changed.
+  - node_id: palsa_soil_ayala2025_litter
+    label: Ground Eriophorum vaginatum litter addition versus peat-only control
+    node_type: EXPERIMENTAL_FACTOR
+    description: Approximately 38 mL of homogenized active-layer peat received 0.58
+      g dry ground litter, equivalent to 0.2 g litter per g dry peat, or remained
+      unamended. Litter was either 13C-labeled or unlabeled. Incubations were held
+      at 10 C with an aerobic headspace and reported field water content of 81% w/v.
+      Two flasks per treatment were destructively harvested at each of days 7, 18
+      and 40, giving 18 flasks overall; these are not independent field sites or a
+      constant gas-sampling replicate count.
+  - node_id: palsa_soil_ayala2025_co2
+    label: Measured bulk CO2 production from peat incubations
+    node_type: COMMUNITY_PROCESS
+    description: Total and isotopic headspace CO2 were measured with cavity ring-down
+      spectroscopy on days 1, 3 and 5 and then every five days through day 40. Figure
+      3B expresses the mean production endpoint per g soil per day. This bulk response
+      does not separately identify native-peat decomposition, litter respiration,
+      abiotic contributions or the organisms responsible.
+  edges:
+  - edge_id: palsa_soil_ayala2025_context
+    subject: palsa_soil_ayala2025_habitat
+    predicate: is_experimental_context_for
+    object: palsa_soil_ayala2025_litter
+    evidence:
+    - reference: PMID:40919573
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Ayala-Ortiz et al. (2025), original XML Methods 2.1-2.4: the sampled
+        material is explicitly active-layer peat soil within raised palsa sites. This
+        is a sampled peat example of the broader native palsa-soil owner, not mineral-soil
+        evidence. The graph shares the experiment with the separately prepared peat-palsa-soil
+        graph; each native source attestation remains distinct.'
+  - edge_id: palsa_soil_ayala2025_co2_response
+    subject: palsa_soil_ayala2025_litter
+    predicate: increases
+    object: palsa_soil_ayala2025_co2
+    evidence:
+    - reference: PMID:40919573
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Original Results 3.2 and visually inspected Figure 3B: both labeled-
+        and unlabeled-litter treatments show higher mean CO2 production than peat-only
+        controls. The largest separation occurs early, on days 1-5; smaller separation
+        remains visible through day 40. No exact effect size, gas-response P value
+        or interpretation of the unspecified error bars is asserted. Figure 3B credits
+        Hough (2020), whose dissertation was not inspected. The selected edge is a
+        total-CO2 perturbation response, not a native-peat priming estimate or a metabolite-mediated
+        causal chain. Figure 4 was inspected for these scope limits; its carbon-source
+        partition and putative metabolite pathways are not additional graph edges.'
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -44,3 +115,19 @@ curation_history:
     > Soil > Palsa' is broader or context-dependent outside its GOLD path and is not
     an exact synonym of 'palsa soil'; suppress automatic exact-synonym retention while
     preserving verbatim source provenance.
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph palsa_soil_ayala2025_litter_co2_response.
+    Controlled addition of ground Eriophorum vaginatum litter to active-layer palsa
+    peat from Stordalen Mire, Sweden. The graph represents the bulk CO2 production
+    response measured during an oxic 40-day incubation. Native-peat priming, metabolic
+    mediation, responsible organisms and field greenhouse-gas effects are not resolved
+    by this graph. The gas data are credited to Hough (2020) in the selected 2025
+    article and are not counted as independent replication. This particular peat material
+    illustrates the broader native palsa-soil class; it does not characterize mineral
+    palsa soil. This graph and the separately prepared peat-palsa-soil graph reuse
+    one experiment, not independent studies. Preserve the cited intervention, measured
+    endpoint and inference limits; this example does not establish comprehensive mechanism
+    coverage for the habitat.
+  llm_assisted: true

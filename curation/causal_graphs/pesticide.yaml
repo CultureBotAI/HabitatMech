@@ -1,0 +1,72 @@
+identifier: habitatmech:GOLD.8ebd2ee3c5
+causal_graphs:
+- graph_id: pesticide_jia2021_inoculation_response
+  title: AT-5 inoculation lowers extractable atrazine in soil microcosms
+  description: A whole-strain intervention in artificially atrazine-contaminated maize-field
+    soil. This bounded laboratory example supports a response within pesticide-contaminated
+    soil without identifying the pesticides or microbes in the native GOLD samples. Residual-parent
+    loss is distinct from complete mineralization and field remediation. Community co-occurrence
+    and DNA abundance are not used as causal mediators.
+  nodes:
+  - node_id: pesticide_jia2021_soil
+    label: pesticide-contaminated soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.8ebd2ee3c5
+    description: Soil material containing elevated pesticide concentrations. The selected experimental
+      example is harvested maize-field soil from 0-10 cm in Jiangsu, sieved and artificially
+      spiked with atrazine; it is not identified as any of the GOLD source samples.
+  - node_id: pesticide_jia2021_inoculation
+    label: AT-5 inoculation of atrazine-spiked soil
+    node_type: EXPERIMENTAL_FACTOR
+    description: Paenarthrobacter sp. strain AT-5 at 1.0 × 10^7 CFU per gram dry soil, compared
+      with uninoculated native soil receiving the same 5 mg atrazine per kg dry soil. Three
+      pots per treatment, 700 g dry soil per pot, 28/25 degrees C, 18-hour light/6-hour dark,
+      30% water-holding capacity, with daily water replacement. The contrast is whole-strain
+      inoculation, not a single-gene intervention.
+  - node_id: pesticide_jia2021_residue
+    label: Extractable soil atrazine after 14 days
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Atrazine detected by HPLC after three dichloromethane extractions of soil.
+      The reported extraction efficiency is 79.9%. Lower extractable parent compound does not
+      measure complete mineralization, all metabolites or field persistence.
+  edges:
+  - edge_id: pesticide_jia2021_assay
+    subject: pesticide_jia2021_soil
+    predicate: has_microcosm_experiment
+    object: pesticide_jia2021_inoculation
+    evidence:
+    - reference: PMID:34956132
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: DOI:10.3389/fmicb.2021.771463. Original Soil Characteristics and Bioaugmentation
+        Methods identify the soil source, spiking, inoculum dose and three replicate pots per
+        treatment. This is an experimental-context edge; native GOLD source assertions do not
+        prove the intervention.
+  - edge_id: pesticide_jia2021_response
+    subject: pesticide_jia2021_inoculation
+    predicate: decreases
+    object: pesticide_jia2021_residue
+    evidence:
+    - reference: PMID:34956132
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'DOI:10.3389/fmicb.2021.771463. Original Removal of Atrazine Results and visually
+        inspected Figure 1 show greater loss of extractable parent atrazine after inoculation:
+        reported removal is 97.9% in Atr-Bio versus 28.3% in Atr at day 14. Figure 1 calls the
+        uninoculated atrazine-spiked soil Control; this differs from the solvent-only Control
+        label in the Methods. The graph compares Atr-Bio with Atr, not untreated solvent-only
+        soil. The separately plotted trzN DNA-copy proxy does not establish an isolated enzyme
+        mechanism. No complete mineralization, toxicity endpoint, microbial interaction network
+        or universal pesticide response is asserted.'
+curation_history:
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph pesticide_jia2021_inoculation_response. A whole-strain
+    intervention in artificially atrazine-contaminated maize-field soil. This bounded laboratory
+    example supports a response within pesticide-contaminated soil without identifying the pesticides
+    or microbes in the native GOLD samples. Residual-parent loss is distinct from complete mineralization
+    and field remediation. Community co-occurrence and DNA abundance are not used as causal
+    mediators. Preserve the cited intervention, measured endpoint and inference limits; this
+    example does not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true

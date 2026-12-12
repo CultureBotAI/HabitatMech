@@ -1,0 +1,100 @@
+identifier: habitatmech:GOLD.6df8395f3e
+causal_graphs:
+- graph_id: contaminated_loam_zhang2026_nbc_responses
+  title: Nano-biochar amendment changes two laboratory endpoints in phenanthrene-contaminated
+    loam
+  description: Zhang et al. tested a wheat-straw nano-biochar amendment in phenanthrene-spiked
+    agricultural loam. The selected comparison is nano-biochar versus the same contaminated
+    soil without a carbon amendment. The graph separates an operational phenanthrene-disappearance
+    estimate from a day-28 polyphenol-oxidase assay response. It does not establish enzyme mediation,
+    an identified degrading taxon, complete mineralization or field remediation performance.
+  nodes:
+  - node_id: contaminated_loam_zhang2026_soil
+    label: contaminated loam soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.6df8395f3e
+    description: Surface agricultural soil from Nanjing, China, with 49.6% silt, 34.9% sand
+      and 15.5% clay, described as loamy by the source. Air-dried, ground, 2 mm-sieved soil
+      was spiked with phenanthrene in acetone, followed by solvent evaporation and homogenization.
+      The measured initial phenanthrene concentration was 19.27 mg/kg. This laboratory preparation
+      is one instance of contaminated loam, not every pollutant or naturally aged contamination.
+  - node_id: contaminated_loam_zhang2026_nbc
+    label: Wheat-straw nano-biochar addition at 0.3% dry mass
+    node_type: EXPERIMENTAL_FACTOR
+    description: Addition of the study's ball-milled wheat-straw biochar at 0.3% dry soil mass,
+      compared with phenanthrene-spiked soil without carbon amendment. Three separately weighed
+      150 g microcosms per treatment were incubated in individual 250 mL beakers with perforated
+      covers, 30% soil moisture, darkness and 25 degrees C. Repeated aliquots from a beaker
+      are not independent treatment replicates. The comparison does not isolate particle size
+      from the full amendment preparation.
+  - node_id: contaminated_loam_zhang2026_disappearance
+    label: Inhibited-control-corrected phenanthrene disappearance at 60 days
+    node_type: BIOLOGICAL_PROCESS
+    description: Loss of solvent-extractable phenanthrene measured by accelerated solvent extraction
+      and HPLC, corrected using the mean disappearance in matched triplicate autoclaved, sodium-azide-treated
+      microcosms. This operational estimate depends on inhibited-control comparability. It does
+      not measure labelled-carbon mineralization, identify transformation products or eliminate
+      possible matrix changes caused by inhibition treatments.
+  - node_id: contaminated_loam_zhang2026_ppo
+    label: Polyphenol oxidase assay activity on incubation day 28
+    node_type: MOLECULAR_FUNCTION
+    description: Operational colorimetric activity measured in air-dried soil using the study's
+      polyphenol-oxidase kit, with a one-hour substrate reaction at 30 degrees C and absorbance
+      at 430 nm after extraction. It is not an identified protein sequence, in situ phenanthrene
+      oxidation rate or demonstrated mediator of contaminant disappearance. Amendment-related
+      assay effects are not independently excluded.
+  edges:
+  - edge_id: contaminated_loam_zhang2026_has_treatment
+    subject: contaminated_loam_zhang2026_soil
+    predicate: has_experimental_comparison
+    object: contaminated_loam_zhang2026_nbc
+    evidence:
+    - reference: DOI:10.3390/agriculture16171861
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Methods 2.1-2.2, pages 3-4, establish the loam texture, artificial phenanthrene
+        contamination, amendment preparation, three individual microcosms per treatment and
+        common incubation conditions. This is an experiment-context edge, not a claim that habitat
+        identity causes treatment.
+  - edge_id: contaminated_loam_zhang2026_increases_disappearance
+    subject: contaminated_loam_zhang2026_nbc
+    predicate: increases
+    object: contaminated_loam_zhang2026_disappearance
+    evidence:
+    - reference: DOI:10.3390/agriculture16171861
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Results 3.1, visually inspected Figure 1a and Table 1 on page 8 report
+        a 60-day corrected disappearance of 68.17% for NBC versus 58.31% for the phenanthrene-only
+        control, with three microcosms per arm. These are endpoint means, distinct from fitted
+        maximum rates. The figure and table do not give a pairwise significance label for this
+        endpoint; no exact P value is asserted. Matched inhibited controls are described in
+        Methods 2.2, but supplementary Figure S3 and replicate raw data were unavailable. No
+        mineralization or specific biodegradation pathway is inferred.
+  - edge_id: contaminated_loam_zhang2026_increases_ppo_day28
+    subject: contaminated_loam_zhang2026_nbc
+    predicate: increases
+    object: contaminated_loam_zhang2026_ppo
+    evidence:
+    - reference: DOI:10.3390/agriculture16171861
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Methods 2.5 and visually inspected Figure 3b, page 13, support the day-28
+        assay comparison; NBC is in significance group a and phenanthrene-only control in group
+        bc. The caption specifies P < 0.05 for different letters. The day-60 NBC and control
+        groups share a letter and do not support a significant day-60 contrast. This operational
+        assay effect is separate from phenanthrene disappearance; gene copy numbers and community
+        associations do not prove mediation.
+curation_history:
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph contaminated_loam_zhang2026_nbc_responses. Zhang et
+    al. tested a wheat-straw nano-biochar amendment in phenanthrene-spiked agricultural loam.
+    The selected comparison is nano-biochar versus the same contaminated soil without a carbon
+    amendment. The graph separates an operational phenanthrene-disappearance estimate from a
+    day-28 polyphenol-oxidase assay response. It does not establish enzyme mediation, an identified
+    degrading taxon, complete mineralization or field remediation performance. Preserve the
+    cited intervention, measured endpoint and inference limits; this example does not establish
+    comprehensive mechanism coverage for the habitat.
+  llm_assisted: true

@@ -1,8 +1,6 @@
 identifier: habitatmech:GOLD.1ae8ae7f23
 label: gibber plain desert soil
-definition: A soil from an arid desert gibber plain (stony desert pavement armored
-  by wind-polished silcrete or ironstone pebbles), inhabited by xerotolerant and lithobiontic
-  desert soil microorganisms.
+definition: A soil from an arid gibber plain.
 definition_source: HabitatMech
 habitat_category: TERRESTRIAL
 grounding_status: UNGROUNDED
@@ -18,26 +16,84 @@ source_attestations:
   source_id: gold.ecosystem:8082
   source_label: Gibber plain
   source_path: Environmental > Terrestrial > Soil > Desert > Gibber plain
+causal_graphs:
+- graph_id: gibber_soil_jordaan2020_hydration_hydrogen
+  title: Hydration increases hydrogen consumption in Australian gibber-covered desert
+    soil
+  description: Jordaan et al. compared watered and dry microcosms prepared from pooled
+    surface soil at an arid South Australian site with gibber surface rocks. Watering
+    increased the fitted hydrogen-consumption rate constant in subsequent gas-chromatography
+    assays. Heat-killed controls did not consume hydrogen, supporting a biological
+    contribution. The graph does not assign the response to a particular hydrogenase,
+    taxon or carbon-fixation pathway.
+  nodes:
+  - node_id: gibber_soil_jordaan2020_material
+    label: gibber plain desert soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.1ae8ae7f23
+    description: The experimental material was 0-10 cm surface soil from an arid site
+      near Roxby Downs, South Australia, described as sandy surface soil with gibber
+      rocks over clay and clay-loam subsoil. Nine field subsamples were pooled and
+      sieved to 2 mm before microcosm preparation. The experiment therefore represents
+      one composite source material, not nine independent field treatments or every
+      gibber plain.
+  - node_id: gibber_soil_jordaan2020_watering
+    label: Ultrapure-water addition versus dry control during a simulated hydration
+      cycle
+    node_type: EXPERIMENTAL_FACTOR
+    description: Microcosms containing 350 g composite soil were stabilized for ten
+      days at about 28 degrees C under a 12-hour light/dark cycle. Treated vessels
+      received 70 mL water on day 10 and 35 mL on each of days 11 and 12; controls
+      remained dry. Five microcosms per arm were destructively sampled at each time
+      point. The selected contrasts are T2 versus C2 and T3 versus C3, 24 hours after
+      the first and third watering events.
+  - node_id: gibber_soil_jordaan2020_hydrogen_oxidation
+    label: Soil hydrogen consumption measured by headspace depletion
+    node_type: BIOLOGICAL_PROCESS
+    description: Four-gram aliquots were incubated in 120-mL serum vials at 28 degrees
+      C with air supplemented to about 10 ppmv hydrogen. Gas chromatography measured
+      hydrogen disappearance, and exponential fits estimated first-order consumption
+      constants. Wet samples depleted hydrogen to below the atmospheric mixing ratio;
+      autoclaved controls showed no detectable consumption. This is a laboratory gas-uptake
+      response, not an in situ ecosystem flux or proof of hydrogen-dependent carbon
+      fixation.
+  edges:
+  - edge_id: gibber_soil_jordaan2020_has_watering_comparison
+    subject: gibber_soil_jordaan2020_material
+    predicate: has_experimental_comparison
+    object: gibber_soil_jordaan2020_watering
+    evidence:
+    - reference: PMID:33203691
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Methods, Soil collection and processing and Microcosm setup
+        and sampling, page 13, describe the gibber-covered Australian soil and water-versus-dry
+        comparison. Five replicate vessels per arm and sampling point derive from
+        a pooled field collection. The other desert soils used a separate wetting
+        protocol and are not pooled into this comparison.
+  - edge_id: gibber_soil_jordaan2020_watering_increases_hydrogen_consumption
+    subject: gibber_soil_jordaan2020_watering
+    predicate: increases
+    object: gibber_soil_jordaan2020_hydrogen_oxidation
+    evidence:
+    - reference: PMID:33203691
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Results pages 8-9 and visually inspected Figure 3 show higher
+        first-order consumption constants for T2 and T3 than their dry controls, with
+        different significance letters in panel c. Panels a-b and Methods page 15
+        document gas depletion and autoclaved controls. Absolute constants and the
+        reported fold change are not curated because the Results text uses seconds
+        for a wet-treatment constant while the figure axis uses inverse hours. Metagenomes
+        and metatranscriptomes were pooled across replicates and do not establish
+        a specific gene-to-process causal edge. Added hydrogen did not significantly
+        stimulate carbon fixation in the separate tracer assay, so hydrogen-driven
+        carbon fixation is not inferred.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: UNGROUNDED.'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
-  action: CONFIRM_UNGROUNDED
-  changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
-    GOLD ''Environmental > Terrestrial > Soil > Desert > Gibber plain'' denotes arid
-    soil from a stony gibber plain desert (PMID 26785172; DOI:10.1038/ismej.2015.239).
-    Path: Environmental > Terrestrial > Soil > Desert > Gibber plain (source concept
-    habitatmech:GOLD.1ae8ae7f23)'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
-  action: DEFINED
-  changes: 'Defined as ''gibber plain desert soil'' under ENVO:00001998 ''soil''.
-    ITEM curation: GOLD ''Environmental > Terrestrial > Soil > Desert > Gibber plain''
-    denotes arid soil from a stony gibber plain desert (PMID 26785172; DOI:10.1038/ismej.2015.239).
-    Path: Environmental > Terrestrial > Soil > Desert > Gibber plain'
 - timestamp: '2026-10-17T00:00:00Z'
   curator: antigravity
   action: SOURCE_SYNONYM_EXCLUDED
@@ -48,3 +104,40 @@ curation_history:
     ambiguous, or names a host/disease/process rather than the defined habitat 'gibber
     plain desert soil'; suppress automatic exact-synonym retention while preserving
     verbatim source provenance.
+- timestamp: '2026-12-11T00:00:00Z'
+  curator: codex-gpt-6
+  action: CONFIRM_UNGROUNDED
+  changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
+    GOLD path ''Environmental > Terrestrial > Soil > Desert > Gibber plain'' denotes
+    soil material in an arid gibber-plain setting, not the landform itself. Retain
+    the soil parent and a minimal setting-based definition. Jordaan et al. describe
+    arid Australian surface soil with gibber rocks and directly test its hydration
+    response (PMID 33203691; DOI:10.1128/mSystems.01131-20), Methods Soil collection
+    and processing, page 13. The definition does not prescribe particular stone minerals
+    or microbial inhabitants. Correct the previously mismatched citations; preserve
+    source provenance and the separate BioSample count. (source concept habitatmech:GOLD.1ae8ae7f23)'
+- timestamp: '2026-12-11T00:00:00Z'
+  curator: codex-gpt-6
+  action: DEFINED
+  changes: 'Defined as ''gibber plain desert soil'' under ENVO:00001998 ''soil''.
+    ITEM curation: GOLD path ''Environmental > Terrestrial > Soil > Desert > Gibber
+    plain'' denotes soil material in an arid gibber-plain setting, not the landform
+    itself. Retain the soil parent and a minimal setting-based definition. Jordaan
+    et al. describe arid Australian surface soil with gibber rocks and directly test
+    its hydration response (PMID 33203691; DOI:10.1128/mSystems.01131-20), Methods
+    Soil collection and processing, page 13. The definition does not prescribe particular
+    stone minerals or microbial inhabitants. Correct the previously mismatched citations;
+    preserve source provenance and the separate BioSample count.'
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph gibber_soil_jordaan2020_hydration_hydrogen.
+    Jordaan et al. compared watered and dry microcosms prepared from pooled surface
+    soil at an arid South Australian site with gibber surface rocks. Watering increased
+    the fitted hydrogen-consumption rate constant in subsequent gas-chromatography
+    assays. Heat-killed controls did not consume hydrogen, supporting a biological
+    contribution. The graph does not assign the response to a particular hydrogenase,
+    taxon or carbon-fixation pathway. Preserve the cited intervention, measured endpoint
+    and inference limits; this example does not establish comprehensive mechanism
+    coverage for the habitat.
+  llm_assisted: true

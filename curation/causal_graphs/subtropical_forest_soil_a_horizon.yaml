@@ -1,0 +1,135 @@
+identifier: habitatmech:GOLD.224d905e99
+curation_history:
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph subtropical_a_zhang2013_isotope_constrained_nitrogen_transfers.
+    Zhang et al. 2013 explicitly sampled mineral A horizons at 0-20 cm after removing the O
+    horizon. This example is restricted to sample 12, a natural Cinnamomum camphora forest at
+    southern site 6 (27 degrees 59 minutes N, 117 degrees 25 minutes E), classified by the authors
+    as subtropical; Table 3 identifies Haplustalfs and Table 1 reports pH 4.2. Three grid subsamples
+    were pooled, sieved at 2 mm and stored at 4 C until analysis within two months of August
+    2009 collection. Laboratory incubations used 30 g fresh soil in 250 mL flasks, 60% water-holding
+    capacity and 25 C for 144 hours. Parallel ammonium-nitrate treatments labeled either ammonium
+    or nitrate at 20 atom% excess and supplied 50 micrograms N per gram soil as each ion, with
+    three laboratory repetitions. Flasks were opened for one hour every two days; ammonium/nitrate
+    concentrations and isotope enrichments were measured at 0.5, 24, 72 and 144 hours. A process-based
+    model fit these time series using MCMC parameter optimization and AIC model selection. The
+    graph represents model-inferred transfers constrained by isotope data, not direct measurements
+    of microbial uptake or enzyme activity. The organic-N compartments are conceptual model
+    pools. No causal effect of pH, climate or vegetation, no separate microbial versus abiotic
+    nitrate immobilization fraction, and no field retention or leaching reduction is established
+    by this selected assay. Model uncertainty is distinct from variation among independently
+    sampled forests. Preserve the cited intervention, measured endpoint and inference limits;
+    this example does not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true
+causal_graphs:
+- graph_id: subtropical_a_zhang2013_isotope_constrained_nitrogen_transfers
+  title: 'Subtropical forest A horizon: isotope-constrained modeled nitrogen transfers'
+  description: Zhang et al. 2013 explicitly sampled mineral A horizons at 0-20 cm after removing
+    the O horizon. This example is restricted to sample 12, a natural Cinnamomum camphora forest
+    at southern site 6 (27 degrees 59 minutes N, 117 degrees 25 minutes E), classified by the
+    authors as subtropical; Table 3 identifies Haplustalfs and Table 1 reports pH 4.2. Three
+    grid subsamples were pooled, sieved at 2 mm and stored at 4 C until analysis within two
+    months of August 2009 collection. Laboratory incubations used 30 g fresh soil in 250 mL
+    flasks, 60% water-holding capacity and 25 C for 144 hours. Parallel ammonium-nitrate treatments
+    labeled either ammonium or nitrate at 20 atom% excess and supplied 50 micrograms N per gram
+    soil as each ion, with three laboratory repetitions. Flasks were opened for one hour every
+    two days; ammonium/nitrate concentrations and isotope enrichments were measured at 0.5,
+    24, 72 and 144 hours. A process-based model fit these time series using MCMC parameter optimization
+    and AIC model selection. The graph represents model-inferred transfers constrained by isotope
+    data, not direct measurements of microbial uptake or enzyme activity. The organic-N compartments
+    are conceptual model pools. No causal effect of pH, climate or vegetation, no separate microbial
+    versus abiotic nitrate immobilization fraction, and no field retention or leaching reduction
+    is established by this selected assay. Model uncertainty is distinct from variation among
+    independently sampled forests.
+  nodes:
+  - node_id: subtropical_a_zhang2013_horizon
+    label: subtropical forest soil A horizon
+    node_type: HABITAT
+    description: Explicit A-horizon sample 12 under natural Cinnamomum camphora forest, southern
+      site 6; other sites and field incubations are excluded.
+    grounding: habitatmech:GOLD.224d905e99
+  - node_id: subtropical_a_zhang2013_modeled_mineralization
+    label: Gross organic-N mineralization inferred by isotope model
+    node_type: COMMUNITY_PROCESS
+    description: Sum of modeled mineralization from labile and recalcitrant organic-N pools
+      to ammonium; not a directly isolated microbial reaction.
+  - node_id: subtropical_a_zhang2013_modeled_nitrate_immobilization
+    label: Nitrate immobilization inferred by isotope model
+    node_type: COMMUNITY_PROCESS
+    description: Modeled transfer of nitrate N to the conceptual recalcitrant organic-N pool.
+      Microbial biomass incorporation and abiotic pathways were not separately quantified.
+  - node_id: subtropical_a_zhang2013_ammonium
+    label: Ammonium in the assayed mineral-N pool
+    node_type: CHEMICAL
+    description: Ammonium concentration and isotope enrichment constrain model fitting.
+  - node_id: subtropical_a_zhang2013_nitrate
+    label: Nitrate in the assayed mineral-N pool
+    node_type: CHEMICAL
+    description: Nitrate concentration and isotope enrichment constrain model fitting.
+  - node_id: subtropical_a_zhang2013_organic_n_pool
+    label: Conceptual recalcitrant organic-N model pool
+    node_type: CHEMICAL
+    description: A model compartment, not a chemically isolated stable-humus fraction or measured
+      microbial biomass pool.
+  edges:
+  - edge_id: subtropical_a_zhang2013_mineralization_context
+    subject: subtropical_a_zhang2013_horizon
+    predicate: supports_model_inferred_process
+    object: subtropical_a_zhang2013_modeled_mineralization
+    evidence:
+    - reference: PMID:23907561
+      supports: SUPPORT
+      evidence_source: COMPUTATIONAL
+      notes: Original Methods specify the A-horizon sampling and isotope incubations; Tables
+        1 and 3 identify sample 12. Table 2 reports gross organic-N mineralization inferred
+        from the laboratory isotope model for that sample.
+  - edge_id: subtropical_a_zhang2013_immobilization_context
+    subject: subtropical_a_zhang2013_horizon
+    predicate: supports_model_inferred_process
+    object: subtropical_a_zhang2013_modeled_nitrate_immobilization
+    evidence:
+    - reference: PMID:23907561
+      supports: SUPPORT
+      evidence_source: COMPUTATIONAL
+      notes: Original Table 2 gives positive modeled nitrate immobilization for sample 12. The
+        graph stays within this selected A-horizon laboratory sample; regional comparisons and
+        model-based retention ratios are excluded.
+  - edge_id: subtropical_a_zhang2013_ammonium_production
+    subject: subtropical_a_zhang2013_modeled_mineralization
+    predicate: produces
+    object: subtropical_a_zhang2013_ammonium
+    evidence:
+    - reference: PMID:23907561
+      supports: SUPPORT
+      evidence_source: COMPUTATIONAL
+      notes: Table 2 reports sample 12 gross mineralization M = 3.70 plus or minus 0.12 mg N
+        per kg soil per day. Methods define M as the sum of mineralization from two conceptual
+        organic-N pools, and Figure 4 caption identifies ammonium as the product. Parameter
+        means and standard deviations arise from the fitted probability distributions; this
+        is not an independently measured reaction flux or a between-forest standard deviation.
+  - edge_id: subtropical_a_zhang2013_nitrate_consumption
+    subject: subtropical_a_zhang2013_modeled_nitrate_immobilization
+    predicate: consumes
+    object: subtropical_a_zhang2013_nitrate
+    evidence:
+    - reference: PMID:23907561
+      supports: SUPPORT
+      evidence_source: COMPUTATIONAL
+      notes: Table 2 reports sample 12 nitrate immobilization I_NO3 = 0.11 plus or minus 0.03
+        mg N per kg soil per day. Figure 4 caption defines the modeled nitrate-to-organic-N
+        transfer. This rate is constrained by mineral-N concentrations and isotope time series
+        rather than direct biomass isotope recovery.
+  - edge_id: subtropical_a_zhang2013_organic_n_transfer
+    subject: subtropical_a_zhang2013_modeled_nitrate_immobilization
+    predicate: transfers_nitrogen_to
+    object: subtropical_a_zhang2013_organic_n_pool
+    evidence:
+    - reference: PMID:23907561
+      supports: SUPPORT
+      evidence_source: COMPUTATIONAL
+      notes: Figure 4 caption explicitly assigns I_NO3 to nitrate immobilization into the recalcitrant
+        organic-N model pool. Table 2 provides the positive fitted rate for sample 12. Neither
+        the chemical identity or persistence of this conceptual pool nor a uniquely microbial
+        assimilation pathway is established.

@@ -12,6 +12,130 @@ source_attestations:
   source_id: gold.ecosystem:8216
   source_label: Salt marsh
   source_path: Environmental > Terrestrial > Soil > Wetlands > Salt marsh
+causal_graphs:
+- graph_id: wetland_saltmarsh_kiene1986_aldicarb_response
+  title: 'Wetland salt-marsh soil: methane and methylamine responses to aldicarb in
+    anoxic slurries'
+  description: Kiene and Capone 1986 collected soil cores under Spartina alterniflora
+    stands at Flax Pond, Old Field, New York. The original Methods call these soil
+    cores and then describe homogenized marsh sediment-soil slurries; the selected
+    experiment is this marsh soil material, not the separate freshwater aquifer samples.
+    Slurries had salinity about 27 g per litre and sulfate about 22 mM. The Figure
+    3 assay used 50 mL slurry in 125 mL Erlenmeyer flasks, flushed for one minute
+    with N2, rubber-stoppered and incubated at 25 C with gentle shaking. Treatments
+    were 42 micromoles aldicarb in acetone, 8 mM 2-bromoethanesulfonic acid (BES),
+    both together, and an equal-acetone control. Figure 3 reports duplicate laboratory
+    flasks with standard-deviation error bars over eight days. Methane in headspace
+    was measured by gas chromatography with flame-ionization detection. Monomethylamine
+    was determined by a separate gas-chromatographic method using room-temperature
+    sample evaporation to avoid artifactual aldicarb hydrolysis; the detection limit
+    was 5 micromoles per flask, recovery exceeded 90%, and no recovery correction
+    was applied. Aldicarb increased methane accumulation and produced early detectable
+    monomethylamine; BES cotreatment suppressed the methane response. These are experimentally
+    observed treatment effects. The graph deliberately represents methane and methylamine
+    as parallel measured responses rather than a proven methylamine-to-methane mediation
+    chain. The authors could not obtain an N-methyl carbon tracer, and attempts to
+    determine whether aldicarb hydrolysis was biological or chemical using killed
+    controls failed because those treatments interfered with methylamine analysis.
+    Their separate statement that methane formation was blocked by killed controls
+    is qualitative and reported without displayed data. No unique organism, enzyme,
+    hydrolysis pathway, stoichiometric carbon conversion, environmental concentration
+    or field methane emission is asserted. The original paper contains other carbamates,
+    doses and aquifer experiments; they are not pooled into this selected Figure 3
+    contrast.
+  nodes:
+  - node_id: wetland_saltmarsh_kiene1986_soil
+    label: wetland salt marsh soil
+    node_type: HABITAT
+    description: Soil cores from Spartina alterniflora stands in the Flax Pond salt
+      marsh, subsequently homogenized into anoxic slurries.
+    grounding: habitatmech:GOLD.3d17e0fdbe
+  - node_id: wetland_saltmarsh_kiene1986_aldicarb
+    label: Aldicarb addition to anoxic salt-marsh soil slurry
+    node_type: EXPERIMENTAL_FACTOR
+    description: 42 micromoles per 50 mL slurry, equivalent to 840 micromolar, added
+      in acetone; compared with equal acetone without aldicarb.
+  - node_id: wetland_saltmarsh_kiene1986_methylamine_amount
+    label: Detectable early monomethylamine accumulation
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Measured amount in slurry aliquots, with a 5-micromole-per-flask
+      detection limit; not an isotope-resolved hydrolysis flux.
+  - node_id: wetland_saltmarsh_kiene1986_methane_accumulation
+    label: Headspace methane accumulation during incubation
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Whole-flask methane measured over eight days. No compound-specific
+      carbon tracing or field flux extrapolation is supplied.
+  - node_id: wetland_saltmarsh_kiene1986_bes_cotreatment
+    label: BES cotreatment of aldicarb-amended slurry
+    node_type: EXPERIMENTAL_FACTOR
+    description: 8 mM 2-bromoethanesulfonic acid with the same aldicarb dose, compared
+      with aldicarb alone. This is an inhibitor treatment, not a genetic or taxon-specific
+      intervention.
+  edges:
+  - edge_id: wetland_saltmarsh_kiene1986_aldicarb_context
+    subject: wetland_saltmarsh_kiene1986_soil
+    predicate: has_experimental_exposure
+    object: wetland_saltmarsh_kiene1986_aldicarb
+    evidence:
+    - reference: PMID:16347082
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Methods pages 1247-1248 identify the marsh soil cores, salinity,
+        sulfate, N2 flushing and 25 C incubation. Original Figure 3 on page 1249 specifies
+        50 mL slurry, 42 micromoles aldicarb and duplicate flasks. The separate organic-rich
+        freshwater aquifer experiment is excluded.
+  - edge_id: wetland_saltmarsh_kiene1986_methylamine_response
+    subject: wetland_saltmarsh_kiene1986_aldicarb
+    predicate: increases
+    object: wetland_saltmarsh_kiene1986_methylamine_amount
+    evidence:
+    - reference: PMID:16347082
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Figure 3B and accompanying text show monomethylamine appearing
+        shortly after aldicarb addition, with none detected in equal-acetone controls
+        or BES-only treatments. Amounts later decline. This supports an early treatment-associated
+        increase, not a monotonic eight-day accumulation. The original authors could
+        not separate biological from chemical aldicarb hydrolysis because killed-control
+        treatments interfered with this analysis.
+  - edge_id: wetland_saltmarsh_kiene1986_methane_response
+    subject: wetland_saltmarsh_kiene1986_aldicarb
+    predicate: increases
+    object: wetland_saltmarsh_kiene1986_methane_accumulation
+    evidence:
+    - reference: PMID:16347082
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Figure 3A shows greater headspace methane accumulation with
+        aldicarb than equal-acetone controls over the eight-day assay. Plotted values
+        are duplicate-flask means with standard deviations. The graph uses the qualitative
+        original contrast without inventing a significance test or precise digitized
+        effect size.
+  - edge_id: wetland_saltmarsh_kiene1986_inhibitor_context
+    subject: wetland_saltmarsh_kiene1986_soil
+    predicate: has_experimental_exposure
+    object: wetland_saltmarsh_kiene1986_bes_cotreatment
+    evidence:
+    - reference: PMID:16347082
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Figure 3 caption and Results on page 1249 explicitly include
+        8 mM BES plus 42 micromoles aldicarb and BES-only arms. Only the cotreatment-versus-aldicarb-alone
+        comparison is represented by the inhibitory edge.
+  - edge_id: wetland_saltmarsh_kiene1986_inhibitor_response
+    subject: wetland_saltmarsh_kiene1986_bes_cotreatment
+    predicate: inhibits
+    object: wetland_saltmarsh_kiene1986_methane_accumulation
+    evidence:
+    - reference: PMID:16347082
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Figure 3A and Results show that 8 mM BES cotreatment blocks
+        the large methane increase observed with aldicarb alone. BES did not prevent
+        early monomethylamine appearance, and some monomethylamine disappeared even
+        when methane was inhibited. The graph therefore does not assign all methylamine
+        loss to methanogenesis or prove that methylamine mediates all aldicarb-stimulated
+        methane.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -45,3 +169,36 @@ curation_history:
     > Terrestrial > Soil > Wetlands > Salt marsh' is broader or context-dependent
     outside its GOLD path and is not an exact synonym of 'wetland salt marsh soil';
     suppress automatic exact-synonym retention while preserving verbatim source provenance.
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph wetland_saltmarsh_kiene1986_aldicarb_response.
+    Kiene and Capone 1986 collected soil cores under Spartina alterniflora stands
+    at Flax Pond, Old Field, New York. The original Methods call these soil cores
+    and then describe homogenized marsh sediment-soil slurries; the selected experiment
+    is this marsh soil material, not the separate freshwater aquifer samples. Slurries
+    had salinity about 27 g per litre and sulfate about 22 mM. The Figure 3 assay
+    used 50 mL slurry in 125 mL Erlenmeyer flasks, flushed for one minute with N2,
+    rubber-stoppered and incubated at 25 C with gentle shaking. Treatments were 42
+    micromoles aldicarb in acetone, 8 mM 2-bromoethanesulfonic acid (BES), both together,
+    and an equal-acetone control. Figure 3 reports duplicate laboratory flasks with
+    standard-deviation error bars over eight days. Methane in headspace was measured
+    by gas chromatography with flame-ionization detection. Monomethylamine was determined
+    by a separate gas-chromatographic method using room-temperature sample evaporation
+    to avoid artifactual aldicarb hydrolysis; the detection limit was 5 micromoles
+    per flask, recovery exceeded 90%, and no recovery correction was applied. Aldicarb
+    increased methane accumulation and produced early detectable monomethylamine;
+    BES cotreatment suppressed the methane response. These are experimentally observed
+    treatment effects. The graph deliberately represents methane and methylamine as
+    parallel measured responses rather than a proven methylamine-to-methane mediation
+    chain. The authors could not obtain an N-methyl carbon tracer, and attempts to
+    determine whether aldicarb hydrolysis was biological or chemical using killed
+    controls failed because those treatments interfered with methylamine analysis.
+    Their separate statement that methane formation was blocked by killed controls
+    is qualitative and reported without displayed data. No unique organism, enzyme,
+    hydrolysis pathway, stoichiometric carbon conversion, environmental concentration
+    or field methane emission is asserted. The original paper contains other carbamates,
+    doses and aquifer experiments; they are not pooled into this selected Figure 3
+    contrast. Preserve the cited intervention, measured endpoint and inference limits;
+    this example does not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true

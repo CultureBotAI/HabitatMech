@@ -37,8 +37,119 @@ characteristic_taxa:
   score: 3.0
   rank: 2
   candidate_pool: 2
+causal_graphs:
+- graph_id: stem_nodule_giraud2000_mutant_responses
+  title: Stem-inoculation responses to an ORS278 pufLM disruption
+  description: Three parallel responses of Aeschynomene sensitiva to the tested Bradyrhizobium
+    strain contrast. Root inoculation and the hmuO mutant provide separate context
+    controls. No complementation rescue is reported. The reported per-nodule activity
+    is similar and divides five-week whole-plant activity by a 15-day nodule count;
+    the experiment does not establish a direct loss of nitrogenase activity within
+    each nodule, an isolated PufL/PufM mechanism or a universal response of stem-nodule
+    symbioses.
+  nodes:
+  - node_id: stem_nodule_giraud2000_habitat
+    label: stem nodule
+    node_type: HABITAT
+    grounding: BTO:0001816
+    description: Anatomical microbial habitat formed on Aeschynomene sensitiva stems
+      in the selected inoculation experiment. The host species and Bradyrhizobium
+      ORS278 assay are examples, not the habitat identity.
+  - node_id: stem_nodule_giraud2000_mutant
+    label: Stem inoculation with ORS278 278ΔpufLM instead of wild type
+    node_type: EXPERIMENTAL_FACTOR
+    description: Four-week-old Aeschynomene sensitiva plants were painted on stems
+      with washed bacterial suspension at OD600 0.5. The 278ΔpufLM construct replaces
+      part of the pufL/pufM region with a lacZ-kanamycin-resistance cassette. Greenhouse
+      conditions were 27–36 C and 70–80% relative humidity. This node denotes the
+      tested mutant-versus-wild-type strain comparison, without assigning its entire
+      effect to an isolated protein.
+  - node_id: stem_nodule_giraud2000_nodules
+    label: Stem nodule count per plant at 15 days
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Table 1 reports 9 ± 3 stem nodules per mutant-inoculated plant versus
+      19 ± 3 for wild type at 15 days; means ± standard errors of ten individual plants.
+  - node_id: stem_nodule_giraud2000_ara
+    label: Whole-plant acetylene-reduction activity at five weeks
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Table 1 reports 34 ± 5 versus 75 ± 11 micromoles per hour per plant
+      for the mutant and wild type, respectively. Acetylene reduction is the measured
+      proxy for nitrogenase activity, not a direct N2 incorporation flux.
+  - node_id: stem_nodule_giraud2000_mass
+    label: Plant dry mass at five weeks
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Table 1 reports 0.97 ± 0.2 versus 1.94 ± 0.3 grams per plant for
+      the mutant and wild type, respectively; means ± standard errors of ten plants.
+  edges:
+  - edge_id: stem_nodule_giraud2000_assay
+    subject: stem_nodule_giraud2000_habitat
+    predicate: has_host_inoculation_experiment
+    object: stem_nodule_giraud2000_mutant
+    evidence:
+    - reference: PMID:11114184
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: DOI:10.1073/pnas.250484097. Original Plant Tests Methods and Table 1
+        distinguish stem from root inoculation. This edge records experimental context;
+        PREGO taxon association is not its causal evidence.
+  - edge_id: stem_nodule_giraud2000_nodules_response
+    subject: stem_nodule_giraud2000_mutant
+    predicate: decreases
+    object: stem_nodule_giraud2000_nodules
+    evidence:
+    - reference: PMID:11114184
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: DOI:10.1073/pnas.250484097. Original Table 1 and its complete footnotes;
+        Symbiotic Phenotypes Results. Nodule count was measured 15 days after inoculation.
+        The authors report the phenotype in three independent experiments; the table
+        summarizes ten individual plants with standard errors and provides no contrast-specific
+        P value. These are parallel mutant-comparison outcomes. No direct mediation
+        between nodule number, enzyme activity and growth is asserted.
+  - edge_id: stem_nodule_giraud2000_ara_response
+    subject: stem_nodule_giraud2000_mutant
+    predicate: decreases
+    object: stem_nodule_giraud2000_ara
+    evidence:
+    - reference: PMID:11114184
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: DOI:10.1073/pnas.250484097. Original Table 1 and its complete footnotes;
+        Symbiotic Phenotypes Results. The whole-plant acetylene reduction assay was
+        performed five weeks after inoculation. The authors report the phenotype in
+        three independent experiments; the table summarizes ten individual plants
+        with standard errors and provides no contrast-specific P value. These are
+        parallel mutant-comparison outcomes. No direct mediation between nodule number,
+        enzyme activity and growth is asserted.
+  - edge_id: stem_nodule_giraud2000_mass_response
+    subject: stem_nodule_giraud2000_mutant
+    predicate: decreases
+    object: stem_nodule_giraud2000_mass
+    evidence:
+    - reference: PMID:11114184
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: DOI:10.1073/pnas.250484097. Original Table 1 and its complete footnotes;
+        Symbiotic Phenotypes Results. Plant dry mass was measured five weeks after
+        inoculation. The authors report the phenotype in three independent experiments;
+        the table summarizes ten individual plants with standard errors and provides
+        no contrast-specific P value. These are parallel mutant-comparison outcomes.
+        No direct mediation between nodule number, enzyme activity and growth is asserted.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph stem_nodule_giraud2000_mutant_responses.
+    Three parallel responses of Aeschynomene sensitiva to the tested Bradyrhizobium
+    strain contrast. Root inoculation and the hmuO mutant provide separate context
+    controls. No complementation rescue is reported. The reported per-nodule activity
+    is similar and divides five-week whole-plant activity by a 15-day nodule count;
+    the experiment does not establish a direct loss of nitrogenase activity within
+    each nodule, an isolated PufL/PufM mechanism or a universal response of stem-nodule
+    symbioses. Preserve the cited intervention, measured endpoint and inference limits;
+    this example does not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true

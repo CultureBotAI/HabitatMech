@@ -20,6 +20,108 @@ source_attestations:
   assertion_count: 9
   assertion_unit: ORGANISM
   notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: city_park_soil_liu2025_pbcl2_n2o
+  title: Lead chloride amendment changes the timing and cumulative N2O response of
+    city park soil
+  description: Liu et al. incubated one composite of surface soils collected from
+    six urban parks in Linan, China. This graph selects the highest PbCl2 amendment
+    and its water control, with the same urea addition and moisture in both arms.
+    It separates increased day-14 emission rate and 28-day cumulative emissions from
+    the decreased day-28 rate. It represents this fertilized laboratory soil preparation,
+    not field emissions or independent replication across six parks. No isolated lead-ion
+    effect, enzyme activity, microbial taxon or gene-mediated pathway is established.
+  nodes:
+  - node_id: city_park_soil_liu2025_soil
+    label: city park soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.046cccd783
+    description: One composite of 18 surface soil samples from tree, shrub and herbaceous
+      areas in six urban parks in Linan, Hangzhou. Sampling depth was 0-20 cm. The
+      six locations, including a university campus park, were pooled before treatment;
+      park-level effects cannot be estimated from these laboratory replicates.
+  - node_id: city_park_soil_liu2025_pb240
+    label: PbCl2 amendment supplying 240 mg Pb per kg soil
+    node_type: EXPERIMENTAL_FACTOR
+    description: Addition of 2 mL PbCl2 solution supplying 240 mg Pb per kg dry soil,
+      compared with 2 mL deionized water. Each 250 mL bottle contained fresh soil
+      equivalent to 26 g dry soil, urea supplying 100 mg N per kg, and water adjusted
+      to 60% water-holding capacity. Incubation was in darkness at 25 degrees C for
+      28 days. Four replicate bottles per treatment were used for the gas time course;
+      five parallel destructive-sampling groups were separate. Chloride and solution
+      acidity were not independently controlled.
+  - node_id: city_park_soil_liu2025_day14
+    label: Soil N2O emission rate on incubation day 14
+    node_type: BIOLOGICAL_PROCESS
+    description: Operational N2O emission rate measured in the gas-sampling incubation
+      bottles on day 14. The experiment does not partition nitrification, denitrification
+      or possible abiotic contributions to net N2O production.
+  - node_id: city_park_soil_liu2025_day28
+    label: Soil N2O emission rate on incubation day 28
+    node_type: BIOLOGICAL_PROCESS
+    description: Operational N2O emission rate measured at the end of the same 28-day
+      laboratory incubation. This endpoint is distinct from cumulative emissions over
+      the incubation.
+  - node_id: city_park_soil_liu2025_cumulative
+    label: Cumulative soil N2O emissions over 28 incubation days
+    node_type: BIOLOGICAL_PROCESS
+    description: Cumulative emissions estimated by integrating successive measured
+      rates over the 28-day laboratory incubation. Gas measurements occurred on days
+      0, 1, 2, 3, 5, 7, 14, 21 and 28. This is not a continuously measured field flux
+      or a direct enzyme assay.
+  edges:
+  - edge_id: city_park_soil_liu2025_has_treatment
+    subject: city_park_soil_liu2025_soil
+    predicate: has_experimental_comparison
+    object: city_park_soil_liu2025_pb240
+    evidence:
+    - reference: https://castjournals.cast.org.cn/joweb/zghjkx/EN/1314918381740982374
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Liu et al., China Environmental Science 45(10), 5657-5670 (2025), original
+        Methods 1.1-1.4 on pages 5658-5659 describe the pooled urban-park soils, five
+        amendment levels, four replicates per treatment, equal urea addition, moisture
+        control and incubation schedule. This context edge locates the experiment;
+        habitat identity does not cause experimental treatment.
+  - edge_id: city_park_soil_liu2025_increases_day14
+    subject: city_park_soil_liu2025_pb240
+    predicate: increases
+    object: city_park_soil_liu2025_day14
+    evidence:
+    - reference: https://castjournals.cast.org.cn/joweb/zghjkx/EN/1314918381740982374
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Results 2.1 and visually inspected original Figure 1(a-1), page 5660,
+        show the Pb240 rate above the control on day 14, in different significance
+        groups. Methods specify one-way ANOVA followed by Duncan comparisons at P
+        < 0.05. The endpoint does not establish a sustained increase on every sampling
+        day or isolate enzyme mediation.
+  - edge_id: city_park_soil_liu2025_decreases_day28
+    subject: city_park_soil_liu2025_pb240
+    predicate: decreases
+    object: city_park_soil_liu2025_day28
+    evidence:
+    - reference: https://castjournals.cast.org.cn/joweb/zghjkx/EN/1314918381740982374
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Results 2.1 and visually inspected original Figure 1(a-2), page 5660,
+        show a lower day-28 rate for Pb240 than control, with different significance
+        letters. This later rate decrease coexists with increased cumulative emissions
+        and must not be replaced by an unqualified emission-rate increase.
+  - edge_id: city_park_soil_liu2025_increases_cumulative
+    subject: city_park_soil_liu2025_pb240
+    predicate: increases
+    object: city_park_soil_liu2025_cumulative
+    evidence:
+    - reference: https://castjournals.cast.org.cn/joweb/zghjkx/EN/1314918381740982374
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Results 2.1 and visually inspected Figure 1(b), page 5660, show Pb240
+        above the control for cumulative 28-day emissions, in significance groups
+        a and c. The reported relative increase is 26.26%. The selected causal contrast
+        is the complete PbCl2 amendment under equal urea and moisture conditions.
+        Gene abundances, pH correlations and proposed reductase responses do not identify
+        an experimentally established mediator.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -50,3 +152,17 @@ curation_history:
     > Terrestrial > Soil > City park' is context-dependent, ambiguous, or names a
     host/disease/process rather than the defined habitat 'city park soil'; suppress
     automatic exact-synonym retention while preserving verbatim source provenance.
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph city_park_soil_liu2025_pbcl2_n2o. Liu et
+    al. incubated one composite of surface soils collected from six urban parks in
+    Linan, China. This graph selects the highest PbCl2 amendment and its water control,
+    with the same urea addition and moisture in both arms. It separates increased
+    day-14 emission rate and 28-day cumulative emissions from the decreased day-28
+    rate. It represents this fertilized laboratory soil preparation, not field emissions
+    or independent replication across six parks. No isolated lead-ion effect, enzyme
+    activity, microbial taxon or gene-mediated pathway is established. Preserve the
+    cited intervention, measured endpoint and inference limits; this example does
+    not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true

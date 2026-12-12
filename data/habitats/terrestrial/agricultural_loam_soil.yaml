@@ -15,6 +15,135 @@ source_attestations:
   source_path: Environmental > Terrestrial > Soil > Loam > Agricultural soil
   assertion_count: 77
   assertion_unit: ORGANISM
+causal_graphs:
+- graph_id: agricultural_loam_zhang2012_dcd_response
+  title: Dicyandiamide responses in an acidic agricultural-loam incubation
+  description: A bounded example using soil from a fertilized, long-established Hangzhou
+    tea orchard. Its agricultural use is explicit in the Methods. Attachment to loam
+    is a curator inference from Table 1 measurements of 43.4% sand, 41.2% silt and
+    15.4% clay, compatible with the native definition; the authors did not supply
+    that texture-class label. DCD treatment has four parallel measured nitrogen-pool,
+    DNA-copy and isotope-label responses. No causal texture effect, field loss, crop
+    response or enzyme-specific binding mechanism is inferred. This is the same experiment
+    used by the existing loam and orchard-soil examples, not independent additional
+    evidence.
+  nodes:
+  - node_id: agricultural_loam_loam
+    label: agricultural loam soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.842c30e44d
+    description: Soil with a loam texture used for agriculture. The experimental material
+      came from a 50-year-old tea orchard receiving substantial nitrogen fertilizer.
+      Its measured particle-size proportions support the loam assignment by curator
+      inference. The paper does not identify the original GOLD observations.
+  - node_id: agricultural_loam_hangzhou_soil_dcd_treatment
+    label: dicyandiamide treatment of Hangzhou soil microcosms
+    node_type: EXPERIMENTAL_FACTOR
+    description: Zhang et al. 2012 studied Hangzhou soil from a 50-year-old tea orchard
+      (the source authors' habitat description), sampled at 0-20 cm as a composite
+      of nine cores and sieved to 2 mm. Water pH was 4.20. DNA-SIP incubations contained
+      10 g fresh soil in 120 ml bottles, 5% 12CO2 or 13CO2, with or without 50 mg
+      dicyandiamide per kg soil. Bottles were incubated at 28 C in darkness, aerated
+      every two days with headspace CO2 restored, and destructively sampled in triplicate
+      at 0, 15 and 30 days. This is a specific acidic tea-orchard-soil example, not
+      all orchard soils.
+  - node_id: agricultural_loam_hangzhou_nitrate_accumulation
+    label: extractable soil nitrate accumulation
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Nitrate measured in a KCl extract during the DNA-SIP incubation,
+      not field leaching or gross nitrification.
+  - node_id: agricultural_loam_hangzhou_ammonium_accumulation
+    label: extractable soil ammonium accumulation
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Ammonium measured in a KCl extract; accumulation does not identify
+      the gross organic-nitrogen mineralization rate.
+  - node_id: agricultural_loam_hangzhou_archaeal_amoa_copy_abundance
+    label: soil thaumarchaeal amoA gene-copy abundance
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: qPCR copy number in extracted soil DNA. This is neither transcript
+      expression nor measured ammonia-monooxygenase protein activity.
+  - node_id: agricultural_loam_hangzhou_archaeal_amoa_heavy_dna_fraction
+    label: thaumarchaeal amoA signal in 13C-enriched DNA fractions
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Relative qPCR signal along the CsCl DNA-density gradient after 13CO2
+      labeling, compared with 12CO2 controls. No particular active protein accession
+      is resolved.
+  edges:
+  - edge_id: agricultural_loam_loam_has_hangzhou_dcd_example
+    subject: agricultural_loam_loam
+    predicate: has_studied_perturbation
+    object: agricultural_loam_hangzhou_soil_dcd_treatment
+    evidence:
+    - reference: PMID:22134644
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Zhang et al. 2012 studied Hangzhou soil from a 50-year-old tea orchard
+        (the source authors'' habitat description), sampled at 0-20 cm as a composite
+        of nine cores and sieved to 2 mm. Water pH was 4.20. DNA-SIP incubations contained
+        10 g fresh soil in 120 ml bottles, 5% 12CO2 or 13CO2, with or without 50 mg
+        dicyandiamide per kg soil. Bottles were incubated at 28 C in darkness, aerated
+        every two days with headspace CO2 restored, and destructively sampled in triplicate
+        at 0, 15 and 30 days. This is a specific acidic tea-orchard-soil example,
+        not all orchard soils. Habitat attachment additionally uses Table 1: HZ sand
+        43.4%, silt 41.2%, clay 15.4%. Calling this a loam example is an explicit
+        curator inference from those measurements, not an author-supplied texture
+        name or evidence of a causal texture effect. The sampled tea orchard received
+        fertilizer, supporting agricultural use. This graph retains a soil-material
+        owner and does not redefine the distinct loam-agricultural-land ecosystem
+        record.'
+  - edge_id: agricultural_loam_hangzhou_dcd_decreases_nitrate_accumulation
+    subject: agricultural_loam_hangzhou_soil_dcd_treatment
+    predicate: decreases
+    object: agricultural_loam_hangzhou_nitrate_accumulation
+    evidence:
+    - reference: PMID:22134644
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Zhang et al. 2012, DNA-SIP Results and Fig. 5A visually inspected: nitrate
+        in untreated HZ soil increased from 31.3 to approximately 45-46 micrograms
+        NO3-N per gram soil by day 30, whereas the matched DCD treatments showed no
+        apparent accumulation. Results are for this incubation; the broader five-soil
+        experiment included only partial inhibition in TY soil.'
+  - edge_id: agricultural_loam_hangzhou_dcd_increases_ammonium_accumulation
+    subject: agricultural_loam_hangzhou_soil_dcd_treatment
+    predicate: increases
+    object: agricultural_loam_hangzhou_ammonium_accumulation
+    evidence:
+    - reference: PMID:22134644
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Zhang et al. 2012, DNA-SIP Results and Fig. 5B visually inspected: DCD
+        treatments accumulated ammonium during incubation while matched untreated
+        soil remained near its initial pool. The observation is compatible with reduced
+        ammonium consumption; it does not isolate a stimulation of mineralization.'
+  - edge_id: agricultural_loam_hangzhou_dcd_decreases_archaeal_amoa_copy_abundance
+    subject: agricultural_loam_hangzhou_soil_dcd_treatment
+    predicate: decreases
+    object: agricultural_loam_hangzhou_archaeal_amoa_copy_abundance
+    evidence:
+    - reference: PMID:22134644
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Zhang et al. 2012, DNA-SIP Results and Fig. 5C visually inspected: thaumarchaeal
+        amoA copy abundance fell substantially in DCD-treated microcosms over 30 days,
+        while untreated labeled and unlabeled controls maintained high abundance.
+        This measures a DNA gene-copy pool, not enzyme inhibition directly. Bacterial
+        amoA declined in all treatments and is not assigned a DCD-specific response.'
+  - edge_id: agricultural_loam_hangzhou_dcd_decreases_archaeal_13c_dna_signal
+    subject: agricultural_loam_hangzhou_soil_dcd_treatment
+    predicate: decreases
+    object: agricultural_loam_hangzhou_archaeal_amoa_heavy_dna_fraction
+    evidence:
+    - reference: PMID:22134644
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Zhang et al. 2012, DNA-SIP Results and Fig. 6 visually inspected: 13CO2
+        incubation shifted thaumarchaeal amoA signal toward heavier DNA fractions
+        relative to the 12CO2 control. DCD reduced that heavy-fraction signal at day
+        15 and it was nearly absent at day 30. Triplicate fractionation profiles have
+        standard-error bars. This supports inhibitor-sensitive carbon incorporation
+        in the assayed population; it does not identify the molecular binding target
+        of DCD.'
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -51,3 +180,18 @@ curation_history:
     or context-dependent outside its GOLD path and is not an exact synonym of 'agricultural
     loam soil'; suppress automatic exact-synonym retention while preserving verbatim
     source provenance.
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph agricultural_loam_zhang2012_dcd_response.
+    A bounded example using soil from a fertilized, long-established Hangzhou tea
+    orchard. Its agricultural use is explicit in the Methods. Attachment to loam is
+    a curator inference from Table 1 measurements of 43.4% sand, 41.2% silt and 15.4%
+    clay, compatible with the native definition; the authors did not supply that texture-class
+    label. DCD treatment has four parallel measured nitrogen-pool, DNA-copy and isotope-label
+    responses. No causal texture effect, field loss, crop response or enzyme-specific
+    binding mechanism is inferred. This is the same experiment used by the existing
+    loam and orchard-soil examples, not independent additional evidence. Preserve
+    the cited intervention, measured endpoint and inference limits; this example does
+    not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true

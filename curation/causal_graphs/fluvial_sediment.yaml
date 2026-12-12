@@ -1,0 +1,98 @@
+identifier: habitatmech:GOLD.49273d9a48
+causal_graphs:
+- graph_id: fluvial_sediment_krieg2021_water_regime
+  title: Drying and rewetting schedule increases late porewater nitrate-N concentration in floodplain
+    storm deposits
+  description: Krieg et al. incubated storm-deposited floodplain sediment under frequent-wetting
+    and drying-rewetting schedules. The deposited original measurements show a higher mean day-50
+    porewater nitrate-N concentration after the drying-rewetting schedule. This graph represents
+    the complete laboratory water-addition treatment, including differences in water and solute
+    delivery. It does not isolate microbial nitrification as the mediator or establish an annual
+    field nitrogen flux. The same storm-deposit experiment also supports the broader floodplain-sediment
+    example; these graphs are not independent replication.
+  nodes:
+  - node_id: fluvial_sediment_krieg2021_material
+    label: floodplain fluvial sediment
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.49273d9a48
+    description: Storm-deposited sediment collected beside the stream channel in the Maryland
+      forested floodplain. The explicit storm-deposit provenance supports the fluvial source
+      qualifier. This owner remains distinct from the broader occurrence-based floodplain-sediment
+      record; their graphs refer to the same experiment, not independent replication.
+  - node_id: fluvial_sediment_krieg2021_regime2
+    label: Drying until day 25 followed by rewetting, compared with frequent wetting
+    node_type: EXPERIMENTAL_FACTOR
+    description: Regime 2 dried until a large day-25 wetting event, followed by small additions;
+      regime 1 received frequent small additions and the same large event. Filtered stream water
+      supplied both schedules. Total delivered water and dissolved solutes were not independently
+      matched. Incubations were housed in a greenhouse with mean temperatures of 20-22 degrees
+      C. The original dataset identifies six storm-deposit buckets per regime, repeatedly sampled
+      within the 56-day experiment.
+  - node_id: fluvial_sediment_krieg2021_nitrate
+    label: Storm-deposit porewater nitrate-N concentration on day 50
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Nitrate-N concentration in micro-rhizon-collected porewater, measured with
+      a discrete analyzer and reported in ppm in the deposited workbook. It is distinct from
+      estimated nitrate mass, cumulative leaching, microbial gene abundance or a directly measured
+      nitrification rate.
+  edges:
+  - edge_id: fluvial_sediment_krieg2021_has_comparison
+    subject: fluvial_sediment_krieg2021_material
+    predicate: has_experimental_comparison
+    object: fluvial_sediment_krieg2021_regime2
+    evidence:
+    - reference: DOI:10.3390/w13223182
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Methods 2.1, pages 2-4, and rendered Figure 1D identify storm-deposited
+        floodplain sediment, sample preparation and the two water-addition schedules. The storm
+        deposits were used as collected rather than undergoing the separate pre-incubation mixing
+        step for the humus, upland soil and bank-soil sources. This edge locates the experiment
+        and does not assert that the habitat causes the treatment.
+    - reference: DOI:10.4211/hs.4478fc64e802496d86badefffe809ab4
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Krieg_Incubation_Master_Database.xlsx, Dissolved Chem Data sheet rows
+        14-37 and 94-117, identifies six storm-deposit bucket IDs in each regime. Repeated observations
+        of a bucket are not additional independent experimental units.
+  - edge_id: fluvial_sediment_krieg2021_raises_nitrate
+    subject: fluvial_sediment_krieg2021_regime2
+    predicate: increases
+    object: fluvial_sediment_krieg2021_nitrate
+    evidence:
+    - reference: DOI:10.4211/hs.4478fc64e802496d86badefffe809ab4
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Dissolved Chem Data sheet P32:P37 gives regime-1 day-50 values of 28.68,
+        1.617, 14.8, 10.66, 21.57 and 14.8 ppm. P112:P117 gives regime-2 values of 60.4, 48.45,
+        26.49, 23.46, 25.89 and 33.63 ppm. The treatment mean is higher; individual ranges overlap.
+        No new significance test or universal increase for every replicate is asserted.
+    - reference: DOI:10.3390/w13223182
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Results 3.3 and Figure 4 report the accompanying higher late-incubation
+        nitrate-N mass in regime 2. The graph selects the original measured-concentration endpoint
+        and the complete watering schedule. The proposed nitrification mechanism is not established
+        by a mediator-specific intervention or direct process-rate assay.
+curation_history:
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph fluvial_sediment_krieg2021_water_regime. Krieg et
+    al. incubated storm-deposited floodplain sediment under frequent-wetting and drying-rewetting
+    schedules. The deposited original measurements show a higher mean day-50 porewater nitrate-N
+    concentration after the drying-rewetting schedule. This graph represents the complete laboratory
+    water-addition treatment, including differences in water and solute delivery. It does not
+    isolate microbial nitrification as the mediator or establish an annual field nitrogen flux.
+    The same storm-deposit experiment is also prepared for the broader floodplain-sediment owner;
+    these attachments are not independent replication. Preserve the cited intervention, measured
+    endpoint and inference limits; this example does not establish comprehensive mechanism coverage
+    for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-11T23:57:26Z'
+  curator: codex-gpt-6
+  action: CORRECT_CAUSAL_GRAPH
+  changes: 'Issue2475: replace stale preparation-status wording in graph fluvial_sediment_krieg2021_water_regime
+    with a stable reference to the shared experimental example. Preserve the non-independence
+    qualification, graph/node/edge identifiers, all scientific claims, evidence and prior events.'
+  llm_assisted: true

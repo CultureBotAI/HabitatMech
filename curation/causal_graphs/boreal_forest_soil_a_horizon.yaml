@@ -1,0 +1,89 @@
+identifier: habitatmech:GOLD.43959eab56
+curation_history:
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph boreal_a_klimek2016_substrate_respiration. Klimek
+    et al. 2016 explicitly sampled A horizons of five natural or minimally managed boreal Scots
+    pine forest stands near Oulanka National Park, Finland. The podzol A horizons averaged 4.5
+    cm in thickness and were sampled separately from O horizons in July 2013. Five cores per
+    plot were pooled, sieved at 2 mm and stored field-moist at about 4 C; microbial analysis
+    began about one month after sampling. The MicroResp assay used about 0.35 g dry-equivalent
+    A-horizon soil per well, initially at 40% water-holding capacity, preincubated five days
+    at 22 C. Separate substrate additions, each in eight technical wells per sample, raised
+    moisture to about 60% water-holding capacity. The selected D-malic acid treatment was 8
+    mg substrate per gram dry soil, followed by four hours at 25 C. Colorimetric CO2 detection
+    was calibrated against known gas concentrations, and the distilled-water basal response
+    was subtracted. The positive mean substrate-induced respiration is an operational whole-soil
+    response. No isotope partition identifies added-substrate versus native-soil carbon, and
+    no matched sterilized or pH-only control establishes the microbial fraction or separates
+    substrate supply from other effects of the acid addition. The authors warn that this short
+    assay mainly represents organisms capable of rapid response. No field carbon loss, priming,
+    specific taxon or enzyme, or causal effect of climate, nutrient status or forest type is
+    asserted. Preserve the cited intervention, measured endpoint and inference limits; this
+    example does not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true
+causal_graphs:
+- graph_id: boreal_a_klimek2016_substrate_respiration
+  title: 'Boreal forest A horizon: respiration response to D-malic acid addition'
+  description: Klimek et al. 2016 explicitly sampled A horizons of five natural or minimally
+    managed boreal Scots pine forest stands near Oulanka National Park, Finland. The podzol
+    A horizons averaged 4.5 cm in thickness and were sampled separately from O horizons in July
+    2013. Five cores per plot were pooled, sieved at 2 mm and stored field-moist at about 4
+    C; microbial analysis began about one month after sampling. The MicroResp assay used about
+    0.35 g dry-equivalent A-horizon soil per well, initially at 40% water-holding capacity,
+    preincubated five days at 22 C. Separate substrate additions, each in eight technical wells
+    per sample, raised moisture to about 60% water-holding capacity. The selected D-malic acid
+    treatment was 8 mg substrate per gram dry soil, followed by four hours at 25 C. Colorimetric
+    CO2 detection was calibrated against known gas concentrations, and the distilled-water basal
+    response was subtracted. The positive mean substrate-induced respiration is an operational
+    whole-soil response. No isotope partition identifies added-substrate versus native-soil
+    carbon, and no matched sterilized or pH-only control establishes the microbial fraction
+    or separates substrate supply from other effects of the acid addition. The authors warn
+    that this short assay mainly represents organisms capable of rapid response. No field carbon
+    loss, priming, specific taxon or enzyme, or causal effect of climate, nutrient status or
+    forest type is asserted.
+  nodes:
+  - node_id: boreal_a_klimek2016_horizon
+    label: boreal forest soil A horizon
+    node_type: HABITAT
+    description: Author-designated A horizon under boreal Scots pine stands; not inferred solely
+      from sample depth.
+    grounding: habitatmech:GOLD.43959eab56
+  - node_id: boreal_a_klimek2016_malic_acid_addition
+    label: D-malic acid added at 8 mg per gram dry A-horizon soil
+    node_type: EXPERIMENTAL_FACTOR
+    description: The complete aqueous substrate treatment in the four-hour MicroResp assay,
+      compared with the distilled-water basal response.
+  - node_id: boreal_a_klimek2016_excess_respiration
+    label: Positive basal-corrected CO2 respiration response
+    node_type: COMMUNITY_PROCESS
+    description: Operational substrate-induced whole-soil respiration; biological and carbon-source
+      attribution remain limited by the assay.
+  edges:
+  - edge_id: boreal_a_klimek2016_context
+    subject: boreal_a_klimek2016_horizon
+    predicate: has_experimental_exposure
+    object: boreal_a_klimek2016_malic_acid_addition
+    evidence:
+    - reference: DOI:10.1007/s10342-016-0968-5
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Study sites, Soil sampling and MicroResp Methods explicitly distinguish
+        the boreal A-horizon samples, five independent stands, pooled cores and eight technical
+        wells per substrate/sample. Only the D-malic acid arm is selected; the 22 substrates
+        were tested separately, not as a mixture.
+  - edge_id: boreal_a_klimek2016_response
+    subject: boreal_a_klimek2016_malic_acid_addition
+    predicate: increases
+    object: boreal_a_klimek2016_excess_respiration
+    evidence:
+    - reference: DOI:10.1007/s10342-016-0968-5
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Table 4 on page 739 reports a basal-respiration-corrected D-malic acid
+        response of 1.55 plus or minus 0.61 micrograms CO2-C per gram dry soil per hour for
+        boreal A horizons (mean plus or minus standard deviation, n=5 stands). The original
+        PDF table was visually inspected. This is a positive average contrast with the water
+        blank, not a reported significance test against zero. Relative substrate-use percentages
+        and between-forest differences are not causal effects.

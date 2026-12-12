@@ -1,0 +1,71 @@
+identifier: ENVO:00005771
+curation_history:
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph muddy_soil_phy2014_biochar_methane_response. One selected
+    clay-soil contrast from Phy et al. 2014. The muddy-soil and rice-paddy-environment graphs
+    refer to the same bottle experiment, not independent evidence. The intervention is a whole
+    biochar amendment; no pH, carbon-substrate or microbial mediator is established. Source
+    terminology and preparation constrain the habitat interpretation. Preserve the cited intervention,
+    measured endpoint and inference limits; this example does not establish comprehensive mechanism
+    coverage for the habitat.
+  llm_assisted: true
+causal_graphs:
+- graph_id: muddy_soil_phy2014_biochar_methane_response
+  title: Biochar increases methane production in a prepared muddy paddy-soil model
+  description: One selected clay-soil contrast from Phy et al. 2014. The muddy-soil and rice-paddy-environment
+    graphs refer to the same bottle experiment, not independent evidence. The intervention is
+    a whole biochar amendment; no pH, carbon-substrate or microbial mediator is established.
+    Source terminology and preparation constrain the habitat interpretation.
+  nodes:
+  - node_id: muddy_soil_phy2014_habitat
+    label: muddy soil
+    node_type: HABITAT
+    grounding: ENVO:00005771
+    description: A laboratory model of muddy soil prepared from paddy clay soil with 80.26%
+      clay. The authors explicitly describe the pre-submerged material as muddy soil. The source
+      was air-dried and then submerged for one week before the experiment; this does not establish
+      the original field water content.
+  - node_id: muddy_soil_phy2014_biochar
+    label: Eucalyptus biochar added to anoxic paddy clay-soil slurry
+    node_type: EXPERIMENTAL_FACTOR
+    description: Phy et al. 2014 compared a reported biochar rate equivalent to 6.25 tonnes
+      per hectare with no biochar, in triplicate randomized microcosms. Biochar was made from
+      eucalyptus wood in a conventional kiln at 350 C. Each 60 ml bottle contained muddy soil
+      equivalent to 5 g dry soil plus 15 ml deionized water. Soil had been air-dried, sieved
+      to 2 mm and pre-submerged for one week. Headspaces were flushed with nitrogen; bottles
+      were kept dark. The source does not specify the incubation temperature or the conversion
+      from field rate to bottle mass.
+  - node_id: muddy_soil_phy2014_methane
+    label: Higher reported cumulative methane production in the clay-soil incubation
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The selected endpoint is the 28-day laboratory estimate measured by gas chromatography.
+      Weekly samples used a 24-hour headspace accumulation after nitrogen flushing. It is not
+      a continuous field flux or proof of a particular methane-producing taxon or pathway.
+  edges:
+  - edge_id: muddy_soil_phy2014_context
+    subject: muddy_soil_phy2014_habitat
+    predicate: has_prepared_soil_model
+    object: muddy_soil_phy2014_biochar
+    evidence:
+    - reference: DOI:10.32115/ijerd.5.1_58
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Methodology p.59 identifies paddy-field surface soils from northeastern
+        Thailand, preparation of muddy soil and the triplicate randomized anoxic incubation.
+        Table 1 identifies the selected clay sample. Habitat attachment is limited to this prepared
+        soil model; it does not change native habitat identity.
+  - edge_id: muddy_soil_phy2014_methane_response
+    subject: muddy_soil_phy2014_biochar
+    predicate: increases
+    object: muddy_soil_phy2014_methane
+    evidence:
+    - reference: DOI:10.32115/ijerd.5.1_58
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Original Results p.60 and visually inspected Figure 1a p.61: the 6.25 tonnes-per-hectare
+        treatment has higher reported cumulative methane production than the no-biochar control
+        within clay soil. Different lowercase letter groups indicate P<0.01; bars show standard
+        errors. No exact effect size is transcribed. Other textures and rates differ, so no
+        universal direction, microbial mediator or isolated pH mechanism is inferred.'

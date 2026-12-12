@@ -1,0 +1,71 @@
+identifier: ENVO:00002262
+curation_history:
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph clay_soil_jin2013_litter_co2_response. A controlled
+    incubation provides a bounded clay-soil example. The response is total accumulated CO2,
+    without measured partitioning among litter, native organic matter and inorganic carbon.
+    The clay-soil and clay-grassland-soil graphs reuse the same Houston Black soil experiment
+    and are not independent evidence. Preserve the cited intervention, measured endpoint and
+    inference limits; this example does not establish comprehensive mechanism coverage for the
+    habitat.
+  llm_assisted: true
+causal_graphs:
+- graph_id: clay_soil_jin2013_litter_co2_response
+  title: Grass-litter addition increases cumulative CO2 release from incubated Houston Black
+    clay
+  description: A controlled incubation provides a bounded clay-soil example. The response is
+    total accumulated CO2, without measured partitioning among litter, native organic matter
+    and inorganic carbon. The clay-soil and clay-grassland-soil graphs reuse the same Houston
+    Black soil experiment and are not independent evidence.
+  nodes:
+  - node_id: clay_soil_jin2013_habitat
+    label: clay soil
+    node_type: HABITAT
+    grounding: ENVO:00002262
+    description: The experimental material was topsoil from the Houston Black series, explicitly
+      described as a heavy shrink-swell clay of the Texas Blackland Prairie. Its grassland and
+      clay context supports this example; it does not identify the original GOLD samples or
+      represent every clay soil.
+  - node_id: clay_soil_jin2013_litter_addition
+    label: Surface addition of dried grass litter in a controlled incubation
+    node_type: EXPERIMENTAL_FACTOR
+    description: Jin et al. compared 0.25 g dried, cut Bouteloua curtipendula litter on 40 g
+      sieved, air-dried soil with no-litter controls for 112 days at 25 degrees Celsius in darkness.
+      Moisture and drying-rewetting treatments were crossed. Each original treatment had three
+      laboratory replicates; pooling three litter growth-CO2 levels gave nine amended replicates,
+      not nine field sites.
+  - node_id: clay_soil_jin2013_cumulative_co2
+    label: Higher cumulative total CO2 release
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: CO2 was collected in alkali traps and quantified by titration, with non-soil
+      jar blanks. Emissions during seven-day drying periods were estimated from measurements
+      on days 2, 4 and 7 using interpolation. This endpoint does not quantify a microbial-only
+      fraction, litter-derived fraction, priming or net carbon sequestration.
+  edges:
+  - edge_id: clay_soil_jin2013_context
+    subject: clay_soil_jin2013_habitat
+    predicate: has_experimental_model
+    object: clay_soil_jin2013_litter_addition
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2012.11.024
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Full-text Methods 2.1-2.2 identify Houston Black clay and the factorial grass-litter
+        incubation. Replication is at the laboratory treatment level. This is a bounded grassland-clay
+        example and does not establish an effect in oil-contaminated clay.
+  - edge_id: clay_soil_jin2013_co2_response
+    subject: clay_soil_jin2013_litter_addition
+    predicate: increases
+    object: clay_soil_jin2013_cumulative_co2
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2012.11.024
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Full-text Results 3.2 explicitly reports greater total CO2 production after litter
+        addition in each soil compared with no-litter controls at matched moisture and dry-rewet
+        frequency. This includes Houston Black clay. Controls are not plotted in Figure 2, so
+        this qualitative edge relies on the explicit Results statement. No pooled effect magnitude
+        or universal pairwise significance is assigned. Methods 2.2 and Discussion 4.2 state
+        that carbon-source partitioning assumes no priming; those derived fractions are excluded.

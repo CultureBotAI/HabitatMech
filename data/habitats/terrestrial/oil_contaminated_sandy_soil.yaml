@@ -14,6 +14,78 @@ source_attestations:
   source_path: Environmental > Terrestrial > Soil > Sand > Oil-contaminated
   assertion_count: 7
   assertion_unit: ORGANISM
+causal_graphs:
+- graph_id: oil_sandy_mariano2007_nutrient_solution_respiration
+  title: Nutrient-solution amendment increases bulk CO2 production in diesel-contaminated
+    sandy soil
+  description: 'Mariano et al. (2007) studied sandy soil collected at 1.60 m in the
+    capillary fringe of a petrol station after an underground diesel-storage leak
+    about ten years earlier. Table 1 reports 78.7% sand, 16.3% silt and 5.0% clay,
+    pH 6.7 and initial water content 16.6%. This graph selects treatment 7, nitrogen/phosphorus
+    solution amendment without added surfactant or bacterial consortium, versus treatment
+    8 without amendments. Ammonium sulfate and potassium dihydrogen phosphate were
+    supplied at 6080 and 973 mg per kg soil, respectively, targeting a C:N:P ratio
+    of 100:15:1. The protocol reports water content of 21.9% after amendments but
+    does not clearly document a matched water-only addition for treatment 8. The factor
+    therefore represents the implemented nutrient-solution treatment, including any
+    associated moisture or pH changes; it does not isolate elemental nutrient limitation
+    from those changes. Three 50 g aliquots per treatment in 250 mL Bartha biometers
+    were incubated at 27 C in the dark for 55 days. CO2 was trapped in 10 mL 0.2 N
+    KOH and measured by residual-base titration after barium chloride addition; flasks
+    were aerated for 1.5 minutes during each measurement. Figure 1 supports a higher
+    cumulative bulk CO2 mean in treatment 7 than 8. No exact effect size or separate
+    pairwise P value is asserted. The response is not equated with diesel-carbon mineralization:
+    the authors calculated biodegradation efficiency with an assumed 50% conversion
+    of degraded carbon to CO2, without isotope partitioning. Final TPH, chemistry
+    and toxicity analyses pooled the three replicates, and treatment 7 did not improve
+    TPH removal over treatment 8. No TPH-removal, detoxification, taxon-mediated,
+    sterile-control or field-remediation claim is added.'
+  nodes:
+  - node_id: oil_sandy_mariano2007_soil
+    label: oil-contaminated sandy soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.b689001db7
+    description: Historically diesel-contaminated sandy soil from a petrol-station
+      capillary fringe. The measured particle-size composition supports the sandy-soil
+      context; the owner is not particulate sand.
+  - node_id: oil_sandy_mariano2007_np_amendment
+    label: N/P solution amendment protocol versus no amendment
+    node_type: EXPERIMENTAL_FACTOR
+    description: Treatment 7 versus 8 in the factorial experiment, with neither Tween
+      80 nor the exogenous consortium. Associated moisture and pH changes are not
+      separated from the implemented treatment.
+  - node_id: oil_sandy_mariano2007_co2
+    label: Cumulative bulk CO2 production during 55-day incubation
+    node_type: COMMUNITY_PROCESS
+    description: Alkali-trapped CO2 measured by titration, plotted in micromoles per
+      flask. Carbon sources and microbial versus abiotic contributions are not partitioned.
+  edges:
+  - edge_id: oil_sandy_mariano2007_context
+    subject: oil_sandy_mariano2007_soil
+    predicate: is_experimental_context_for
+    object: oil_sandy_mariano2007_np_amendment
+    evidence:
+    - reference: DOI:10.1590/S1517-83822007000200030
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Original pages 347-348, Tables 1-2 and Methods: historical diesel contamination,
+        capillary-fringe sampling, sandy particle-size composition and treatment 7/8
+        identities are explicit. Three biometers per treatment are aliquots of the
+        same homogenized field sample, not independent petrol stations.'
+  - edge_id: oil_sandy_mariano2007_respiration_response
+    subject: oil_sandy_mariano2007_np_amendment
+    predicate: increases
+    object: oil_sandy_mariano2007_co2
+    evidence:
+    - reference: DOI:10.1590/S1517-83822007000200030
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Figure 1 on page 349, visually inspected with its legend and
+        SD bars, shows treatment 7 above treatment 8 in cumulative CO2 production.
+        The selected endpoint is the measured bulk gas response. The modeled biodegradation-efficiency
+        statistic is not relabeled as direct diesel mineralization, and the unreplicated
+        final TPH measurements do not support a treatment-7 TPH-removal benefit. Moisture
+        and pH mediation are unresolved.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -60,3 +132,32 @@ curation_history:
     minor other substances. Retain exclusion of this texture-context contribution;
     do not assert every sandy soil is sand. The source mint now carries its own seven
     ORGANISM assertions after upstream PR #2421. See https://github.com/CultureBotAI/HabitatMech/issues/2402.'
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'Add the inspected scoped graph oil_sandy_mariano2007_nutrient_solution_respiration.
+    Mariano et al. (2007) studied sandy soil collected at 1.60 m in the capillary
+    fringe of a petrol station after an underground diesel-storage leak about ten
+    years earlier. Table 1 reports 78.7% sand, 16.3% silt and 5.0% clay, pH 6.7 and
+    initial water content 16.6%. This graph selects treatment 7, nitrogen/phosphorus
+    solution amendment without added surfactant or bacterial consortium, versus treatment
+    8 without amendments. Ammonium sulfate and potassium dihydrogen phosphate were
+    supplied at 6080 and 973 mg per kg soil, respectively, targeting a C:N:P ratio
+    of 100:15:1. The protocol reports water content of 21.9% after amendments but
+    does not clearly document a matched water-only addition for treatment 8. The factor
+    therefore represents the implemented nutrient-solution treatment, including any
+    associated moisture or pH changes; it does not isolate elemental nutrient limitation
+    from those changes. Three 50 g aliquots per treatment in 250 mL Bartha biometers
+    were incubated at 27 C in the dark for 55 days. CO2 was trapped in 10 mL 0.2 N
+    KOH and measured by residual-base titration after barium chloride addition; flasks
+    were aerated for 1.5 minutes during each measurement. Figure 1 supports a higher
+    cumulative bulk CO2 mean in treatment 7 than 8. No exact effect size or separate
+    pairwise P value is asserted. The response is not equated with diesel-carbon mineralization:
+    the authors calculated biodegradation efficiency with an assumed 50% conversion
+    of degraded carbon to CO2, without isotope partitioning. Final TPH, chemistry
+    and toxicity analyses pooled the three replicates, and treatment 7 did not improve
+    TPH removal over treatment 8. No TPH-removal, detoxification, taxon-mediated,
+    sterile-control or field-remediation claim is added. Preserve the cited intervention,
+    measured endpoint and inference limits; this example does not establish comprehensive
+    mechanism coverage for the habitat.'
+  llm_assisted: true

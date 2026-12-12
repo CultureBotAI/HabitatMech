@@ -1,0 +1,120 @@
+identifier: habitatmech:GOLD.22385a9b81
+curation_history:
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph intertidal_saltmarsh_king1980_glucose_carbon_fate.
+    King and Wiebe 1980 sampled tall-Spartina alterniflora (TS) and short-Spartina (SS) marsh
+    soils on Sapelo Island, Georgia. This graph selects only TS soil from 0-2 cm. Its intertidal
+    setting is supported by the original Discussion explicitly describing flushing of tidal
+    water through TS soils; the different SS hydrology and depths are excluded. No formal soil
+    horizon is inferred from depth. The laboratory preparation used 2 mL soil with 8 mL artificial
+    seawater in 30 mL serum bottles, with either 10 mM added sulfate or no added sulfate. Bottles
+    were flushed with argon for 30 minutes, vortexed for 30 seconds and incubated for 48 hours
+    at ambient field temperatures of 22-30 C. The authors then added 1 mL of artificial seawater
+    containing glucose at 1%, including an unlabeled carrier and uniformly 14C-labeled tracer
+    at 2 microcuries per mL of stock, and incubated a further 48 hours. They describe the final
+    substrate concentration as 0.1% and glucose carbon as 0.40 g per litre, far above ambient
+    dissolved organic carbon of 10-20 mg per litre. Gas chromatography separated carbon dioxide
+    and methane; a combustion-and-trapping system with scintillation counting quantified carbon-14
+    in each gas fraction. Combustion/trapping recovery exceeded 75%, and carbon-dioxide values
+    were corrected for gas/liquid bicarbonate partition. Table 1 reports six samples from July
+    and August 1978 experiments with standard errors; independent site or core replication is
+    not established. The graph records recovery of added glucose carbon in both gases, not a
+    rate enhancement relative to a concurrent untreated control. The displayed Table 1 has two
+    blocks per substrate without clear sulfate-regime labels, so no block is assigned a sulfate
+    treatment and no quantitative sulfate effect is asserted. No causal effect of vegetation
+    height or sample depth, unique microbial taxon or enzyme, complete carbon budget, sterile-control
+    partition or field emission rate is established. The two HabitatMech intertidal soil contexts
+    reuse this one TS experiment and are not independent experimental evidence. Preserve the
+    cited intervention, measured endpoint and inference limits; this example does not establish
+    comprehensive mechanism coverage for the habitat.
+  llm_assisted: true
+causal_graphs:
+- graph_id: intertidal_saltmarsh_king1980_glucose_carbon_fate
+  title: 'Intertidal salt marsh soil: glucose carbon recovered in carbon dioxide and methane'
+  description: King and Wiebe 1980 sampled tall-Spartina alterniflora (TS) and short-Spartina
+    (SS) marsh soils on Sapelo Island, Georgia. This graph selects only TS soil from 0-2 cm.
+    Its intertidal setting is supported by the original Discussion explicitly describing flushing
+    of tidal water through TS soils; the different SS hydrology and depths are excluded. No
+    formal soil horizon is inferred from depth. The laboratory preparation used 2 mL soil with
+    8 mL artificial seawater in 30 mL serum bottles, with either 10 mM added sulfate or no added
+    sulfate. Bottles were flushed with argon for 30 minutes, vortexed for 30 seconds and incubated
+    for 48 hours at ambient field temperatures of 22-30 C. The authors then added 1 mL of artificial
+    seawater containing glucose at 1%, including an unlabeled carrier and uniformly 14C-labeled
+    tracer at 2 microcuries per mL of stock, and incubated a further 48 hours. They describe
+    the final substrate concentration as 0.1% and glucose carbon as 0.40 g per litre, far above
+    ambient dissolved organic carbon of 10-20 mg per litre. Gas chromatography separated carbon
+    dioxide and methane; a combustion-and-trapping system with scintillation counting quantified
+    carbon-14 in each gas fraction. Combustion/trapping recovery exceeded 75%, and carbon-dioxide
+    values were corrected for gas/liquid bicarbonate partition. Table 1 reports six samples
+    from July and August 1978 experiments with standard errors; independent site or core replication
+    is not established. The graph records recovery of added glucose carbon in both gases, not
+    a rate enhancement relative to a concurrent untreated control. The displayed Table 1 has
+    two blocks per substrate without clear sulfate-regime labels, so no block is assigned a
+    sulfate treatment and no quantitative sulfate effect is asserted. No causal effect of vegetation
+    height or sample depth, unique microbial taxon or enzyme, complete carbon budget, sterile-control
+    partition or field emission rate is established. The two HabitatMech intertidal soil contexts
+    reuse this one TS experiment and are not independent experimental evidence.
+  nodes:
+  - node_id: intertidal_saltmarsh_king1980_soil
+    label: intertidal salt marsh soil
+    node_type: HABITAT
+    description: Tall-Spartina marsh soil from Sapelo Island; tidal flushing is explicitly described
+      by the source. The broader soil class is illustrated by this particular salt-marsh sample.
+    grounding: habitatmech:GOLD.22385a9b81
+  - node_id: intertidal_saltmarsh_king1980_labeled_glucose
+    label: Uniformly carbon-14-labeled glucose supplied to anoxic soil slurry
+    node_type: EXPERIMENTAL_FACTOR
+    description: High-substrate laboratory carbon tracer, added after the initial incubation.
+      The selected assay concerns glucose, not the separate acetate treatment.
+  - node_id: intertidal_saltmarsh_king1980_labeled_carbon_dioxide
+    label: Carbon-14-labeled carbon dioxide recovered from the assay
+    node_type: CHEMICAL
+    description: Carbon from added labeled glucose detected in the separated carbon-dioxide
+      fraction, with the reported bicarbonate-partition correction.
+  - node_id: intertidal_saltmarsh_king1980_labeled_methane
+    label: Carbon-14-labeled methane recovered from the assay
+    node_type: CHEMICAL
+    description: Carbon from added labeled glucose detected in the separated methane fraction.
+      The intermediate pathway and responsible organisms are not isolated.
+  edges:
+  - edge_id: intertidal_saltmarsh_king1980_context
+    subject: intertidal_saltmarsh_king1980_soil
+    predicate: has_experimental_exposure
+    object: intertidal_saltmarsh_king1980_labeled_glucose
+    evidence:
+    - reference: PMID:16345551
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Methods on pages 877-878 explicitly identify TS soil at 0-2 cm, artificial
+        seawater, argon incubation and uniformly 14C-labeled glucose. Page 881 describes tidal-water
+        flushing of TS soils. The graph selects this material and does not transfer the SS depth
+        or hydrology.
+  - edge_id: intertidal_saltmarsh_king1980_carbon_dioxide_carbon
+    subject: intertidal_saltmarsh_king1980_labeled_glucose
+    predicate: supplies_tracer_carbon_to
+    object: intertidal_saltmarsh_king1980_labeled_carbon_dioxide
+    evidence:
+    - reference: PMID:16345551
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Table 1 on page 878 reports positive 14CO2 recovery in both displayed
+        TS glucose blocks; Results and Discussion identify mineralization of added glucose carbon
+        to CO2. The radiolabeled gas fractions were separated before combustion and trapping.
+        This supports source-carbon transfer, not a claim that all emitted CO2 comes from glucose
+        or that the incubation increases field respiration.
+  - edge_id: intertidal_saltmarsh_king1980_methane_carbon
+    subject: intertidal_saltmarsh_king1980_labeled_glucose
+    predicate: supplies_tracer_carbon_to
+    object: intertidal_saltmarsh_king1980_labeled_methane
+    evidence:
+    - reference: PMID:16345551
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Table 1 on page 878 reports positive 14CH4 recovery in both displayed
+        TS glucose blocks. Results explicitly interpret this as incorporation of carbon from
+        added substrate into methane. The source reports less incorporation in TS than SS, but
+        the graph does not turn that observational cross-material comparison into a causal vegetation
+        effect. No sulfate-specific numeric value or uniquely resolved intermediate pathway
+        is assigned.

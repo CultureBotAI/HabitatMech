@@ -13,6 +13,101 @@ source_attestations:
   source_id: gold.ecosystem:8080
   source_label: A horizon/Topsoil
   source_path: Environmental > Terrestrial > Soil > Pasture > A horizon/Topsoil
+causal_graphs:
+- graph_id: pasture_a_clough2017_moisture_and_nitrogen_gas
+  title: 'Pasture soil A horizon: moisture effects on nitrogen-gas emissions after
+    urea addition'
+  description: 'Clough et al. 2017 explicitly sampled the A horizon at 5-20 cm after
+    removing the upper 5 cm of permanently grazed dairy-pasture soil at Teagasc Moorepark,
+    County Cork, Ireland. Cows had not grazed the pasture for over one month. The
+    Haplic Cambisol was shipped field-moist to New Zealand, sieved at 2 mm to remove
+    roots, stones and earthworms, and repacked to 4.1 cm depth at 1.1 Mg per cubic
+    metre. This graph compares the two urea-treated moisture arms: -1 kPa near saturation
+    versus -10 kPa field capacity, maintained on tension tables at a mean room temperature
+    of 20 C for 63 days. Both received urea equivalent to 1000 kg N per hectare at
+    50 atom% 15N, an extreme urine-patch surrogate rather than actual bovine urine.
+    Observed mean water-filled pore space was 88.9% versus 48.5%; these differ from
+    preliminary calibration values. Four laboratory cores per treatment in the final
+    destructive-sampling batch supplied repeated gas measurements; the 112 total cores
+    do not represent 112 independent gas-flux replicates or pastures. Nitrous oxide
+    was measured by gas chromatography. Isotope-ratio mass spectrometry and the authors''
+    isotope-pairing calculation partitioned N2, assigning excess 29N2 after the calculated
+    denitrification contribution to operational codenitrification. The latter assumes
+    all excess 30N2 derives from denitrification, uses denitrifying-pool enrichment
+    inferred from N2O, and specifies a natural-abundance partner pool. It is an inferred
+    flux, not a directly isolated microbial reaction. The graph does not partition
+    biological from abiotic hybrid-N formation or identify a taxon, enzyme, nucleophile,
+    nitrite-mediated causal step or uniquely measured oxygen mechanism. The proportion
+    attributed to codenitrification did not differ significantly with moisture. No
+    field emission factor or general effect across pasture soils is asserted. The
+    2018 author correction (DOI:10.1038/s41598-018-22645-7) changes the dissolved-carbon
+    figure units from mg to micrograms per gram; it does not alter these gas endpoints.'
+  nodes:
+  - node_id: pasture_a_clough2017_horizon
+    label: pasture soil A horizon
+    node_type: HABITAT
+    description: Author-designated A horizon from one permanently grazed dairy pasture;
+      distinct from the removed surface layer, intact turf and pasture O horizon.
+    grounding: habitatmech:GOLD.ed11bccaa8
+  - node_id: pasture_a_clough2017_near_saturation
+    label: Near-saturated rather than field-capacity moisture under equal urea addition
+    node_type: EXPERIMENTAL_FACTOR
+    description: Maintained -1 kPa versus -10 kPa in repacked cores; both arms received
+      1000 kg urea-N per hectare at 50 atom% 15N.
+  - node_id: pasture_a_clough2017_cumulative_n2o
+    label: Cumulative nitrous-oxide nitrogen emission over 63 days
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Integrated whole-core N2O-N gas flux measured by gas chromatography;
+      pathway and biological-source fractions are not resolved by this endpoint.
+  - node_id: pasture_a_clough2017_inferred_codenitrified_n2
+    label: Cumulative N2-N assigned to codenitrification by isotope pairing
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Operational integrated hybrid-N flux inferred from N2 isotopologues
+      under the stated pool assumptions, with possible biological and abiotic contributions.
+  edges:
+  - edge_id: pasture_a_clough2017_context
+    subject: pasture_a_clough2017_horizon
+    predicate: has_experimental_exposure
+    object: pasture_a_clough2017_near_saturation
+    evidence:
+    - reference: PMID:28526821
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Methods pages 9-10 explicitly designate the sampled pasture
+        A horizon and the two controlled moisture levels, equal 15N-urea treatment,
+        four laboratory replicates and 63-day assay. Gas measurements used the final
+        batch of cores, repeatedly sampled; other cores supplied destructive soil
+        analyses.
+  - edge_id: pasture_a_clough2017_n2o_response
+    subject: pasture_a_clough2017_near_saturation
+    predicate: increases
+    object: pasture_a_clough2017_cumulative_n2o
+    evidence:
+    - reference: PMID:28526821
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Table 1 on page 6 reports +N cumulative N2O-N means of 3.99
+        g N per square metre at -1 kPa and 0.18 at -10 kPa, with different Tukey-Kramer
+        groups A and B. The original table was visually inspected. These are the selected
+        treatment-row values; marginal averages, the prose interaction P value and
+        emission-factor calculations are not substituted for this contrast. No specific
+        N2O-producing pathway is assigned.
+  - edge_id: pasture_a_clough2017_hybrid_n2_response
+    subject: pasture_a_clough2017_near_saturation
+    predicate: increases
+    object: pasture_a_clough2017_inferred_codenitrified_n2
+    evidence:
+    - reference: PMID:28526821
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Table 1 reports +N cumulative codenitrification N2-N of 1.92
+        versus 0.26 g N per square metre, groups A and B, with table P = 0.0437. The
+        Results prose reports the near-saturated value as 1.91 instead; the graph
+        uses the inspected table. Methods page 10 defines the isotope calculation
+        and its assumptions. Discussion explicitly cannot rule out abiotic contributions.
+        Neither a significant moisture effect on the codenitrification fraction nor
+        a significant conventional-denitrification N2 contrast is asserted; the latter
+        table groups are both A (P = 0.0554).
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -50,3 +145,35 @@ curation_history:
     broader or context-dependent outside its GOLD path and is not an exact synonym
     of 'pasture soil A horizon'; suppress automatic exact-synonym retention while
     preserving verbatim source provenance.
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'Add the inspected scoped graph pasture_a_clough2017_moisture_and_nitrogen_gas.
+    Clough et al. 2017 explicitly sampled the A horizon at 5-20 cm after removing
+    the upper 5 cm of permanently grazed dairy-pasture soil at Teagasc Moorepark,
+    County Cork, Ireland. Cows had not grazed the pasture for over one month. The
+    Haplic Cambisol was shipped field-moist to New Zealand, sieved at 2 mm to remove
+    roots, stones and earthworms, and repacked to 4.1 cm depth at 1.1 Mg per cubic
+    metre. This graph compares the two urea-treated moisture arms: -1 kPa near saturation
+    versus -10 kPa field capacity, maintained on tension tables at a mean room temperature
+    of 20 C for 63 days. Both received urea equivalent to 1000 kg N per hectare at
+    50 atom% 15N, an extreme urine-patch surrogate rather than actual bovine urine.
+    Observed mean water-filled pore space was 88.9% versus 48.5%; these differ from
+    preliminary calibration values. Four laboratory cores per treatment in the final
+    destructive-sampling batch supplied repeated gas measurements; the 112 total cores
+    do not represent 112 independent gas-flux replicates or pastures. Nitrous oxide
+    was measured by gas chromatography. Isotope-ratio mass spectrometry and the authors''
+    isotope-pairing calculation partitioned N2, assigning excess 29N2 after the calculated
+    denitrification contribution to operational codenitrification. The latter assumes
+    all excess 30N2 derives from denitrification, uses denitrifying-pool enrichment
+    inferred from N2O, and specifies a natural-abundance partner pool. It is an inferred
+    flux, not a directly isolated microbial reaction. The graph does not partition
+    biological from abiotic hybrid-N formation or identify a taxon, enzyme, nucleophile,
+    nitrite-mediated causal step or uniquely measured oxygen mechanism. The proportion
+    attributed to codenitrification did not differ significantly with moisture. No
+    field emission factor or general effect across pasture soils is asserted. The
+    2018 author correction (DOI:10.1038/s41598-018-22645-7) changes the dissolved-carbon
+    figure units from mg to micrograms per gram; it does not alter these gas endpoints.
+    Preserve the cited intervention, measured endpoint and inference limits; this
+    example does not establish comprehensive mechanism coverage for the habitat.'
+  llm_assisted: true

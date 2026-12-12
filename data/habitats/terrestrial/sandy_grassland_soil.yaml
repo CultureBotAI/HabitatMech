@@ -18,6 +18,70 @@ source_attestations:
   source_path: Environmental > Terrestrial > Soil > Sand > Grasslands
   assertion_count: 2
   assertion_unit: ORGANISM
+causal_graphs:
+- graph_id: sandy_grassland_soil_khalifah2024_ph_assay_ratio_response
+  title: Higher-pH assay treatment lowers the N2O potential ratio in a sandy grassland
+    soil
+  description: A laboratory comparison of acid/base-adjusted slurries from one Oklahoma
+    natural-grassland soil classified as sand, at pH 8 versus pH 5. The loam-grassland
+    and sandy-grassland examples use different sites from the same published study.
+    The endpoint is the ratio of N2O production potential to acetylene-block estimated
+    denitrification potential. It is not a directly measured N2O-to-N2 flux ratio,
+    a field emission factor or a test of a specific enzyme. Acid/base addition may
+    affect properties besides pH.
+  nodes:
+  - node_id: sandy_grassland_soil_khalifah2024_habitat
+    label: sandy grassland soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.71d0a34937
+    description: The Woods County soil was sampled from a natural grassland at 0-20
+      cm depth. Hydrometer analysis and USDA classification identified its texture
+      as sand, and its natural pH was 5.4. This bounded sandy-soil example does not
+      identify the original GOLD samples. The record remains soil, distinct from particulate
+      sand as a material.
+  - node_id: sandy_grassland_soil_khalifah2024_ph_adjustment
+    label: Acid/base-adjusted slurry at pH 8 rather than pH 5
+    node_type: EXPERIMENTAL_FACTOR
+    description: Twenty-five grams of pooled site soil received 25 mL nutrient and
+      pH-adjustment solution containing glucose and nitrate. Sulfuric acid or potassium
+      hydroxide established the assay pH, measured initially. Bottles were flushed
+      with N2. Triplicate assays per condition are laboratory subsamples of each mixed
+      site sample, not triplicate field sites.
+  - node_id: sandy_grassland_soil_khalifah2024_n2o_potential_ratio
+    label: Lower N2O production-to-denitrification potential ratio
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: GC measurements at 2, 3, 4 and 5 hours estimated N2O production potential
+      without acetylene and denitrification potential with acetylene blocking N2O
+      reduction. The first rate divided by the second defines this operational ratio.
+      N2 gas production was not directly measured.
+  edges:
+  - edge_id: sandy_grassland_soil_khalifah2024_context
+    subject: sandy_grassland_soil_khalifah2024_habitat
+    predicate: has_experimental_model
+    object: sandy_grassland_soil_khalifah2024_ph_adjustment
+    evidence:
+    - reference: DOI:10.3389/fsoil.2024.1342986
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Site description, soil-analysis and pH-adjustment Methods, Table
+        1 and the Sand panel in Figure 1 identify Woods County natural-grassland soil
+        and the acid/base assay. Samples from at least three cores were pooled within
+        this site. Laboratory bottles are subsamples; neither particulate sand alone
+        nor the original GOLD samples were assayed.
+  - edge_id: sandy_grassland_soil_khalifah2024_ratio_response
+    subject: sandy_grassland_soil_khalifah2024_ph_adjustment
+    predicate: decreases
+    object: sandy_grassland_soil_khalifah2024_n2o_potential_ratio
+    evidence:
+    - reference: DOI:10.3389/fsoil.2024.1342986
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Figure 2, visually inspected with Figure 1 and Results, shows
+        a lower operational N2O ratio at pH 8 than at pH 5 in the Woods County sand-textured
+        soil. This selected contrast does not imply a monotonic response across pH
+        2-10, a separately reported pairwise significance test, direct N2 measurement
+        or a field-emission response. Strong acid/base effects and substrate-amended
+        assay conditions remain part of the treatment.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -52,3 +116,16 @@ curation_history:
     > Terrestrial > Soil > Sand > Grasslands' is broader or context-dependent outside
     its GOLD path and is not an exact synonym of 'sandy grassland soil'; suppress
     automatic exact-synonym retention while preserving verbatim source provenance.
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph sandy_grassland_soil_khalifah2024_ph_assay_ratio_response.
+    A laboratory comparison of acid/base-adjusted slurries from one Oklahoma natural-grassland
+    soil classified as sand, at pH 8 versus pH 5. The loam-grassland and sandy-grassland
+    examples use different sites from the same published study. The endpoint is the
+    ratio of N2O production potential to acetylene-block estimated denitrification
+    potential. It is not a directly measured N2O-to-N2 flux ratio, a field emission
+    factor or a test of a specific enzyme. Acid/base addition may affect properties
+    besides pH. Preserve the cited intervention, measured endpoint and inference limits;
+    this example does not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true

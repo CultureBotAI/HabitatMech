@@ -345,6 +345,55 @@ characteristic_taxa:
   association_count: 2
   rank: 25
   candidate_pool: 236
+causal_graphs:
+- graph_id: sand_kaniz_ud1022_contact_angle
+  title: Bacterial inoculation increases contact angle in dried quartz sand
+  description: A controlled laboratory example using washed, sterilized quartz sand
+    and the study strain Bacillus subtilis UD1022. The graph represents the total
+    treatment response, without assigning it to a particular exudate or gene.
+  nodes:
+  - node_id: sand_kaniz_habitat
+    label: sand
+    node_type: HABITAT
+    grounding: ENVO:01000017
+  - node_id: sand_kaniz_inoculation
+    label: UD1022 inoculation versus a no-bacteria control in quartz sand
+    node_type: EXPERIMENTAL_FACTOR
+    description: Washed bacterial suspension was added to 40–50 mesh quartz sand at
+      7 x 10^7 CFU per gram and 5% initial gravimetric water content. The no-bacteria
+      control followed the same preparation procedure.
+  - node_id: sand_kaniz_contact_angle
+    label: Water contact angle on air-dried sand particles
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Sessile-drop measurement using 14 microlitre water droplets on a
+      thin layer of sand; six replicates per treatment. This measured surface property
+      is not a direct measure of field water retention.
+  edges:
+  - edge_id: sand_kaniz_context
+    subject: sand_kaniz_habitat
+    predicate: has_experimental_model
+    object: sand_kaniz_inoculation
+    evidence:
+    - reference: DOI:10.1002/vzj2.20274
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Methods 2.1, pages 2–3, describes washed and sterilized quartz
+        sand, bacterial preparation and the matched no-bacteria control. This is a
+        sand-material example, not a sandy-desert or whole-soil identity.
+  - edge_id: sand_kaniz_contact_angle_response
+    subject: sand_kaniz_inoculation
+    predicate: increases
+    object: sand_kaniz_contact_angle
+    evidence:
+    - reference: DOI:10.1002/vzj2.20274
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods 2.2.2, page 3, Results 3.3, pages 4–5, and visually inspected
+        Figure 4b, page 6, report 66.1 ± 2.7 degrees for UD1022-treated sand versus
+        30.8 ± 2.7 degrees for the control (mean ± SD; n = 6). Randomization and blinded
+        measurement are not reported in these Methods. No isolated molecular mediator,
+        universal hydrophobic state or reduction in cumulative evaporative water loss
+        is inferred from this comparison.
 curation_history:
 - timestamp: '2026-08-13T00:00:00Z'
   curator: claude-opus-5
@@ -392,3 +441,13 @@ curation_history:
     (Environmental > Terrestrial > Soil > Sand). ENVO:01000017 'sand' is a particulate
     mineral material (ENVO:01000060), not a subclass of whole ENVO:00001998 'soil';
     suppress contextual GOLD parent.
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph sand_kaniz_ud1022_contact_angle. A controlled
+    laboratory example using washed, sterilized quartz sand and the study strain Bacillus
+    subtilis UD1022. The graph represents the total treatment response, without assigning
+    it to a particular exudate or gene. Preserve the cited intervention, measured
+    endpoint and inference limits; this example does not establish comprehensive mechanism
+    coverage for the habitat.
+  llm_assisted: true

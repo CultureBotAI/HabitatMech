@@ -15,6 +15,85 @@ source_attestations:
   source_path: Environmental > Terrestrial > Soil > Clay > Oil-contaminated
   assertion_count: 7
   assertion_unit: ORGANISM
+causal_graphs:
+- graph_id: oil_clay_li2021_amended_matrix_treatment
+  title: Combined nutrient and surfactant treatment increases extractable petroleum
+    loss in an amended oily-clay matrix
+  description: Li et al. (2021) collected oily clay near oil fields in Karamay, Xinjiang,
+    China. The original clay contained 8.61 wt% oil. The selected experiment used
+    a modified matrix of 45 wt% oily clay, 45 wt% sandy soil and 10 wt% cow dung,
+    with a reported starting oil content of 3.87 wt%; this dilution is not counted
+    as degradation. Table 1 specifies that treatments M4 and M5 each contain 385 g
+    of this matrix and 25 g of bacterial solution. M5 replaces the 75 g distilled-water
+    addition in M4 with 75 g nutrient solution containing inorganic salts, methylene
+    urea targeting C:N 10:1, lecithin at 3 g/L and Tween 80 at 5 g/L. The experimental
+    factor is this combined package, not an isolated nutrient, surfactant, organism
+    or cow-dung effect. Three parallel 500 mL beakers were used per treatment, with
+    moisture maintained at 20-25% and daily turning. Soil-incubation temperature is
+    not specified; the separately reported 308 K applies to bacterial culture preparation.
+    Petroleum was measured after three 15-minute CCl4 sonications, dilution of the
+    combined extract to 100 mL, and FTIR analysis. The outcome is the reported fractional
+    loss of extractable TPH relative to its starting concentration after 53 days.
+    Original Figure 4a and Results show a higher mean loss in M5 than M4. This graph
+    assigns no separate pairwise P value or precise effect-size uncertainty. The M5
+    uncertainty differs between the abstract and Results, and no rounding explanation
+    is assumed. No sterile control or isotope carbon balance establishes microbial
+    mineralization. The material is an amended soil matrix derived from oily clay,
+    not unamended clay or a field cleanup trial. Plate counts, taxonomic changes,
+    enzyme activity and toxicity are not used as mediating edges. General Methods
+    prose about bacterial additions is inconsistent with Table 1 for some other arms;
+    the selected M4/M5 pair both explicitly receive the same inoculum.
+  nodes:
+  - node_id: oil_clay_li2021_source_soil
+    label: oil-contaminated clay soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.1987807a0b
+    description: The collected oily clay is the source material for the selected assay.
+      Before treatment it is mixed with sandy soil and cow dung; the tested matrix
+      is not asserted to retain a pure clay texture.
+  - node_id: oil_clay_li2021_nutrient_surfactant_package
+    label: Combined nutrient and surfactant solution versus water in the inoculated
+      amended matrix
+    node_type: EXPERIMENTAL_FACTOR
+    description: M5 versus M4, with equal oily-clay/sandy-soil/cow-dung composition
+      and bacterial-solution additions. The intervention includes inorganic salts,
+      methylene urea, lecithin and Tween 80 as a single package.
+  - node_id: oil_clay_li2021_extractable_tph_loss
+    label: Fractional loss of extractable TPH after 53 days
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Operational percentage calculated from initial and final CCl4-extractable
+      petroleum concentrations measured by FTIR. Loss of extractable signal is not
+      direct evidence of mineralization or a microbial-only removal fraction.
+  edges:
+  - edge_id: oil_clay_li2021_source_context
+    subject: oil_clay_li2021_source_soil
+    predicate: has_studied_treatment
+    object: oil_clay_li2021_nutrient_surfactant_package
+    evidence:
+    - reference: PMID:33958612
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Original Materials and methods, Preparation of modified clay and Treatment
+        of groups design, Tables 1-3: oil-field clay from Karamay was diluted to a
+        45 wt% source-material fraction in the selected amended matrix. Both M4 and
+        M5 contain the same matrix and bacterial-solution amounts. This edge records
+        a treatment of prepared material derived from the habitat, without relabeling
+        the entire mixture as unmodified clay soil.'
+  - edge_id: oil_clay_li2021_extractable_loss_response
+    subject: oil_clay_li2021_nutrient_surfactant_package
+    predicate: increases
+    object: oil_clay_li2021_extractable_tph_loss
+    evidence:
+    - reference: PMID:33958612
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Results, The change of soil components during bioremediation,
+        and visually inspected Figure 4a show higher reported extractable-TPH loss
+        in M5 than M4 at day 53. The mean ordering supports the bounded treatment
+        response; no unreported pairwise significance or precise uncertainty is inferred.
+        Extraction/FTIR does not partition destruction, transformation, redistribution
+        or microbial versus abiotic contributions. Figure 4b cell counts are not inserted
+        as a causal mediator.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -59,3 +138,34 @@ curation_history:
     oil-contaminated clay soil from generic oil contaminated soil. Clay soil is now
     strictly broader than this texture-qualified child, while the definition retains
     oil contaminated soil.'
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph oil_clay_li2021_amended_matrix_treatment.
+    Li et al. (2021) collected oily clay near oil fields in Karamay, Xinjiang, China.
+    The original clay contained 8.61 wt% oil. The selected experiment used a modified
+    matrix of 45 wt% oily clay, 45 wt% sandy soil and 10 wt% cow dung, with a reported
+    starting oil content of 3.87 wt%; this dilution is not counted as degradation.
+    Table 1 specifies that treatments M4 and M5 each contain 385 g of this matrix
+    and 25 g of bacterial solution. M5 replaces the 75 g distilled-water addition
+    in M4 with 75 g nutrient solution containing inorganic salts, methylene urea targeting
+    C:N 10:1, lecithin at 3 g/L and Tween 80 at 5 g/L. The experimental factor is
+    this combined package, not an isolated nutrient, surfactant, organism or cow-dung
+    effect. Three parallel 500 mL beakers were used per treatment, with moisture maintained
+    at 20-25% and daily turning. Soil-incubation temperature is not specified; the
+    separately reported 308 K applies to bacterial culture preparation. Petroleum
+    was measured after three 15-minute CCl4 sonications, dilution of the combined
+    extract to 100 mL, and FTIR analysis. The outcome is the reported fractional loss
+    of extractable TPH relative to its starting concentration after 53 days. Original
+    Figure 4a and Results show a higher mean loss in M5 than M4. This graph assigns
+    no separate pairwise P value or precise effect-size uncertainty. The M5 uncertainty
+    differs between the abstract and Results, and no rounding explanation is assumed.
+    No sterile control or isotope carbon balance establishes microbial mineralization.
+    The material is an amended soil matrix derived from oily clay, not unamended clay
+    or a field cleanup trial. Plate counts, taxonomic changes, enzyme activity and
+    toxicity are not used as mediating edges. General Methods prose about bacterial
+    additions is inconsistent with Table 1 for some other arms; the selected M4/M5
+    pair both explicitly receive the same inoculum. Preserve the cited intervention,
+    measured endpoint and inference limits; this example does not establish comprehensive
+    mechanism coverage for the habitat.
+  llm_assisted: true

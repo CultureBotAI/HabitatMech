@@ -20,6 +20,179 @@ source_attestations:
   source_id: gold.ecosystem:5612
   source_label: Contaminated
   source_path: Environmental > Terrestrial > Soil > Paddy field/soil > Contaminated
+causal_graphs:
+- graph_id: contaminated_paddy_chen2019_molybdate_response
+  title: Molybdate changes porewater dimethylarsenate and sulfate in contaminated
+    paddy soil
+  description: 'Chen et al. (2019) sampled paddy soils at two arsenic-contaminated
+    Hunan sites and one uncontaminated site. This graph selects only CZ soil, identified
+    as contaminated in Methods and Table 1; the higher-DMAs but uncontaminated XY
+    site is not substituted for it. In the original Figure 1 experiment, 200 g of
+    air-dried soil sieved below 2 mm was placed in a 360 mL bottle with 200 mL deionized
+    water, a reported 5 cm standing-water layer, and N2-purged headspace. Three bottles
+    per treatment were incubated in darkness at 25 C. Molybdate was added at 20 mmol/kg
+    soil; the selected comparison is against the inhibitor-free treatment, without
+    added DMAs. At day 14, the molybdate treatment has lower porewater DMAs and higher
+    remaining porewater sulfate than the control. Arsenic speciation was determined
+    by HPLC-ICP-MS and sulfate by ion chromatography; Figure 1 error bars are SE,
+    not SD. These are two parallel measured chemical responses, not a measured gross
+    methylation rate or proof that a particular taxon mediates both. Molybdate is
+    not assumed perfectly specific: the article examines possible direct effects on
+    ArsM and discusses contributions from other microbial groups. Transcript abundance,
+    enrichment cultures and recombinant enzymes are separate assays and are not inserted
+    as mediating nodes. No exact pairwise P value, field-rate effect, rice-disease
+    outcome or contaminant-removal benefit is inferred.'
+  nodes:
+  - node_id: contaminated_paddy_chen2019_soil
+    label: contaminated paddy field soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.8dbd5ff857
+    description: Selected Chenzhou (CZ), Hunan paddy topsoil, 0-20 cm, with 86 mg/kg
+      total arsenic attributed to mining contamination. It was air-dried and disaggregated
+      before laboratory incubation. Arsenic contamination is one instance of this
+      broader contaminated-paddy-soil owner; no effect on every contaminant is implied.
+  - node_id: contaminated_paddy_chen2019_molybdate
+    label: 20 mmol/kg molybdate versus inhibitor-free control
+    node_type: EXPERIMENTAL_FACTOR
+    description: The selected CZ flooded-soil experiment at 25 C, without an exogenous
+      DMAs addition. This factor is an inhibitor treatment, not an exclusive taxon
+      intervention.
+  - node_id: contaminated_paddy_chen2019_porewater_dmas
+    label: Porewater DMAs concentration at day 14
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Net aqueous dimethylarsenate concentration measured by HPLC-ICP-MS.
+      It combines production, consumption and phase partitioning rather than identifying
+      a gross methylation flux.
+  - node_id: contaminated_paddy_chen2019_porewater_sulfate
+    label: Porewater sulfate concentration at day 14
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Remaining aqueous sulfate measured by ion chromatography in the same
+      selected assay.
+  edges:
+  - edge_id: contaminated_paddy_chen2019_molybdate_context
+    subject: contaminated_paddy_chen2019_soil
+    predicate: is_experimental_context_for
+    object: contaminated_paddy_chen2019_molybdate
+    evidence:
+    - reference: PMID:31227814
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Sample collection and analysis, Soil incubation experiments
+        and Table 1 establish the contaminated CZ paddy-soil context, pretreatment
+        and molybdate dose. Three bottles are laboratory replicates of the selected
+        soil, not independent field sites.
+  - edge_id: contaminated_paddy_chen2019_molybdate_lowers_dmas
+    subject: contaminated_paddy_chen2019_molybdate
+    predicate: decreases
+    object: contaminated_paddy_chen2019_porewater_dmas
+    evidence:
+    - reference: PMID:31227814
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Figure 1a, visually inspected, shows the CZ day-14 DMAs peak
+        in the inhibitor-free control and near-zero DMAs with molybdate. The accompanying
+        Results report suppression of DMAs accumulation. The endpoint is net porewater
+        concentration; a gross microbial production rate or sole SRB mediation is
+        not asserted.
+  - edge_id: contaminated_paddy_chen2019_molybdate_retains_sulfate
+    subject: contaminated_paddy_chen2019_molybdate
+    predicate: increases
+    object: contaminated_paddy_chen2019_porewater_sulfate
+    evidence:
+    - reference: PMID:31227814
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Figure 1d, visually inspected, shows more sulfate remaining
+        in CZ porewater with molybdate than in the control at day 14. This parallel
+        treatment response does not establish that sulfate retention itself causes
+        the DMAs response.
+- graph_id: contaminated_paddy_chen2019_dmas_methyl_carbon_tracing
+  title: Dimethylarsenate methyl carbon is recovered in methane and carbon dioxide
+    in contaminated paddy soil
+  description: A separate Chen et al. (2019) tracer assay used 3 g of the same CZ
+    soil in 15 mL serum tubes with 8 mL deionized water, N2-purged headspace and 13.3
+    micromol DMAs/kg soil. Both methyl groups were labeled with 13C at 99 atom%; an
+    equal dose of unlabeled DMAs served as comparator. Three tubes per treatment were
+    incubated in darkness at 30 C and assessed at 14 and 40 days. These conditions
+    differ from the 25 C, 200 g inhibitor assay and are not merged with it. Supplementary
+    Methods describe repeated cation-exchange purification to remove labeled SAM and
+    methionine; HPLC-based analyses identify the doubly labeled DMAs and report no
+    detectable residual labeled precursors in the purified eluent. Original Figure
+    6 and Results show 13C enrichment of headspace methane and carbon dioxide after
+    exposure to labeled DMAs, with the day-40 contrast supporting methyl-carbon transfer.
+    Methane concentration was measured by GC and isotope ratios of both gases by GC-IRMS.
+    The graph records carbon-source transfer during transformation, not an increase
+    in total gas production caused by isotopic labeling. Figure 6a plots the decrease
+    in porewater labeled DMAs, not its residual concentration. The reported 95 +/-
+    11% agreement uses an assumed four-methyl-carbon to three-methane stoichiometry;
+    it is not an assumption-free carbon recovery measurement. CO2 concentration was
+    not measured, so there is no complete carbon balance. The whole-soil experiment
+    does not isolate a specific genus, enzyme, exclusive direct conversion route or
+    absence of cross-feeding. Arsenic is not destroyed by demethylation, and no detoxification
+    or field-remediation conclusion follows.
+  nodes:
+  - node_id: contaminated_paddy_chen2019_soil
+    label: contaminated paddy field soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.8dbd5ff857
+    description: Selected Chenzhou (CZ), Hunan paddy topsoil, 0-20 cm, with 86 mg/kg
+      total arsenic attributed to mining contamination. It was air-dried and disaggregated
+      before laboratory incubation. Arsenic contamination is one instance of this
+      broader contaminated-paddy-soil owner; no effect on every contaminant is implied.
+  - node_id: contaminated_paddy_chen2019_labeled_dmas_exposure
+    label: Exposure to DMAs labeled in both methyl carbons
+    node_type: EXPERIMENTAL_FACTOR
+    description: The 30 C CZ-soil tracer assay with labeled versus unlabeled DMAs
+      at equal chemical dose. Labeled precursors were removed during tracer purification.
+  - node_id: contaminated_paddy_chen2019_dmas_carbon_in_methane
+    label: DMAs-derived carbon recovered in headspace methane
+    node_type: CHEMICAL
+    description: Isotopically enriched methane detected by GC-IRMS, relative to the
+      unlabeled-DMAs comparator. This is a carbon-source observation in the whole-soil
+      system.
+  - node_id: contaminated_paddy_chen2019_dmas_carbon_in_co2
+    label: DMAs-derived carbon recovered in headspace carbon dioxide
+    node_type: CHEMICAL
+    description: Isotopically enriched carbon dioxide detected by GC-IRMS. No CO2
+      concentration or complete carbon budget was reported.
+  edges:
+  - edge_id: contaminated_paddy_chen2019_tracer_context
+    subject: contaminated_paddy_chen2019_soil
+    predicate: is_experimental_context_for
+    object: contaminated_paddy_chen2019_labeled_dmas_exposure
+    evidence:
+    - reference: PMID:31227814
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Soil incubation experiments, Table 1, and Supplementary Methods
+        on pages S1-S2 specify the contaminated CZ soil, independent tracer conditions
+        and purification. The source is not the uncontaminated XY soil or a pure microbial
+        culture.
+  - edge_id: contaminated_paddy_chen2019_methyl_carbon_to_methane
+    subject: contaminated_paddy_chen2019_labeled_dmas_exposure
+    predicate: contributes_carbon_to
+    object: contaminated_paddy_chen2019_dmas_carbon_in_methane
+    evidence:
+    - reference: PMID:31227814
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Results on 13C-labeled DMAs and Figure 6b, visually inspected,
+        show higher methane 13C enrichment under labeled versus unlabeled DMAs, particularly
+        at day 40. Purification and identification are documented in Supplementary
+        Methods and Figure S10. This supports methyl-carbon transfer without identifying
+        an exclusive organism or direct biochemical route.
+  - edge_id: contaminated_paddy_chen2019_methyl_carbon_to_co2
+    subject: contaminated_paddy_chen2019_labeled_dmas_exposure
+    predicate: contributes_carbon_to
+    object: contaminated_paddy_chen2019_dmas_carbon_in_co2
+    evidence:
+    - reference: PMID:31227814
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Figure 6c and Results show 13C enrichment in headspace CO2 under
+        labeled DMAs, with SE bars from three replicates. The graph makes no separate
+        significance, exact conversion-yield or CO2-mass-balance claim; the article
+        explicitly did not measure CO2 concentration.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -65,3 +238,56 @@ curation_history:
     source owner now denotes contaminated paddy field soil rather than generic contaminated
     soil. Paddy field soil is strictly broader than this land-use-qualified soil material;
     retain the independent contaminated-soil genus.'
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'Add the inspected scoped graph contaminated_paddy_chen2019_molybdate_response.
+    Chen et al. (2019) sampled paddy soils at two arsenic-contaminated Hunan sites
+    and one uncontaminated site. This graph selects only CZ soil, identified as contaminated
+    in Methods and Table 1; the higher-DMAs but uncontaminated XY site is not substituted
+    for it. In the original Figure 1 experiment, 200 g of air-dried soil sieved below
+    2 mm was placed in a 360 mL bottle with 200 mL deionized water, a reported 5 cm
+    standing-water layer, and N2-purged headspace. Three bottles per treatment were
+    incubated in darkness at 25 C. Molybdate was added at 20 mmol/kg soil; the selected
+    comparison is against the inhibitor-free treatment, without added DMAs. At day
+    14, the molybdate treatment has lower porewater DMAs and higher remaining porewater
+    sulfate than the control. Arsenic speciation was determined by HPLC-ICP-MS and
+    sulfate by ion chromatography; Figure 1 error bars are SE, not SD. These are two
+    parallel measured chemical responses, not a measured gross methylation rate or
+    proof that a particular taxon mediates both. Molybdate is not assumed perfectly
+    specific: the article examines possible direct effects on ArsM and discusses contributions
+    from other microbial groups. Transcript abundance, enrichment cultures and recombinant
+    enzymes are separate assays and are not inserted as mediating nodes. No exact
+    pairwise P value, field-rate effect, rice-disease outcome or contaminant-removal
+    benefit is inferred. Preserve the cited intervention, measured endpoint and inference
+    limits; this example does not establish comprehensive mechanism coverage for the
+    habitat.'
+  llm_assisted: true
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph contaminated_paddy_chen2019_dmas_methyl_carbon_tracing.
+    A separate Chen et al. (2019) tracer assay used 3 g of the same CZ soil in 15
+    mL serum tubes with 8 mL deionized water, N2-purged headspace and 13.3 micromol
+    DMAs/kg soil. Both methyl groups were labeled with 13C at 99 atom%; an equal dose
+    of unlabeled DMAs served as comparator. Three tubes per treatment were incubated
+    in darkness at 30 C and assessed at 14 and 40 days. These conditions differ from
+    the 25 C, 200 g inhibitor assay and are not merged with it. Supplementary Methods
+    describe repeated cation-exchange purification to remove labeled SAM and methionine;
+    HPLC-based analyses identify the doubly labeled DMAs and report no detectable
+    residual labeled precursors in the purified eluent. Original Figure 6 and Results
+    show 13C enrichment of headspace methane and carbon dioxide after exposure to
+    labeled DMAs, with the day-40 contrast supporting methyl-carbon transfer. Methane
+    concentration was measured by GC and isotope ratios of both gases by GC-IRMS.
+    The graph records carbon-source transfer during transformation, not an increase
+    in total gas production caused by isotopic labeling. Figure 6a plots the decrease
+    in porewater labeled DMAs, not its residual concentration. The reported 95 +/-
+    11% agreement uses an assumed four-methyl-carbon to three-methane stoichiometry;
+    it is not an assumption-free carbon recovery measurement. CO2 concentration was
+    not measured, so there is no complete carbon balance. The whole-soil experiment
+    does not isolate a specific genus, enzyme, exclusive direct conversion route or
+    absence of cross-feeding. Arsenic is not destroyed by demethylation, and no detoxification
+    or field-remediation conclusion follows. Preserve the cited intervention, measured
+    endpoint and inference limits; this example does not establish comprehensive mechanism
+    coverage for the habitat.
+  llm_assisted: true

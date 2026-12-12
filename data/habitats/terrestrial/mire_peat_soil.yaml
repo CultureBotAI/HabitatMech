@@ -16,6 +16,106 @@ source_attestations:
   source_id: gold.ecosystem:5809
   source_label: Mire
   source_path: Environmental > Terrestrial > Soil > Peat > Mire
+causal_graphs:
+- graph_id: mire_peat_preston2012_surface_co2_response
+  title: 'Mire peat soil: surface-peat CO2 responses to temperature and headspace
+    treatment'
+  description: Preston et al. (2012) collected one peat core from each of three James
+    Bay Lowlands peatlands in summer 2009. This graph selects only Victor Fen surface
+    peat from 0-10 cm, above the water table; Victor Fen is explicitly described as
+    a minerotrophic fen. Cores were frozen at -18 C, thawed at 21 C and gently homogenized.
+    Five grams of wet peat per 20 mL serum vial were randomly allocated to a 2-by-2
+    experiment at 4 or 14 C with oxic or nitrogen-exchanged anoxic headspace, with
+    three microcosm replicates per treatment from that single core. Gas chromatography
+    with a flame-ionization detector and methanizer measured CO2. Figure 4 presents
+    average potential CO2 production after 270 hours per gram dry peat per day, in
+    mass of CO2 rather than CO2-carbon. The graphs record qualitative within-material
+    treatment responses, not statistical contrasts between independently replicated
+    field sites. The two response edges are confined to this surface material. Kinoje
+    Bog did not show the same temperature or aeration responses, and deeper Victor
+    samples did not show the same warming response. No methane stimulation, specific
+    microbial taxon, enzyme-mediated chain, sterile-control partition or field emission
+    factor is inferred. The paper has inconsistent intermediate sampling times and
+    some CART observation-count labels; the graphs use the explicit experimental design
+    and 270-hour qualitative endpoint, without reconstructing raw sample counts or
+    exact effect sizes. The mire-soil graph reuses this same Victor Fen experiment
+    as an example of the broader peat-forming-wetland material class; it is not an
+    independent study.
+  nodes:
+  - node_id: mire_peat_preston2012_habitat
+    label: mire peat soil
+    node_type: HABITAT
+    description: Victor Fen surface peat from one hollow core in the James Bay Lowlands,
+      Canada. The experimental material is peat soil, not the whole peatland ecosystem.
+    grounding: habitatmech:GOLD.3839b46c20
+  - node_id: mire_peat_preston2012_warming
+    label: Incubation at 14 C versus 4 C
+    node_type: EXPERIMENTAL_FACTOR
+    description: Controlled temperature contrast within the selected surface peat.
+      The temperature-response edge selects oxic headspace at both temperatures.
+  - node_id: mire_peat_preston2012_aeration
+    label: Oxic versus nitrogen-exchanged anoxic headspace
+    node_type: EXPERIMENTAL_FACTOR
+    description: Anoxic conditions were established by repeated evacuation and nitrogen
+      back-flushing to atmospheric pressure. Comparisons hold temperature within the
+      experimental design; no field drainage treatment was performed.
+  - node_id: mire_peat_preston2012_co2
+    label: Measured potential CO2 production from surface peat
+    node_type: COMMUNITY_PROCESS
+    description: The 270-hour microcosm endpoint is expressed as mg CO2 per g dry
+      peat per day. It measures bulk gas production, without separating organisms,
+      biochemical pathways or abiotic contributions.
+  edges:
+  - edge_id: mire_peat_preston2012_temperature_context
+    subject: mire_peat_preston2012_habitat
+    predicate: is_experimental_context_for
+    object: mire_peat_preston2012_warming
+    evidence:
+    - reference: PMID:22393328
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original sampling and temperature/aeration Methods identify Victor Fen
+        surface peat and randomly allocated 4/14 C microcosms. One source core and
+        three microcosm replicates per treatment do not constitute three field sites.
+  - edge_id: mire_peat_preston2012_aeration_context
+    subject: mire_peat_preston2012_habitat
+    predicate: is_experimental_context_for
+    object: mire_peat_preston2012_aeration
+    evidence:
+    - reference: PMID:22393328
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Methods specify oxic and N2-exchanged anoxic treatments for
+        5 g homogenized wet peat in 20 mL vials. This graph selects the 0-10 cm Victor
+        Fen material.
+  - edge_id: mire_peat_preston2012_warming_response
+    subject: mire_peat_preston2012_warming
+    predicate: increases
+    object: mire_peat_preston2012_co2
+    evidence:
+    - reference: PMID:22393328
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Results, Influence of temperature and aeration on microbial
+        activities, and visually inspected Figure 4 show higher CO2 production at
+        14 versus 4 C in oxic Victor Fen surface peat. The corresponding CART leaves
+        report 0.19 at 4 C and 0.29 at 14 C mg CO2 per g dry peat per day. These source
+        values support the qualitative direction; no new effect-size estimate, significance
+        claim or interpretation of Q10 error terms is made. This direction is not
+        generalized to Kinoje Bog or deeper peat.
+  - edge_id: mire_peat_preston2012_aeration_response
+    subject: mire_peat_preston2012_aeration
+    predicate: increases
+    object: mire_peat_preston2012_co2
+    evidence:
+    - reference: PMID:22393328
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Results, Figure 4 and Discussion Environmental change show higher
+        potential CO2 production under oxic than anoxic conditions in Victor Fen surface
+        peat. This is a controlled headspace contrast, not evidence that field drainage
+        caused an ecosystem carbon loss. Enzyme activities did not explain the gas
+        response; no enzyme-mediated edge is added.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -56,3 +156,30 @@ curation_history:
     Evidence: https://github.com/CultureBotAI/HabitatMech/pull/2421. The upstream
     source owner now denotes mire peat soil rather than the peatland ecosystem. Peat
     soil is strictly broader than that material.'
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph mire_peat_preston2012_surface_co2_response.
+    Preston et al. (2012) collected one peat core from each of three James Bay Lowlands
+    peatlands in summer 2009. This graph selects only Victor Fen surface peat from
+    0-10 cm, above the water table; Victor Fen is explicitly described as a minerotrophic
+    fen. Cores were frozen at -18 C, thawed at 21 C and gently homogenized. Five grams
+    of wet peat per 20 mL serum vial were randomly allocated to a 2-by-2 experiment
+    at 4 or 14 C with oxic or nitrogen-exchanged anoxic headspace, with three microcosm
+    replicates per treatment from that single core. Gas chromatography with a flame-ionization
+    detector and methanizer measured CO2. Figure 4 presents average potential CO2
+    production after 270 hours per gram dry peat per day, in mass of CO2 rather than
+    CO2-carbon. The graphs record qualitative within-material treatment responses,
+    not statistical contrasts between independently replicated field sites. The two
+    response edges are confined to this surface material. Kinoje Bog did not show
+    the same temperature or aeration responses, and deeper Victor samples did not
+    show the same warming response. No methane stimulation, specific microbial taxon,
+    enzyme-mediated chain, sterile-control partition or field emission factor is inferred.
+    The paper has inconsistent intermediate sampling times and some CART observation-count
+    labels; the graphs use the explicit experimental design and 270-hour qualitative
+    endpoint, without reconstructing raw sample counts or exact effect sizes. The
+    mire-soil graph reuses this same Victor Fen experiment as an example of the broader
+    peat-forming-wetland material class; it is not an independent study. Preserve
+    the cited intervention, measured endpoint and inference limits; this example does
+    not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true

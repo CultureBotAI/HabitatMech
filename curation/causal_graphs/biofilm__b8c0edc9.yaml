@@ -1,0 +1,105 @@
+identifier: habitatmech:GOLD.331b32cbb4
+curation_history:
+- timestamp: '2026-12-11T23:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the inspected scoped graph soil_biofilm_hu2026_inoculation_eps_water_sorption.
+    A laboratory example of biofilms on soil particles from Hu et al. (2026). This graph is
+    restricted to the reported wild-type Bacillus subtilis inoculation in Soil 1, a loamy sand,
+    versus water-only controls after sterilization, incubation and drying. The two response
+    edges are parallel treatment contrasts. They do not establish that extracted EPS alone mediates
+    the water-sorption response, a specific gene is necessary, or every natural soil biofilm
+    behaves similarly. Exact strain identifiers and mutant construction are unresolved; no gene
+    or protein instance is assigned. Preserve the cited intervention, measured endpoint and
+    inference limits; this example does not establish comprehensive mechanism coverage for the
+    habitat.
+  llm_assisted: true
+causal_graphs:
+- graph_id: soil_biofilm_hu2026_inoculation_eps_water_sorption
+  title: Bacterial inoculation increases extractable matrix material and alters dry-soil water
+    sorption
+  description: A laboratory example of biofilms on soil particles from Hu et al. (2026). This
+    graph is restricted to the reported wild-type Bacillus subtilis inoculation in Soil 1, a
+    loamy sand, versus water-only controls after sterilization, incubation and drying. The two
+    response edges are parallel treatment contrasts. They do not establish that extracted EPS
+    alone mediates the water-sorption response, a specific gene is necessary, or every natural
+    soil biofilm behaves similarly. Exact strain identifiers and mutant construction are unresolved;
+    no gene or protein instance is assigned.
+  nodes:
+  - node_id: soil_biofilm_hu2026_habitat
+    label: soil biofilm
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.331b32cbb4
+    description: Biofilm material associated with soil-particle surfaces. Original Figure 1
+      shows attached cells and surface matrices in inoculated soil; the uninoculated controls
+      lack the corresponding structures. This laboratory preparation models the maintained soil-particle
+      biofilm identity without changing its GOLD path or biofilm parent.
+  - node_id: soil_biofilm_hu2026_inoculation
+    label: Reported wild-type Bacillus subtilis inoculation versus water-only control
+    node_type: EXPERIMENTAL_FACTOR
+    description: Double-autoclaved, air-dried, less-than-2-mm soil received 10 mL washed bacterial
+      suspension per 100 g soil, nominally 10^7 cells per g dry soil. Controls received the
+      same volume of sterile water. Samples incubated for three days at 30 C in darkness with
+      daily water replacement and gentle stirring, then air-dried at 25 C for about four days.
+      Soil 1 is a loamy sand with 8% clay and 5.8 g organic C per kg. Species identification
+      is as reported by the authors; a collection accession is not supplied in the inspected
+      Methods.
+  - node_id: soil_biofilm_hu2026_eps
+    label: Cation-exchange-resin-extractable polysaccharide and protein material
+    node_type: STATE
+    description: Bulk-soil material operationally measured as EPS polysaccharides and proteins
+      using cation-exchange-resin extraction, sulfuric-acid/phenol carbohydrate measurement
+      and a BCA protein assay. This endpoint is not a purified molecular species, a named protein
+      or an absolute image-derived biofilm thickness.
+  - node_id: soil_biofilm_hu2026_hysteresis
+    label: Low-water-activity local sorption hysteresis in dry soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Local hysteresis is the desorption-branch water content minus adsorption-branch
+      water content at the same water activity. Approximately 3 g aliquots were measured at
+      25 +/- 0.2 C across water activities 0.05-0.93. Three measurements per sample are reported;
+      independence of separate soil incubations is not specified. The selected endpoint is the
+      curve pattern in Soil 1, not a greater maximum water content at water activity 0.93.
+  edges:
+  - edge_id: soil_biofilm_hu2026_context
+    subject: soil_biofilm_hu2026_habitat
+    predicate: has_experimental_model
+    object: soil_biofilm_hu2026_inoculation
+    evidence:
+    - reference: PMID:41942443
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Original Methods Soil samples, Bacterial strains and Sample preparation, Table
+        2, and visually inspected original Figure 1: attached cells and matrix-like structures
+        form on soil-particle surfaces after the reported inoculation. The edge identifies a
+        laboratory preparation of this habitat, including water-only controls, rather than asserting
+        that the habitat causes the treatment.'
+  - edge_id: soil_biofilm_hu2026_eps_response
+    subject: soil_biofilm_hu2026_inoculation
+    predicate: increases
+    object: soil_biofilm_hu2026_eps
+    evidence:
+    - reference: PMID:41942443
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Results Biofilm structure and composition of dry soils, Methods Determination
+        of EPS components and contents, and visually inspected Figure 3a/c for Soil 1 show greater
+        extracted polysaccharide/protein material after Bacillus subtilis inoculation than in
+        the water-only control. The plotted letters denote a reported P<0.05 difference among
+        treatments. The graph retains direction only, without an exact percentage or equivalence
+        between bulk extraction and fluorescent image volumes.
+  - edge_id: soil_biofilm_hu2026_hysteresis_response
+    subject: soil_biofilm_hu2026_inoculation
+    predicate: shifts_toward_negative_values_at_low_water_activity
+    object: soil_biofilm_hu2026_hysteresis
+    evidence:
+    - reference: PMID:41942443
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Original Results SWVS isotherms with or without wild-type bacteria and visually
+        inspected Figure 5a/k show positive control hysteresis and negative local hysteresis
+        over the lower-water-activity part of the inoculated Soil 1 curve. The graph retains
+        this directional pattern, not an exact crossing threshold, universal water-retention
+        increase or field drought-survival effect. Original Figure 7 was inspected as a scope
+        check: the reported mutants show different biofilm phenotypes, but accession, construction
+        and complementation evidence were not resolved, so neither gene necessity nor EPS-only
+        mediation is asserted.'
