@@ -8,6 +8,7 @@ Run: uv run --no-project --with playwright python scripts/adhoc/check_shared_map
 from __future__ import annotations
 
 import argparse
+import asyncio
 import hashlib
 import json
 import re
@@ -15,6 +16,8 @@ import subprocess
 from pathlib import Path
 from urllib.parse import parse_qs, urljoin, urlsplit
 
+from playwright.async_api import Error as RequestError
+from playwright.async_api import async_playwright
 from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -33,6 +36,12 @@ def download(client, url):
 
 
 def verify_assets(client, site, revision):
+    lock = json.loads((ROOT / "scripts/map_viewer/lock.json").read_text())
+    assert set(lock["files"]) == {"viewer.css", "viewer.js"}
+    for name, expected in lock["files"].items():
+        content = download(client, urljoin(site, f"text-map/{name}"))
+        assert hashlib.sha256(content).hexdigest() == expected, f"Served release differs for {name}"
+    print(f"Verified served JS and CSS for CLAW release {lock['revision']}.")
     # The old public downloads are contract surfaces in their own right.
     baseline = {}
     for filename in ("points.json", "manifest.json", "index.html"):
@@ -72,6 +81,56 @@ def verify_assets(client, site, revision):
     print(f"Verified {len(points):,} unique IDs, coordinate pairs and record routes; SHA-256 {digest}")
     print(f"Verified nonempty local HTML destinations for all {len(points):,} plotted records.")
     return points, selected["coverage"]["total"], points_url
+
+
+async def verify_published_records(site, points):
+    """Compare served HTML to the same local record used in the release, four requests at a time."""
+    async with async_playwright() as playwright:
+        client = await playwright.request.new_context(timeout=30000)
+
+        async def check(record):
+            route = record["page"]
+            url = urljoin(site, route)
+            if not url.startswith(site) or not route.startswith("habitats/"):
+                raise ValueError(f"Unexpected record destination: {route}")
+            expected = (ROOT / "pages" / route).read_bytes()
+            for attempt in range(3):
+                delay = 2 ** attempt
+                try:
+                    response = await client.get(url, max_redirects=0)
+                except RequestError:
+                    if attempt == 2:
+                        raise
+                else:
+                    try:
+                        if response.status == 200:
+                            assert response.headers.get("content-type", "").startswith("text/html"), route
+                            assert await response.body() == expected, f"Served record differs: {route}"
+                            return
+                        if response.status not in (429, 502, 503, 504) or attempt == 2:
+                            raise ValueError(f"HTTP {response.status}: {route}")
+                        retry_after = response.headers.get("retry-after")
+                        if retry_after:
+                            if not retry_after.isdecimal() or int(retry_after) > 60:
+                                raise ValueError(f"Server requested retry after {retry_after}: {route}")
+                            delay = max(delay, int(retry_after))
+                    finally:
+                        await response.dispose()
+                await asyncio.sleep(delay)
+
+        pending = iter(points)
+
+        async def worker():
+            for record in pending:
+                await check(record)
+
+        try:
+            await check(next(pending))
+            print("First served record matched its release HTML.", flush=True)
+            await asyncio.gather(*(worker() for _ in range(4)))
+        finally:
+            await client.dispose()
+    print(f"Verified HTTP 200, HTML content type and exact release bytes for all {len(points):,} records.")
 
 
 def keyboard_open(page, search, link, target):
@@ -176,12 +235,27 @@ def check_browser(page, site, points, total, screenshot_dir):
     search.fill("impossible-id-with-no-match")
     expect(status).to_contain_text("0 matching")
     expect(results.get_by_role("link")).to_have_count(0)
+    expect(page.locator('#prefix-pills [data-prefix=""]')).to_have_attribute("aria-pressed", "false")
+    search.fill(" envo: ")
+    expect(prefix).to_have_attribute("aria-pressed", "true")
     search.fill(LAKE)
+    expect(prefix).to_have_attribute("aria-pressed", "true")
     link = results.get_by_role("link", name=re.compile(LAKE))
     expect(results.get_by_role("link")).to_have_count(1)
-    canvas.click(position=lake_position(canvas, points, lake))
+    viewport = page.viewport_size
+    page.set_viewport_size({"width": viewport["width"], "height": 360})
+    search.blur()
+    position = lake_position(canvas, points, lake)
+    canvas.evaluate("(el, y) => window.scrollBy(0, el.getBoundingClientRect().top + y - 120)", position["y"])
+    before = page.evaluate("window.scrollY")
+    expect(search).not_to_be_in_viewport()
+    box = canvas.bounding_box()
+    page.mouse.click(box["x"] + position["x"], box["y"] + position["y"])
+    expect(search).not_to_be_focused()
+    assert abs(page.evaluate("window.scrollY") - before) <= 1, "Canvas click scrolled toward search"
     selected = mount.locator("[data-map-selected]").get_by_role("link", name=re.compile(LAKE))
     expect(selected).to_be_visible()
+    page.set_viewport_size(viewport)
     assert selected.evaluate("el => el.href") == target
     selected.click()
     expect(page).to_have_url(target)
@@ -253,11 +327,23 @@ def check_bad_asset(page, site, points_url, count):
     print("Corrupt bytes rejected; Retry loaded the verified map.")
 
 
+def check_missing_reader(page, site):
+    map_url = urljoin(site, "text-map/")
+    page.route(urljoin(map_url, "viewer.js"), lambda route: route.fulfill(status=503), times=1)
+    page.goto(map_url)
+    expect(page.locator("#map-alternatives")).to_contain_text("could not load")
+    expect(page.get_by_role("link", name="Browse habitat records")).to_be_visible()
+    expect(page.get_by_role("link", name="download all plotted points")).to_be_visible()
+    expect(page.locator("#map-prefix-filter")).to_be_hidden()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("site", help="Published or locally served /pages/ URL")
     parser.add_argument("--baseline-ref", default=BASELINE)
     parser.add_argument("--screenshots", type=Path)
+    parser.add_argument("--check-live-routes", action="store_true",
+                        help="Check the served HTML for every plotted record")
     parser.add_argument("--channel", default="chrome")
     args = parser.parse_args()
     site = args.site.rstrip("/") + "/"
@@ -276,12 +362,15 @@ def main():
             check_browser(page, site, points, total, args.screenshots)
             if width == 1280:
                 check_bad_asset(page, site, points_url, len(points))
+                check_missing_reader(page, site)
             else:
                 check_slow_module(page, site, points)
             assert not errors, errors
             context.close()
         check_without_javascript(browser, site)
         browser.close()
+    if args.check_live_routes:
+        asyncio.run(verify_published_records(site, points))
 
 
 if __name__ == "__main__":

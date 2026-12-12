@@ -52,7 +52,9 @@ sibling `.pages-install.lock` directory. After a hard process kill, confirm
 that no renderer is running. If `pages/` is missing, rename the saved
 `.pages-render-*-previous` directory back to `pages/`. If both exist, retain
 the recovery copy while verifying the installed site. Then remove the stale
-lock directory and run `just render` and `just render-check`.
+lock directory and run `just render` and `just render-check`. An interrupted
+rollback also leaves this lock in place for recovery. The separate root 404
+page is staged on its own volume before publication.
 
 `just render-check` uses the same validation and staging inside a temporary site.
 These checks do not download weights, encode text or fit PaCMAP. A canary cannot
@@ -86,3 +88,18 @@ Exercise the canonical map route, a bookmarked query, and a record link through
 both the canvas and keyboard-accessible results. Compare behavior on a phone
 and desktop, and confirm the original source bundle still matches the release
 that was live before the migration.
+
+The governed producer verifies a cached embedding for every eligible input before
+it chooses the plotted sample. The matrix shape in the projection manifest counts
+only the selected vectors. The viewer reports the full eligible count as embedded
+and the plotted sample size as shown.
+
+After deployment, run the Chrome check from the matching release checkout.
+It verifies the served reader against the lock, compares the original coordinates
+and record links, and checks keyboard, pointer and module-failure behavior. The
+optional route check compares the actual HTML of every plotted record to the build.
+
+```sh
+uv run --no-project --with playwright python scripts/adhoc/check_shared_map_pilot.py \
+  https://culturebotai.github.io/HabitatMech/pages/ --check-live-routes
+```

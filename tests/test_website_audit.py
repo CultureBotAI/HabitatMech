@@ -87,7 +87,7 @@ def test_shared_map_keeps_navigation_legacy_download_and_coverage_on_both_pages(
     for expected in ('href="../index.html"', 'href="../browse.html"', 'All Mech projects',
                      'creativecommons.org/licenses/by/4.0/', 'LICENSE-CODE',
                      'href="../text-map-source/index.html"', 'data-claw-map data-index="index.json"',
-                     'data-record-root="../"', 'src="viewer.js"', 'href="viewer.css"'):
+                     'data-record-root="../"', "import('./viewer.js')", 'href="viewer.css"'):
         assert expected in html
     assert "<iframe" not in html
     assert context['text_map_summary'] in html and context['text_map_summary'] in landing

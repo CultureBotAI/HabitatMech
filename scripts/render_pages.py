@@ -213,7 +213,8 @@ def extracted_at() -> str:
 def build(out_dir: Path) -> None:
     # Resolve --out so a symlink to the Pages directory keeps its public name.
     out_dir = out_dir.resolve()
-    if out_dir == REPO_ROOT or out_dir in REPO_ROOT.parents or (out_dir.exists() and not out_dir.is_dir()):
+    repo_root = REPO_ROOT.resolve()
+    if out_dir == repo_root or out_dir in repo_root.parents or (out_dir.exists() and not out_dir.is_dir()):
         raise ValueError(f"unsafe site build destination: {out_dir}")
     if next(out_dir.rglob(".git"), None) is not None:
         raise ValueError(f"site destination contains a Git checkout: {out_dir}")
@@ -233,15 +234,18 @@ def build(out_dir: Path) -> None:
             candidate = staging / "site"
             _build(candidate, text_map)
             # Stage even the root copy of the 404 page before switching generations.
-            root_404 = (REPO_ROOT / "404.html").resolve() if out_dir == PAGES_DIR.resolve() else None
-            if root_404 == out_dir / "404.html":
-                root_404 = None
-            if root_404 is not None:
-                shutil.copyfile(candidate / "404.html", staging / "404.html")
-            _install_site(candidate, out_dir, root_404)
+            root_404 = (repo_root / "404.html").resolve()
+            if out_dir == PAGES_DIR.resolve() and root_404 != out_dir / "404.html":
+                # pages/ can point to a different volume. Each rename stays on its own volume.
+                with tempfile.TemporaryDirectory(prefix=".habitat-404-", dir=root_404.parent) as tmp_404:
+                    staged_404 = Path(tmp_404) / "404.html"
+                    shutil.copyfile(candidate / "404.html", staged_404)
+                    _install_site(candidate, out_dir, (staged_404, root_404))
+            else:
+                _install_site(candidate, out_dir, None)
 
 
-def _install_site(candidate: Path, out_dir: Path, root_404: Path | None) -> None:
+def _install_site(candidate: Path, out_dir: Path, root_404: tuple[Path, Path] | None) -> None:
     # The sibling backup survives even if a second disk error interrupts rollback.
     staging = candidate.parent
     backup = staging.with_name(staging.name + "-previous")
@@ -250,21 +254,26 @@ def _install_site(candidate: Path, out_dir: Path, root_404: Path | None) -> None
         lock.mkdir()
     except FileExistsError as error:
         raise RuntimeError(f"another site installation holds {lock}; retry after it finishes") from error
+    recovery_needed = False
     try:
         if out_dir.exists():
             out_dir.rename(backup)
         try:
             candidate.rename(out_dir)
             if root_404 is not None:
-                (staging / "404.html").replace(root_404)
+                root_404[0].replace(root_404[1])
         except BaseException:
+            # If recovery is itself interrupted, the next writer must leave the backup alone.
+            recovery_needed = True
             if out_dir.exists():
                 out_dir.rename(candidate)
             if backup.exists():
                 backup.rename(out_dir)
+            recovery_needed = False
             raise
     finally:
-        lock.rmdir()
+        if not recovery_needed:
+            lock.rmdir()
     if backup.exists():
         shutil.rmtree(backup)
     print(f"installed site at {out_dir}")

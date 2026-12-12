@@ -3,7 +3,6 @@
 {% block wrapclass %} wide{% endblock %}
 {% block head %}
 <link rel="stylesheet" href="viewer.css">
-<script type="module" src="viewer.js"></script>
 <style>
   #map-filters > summary { cursor: pointer; font-weight: 600; }
   #map-filters[open] > summary { margin-bottom: .75rem; }
@@ -52,9 +51,10 @@
     {% endif %}
   </details>
 
-  <div class="browse-main" id="map-search" tabindex="-1">
+  <div class="browse-main">
+    <div id="map-search" tabindex="-1" role="group" aria-label="Map search"></div>
     <div data-claw-map data-index="index.json" data-record-root="../"></div>
-    <noscript><p>The interactive map uses JavaScript. <a href="../browse.html">Browse habitat records</a> or <a href="../text-map-source/points.json">download all plotted points</a>.</p></noscript>
+    <p id="map-alternatives"><span id="map-load-note"></span><a href="../browse.html">Browse habitat records</a> or <a href="../text-map-source/points.json">download all plotted points</a>.</p>
   </div>
 </div>
 
@@ -77,9 +77,10 @@ function focusMapSearch() {
 searchRegion.addEventListener('focus', focusMapSearch);
 
 function showPrefix(query) {
-  const selected = Array.from(prefixes).find(button => button.dataset.prefix === query);
+  const normalized = query.trim().toLowerCase();
   for (const button of prefixes) {
-    button.setAttribute('aria-pressed', String(button === (selected || prefixes[0])));
+    const prefix = button.dataset.prefix.toLowerCase();
+    button.setAttribute('aria-pressed', String(prefix ? normalized.startsWith(prefix) : !normalized));
   }
 }
 document.getElementById('map-prefix-filter').hidden = false;
@@ -100,8 +101,17 @@ for (const button of prefixes) {
 }
 map.addEventListener('claw-map-status', ({detail}) => {
   viewerStarted = true;
+  document.getElementById('map-alternatives').hidden = true;
   showPrefix(detail.query);
   if (document.activeElement === searchRegion) focusMapSearch();
+});
+</script>
+<script type="module">
+import('./viewer.js').catch(() => {
+  document.querySelector('[data-claw-map]').hidden = true;
+  document.getElementById('map-prefix-filter').hidden = true;
+  document.getElementById('map-load-note').textContent = 'The interactive map could not load. ';
+  document.getElementById('map-alternatives').hidden = false;
 });
 </script>
 {% endblock %}

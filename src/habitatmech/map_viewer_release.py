@@ -29,10 +29,25 @@ def _verify(manifest: dict, contents: dict[str, bytes]) -> None:
             raise ValueError(f"map viewer checksum mismatch for {name}")
 
 
+def _release_bytes(release: Path) -> dict[str, bytes]:
+    if release.is_symlink() or not release.is_dir():
+        raise ValueError("the pinned map viewer needs a real revision directory")
+    contents = {}
+    for name in ASSETS:
+        path = release / name
+        if path.is_symlink() or not path.is_file():
+            raise ValueError(f"the pinned map viewer needs a regular file for {name}")
+        contents[name] = path.read_bytes()
+    return contents
+
+
 def read_assets(directory: Path) -> dict[str, bytes]:
-    lock = json.loads((directory / "lock.json").read_text(encoding="utf-8"))
+    lock_path = directory / "lock.json"
+    if lock_path.is_symlink():
+        raise ValueError("the map viewer lock must be a regular file")
+    lock = json.loads(lock_path.read_text(encoding="utf-8"))
     release = directory / _revision(lock["revision"])
-    contents = {name: (release / name).read_bytes() for name in ASSETS}
+    contents = _release_bytes(release)
     _verify(lock, contents)
     return contents
 
@@ -63,7 +78,7 @@ def refresh(claw: Path, revision: str, directory: Path) -> None:
             if not target.is_dir():
                 raise
             # The same generation may already exist. Never replace a modified release.
-            _verify(manifest, {name: (target / name).read_bytes() for name in ASSETS})
+            _verify(manifest, _release_bytes(target))
         lock = {"format_version": 1, "revision": revision, "files": manifest["files"]}
         staged = temp / "lock.json"
         staged.write_text(json.dumps(lock, indent=2, sort_keys=True) + "\n", encoding="utf-8")

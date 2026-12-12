@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import shutil
 import subprocess
 from pathlib import Path
 from types import SimpleNamespace
@@ -13,6 +14,11 @@ from jinja2 import Environment, FileSystemLoader
 
 from habitatmech import map_viewer_release
 from habitatmech import text_map_site as site
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="the JavaScript reader requires Node")
+def test_published_map_readable_by_the_pinned_viewer():
+    subprocess.run(["node", str(Path(__file__).with_name("check_map_reader_contract.mjs"))], check=True)
 
 
 def configure(root: Path, value="false"):
@@ -192,6 +198,23 @@ def test_viewer_release_refresh_uses_committed_bytes_and_rejects_corruption(tmp_
         map_viewer_release.refresh(claw, bad, destination)
     assert map_viewer_release.read_assets(destination) == contents
     assert not (destination / bad).exists()
+    release = destination / sha
+    saved = tmp_path / "saved-release"
+    release.rename(saved)
+    release.symlink_to(saved, target_is_directory=True)
+    with pytest.raises(ValueError, match="real revision directory"):
+        map_viewer_release.refresh(claw, sha, destination)
+    with pytest.raises(ValueError, match="real revision directory"):
+        map_viewer_release.read_assets(destination)
+    release.unlink()
+    saved.rename(release)
+    css = release / "viewer.css"
+    css.rename(tmp_path / "saved.css")
+    css.symlink_to(tmp_path / "saved.css")
+    with pytest.raises(ValueError, match="regular file for viewer.css"):
+        map_viewer_release.read_assets(destination)
+    css.unlink()
+    (tmp_path / "saved.css").rename(css)
     (destination / sha / "viewer.js").write_text("modified locally")
     with pytest.raises(ValueError, match="checksum mismatch for viewer.js"):
         map_viewer_release.read_assets(destination)

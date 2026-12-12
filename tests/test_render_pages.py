@@ -24,7 +24,7 @@ def test_site_is_in_step_with_the_corpus():
 
 
 def test_failed_page_generation_preserves_published_map_and_record_routes(tmp_path, monkeypatch):
-    pages = tmp_path / "pages"
+    pages = tmp_path / "other-volume" / "pages"
     public_alias = tmp_path / "public"
     public_alias.symlink_to(pages, target_is_directory=True)
     monkeypatch.setattr(render_pages, "PAGES_DIR", pages)
@@ -64,7 +64,7 @@ def test_failed_page_generation_preserves_published_map_and_record_routes(tmp_pa
             path.write_text("new " + name)
 
     monkeypatch.setattr(render_pages, "_build", successful_render)
-    lock = tmp_path / ".pages-install.lock"
+    lock = pages.parent / ".pages-install.lock"
     lock.mkdir()
     with pytest.raises(RuntimeError, match="another site installation"):
         render_pages.main(["--out", str(public_alias)])
@@ -75,6 +75,7 @@ def test_failed_page_generation_preserves_published_map_and_record_routes(tmp_pa
 
     def fail_root_copy(path, target):
         if target == root_404:
+            assert path.parent.parent == root_404.parent
             raise OSError("unable to install root 404")
         return replace(path, target)
 
@@ -88,6 +89,35 @@ def test_failed_page_generation_preserves_published_map_and_record_routes(tmp_pa
     assert public_alias.is_symlink() and not orphan.exists()
     assert [(pages / name).read_text() for name in files] == ["new " + name for name in files]
     assert root_404.read_text() == "new 404.html"
+
+    original_rename = Path.rename
+
+    def fail_restore(path, target):
+        if path.name.endswith("-previous") and target == pages:
+            raise OSError("unable to restore backup")
+        return original_rename(path, target)
+
+    with monkeypatch.context() as failure:
+        failure.setattr(Path, "replace", fail_root_copy)
+        failure.setattr(Path, "rename", fail_restore)
+        with pytest.raises(OSError, match="restore backup"):
+            render_pages.build(public_alias)
+    assert lock.is_dir() and not pages.exists()
+    backup, = pages.parent.glob(".pages-render-*-previous")
+    assert (backup / "index.html").read_text() == "new index.html"
+    with pytest.raises(RuntimeError, match="another site installation"):
+        render_pages.build(public_alias)
+
+
+def test_build_refuses_symlink_alias_of_repository_root(tmp_path, monkeypatch):
+    root = tmp_path / "repo"
+    root.mkdir()
+    alias = tmp_path / "alias"
+    alias.symlink_to(root, target_is_directory=True)
+    monkeypatch.setattr(render_pages, "REPO_ROOT", alias)
+    for target in (root, alias, root.parent):
+        with pytest.raises(ValueError, match="unsafe site build destination"):
+            render_pages.build(target)
 
 
 def test_render_refuses_destination_containing_a_checkout(tmp_path):
