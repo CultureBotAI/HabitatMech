@@ -96,9 +96,7 @@ def check_browser(site, pages, states, screenshots=None):
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             assert not errors, errors
             page.close()
-            print(
-                f"{width}px: {len(mixed)} global mixed matches, {len(selected)} scoped matches reachable."
-            )
+            print(f"{width}px: {len(mixed)} global mixed matches, {len(selected)} scoped matches reachable.")
         failed = browser.new_page()
         failed.route("**/category/" + category + ".json", lambda r: r.fulfill(status=503), times=1)
         failed.goto(site + "?content-broader=present")
@@ -123,6 +121,47 @@ def check_browser(site, pages, states, screenshots=None):
         expect(failed.locator("#global-hits-wrap")).to_be_hidden()
         failed.get_by_role("button", name="Reset filters").click()
         assert "content-" not in failed.url
+        native_row = json.loads((pages / "category" / (category + ".json")).read_bytes())[0]
+        records_url = urljoin(site, "category/" + category + ".html")
+        for target, search, reset, result, status in [
+            (site, "#browse-q", "#browse-reset", "#global-hits tbody tr", "#browse-count"),
+            (records_url, "#q", "#clear-filter", "#tbl tbody tr", "#count"),
+        ]:
+            for fault in ("unsupported-profile", "six-column-index", "invalid-vector"):
+                sample = browser.new_page()
+                if fault == "unsupported-profile":
+
+                    def broken_profile(route):
+                        original = route.fetch()
+                        html, replacements = re.subn(
+                            r'(<script[^>]+id="habitat-content-profile"[^>]*>).*?(</script>)',
+                            r'\g<1>{"version":99}\g<2>',
+                            original.text(),
+                            count=1,
+                            flags=re.S,
+                        )
+                        assert replacements == 1
+                        route.fulfill(response=original, body=html)
+
+                    sample.route("**/" + target.split("/")[-1] + "*", broken_profile)
+                else:
+
+                    def broken_vector(route, fault=fault):
+                        original = route.fetch()
+                        data = original.json()
+                        data[0] = data[0][:6] if fault == "six-column-index" else [*data[0][:6], "!"]
+                        route.fulfill(response=original, json=data)
+
+                    sample.route("**/category/" + category + ".json", broken_vector)
+                sample.goto(target + "?content-broader=present")
+                expect(sample.locator(status)).to_contain_text("Content-filtered results unavailable")
+                expect(sample.locator("#habitat-content-unavailable")).to_be_visible()
+                assert "content-broader=present" in sample.url
+                sample.locator(reset).press("Enter")
+                sample.locator(search).fill(native_row[1])
+                expect(sample.locator(result)).to_have_count(1)
+                expect(sample.locator(result + " a").first).to_have_text(native_row[0])
+                sample.close()
         offline = browser.new_page(java_script_enabled=False)
         offline.goto(urljoin(site, "category/" + category + ".html"))
         expect(offline.locator("td small.vector-text").first).to_be_visible()

@@ -592,12 +592,31 @@ record's own page — the link already carries it.</p>
 <script>
 /* Bind the shared content profile to HabitatMech's query-string browsers. */
 function habitatContentFilters(onChange) {
-  const profile = JSON.parse(document.getElementById('habitat-content-profile').textContent);
-  const facets = window.MechContentFacets && window.MechContentFacets.create(profile);
   const controls = [...document.querySelectorAll('[data-content-filter]')];
+  const warning = document.getElementById('habitat-content-unavailable');
+  let profile, facets, complete = true;
+  try {
+    const candidate = JSON.parse(document.getElementById('habitat-content-profile')?.textContent || 'null');
+    if (candidate?.version === 1 && Array.isArray(candidate.features) &&
+        candidate.features.length === controls.length && candidate.features.every((f, i) =>
+          f?.key === controls[i].dataset.contentFilter && typeof f.short === 'string')) {
+      profile = candidate;
+      facets = window.MechContentFacets?.create(profile);
+    }
+  } catch {
+    // A stale optional profile or library must leave the native catalogue usable.
+  }
+  function showAvailability() {
+    if (warning) warning.hidden = Boolean(facets && complete);
+    controls.forEach(control => { control.disabled = !(facets && complete); });
+  }
+  function validVector(vector) {
+    return Boolean(profile && typeof vector === 'string' && vector.length === profile.features.length &&
+      /^[+?/-]+$/.test(vector));
+  }
   const states = {present: 'Recorded', missing: 'Not recorded', unassessed: 'Not assessed', inapplicable: 'Inapplicable'};
   const params = new URLSearchParams(location.search);
-  document.getElementById('habitat-content-unavailable').hidden = Boolean(facets);
+  showAvailability();
   for (const control of controls) {
     const value = params.get('content-' + control.dataset.contentFilter);
     if (Object.hasOwn(states, value)) {
@@ -609,7 +628,6 @@ function habitatContentFilters(onChange) {
       control.value = value;
     }
     control.addEventListener('change', onChange);
-    control.disabled = !facets;
   }
   function selection() {
     return Object.fromEntries(controls.filter(c => c.value).map(c => [c.dataset.contentFilter, c.value]));
@@ -617,17 +635,22 @@ function habitatContentFilters(onChange) {
   return {
     active: () => controls.some(c => c.value),
     reset: () => controls.forEach(c => { c.value = ''; }),
-    available: Boolean(facets),
+    get available() { return Boolean(facets && complete); },
     rows(data, expected) {
       if (!Array.isArray(data) || data.length !== expected ||
-          !data.every(row => Array.isArray(row) && typeof row[6] === 'string' &&
-          row[6].length === profile.features.length && /^[+?/-]+$/.test(row[6]))) {
+          !data.every(row => Array.isArray(row) && row.length >= 6 &&
+          [0, 1, 2, 3, 5].every(i => typeof row[i] === 'string') && Number.isFinite(row[4]))) {
         throw new Error('Incompatible category index. Reload to retry.');
+      }
+      if (complete && !data.every(row => validVector(row[6]))) {
+        complete = false;
+        showAvailability();
       }
       return data;
     },
-    matches: () => facets ? facets.matching(selection()) : () => true,
+    matches: () => facets && complete ? facets.matching(selection()) : () => true,
     strip(vector) {
+      if (!validVector(vector)) return '<small>Content details unavailable</small>';
       if (facets) return facets.strip(vector);
       const text = document.createElement('small');
       text.textContent = profile.features.map((f, i) => (vector[i] === '-' ? '−' : vector[i]) + f.short).join(' ');
