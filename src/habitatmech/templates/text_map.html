@@ -1,6 +1,13 @@
 {% extends "base.html" %}
 {% block title %}Semantic text map — HabitatMech{% endblock %}
 {% block wrapclass %} wide{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="viewer.css">
+<style>
+  #map-filters > summary { cursor: pointer; font-weight: 600; }
+  #map-filters[open] > summary { margin-bottom: .75rem; }
+</style>
+{% endblock %}
 {% block content %}
 <div class="page-top-bar">
   <div class="breadcrumbs"><a href="../browse.html">Browse</a> · <strong>Semantic text map</strong></div>
@@ -11,16 +18,13 @@
 </div>
 
 <h1>Semantic text map</h1>
-<p>The map below uses the shared, validated record-description projection (<code>BAAI/bge-large-en-v1.5</code> + PaCMAP). <a href="../text-map-source/index.html">Open the map on its own</a>.</p>
+<p data-map-coverage>{{ text_map_summary }}</p>
+<p><a href="#map-search">Search this map</a> · <a href="../text-map-source/index.html">Open the original standalone map</a>.</p>
 
 <div class="browse-layout">
-  <aside class="facet-sidebar" aria-label="Filter semantic text map">
-    <h2>Filter map</h2>
-    <div class="facet-group">
-      <label class="facet-label" for="map-q">Search points</label>
-      <input id="map-q" class="facet-input" type="search" placeholder="Name or identifier…" aria-label="Search points on the semantic text map">
-    </div>
-    <div class="facet-group">
+  <details class="facet-sidebar" id="map-filters">
+    <summary>Map filters</summary>
+    <div class="facet-group" id="map-prefix-filter" hidden>
       <span class="facet-label">Namespace prefix</span>
       <div class="facet-pills" id="prefix-pills">
         <button type="button" class="facet-pill" data-prefix="" aria-pressed="true"><span>All prefixes</span></button>
@@ -45,91 +49,70 @@
       </div>
     </div>
     {% endif %}
-    <div class="facet-group">
-      <button type="button" id="map-reset" class="facet-reset">Reset map filter</button>
-    </div>
-    <p class="meta" id="map-status" aria-live="polite"></p>
-  </aside>
+  </details>
 
   <div class="browse-main">
-    <iframe id="text-map-view" title="Explore HabitatMech records by semantic similarity" src="../text-map-source/index.html" style="width:100%;height:80vh;min-height:38rem;border:1px solid var(--rule);border-radius:6px;background:#fff"></iframe>
+    <div id="map-search" tabindex="-1" role="group" aria-label="Map search"></div>
+    <div data-claw-map data-index="index.json" data-record-root="../"></div>
+    <p id="map-alternatives"><span id="map-load-note"></span><a href="../browse.html">Browse habitat records</a> or <a href="../text-map-source/points.json">download all plotted points</a>.</p>
   </div>
 </div>
 
 <script>
-(function () {
-  var frame = document.getElementById('text-map-view');
-  var qInput = document.getElementById('map-q');
-  var resetBtn = document.getElementById('map-reset');
-  var statusEl = document.getElementById('map-status');
-  var prefixBtns = Array.prototype.slice.call(document.querySelectorAll('#prefix-pills .facet-pill'));
+const map = document.querySelector('[data-claw-map]');
+const searchRegion = document.getElementById('map-search');
+const filterDisclosure = document.getElementById('map-filters');
+const wideLayout = matchMedia('(min-width: 861px)');
+function setFilterLayout() {
+  filterDisclosure.open = wideLayout.matches;
+}
+setFilterLayout();
+wideLayout.addEventListener('change', setFilterLayout);
+const prefixes = document.querySelectorAll('#prefix-pills [data-prefix]');
+let viewerStarted = false;
 
-  function syncUrl(q) {
-    if (!window.history || !window.history.replaceState) return;
-    var url = new URL(window.location.href);
-    if (q) url.searchParams.set('q', q);
-    else url.searchParams.delete('q');
-    window.history.replaceState(null, '', url.toString());
+function focusMapSearch() {
+  map.querySelector('input[type="search"]')?.focus();
+}
+searchRegion.addEventListener('focus', focusMapSearch);
+
+function showPrefix(query) {
+  const normalized = query.trim().toLowerCase();
+  for (const button of prefixes) {
+    const prefix = button.dataset.prefix.toLowerCase();
+    button.setAttribute('aria-pressed', String(prefix ? normalized.startsWith(prefix) : !normalized));
   }
-
-  function pushToFrame(val) {
-    syncUrl(val);
-    if (!frame.contentDocument) return;
-    var innerSearch = frame.contentDocument.getElementById('search');
-    var innerCount = frame.contentDocument.getElementById('match-count');
-    if (innerSearch) {
-      innerSearch.value = val;
-      innerSearch.dispatchEvent(new Event('input'));
+}
+document.getElementById('map-prefix-filter').hidden = false;
+showPrefix(new URL(location.href).searchParams.get('q') || '');
+for (const button of prefixes) {
+  button.addEventListener('click', () => {
+    const query = button.dataset.prefix;
+    showPrefix(query);
+    if (!viewerStarted) {
+      // The deferred reader restores q from the URL when it mounts.
+      const url = new URL(location.href);
+      if (query) url.searchParams.set('q', query);
+      else url.searchParams.delete('q');
+      history.replaceState(history.state, '', url);
     }
-    if (innerCount && statusEl) {
-      statusEl.textContent = innerCount.textContent;
-    }
-  }
-
-  qInput.addEventListener('input', function () {
-    pushToFrame(qInput.value.trim());
+    map.dispatchEvent(new CustomEvent('claw-map-query', {detail: {query}}));
   });
-
-  prefixBtns.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var p = btn.getAttribute('data-prefix') || '';
-      prefixBtns.forEach(function (b) {
-        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
-      });
-      qInput.value = p;
-      pushToFrame(p);
-    });
-  });
-
-  resetBtn.addEventListener('click', function () {
-    qInput.value = '';
-    prefixBtns.forEach(function (b) {
-      b.setAttribute('aria-pressed', b.getAttribute('data-prefix') === '' ? 'true' : 'false');
-    });
-    pushToFrame('');
-    qInput.focus();
-  });
-
-  frame.addEventListener('load', function () {
-    // The immutable shared page remains byte-identical. Record navigation
-    // leaves the frame so readers retain normal full-page history and links.
-    frame.contentDocument.addEventListener('click', function (event) {
-      var anchor = event.target.closest('a');
-      if (anchor && new URL(anchor.href).pathname.includes('/habitats/')) {
-        anchor.target = '_top';
-      }
-    });
-    var params = new URLSearchParams(window.location.search);
-    var initialQ = params.get('q');
-    if (initialQ) {
-      qInput.value = initialQ;
-      pushToFrame(initialQ);
-    } else {
-      var innerCount = frame.contentDocument.getElementById('match-count');
-      if (innerCount && statusEl) statusEl.textContent = innerCount.textContent;
-    }
-  });
-})();
+}
+map.addEventListener('claw-map-status', ({detail}) => {
+  viewerStarted = true;
+  document.getElementById('map-alternatives').hidden = true;
+  showPrefix(detail.query);
+  if (document.activeElement === searchRegion) focusMapSearch();
+});
+</script>
+<script type="module">
+import('./viewer.js').catch(() => {
+  document.querySelector('[data-claw-map]').hidden = true;
+  document.getElementById('map-prefix-filter').hidden = true;
+  document.getElementById('map-load-note').textContent = 'The interactive map could not load. ';
+  document.getElementById('map-alternatives').hidden = false;
+});
 </script>
 {% endblock %}
 
