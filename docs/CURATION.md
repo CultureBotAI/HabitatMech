@@ -280,3 +280,29 @@ grounding index or repair other records. Before correcting synonym scope, check
 whether a source label actually grounds through that alias; any such identity
 needs its own decision. Append session history targeting this table, inspect a
 canary and run focused regressions plus the normal corpus/site gates.
+
+## Curated habitats and soil classifications
+
+`curation/curated_habitats.tsv` allows curators to introduce or enrich
+authoritative habitat records that are missing from or sparsely represented in
+the upstream GOLD/BacDive/PREGO/Madin inventories — starting with pedological
+soil types (`WRB_2022` Reference Soil Groups, `USDA_SOIL_TAXONOMY_13TH` Orders,
+and `USDA_TEXTURE` Soil Texture Classes) — without hand-editing generated YAML.
+
+- **Cited source on every row:** every row requires a verified `reference`
+  (`DOI:...`, `PMID:...`, or authoritative `https://...` URL), `evidence_source`,
+  and `evidence_notes`, emitted on `HabitatRecord.evidence`.
+- **Separate system records with typed cross-mappings:** WRB Reference Soil
+  Groups and USDA Soil Taxonomy Orders remain separate `HabitatRecord`s linked
+  via `soil_classification.cross_mappings` (`skos:closeMatch`, `skos:broadMatch`,
+  `skos:narrowMatch`, `skos:relatedMatch`), never conflated into one identity.
+- **Deterministic identifiers:** ontology-grounded rows use their verified
+  vendored ontology CURIE (`grounding_status: EXACT`) with exact label checking;
+  concepts absent from ENVO use deterministic minted `habitatmech:CURATOR.<10hex>`
+  identifiers (`grounding_status: UNGROUNDED`) paired with definitions in
+  `curation/term_requests.tsv`.
+- **Enrichment preserves upstream attestations:** when a row targets an already
+  attested record (such as `ENVO:00002235` cambisol or `ENVO:00002258` loam),
+  the seeder attaches `soil_classification`, `evidence`, and a `CURATED_HABITAT`
+  event without adding a synthetic `CURATOR` attestation or altering existing
+  upstream review counts. The table is protected by `just curation-floor`.
