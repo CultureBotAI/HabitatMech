@@ -9,6 +9,9 @@ synonyms:
 - synonym_text: Clay
   synonym_type: RELATED_SYNONYM
   source: GOLD
+- synonym_text: USDA clay texture class
+  synonym_type: EXACT_SYNONYM
+  source: USDA_TEXTURE
 parent_habitats:
 - ENVO:00001998
 source_attestations:
@@ -20,6 +23,51 @@ source_attestations:
   assertion_count: 27
   assertion_unit: ORGANISM
   notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+soil_classification:
+  classification_system: USDA_TEXTURE
+  classification_code: CLAY
+  taxonomic_rank: TEXTURE_CLASS
+  diagnostic_features:
+  - '>=40% clay (<0.002 mm)'
+  - <45% sand (0.05-2.0 mm)
+  - <40% silt (0.002-0.05 mm)
+  cross_mappings:
+  - target_id: ENVO:00002982
+    target_label: clay
+    target_system: ENVO
+    predicate: skos:relatedMatch
+    reference: https://www.nrcs.usda.gov/resources/guides-and-instructions/soil-survey-manual
+    notes: Distinct from particulate mineral clay (ENVO:00002982); denotes a soil
+      habitat in the USDA clay texture class
+  - target_id: GLOSIS_CL:soilTextureValueCode
+    target_label: soil texture value codelist
+    target_system: GLOSIS
+    predicate: skos:broadMatch
+    reference: DOI:10.1177/22104968251363767
+    notes: Member of the GloSIS Web Ontology USDA soil texture codelist
+  - target_id: MIXS:SoilTextureClassEnum
+    target_label: SoilTextureClassEnum
+    target_system: MIXS
+    predicate: skos:broadMatch
+    reference: https://w3id.org/mixs/SoilTextureClassEnum
+    notes: Member of the MIxS 12-class USDA soil texture enumeration (MIXS:0001164)
+  - target_id: USDA_TEXTURE:CLAY
+    target_label: clay
+    target_system: USDA_TEXTURE
+    predicate: skos:exactMatch
+    reference: https://www.nrcs.usda.gov/resources/guides-and-instructions/soil-survey-manual
+    notes: USDA Soil Survey Manual (2017) soil texture class clay
+evidence:
+- supports: SUPPORT
+  evidence_source: EXPERT_OPINION
+  reference: https://www.nrcs.usda.gov/resources/guides-and-instructions/soil-survey-manual
+  notes: 'Soil Science Division Staff (2017), Soil Survey Manual (USDA Handbook 18),
+    Chapter 3: USDA clay soil texture class thresholds.'
+- supports: SUPPORT
+  evidence_source: FIELD_STUDY
+  reference: DOI:10.1038/s41467-023-37937-4
+  notes: LUCAS Soil survey documenting clay-content effects on European soil bacterial
+    and fungal community composition (PMID:37291086).
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -39,3 +87,9 @@ curation_history:
     Evidence: https://github.com/CultureBotAI/HabitatMech/blob/01c5b20ba65fe77ec10003af58fc13b578b7e53c/data/raw/gold_ecosystem_paths.tsv#L368.
     Clay describes the mineral or particle-size fraction that characterizes this soil.
     It also occurs outside soils.'
+- timestamp: '2026-12-11T00:00:00Z'
+  curator: antigravity-soil-curation
+  action: CURATED_HABITAT
+  changes: Curated soil classification USDA_TEXTURE:CLAY (TEXTURE_CLASS); reference
+    https://www.nrcs.usda.gov/resources/guides-and-instructions/soil-survey-manual.
+    USDA soil texture class 'clay' enrichment on existing ENVO:00002262 record.

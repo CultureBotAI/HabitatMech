@@ -69,6 +69,17 @@ def test_corpus_uses_only_declared_enum_values(schema_path, records):
              for n in g.get("nodes") or []
              for ex in n.get("protein_examples") or []
          ]),
+        ("classification_system", "SoilClassificationSystemEnum",
+         lambda d: [(d.get("soil_classification") or {}).get("classification_system")]),
+        ("taxonomic_rank", "SoilTaxonomicRankEnum",
+         lambda d: [(d.get("soil_classification") or {}).get("taxonomic_rank")]),
+        ("cross_mapping_predicate", "SoilMappingPredicateEnum",
+         lambda d: [
+             m.get("predicate")
+             for m in (d.get("soil_classification") or {}).get("cross_mappings") or []
+         ]),
+        ("evidence_source", "EvidenceSourceEnum",
+         lambda d: [ev.get("evidence_source") for ev in d.get("evidence") or []]),
     ]
     for field, enum_name, extract in checks:
         allowed = _permissible(view, enum_name)
@@ -108,5 +119,7 @@ def test_schema_prefixes_cover_every_identifier_in_the_corpus(schema_path, recor
                 for ex in node.get("protein_examples") or []:
                     used.add(ex["accession"].split(":", 1)[0])
                     used.add(ex["taxon_id"].split(":", 1)[0])
+        for mapping in (doc.get("soil_classification") or {}).get("cross_mappings") or []:
+            used.add(mapping["target_id"].split(":", 1)[0])
     missing = used - declared
     assert not missing, f"prefixes used in the corpus but undeclared in the schema: {sorted(missing)}"

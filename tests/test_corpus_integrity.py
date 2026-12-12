@@ -17,7 +17,7 @@ import pytest
 # only GOLD and BacDive minted, so the pattern silently stopped covering them as
 # each new source became curatable — keep this in step with mint() callers.
 MINTED_PATTERN = re.compile(
-    r"^habitatmech:(GOLD|BACDIVE|PREGO|MADIN|ENVIRONMENTS_TABLE)\.[0-9a-f]{10}$"
+    r"^habitatmech:(GOLD|BACDIVE|PREGO|MADIN|ENVIRONMENTS_TABLE|CURATOR)\.[0-9a-f]{10}$"
 )
 CURIE_PATTERN = re.compile(r"^[A-Za-z][A-Za-z0-9._-]*:[A-Za-z0-9._-]+$")
 
@@ -244,12 +244,23 @@ def test_reviewed_records_are_backed_by_curation_decisions(records, repo_root):
     with path.open(newline="", encoding="utf-8") as fh:
         decided = {r["identifier"] for r in _csv.DictReader(fh, delimiter="\t")}
 
-    # A minted record is REVIEWED iff its own identifier was decided. An
-    # ontology-identified record is reviewed via its constituent source
-    # concepts, whose minted keys are not the record id — so those are checked
-    # by reconstructing the key from each attestation, which is the same thing
-    # apply_decision() looks up. Checking only the minted case would leave the
-    # 22 grounded REVIEWED records unverified, which is most of the value.
+    curated_path = repo_root / "curation" / "curated_habitats.tsv"
+    curated: set[str] = set()
+    if curated_path.exists():
+        with curated_path.open(newline="", encoding="utf-8") as fh:
+            curated = {
+                (r.get("identifier") or "").strip()
+                for r in _csv.DictReader(fh, delimiter="\t")
+                if (r.get("identifier") or "").strip()
+            }
+
+    # A minted record is REVIEWED iff its own identifier was decided (or
+    # introduced via curation/curated_habitats.tsv). An ontology-identified
+    # record is reviewed via its constituent source concepts, whose minted keys
+    # are not the record id — so those are checked by reconstructing the key
+    # from each attestation, which is the same thing apply_decision() looks up.
+    # Records introduced directly via curation/curated_habitats.tsv carry no
+    # GOLD/BacDive/PREGO attestations and are backed by their curated row.
 
     from habitatmech.seed import mint
 
@@ -268,8 +279,13 @@ def test_reviewed_records_are_backed_by_curation_decisions(records, repo_root):
         if doc.get("mapping_status") != "REVIEWED":
             continue
         if doc["identifier"].startswith("habitatmech:"):
-            if doc["identifier"] not in decided:
-                orphans.append((doc["identifier"], "own identifier not decided"))
+            if doc["identifier"] not in decided and doc["identifier"] not in curated:
+                orphans.append((doc["identifier"], "own identifier not decided or curated"))
+            continue
+        sources = {a.get("source") for a in doc.get("source_attestations") or []}
+        if sources == {"CURATOR"}:
+            if doc["identifier"] not in curated:
+                orphans.append((doc["identifier"], "CURATOR record not in curated_habitats.tsv"))
             continue
         undecided = [k for k in keys_for(doc) if k not in decided]
         if undecided:

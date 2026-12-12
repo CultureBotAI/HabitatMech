@@ -66,6 +66,48 @@ GOLD counts organisms, BacDive strains, PREGO taxa.</p>
 </table>
 </div>
 {% endif %}
+{% if r.soil_classification %}
+
+<h2>Soil classification</h2>
+<p class="meta">
+  <span class="pill plain">{{ r.soil_classification.system }}</span>
+  <span class="sep">·</span><code>{{ r.soil_classification.code }}</code>
+  <span class="sep">·</span><span class="pill plain">{{ r.soil_classification.rank }}</span>
+</p>
+{% if r.soil_classification.diagnostic_features %}
+<p><strong>Diagnostic features:</strong> {{ r.soil_classification.diagnostic_features|join('; ') }}.</p>
+{% endif %}
+{% if r.soil_classification.cross_mappings %}
+<div class="table-scroll" role="region" tabindex="0" aria-label="Cross-system soil classification mappings">
+<table>
+  <caption>Typed cross-mappings to other soil classification systems</caption>
+  <thead><tr><th scope="col">Predicate</th><th scope="col">Target</th><th scope="col">System</th><th scope="col">Reference</th><th scope="col">Notes</th></tr></thead>
+  {% for m in r.soil_classification.cross_mappings %}
+  <tr>
+    <td><code>{{ m.predicate }}</code></td>
+    <td>{% if m.href %}<a href="{{ m.href }}">{{ m.target_label }}</a>{% else %}{{ m.target_label }}{% endif %} <code class="curie">{{ m.target_id }}</code></td>
+    <td><span class="pill plain">{{ m.target_system }}</span></td>
+    <td>{% if m.reference_href %}<a href="{{ m.reference_href }}"><code class="curie">{{ m.reference }}</code></a>{% else %}<code class="curie">{{ m.reference }}</code>{% endif %}</td>
+    <td class="meta">{{ m.notes }}</td>
+  </tr>
+  {% endfor %}
+</table>
+</div>
+{% endif %}
+{% endif %}
+{% if r.evidence %}
+
+<h2>Evidence</h2>
+<ul class="plain">
+  {% for ev in r.evidence %}
+  <li>
+    {% if ev.href %}<a href="{{ ev.href }}"><code class="curie">{{ ev.reference }}</code></a>{% else %}<code class="curie">{{ ev.reference }}</code>{% endif %}
+    {% if ev.evidence_source %}<span class="pill plain">{{ ev.evidence_source }}</span>{% endif %}
+    {% if ev.notes %}<span class="meta">— {{ ev.notes }}</span>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
 {% if r.causal_graphs %}
 
 <h2>Causal graphs</h2>

@@ -7,6 +7,12 @@ habitat_category: TERRESTRIAL
 grounding_status: EXACT
 mapping_status: REVIEWED
 synonyms:
+- synonym_text: USDA loam texture class
+  synonym_type: EXACT_SYNONYM
+  source: USDA_TEXTURE
+- synonym_text: loam soil
+  synonym_type: EXACT_SYNONYM
+  source: USDA_TEXTURE
 - synonym_text: loamies
   synonym_type: RELATED_SYNONYM
   source: PREGO
@@ -191,6 +197,44 @@ characteristic_taxa:
   score: 4.0
   rank: 25
   candidate_pool: 1204
+soil_classification:
+  classification_system: USDA_TEXTURE
+  classification_code: LOAM
+  taxonomic_rank: TEXTURE_CLASS
+  diagnostic_features:
+  - 7-27% clay (<0.002 mm)
+  - 28-50% silt (0.002-0.05 mm)
+  - <52% sand (0.05-2.0 mm)
+  cross_mappings:
+  - target_id: GLOSIS_CL:soilTextureValueCode
+    target_label: soil texture value codelist
+    target_system: GLOSIS
+    predicate: skos:broadMatch
+    reference: DOI:10.1177/22104968251363767
+    notes: Member of the GloSIS Web Ontology USDA soil texture codelist
+  - target_id: MIXS:SoilTextureClassEnum
+    target_label: SoilTextureClassEnum
+    target_system: MIXS
+    predicate: skos:broadMatch
+    reference: https://w3id.org/mixs/SoilTextureClassEnum
+    notes: Member of the MIxS 12-class USDA soil texture enumeration (MIXS:0001164)
+  - target_id: USDA_TEXTURE:LOAM
+    target_label: loam
+    target_system: USDA_TEXTURE
+    predicate: skos:exactMatch
+    reference: https://www.nrcs.usda.gov/resources/guides-and-instructions/soil-survey-manual
+    notes: USDA Soil Survey Manual (2017) soil texture class loam
+evidence:
+- supports: SUPPORT
+  evidence_source: EXPERT_OPINION
+  reference: https://www.nrcs.usda.gov/resources/guides-and-instructions/soil-survey-manual
+  notes: 'Soil Science Division Staff (2017), Soil Survey Manual (USDA Handbook 18),
+    Chapter 3: USDA loam texture class thresholds.'
+- supports: SUPPORT
+  evidence_source: FIELD_STUDY
+  reference: DOI:10.1038/s41467-023-37937-4
+  notes: LUCAS Soil survey documenting soil texture and pH effects on European soil
+    bacterial and fungal communities (PMID:37291086).
 curation_history:
 - timestamp: '2026-08-13T00:00:00Z'
   curator: claude-opus-5
@@ -215,3 +259,9 @@ curation_history:
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD, PREGO. Grounding:
     EXACT.'
+- timestamp: '2026-12-11T00:00:00Z'
+  curator: antigravity-soil-curation
+  action: CURATED_HABITAT
+  changes: Curated soil classification USDA_TEXTURE:LOAM (TEXTURE_CLASS); reference
+    https://www.nrcs.usda.gov/resources/guides-and-instructions/soil-survey-manual.
+    USDA soil texture class 'loam' enrichment on existing ENVO:00002258 record.
