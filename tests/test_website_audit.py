@@ -78,12 +78,20 @@ def test_status_copy_does_not_infer_human_review():
     assert 'have had no human review' not in html
 
 
-def test_map_shell_keeps_site_navigation_and_unchanged_bundle_destination():
-    html = environment().get_template('text_map.html').render(root='../', stats={}, text_map_enabled=True)
+def test_shared_map_keeps_navigation_legacy_download_and_coverage_on_both_pages():
+    env = environment()
+    context = dict(stats={}, text_map_enabled=True,
+                   text_map_summary='The text map covers 3 of 4 habitat records.')
+    html = env.get_template('text_map.html').render(root='../', **context)
+    landing = env.get_template('index.html').render(root='', **context)
     for expected in ('href="../index.html"', 'href="../browse.html"', 'All Mech projects',
                      'creativecommons.org/licenses/by/4.0/', 'LICENSE-CODE',
-                     'src="../text-map-source/index.html"', "anchor.target = '_top'"):
+                     'href="../text-map-source/index.html"', 'data-claw-map data-index="index.json"',
+                     'data-record-root="../"', 'src="viewer.js"', 'href="viewer.css"'):
         assert expected in html
+    assert "<iframe" not in html
+    assert context['text_map_summary'] in html and context['text_map_summary'] in landing
+    assert 'href="text-map-source/points.json"' in landing
 
 
 def test_custom_404_links_recover_from_nested_missing_paths():

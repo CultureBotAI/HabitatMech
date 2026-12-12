@@ -35,13 +35,15 @@ rendering. A stale bundle must be refreshed before publishing curated changes.
 `conf/text_map.yaml` is enabled. The common BGE/PaCMAP bundle is stored at
 `data/text_map/`, with its selected generation named in `current.json`. The
 generation's `manifest.json` records the full input identity and coverage counts.
-Its site files are committed at `pages/text-map/` and linked as the semantic
-text map; rendering verifies freshness against the current corpus.
+The public HabitatMech map uses the shared CLAW reader at `pages/text-map/`.
+Its release index links directly to the validated coordinates. The landing page
+and map display coverage from the same staged manifest.
 
 Rendering exports fresh **full-corpus** JSONL and validates the current pointer,
 artifact checksums, complete input identity and pinned common BGE profile. The
 runtime stages the selected `index.html`, `points.json` and `manifest.json` at
-`pages/text-map/`; the site links to that view after successful staging. Missing
+`pages/text-map-source/`. The original standalone page and the existing data
+downloads remain available at those paths. Missing
 runtime or current pointer, stale inputs and invalid checksums fail an enabled
 build. A failed preflight preserves the existing published pages.
 
@@ -52,3 +54,28 @@ satisfy the full-corpus publication check.
 Staging binds the exact immutable generation approved during preflight. A changed
 current pointer or substituted generation fails validation before publication
 (CLAW #429).
+
+## Refreshing the shared reader
+
+From the HabitatMech checkout root, use a local CLAW checkout containing the
+reviewed viewer release. Supply its full 40-character Git commit SHA.
+
+```sh
+uv run python -m habitatmech.map_viewer_release /path/to/culturebotai-claw FULL_CLAW_COMMIT_SHA
+just render
+just render-check
+```
+
+The refresh reads `src/kg_microbe_embeddings/viewer/release.json` and the two
+asset blobs from that commit, checks both SHA-256 digests, then switches
+`scripts/map_viewer/lock.json` to the complete revision directory. Normal site
+builds verify the two local files offline. The viewer lock is independent of
+the embedding runtime’s governed-file pin.
+
+Commit the lock, its two pinned assets and the generated pages together.
+Remove a superseded viewer revision directory in that same PR once local builds
+using it have completed. Git retains the previous release for rollback.
+Exercise the canonical map route, a bookmarked query, and a record link through
+both the canvas and keyboard-accessible results. Compare behavior on a phone
+and desktop, and confirm the original source bundle still matches the release
+that was live before the migration.

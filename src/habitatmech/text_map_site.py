@@ -7,6 +7,7 @@ This adapter only supplies fresh full-corpus semantic inputs and site policy.
 from __future__ import annotations
 
 import importlib.util
+import json
 import tempfile
 from collections.abc import Iterator
 from contextlib import contextmanager
@@ -16,6 +17,7 @@ from types import ModuleType
 
 import yaml
 
+from habitatmech.map_viewer_release import read_assets
 from habitatmech.text_map_inputs import export_inputs
 
 
@@ -26,13 +28,48 @@ class PreparedTextMap:
     inputs: Path
     expected_bundle: str
 
-    def stage(self, site: Path, *, directory: str = "text-map") -> None:
-        self.pipeline.stage_map(
+    def stage(self, site: Path, *, directory: str = "text-map") -> dict:
+        return self.pipeline.stage_map(
             self.source,
             site / directory,
             input_path=self.inputs,
             expected_bundle=self.expected_bundle,
         )
+
+    def stage_viewer(self, site: Path, assets: Path) -> str:
+        """Publish the pinned reader alongside the original, validated source bundle."""
+        viewer_assets = read_assets(assets)
+        manifest = self.stage(site, directory="text-map-source")
+        counts = manifest["coverage"]
+        entry = {
+            "id": "habitat-text",
+            "label": "Habitat record descriptions",
+            "entity_type": "habitat",
+            "modality": "text",
+            "representation": manifest["representation"],
+            "status": "ready",
+            "point_format": "governed-text-v1",
+            "path": "../text-map-source/points.json",
+            "sha256": manifest["files"]["points.json"],
+            "encoder": manifest["encoder"],
+            "projection": manifest["projection"],
+            "coverage": {
+                "shown": counts["displayed"], "eligible": counts["eligible"],
+                "embedded": manifest["source_vectors"]["shape"][0], "total": counts["total"],
+            },
+            "provenance": {
+                "path": "../text-map-source/manifest.json", "label": "Projection manifest",
+                "bundle": self.expected_bundle,
+            },
+        }
+        index = {"format_version": 1, "repository": "CultureBotAI/HabitatMech",
+                 "default_set": entry["id"], "sets": [entry]}
+        destination = site / "text-map"
+        destination.mkdir(exist_ok=True)
+        for name, contents in viewer_assets.items():
+            (destination / name).write_bytes(contents)
+        (destination / "index.json").write_text(json.dumps(index, indent=2) + "\n", encoding="utf-8")
+        return f"The text map covers {counts['displayed']:,} of {counts['total']:,} habitat records."
 
 
 def load_pipeline(root: Path) -> ModuleType:

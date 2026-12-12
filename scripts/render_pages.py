@@ -217,8 +217,9 @@ def build(out_dir: Path) -> None:
 
 
 def _build(out_dir: Path, text_map: PreparedTextMap | None) -> None:
+    text_map_summary = None
     if text_map is not None:
-        text_map.stage(out_dir, directory="text-map-source")
+        text_map_summary = text_map.stage_viewer(out_dir, REPO_ROOT / "scripts" / "map_viewer")
     records = load_records()
     if not records:
         raise SystemExit(f"no records under {HABITATS_DIR}; run `just seed-apply` first")
@@ -234,6 +235,7 @@ def _build(out_dir: Path, text_map: PreparedTextMap | None) -> None:
     env.filters["graph_svg"] = graph_svg
 
     env.globals["text_map_enabled"] = text_map is not None
+    env.globals["text_map_summary"] = text_map_summary
 
     slug_of = {doc["identifier"]: slugify(f"{doc['label']}-{doc['identifier']}") for _, doc in records}
     label_of = {doc["identifier"]: doc["label"] for _, doc in records}
@@ -599,7 +601,6 @@ def _build(out_dir: Path, text_map: PreparedTextMap | None) -> None:
     )
 
     if text_map is not None:
-        (out_dir / "text-map").mkdir(exist_ok=True)
         (out_dir / "text-map" / "index.html").write_text(
             env.get_template("text_map.html").render(
                 root="../", stats=stats, categories=categories, groundings=groundings
@@ -619,7 +620,8 @@ def _build(out_dir: Path, text_map: PreparedTextMap | None) -> None:
     if text_map is not None:
         written |= {out_dir / "text-map-source" / name
                     for name in ("index.html", "points.json", "manifest.json")}
-        written.add(out_dir / "text-map" / "index.html")
+        written |= {out_dir / "text-map" / name
+                    for name in ("index.html", "index.json", "viewer.js", "viewer.css")}
     written |= {out_dir / "habitats" / f"{slug}.html" for slug in slug_of.values()}
     written |= {out_dir / name for name in category_pages}
     written |= {out_dir / "category" / f"{c['slug']}.json" for c in categories}
