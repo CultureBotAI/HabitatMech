@@ -2,14 +2,23 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
+import shutil
+import subprocess
 from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
 from jinja2 import Environment, FileSystemLoader
 
+from habitatmech import map_viewer_release
 from habitatmech import text_map_site as site
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="the JavaScript reader requires Node")
+def test_published_map_readable_by_the_pinned_viewer():
+    subprocess.run(["node", str(Path(__file__).with_name("check_map_reader_contract.mjs"))], check=True)
 
 
 def configure(root: Path, value="false"):
@@ -117,6 +126,98 @@ def test_legacy_encoder_cannot_be_published_as_the_common_space(tmp_path, monkey
     manifest["encoder"] = {"model": "MiniLM", "revision": "0" * 40, "dimension": 384}
     with pytest.raises(ValueError, match="pinned fleet BGE"), site.prepare_text_map(tmp_path):
         pass
+
+
+def test_viewer_index_uses_validated_hash_and_counts_without_reprojecting(tmp_path, monkeypatch):
+    _, calls, manifest = enable_fixture(tmp_path, monkeypatch)
+    manifest.update({
+        "coverage": {"displayed": 3, "eligible": 5, "total": 5},
+        "source_vectors": {"shape": [3, 1024]},
+        "files": {"points.json": "c" * 64},
+        "representation": "semantic-text",
+    })
+    assets = tmp_path / "viewer-assets"
+    revision = "b" * 40
+    local = assets / revision
+    local.mkdir(parents=True)
+    digests = {}
+    for name in ("viewer.js", "viewer.css"):
+        (local / name).write_text(name)
+        digests[name] = hashlib.sha256(name.encode()).hexdigest()
+    lock = {"format_version": 1, "revision": revision, "files": digests}
+    (assets / "lock.json").write_text(json.dumps(lock))
+    site_root = tmp_path / "published"
+    site_root.mkdir()
+    with site.prepare_text_map(tmp_path) as ready:
+        summary = ready.stage_viewer(site_root, assets)
+
+    assert calls[-1][2] == site_root / "text-map-source"
+    output = site_root / "text-map"
+    index = json.loads((output / "index.json").read_text())
+    entry, = index["sets"]
+    assert index["default_set"] == entry["id"]
+    assert entry["point_format"] == "governed-text-v1"
+    assert entry["path"] == "../text-map-source/points.json"
+    assert entry["sha256"] == manifest["files"]["points.json"]
+    assert entry["encoder"] == manifest["encoder"] and entry["projection"] == manifest["projection"]
+    assert entry["coverage"] == {"shown": 3, "eligible": 5, "embedded": 5, "total": 5}
+    assert entry["provenance"]["bundle"] == "a" * 64
+    assert summary == "The text map covers 3 of 5 habitat records."
+    for name in ("viewer.js", "viewer.css"):
+        assert (output / name).read_bytes() == (local / name).read_bytes()
+
+
+def test_viewer_release_refresh_uses_committed_bytes_and_rejects_corruption(tmp_path):
+    claw = tmp_path / "claw"
+    source = claw / map_viewer_release.UPSTREAM
+    source.mkdir(parents=True)
+    contents = {name: f"example {name}".encode() for name in map_viewer_release.ASSETS}
+    for name, data in contents.items():
+        (source / name).write_bytes(data)
+    release = {"format_version": 1, "files": {k: hashlib.sha256(v).hexdigest() for k, v in contents.items()}}
+    (source / "release.json").write_text(json.dumps(release))
+    git = ["git", "-C", str(claw), "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+           "-c", "commit.gpgsign=false"]
+    subprocess.run([*git, "init", "-q"], check=True)
+    subprocess.run([*git, "add", "."], check=True)
+    subprocess.run([*git, "commit", "-qm", "viewer release"], check=True)
+    sha = subprocess.check_output([*git, "rev-parse", "HEAD"], text=True).strip()
+
+    destination = tmp_path / "assets"
+    (source / "viewer.css").write_text("working tree edits")
+    with pytest.raises(ValueError, match="full 40-character"):
+        map_viewer_release.refresh(claw, "HEAD", destination)
+    map_viewer_release.refresh(claw, sha, destination)
+    map_viewer_release.refresh(claw, sha, destination)
+    assert map_viewer_release.read_assets(destination) == contents
+
+    # A bad upstream release must leave the previous selection and bytes intact.
+    subprocess.run([*git, "commit", "-qam", "unmatched checksum"], check=True)
+    bad = subprocess.check_output([*git, "rev-parse", "HEAD"], text=True).strip()
+    with pytest.raises(ValueError, match="checksum mismatch for viewer.css"):
+        map_viewer_release.refresh(claw, bad, destination)
+    assert map_viewer_release.read_assets(destination) == contents
+    assert not (destination / bad).exists()
+    release = destination / sha
+    saved = tmp_path / "saved-release"
+    release.rename(saved)
+    release.symlink_to(saved, target_is_directory=True)
+    with pytest.raises(ValueError, match="real revision directory"):
+        map_viewer_release.refresh(claw, sha, destination)
+    with pytest.raises(ValueError, match="real revision directory"):
+        map_viewer_release.read_assets(destination)
+    release.unlink()
+    saved.rename(release)
+    css = release / "viewer.css"
+    css.rename(tmp_path / "saved.css")
+    css.symlink_to(tmp_path / "saved.css")
+    with pytest.raises(ValueError, match="regular file for viewer.css"):
+        map_viewer_release.read_assets(destination)
+    css.unlink()
+    (tmp_path / "saved.css").rename(css)
+    (destination / sha / "viewer.js").write_text("modified locally")
+    with pytest.raises(ValueError, match="checksum mismatch for viewer.js"):
+        map_viewer_release.read_assets(destination)
 
 
 def test_injected_projector_cannot_reach_the_site_build(tmp_path, monkeypatch):

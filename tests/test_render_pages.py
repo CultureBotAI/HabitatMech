@@ -8,7 +8,11 @@ footer turning any one-record curation change into a 3,192-file diff.
 from __future__ import annotations
 
 import re
+from contextlib import nullcontext
 from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
 
 from scripts import render_pages
 
@@ -46,6 +50,113 @@ def test_site_is_in_step_with_the_corpus():
     """pages/ is committed, so it drifts exactly as records could drift from
     data/raw/. Same gate as verify-corpus, for the site."""
     assert render_pages.main(["--check"]) == 0, "pages/ is stale; run `just render`"
+
+
+def test_failed_page_generation_preserves_published_map_and_record_routes(tmp_path, monkeypatch):
+    pages = tmp_path / "other-volume" / "pages"
+    public_alias = tmp_path / "public"
+    public_alias.symlink_to(pages, target_is_directory=True)
+    monkeypatch.setattr(render_pages, "PAGES_DIR", pages)
+    monkeypatch.setattr(render_pages, "REPO_ROOT", tmp_path)
+    files = ("text-map-source/points.json", "text-map-source/manifest.json", "text-map/index.json",
+             "text-map/viewer.js", "text-map/index.html", "index.html", "habitats/habitat.html", "404.html")
+    for name in files:
+        path = pages / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("old " + name)
+    root_404 = tmp_path / "404.html"
+    root_404.write_text("old 404.html")
+    orphan = pages / "orphan.html"
+    orphan.write_text("stale")
+
+    def changing_bundle(out, _assets):
+        for name in files[:4]:
+            path = out / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("new " + name)
+        return "new map coverage"
+
+    ready = SimpleNamespace(source=tmp_path / "bundle", inputs=tmp_path / "inputs",
+                            stage_viewer=changing_bundle)
+    monkeypatch.setattr(render_pages, "prepare_text_map", lambda _: nullcontext(ready))
+    monkeypatch.setattr(render_pages, "load_records", lambda: [])
+    with pytest.raises(SystemExit, match="no records"):
+        render_pages.main(["--out", str(public_alias)])
+    assert [(pages / name).read_text() for name in files] == ["old " + name for name in files]
+    assert orphan.exists() and root_404.read_text() == "old 404.html"
+
+    def successful_render(out, text_map):
+        text_map.stage_viewer(out, None)
+        for name in files[4:]:
+            path = out / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("new " + name)
+
+    monkeypatch.setattr(render_pages, "_build", successful_render)
+    lock = pages.parent / ".pages-install.lock"
+    lock.mkdir()
+    with pytest.raises(RuntimeError, match="another site installation"):
+        render_pages.main(["--out", str(public_alias)])
+    assert orphan.exists() and root_404.read_text() == "old 404.html"
+    lock.rmdir()
+    # A failure installing the root 404 occurs after swapping the site directories.
+    replace = Path.replace
+
+    def fail_root_copy(path, target):
+        if target == root_404:
+            assert path.parent.parent == root_404.parent
+            raise OSError("unable to install root 404")
+        return replace(path, target)
+
+    with monkeypatch.context() as failure:
+        failure.setattr(Path, "replace", fail_root_copy)
+        with pytest.raises(OSError, match="root 404"):
+            render_pages.main(["--out", str(public_alias)])
+    assert [(pages / name).read_text() for name in files] == ["old " + name for name in files]
+    assert orphan.exists() and root_404.read_text() == "old 404.html"
+    assert render_pages.main(["--out", str(public_alias)]) == 0
+    assert public_alias.is_symlink() and not orphan.exists()
+    assert [(pages / name).read_text() for name in files] == ["new " + name for name in files]
+    assert root_404.read_text() == "new 404.html"
+
+    original_rename = Path.rename
+
+    def fail_restore(path, target):
+        if path.name.endswith("-previous") and target == pages:
+            raise OSError("unable to restore backup")
+        return original_rename(path, target)
+
+    with monkeypatch.context() as failure:
+        failure.setattr(Path, "replace", fail_root_copy)
+        failure.setattr(Path, "rename", fail_restore)
+        with pytest.raises(OSError, match="restore backup"):
+            render_pages.build(public_alias)
+    assert lock.is_dir() and not pages.exists()
+    backup, = pages.parent.glob(".pages-render-*-previous")
+    assert (backup / "index.html").read_text() == "new index.html"
+    with pytest.raises(RuntimeError, match="another site installation"):
+        render_pages.build(public_alias)
+
+
+def test_build_refuses_symlink_alias_of_repository_root(tmp_path, monkeypatch):
+    root = tmp_path / "repo"
+    root.mkdir()
+    alias = tmp_path / "alias"
+    alias.symlink_to(root, target_is_directory=True)
+    monkeypatch.setattr(render_pages, "REPO_ROOT", alias)
+    for target in (root, alias, root.parent):
+        with pytest.raises(ValueError, match="unsafe site build destination"):
+            render_pages.build(target)
+
+
+def test_render_refuses_destination_containing_a_checkout(tmp_path):
+    nested = tmp_path / "some-pull-request"
+    nested.mkdir()
+    gitfile = nested / ".git"
+    gitfile.write_text("gitdir: /fixture")
+    with pytest.raises(ValueError, match="contains a Git checkout"):
+        render_pages.main(["--out", str(tmp_path)])
+    assert gitfile.read_text() == "gitdir: /fixture"
 
 
 def test_term_request_site_honors_shared_exclusions(monkeypatch, tmp_path):

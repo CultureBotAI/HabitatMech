@@ -24,6 +24,7 @@ import json
 import re
 import shutil
 import sys
+import tempfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -219,16 +220,79 @@ def extracted_at() -> str:
 
 
 def build(out_dir: Path) -> None:
-    # Validate enablement, current checksums and fresh full inputs before
-    # an ordinary site build can remove or replace existing pages.
+    # Resolve --out so a symlink to the Pages directory keeps its public name.
+    out_dir = out_dir.resolve()
+    repo_root = REPO_ROOT.resolve()
+    if out_dir == repo_root or out_dir in repo_root.parents or (out_dir.exists() and not out_dir.is_dir()):
+        raise ValueError(f"unsafe site build destination: {out_dir}")
+    if next(out_dir.rglob(".git"), None) is not None:
+        raise ValueError(f"site destination contains a Git checkout: {out_dir}")
     with prepare_text_map(REPO_ROOT) as text_map:
-        _build(out_dir, text_map)
+        if text_map is not None:
+            for name in ("text-map", "text-map-source"):
+                directory = out_dir / name
+                if directory.is_symlink() or (directory.exists() and not directory.is_dir()):
+                    raise ValueError(f"unsafe map staging destination: {directory}")
+            source = text_map.source.resolve()
+            if (source.is_relative_to(out_dir) or out_dir.is_relative_to(source)
+                    or text_map.inputs.resolve().is_relative_to(out_dir)):
+                raise ValueError("site destination overlaps its map source")
+        out_dir.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix=f".{out_dir.name}-render-", dir=out_dir.parent) as tmp:
+            staging = Path(tmp)
+            candidate = staging / "site"
+            _build(candidate, text_map)
+            # Stage even the root copy of the 404 page before switching generations.
+            root_404 = (repo_root / "404.html").resolve()
+            if out_dir == PAGES_DIR.resolve() and root_404 != out_dir / "404.html":
+                # pages/ can point to a different volume. Each rename stays on its own volume.
+                with tempfile.TemporaryDirectory(prefix=".habitat-404-", dir=root_404.parent) as tmp_404:
+                    staged_404 = Path(tmp_404) / "404.html"
+                    shutil.copyfile(candidate / "404.html", staged_404)
+                    _install_site(candidate, out_dir, (staged_404, root_404))
+            else:
+                _install_site(candidate, out_dir, None)
+
+
+def _install_site(candidate: Path, out_dir: Path, root_404: tuple[Path, Path] | None) -> None:
+    # The sibling backup survives even if a second disk error interrupts rollback.
+    staging = candidate.parent
+    backup = staging.with_name(staging.name + "-previous")
+    lock = out_dir.with_name(f".{out_dir.name}-install.lock")
+    try:
+        lock.mkdir()
+    except FileExistsError as error:
+        raise RuntimeError(f"another site installation holds {lock}; retry after it finishes") from error
+    recovery_needed = False
+    try:
+        if out_dir.exists():
+            out_dir.rename(backup)
+        try:
+            candidate.rename(out_dir)
+            if root_404 is not None:
+                root_404[0].replace(root_404[1])
+        except BaseException:
+            # If recovery is itself interrupted, the next writer must leave the backup alone.
+            recovery_needed = True
+            if out_dir.exists():
+                out_dir.rename(candidate)
+            if backup.exists():
+                backup.rename(out_dir)
+            recovery_needed = False
+            raise
+    finally:
+        if not recovery_needed:
+            lock.rmdir()
+    if backup.exists():
+        shutil.rmtree(backup)
+    print(f"installed site at {out_dir}")
 
 
 def _build(out_dir: Path, text_map: PreparedTextMap | None) -> None:
     verify_record_content(CONTENT_DIR)
+    text_map_summary = None
     if text_map is not None:
-        text_map.stage(out_dir, directory="text-map-source")
+        text_map_summary = text_map.stage_viewer(out_dir, REPO_ROOT / "scripts" / "map_viewer")
     records = load_records()
     if not records:
         raise SystemExit(f"no records under {HABITATS_DIR}; run `just seed-apply` first")
@@ -245,6 +309,7 @@ def _build(out_dir: Path, text_map: PreparedTextMap | None) -> None:
 
     env.globals["text_map_enabled"] = text_map is not None
     env.globals.update(content_profile=CONTENT_PROFILE, content=CONTENT)
+    env.globals["text_map_summary"] = text_map_summary
 
     slug_of = {doc["identifier"]: slugify(f"{doc['label']}-{doc['identifier']}") for _, doc in records}
     label_of = {doc["identifier"]: doc["label"] for _, doc in records}
@@ -616,7 +681,6 @@ def _build(out_dir: Path, text_map: PreparedTextMap | None) -> None:
     )
 
     if text_map is not None:
-        (out_dir / "text-map").mkdir(exist_ok=True)
         (out_dir / "text-map" / "index.html").write_text(
             env.get_template("text_map.html").render(
                 root="../", stats=stats, categories=categories, groundings=groundings
@@ -637,7 +701,8 @@ def _build(out_dir: Path, text_map: PreparedTextMap | None) -> None:
     if text_map is not None:
         written |= {out_dir / "text-map-source" / name
                     for name in ("index.html", "points.json", "manifest.json")}
-        written.add(out_dir / "text-map" / "index.html")
+        written |= {out_dir / "text-map" / name
+                    for name in ("index.html", "index.json", "viewer.js", "viewer.css")}
     written |= {out_dir / "habitats" / f"{slug}.html" for slug in slug_of.values()}
     written |= {out_dir / name for name in category_pages}
     written |= {out_dir / "category" / f"{c['slug']}.json" for c in categories}
@@ -668,15 +733,13 @@ def main(argv: list[str] | None = None) -> int:
 
     if not args.check:
         build(args.out)
-        if args.out.resolve() == PAGES_DIR.resolve():
-            shutil.copyfile(args.out / "404.html", REPO_ROOT / "404.html")
         return 0
-
-    import tempfile
 
     with tempfile.TemporaryDirectory() as tmp:
         target = Path(tmp) / "site"
-        build(target)
+        # This target is private to the check; it has no previous publication to replace.
+        with prepare_text_map(REPO_ROOT) as text_map:
+            _build(target, text_map)
         stale = []
         for rendered in sorted(target.rglob("*")):
             if rendered.is_dir():
