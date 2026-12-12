@@ -1,0 +1,52 @@
+identifier: ENVO:00002982
+causal_graphs:
+- graph_id: clay_kostka2002_smectite_respiration
+  title: Growth and iron reduction in smectite cultures
+  description: Laboratory response of Shewanella oneidensis MR-1 in ferruginous smectite suspensions.
+    This example does not establish activity throughout clay habitats, a specific electron-transfer
+    protein, or a field rate.
+  nodes:
+  - node_id: clay_kostka2002_live_smectite_culture
+    label: Viable MR-1 with SWa-1 smectite and lactate
+    node_type: EXPERIMENTAL_FACTOR
+    description: Anoxic cultures contained 4 g/L prepared SWa-1 clay and 10 mM lactate, initially
+      pH 7, at 30 degrees Celsius in darkness.
+  - node_id: clay_kostka2002_ferrous_iron
+    label: Acid-extractable Fe(II) accumulation
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Ferrozine measurement used to assess clay-associated Fe(III) reduction.
+  - node_id: clay_kostka2002_cell_increase
+    label: MR-1 population growth
+    node_type: BIOLOGICAL_PROCESS
+    description: Increased cell abundance measured by direct epifluorescence counts.
+  edges:
+  - edge_id: clay_kostka2002_live_culture_iron_reduction
+    subject: clay_kostka2002_live_smectite_culture
+    predicate: increases
+    object: clay_kostka2002_ferrous_iron
+    evidence:
+    - reference: DOI:10.1128/AEM.68.12.6256-6262.2002
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Figure 1B compares triplicate cultures with heat-killed controls. Results support
+        biological reduction; no isolated mediator is assigned.
+  - edge_id: clay_kostka2002_smectite_supported_growth
+    subject: clay_kostka2002_live_smectite_culture
+    predicate: supports
+    object: clay_kostka2002_cell_increase
+    evidence:
+    - reference: DOI:10.1128/AEM.68.12.6256-6262.2002
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Figure 1A includes triplicate killed and no-electron-acceptor controls. Smectite
+        biomass-carbon yield was unresolved because of background carbon; this edge asserts
+        cell-count growth only.
+curation_history:
+- timestamp: '2026-12-12T18:57:48Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'Laboratory response of Shewanella oneidensis MR-1 in ferruginous smectite suspensions.
+    This example does not establish activity throughout clay habitats, a specific electron-transfer
+    protein, or a field rate. Graph identifier: clay_kostka2002_smectite_respiration. The source-specific
+    assay is retained without promoting the owner mapping status.'
+  llm_assisted: true

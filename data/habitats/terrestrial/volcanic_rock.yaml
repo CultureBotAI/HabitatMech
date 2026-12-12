@@ -79,8 +79,86 @@ characteristic_taxa:
   score: 4.0
   rank: 10
   candidate_pool: 10
+causal_graphs:
+- graph_id: volcanic_rock_cockell2020_heavy_ree_recovery
+  title: Inoculation treatment and heavy rare-earth recovery in an olivine-basalt
+    example
+  description: A laboratory example for volcanic rock uses the olivine-basalt slides
+    of the BioRock experiment. The BioRock experiment measured a higher heavy rare-earth
+    element panel after Sphingomonas desiccabilis inoculation of olivine-basalt slides
+    under two simulated gravity conditions. The endpoint follows fixation and acid
+    preservation. The graph describes the complete inoculation protocol, without assigning
+    a molecular mediator, a gravity effect, or a field weathering rate. This is the
+    same experiment proposed for the basalt owner ENVO:01000236, not independent replication.
+    The evidence does not establish a response shared by all volcanic rocks.
+  nodes:
+  - node_id: volcanic_rock_cockell2020_sdesiccabilis_mars
+    label: S. desiccabilis inoculation in nominal 0.4 g basalt cultures
+    node_type: EXPERIMENTAL_FACTOR
+    description: CP1D (DSM 16792) overnight culture was dried onto sterilized Icelandic
+      olivine-basalt slides, then incubated for 21 days with 5 mL half-strength R2A
+      at approximately 20 degrees Celsius on the ISS. Three culture chambers received
+      this protocol at nominal simulated Mars gravity; sterile slides were the controls.
+  - node_id: volcanic_rock_cockell2020_sdesiccabilis_earth
+    label: S. desiccabilis inoculation in nominal 1 g basalt cultures
+    node_type: EXPERIMENTAL_FACTOR
+    description: The same culture-inoculation and incubation protocol was tested under
+      simulated Earth gravity on the ISS. Three inoculated chambers were compared
+      with three uninoculated chambers in that condition. This is distinct from the
+      true-Earth ground experiment and does not isolate cells from the dried culture
+      inoculum.
+  - node_id: volcanic_rock_cockell2020_heavy_ree_endpoint
+    label: Heavy rare-earth quantities in the processed chamber fluid
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Gd, Tb, Dy, Ho, Er, Tm, Yb and Lu were quantified separately by ICP-MS
+      as nanograms per chamber. Measurements followed NOTOXhisto fixation, cold storage,
+      nitric-acid preservation and removal of cells and debris. This panel is not
+      a sum, a pre-fixation dissolved flux, or an identified leaching pathway.
+  edges:
+  - edge_id: volcanic_rock_cockell2020_mars_inoculation_response
+    subject: volcanic_rock_cockell2020_sdesiccabilis_mars
+    predicate: increases_recovered_quantities_of
+    object: volcanic_rock_cockell2020_heavy_ree_endpoint
+    evidence:
+    - reference: DOI:10.1038/s41467-020-19276-w
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Supplementary Tables 2 and 4 show higher means for all eight heavy elements
+        than matched uninoculated controls, with reported individual two-sided t-test
+        P values below 0.05. Three chambers per group are the biological samples;
+        three instrumental readings per sample and eight elements are not extra biological
+        replicates. Table 8 places two inoculated chambers in one experimental unit
+        and the third in another. No multiplicity adjustment or hardware-cluster analysis
+        is reported. Continued leaching after fixation cannot be excluded.
+  - edge_id: volcanic_rock_cockell2020_earth_inoculation_response
+    subject: volcanic_rock_cockell2020_sdesiccabilis_earth
+    predicate: increases_recovered_quantities_of
+    object: volcanic_rock_cockell2020_heavy_ree_endpoint
+    evidence:
+    - reference: DOI:10.1038/s41467-020-19276-w
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Supplementary Tables 2 and 4 support the same eight-element direction
+        in nominal simulated Earth gravity, using three chambers per group. Figure
+        2 displays the Tm, Lu and Tb replicate values; Table 8 records shared experimental-unit
+        hardware. The whole inoculation protocol is the intervention. The paper leaves
+        the leaching mechanism unknown, and fixation could release cell-associated
+        ions or permit later leaching. No EPS, acidification or enzyme requirement
+        is established.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-12T18:57:48Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'Olivine-basalt substrate makes this a narrow volcanic-rock laboratory
+    example. The BioRock inoculation protocol precedes higher recovered heavy-element
+    quantities under two nominal gravity conditions, with fixation, acid preservation,
+    small chamber counts and shared hardware limiting inference. The basalt-specific
+    placement and this broader material placement use the same experiment, not independent
+    replication. No general response across volcanic lithologies or isolated biological
+    mediator is asserted. Graph identifier: volcanic_rock_cockell2020_heavy_ree_recovery.
+    Mapping status remains unchanged.'
+  llm_assisted: true

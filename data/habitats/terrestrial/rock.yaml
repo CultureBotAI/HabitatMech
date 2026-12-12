@@ -12,7 +12,6 @@ synonyms:
   source: GOLD
 parent_habitats:
 - ENVO:01000814
-- habitatmech:GOLD.151ba43519
 source_attestations:
 - source: ENVIRONMENTS_TABLE
   source_id: rock
@@ -317,6 +316,109 @@ characteristic_taxa:
   source: MADIN
   taxon_label: fodinicurvata_fenggangensis
   candidate_pool: 190
+causal_graphs:
+- graph_id: rock_napieralski_quartz_diorite_incubation
+  title: Microbial inoculation of ground quartz diorite and subsequent acid extraction
+  description: A laboratory experiment on fresh Rio Blanco Quartz Diorite links live
+    interface inoculation to iron oxidation in a dilute-acid-extractable pool and
+    ion-specific changes in a later acid challenge. This is one prepared rock substrate
+    under the stated culture conditions, not a response of every rock type or an in-situ
+    weathering rate. The same experiment also supports the separately curated saprolite-bedrock-interface
+    inoculum record; these two graph placements are not independent studies.
+  nodes:
+  - node_id: rock_napieralski_inoculation
+    label: Live interface inocula in quartz-diorite enrichment cultures
+    node_type: EXPERIMENTAL_FACTOR
+    description: Duplicate reactors for each of three rindlet-saprolite interface
+      inocula (approximately 1 g inoculum) contained 5 g of fresh quartz diorite ground
+      below 45 micrometres in 50 mL artificial groundwater, with sterile air and 5%
+      carbon dioxide, at pH 6.7–7 in the dark for 864 days. Uninoculated sterile reactors
+      were the abiotic controls. This is a whole-inoculum treatment on ground rock;
+      it does not isolate a protein, organism or exclusively iron-mediated pathway.
+  - node_id: rock_napieralski_fe_ratio
+    label: Dilute-HCl-extractable Fe(II) fraction of total iron
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The molar Fe(II)/total-Fe ratio in the solid-phase pool extracted
+      using 0.5 M HCl. A lower ratio indicates oxidation within this extractable pool;
+      it is not the fraction of all iron in the rock that was oxidized.
+  - node_id: rock_napieralski_calcium
+    label: Calcium released in the subsequent nitric-acid extraction
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Calcium measured by ICP-OES after 864-day culture material was extracted
+      for 24 hours with 10 mM nitric acid. This is an acid-challenge endpoint, not
+      elevated dissolved calcium during the near-neutral incubation or a field flux.
+  - node_id: rock_napieralski_magnesium
+    label: Magnesium released in the subsequent nitric-acid extraction
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Magnesium measured in the same 24-hour, 10 mM nitric-acid extraction
+      of endpoint culture material. The comparison tests subsequent acid susceptibility,
+      without identifying a unique mineral source for each ion.
+  - node_id: rock_napieralski_potassium
+    label: Potassium released in the subsequent nitric-acid extraction
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Potassium measured in the same post-incubation nitric-acid assay.
+      Its direction differs from calcium and magnesium, so the result is not generalized
+      as increased release of every major cation.
+  edges:
+  - edge_id: rock_napieralski_oxidation
+    subject: rock_napieralski_inoculation
+    predicate: decreases
+    object: rock_napieralski_fe_ratio
+    evidence:
+    - reference: DOI:10.1073/pnas.1909970117
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Results and original Figure 2A: the extractable Fe(II)/total-Fe ratio
+        declined in live diorite cultures, whereas sterile abiotic controls did not
+        show significant oxidation. Points and ranges summarize duplicate cultures
+        for each inoculum. The largest ratio decrease represents about 0.6% of total
+        rock Fe(II), not oxidation of that whole bulk pool. No specific Cyc2 protein
+        or exclusive metabolic pathway is established.'
+  - edge_id: rock_napieralski_calcium_response
+    subject: rock_napieralski_inoculation
+    predicate: increases_subsequent_acid_extractability_of
+    object: rock_napieralski_calcium
+    evidence:
+    - reference: DOI:10.1073/pnas.1909970117
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Results, simulated weathering Methods and original Figure 7B: calcium
+        extraction was greater after microbial oxidation than in the pooled unoxidized
+        comparison. The text reports P=0.0120, while the figure uses two stars defined
+        as P<0.01; retain this discrepancy and claim only the shared P<0.05 direction.
+        Six endpoint biotic cultures are duplicates nested within three inocula; ten
+        unoxidized observations combine time-zero materials and abiotic endpoint controls.
+        This is not a direct field-release or iron-only mediation test.'
+  - edge_id: rock_napieralski_magnesium_response
+    subject: rock_napieralski_inoculation
+    predicate: increases_subsequent_acid_extractability_of
+    object: rock_napieralski_magnesium
+    evidence:
+    - reference: DOI:10.1073/pnas.1909970117
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Results and original Figure 7B report greater magnesium extraction after
+        microbial oxidation (text P=0.0470). The 24-hour acid challenge follows the
+        864-day incubation. Preserve the same nested six-culture and pooled ten-observation
+        comparison as for calcium. No significant increase in aqueous major cations
+        was detected during incubation itself.
+  - edge_id: rock_napieralski_potassium_response
+    subject: rock_napieralski_inoculation
+    predicate: decreases_subsequent_acid_extractability_of
+    object: rock_napieralski_potassium
+    evidence:
+    - reference: DOI:10.1073/pnas.1909970117
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Results and original Figure 7B show lower potassium release in the post-incubation
+        nitric-acid assay. Text P=0.0010 and the three-star figure category (defined
+        as P<0.001) differ at the threshold; retain the reported direction without
+        assigning a more precise significance category. The comparison pools six endpoint
+        biotic reactors (duplicates within three inocula) against ten time-zero and
+        abiotic observations. The authors propose potassium retention in oxidized
+        biotite, but neither structural mediation nor a single mineral source was
+        isolated. Sodium extraction and aqueous major-cation concentrations during
+        incubation did not change significantly.
 curation_history:
 - timestamp: '2026-08-12T00:00:00Z'
   curator: claude-opus-5
@@ -347,3 +449,24 @@ curation_history:
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by ENVIRONMENTS_TABLE, GOLD,
     MADIN, PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-12T00:00:00Z'
+  curator: codex-gpt-6
+  action: SOURCE_PARENT_EXCLUDED
+  changes: Excluded GOLD source-path parent contribution habitatmech:GOLD.151ba43519
+    for habitatmech:GOLD.e314d69ca5 (Environmental > Terrestrial > Deep subsurface
+    > Rock). Deep terrestrial subsurface is the GOLD sampling setting, not a strictly
+    broader material class for ENVO:00001995 rock. Suppress only this exact context-parent
+    contribution; retain the independent ENVO:01000814 solid environmental material
+    superclass, both GOLD source paths, source counts and all other annotations.
+- timestamp: '2026-12-12T18:57:48Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'A laboratory experiment on fresh Rio Blanco Quartz Diorite links live
+    interface inoculation to iron oxidation in a dilute-acid-extractable pool and
+    ion-specific changes in a later acid challenge. This is one prepared rock substrate
+    under the stated culture conditions, not a response of every rock type or an in-situ
+    weathering rate. The same experiment also supports the separately curated saprolite-bedrock-interface
+    inoculum record; these two graph placements are not independent studies. Graph
+    identifier: rock_napieralski_quartz_diorite_incubation. The source-specific assay
+    is retained without promoting the owner mapping status.'
+  llm_assisted: true

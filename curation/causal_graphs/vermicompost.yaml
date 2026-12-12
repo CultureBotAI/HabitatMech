@@ -1,0 +1,52 @@
+identifier: habitatmech:GOLD.36c18a2eff
+causal_graphs:
+- graph_id: vermicompost_e_andrei_cow_manure_activity
+  title: Earthworm processing and microbial activity in cow-manure vermicompost
+  description: Cow-manure material collected after one month of active vermicomposting, compared
+    with manure incubated without earthworms. Ten mature Eisenia andrei processed 200 g fresh
+    manure per mesocosm at 20 degrees C; three replicates per treatment. This endpoint does
+    not represent fully matured vermicompost or other earthworm species and feedstocks.
+  nodes:
+  - node_id: vermicompost_e_andrei_processing
+    label: One-month processing by Eisenia andrei
+    node_type: EXPERIMENTAL_FACTOR
+    description: Earthworm treatment versus worm-free incubation of cow manure.
+  - node_id: vermicompost_bacterial_growth
+    label: Bacterial growth measured by leucine incorporation
+    node_type: COMMUNITY_PROCESS
+    description: Post-processing bacterial protein synthesis assay.
+  - node_id: vermicompost_basal_respiration
+    label: Microbial basal respiration
+    node_type: COMMUNITY_PROCESS
+    description: Post-processing CO2 evolution in a 14-hour assay.
+  edges:
+  - edge_id: vermicompost_e_andrei_decreases_bacterial_growth
+    subject: vermicompost_e_andrei_processing
+    predicate: decreases
+    object: vermicompost_bacterial_growth
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0031895
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Gómez-Brandón et al. (2012), Methods, Results and Figure 3a. Growth was approximately
+        1.5-fold lower than the worm-free control. No mediator is isolated.
+  - edge_id: vermicompost_e_andrei_decreases_basal_respiration
+    subject: vermicompost_e_andrei_processing
+    predicate: decreases
+    object: vermicompost_basal_respiration
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0031895
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Gómez-Brandón et al. (2012), Methods, Results and Figure 3b. Cow-manure respiration
+        decreased with E. andrei; responses differed across feedstocks and earthworm treatments.
+curation_history:
+- timestamp: '2026-12-12T18:57:48Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the bounded cow-manure experiment from Gomez-Brandon et al. (2012), DOI:10.1371/journal.pone.0031895.
+    One month of Eisenia andrei processing decreased post-processing bacterial leucine incorporation
+    and basal respiration relative to worm-free incubation. Preserve the early-stage material,
+    complete treatment and assay scope. No molecular mediator, characteristic taxon or universal
+    mature-vermicompost response is inferred.
+  llm_assisted: true

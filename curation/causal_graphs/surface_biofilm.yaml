@@ -1,0 +1,44 @@
+identifier: habitatmech:GOLD.ef9152b355
+causal_graphs:
+- graph_id: surface_biofilm_dg1_three_day_n_retention
+  title: DG1 inoculation and nitrogen retention during simulated rainfall
+  description: Soil-surface biofilm example in autoclaved Hagerstown silt-loam microcosms, incubated
+    at 22-23 degrees Celsius under continuous illumination. The comparison concerns the complete
+    DG1 inoculation protocol after three days, not an isolated assimilation pathway or a general
+    field response.
+  nodes:
+  - node_id: surface_biofilm_dg1_inoculation
+    label: DG1 inoculation followed by three days of establishment
+    node_type: EXPERIMENTAL_FACTOR
+    description: Inocula equivalent to 1, 2 or 4 mL condensed culture, standardized to 0.5 mL
+      plus 6 mL fresh medium, compared with uninoculated microcosms at matching nitrate concentrations
+      (62 or 124 mg nitrate-N per liter).
+  - node_id: surface_biofilm_estimated_n_retained
+    label: Estimated nitrogen retained after simulated rainfall
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Nitrogen supplied in medium plus estimated background, minus nitrate-N in collected
+      flow-through after 30 minutes of rainfall at 3.3 cm per hour. This balance assumes collection
+      of all leached nitrate; it is not a direct measurement of biomass assimilation or total
+      soil nitrogen.
+  edges:
+  - edge_id: surface_biofilm_dg1_increases_estimated_n_retention
+    subject: surface_biofilm_dg1_inoculation
+    predicate: increases
+    object: surface_biofilm_estimated_n_retained
+    evidence:
+    - reference: DOI:10.3389/fenvs.2018.00156
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: Peng and Bruns (2019), Methods, Figure 6D and Supplementary Methods 2b-2g. Three
+        replicated blocks; the three-day contrasts average the two nitrate levels and were significant
+        for each inoculum size. One- and seven-day contrasts were not significant. No killed-inoculum
+        comparison or species-specific mechanism is established.
+curation_history:
+- timestamp: '2026-12-12T18:57:48Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add a three-day DG1 inoculation comparison from Peng and Bruns (2019), DOI:10.3389/fenvs.2018.00156.
+    The endpoint is estimated nitrogen retained after simulated rainfall in autoclaved soil
+    microcosms. Preserve complete-treatment, nitrate-level and measurement scope; no isolated
+    assimilation pathway, species-specific mechanism or universal field response is inferred.
+  llm_assisted: true

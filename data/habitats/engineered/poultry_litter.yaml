@@ -44,6 +44,53 @@ characteristic_taxa:
   score: 4.0
   rank: 3
   candidate_pool: 3
+causal_graphs:
+- graph_id: poultry_litter_cook2008_alum_incubation
+  title: Alum treatment and microbial abundance in incubated poultry litter
+  description: Laboratory incubation of mixed, de-caked sawdust litter collected before
+    the fifth flock from one Kentucky broiler house. Three containers per treatment
+    were incubated at 25 C. The selected comparisons concern DNA-based abundance estimates;
+    pH mediation, viable cell counts and ammonia flux were not isolated.
+  nodes:
+  - node_id: poultry_litter_alum_treatment
+    label: Ten percent alum treatment during litter incubation
+    node_type: EXPERIMENTAL_FACTOR
+    description: Study treatment containing 360 g dry litter and 40 g alum compared
+      with 400 g dry unamended litter.
+  - node_id: poultry_litter_bacterial_assemblage
+    label: Bacterial assemblage in incubated litter
+    node_type: COMMUNITY
+    description: Abundance estimated from 16S rRNA gene copies per gram, assuming
+      four copies per cell; selected endpoint at twelve weeks.
+  - node_id: poultry_litter_fungal_assemblage
+    label: Fungal assemblage in incubated litter
+    node_type: COMMUNITY
+    description: Abundance estimated from 18S rRNA gene copies per gram, assuming
+      one hundred copies per cell; selected endpoint at sixteen weeks.
+  edges:
+  - edge_id: poultry_litter_alum_reduces_bacterial_abundance
+    subject: poultry_litter_alum_treatment
+    predicate: decreases
+    object: poultry_litter_bacterial_assemblage
+    evidence:
+    - reference: DOI:10.2134/jeq2008.0024
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Cook et al. (2008), incubation and molecular Methods, total-cell Results
+        and Figure 1A caption. The twelve-week DNA-based bacterial estimate was lower
+        in treated containers; the separate house comparison did not show this decrease.
+  - edge_id: poultry_litter_alum_increases_fungal_abundance
+    subject: poultry_litter_alum_treatment
+    predicate: increases
+    object: poultry_litter_fungal_assemblage
+    evidence:
+    - reference: DOI:10.2134/jeq2008.0024
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Cook et al. (2008), incubation and molecular Methods, total-cell Results
+        and Figure 1B caption. The sixteen-week DNA-based fungal estimate was higher
+        in treated containers. No specific fungal mediator or general field magnitude
+        is inferred.
 curation_history:
 - timestamp: '2026-08-13T00:00:00Z'
   curator: claude-opus-5
@@ -68,3 +115,13 @@ curation_history:
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD, PREGO. Grounding:
     EXACT.'
+- timestamp: '2026-12-12T18:57:48Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the controlled poultry-litter incubation from Cook et al. (2008), DOI:10.2134/jeq2008.0024.
+    Ten-percent alum treatment lowered the twelve-week bacterial abundance estimate
+    and raised the sixteen-week fungal estimate. Retain one-source-house, triplicate-container
+    and DNA-based assay scope, including assumed rRNA copies per cell. No viability,
+    specific pH mediation, ammonia flux or general field effect is asserted; the separate
+    house comparison did not reproduce the bacterial decrease.
+  llm_assisted: true

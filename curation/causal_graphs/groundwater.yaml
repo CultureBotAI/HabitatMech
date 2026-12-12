@@ -1,106 +1,71 @@
 identifier: ENVO:01001004
 causal_graphs:
-- graph_id: groundwater_subsurface_fermentation_handoffs
-  title: Groundwater subsurface fermentation and redox handoffs
-  description: Saturated subsurface aquifers host ultra-small candidate-phyla bacteria
-    and coexisting groundwater consortia that couple anaerobic fermentation to inter-organism
-    interactions and sequential redox metabolic handoffs; genomic evidence is drawn
-    primarily from alluvial aquifer groundwater studies (Rifle, Colorado).
+- graph_id: groundwater_rifle_acetate_initial_field_response
+  title: Initial groundwater response to acetate injection at Rifle
+  description: 'One uranium-contaminated alluvial aquifer field experiment: acetate injection
+    with a bromide tracer, 15 downgradient monitoring wells and three upgradient controls. Early
+    dissolved-uranium and DNA-composition responses are separate endpoints; later uranium rebound
+    and community succession limit duration. Wells share one treatment zone. Specific microbial
+    mediation and absolute population growth were not isolated.'
   nodes:
-  - node_id: groundwater
-    label: groundwater
-    node_type: HABITAT
-    grounding: ENVO:01001004
-  - node_id: subsurface_aquifer_matrix
-    label: saturated subsurface aquifer
+  - node_id: rifle_groundwater_acetate_injection
+    label: acetate injection into Rifle aquifer groundwater
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: rifle_groundwater_early_dissolved_uranium
+    label: early dissolved U(VI) concentration in groundwater
     node_type: ENVIRONMENTAL_FACTOR
-  - node_id: ultra_small_candidate_phyla_bacteria
-    label: ultra-small candidate-phyla bacteria
+  - node_id: rifle_groundwater_early_geobacteraceae_dna_fraction
+    label: early Geobacteraceae fraction of groundwater 16S rDNA clones
     node_type: COMMUNITY
-  - node_id: anaerobic_fermentation
-    label: anaerobic fermentation
-    node_type: BIOLOGICAL_PROCESS
-  - node_id: interorganism_metabolic_interactions
-    label: pili-mediated inter-organism interactions
-    node_type: COMMUNITY_PROCESS
-  - node_id: sequential_redox_handoffs
-    label: sequential redox metabolic handoffs
-    node_type: COMMUNITY_PROCESS
   edges:
-  - edge_id: groundwater_occupies_subsurface_aquifer
-    subject: groundwater
-    predicate: has condition
-    object: subsurface_aquifer_matrix
-    description: Groundwater ecosystems occupy saturated subsurface aquifers that
-      host subterranean microbial communities driving biogeochemical transformations.
+  - edge_id: acetate_injection_decreases_early_groundwater_uranium
+    subject: rifle_groundwater_acetate_injection
+    predicate: decreases
+    object: rifle_groundwater_early_dissolved_uranium
+    description: Decline within the first approximately 50 days, relative to upgradient control
+      wells; response varied among wells and later rebounded.
     evidence:
-    - reference: PMID:27779183
-      snippet: Here we apply terabase-scale cultivation-independent metagenomics to
-        aquifer sediments and groundwater
-      notes: Anantharaman and colleagues sample groundwater and aquifer sediments
-        to characterize subterranean aquifer microbial communities and their biogeochemical
-        pathways.
-  - edge_id: subsurface_aquifer_hosts_ultra_small_candidate_phyla
-    subject: subsurface_aquifer_matrix
-    predicate: selects for
-    object: ultra_small_candidate_phyla_bacteria
-    description: Subsurface aquifer groundwater harbors diverse ultra-small candidate-phyla
-      bacteria (including WWE3, OP11/Microgenomates, and OD1/Parcubacteria) with minimized
-      cell volume and genome size.
+    - reference: PMID:14532040
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Anderson et al. 2003, DOI:10.1128/AEM.69.10.5884-5891.2003, Methods, geochemistry
+        Results and Figure 3. Endpoint is filtered-water concentration; neither a sustained
+        remediation effect nor a measured U(IV) product is asserted.
+  - edge_id: acetate_injection_increases_early_groundwater_geobacteraceae_fraction
+    subject: rifle_groundwater_acetate_injection
+    predicate: increases
+    object: rifle_groundwater_early_geobacteraceae_dna_fraction
+    description: Early enrichment over approximately weeks three to six in sampled downgradient
+      groundwater compared with the upgradient control.
     evidence:
-    - reference: PMID:26121419
-      snippet: Metagenomic analysis of groundwater that passed through a ~0.2-μm filter
-        reveals a wide diversity of bacteria from the WWE3, OP11 and OD1 candidate
-        phyla.
-      notes: Luef and colleagues demonstrate by cryo-TEM and metagenomics that groundwater
-        filtrates contain diverse ultra-small WWE3, OP11, and OD1 bacterial cells.
-  - edge_id: ultra_small_bacteria_perform_anaerobic_fermentation
-    subject: ultra_small_candidate_phyla_bacteria
-    predicate: performs
-    object: anaerobic_fermentation
-    description: Uncultivated candidate-phyla bacteria (BD1-5, OP11, OD1, and PER)
-      recovered from acetate-amended aquifer groundwater operate as nonrespiring anaerobes
-      predicted to ferment organic substrates.
-    evidence:
-    - reference: PMID:23019650
-      snippet: All organisms were nonrespiring anaerobes predicted to ferment.
-      notes: Wrighton and colleagues reconstructed 49 genomes of BD1-5, OP11, OD1,
-        and PER bacteria from an acetate-amended aquifer and showed that they lack
-        respiratory chains and rely on fermentation.
-  - edge_id: ultra_small_bacteria_engage_in_interorganism_interactions
-    subject: ultra_small_candidate_phyla_bacteria
-    predicate: drives
-    object: interorganism_metabolic_interactions
-    description: Ultra-small groundwater bacteria with reduced genomes form cell-surface
-      pili-like structures that support inter-organism interactions compensating for
-      missing biosynthetic pathways.
-    evidence:
-    - reference: PMID:26121419
-      snippet: a variety of pililike structures that might enable interorganism interactions
-        that compensate for biosynthetic capacities inferred to be missing from genomic
-        data.
-      notes: Luef and colleagues observed abundant cell-surface pili on ultra-small
-        groundwater cells and linked them to metabolic dependence on coexisting aquifer
-        organisms.
-  - edge_id: anaerobic_fermentation_drives_sequential_redox_handoffs
-    subject: anaerobic_fermentation
-    predicate: supports
-    object: sequential_redox_handoffs
-    description: Fermentation products and redox intermediates in groundwater aquifer
-      consortia feed sequential redox transformations partitioned across coexisting
-      microbial populations via metabolic handoffs.
-    evidence:
-    - reference: PMID:27779183
-      snippet: Consistent with prior findings indicating metabolic handoffs in simple
-        consortia, we find that few organisms within the community can conduct multiple
-        sequential redox transformations.
-      notes: Anantharaman and colleagues show across 2,540 aquifer genomes that biogeochemical
-        pathways in groundwater and aquifer sediments rely on inter-organism metabolic
-        handoffs across sequential redox steps.
+    - reference: PMID:14532040
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Anderson et al. 2003, community Results and Figure 7. Study-era Geobacteraceae
+        designation and clone-library fraction are retained. The text dates the first sample
+        at day 17 while the figure labels day 18; no exact-day estimate or absolute abundance
+        is adopted.
 curation_history:
 - timestamp: '2026-10-20T00:00:00Z'
   curator: antigravity-claude-opus-4-6
   action: ADD_CAUSAL_GRAPH
-  changes: Added a groundwater subsurface fermentation and redox-handoff causal graph
-    for ENVO:01001004 backed by PMID:26121419, PMID:23019650, and PMID:27779183.
+  changes: Added a groundwater subsurface fermentation and redox-handoff causal graph for ENVO:01001004
+    backed by PMID:26121419, PMID:23019650, and PMID:27779183.
+  llm_assisted: true
+- timestamp: '2026-12-12T18:57:48Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Replace the generic selection, fermentation and metabolic-handoff chain, including
+    two unrelated PubMed references, with the initial acetate-injection response in Anderson
+    et al. 2003, DOI:10.1128/AEM.69.10.5884-5891.2003. Dissolved U(VI) and Geobacteraceae clone-library
+    fraction are parallel endpoints from one field treatment zone with upgradient controls.
+    Later rebound, approximate sampling times and shared well exposure remain explicit. No absolute
+    population growth, measured U(IV), isolated microbial mediation or durable remediation is
+    asserted. Retire graph groundwater_subsurface_fermentation_handoffs and its nodes groundwater,
+    subsurface_aquifer_matrix, ultra_small_candidate_phyla_bacteria, anaerobic_fermentation,
+    interorganism_metabolic_interactions, sequential_redox_handoffs and edges groundwater_occupies_subsurface_aquifer,
+    subsurface_aquifer_hosts_ultra_small_candidate_phyla, ultra_small_bacteria_perform_anaerobic_fermentation,
+    ultra_small_bacteria_engage_in_interorganism_interactions, anaerobic_fermentation_drives_sequential_redox_handoffs.
+    Add graph groundwater_rifle_acetate_initial_field_response. Preserve all original curation
+    history and native mapping status.
   llm_assisted: true

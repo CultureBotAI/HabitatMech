@@ -1,0 +1,69 @@
+identifier: BTO:0001190
+causal_graphs:
+- graph_id: bto_root_nodule_lotus_leghemoglobin_ara
+  title: Lotus leghemoglobin perturbations and nodule nitrogenase activity
+  description: Lotus japonicus MG-20 nodules inoculated with Mesorhizobium loti MAFF303099,
+    assessed four weeks after inoculation. Acetylene reduction is a comparative nitrogenase
+    assay, not an absolute nitrogen-fixation flux. The experiment does not establish an oxygen-mediated
+    causal chain.
+  nodes:
+  - node_id: bto_root_nodule_lb123_knockout
+    label: Triple leghemoglobin knockout in Lotus
+    node_type: EXPERIMENTAL_FACTOR
+    description: Homozygous Cas9-free lb123-1 and lb123-2 lines versus wild type under nitrogen-deficient
+      symbiotic conditions.
+  - node_id: bto_root_nodule_lb2_complementation
+    label: Lb2 genomic complementation of lb123-1
+    node_type: EXPERIMENTAL_FACTOR
+    description: Hairy-root transformation with the Lb2 genomic fragment versus the same mutant
+      with empty vector.
+  - node_id: bto_root_nodule_lb3_complementation
+    label: Lb3 genomic complementation of lb123-1
+    node_type: EXPERIMENTAL_FACTOR
+    description: Hairy-root transformation with the Lb3 genomic fragment versus the same mutant
+      with empty vector.
+  - node_id: bto_root_nodule_nitrogenase_ara
+    label: Nodule nitrogenase activity measured by acetylene reduction
+    node_type: MOLECULAR_FUNCTION
+    description: Acetylene reduction activity per nodule fresh weight at four weeks after inoculation.
+  edges:
+  - edge_id: bto_root_nodule_lb123_decreases_ara
+    subject: bto_root_nodule_lb123_knockout
+    predicate: decreases
+    object: bto_root_nodule_nitrogenase_ara
+    evidence:
+    - reference: DOI:10.1111/nph.16077
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Wang et al. (2019), Methods, Results and Figure 2e; 16-18 plants per genotype,
+        Duncan test at P < 0.05. Both independent triple mutants had reduced activity.
+  - edge_id: bto_root_nodule_lb2_increases_ara
+    subject: bto_root_nodule_lb2_complementation
+    predicate: increases
+    object: bto_root_nodule_nitrogenase_ara
+    evidence:
+    - reference: DOI:10.1111/nph.16077
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Wang et al. (2019), complementation Methods, Results and Figure 3d; 19-31 plants
+        per genotype, Duncan test at P < 0.05. Rescue was partial relative to wild type.
+  - edge_id: bto_root_nodule_lb3_increases_ara
+    subject: bto_root_nodule_lb3_complementation
+    predicate: increases
+    object: bto_root_nodule_nitrogenase_ara
+    evidence:
+    - reference: DOI:10.1111/nph.16077
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Wang et al. (2019), complementation Methods, Results and Figure 3d; 19-31 plants
+        per genotype, Duncan test at P < 0.05. Rescue was partial relative to wild type.
+curation_history:
+- timestamp: '2026-12-12T18:57:48Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the bounded Lotus japonicus MG-20 leghemoglobin perturbation experiment from
+    Wang et al. (2019), DOI:10.1111/nph.16077. Preserve the MAFF303099 phenotype context, comparative
+    acetylene-reduction endpoint, distinct knockout and rescue controls, and partial complementation.
+    Do not infer an oxygen-mediated chain, absolute nitrogen flux, or PREGO taxon residency.
+    Keep the ENVO root-nodule owner unchanged.
+  llm_assisted: true

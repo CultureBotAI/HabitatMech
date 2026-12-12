@@ -23,24 +23,93 @@ source_attestations:
   assertion_count: 7
   assertion_unit: ORGANISM
   notes: 3 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: vermicompost_e_andrei_cow_manure_activity
+  title: Earthworm processing and microbial activity in cow-manure vermicompost
+  description: Cow-manure material collected after one month of active vermicomposting,
+    compared with manure incubated without earthworms. Ten mature Eisenia andrei processed
+    200 g fresh manure per mesocosm at 20 degrees C; three replicates per treatment.
+    This endpoint does not represent fully matured vermicompost or other earthworm
+    species and feedstocks.
+  nodes:
+  - node_id: vermicompost_e_andrei_processing
+    label: One-month processing by Eisenia andrei
+    node_type: EXPERIMENTAL_FACTOR
+    description: Earthworm treatment versus worm-free incubation of cow manure.
+  - node_id: vermicompost_bacterial_growth
+    label: Bacterial growth measured by leucine incorporation
+    node_type: COMMUNITY_PROCESS
+    description: Post-processing bacterial protein synthesis assay.
+  - node_id: vermicompost_basal_respiration
+    label: Microbial basal respiration
+    node_type: COMMUNITY_PROCESS
+    description: Post-processing CO2 evolution in a 14-hour assay.
+  edges:
+  - edge_id: vermicompost_e_andrei_decreases_bacterial_growth
+    subject: vermicompost_e_andrei_processing
+    predicate: decreases
+    object: vermicompost_bacterial_growth
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0031895
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Gómez-Brandón et al. (2012), Methods, Results and Figure 3a. Growth was
+        approximately 1.5-fold lower than the worm-free control. No mediator is isolated.
+  - edge_id: vermicompost_e_andrei_decreases_basal_respiration
+    subject: vermicompost_e_andrei_processing
+    predicate: decreases
+    object: vermicompost_basal_respiration
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0031895
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Gómez-Brandón et al. (2012), Methods, Results and Figure 3b. Cow-manure
+        respiration decreased with E. andrei; responses differed across feedstocks
+        and earthworm treatments.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: UNGROUNDED.'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
+- timestamp: '2026-12-12T00:00:00Z'
+  curator: codex-gpt-6
   action: CONFIRM_UNGROUNDED
   changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
-    GOLD ''Engineered > Solid waste > Vermicompost'' denotes earthworm-stabilized
-    compost. Define under ENVO:00002170 (compost) with parent_mode REPLACE to drop
-    mesh:D062611 (PMID 28800592; DOI:10.1016/j.biortech.2017.08.012). Path: Engineered
-    > Solid waste > Vermicompost (source concept habitatmech:GOLD.36c18a2eff)'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
+    GOLD ''Engineered > Solid waste > Vermicompost'' denotes earthworm-processed compost
+    material. Retain the minted identity, native definition, exact worm-compost aliases,
+    and ENVO:00002170 (compost) as the replacement parent. The input-waste source
+    path does not establish a discarded-waste role for every resulting compost product.
+    Gomez-Brandon, Lores and Dominguez (2012), DOI:10.1371/journal.pone.0031895, Introduction
+    and Methods, describe gut- and cast-associated decomposition, stabilization and
+    collection of earthworm-processed material. Its controlled one-month experiment
+    supplies a bounded early-stage mechanism example, not universal maturity criteria,
+    microbial residents or environmental parameters. Replace the unrelated viral-myocarditis
+    PMID 28800592 and hazelnut-char DOI:10.1016/j.biortech.2017.08.012 in active citation
+    support. Preserve all seven frozen ORGANISM assertions and the three GOLD ecosystem
+    nodes. Path: Engineered > Solid waste > Vermicompost (source concept habitatmech:GOLD.36c18a2eff)'
+- timestamp: '2026-12-12T00:00:00Z'
+  curator: codex-gpt-6
   action: DEFINED
   changes: 'Defined as ''vermicompost'' under ENVO:00002170 ''compost''. ITEM curation:
-    GOLD ''Engineered > Solid waste > Vermicompost'' denotes earthworm-stabilized
-    compost. Define under ENVO:00002170 (compost) with parent_mode REPLACE to drop
-    mesh:D062611 (PMID 28800592; DOI:10.1016/j.biortech.2017.08.012). Path: Engineered
-    > Solid waste > Vermicompost'
+    GOLD ''Engineered > Solid waste > Vermicompost'' denotes earthworm-processed compost
+    material. Retain the minted identity, native definition, exact worm-compost aliases,
+    and ENVO:00002170 (compost) as the replacement parent. The input-waste source
+    path does not establish a discarded-waste role for every resulting compost product.
+    Gomez-Brandon, Lores and Dominguez (2012), DOI:10.1371/journal.pone.0031895, Introduction
+    and Methods, describe gut- and cast-associated decomposition, stabilization and
+    collection of earthworm-processed material. Its controlled one-month experiment
+    supplies a bounded early-stage mechanism example, not universal maturity criteria,
+    microbial residents or environmental parameters. Replace the unrelated viral-myocarditis
+    PMID 28800592 and hazelnut-char DOI:10.1016/j.biortech.2017.08.012 in active citation
+    support. Preserve all seven frozen ORGANISM assertions and the three GOLD ecosystem
+    nodes. Path: Engineered > Solid waste > Vermicompost'
+- timestamp: '2026-12-12T18:57:48Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the bounded cow-manure experiment from Gomez-Brandon et al. (2012),
+    DOI:10.1371/journal.pone.0031895. One month of Eisenia andrei processing decreased
+    post-processing bacterial leucine incorporation and basal respiration relative
+    to worm-free incubation. Preserve the early-stage material, complete treatment
+    and assay scope. No molecular mediator, characteristic taxon or universal mature-vermicompost
+    response is inferred.
+  llm_assisted: true
