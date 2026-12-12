@@ -65,6 +65,12 @@ prefixes:
   # Source vocabularies that are not ontologies — CURIE-shaped local ids
   gold.ecosystem: https://gold.jgi.doe.gov/ecosystem/
   bacdive.isolation_source: https://bacdive.dsmz.de/isolation-source/
+  # Soil classification systems and vocabularies
+  WRB: https://wrb.isric.org/reference-soil-groups/
+  USDA_ST: https://www.nrcs.usda.gov/soil-taxonomy/
+  USDA_TEXTURE: https://www.nrcs.usda.gov/soil-texture/
+  MIXS: https://w3id.org/mixs/
+  GLOSIS_CL: http://w3id.org/glosis/model/codelists/
   # Provenance
   PMID: http://www.ncbi.nlm.nih.gov/pubmed/
   DOI: https://doi.org/
@@ -209,6 +215,14 @@ classes:
         multivalued: true
         inlined_as_list: true
         range: CharacteristicTaxon
+
+      soil_classification:
+        description: >-
+          Structured pedological classification metadata for a soil-type
+          habitat record (such as a WRB 2022 Reference Soil Group, USDA Soil
+          Taxonomy Order, or USDA Soil Texture Class), including typed
+          cross-mappings to related soil types across classification systems.
+        range: SoilClassification
 
       evidence:
         description: >-
@@ -466,6 +480,80 @@ classes:
         description: Verbatim quote from the source supporting the claim.
         range: string
       notes:
+        range: string
+
+  SoilClassification:
+    description: >-
+      Pedological classification metadata for a soil-type habitat record.
+      Records from distinct classification systems (such as WRB and USDA Soil
+      Taxonomy) remain separate HabitatRecords linked via typed
+      `cross_mappings` rather than being merged.
+    attributes:
+      classification_system:
+        description: Soil classification system defining this soil type.
+        required: true
+        range: SoilClassificationSystemEnum
+      classification_code:
+        description: >-
+          Canonical code or identifier token in the classification system
+          (e.g. "CH" for WRB Chernozem, "MOLLISOLS" for USDA Mollisols,
+          "SANDY_LOAM" for USDA sandy loam texture class).
+        required: true
+        range: string
+      taxonomic_rank:
+        description: Taxonomic level within the classification system.
+        required: true
+        range: SoilTaxonomicRankEnum
+      diagnostic_features:
+        description: >-
+          Diagnostic horizons, properties, materials, or particle-size
+          thresholds defining this soil type in the source classification.
+        multivalued: true
+        range: string
+      cross_mappings:
+        description: >-
+          Typed SKOS cross-mappings linking this soil type to separate
+          HabitatRecords or external soil classification concepts.
+        multivalued: true
+        inlined_as_list: true
+        range: SoilTaxonomyCrossMapping
+
+  SoilTaxonomyCrossMapping:
+    description: >-
+      A typed, cited cross-mapping between a soil-type HabitatRecord and a
+      separate HabitatRecord or external classification term.
+    attributes:
+      target_id:
+        description: >-
+          CURIE of the mapped habitat record or external classification concept
+          (e.g. ENVO:..., habitatmech:CURATOR...., WRB:..., USDA_ST:...,
+          USDA_TEXTURE:..., MIXS:..., GLOSIS_CL:...).
+        required: true
+        range: string
+        pattern: "^[A-Za-z][A-Za-z0-9._-]*:[A-Za-z0-9._-]+$"
+      target_label:
+        description: Human-readable label of the mapped target concept.
+        required: true
+        range: string
+      target_system:
+        description: >-
+          Classification system or vocabulary of the mapped target (e.g.
+          WRB_2022, USDA_SOIL_TAXONOMY_13TH, USDA_TEXTURE, ENVO, MIXS, GLOSIS).
+        required: true
+        range: string
+      predicate:
+        description: >-
+          SKOS mapping predicate describing how this soil type relates to the
+          mapped target concept.
+        required: true
+        range: SoilMappingPredicateEnum
+      reference:
+        description: >-
+          Citation backing the cross-mapping (DOI:..., PMID:..., or authoritative URL).
+        required: true
+        range: string
+      notes:
+        description: Brief pedological basis or caveat for the cross-mapping.
         range: string
 
   # --------------------------------------------------------------
@@ -966,3 +1054,51 @@ enums:
         description: >-
           One isoform or multigene-family isoprotein variant of the protein
           represented by the node.
+
+  SoilClassificationSystemEnum:
+    description: Pedological classification systems represented on soil-type HabitatRecords.
+    permissible_values:
+      WRB_2022:
+        description: >-
+          World Reference Base for Soil Resources, 4th edition (IUSS Working
+          Group WRB, 2022).
+      USDA_SOIL_TAXONOMY_13TH:
+        description: >-
+          USDA NRCS Keys to Soil Taxonomy, 13th edition (Soil Survey Staff, 2022).
+      USDA_TEXTURE:
+        description: >-
+          USDA Soil Texture Triangle 12 fine-earth (<2 mm) textural classes
+          (Soil Science Division Staff, 2017, Soil Survey Manual, USDA Handbook 18).
+
+  SoilTaxonomicRankEnum:
+    description: Taxonomic level within a soil classification system.
+    permissible_values:
+      REFERENCE_SOIL_GROUP:
+        description: First-level Reference Soil Group (RSG) in WRB.
+      ORDER:
+        description: Highest categorical level (Order) in USDA Soil Taxonomy.
+      TEXTURE_CLASS:
+        description: Particle-size textural class on the USDA soil texture triangle.
+
+  SoilMappingPredicateEnum:
+    description: Typed SKOS mapping predicates for cross-mapping soil types across systems.
+    permissible_values:
+      "skos:exactMatch":
+        description: Concepts have equivalent diagnostic definitions across systems.
+        meaning: skos:exactMatch
+      "skos:closeMatch":
+        description: >-
+          Concepts are sufficiently similar for cross-system alignment despite
+          differences in diagnostic thresholds or keying order.
+        meaning: skos:closeMatch
+      "skos:broadMatch":
+        description: The mapped target concept is broader than this soil type.
+        meaning: skos:broadMatch
+      "skos:narrowMatch":
+        description: The mapped target concept is narrower than this soil type.
+        meaning: skos:narrowMatch
+      "skos:relatedMatch":
+        description: >-
+          Concepts overlap partially in pedogenesis or texture without clean
+          equivalence or subsumption.
+        meaning: skos:relatedMatch

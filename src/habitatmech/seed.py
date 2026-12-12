@@ -75,6 +75,8 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any
 
+import yaml
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 from habitatmech.curate.causal_graphs import (  # noqa: E402
@@ -82,6 +84,11 @@ from habitatmech.curate.causal_graphs import (  # noqa: E402
     apply_causal_graph_curations,
     load_causal_graph_curations,
     validate_causal_graph_curations,
+)
+from habitatmech.curate.curated_habitats import (  # noqa: E402
+    CuratedHabitat,
+    load_curated_habitats,
+    validate_curated_habitats,
 )
 from habitatmech.curate.curation_event import record_curation_event  # noqa: E402
 from habitatmech.curate.decisions import (  # noqa: E402
@@ -113,6 +120,7 @@ from habitatmech.curate.record_annotation_corrections import (  # noqa: E402
 )
 from habitatmech.labels import norm_label  # noqa: E402
 from habitatmech.validation.write_validated import (  # noqa: E402
+    DEFAULT_SCHEMA_PATH,
     ValidationFailedError,
     write_validated_habitat,
 )
@@ -120,6 +128,7 @@ from habitatmech.validation.write_validated import (  # noqa: E402
 RAW_DIR = REPO_ROOT / "data" / "raw"
 HABITATS_DIR = REPO_ROOT / "data" / "habitats"
 DECISIONS_PATH = REPO_ROOT / "curation" / "decisions.tsv"
+CURATED_HABITATS_PATH = REPO_ROOT / "curation" / "curated_habitats.tsv"
 CURATED_DEFINITIONS_PATH = REPO_ROOT / "curation" / "term_requests.tsv"
 EXTERNAL_XREFS_PATH = REPO_ROOT / "curation" / "external_xrefs.tsv"
 GOLD_PARENT_EXCLUSIONS_PATH = REPO_ROOT / "curation" / "gold_parent_exclusions.tsv"
@@ -386,6 +395,9 @@ class Concept:
     )
     causal_graphs: list[dict[str, Any]] = field(default_factory=list)
     causal_graph_events: list[dict[str, Any]] = field(default_factory=list)
+    soil_classification: dict[str, Any] | None = None
+    evidence: list[dict[str, Any]] = field(default_factory=list)
+    curated_habitats_applied: list[CuratedHabitat] = field(default_factory=list)
     _grounding_rank_seen: int = 0
 
     def add_synonym(self, text: str, syn_type: str, source: str) -> None:
@@ -1446,6 +1458,68 @@ def ingest_parameters(
             )
 
 
+def ingest_curated_habitats(
+    store: ConceptStore,
+    curated_habitats: dict[str, CuratedHabitat],
+    routes: Counter,
+    stats: Counter,
+) -> None:
+    """Introduce or enrich curator-authored habitats (such as soil types).
+
+    Records not already present from upstream inventories are introduced as
+    curator-reviewed habitats with a ``CURATOR`` attestation. Records already
+    attested upstream keep their existing attestations and review counts intact
+    while gaining their curated ``soil_classification`` and ``evidence``.
+    """
+    for identifier in sorted(curated_habitats):
+        row = curated_habitats[identifier]
+        existed = identifier in store.concepts
+        concept = store.get(identifier, row.label, row.grounding_status)
+        if not existed:
+            store.set_category(concept, row.habitat_category, authoritative=True)
+            attestation: dict[str, Any] = {
+                "source": "CURATOR",
+                "source_id": f"{row.classification_system}:{row.classification_code}",
+                "source_label": row.label,
+                "notes": (
+                    f"Curated from {row.classification_system} "
+                    f"({row.taxonomic_rank}, code {row.classification_code}); "
+                    f"reference {row.reference}."
+                ),
+            }
+            if row.grounding_status == "EXACT":
+                attestation["mapping_predicate"] = "skos:exactMatch"
+            concept.attestations.append(attestation)
+            concept.source_concepts += 1
+            concept.reviewed_sources += 1
+            routes[f"curated_habitat_{row.classification_system.lower()}"] += 1
+            stats["curated_habitats_created"] += 1
+        else:
+            if concept.category is None:
+                store.set_category(concept, row.habitat_category, authoritative=False)
+            routes[f"curated_habitat_enriched_{row.classification_system.lower()}"] += 1
+            stats["curated_habitats_enriched"] += 1
+
+        if row.definition and not concept.definition:
+            concept.definition = row.definition
+            concept.definition_source = row.definition_source or row.reference
+        for parent in row.parent_habitats:
+            concept.parents.add(parent)
+        for synonym in row.exact_synonyms:
+            concept.add_synonym(synonym, "EXACT_SYNONYM", row.classification_system)
+
+        concept.soil_classification = row.to_soil_classification_dict()
+        seen_evidence = {
+            (item.get("reference"), item.get("notes")) for item in concept.evidence
+        }
+        for item in row.to_evidence_items():
+            key = (item.get("reference"), item.get("notes"))
+            if key not in seen_evidence:
+                concept.evidence.append(item)
+                seen_evidence.add(key)
+        concept.curated_habitats_applied.append(row)
+
+
 # ---------------------------------------------------------------------------
 # Record emission
 # ---------------------------------------------------------------------------
@@ -1537,16 +1611,25 @@ def build_document(concept: Concept) -> dict[str, Any]:
                 t["taxon_id"],
             ),
         )
+    if concept.soil_classification:
+        doc["soil_classification"] = copy.deepcopy(concept.soil_classification)
+    if concept.evidence:
+        doc["evidence"] = copy.deepcopy(concept.evidence)
     if concept.causal_graphs:
         doc["causal_graphs"] = copy.deepcopy(concept.causal_graphs)
 
     sources = sorted({a["source"] for a in concept.attestations})
+    seed_origin = (
+        "curation/curated_habitats.tsv"
+        if sources == ["CURATOR"]
+        else "data/raw/ inventories"
+    )
     record_curation_event(
         doc,
         curator=SEED_CURATOR,
         action="SEEDED_FROM_SOURCES",
         changes=(
-            f"Seeded from data/raw/ inventories; attested by {', '.join(sources)}. "
+            f"Seeded from {seed_origin}; attested by {', '.join(sources)}. "
             f"Grounding: {concept.grounding_status}."
         ),
         timestamp=SEED_TIMESTAMP,
@@ -1568,6 +1651,20 @@ def build_document(concept: Concept) -> dict[str, Any]:
             action=decision.decision,
             changes=_decision_summary(decision),
             timestamp=f"{decision.date}T00:00:00Z",
+        )
+    for curated in sorted(
+        concept.curated_habitats_applied, key=lambda c: (c.date, c.identifier)
+    ):
+        record_curation_event(
+            doc,
+            curator=curated.curator,
+            action="CURATED_HABITAT",
+            changes=(
+                f"Curated soil classification {curated.classification_system}:"
+                f"{curated.classification_code} ({curated.taxonomic_rank}); "
+                f"reference {curated.reference}. {curated.notes}"
+            ),
+            timestamp=f"{curated.date}T00:00:00Z",
         )
     for definition in sorted(
         concept.definitions_applied, key=lambda d: (d.date, d.identifier)
@@ -2011,6 +2108,7 @@ class Corpus:
 
 def build_corpus(
     causal_graphs_root: Path = CURATED_CAUSAL_GRAPHS_DIR,
+    curated_habitats_path: Path = CURATED_HABITATS_PATH,
 ) -> Corpus:
     """Read data/raw/ and harmonize it into the full concept set."""
     ontology = OntologyIndex(read_tsv("ontology_terms.tsv"), read_tsv("ontology_subclass_edges.tsv"))
@@ -2065,6 +2163,26 @@ def build_corpus(
     ingest_prego(store, prego_rows, prego_taxa, routes, decisions)
     ingest_madin(store, madin_rows, madin_taxa, routes, decisions, stats=stats)
     ingest_parameters(store, parameter_rows, stats, decisions)
+
+    curated_habitats = load_curated_habitats(curated_habitats_path)
+    schema_prefixes = set(
+        yaml.safe_load(DEFAULT_SCHEMA_PATH.read_text(encoding="utf-8")).get("prefixes") or {}
+    )
+    validate_curated_habitats(
+        curated_habitats,
+        {term_id: term["label"] for term_id, term in ontology.terms.items()},
+        path=curated_habitats_path,
+        label_only={
+            term_id for term_id, term in ontology.terms.items()
+            if str(term.get("label_only", "")).upper() == "TRUE"
+        },
+        ontology_synonyms={
+            term_id: set(ontology.synonyms(term_id)) for term_id in ontology.terms
+        },
+        schema_prefixes=schema_prefixes,
+    )
+    ingest_curated_habitats(store, curated_habitats, routes, stats)
+    stats["curated_habitats_loaded"] = len(curated_habitats)
 
     definitions = load_curated_definitions(CURATED_DEFINITIONS_PATH)
     source_label_exclusions = load_definition_source_label_exclusions(

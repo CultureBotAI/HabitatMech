@@ -45,6 +45,7 @@ HABITATS_DIR = REPO_ROOT / "data" / "habitats"
 TEMPLATES_DIR = REPO_ROOT / "src" / "habitatmech" / "templates"
 PAGES_DIR = REPO_ROOT / "pages"
 DECISIONS_PATH = REPO_ROOT / "curation" / "decisions.tsv"
+CURATED_HABITATS_PATH = REPO_ROOT / "curation" / "curated_habitats.tsv"
 MANIFEST_PATH = REPO_ROOT / "data" / "raw" / "MANIFEST.yaml"
 
 # Per-record taxon lists are capped in the extractor at 25; showing all of them
@@ -135,6 +136,28 @@ def term_iri(curie: str) -> str | None:
     return None
 
 
+def reference_iri(ref: str) -> str | None:
+    text = (ref or "").strip()
+    if text.startswith("DOI:"):
+        return f"https://doi.org/{text[4:]}"
+    if text.startswith("PMID:"):
+        return f"https://pubmed.ncbi.nlm.nih.gov/{text[5:]}/"
+    if text.startswith(("https://", "http://")):
+        return text
+    return None
+
+
+def load_curated_notes() -> dict[str, str]:
+    if not CURATED_HABITATS_PATH.exists():
+        return {}
+    with CURATED_HABITATS_PATH.open(newline="", encoding="utf-8") as fh:
+        return {
+            (r.get("identifier") or "").strip(): (r.get("notes") or "").strip()
+            for r in csv.DictReader(fh, delimiter="\t")
+            if (r.get("identifier") or "").strip()
+        }
+
+
 def load_records() -> list[tuple[Path, dict]]:
     out = []
     for path in sorted(HABITATS_DIR.rglob("*.yaml")):
@@ -223,6 +246,7 @@ def _build(out_dir: Path, text_map: PreparedTextMap | None) -> None:
     if not records:
         raise SystemExit(f"no records under {HABITATS_DIR}; run `just seed-apply` first")
     decisions = load_decisions()
+    curated_notes = load_curated_notes()
     excluded_requests = excluded_term_requests()
 
     env = Environment(
@@ -276,6 +300,43 @@ def _build(out_dir: Path, text_map: PreparedTextMap | None) -> None:
         if len(sources) > 1:
             multi_source += 1
 
+        soil_cls_raw = doc.get("soil_classification")
+        soil_classification = None
+        if soil_cls_raw:
+            soil_classification = {
+                "system": soil_cls_raw.get("classification_system", ""),
+                "code": soil_cls_raw.get("classification_code", ""),
+                "rank": soil_cls_raw.get("taxonomic_rank", ""),
+                "diagnostic_features": soil_cls_raw.get("diagnostic_features") or [],
+                "cross_mappings": [
+                    {
+                        "predicate": m.get("predicate", ""),
+                        "target_id": m.get("target_id", ""),
+                        "target_label": m.get("target_label", ""),
+                        "target_system": m.get("target_system", ""),
+                        "href": (
+                            f"../habitats/{slug_of[m['target_id']]}.html"
+                            if m.get("target_id") in slug_of
+                            else term_iri(m.get("target_id", ""))
+                        ),
+                        "reference": m.get("reference", ""),
+                        "reference_href": reference_iri(m.get("reference", "")),
+                        "notes": m.get("notes", ""),
+                    }
+                    for m in (soil_cls_raw.get("cross_mappings") or [])
+                ],
+            }
+        record_evidence = [
+            {
+                "reference": ev.get("reference", ""),
+                "href": reference_iri(ev.get("reference", "")),
+                "evidence_source": ev.get("evidence_source", ""),
+                "supports": ev.get("supports", ""),
+                "notes": ev.get("notes", ""),
+            }
+            for ev in (doc.get("evidence") or [])
+        ]
+
         taxa = doc.get("characteristic_taxa") or []
         record = {
             "identifier": identifier,
@@ -290,6 +351,8 @@ def _build(out_dir: Path, text_map: PreparedTextMap | None) -> None:
             "sources": sources,
             "attestations": attestations,
             "parameters": doc.get("environmental_parameters") or [],
+            "soil_classification": soil_classification,
+            "evidence": record_evidence,
             "causal_graphs": render_graphs(doc.get("causal_graphs") or []),
             "synonyms": [
                 {"text": s["synonym_text"], "source": s.get("source", "")}
@@ -403,7 +466,7 @@ def _build(out_dir: Path, text_map: PreparedTextMap | None) -> None:
                         "totals": totals,
                         "counts": totals.text(),
                         "sources": sources,
-                        "note": decision.get("notes", ""),
+                        "note": decision.get("notes") or curated_notes.get(identifier, ""),
                     }
                 )
             else:
