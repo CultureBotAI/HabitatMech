@@ -32,7 +32,7 @@
     <h2>Filter habitats</h2>
 <script type="application/json" id="habitat-content-profile">{"features": [{"key": "broader", "label": "Broader habitats", "short": "Parent"}, {"key": "related", "label": "Related terms", "short": "Term"}, {"key": "aliases", "label": "Alternative names", "short": "Alias"}], "version": 1}</script>
 <fieldset class="mech-content-filters"><legend>Record content</legend><label><span>Broader habitats</span><select data-content-filter="broader" name="content-broader"><option value="">Any</option><option value="present">Recorded (2791)</option><option value="missing">Not recorded (429)</option></select></label><label><span>Related terms</span><select data-content-filter="related" name="content-related"><option value="">Any</option><option value="present">Recorded (84)</option><option value="missing">Not recorded (3136)</option></select></label><label><span>Alternative names</span><select data-content-filter="aliases" name="content-aliases"><option value="">Any</option><option value="present">Recorded (1583)</option><option value="missing">Not recorded (1637)</option></select></label></fieldset>
-<p hidden id="habitat-content-unavailable">Content filters could not load. Reload to retry or reset the filters.</p>
+<div role="status"><p hidden id="habitat-content-unavailable">Content filters could not load. Reload to retry or reset the filters.</p></div>
 <p id="habitat-content-static">Filtering requires JavaScript. Category pages list the recorded fields beside each habitat.</p>
 <div class="mech-content-legend"><p>Parent = Broader habitats · Term = Related terms · Alias = Alternative names</p><p>+ Recorded · − Not recorded · ? Not assessed · / Inapplicable</p></div>
     <div class="facet-group">
@@ -240,11 +240,13 @@ function habitatContentFilters(onChange) {
           [0, 1, 2, 3, 5].every(i => typeof row[i] === 'string') && Number.isFinite(row[4]))) {
         throw new HabitatIndexMismatch('Incompatible category index.');
       }
+      return data;
+    },
+    assessVectors(data) {
       if (complete && !data.every(row => validVector(row[6]))) {
         complete = false;
         showAvailability();
       }
-      return data;
     },
     matches: () => facets && complete ? facets.matching(selection()) : () => true,
     strip(vector) {
@@ -329,6 +331,7 @@ function habitatContentFilters(onChange) {
         });
     })).then(function (chunks) {
       allRecords = [].concat.apply([], chunks);
+      content.assessVectors(allRecords.map(function (item) { return item.row; }));
       loading = false;
       apply();
     }).catch(function (error) {

@@ -44,7 +44,7 @@ record's own page — the link already carries it.</p>
     <h2>Filter OTHER</h2>
 <script type="application/json" id="habitat-content-profile">{"features": [{"key": "broader", "label": "Broader habitats", "short": "Parent"}, {"key": "related", "label": "Related terms", "short": "Term"}, {"key": "aliases", "label": "Alternative names", "short": "Alias"}], "version": 1}</script>
 <fieldset class="mech-content-filters"><legend>Record content</legend><label><span>Broader habitats</span><select data-content-filter="broader" name="content-broader"><option value="">Any</option><option value="present">Recorded (114)</option><option value="missing">Not recorded (61)</option></select></label><label><span>Related terms</span><select data-content-filter="related" name="content-related"><option value="">Any</option><option value="present">Recorded (13)</option><option value="missing">Not recorded (162)</option></select></label><label><span>Alternative names</span><select data-content-filter="aliases" name="content-aliases"><option value="">Any</option><option value="present">Recorded (101)</option><option value="missing">Not recorded (74)</option></select></label></fieldset>
-<p hidden id="habitat-content-unavailable">Content filters could not load. Reload to retry or reset the filters.</p>
+<div role="status"><p hidden id="habitat-content-unavailable">Content filters could not load. Reload to retry or reset the filters.</p></div>
 <p id="habitat-content-static">Filtering requires JavaScript. Category pages list the recorded fields beside each habitat.</p>
 <div class="mech-content-legend"><p>Parent = Broader habitats · Term = Related terms · Alias = Alternative names</p><p>+ Recorded · − Not recorded · ? Not assessed · / Inapplicable</p></div>
     <div class="facet-group">
@@ -1430,11 +1430,13 @@ function habitatContentFilters(onChange) {
           [0, 1, 2, 3, 5].every(i => typeof row[i] === 'string') && Number.isFinite(row[4]))) {
         throw new HabitatIndexMismatch('Incompatible category index.');
       }
+      return data;
+    },
+    assessVectors(data) {
       if (complete && !data.every(row => validVector(row[6]))) {
         complete = false;
         showAvailability();
       }
-      return data;
     },
     matches: () => facets && complete ? facets.matching(selection()) : () => true,
     strip(vector) {
@@ -1523,7 +1525,7 @@ function habitatContentFilters(onChange) {
       loading = true;
       fetch(box.getAttribute('data-index'), {cache: 'no-cache'}).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(function (rows) { return content.rows(rows, Number(box.dataset.total)); })
-        .then(function (data) { index = data; loading = false; apply(); })
+        .then(function (data) { content.assessVectors(data); index = data; loading = false; apply(); })
         .catch(function (error) {
           loading = false;
           if (clear.hidden) return;
@@ -1568,6 +1570,7 @@ function habitatContentFilters(onChange) {
               td[1].textContent, td[2].textContent, Number(td[3].textContent), td[4].textContent, tr.dataset.vector];
     });
     index = content.rows(index, Number(box.dataset.total));
+    content.assessVectors(index);
   }
 
   function triggerFilter() {

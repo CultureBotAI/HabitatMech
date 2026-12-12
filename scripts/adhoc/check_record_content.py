@@ -129,6 +129,34 @@ def check_browser(site, pages, states, screenshots=None):
         assert "content-" not in failed.url
         category_rows = json.loads((pages / "category" / (category + ".json")).read_bytes())
         native_row = category_rows[0]
+        interrupted = browser.new_page()
+        old_rows = [category_rows[0][:6], *category_rows[1:]]
+        interrupted.route(
+            "**/category/" + category + ".json", lambda route: route.fulfill(json=old_rows), times=1
+        )
+        delayed = []
+        other = next(c for c in sorted(category_ids) if c != category)
+
+        def delay_first(route):
+            if delayed:
+                route.continue_()
+            else:
+                delayed.append(route)
+
+        interrupted.route("**/category/" + other + ".json", delay_first)
+        interrupted.goto(site + "?content-broader=present")
+        interrupted.wait_for_function(
+            "suffix => performance.getEntriesByType('resource')"
+            ".some(e => e.name.endsWith(suffix) && e.responseEnd)",
+            arg="/category/" + category + ".json",
+        )
+        assert len(delayed) == 1
+        delayed[0].fulfill(status=503)
+        interrupted.get_by_role("button", name="Retry").click()
+        global_present = sum(code[0] == "+" for code in states.values())
+        expect(interrupted.locator("#browse-count")).to_contain_text(f"of {global_present} matching habitats")
+        expect(interrupted.locator("#habitat-content-unavailable")).to_be_hidden()
+        interrupted.close()
         records_url = urljoin(site, "category/" + category + ".html")
         for target, search, reset, result, status in [
             (site, "#browse-q", "#browse-reset", "#global-hits tbody tr", "#browse-count"),
@@ -191,7 +219,7 @@ def check_browser(site, pages, states, screenshots=None):
                     sample.route("**/category/" + category + ".json", broken_vector)
                 sample.goto(target + "?content-broader=present")
                 expect(sample.locator(status)).to_contain_text("Content-filtered results unavailable")
-                expect(sample.locator("#habitat-content-unavailable")).to_be_visible()
+                expect(sample.get_by_role("status").locator("#habitat-content-unavailable")).to_be_visible()
                 assert "content-broader=present" in sample.url
                 sample.locator(reset).press("Enter")
                 sample.locator(search).fill(native_row[1])

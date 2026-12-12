@@ -177,7 +177,7 @@ record's own page — the link already carries it.</p>
       loading = true;
       fetch(box.getAttribute('data-index'), {cache: 'no-cache'}).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(function (rows) { return content.rows(rows, Number(box.dataset.total)); })
-        .then(function (data) { index = data; loading = false; apply(); })
+        .then(function (data) { content.assessVectors(data); index = data; loading = false; apply(); })
         .catch(function (error) {
           loading = false;
           if (clear.hidden) return;
@@ -222,6 +222,7 @@ record's own page — the link already carries it.</p>
               td[1].textContent, td[2].textContent, Number(td[3].textContent), td[4].textContent, tr.dataset.vector];
     });
     index = content.rows(index, Number(box.dataset.total));
+    content.assessVectors(index);
   }
 
   function triggerFilter() {

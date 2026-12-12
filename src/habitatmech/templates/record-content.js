@@ -64,11 +64,13 @@ function habitatContentFilters(onChange) {
           [0, 1, 2, 3, 5].every(i => typeof row[i] === 'string') && Number.isFinite(row[4]))) {
         throw new HabitatIndexMismatch('Incompatible category index.');
       }
+      return data;
+    },
+    assessVectors(data) {
       if (complete && !data.every(row => validVector(row[6]))) {
         complete = false;
         showAvailability();
       }
-      return data;
     },
     matches: () => facets && complete ? facets.matching(selection()) : () => true,
     strip(vector) {
