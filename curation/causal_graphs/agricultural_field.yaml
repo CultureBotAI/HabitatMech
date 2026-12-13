@@ -1,0 +1,79 @@
+identifier: ENVO:00000114
+causal_graphs:
+- graph_id: agricultural_field_scheer2017_fertiliser_regimen
+  title: Crop-stage-dependent responses to DMPP-containing fertiliser in a vegetable field
+  description: A randomized field experiment at Gatton, Queensland, during September 2013 to
+    September 2014, on a black Vertisol. Green beans, a sorghum catch crop, broccoli and lettuce
+    were grown in succession. These responses describe this field and management regimen; annual
+    N2O emissions did not differ significantly between treatments.
+  nodes:
+  - node_id: agricultural_field_scheer2017_dmpp_regimen
+    label: DMPP-containing versus conventional fertiliser regimen
+    node_type: EXPERIMENTAL_FACTOR
+    description: ENTEC treatment with DMPP added to basal Nitrophoska and side-dressed urea,
+      compared with the conventional products. Both fertilised regimens supplied 310 kg N per
+      hectare over the year. Three plots per treatment were assigned in randomized complete
+      blocks. The paper does not report the inhibitor concentration.
+  - node_id: agricultural_field_scheer2017_extractable_ammonium
+    label: Extractable ammonium concentration in the upper 10 cm of soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Ammonium measured after 2 M KCl extraction of composite samples from eight
+      cores per plot, collected weekly to fortnightly during the study. This measures an extractable
+      nitrogen pool, not a nitrification rate.
+  - node_id: agricultural_field_scheer2017_november_n2o
+    label: N2O flux after the first green-bean fertiliser side dressing
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Soil-to-atmosphere N2O flux during the early-November 2013 pulse after side
+      dressing on November 4. One automated chamber per plot measured flux; repeated measurements
+      are not independent field replicates.
+  - node_id: agricultural_field_scheer2017_january_n2o
+    label: N2O flux after incorporation of the sorghum catch crop
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Soil-to-atmosphere N2O flux during the pulse after sorghum residue incorporation
+      on January 17, 2014, in the same plots.
+  edges:
+  - edge_id: agricultural_field_scheer2017_dmpp_increases_ammonium
+    subject: agricultural_field_scheer2017_dmpp_regimen
+    predicate: increases
+    object: agricultural_field_scheer2017_extractable_ammonium
+    evidence:
+    - reference: DOI:10.1038/srep43677
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Original Soil mineral N Results and Figure 3 report increased soil ammonium under
+        inhibitor treatments over the study. Methods establish three field replicates and repeated
+        composite sampling. This does not establish mediation of either N2O response, a specific
+        microbial pathway, or an effect in all agricultural fields.
+  - edge_id: agricultural_field_scheer2017_dmpp_decreases_november_n2o
+    subject: agricultural_field_scheer2017_dmpp_regimen
+    predicate: decreases
+    object: agricultural_field_scheer2017_november_n2o
+    evidence:
+    - reference: DOI:10.1038/srep43677
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Original N2O Results, Figure 2 and Table 4 identify the first side-dressing pulse
+        and report higher emissions under conventional fertiliser. The comparison concerns this
+        phase of the assigned regimen, not an isolated inhibitor dose or an annual mitigation
+        effect.
+  - edge_id: agricultural_field_scheer2017_dmpp_increases_january_n2o
+    subject: agricultural_field_scheer2017_dmpp_regimen
+    predicate: increases
+    object: agricultural_field_scheer2017_january_n2o
+    evidence:
+    - reference: DOI:10.1038/srep43677
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Original N2O Results and Figure 2 report a larger pulse under DMPP after January
+        17 residue incorporation. The assigned fertiliser regimens are compared within that
+        phase; residue incorporation itself was not a separately randomized contrast. Table
+        1 shows no significant annual N2O difference. Nitrogen retention, residue decomposition
+        and denitrification are proposed explanations, not proven mediating edges.
+curation_history:
+- timestamp: '2026-12-13T06:54:59Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'Add the bounded mechanism graph assessed in immutable review 20261212T195003Z-agricultural-field-current-proposal.
+    Preserve the reviewed experimental, material and measurement scope; shared evidence is not
+    independent replication. Sources: DOI:10.1038/srep43677.'
+  llm_assisted: true

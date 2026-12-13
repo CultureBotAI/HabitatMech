@@ -85,7 +85,7 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: PREGO
 - synonym_text: copse
-  synonym_type: EXACT_SYNONYM
+  synonym_type: RELATED_SYNONYM
   source: ENVO
 - synonym_text: deciduous forest
   synonym_type: EXACT_SYNONYM
@@ -124,7 +124,7 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: PREGO
 - synonym_text: grove
-  synonym_type: EXACT_SYNONYM
+  synonym_type: RELATED_SYNONYM
   source: ENVO
 - synonym_text: junglar
   synonym_type: RELATED_SYNONYM
@@ -157,7 +157,7 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: PREGO
 - synonym_text: moor
-  synonym_type: EXACT_SYNONYM
+  synonym_type: RELATED_SYNONYM
   source: ENVO
 - synonym_text: mott
   synonym_type: EXACT_SYNONYM
@@ -226,16 +226,16 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: PREGO
 - synonym_text: sagebrush
-  synonym_type: EXACT_SYNONYM
+  synonym_type: RELATED_SYNONYM
   source: ENVO
 - synonym_text: sagebrushes
   synonym_type: RELATED_SYNONYM
   source: PREGO
 - synonym_text: scrub
-  synonym_type: EXACT_SYNONYM
+  synonym_type: RELATED_SYNONYM
   source: ENVO
 - synonym_text: shrub
-  synonym_type: EXACT_SYNONYM
+  synonym_type: RELATED_SYNONYM
   source: ENVO
 - synonym_text: silva
   synonym_type: EXACT_SYNONYM
@@ -262,7 +262,7 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: PREGO
 - synonym_text: taiga
-  synonym_type: EXACT_SYNONYM
+  synonym_type: RELATED_SYNONYM
   source: ENVO
 - synonym_text: thicket
   synonym_type: EXACT_SYNONYM
@@ -289,7 +289,7 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: PREGO
 - synonym_text: wood
-  synonym_type: EXACT_SYNONYM
+  synonym_type: RELATED_SYNONYM
   source: ENVO
 - synonym_text: wooded area
   synonym_type: EXACT_SYNONYM
@@ -473,8 +473,176 @@ characteristic_taxa:
   score: 2.41389
   rank: 25
   candidate_pool: 1525
+causal_graphs:
+- graph_id: woodland_area_stursova2012_organic_soil_cellulose_tracer
+  title: Cellulose-derived carbon traced in a woodland organic-soil microcosm
+  description: A bounded laboratory example using organic-horizon material from a
+    Picea abies forest in the Bohemian Forest. This tree-covered field source falls
+    within the broader woodland-area owner. Four nearby field sites were pooled before
+    the incubation; three laboratory replicates per harvest do not constitute four
+    independent field treatments. The graph describes isotope fate in the prepared
+    soil material, not the original PREGO specimens or a rate for every woodland.
+  nodes:
+  - node_id: woodland_area_stursova2012_soil_cellulose_tracer
+    label: 13C-cellulose incubation of forest organic-horizon material
+    node_type: EXPERIMENTAL_FACTOR
+    description: February 2009 samples from four nearby 100-square-metre sites were
+      pooled; roots were removed and organic soil passed through 5-mm mesh. Each 160-mL
+      serum-bottle microcosm contained 5 g wet material and 100 mg Zea mays cellulose
+      at 97 atom percent 13C, after 36 hours of preincubation. Incubation was in darkness
+      at 11 degrees C, with destructive harvests on days 0, 8, 15 and 22. This node
+      selects the organic-soil S treatment, not the separately studied litter.
+  - node_id: woodland_area_stursova2012_soil_cellulose_carbon_in_co2
+    label: Cellulose-derived carbon in microcosm CO2
+    node_type: CHEMICAL
+    description: A tracer-containing chemical pool, not a uniquely identified community
+      process. Isotopic analysis of headspace CO2 identifies carbon originating from
+      the added labelled cellulose. It does not measure an intact-field respiration
+      flux or establish increased respiration relative to an unamended incubation.
+  - node_id: woodland_area_stursova2012_soil_cellulose_carbon_in_fungal_dna
+    label: Cellulose-derived carbon in fungal DNA
+    node_type: CHEMICAL
+    description: A tracer-containing chemical pool, not a uniquely identified community
+      process. Fungal ITS qPCR in density-separated DNA fractions identifies a labelled
+      fungal DNA pool. Its fraction is not the fungal share of total biomass, cellulose
+      hydrolysis, or the number of viable cells.
+  - node_id: woodland_area_stursova2012_soil_cellulose_carbon_in_bacterial_dna
+    label: Cellulose-derived carbon in bacterial DNA
+    node_type: CHEMICAL
+    description: A tracer-containing chemical pool, not a uniquely identified community
+      process. Bacterial 16S qPCR in density-separated fractions identifies a separate
+      labelled bacterial DNA pool. Cross-feeding on labelled products is not separated
+      from direct cellulose use.
+  edges:
+  - edge_id: woodland_area_stursova2012_cellulose_carbon_reaches_co2
+    subject: woodland_area_stursova2012_soil_cellulose_tracer
+    predicate: yields_labelled_carbon_in
+    object: woodland_area_stursova2012_soil_cellulose_carbon_in_co2
+    evidence:
+    - reference: DOI:10.1111/j.1574-6941.2012.01343.x
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Methods, Results and visually inspected Figure 1b report that
+        labelled carbon accounts for 61 percent of measured CO2 in the organic-soil
+        microcosms on day 22. This is a fraction of the measured CO2 pool, not the
+        fraction of added cellulose decomposed. The protocol does not describe an
+        unamended incubation control for attributing a growth or respiration increase.
+  - edge_id: woodland_area_stursova2012_cellulose_carbon_reaches_fungal_dna
+    subject: woodland_area_stursova2012_soil_cellulose_tracer
+    predicate: yields_labelled_carbon_in
+    object: woodland_area_stursova2012_soil_cellulose_carbon_in_fungal_dna
+    evidence:
+    - reference: DOI:10.1111/j.1574-6941.2012.01343.x
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original density-separation/qPCR Methods, Results and visually inspected
+        Figure 2b report 84 +/- 2 percent of the fungal DNA pool in the labelled fraction
+        on day 22, with three laboratory replicates. Time-zero DNA and gradient blanks
+        provide assay context. No specific fungal degrader, gene expression, protein
+        activity or exclusive direct-decomposer role is assigned.
+  - edge_id: woodland_area_stursova2012_cellulose_carbon_reaches_bacterial_dna
+    subject: woodland_area_stursova2012_soil_cellulose_tracer
+    predicate: yields_labelled_carbon_in
+    object: woodland_area_stursova2012_soil_cellulose_carbon_in_bacterial_dna
+    evidence:
+    - reference: DOI:10.1111/j.1574-6941.2012.01343.x
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Results and visually inspected Figure 2b report 17 +/- 5 percent
+        of the bacterial DNA pool in the labelled fraction on day 22. This does not
+        identify which bacteria hydrolysed cellulose directly. The authors excluded
+        day 22 from taxonomic sequencing because cross-feeding risk increased with
+        incubation time; no taxon-specific decomposition claim is made here.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-12T00:00:00Z'
+  curator: codex:gpt-6
+  action: ANNOTATION_CORRECTED
+  changes: 'Corrected synonym_type for ''copse'' (ENVO) from ''EXACT_SYNONYM'' to
+    ''RELATED_SYNONYM''. Evidence: https://www.ebi.ac.uk/ols4/api/ontologies/envo/terms/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FENVO_00000109.
+    Restore the typed ENVO scope for ''copse'', confirmed by the inspected OLS response
+    and ENVO OBO release 2026-10-23. Preserve direct PREGO identity, all source lexical
+    variants, 1525 TAXON assertions, scores and 25 ranked associations. Raw inventories,
+    the global lexical index and derived SEEDED status are unchanged. Other spellings
+    with a second PREGO annotation remain unresolved under the native correction guard.'
+- timestamp: '2026-12-12T00:00:00Z'
+  curator: codex:gpt-6
+  action: ANNOTATION_CORRECTED
+  changes: 'Corrected synonym_type for ''grove'' (ENVO) from ''EXACT_SYNONYM'' to
+    ''RELATED_SYNONYM''. Evidence: https://www.ebi.ac.uk/ols4/api/ontologies/envo/terms/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FENVO_00000109.
+    Restore the typed ENVO scope for ''grove'', confirmed by the inspected OLS response
+    and ENVO OBO release 2026-10-23. Preserve direct PREGO identity, all source lexical
+    variants, 1525 TAXON assertions, scores and 25 ranked associations. Raw inventories,
+    the global lexical index and derived SEEDED status are unchanged. Other spellings
+    with a second PREGO annotation remain unresolved under the native correction guard.'
+- timestamp: '2026-12-12T00:00:00Z'
+  curator: codex:gpt-6
+  action: ANNOTATION_CORRECTED
+  changes: 'Corrected synonym_type for ''moor'' (ENVO) from ''EXACT_SYNONYM'' to ''RELATED_SYNONYM''.
+    Evidence: https://www.ebi.ac.uk/ols4/api/ontologies/envo/terms/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FENVO_00000109.
+    Restore the typed ENVO scope for ''moor'', confirmed by the inspected OLS response
+    and ENVO OBO release 2026-10-23. Preserve direct PREGO identity, all source lexical
+    variants, 1525 TAXON assertions, scores and 25 ranked associations. Raw inventories,
+    the global lexical index and derived SEEDED status are unchanged. Other spellings
+    with a second PREGO annotation remain unresolved under the native correction guard.'
+- timestamp: '2026-12-12T00:00:00Z'
+  curator: codex:gpt-6
+  action: ANNOTATION_CORRECTED
+  changes: 'Corrected synonym_type for ''sagebrush'' (ENVO) from ''EXACT_SYNONYM''
+    to ''RELATED_SYNONYM''. Evidence: https://www.ebi.ac.uk/ols4/api/ontologies/envo/terms/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FENVO_00000109.
+    Restore the typed ENVO scope for ''sagebrush'', confirmed by the inspected OLS
+    response and ENVO OBO release 2026-10-23. Preserve direct PREGO identity, all
+    source lexical variants, 1525 TAXON assertions, scores and 25 ranked associations.
+    Raw inventories, the global lexical index and derived SEEDED status are unchanged.
+    Other spellings with a second PREGO annotation remain unresolved under the native
+    correction guard.'
+- timestamp: '2026-12-12T00:00:00Z'
+  curator: codex:gpt-6
+  action: ANNOTATION_CORRECTED
+  changes: 'Corrected synonym_type for ''scrub'' (ENVO) from ''EXACT_SYNONYM'' to
+    ''RELATED_SYNONYM''. Evidence: https://www.ebi.ac.uk/ols4/api/ontologies/envo/terms/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FENVO_00000109.
+    Restore the typed ENVO scope for ''scrub'', confirmed by the inspected OLS response
+    and ENVO OBO release 2026-10-23. Preserve direct PREGO identity, all source lexical
+    variants, 1525 TAXON assertions, scores and 25 ranked associations. Raw inventories,
+    the global lexical index and derived SEEDED status are unchanged. Other spellings
+    with a second PREGO annotation remain unresolved under the native correction guard.'
+- timestamp: '2026-12-12T00:00:00Z'
+  curator: codex:gpt-6
+  action: ANNOTATION_CORRECTED
+  changes: 'Corrected synonym_type for ''shrub'' (ENVO) from ''EXACT_SYNONYM'' to
+    ''RELATED_SYNONYM''. Evidence: https://www.ebi.ac.uk/ols4/api/ontologies/envo/terms/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FENVO_00000109.
+    Restore the typed ENVO scope for ''shrub'', confirmed by the inspected OLS response
+    and ENVO OBO release 2026-10-23. Preserve direct PREGO identity, all source lexical
+    variants, 1525 TAXON assertions, scores and 25 ranked associations. Raw inventories,
+    the global lexical index and derived SEEDED status are unchanged. Other spellings
+    with a second PREGO annotation remain unresolved under the native correction guard.'
+- timestamp: '2026-12-12T00:00:00Z'
+  curator: codex:gpt-6
+  action: ANNOTATION_CORRECTED
+  changes: 'Corrected synonym_type for ''taiga'' (ENVO) from ''EXACT_SYNONYM'' to
+    ''RELATED_SYNONYM''. Evidence: https://www.ebi.ac.uk/ols4/api/ontologies/envo/terms/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FENVO_00000109.
+    Restore the typed ENVO scope for ''taiga'', confirmed by the inspected OLS response
+    and ENVO OBO release 2026-10-23. Preserve direct PREGO identity, all source lexical
+    variants, 1525 TAXON assertions, scores and 25 ranked associations. Raw inventories,
+    the global lexical index and derived SEEDED status are unchanged. Other spellings
+    with a second PREGO annotation remain unresolved under the native correction guard.'
+- timestamp: '2026-12-12T00:00:00Z'
+  curator: codex:gpt-6
+  action: ANNOTATION_CORRECTED
+  changes: 'Corrected synonym_type for ''wood'' (ENVO) from ''EXACT_SYNONYM'' to ''RELATED_SYNONYM''.
+    Evidence: https://www.ebi.ac.uk/ols4/api/ontologies/envo/terms/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FENVO_00000109.
+    Restore the typed ENVO scope for ''wood'', confirmed by the inspected OLS response
+    and ENVO OBO release 2026-10-23. Preserve direct PREGO identity, all source lexical
+    variants, 1525 TAXON assertions, scores and 25 ranked associations. Raw inventories,
+    the global lexical index and derived SEEDED status are unchanged. Other spellings
+    with a second PREGO annotation remain unresolved under the native correction guard.'
+- timestamp: '2026-12-13T06:54:59Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'Add the bounded mechanism graph assessed in immutable review 20261212T204508Z-woodland-area-chemical-endpoints-proposal.
+    Preserve the reviewed experimental, material and measurement scope; shared evidence
+    is not independent replication. Sources: DOI:10.1111/j.1574-6941.2012.01343.x.'
+  llm_assisted: true

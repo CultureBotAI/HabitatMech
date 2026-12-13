@@ -14,6 +14,53 @@ source_attestations:
   source_label: Freshwater marsh
   source_path: Environmental > Terrestrial > Soil > Wetland-upland transition > Freshwater
     marsh
+causal_graphs:
+- graph_id: freshwater_marsh_transition_ward2024_oxygen_protocol
+  title: Oxygen protocol alters gas accumulation in freshwater wetland-edge soil
+  description: Old Woman Creek freshwater wetland-upland edge soil from one homogenized
+    pit, sampled at approximately 30 cm depth. Triplicate slurries were incubated
+    for 21 days in darkness at 19–21 C. Replication was within this collected soil,
+    not across field sites.
+  nodes:
+  - node_id: freshwater_marsh_transition_ward2024_anaerobic_protocol
+    label: Anaerobic incubation protocol
+    node_type: EXPERIMENTAL_FACTOR
+    description: Deoxygenated water and nitrogen headspace, compared with oxygenated
+      water and air headspace. Both used soil:water mass ratio 1:16.5 after four days
+      of anaerobic conditioning. Headspaces were renewed after gas sampling.
+  - node_id: freshwater_marsh_transition_ward2024_carbon_dioxide
+    label: Accumulated carbon dioxide
+    node_type: CHEMICAL
+    description: Net system CO2 at day 21, corrected for sampling and purging.
+  - node_id: freshwater_marsh_transition_ward2024_methane
+    label: Accumulated methane
+    node_type: CHEMICAL
+    description: Net system CH4 at day 21, corrected for sampling and purging.
+  edges:
+  - edge_id: freshwater_marsh_transition_ward2024_lowers_co2
+    subject: freshwater_marsh_transition_ward2024_anaerobic_protocol
+    predicate: decreases
+    object: freshwater_marsh_transition_ward2024_carbon_dioxide
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0316341
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: 'Ward et al. (2024), gas-production Results and Figure 7, freshwater
+        wetland-edge panels: anaerobic vessels ended below aerobic vessels. This is
+        the within-soil protocol comparison, not a field flux or an isolated microbial-respiration
+        measurement.'
+  - edge_id: freshwater_marsh_transition_ward2024_raises_ch4
+    subject: freshwater_marsh_transition_ward2024_anaerobic_protocol
+    predicate: increases
+    object: freshwater_marsh_transition_ward2024_methane
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0316341
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: 'Gas-production Results and Figure 8, freshwater wetland-edge panels:
+        anaerobic vessels ended above aerobic vessels. Net accumulation does not separate
+        methane production from consumption. No specific organism, enzyme, competing
+        electron acceptor or general field response is assigned.'
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -54,3 +101,10 @@ curation_history:
     path and is not an exact synonym of 'wetland-upland transition freshwater marsh
     soil'; suppress automatic exact-synonym retention while preserving verbatim source
     provenance.
+- timestamp: '2026-12-13T06:54:59Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'Add the bounded mechanism graph assessed in immutable review 20261212T194040Z-freshwater-transition-current-proposal.
+    Preserve the reviewed experimental, material and measurement scope; shared evidence
+    is not independent replication. Sources: DOI:10.1371/journal.pone.0316341.'
+  llm_assisted: true

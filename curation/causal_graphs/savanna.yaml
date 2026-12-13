@@ -1,0 +1,72 @@
+identifier: ENVO:00000261
+causal_graphs:
+- graph_id: savanna_carter2008_soil_burial_responses
+  title: Cadaver burial raises respiration and phosphodiesterase assay activity in savanna soils
+  description: A bounded laboratory example using three contrasting soils from tropical savanna
+    ecosystems in Queensland, Australia. The experiment compares juvenile-rat burial with soil
+    disturbed to simulate burial. It does not assign savanna vegetation, identify the original
+    PREGO specimen, or separate soil-borne from cadaver-borne microbial contributions. The source's
+    extracted primary text was inspected; original figure images were unavailable.
+  nodes:
+  - node_id: savanna_carter2008_cadaver_burial
+    label: Juvenile-rat burial versus disturbance-only soil control
+    node_type: EXPERIMENTAL_FACTOR
+    description: Approximately 18 g wet-weight juvenile Rattus rattus cadavers were buried at
+      2.5 cm in 500 g dry-weight, 2-mm-sieved soil after seven days of equilibration at -0.05
+      MPa matric potential. The three source soils were a Yabulu Brown Sodosol, Pallarenda Rudosol
+      and Wambiana Grey Vertosol. Incubations at 15, 22 and 29 degrees C were destructively
+      harvested after 7, 14, 21 or 28 days. Four laboratory replicates per soil, temperature,
+      burial and harvest combination produced 288 microcosms in total; this is not 288 replicates
+      of a single contrast or a field-replicated savanna intervention.
+  - node_id: savanna_carter2008_co2_evolution
+    label: Carbon dioxide emitted from the burial microcosm
+    node_type: CHEMICAL
+    description: Emitted carbon dioxide, measured as CO2-C; the gas endpoint does not assign
+      a uniquely microbial process. Alkali traps in the jars designated for day-28 harvest were
+      replaced daily, with daily headspace-air replacement. Conductivity measurements estimate
+      CO2-C from the combined soil-and-cadaver system. Carbon sources and microbial origins
+      were not isotopically partitioned.
+  - node_id: savanna_carter2008_phosphodiesterase_assay
+    label: Ex-situ soil phosphodiesterase assay activity
+    node_type: MOLECULAR_FUNCTION
+    description: Activity was assayed in harvested soil by the referenced phosphodiesterase
+      protocol and reported as p-nitrophenol released per soil mass and time. This assay endpoint
+      does not identify a particular protein or organism, establish gene expression, or measure
+      in-field phosphorus release.
+  edges:
+  - edge_id: savanna_carter2008_burial_increases_co2
+    subject: savanna_carter2008_cadaver_burial
+    predicate: increases
+    object: savanna_carter2008_co2_evolution
+    evidence:
+    - reference: DOI:10.1016/j.apsoil.2008.03.010
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Extracted primary Methods 2.2-2.5 and Results 3.2 describe tropical-savanna source
+        soils, disturbance controls, daily trapping and greater CO2-C evolution in burial than
+        control soil (P < 0.05). The analysis uses rank-transformed repeated measures. This
+        is the reported overall burial contrast, not a claim of significance at every temperature
+        and timepoint. No figure-derived effect size, native-soil-carbon priming, or exclusive
+        microbial origin is assigned.
+  - edge_id: savanna_carter2008_burial_increases_phosphodiesterase
+    subject: savanna_carter2008_cadaver_burial
+    predicate: increases
+    object: savanna_carter2008_phosphodiesterase_assay
+    evidence:
+    - reference: DOI:10.1016/j.apsoil.2008.03.010
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Extracted primary Methods 2.7-2.8 and Results 3.4 report greater phosphodiesterase
+        assay activity after burial in all three soil types (P < 0.05), with temperature-dependent
+        response timing. The statement is restricted to the reported burial contrast; no original
+        figure-derived magnitude or individual-day contrast is asserted. Protease-specific exceptions,
+        substrate-induced biomass estimates and inferred ammonification or community succession
+        are not represented by this edge.
+curation_history:
+- timestamp: '2026-12-13T06:54:59Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'Add the bounded mechanism graph assessed in immutable review 20261212T204508Z-savanna-chemical-endpoints-proposal.
+    Preserve the reviewed experimental, material and measurement scope; shared evidence is not
+    independent replication. Sources: DOI:10.1016/j.apsoil.2008.03.010.'
+  llm_assisted: true

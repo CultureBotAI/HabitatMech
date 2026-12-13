@@ -170,8 +170,60 @@ characteristic_taxa:
   score: 4.0
   rank: 25
   candidate_pool: 39
+causal_graphs:
+- graph_id: animal_litter_cook2008_poultry_bedding_alum
+  title: Alum treatment in a used poultry-bedding example of animal litter
+  description: A bounded animal-litter example using mixed, de-caked sawdust bedding
+    from one Kentucky broiler house before its fifth flock. Triplicate containers
+    per treatment were incubated at 25 C. Reuse of the poultry-litter experiment is
+    not independent replication or evidence for every animal-bedding material.
+  nodes:
+  - node_id: animal_litter_poultry_bedding_alum_treatment
+    label: Ten-percent alum treatment of used poultry bedding
+    node_type: EXPERIMENTAL_FACTOR
+    description: 360 g dry litter plus 40 g alum versus 400 g unamended dry litter.
+  - node_id: animal_litter_poultry_bacterial_dna_estimate
+    label: Bacterial assemblage assayed after twelve weeks in poultry bedding
+    node_type: COMMUNITY
+    description: DNA 16S rRNA copies per gram converted using four copies per cell.
+  - node_id: animal_litter_poultry_fungal_dna_estimate
+    label: Fungal assemblage assayed after sixteen weeks in poultry bedding
+    node_type: COMMUNITY
+    description: DNA 18S rRNA copies per gram converted using one hundred copies per
+      cell.
+  edges:
+  - edge_id: animal_litter_alum_decreases_poultry_bacterial_estimate
+    subject: animal_litter_poultry_bedding_alum_treatment
+    predicate: decreases
+    object: animal_litter_poultry_bacterial_dna_estimate
+    evidence:
+    - reference: DOI:10.2134/jeq2008.0024
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Cook et al., incubation/molecular Methods and total-cell Results, Figure
+        1A caption. The treated estimate was lower; the separate house comparison
+        did not reproduce the decrease. No viability, isolated pH mediation or ammonia-flux
+        claim.
+  - edge_id: animal_litter_alum_increases_poultry_fungal_estimate
+    subject: animal_litter_poultry_bedding_alum_treatment
+    predicate: increases
+    object: animal_litter_poultry_fungal_dna_estimate
+    evidence:
+    - reference: DOI:10.2134/jeq2008.0024
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Cook et al., incubation/molecular Methods and total-cell Results, Figure
+        1B caption. The treated estimate was higher. The complete protocol also changes
+        litter mass and moisture; no general field magnitude is inferred.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-13T06:54:59Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'Add the bounded mechanism graph assessed in immutable review 20261212T201350Z-animal-litter-current-proposal.
+    Preserve the reviewed experimental, material and measurement scope; shared evidence
+    is not independent replication. Sources: DOI:10.2134/jeq2008.0024.'
+  llm_assisted: true

@@ -8,10 +8,10 @@ grounding_status: EXACT
 mapping_status: REVIEWED
 synonyms:
 - synonym_text: agricultural site
-  synonym_type: EXACT_SYNONYM
+  synonym_type: BROAD_SYNONYM
   source: ENVO
 - synonym_text: cropland
-  synonym_type: EXACT_SYNONYM
+  synonym_type: RELATED_SYNONYM
   source: ENVO
 - synonym_text: field
   synonym_type: RELATED_SYNONYM
@@ -20,10 +20,9 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: PREGO
 - synonym_text: grassland
-  synonym_type: EXACT_SYNONYM
+  synonym_type: RELATED_SYNONYM
   source: ENVO
 parent_habitats:
-- ENVO:00000446
 - ENVO:01000352
 source_attestations:
 - source: GOLD
@@ -192,6 +191,80 @@ characteristic_taxa:
   score: 3.0
   rank: 25
   candidate_pool: 2315
+causal_graphs:
+- graph_id: agricultural_field_scheer2017_fertiliser_regimen
+  title: Crop-stage-dependent responses to DMPP-containing fertiliser in a vegetable
+    field
+  description: A randomized field experiment at Gatton, Queensland, during September
+    2013 to September 2014, on a black Vertisol. Green beans, a sorghum catch crop,
+    broccoli and lettuce were grown in succession. These responses describe this field
+    and management regimen; annual N2O emissions did not differ significantly between
+    treatments.
+  nodes:
+  - node_id: agricultural_field_scheer2017_dmpp_regimen
+    label: DMPP-containing versus conventional fertiliser regimen
+    node_type: EXPERIMENTAL_FACTOR
+    description: ENTEC treatment with DMPP added to basal Nitrophoska and side-dressed
+      urea, compared with the conventional products. Both fertilised regimens supplied
+      310 kg N per hectare over the year. Three plots per treatment were assigned
+      in randomized complete blocks. The paper does not report the inhibitor concentration.
+  - node_id: agricultural_field_scheer2017_extractable_ammonium
+    label: Extractable ammonium concentration in the upper 10 cm of soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Ammonium measured after 2 M KCl extraction of composite samples from
+      eight cores per plot, collected weekly to fortnightly during the study. This
+      measures an extractable nitrogen pool, not a nitrification rate.
+  - node_id: agricultural_field_scheer2017_november_n2o
+    label: N2O flux after the first green-bean fertiliser side dressing
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Soil-to-atmosphere N2O flux during the early-November 2013 pulse
+      after side dressing on November 4. One automated chamber per plot measured flux;
+      repeated measurements are not independent field replicates.
+  - node_id: agricultural_field_scheer2017_january_n2o
+    label: N2O flux after incorporation of the sorghum catch crop
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Soil-to-atmosphere N2O flux during the pulse after sorghum residue
+      incorporation on January 17, 2014, in the same plots.
+  edges:
+  - edge_id: agricultural_field_scheer2017_dmpp_increases_ammonium
+    subject: agricultural_field_scheer2017_dmpp_regimen
+    predicate: increases
+    object: agricultural_field_scheer2017_extractable_ammonium
+    evidence:
+    - reference: DOI:10.1038/srep43677
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Original Soil mineral N Results and Figure 3 report increased soil ammonium
+        under inhibitor treatments over the study. Methods establish three field replicates
+        and repeated composite sampling. This does not establish mediation of either
+        N2O response, a specific microbial pathway, or an effect in all agricultural
+        fields.
+  - edge_id: agricultural_field_scheer2017_dmpp_decreases_november_n2o
+    subject: agricultural_field_scheer2017_dmpp_regimen
+    predicate: decreases
+    object: agricultural_field_scheer2017_november_n2o
+    evidence:
+    - reference: DOI:10.1038/srep43677
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Original N2O Results, Figure 2 and Table 4 identify the first side-dressing
+        pulse and report higher emissions under conventional fertiliser. The comparison
+        concerns this phase of the assigned regimen, not an isolated inhibitor dose
+        or an annual mitigation effect.
+  - edge_id: agricultural_field_scheer2017_dmpp_increases_january_n2o
+    subject: agricultural_field_scheer2017_dmpp_regimen
+    predicate: increases
+    object: agricultural_field_scheer2017_january_n2o
+    evidence:
+    - reference: DOI:10.1038/srep43677
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Original N2O Results and Figure 2 report a larger pulse under DMPP after
+        January 17 residue incorporation. The assigned fertiliser regimens are compared
+        within that phase; residue incorporation itself was not a separately randomized
+        contrast. Table 1 shows no significant annual N2O difference. Nitrogen retention,
+        residue decomposition and denitrification are proposed explanations, not proven
+        mediating edges.
 curation_history:
 - timestamp: '2026-08-13T00:00:00Z'
   curator: claude-opus-5
@@ -216,3 +289,55 @@ curation_history:
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD, PREGO. Grounding:
     EXACT.'
+- timestamp: '2026-12-12T00:00:00Z'
+  curator: codex:gpt-6
+  action: SOURCE_PARENT_EXCLUDED
+  changes: Excluded GOLD source-path parent contribution ENVO:00000446 for habitatmech:GOLD.ad99a95e91
+    (Environmental > Terrestrial > Agricultural field). Agricultural field (ENVO:00000114)
+    is a field used for farming, not a subtype of terrestrial biome. The immediate
+    GOLD Terrestrial node supplies location context. Exclude only this exact source-path
+    contribution; preserve the independent ontology field genus ENVO:01000352, source
+    attestations, counts, grounding, and ITEM decisions.
+- timestamp: '2026-12-12T00:00:00Z'
+  curator: codex:gpt-6
+  action: ANNOTATION_CORRECTED
+  changes: 'Corrected synonym_type for ''agricultural site'' (ENVO) from ''EXACT_SYNONYM''
+    to ''BROAD_SYNONYM''. Evidence: https://www.ebi.ac.uk/ols4/api/ontologies/envo/terms/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FENVO_00000114.
+    Current OLS4 ENVO:00000114 obo_synonym explicitly types ''agricultural site''
+    as hasBroadSynonym; restore that scope on this record instead of the flattened
+    imported exact scope. The agricultural-use definition and both contributing source
+    concepts name agricultural field directly; neither grounds through this alias.
+    Preserve raw inventories, lexical grounding, all attestations, counts, taxa, canonical
+    identity and derived mapping status. This is a record-scoped correction, not a
+    global typed-synonym extraction repair.'
+- timestamp: '2026-12-12T00:00:00Z'
+  curator: codex:gpt-6
+  action: ANNOTATION_CORRECTED
+  changes: 'Corrected synonym_type for ''cropland'' (ENVO) from ''EXACT_SYNONYM''
+    to ''RELATED_SYNONYM''. Evidence: https://www.ebi.ac.uk/ols4/api/ontologies/envo/terms/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FENVO_00000114.
+    Current OLS4 ENVO:00000114 obo_synonym explicitly types ''cropland'' as hasRelatedSynonym;
+    restore that scope on this record instead of the flattened imported exact scope.
+    The agricultural-use definition and both contributing source concepts name agricultural
+    field directly; neither grounds through this alias. Preserve raw inventories,
+    lexical grounding, all attestations, counts, taxa, canonical identity and derived
+    mapping status. This is a record-scoped correction, not a global typed-synonym
+    extraction repair.'
+- timestamp: '2026-12-12T00:00:00Z'
+  curator: codex:gpt-6
+  action: ANNOTATION_CORRECTED
+  changes: 'Corrected synonym_type for ''grassland'' (ENVO) from ''EXACT_SYNONYM''
+    to ''RELATED_SYNONYM''. Evidence: https://www.ebi.ac.uk/ols4/api/ontologies/envo/terms/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FENVO_00000114.
+    Current OLS4 ENVO:00000114 obo_synonym explicitly types ''grassland'' as hasRelatedSynonym;
+    restore that scope on this record instead of the flattened imported exact scope.
+    The agricultural-use definition and both contributing source concepts name agricultural
+    field directly; neither grounds through this alias. Preserve raw inventories,
+    lexical grounding, all attestations, counts, taxa, canonical identity and derived
+    mapping status. This is a record-scoped correction, not a global typed-synonym
+    extraction repair.'
+- timestamp: '2026-12-13T06:54:59Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'Add the bounded mechanism graph assessed in immutable review 20261212T195003Z-agricultural-field-current-proposal.
+    Preserve the reviewed experimental, material and measurement scope; shared evidence
+    is not independent replication. Sources: DOI:10.1038/srep43677.'
+  llm_assisted: true

@@ -1,0 +1,95 @@
+identifier: ENVO:01001206
+causal_graphs:
+- graph_id: grassland_ecosystem_fang2020_otc_soil_responses
+  title: Soil responses to open-top-chamber exposure in a revegetating semiarid grassland
+  description: A field example from a fenced, unmanaged grassland on the Chinese Loess Plateau
+    after revegetation and secondary succession. Five exposed and five control plots were studied
+    during 2015-2017. The protocol changes the microclimate together; it does not isolate temperature
+    from drying or other chamber effects, establish a climax biome, or identify the original
+    BacDive specimens.
+  nodes:
+  - node_id: grassland_ecosystem_fang2020_otc_exposure
+    label: Open-top-chamber exposure versus ambient control
+    node_type: EXPERIMENTAL_FACTOR
+    description: Year-round passive warming during April 2015-December 2017. Figure 1 shows
+      five plots per treatment, with separate subplots for soil, respiration and vegetation
+      measurements. Random treatment assignment is not established. Continuous temperature monitoring
+      used one plot per treatment and does not provide five independent temperature contrasts.
+  - node_id: grassland_ecosystem_fang2020_root_excluded_co2
+    label: Mean CO2 efflux from root-exclusion areas
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Mean April 2015-December 2017 flux measured in collars inside trenched, mesh-lined
+      areas kept vegetation-free. Measurements occurred between 09:00 and 11:00, twice monthly
+      in growing seasons and monthly otherwise. This heterotrophic-respiration proxy is affected
+      by root exclusion and trenching; it is not total ecosystem respiration or microbial biomass.
+  - node_id: grassland_ecosystem_fang2020_soil_water
+    label: Gravimetric soil water content
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: August 2017 composite soil samples from five cores per plot at 0-20 cm; water
+      content measured by drying at 105 degrees C.
+  - node_id: grassland_ecosystem_fang2020_soil_ph
+    label: Soil pH in a 1:2.5 soil-water suspension
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Measured in the August 2017 composite samples from 0-20 cm.
+  - node_id: grassland_ecosystem_fang2020_inorganic_n
+    label: KCl-extractable soil inorganic nitrogen concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: August 2017 composite samples from 0-20 cm, extracted with 2 M KCl. This concentration
+      is not a nitrogen mineralization or nitrification rate.
+  edges:
+  - edge_id: grassland_ecosystem_fang2020_otc_decreases_root_excluded_co2
+    subject: grassland_ecosystem_fang2020_otc_exposure
+    predicate: decreases
+    object: grassland_ecosystem_fang2020_root_excluded_co2
+    evidence:
+    - reference: DOI:10.1002/ece3.6862
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Original Methods 2.2 and 2.5, Results 3.2 and visually inspected Figure 4a support
+        the plot-level protocol contrast. Repeated flux measurements are not independent plots.
+        The study did not detect a corresponding biomass change; the metabolic-quotient contrast
+        had P=0.058 and is not encoded as significant. Structural equation modelling proposes
+        mediation and does not experimentally establish it.
+  - edge_id: grassland_ecosystem_fang2020_otc_decreases_soil_water
+    subject: grassland_ecosystem_fang2020_otc_exposure
+    predicate: decreases
+    object: grassland_ecosystem_fang2020_soil_water
+    evidence:
+    - reference: DOI:10.1002/ece3.6862
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Original sampling/measurement Methods, Results 3.1 and visually inspected Figure
+        2a report lower gravimetric water content in the exposed plots. Five cores form one
+        composite per plot, with five plots per treatment. This sampled response is separate
+        from continuously monitored moisture in only one plot per treatment.
+  - edge_id: grassland_ecosystem_fang2020_otc_decreases_soil_ph
+    subject: grassland_ecosystem_fang2020_otc_exposure
+    predicate: decreases
+    object: grassland_ecosystem_fang2020_soil_ph
+    evidence:
+    - reference: DOI:10.1002/ece3.6862
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Original Methods 2.3-2.4, Results 3.1 and visually inspected Figure 2b support
+        a lower sampled pH under the chamber protocol. The graph does not infer that pH mediates
+        the respiration response.
+  - edge_id: grassland_ecosystem_fang2020_otc_increases_inorganic_n
+    subject: grassland_ecosystem_fang2020_otc_exposure
+    predicate: increases
+    object: grassland_ecosystem_fang2020_inorganic_n
+    evidence:
+    - reference: DOI:10.1002/ece3.6862
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Original Methods 2.3-2.4, Results 3.1 and visually inspected Figure 2h report higher
+        extractable inorganic nitrogen. This parallel treatment response does not demonstrate
+        microbial nitrogen production, toxicity, or a causal link to the measured pH and respiration
+        changes.
+curation_history:
+- timestamp: '2026-12-13T06:54:59Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'Add the bounded mechanism graph assessed in immutable review 20261212T195003Z-grassland-ecosystem-current-proposal.
+    Preserve the reviewed experimental, material and measurement scope; shared evidence is not
+    independent replication. Sources: DOI:10.1002/ece3.6862.'
+  llm_assisted: true

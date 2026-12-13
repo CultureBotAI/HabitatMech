@@ -1,0 +1,83 @@
+identifier: ENVO:00000097
+causal_graphs:
+- graph_id: desert_area_krichels2023_fumigation_and_nitrate_tracer
+  title: Chloroform pretreatment and nitrate-tracer conversion in Pinto Basin desert-area soil
+  description: A laboratory example from the 0-10 cm soil compartment beneath creosote shrubs
+    at Pinto Basin, site D in southern California. The source describes desert soils at an arid
+    site with mean annual precipitation of 101 mm; Supplementary Table S1 identifies gravelly
+    sand, Thermic Typic Haplargids, Cajon-Friedliver Complex. This supports an example within
+    a desert area, without equating the area with its landform or sampled material. The same
+    experiment also appears under separate desert, desert-sand and desert-soil owners; these
+    views are not independent studies or replications. The graph does not assert that all desert
+    areas have the measured response.
+  nodes:
+  - node_id: desert_area_krichels2023_chloroform
+    label: Ten-day chloroform pretreatment versus ambient-air control
+    node_type: EXPERIMENTAL_FACTOR
+    description: Eight soils collected beneath separate Larrea tridentata shrubs were each split
+      into paired 50 g aliquots. One aliquot was exposed to a chloroform atmosphere for ten
+      days and its partner remained under ambient laboratory air. Both subsequently received
+      the same labeled-nitrate wetting treatment and were incubated at 40 degrees C. This is
+      a pretreatment contrast, not a verified sterile-versus-live comparison or an isolated
+      manipulation of a particular organism, enzyme or gene.
+  - node_id: desert_area_krichels2023_nitrate_wetting
+    label: Wetting with nitrogen-15-labeled nitrate
+    node_type: EXPERIMENTAL_FACTOR
+    description: Both pretreatment groups received 10 mL deionized water containing nitrate
+      enriched to 2 atom percent nitrogen-15, adding 10 micrograms nitrate-N per gram dry soil
+      and raising gravimetric water content to approximately 20 percent. Closed-system measurements
+      occurred at 16-minute intervals for at least eight hours. Water and nitrate were supplied
+      together; their individual effects are not separated by this comparison.
+  - node_id: desert_area_krichels2023_cumulative_n2o
+    label: Nitrous oxide emitted after nitrate wetting
+    node_type: CHEMICAL
+    description: Emitted nitrous oxide; the measured endpoint is its cumulative amount integrated
+      from the eight paired soil microcosms. This is not a microbial population count, gene-activity
+      measurement or exact biological share of emissions.
+  - node_id: desert_area_krichels2023_tracer_n2o
+    label: Emitted nitrous oxide containing nitrate-tracer nitrogen
+    node_type: CHEMICAL
+    description: Detection of nitrate-derived tracer nitrogen in emitted nitrous oxide in both
+      pretreatment groups. This establishes nitrogen-source conversion without identifying every
+      intervening reaction, a unique biological pathway, or the responsible organisms.
+  edges:
+  - edge_id: desert_area_krichels2023_chloroform_decreases_n2o
+    subject: desert_area_krichels2023_chloroform
+    predicate: decreases
+    object: desert_area_krichels2023_cumulative_n2o
+    evidence:
+    - reference: PMID:38055826
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Methods, Chloroform inhibition experiment and Statistical analyses; Results,
+        N2O emissions from chloroform-fumigated soils; visually inspected Figure 4A. Cumulative
+        N2O emissions were 59 percent lower after pretreatment (paired t = 4.14, 7 degrees of
+        freedom, P = 0.004). Eight independently collected soils supplied the paired aliquots.
+        Site D was selected for its high field emissions, not sampled randomly across desert
+        areas. The contrast is consistent with a chloroform-sensitive microbial contribution
+        but does not measure an exact microbial fraction or exclude chemical effects and surviving
+        microorganisms. Field dose gradients, dry-soil qPCR and the separate natural-abundance
+        isotope experiment are not pooled as replications.
+  - edge_id: desert_area_krichels2023_nitrate_contributes_nitrogen
+    subject: desert_area_krichels2023_nitrate_wetting
+    predicate: contributes_tracer_nitrogen_to
+    object: desert_area_krichels2023_tracer_n2o
+    evidence:
+    - reference: PMID:38055826
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Results and visually inspected Figure 4B report nitrate-tracer nitrogen
+        in N2O within the first 25 minutes after wetting both control and chloroform-pretreated
+        soils, with similar isotope trajectories. The Methods describe closed-system corrections
+        while the plotted ordinate retains an asterisk; no absolute isotope value is assigned.
+        This edge records tracer conversion, not an independently isolated water effect, exclusive
+        denitrification route, gene necessity, protein identity, nitrogen-gas production or
+        biological-versus-chemical share.
+curation_history:
+- timestamp: '2026-12-13T06:54:59Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'Add the bounded mechanism graph assessed in immutable review 20261212T204508Z-desert-area-chemical-endpoints-proposal.
+    Preserve the reviewed experimental, material and measurement scope; shared evidence is not
+    independent replication. Sources: PMID:38055826.'
+  llm_assisted: true

@@ -31,7 +31,7 @@ def test_doormat_exclusion_changes_only_the_context_parent(monkeypatch):
 def test_genus_scope_guard_has_two_current_consumers():
     docs = {c.identifier: seed.build_document(c) for c in seed.build_corpus().concepts}
     targets = {
-        "habitatmech:GOLD.398aeb6c37": ("Dust", "house dust", "ENVO:00002008"),
+        "habitatmech:GOLD.398aeb6c37": ("Dust", None, "ENVO:00002008"),
         "habitatmech:GOLD.7f436f8aff": ("Biofilm", "scrubber biofilm", "ENVO:00002034"),
     }
     scoped = {
@@ -45,13 +45,19 @@ def test_genus_scope_guard_has_two_current_consumers():
         aliases = {(s["synonym_text"], s["synonym_type"]) for s in doc["synonyms"]}
         assert (source_label, "RELATED_SYNONYM") in aliases
         assert (source_label, "EXACT_SYNONYM") not in aliases
-        assert (exact_alias, "EXACT_SYNONYM") in aliases
+        if exact_alias is not None:
+            assert (exact_alias, "EXACT_SYNONYM") in aliases
         assert doc["parent_habitats"] == [parent]
         assert doc["grounding_status"] == "UNGROUNDED"
         assert doc["mapping_status"] == "REVIEWED"
         assert doc["source_attestations"][0]["source_label"] == source_label
     dust = docs["habitatmech:GOLD.398aeb6c37"]
-    assert all(s["synonym_text"] != "settled dust" for s in dust["synonyms"])
+    # Residential house dust is narrower than the provisional indoor-dust
+    # material; neither residential nor settled-surface aliases are asserted.
+    assert all(
+        s["synonym_text"] not in {"house dust", "settled dust"}
+        for s in dust["synonyms"]
+    )
     source = dust["source_attestations"][0]
     assert source["assertion_count"] == 65 and source["assertion_unit"] == "ORGANISM"
     assert source["source_id"] == "gold.ecosystem:4619"

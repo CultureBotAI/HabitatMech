@@ -28,8 +28,44 @@ characteristic_taxa:
   score: 3.0
   rank: 1
   candidate_pool: 1
+causal_graphs:
+- graph_id: beach_sand_yamahara2009_seawater_wetting
+  title: Seawater wetting and culturable enterococci in beach-sand columns
+  description: Unseeded Lovers Point sand columns at 20 C in darkness; the selected
+    response concerns days 10–21 after the first wetting sequence. Complete seawater
+    treatment does not isolate moisture from nutrient effects.
+  nodes:
+  - node_id: beach_sand_filtered_seawater_wetting
+    label: Filtered-seawater wetting
+    node_type: EXPERIMENTAL_FACTOR
+    description: Wetting and draining on days 6–8, compared with unwatered columns.
+  - node_id: beach_sand_culturable_enterococci
+    label: Culturable enterococcal assemblage
+    node_type: COMMUNITY
+    description: Sand-eluted colony-forming units per gram dry sand on mEI agar.
+  edges:
+  - edge_id: beach_sand_wetting_increases_culturable_enterococci
+    subject: beach_sand_filtered_seawater_wetting
+    predicate: increases
+    object: beach_sand_culturable_enterococci
+    evidence:
+    - reference: DOI:10.1128/AEM.02278-08
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Yamahara et al. (2009), Experimental design and cENT Results. Counts
+        rose after the first watering sequence; controls lacked that increase. The
+        second sequence did not reproduce significant growth. Figure 1 was corrected
+        in DOI:10.1128/AEM.00551-09; this edge uses the textual culture result, without
+        extracting figure values or a qPCR endpoint.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-13T06:54:59Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'Add the bounded mechanism graph assessed in immutable review 20261212T194040Z-beach-sand-current-proposal.
+    Preserve the reviewed experimental, material and measurement scope; shared evidence
+    is not independent replication. Sources: DOI:10.1128/AEM.02278-08.'
+  llm_assisted: true

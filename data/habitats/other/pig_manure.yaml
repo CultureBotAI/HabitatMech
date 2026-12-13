@@ -169,8 +169,93 @@ characteristic_taxa:
   score: 4.0
   rank: 25
   candidate_pool: 58
+causal_graphs:
+- graph_id: pig_manure_dalby2022_residual_slurry_acidification
+  title: Acid treatment and gas release in a residual pig-slurry example
+  description: A bounded example of pig manure. Residual slurry was scraped from a
+    finishing-pig facility in Foulum, Denmark, held at 5 C, then homogenized. Experiment
+    B used 500 g per one-litre flask and triplicate flasks per treatment, with wet
+    air supplied to the headspaces at 1.3 L/min for two weeks. Initial acidification
+    was to pH 5.5; pH subsequently rose to about 5.75. No daily slurry additions or
+    weekly removal occurred in this experiment. Reuse of this study across habitat
+    owners is not independent replication or evidence for every manure material.
+  nodes:
+  - node_id: pig_manure_dalby2022_sulfuric_acid
+    label: Sulfuric-acid treatment of residual pig slurry to initial pH 5.5
+    node_type: EXPERIMENTAL_FACTOR
+    description: Bulk acidification with 96-percent sulfuric-acid reagent; comparator
+      is untreated residual slurry from the same source.
+  - node_id: pig_manure_dalby2022_nitric_acid
+    label: Nitric-acid treatment of residual pig slurry to initial pH 5.5
+    node_type: EXPERIMENTAL_FACTOR
+    description: Bulk acidification with 69-percent nitric-acid reagent; comparator
+      is untreated residual slurry from the same source.
+  - node_id: pig_manure_dalby2022_methane_release
+    label: Methane emitted from residual pig slurry
+    node_type: CHEMICAL
+    description: Emitted methane; the measured endpoint is its cumulative mass integrated
+      over the two-week continuous-headspace experiment B. This is not a methanogen
+      count, isolated pathway activity or exact biological share of gas production.
+  - node_id: pig_manure_dalby2022_nitrous_oxide_release
+    label: Nitrous oxide emitted from residual pig slurry
+    node_type: CHEMICAL
+    description: Emitted nitrous oxide; the measured endpoint is its cumulative amount,
+      plotted as nitrogen mass, integrated over experiment B. Denitrification mediation
+      was inferred by the authors rather than directly isolated.
+  edges:
+  - edge_id: pig_manure_dalby2022_sulfuric_acid_decreases_methane_release
+    subject: pig_manure_dalby2022_sulfuric_acid
+    predicate: decreases
+    object: pig_manure_dalby2022_methane_release
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0267693
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: 'Dalby et al. 2022, continuous-headspace experiment B: sampling and incubation
+        Methods, Table 3, gas integration and Statistics, Results, and original Figure
+        3B. Figure 3B methane panel marks a lower cumulative emission than untreated
+        slurry (p<0.05). Triplicate flasks; unequal-variance two-sample t-tests against
+        untreated slurry. The acid protocol changes pH and anion supply together;
+        no isolated pH, taxon or molecular mediator is established.'
+  - edge_id: pig_manure_dalby2022_nitric_acid_decreases_methane_release
+    subject: pig_manure_dalby2022_nitric_acid
+    predicate: decreases
+    object: pig_manure_dalby2022_methane_release
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0267693
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: 'Dalby et al. 2022, continuous-headspace experiment B: sampling and incubation
+        Methods, Table 3, gas integration and Statistics, Results, and original Figure
+        3B. Figure 3B methane panel marks a lower cumulative emission than untreated
+        slurry (p<0.05). Triplicate flasks; unequal-variance two-sample t-tests against
+        untreated slurry. The acid protocol changes pH and anion supply together;
+        no isolated pH, taxon or molecular mediator is established.'
+  - edge_id: pig_manure_dalby2022_nitric_acid_increases_nitrous_oxide_release
+    subject: pig_manure_dalby2022_nitric_acid
+    predicate: increases
+    object: pig_manure_dalby2022_nitrous_oxide_release
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0267693
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: 'Dalby et al. 2022, continuous-headspace experiment B: sampling and incubation
+        Methods, Table 3, gas integration and Statistics, Results, and original Figure
+        3B. Figure 3B nitrous-oxide nitrogen panel marks a higher cumulative emission
+        than untreated slurry (p<0.01). The high-dose mixed-acid treatment is not
+        substituted for the pure nitric-acid contrast. Triplicate flasks; unequal-variance
+        two-sample t-tests against untreated slurry. The acid protocol changes pH
+        and anion supply together; no isolated pH, taxon or molecular mediator is
+        established.'
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-13T06:54:59Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'Add the bounded mechanism graph assessed in immutable review 20261212T204311Z-pig-manure-acidification-proposal.
+    Preserve the reviewed experimental, material and measurement scope; shared evidence
+    is not independent replication. Sources: DOI:10.1371/journal.pone.0267693.'
+  llm_assisted: true
