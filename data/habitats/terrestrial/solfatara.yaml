@@ -35,8 +35,70 @@ characteristic_taxa:
   score: 3.0
   rank: 2
   candidate_pool: 2
+causal_graphs:
+- graph_id: solfatara_smith1973_fumarole_soil_drying_response
+  title: Drying decreases radiocarbon uptake in soil sampled from a solfatara fumarole
+  description: A natural fumarole-soil assay represents one sampled compartment of
+    a solfatara. It does not equate the soil with the whole vent or establish a habitat-wide
+    physiological threshold.
+  nodes:
+  - node_id: solfatara_smith1973_habitat
+    label: solfatara
+    node_type: HABITAT
+    description: The Amphitheater Springs fumarole is included among the Yellowstone
+      solfatara sites in the source. Its soil supplies the assayed material.
+    grounding: ENVO:00000217
+  - node_id: solfatara_smith1973_drying
+    label: Experimental drying of fumarole soil
+    node_type: EXPERIMENTAL_FACTOR
+    description: Four-day dark isopiestic equilibration lowers soil water potential.
+      Salt-containing agar controls humidity without direct NaCl amendment.
+  - node_id: solfatara_smith1973_uptake
+    label: Radiocarbon dioxide incorporation by fumarole soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: One-hour uptake at 45 C, normalized to equivalent untreated soil
+      mass. Historical attribution to Cyanidium caldarium is retained without a modern
+      strain assignment.
+  edges:
+  - edge_id: solfatara_smith1973_sample_context
+    subject: solfatara_smith1973_habitat
+    predicate: undergoes_experimental_treatment
+    object: solfatara_smith1973_drying
+    evidence:
+    - reference: DOI:10.1099/00221287-79-2-219
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Results pages 223 and 225 identify the fumarole sample. This edge denotes
+        treatment of sampled soil, not manipulation of the whole volcanic feature.
+  - edge_id: solfatara_smith1973_uptake_response
+    subject: solfatara_smith1973_drying
+    predicate: decreases
+    object: solfatara_smith1973_uptake
+    evidence:
+    - reference: DOI:10.1099/00221287-79-2-219
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Results pages 225-226 reports 50% of initial uptake at -18 bars for fumarole
+        soil. Native-potential time controls address incubation duration. The fumarole-specific
+        replicate count and inferential test are unspecified; five-replicate Figure
+        2 and viability measurements concern another soil. No field flux, exclusive
+        matric mechanism or universal tolerance limit is inferred.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-13T14:23:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'solfatara_smith1973_fumarole_soil_drying_response: Use Smith and Brock
+    1973 DOI:10.1099/00221287-79-2-219, primary article main text and captions read
+    through the author-posted PDF web reader. Encode experimental drying and decreased
+    radiocarbon uptake only for the Amphitheater Springs fumarole soil. Preserve the
+    habitat versus sampled-material distinction, source controls and limits on sample
+    accounting. No original figure pixels were delivered or inspected. Do not transfer
+    other-site replication or viability, pure-culture responses, a modern algal taxon,
+    sulfur metabolism or field carbon flux. Retain SEEDED status and PREGO association
+    counts and ranks. Work by Codex GPT-6 using native causal, seeding and history
+    tools; include actual execution checks when applied. Scientific proposal: reviews/structured/20261213T015217Z-solfatara-fumarole-soil-drying-proposal/review.yaml.'
+  llm_assisted: true

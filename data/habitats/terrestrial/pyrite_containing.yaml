@@ -1,7 +1,7 @@
 identifier: habitatmech:GOLD.01c8f74327
 label: pyrite-bearing terrestrial sediment
-definition: A sediment containing iron disulfide (pyrite, FeS2) minerals in a terrestrial
-  geologic setting, supporting iron- and sulfur-oxidizing chemolithoautotrophic microorganisms.
+definition: A sediment in a terrestrial geologic setting that contains the mineral
+  pyrite (iron disulfide, FeS2).
 definition_source: HabitatMech
 habitat_category: TERRESTRIAL
 grounding_status: UNGROUNDED
@@ -17,27 +17,111 @@ source_attestations:
   source_id: gold.ecosystem:5920
   source_label: Pyrite containing
   source_path: Environmental > Terrestrial > Geologic > Sediment > Pyrite containing
+causal_graphs:
+- graph_id: pyrite_sediment_hayakawa2013_nitrate_and_sterilization_responses
+  title: Nitrate addition and autoclaving alter measured responses in pyrite-bearing
+    sediment assays
+  description: Two laboratory experiments use natural riverbed sediment from the near-surface
+    volcanic sulfide deposit at Goshogake, Japan. The graph preserves separate sulfate
+    and nitrate endpoints. It does not assign exclusive electron-donor chemistry,
+    a responsible organism or a field flux.
+  nodes:
+  - node_id: pyrite_sediment_hayakawa2013_habitat
+    label: pyrite-bearing riverbed sediment
+    node_type: HABITAT
+    description: Sediment collected at 10-20 cm depth at one riverbed site along Yudamata
+      stream, Goshogake, Akita, Japan, in December 2009 and stored at 4 C. The material
+      contains pyrite and marcasite. Triplicate bottles are laboratory replicates
+      of this material, not independent sites or proof of identity with GOLD source
+      samples.
+    grounding: habitatmech:GOLD.01c8f74327
+  - node_id: pyrite_sediment_hayakawa2013_nitrate_addition
+    label: Nitrate addition in the anoxic sulfate assay
+    node_type: EXPERIMENTAL_FACTOR
+    description: KNO3 solution at 100 mg nitrogen/L versus deionized-water control.
+      Approximately 20 g dry-equivalent fresh sediment and 400 mL solution in 550
+      mL bottles; N2 purge 30 minutes, 20 C in darkness, 208 days, three bottles per
+      treatment. Solutions were sampled repeatedly and bottles repurged with N2.
+  - node_id: pyrite_sediment_hayakawa2013_sulfate_change
+    label: Increase in dissolved sulfate concentration during incubation
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Change in solution sulfate concentration over the long incubation,
+      measured by ion chromatography and reported in mmol/L. The Table 2 heading uses
+      rates of change, but the displayed concentration units do not specify a daily
+      rate or a mass-normalized field flux.
+  - node_id: pyrite_sediment_hayakawa2013_autoclaving
+    label: Autoclaving in the separate nitrate-removal assay
+    node_type: EXPERIMENTAL_FACTOR
+    description: Sediment, solutions and assay apparatus sterilized at 121 C for 20
+      minutes versus untreated material. Approximately 15 g sediment and 50 mL KNO3
+      solution at 100 mg nitrogen/L in 150 mL bottles, N2 purged; three bottles per
+      treatment. Nitrate-N was measured after 15 days. Autoclaving can alter sediment
+      chemistry as well as biological activity.
+  - node_id: pyrite_sediment_hayakawa2013_nitrate_remaining
+    label: Remaining dissolved nitrate-N concentration after 15 days
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Nitrate-N concentration measured in the separate sterilization assay.
+      A difference in remaining nitrate does not partition nitrate removal among denitrification,
+      DNRA, assimilation or other pathways.
+  edges:
+  - edge_id: pyrite_sediment_hayakawa2013_sulfate_material
+    subject: pyrite_sediment_hayakawa2013_habitat
+    predicate: provides_material_for_experimental_system
+    object: pyrite_sediment_hayakawa2013_nitrate_addition
+    evidence:
+    - reference: DOI:10.1002/jgrg.20060
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Methods 2.1-2.3, pages 640-641: near-surface sulfide-deposit sediments,
+        source sampling and anoxic treatments. Select only riverbed KN versus riverbed
+        CT; mud-pool, added-glucose, carbonate and oxic treatments are not collapsed
+        into this contrast. Results 3.3 and Figure 7 identify both pyrite and marcasite
+        in the source material.'
+  - edge_id: pyrite_sediment_hayakawa2013_sulfate_response
+    subject: pyrite_sediment_hayakawa2013_nitrate_addition
+    predicate: increases
+    object: pyrite_sediment_hayakawa2013_sulfate_change
+    evidence:
+    - reference: DOI:10.1002/jgrg.20060
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Table 2, page 643, visually inspected: riverbed KN anoxic has sulfate
+        change 2.4 +/- 0.66 mmol/L versus 0.23 +/- 0.53 mmol/L for CT anoxic (mean
+        +/- SD, n=3). Nonoverlapping c/d versus b letter groups denote Tukey P<0.05.
+        This directly supports the treatment response; nitrate-removal/sulfate correlation
+        and proposed FeS2 stoichiometry do not establish an exclusive donor or mediator
+        chain.'
+  - edge_id: pyrite_sediment_hayakawa2013_nitrate_material
+    subject: pyrite_sediment_hayakawa2013_habitat
+    predicate: provides_material_for_experimental_system
+    object: pyrite_sediment_hayakawa2013_autoclaving
+    evidence:
+    - reference: DOI:10.1002/jgrg.20060
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Methods 2.2, page 641: a separate riverbed-sediment experiment compares
+        sterilized and untreated samples with different bottle, sediment and solution
+        quantities from the 208-day assay. Keep its experimental units and timing
+        separate.'
+  - edge_id: pyrite_sediment_hayakawa2013_nitrate_response
+    subject: pyrite_sediment_hayakawa2013_autoclaving
+    predicate: increases
+    object: pyrite_sediment_hayakawa2013_nitrate_remaining
+    evidence:
+    - reference: DOI:10.1002/jgrg.20060
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Results 3.1 paragraph 26, page 643, and Figure 5a, page 646, visually
+        inspected: nitrate-N remaining after 15 days is higher in sterilized than
+        untreated riverbed sediment (P<0.01, t test, n=3 per treatment). No exact
+        bar values are digitized. The contrast supports a sterilization-sensitive
+        response consistent with biological involvement, while sterilization chemistry,
+        responsible organisms and the fraction removed by each pathway remain unresolved.'
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: UNGROUNDED.'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
-  action: CONFIRM_UNGROUNDED
-  changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
-    GOLD ''Environmental > Terrestrial > Geologic > Sediment > Pyrite containing''
-    denotes pyrite-bearing terrestrial sediment (PMID 19897654; DOI:10.1128/AEM.01498-09).
-    Path: Environmental > Terrestrial > Geologic > Sediment > Pyrite containing (source
-    concept habitatmech:GOLD.01c8f74327)'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
-  action: DEFINED
-  changes: 'Defined as ''pyrite-bearing terrestrial sediment'' under ENVO:00002007
-    ''sediment''. ITEM curation: GOLD ''Environmental > Terrestrial > Geologic > Sediment
-    > Pyrite containing'' denotes pyrite-bearing terrestrial sediment (PMID 19897654;
-    DOI:10.1128/AEM.01498-09). Path: Environmental > Terrestrial > Geologic > Sediment
-    > Pyrite containing'
 - timestamp: '2026-10-17T00:00:00Z'
   curator: antigravity
   action: SOURCE_SYNONYM_EXCLUDED
@@ -48,3 +132,54 @@ curation_history:
     containing' is context-dependent, ambiguous, or names a host/disease/process rather
     than the defined habitat 'pyrite-bearing terrestrial sediment'; suppress automatic
     exact-synonym retention while preserving verbatim source provenance.
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
+  action: CONFIRM_UNGROUNDED
+  changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
+    the exact GOLD path denotes sediment containing pyrite in a terrestrial geologic
+    setting. Retain the minted identity and ENVO:00002007 sediment as a strictly broader
+    parent. Hayakawa et al. (2013), DOI:10.1002/jgrg.20060, Methods 2.1-2.2 and Results
+    3.3/Figure 7, documents natural near-surface pyrite- and marcasite-bearing sediments
+    at Goshogake, Japan. This supports the material context without equating study
+    samples with GOLD BioSamples or defining every instance by a microbial guild.
+    Remove the unsupported constitutive iron-/sulfur-oxidizing chemolithoautotroph
+    clause; retain study-specific experimental responses in the separate causal overlay.
+    Withdraw PMID 19897654 from active support: Europe PMC identifies an unrelated
+    Vibrio vulnificus hemolysin paper (DOI:10.1128/JB.01049-09). Withdraw the unverified
+    DOI:10.1128/AEM.01498-09; the checked Crossref work endpoint returned 404, which
+    is not a universal nonexistence claim. Path: Environmental > Terrestrial > Geologic
+    > Sediment > Pyrite containing (source concept habitatmech:GOLD.01c8f74327)'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
+  action: DEFINED
+  changes: 'Defined as ''pyrite-bearing terrestrial sediment'' under ENVO:00002007
+    ''sediment''. ITEM curation: the exact GOLD path denotes sediment containing pyrite
+    in a terrestrial geologic setting. Retain the minted identity and ENVO:00002007
+    sediment as a strictly broader parent. Hayakawa et al. (2013), DOI:10.1002/jgrg.20060,
+    Methods 2.1-2.2 and Results 3.3/Figure 7, documents natural near-surface pyrite-
+    and marcasite-bearing sediments at Goshogake, Japan. This supports the material
+    context without equating study samples with GOLD BioSamples or defining every
+    instance by a microbial guild. Remove the unsupported constitutive iron-/sulfur-oxidizing
+    chemolithoautotroph clause; retain study-specific experimental responses in the
+    separate causal overlay. Withdraw PMID 19897654 from active support: Europe PMC
+    identifies an unrelated Vibrio vulnificus hemolysin paper (DOI:10.1128/JB.01049-09).
+    Withdraw the unverified DOI:10.1128/AEM.01498-09; the checked Crossref work endpoint
+    returned 404, which is not a universal nonexistence claim. Path: Environmental
+    > Terrestrial > Geologic > Sediment > Pyrite containing'
+- timestamp: '2026-12-13T14:23:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'pyrite_sediment_hayakawa2013_nitrate_and_sterilization_responses: Use
+    the exact GOLD pyrite-containing sediment source path, committed ENVO:00002007
+    sediment parent, and Hayakawa et al. 2013 DOI:10.1002/jgrg.20060. Withdraw the
+    unrelated PMID19897654 and unverified AEM DOI from active support without rewriting
+    historical session records. Keep the definition material-based. The riverbed KNO3-versus-control
+    contrast increases cumulative sulfate concentration change; a separate autoclaving
+    contrast increases remaining nitrate-N after15days. Preserve three bottle replicates
+    per treatment, distinct assay quantities/timing, natural pyrite plus marcasite,
+    and the chemistry limitation of sterilization. Do not assign field rates, exclusive
+    donors, taxa, genes or quantitative nitrate-pathway partitioning. Work by Codex
+    GPT-6 using native curation, seeding and history tools. Record actual execution
+    checks when applied; private projection checks are not full acceptance. Scientific
+    proposal: reviews/structured/20261213T013529Z-pyrite-sediment-assay-and-citation-proposal/review.yaml.'
+  llm_assisted: true

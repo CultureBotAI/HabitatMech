@@ -1,18 +1,12 @@
 identifier: habitatmech:GOLD.5e356e8cab
 label: cave floor sediment
-definition: A sediment deposited on the floor of a subterranean cave from clastic
-  allochthonous wash-in, autochthonous bedrock weathering, or guano accumulation.
+definition: A sediment located on the floor of a cave.
 definition_source: HabitatMech
 habitat_category: TERRESTRIAL
 grounding_status: UNGROUNDED
 mapping_status: REVIEWED
-synonyms:
-- synonym_text: subterranean cave sediment
-  synonym_type: EXACT_SYNONYM
-  source: HabitatMech curation
 parent_habitats:
 - ENVO:00002007
-- habitatmech:GOLD.46abb9a153
 source_attestations:
 - source: GOLD
   source_id: gold.ecosystem:5971
@@ -20,29 +14,67 @@ source_attestations:
   source_path: Environmental > Terrestrial > Deep subsurface > Cave > Floor sediment
   assertion_count: 1
   assertion_unit: ORGANISM
+causal_graphs:
+- graph_id: floor_sediment_johnston2012_culture_ammonia
+  title: Sediment-derived inoculum enables ammonia accumulation in urine cultures
+  description: A controlled enrichment-culture example; no field response or specific
+    microbial mediator is established.
+  nodes:
+  - node_id: floor_sediment_johnston2012_habitat
+    label: Cave floor sediment
+    node_type: HABITAT
+    description: Source habitat of the Lechuguilla Cave example.
+    grounding: habitatmech:GOLD.5e356e8cab
+  - node_id: floor_sediment_johnston2012_sample
+    label: EC34B floor-sediment sample
+    node_type: HABITAT
+    description: One gram collected for primary enrichment; distinct from water and
+      gypsum samples.
+  - node_id: floor_sediment_johnston2012_inoculation
+    label: Sediment-derived inoculum versus sterile uninoculated control
+    node_type: EXPERIMENTAL_FACTOR
+    description: Secondary cultures in unamended urine, oxic conditions, 20 degrees
+      C, five days.
+  - node_id: floor_sediment_johnston2012_ammonia
+    label: Ammonia accumulated in the culture medium
+    node_type: CHEMICAL
+    description: Measured spectroscopically; a chemical endpoint, not an enzyme or
+      process.
+  edges:
+  - edge_id: floor_sediment_johnston2012_source
+    subject: floor_sediment_johnston2012_habitat
+    predicate: provides_studied_sediment
+    object: floor_sediment_johnston2012_sample
+    evidence:
+    - reference: DOI:10.4311/2011MB0227
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: 'Methods: Sample Collection for Cultivation and Metabolic Activity.'
+  - edge_id: floor_sediment_johnston2012_comparison
+    subject: floor_sediment_johnston2012_sample
+    predicate: provides_enrichment_inoculum_for
+    object: floor_sediment_johnston2012_inoculation
+    evidence:
+    - reference: DOI:10.4311/2011MB0227
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Methods and Figure 3: primary enrichment followed by laboratory subculture.'
+  - edge_id: floor_sediment_johnston2012_response
+    subject: floor_sediment_johnston2012_inoculation
+    predicate: enables_measured_accumulation_of
+    object: floor_sediment_johnston2012_ammonia
+    evidence:
+    - reference: DOI:10.4311/2011MB0227
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Results and Figure 5: detectable ammonia in EC34B oxic cultures; sterile
+        controls below detection. Three replicate assay samples, not independent field
+        sites.'
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: UNGROUNDED.'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
-  action: CONFIRM_UNGROUNDED
-  changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
-    GOLD ''Environmental > Terrestrial > Deep subsurface > Cave > Floor sediment''
-    denotes clastic and autochthonous sediment on a cave floor. Define under ENVO:00002007
-    (sediment) and exclude bare ''Floor sediment'' (PMID 26283365; DOI:10.3389/fmicb.2015.00802).
-    Path: Environmental > Terrestrial > Deep subsurface > Cave > Floor sediment (source
-    concept habitatmech:GOLD.5e356e8cab)'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
-  action: DEFINED
-  changes: 'Defined as ''cave floor sediment'' under ENVO:00002007 ''sediment''. ITEM
-    curation: GOLD ''Environmental > Terrestrial > Deep subsurface > Cave > Floor
-    sediment'' denotes clastic and autochthonous sediment on a cave floor. Define
-    under ENVO:00002007 (sediment) and exclude bare ''Floor sediment'' (PMID 26283365;
-    DOI:10.3389/fmicb.2015.00802). Path: Environmental > Terrestrial > Deep subsurface
-    > Cave > Floor sediment'
 - timestamp: '2026-10-17T00:00:00Z'
   curator: antigravity
   action: SOURCE_SYNONYM_EXCLUDED
@@ -53,3 +85,51 @@ curation_history:
     ambiguous, or names a host/disease/process rather than the defined habitat 'cave
     floor sediment'; suppress automatic exact-synonym retention while preserving verbatim
     source provenance.
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex:gpt-6
+  action: CONFIRM_UNGROUNDED
+  changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
+    Retain the minted cave-floor sediment material and ENVO:00002007 sediment genus
+    for the exact GOLD path. Johnston et al. 2012, DOI:10.4311/2011MB0227, Methods
+    explicitly samples floor sediment EC34B and supports a microbial habitat example.
+    Replace the unrelated previous bibliography; the verified mismatches remain documented
+    in the scientific review. The source does not require the former list of sediment
+    origins. Remove the floor-unspecific exact synonym and exclude only the GOLD Cave
+    context-parent contribution. Preserve the one ORGANISM assertion, raw source path,
+    source-label exclusion, native identity and category. The laboratory enrichment
+    result is not attributed to the historical GOLD organism. Path: Environmental
+    > Terrestrial > Deep subsurface > Cave > Floor sediment (source concept habitatmech:GOLD.5e356e8cab)'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex:gpt-6
+  action: DEFINED
+  changes: 'Defined as ''cave floor sediment'' under ENVO:00002007 ''sediment''. ITEM
+    curation: Retain the minted cave-floor sediment material and ENVO:00002007 sediment
+    genus for the exact GOLD path. Johnston et al. 2012, DOI:10.4311/2011MB0227, Methods
+    explicitly samples floor sediment EC34B and supports a microbial habitat example.
+    Replace the unrelated previous bibliography; the verified mismatches remain documented
+    in the scientific review. The source does not require the former list of sediment
+    origins. Remove the floor-unspecific exact synonym and exclude only the GOLD Cave
+    context-parent contribution. Preserve the one ORGANISM assertion, raw source path,
+    source-label exclusion, native identity and category. The laboratory enrichment
+    result is not attributed to the historical GOLD organism. Path: Environmental
+    > Terrestrial > Deep subsurface > Cave > Floor sediment'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex:gpt-6
+  action: SOURCE_PARENT_EXCLUDED
+  changes: 'Excluded GOLD source-path parent contribution habitatmech:GOLD.46abb9a153
+    for habitatmech:GOLD.5e356e8cab (Environmental > Terrestrial > Deep subsurface
+    > Cave > Floor sediment). The cave chamber supplies location context for floor
+    sediment; sediment is a material, not a subtype of the whole cave. Exclude only
+    this exact GOLD path contribution and preserve ENVO:00002007 sediment as the independently
+    curated genus. Evidence: inspected ENVO release 2026-10-23 cave and sediment definitions;
+    Johnston et al. 2012 DOI:10.4311/2011MB0227 floor-sediment sample.'
+- timestamp: '2026-12-13T14:23:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'floor_sediment_johnston2012_culture_ammonia: Use Johnston et al. 2012
+    DOI:10.4311/2011MB0227. Preserve the EC34B sediment-derived enrichment, oxic unamended
+    urine comparison, sterile control and five-day ammonia endpoint. Do not infer
+    enzyme, taxon or field-scale mediation. Work by Codex GPT-6 with native tools;
+    append actual checks and source-access state when applied. Scientific proposal:
+    reviews/structured/20261213T055305Z-cave-floor-sediment-culture-and-identity-proposal/review.yaml.'
+  llm_assisted: true

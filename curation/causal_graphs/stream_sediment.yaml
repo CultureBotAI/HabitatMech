@@ -1,0 +1,113 @@
+identifier: ENVO:00002127
+causal_graphs:
+- graph_id: stream_sediment_strauss2000_glucose_assay_responses
+  title: Glucose amendment alters nitrification estimates and oxygen consumption in stream-sediment
+    assays
+  description: Two experiments using Juday Creek sediment distinguish a nitrapyrin-based nitrification
+    estimate from oxygen consumption. The graph retains separate assay contexts and does not
+    establish competition for ammonium, a responsible organism, or a field flux.
+  nodes:
+  - node_id: stream_sediment_strauss2000_habitat
+    label: stream sediment
+    node_type: HABITAT
+    description: Sand-silt sediment from the margin of a woodland reach of Juday Creek, Indiana,
+      sieved at 0.64 cm and used with unfiltered stream water within 24 hours. Laboratory replicates
+      do not represent independent streams. Sand removal for elemental analysis is not assigned
+      to the incubation preparation.
+    grounding: ENVO:00002127
+  - node_id: stream_sediment_strauss2000_nitrification_treatment
+    label: Glucose amendment in the nitrification assay
+    node_type: EXPERIMENTAL_FACTOR
+    description: 'Experiment 1: initial D-glucose addition of 30 mg carbon/L versus no nutrient
+      addition. Each treatment has four replicate flask pairs, each pair comprising nitrapyrin
+      plus DMSO and DMSO alone. Flasks contain 34 mL sediment and 76 mL stream water, incubated
+      for 72 hours in darkness at 27 C with shaking at 175 rpm.'
+  - node_id: stream_sediment_strauss2000_nitrification_rate
+    label: Assay-estimated potential nitrification rate
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Calculated from differences in ammonium changes between paired inhibitor and
+      solvent-control flasks. The method assumes nitrapyrin leaves ammonification and heterotrophic
+      ammonium uptake unaffected; it is not a direct count of nitrifying organisms.
+  - node_id: stream_sediment_strauss2000_respiration_treatment
+    label: Initial glucose amendment in the oxygen-consumption assay
+    node_type: EXPERIMENTAL_FACTOR
+    description: 'Experiment 2: initial D-glucose addition of 30 mg carbon/L versus no nutrient
+      addition, five replicate flasks per treatment. Ten mL sediment and 100 mL stream water
+      were shaken for 24 hours at 27 C in darkness. Flasks were then filled with stream water,
+      sealed without bubbles, and incubated unshaken for five hours near 25 C.'
+  - node_id: stream_sediment_strauss2000_oxygen
+    label: Dissolved oxygen in the respiration-assay water
+    node_type: CHEMICAL
+    description: Measured oxygen loss during the final sealed incubation. This graph does not
+      encode the paper's conversion to carbon using an assumed respiratory quotient, or allocate
+      consumption to an isolated microbial group.
+  edges:
+  - edge_id: stream_sediment_strauss2000_nitrification_material
+    subject: stream_sediment_strauss2000_habitat
+    predicate: provides_material_for_experimental_system
+    object: stream_sediment_strauss2000_nitrification_treatment
+    evidence:
+    - reference: DOI:10.4319/lo.2000.45.8.1854
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Experimental design, page 1855, and Procedures, page 1856, checked in the original
+        publisher PDF. The paired flasks are the assay structure, not eight independent biological
+        replicates per treatment.
+  - edge_id: stream_sediment_strauss2000_nitrification_response
+    subject: stream_sediment_strauss2000_nitrification_treatment
+    predicate: decreases
+    object: stream_sediment_strauss2000_nitrification_rate
+    evidence:
+    - reference: DOI:10.4319/lo.2000.45.8.1854
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Effect of C:N ratio, page 1856, and original Figure 2A, page 1857: the glucose-only
+        treatment lowers the assay estimate to near zero compared with unamended controls. The
+        plotted treatments carry distinct Tukey groups c and a, respectively (caption P < 0.05).
+        Retain the qualitative response without reconstructing plotted values or assigning the
+        overall reported P < 0.0001 to this particular contrast. The proposed ammonium-competition
+        explanation remains a hypothesis.'
+  - edge_id: stream_sediment_strauss2000_respiration_material
+    subject: stream_sediment_strauss2000_habitat
+    predicate: provides_material_for_experimental_system
+    object: stream_sediment_strauss2000_respiration_treatment
+    evidence:
+    - reference: DOI:10.4319/lo.2000.45.8.1854
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Experimental design, page 1855, and Procedures, page 1856. This separate experiment
+        has five replicate flasks per treatment. Filling the vessels with stream water after
+        preincubation means the initial glucose concentration is not asserted as a measured
+        concentration throughout the final oxygen assay.
+  - edge_id: stream_sediment_strauss2000_oxygen_response
+    subject: stream_sediment_strauss2000_respiration_treatment
+    predicate: increases_consumption_rate_of
+    object: stream_sediment_strauss2000_oxygen
+    evidence:
+    - reference: DOI:10.4319/lo.2000.45.8.1854
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Effect of C:N ratio and original Figure 2B, page 1857: glucose alone has higher
+        community respiration than the control, with distinct Tukey groups b and a (caption
+        P < 0.05). Community respiration was derived from oxygen loss. No exact fold change,
+        carbon mass flux, exclusive heterotroph response or ammonium-addition effect is assigned.
+        The initial dose is 30 mg glucose-carbon/L in Experimental design and the abstract;
+        the shortened caption says 30 mg/L glucose.'
+curation_history:
+- timestamp: '2026-12-13T14:23:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'stream_sediment_strauss2000_glucose_assay_responses: Use Strauss and Lamberti 2000,
+    DOI:10.4319/lo.2000.45.8.1854, original Methods pages 1855-1856 and Figure 2A/B with caption
+    and Results page 1857. Preserve Juday Creek sand-silt sediment, the initial 30 mg glucose-carbon/L
+    dose, four replicate flask pairs for the 72-hour nitrapyrin assay and five flasks for the
+    separate oxygen assay. Encode decreased assay-estimated nitrification and increased oxygen
+    consumption versus unamended controls; retain the distinct Tukey groups at the caption P
+    < 0.05 threshold without digitizing effects or assigning an omnibus P value. Retain the
+    oxygen assay preincubation, refill and five-hour sealed measurement; do not infer a fixed
+    glucose concentration throughout that assay. Preserve inhibitor assumptions and the dose-unit
+    discrepancy in the shortened caption. Do not assert ammonium competition as a mediator,
+    an isolated organism, field flux or carbon conversion based on respiratory quotient. Work
+    by Codex GPT-6 using native causal-overlay and history tooling; actual execution checks
+    must be recorded when applied. Scientific proposal: reviews/structured/20261212T234606Z-stream-sediment-glucose-assays-proposal/review.yaml.'
+  llm_assisted: true

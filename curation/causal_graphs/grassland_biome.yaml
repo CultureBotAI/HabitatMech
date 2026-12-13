@@ -1,0 +1,78 @@
+identifier: ENVO:01000177
+causal_graphs:
+- graph_id: grassland_biome_pendall2003_older_soil_carbon_respiration
+  title: Elevated carbon dioxide increases estimated older-soil-carbon respiration in CPER grassland
+    plots
+  description: A field open-top-chamber experiment at the Central Plains Experimental Range
+    (CPER), Colorado, supplies a site-specific soil response within the grassland biome setting.
+    The endpoint is the 1999 isotope-partitioned respiratory loss of older soil organic carbon,
+    with three chambers per carbon-dioxide level.
+  nodes:
+  - node_id: grassland_biome_pendall2003_habitat
+    label: grassland biome
+    node_type: HABITAT
+    description: The biome is the regional setting for CPER grassland plots. Separate NEON samples
+      are classified in its narrower temperate grassland biome subclass. They are not the CO2
+      experiment samples, and no climax-succession status is asserted for each manipulated patch.
+    grounding: ENVO:01000177
+  - node_id: grassland_biome_pendall2003_co2
+    label: Elevated atmospheric carbon dioxide in field chambers
+    node_type: EXPERIMENTAL_FACTOR
+    description: Growing-season exposure to 720 +/- 20 ppmv CO2 versus 360 +/- 20 ppmv in ambient
+      chambers, beginning in 1997. There are three 4.5 m diameter chambers per level and three
+      unchambered comparison plots.
+  - node_id: grassland_biome_pendall2003_old_carbon_flux
+    label: Estimated 1999 respiration loss of older soil organic carbon
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Cumulative carbon loss over days 146-321 of 1999, estimated from field soil
+      CO2 gradients, diffusivity and stable-carbon-isotope partitioning. The older/intermediate-pool
+      carbon endpoint excludes the new-carbon rhizosphere component and is not total heterotrophic
+      respiration or net soil-carbon stock change.
+  edges:
+  - edge_id: grassland_biome_pendall2003_context
+    subject: grassland_biome_pendall2003_habitat
+    predicate: undergoes_experimental_treatment
+    object: grassland_biome_pendall2003_co2
+    evidence:
+    - reference: DOI:10.1029/2001GB001821
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods 2.1 identifies the experimental CPER shortgrass steppe and the three elevated
+        and three ambient field chambers. The edge denotes treatment of these plots within the
+        biome setting, not treatment of the whole biome.
+    - reference: DOI:10.1371/journal.pone.0228899
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Table 1 and its footnote classify separate 2014 CPER NEON samples as ENVO:01000193.
+        The committed ontology places that temperate biome within grassland biome ENVO:01000177.
+        Applying this regional context to the earlier CPER experiment is an explicit ecological
+        and ontology inference; the plots and reported coordinates remain distinct.
+  - edge_id: grassland_biome_pendall2003_response
+    subject: grassland_biome_pendall2003_co2
+    predicate: increases
+    object: grassland_biome_pendall2003_old_carbon_flux
+    evidence:
+    - reference: DOI:10.1029/2001GB001821
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Table 4 reports 0.154 versus 0.060 kg C m-2 season-1 in elevated versus ambient
+        chambers for 1999; paragraph 30 reports P < 0.001. The unchambered value 0.122 does
+        not differ significantly from elevated. Isotope endmembers and possible chamber depletion
+        of ambient mineralizable carbon limit interpretation. This total treatment contrast
+        does not isolate moisture or substrate priming, and does not establish net soil-carbon
+        loss or a biome-wide effect.
+curation_history:
+- timestamp: '2026-12-13T14:23:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'grassland_biome_pendall2003_older_soil_carbon_respiration: Use Pendall et al. 2003
+    DOI:10.1029/2001GB001821 and Brumfield et al. 2020 DOI:10.1371/journal.pone.0228899. Preserve
+    the regional ecological inference between the separate CPER studies and the committed temperate-to-grassland
+    biome subclass relation. Three elevated and three ambient CO2 chambers support the 1999
+    isotope-estimated older-carbon respiratory-loss contrast in original Table 4, visually checked.
+    Preserve isotope-endmember, comparator and possible chamber-effect limits. No isolated moisture,
+    priming, taxon or gene mediator, total heterotrophic flux or net soil-carbon loss is claimed.
+    Retain native status, parents, synonyms, source units and taxa. Original sources are validated
+    locally; no successful sharing is claimed. Work by Codex GPT-6 using native causal, seeding
+    and history tools; append actual execution checks when applied. Scientific proposal: reviews/structured/20261213T025518Z-grassland-biome-cper-carbon-response-proposal/review.yaml.'
+  llm_assisted: true

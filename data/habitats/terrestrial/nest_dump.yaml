@@ -1,8 +1,7 @@
 identifier: habitatmech:GOLD.08b797ed27
 label: insect nest refuse dump
-definition: An animal habitation component consisting of a refuse chamber or external
-  waste pile accumulated by social insects, such as leaf-cutter ants, composed of
-  spent fungal substrate, dead workers, and nest debris.
+definition: An animal-associated environment formed by refuse accumulated by insects
+  in a chamber or external pile associated with their nest.
 definition_source: HabitatMech
 habitat_category: TERRESTRIAL
 grounding_status: UNGROUNDED
@@ -11,35 +10,131 @@ synonyms:
 - synonym_text: Nest dump
   synonym_type: EXACT_SYNONYM
   source: HabitatMech curation
-- synonym_text: ant refuse dump
-  synonym_type: EXACT_SYNONYM
-  source: HabitatMech curation
 parent_habitats:
-- ENVO:00005803
-- habitatmech:GOLD.076eb28273
+- ENVO:01001002
 source_attestations:
 - source: GOLD
   source_id: gold.ecosystem:7276
   source_label: Nest dump
   source_path: Environmental > Terrestrial > Nest > Insects nest > Nest dump
+causal_graphs:
+- graph_id: nest_dump_fernandez2014_moisture_co2
+  title: Higher water addition increases CO2 production in sampled ant refuse material
+  description: A laboratory response of stored refuse from Acromyrmex lobicornis colonies
+    in north-western Patagonia. The local sampled substrate and water treatment are
+    distinguished from the broader insect nest refuse-dump habitat.
+  nodes:
+  - node_id: nest_dump_fernandez2014_habitat
+    label: insect nest refuse dump
+    node_type: HABITAT
+    description: The broad source-qualified habitat includes accumulated insect refuse;
+      the experiment uses external leaf-cutting ant refuse piles.
+    grounding: habitatmech:GOLD.08b797ed27
+  - node_id: nest_dump_fernandez2014_refuse
+    label: Sampled Acromyrmex lobicornis external refuse material
+    node_type: HABITAT
+    description: Refuse was collected from 19 colonies, stored dry for about six months
+      and pre-incubated for ten days at 15 C before the assay.
+  - node_id: nest_dump_fernandez2014_water
+    label: Single 30-mL versus 10-mL water addition
+    node_type: EXPERIMENTAL_FACTOR
+    description: Randomly assigned water treatments applied to paired 200-cubic-centimetre
+      refuse subsamples, approximately 50 g each, followed by sealed-flask incubation
+      at 25 C.
+  - node_id: nest_dump_fernandez2014_co2
+    label: CO2 produced after 72 hours
+    node_type: CHEMICAL
+    description: CO2 trapped in NaOH and quantified by titration with blanks, expressed
+      per 100 g dry substrate. This is the measured chemical endpoint, without a taxon-specific
+      mechanism.
+  edges:
+  - edge_id: nest_dump_fernandez2014_source
+    subject: nest_dump_fernandez2014_habitat
+    predicate: provides_studied_refuse
+    object: nest_dump_fernandez2014_refuse
+    evidence:
+    - reference: DOI:10.1111/aec.12059
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: 'Methods, article pages 199-200: external refuse piles of 19 mature colonies
+        were sampled in semi-arid north-western Patagonia. This local example is not
+        identified with the historical GOLD BioSamples.'
+  - edge_id: nest_dump_fernandez2014_comparison
+    subject: nest_dump_fernandez2014_refuse
+    predicate: has_studied_water_addition_comparison
+    object: nest_dump_fernandez2014_water
+    evidence:
+    - reference: DOI:10.1111/aec.12059
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Methods, article page 200: paired portions of each stored refuse sample
+        received randomly assigned water additions once at experiment start. The 48-
+        and 72-hour measurements are repeated times, not independent sites.'
+  - edge_id: nest_dump_fernandez2014_response
+    subject: nest_dump_fernandez2014_water
+    predicate: increases
+    object: nest_dump_fernandez2014_co2
+    evidence:
+    - reference: DOI:10.1111/aec.12059
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Results and original Figure 1, article page 200: at 72 hours the 30-mL
+        refuse treatment has greater CO2 production than the 10-mL treatment, with
+        different Tukey letters (P < 0.05). The 48-hour contrast is not significant.
+        No exact effect size, hourly field flux, nutrient release or plant-growth
+        mechanism is asserted.'
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: UNGROUNDED.'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex:gpt-6
   action: CONFIRM_UNGROUNDED
   changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
-    GOLD ''Environmental > Terrestrial > Nest > Insects nest > Nest dump'' denotes
-    the refuse dump chamber or pile of an insect nest. Define under ENVO:00005803
-    (animal habitation) (PMID 20581837; DOI:10.1038/ismej.2010.91). Path: Environmental
-    > Terrestrial > Nest > Insects nest > Nest dump (source concept habitatmech:GOLD.08b797ed27)'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
+    Retain the exact minted insect nest refuse-dump concept from the GOLD path. Soper
+    et al. 2019, DOI:10.1098/rspb.2018.2504, Introduction, Methods and Figure 1 distinguish
+    refuse accumulations from the whole active nest. Define the dump as an animal-associated
+    environment; an external waste pile or internal component is not a subtype of
+    a complete insect dwelling. Replace the unrelated former PMID/DOI pair, remove
+    the ant-only exact synonym, and exclude only the reviewed GOLD insect-nest context-parent
+    contribution. Preserve source identity, category and raw attestations. The separate
+    281-biosample context count is not an organism assertion count or proof that this
+    paper describes those samples. Path: Environmental > Terrestrial > Nest > Insects
+    nest > Nest dump (source concept habitatmech:GOLD.08b797ed27)'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex:gpt-6
   action: DEFINED
-  changes: 'Defined as ''insect nest refuse dump'' under ENVO:00005803 ''animal habitation''.
-    ITEM curation: GOLD ''Environmental > Terrestrial > Nest > Insects nest > Nest
-    dump'' denotes the refuse dump chamber or pile of an insect nest. Define under
-    ENVO:00005803 (animal habitation) (PMID 20581837; DOI:10.1038/ismej.2010.91).
+  changes: 'Defined as ''insect nest refuse dump'' under ENVO:01001002 ''animal-associated
+    environment''. ITEM curation: Retain the exact minted insect nest refuse-dump
+    concept from the GOLD path. Soper et al. 2019, DOI:10.1098/rspb.2018.2504, Introduction,
+    Methods and Figure 1 distinguish refuse accumulations from the whole active nest.
+    Define the dump as an animal-associated environment; an external waste pile or
+    internal component is not a subtype of a complete insect dwelling. Replace the
+    unrelated former PMID/DOI pair, remove the ant-only exact synonym, and exclude
+    only the reviewed GOLD insect-nest context-parent contribution. Preserve source
+    identity, category and raw attestations. The separate 281-biosample context count
+    is not an organism assertion count or proof that this paper describes those samples.
     Path: Environmental > Terrestrial > Nest > Insects nest > Nest dump'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex:gpt-6
+  action: SOURCE_PARENT_EXCLUDED
+  changes: 'Excluded GOLD source-path parent contribution habitatmech:GOLD.076eb28273
+    for habitatmech:GOLD.08b797ed27 (Environmental > Terrestrial > Nest > Insects
+    nest > Nest dump). Refuse accumulated in a chamber or external pile is associated
+    with the insect nest, not a subtype of the whole dwelling. Exclude only this exact
+    GOLD context-parent contribution; preserve the separately curated animal-associated-environment
+    genus. Evidence: Soper et al. 2019 DOI:10.1098/rspb.2018.2504 Introduction and
+    Figure 1; inspected ENVO animal-habitation and animal-associated-environment definitions.'
+- timestamp: '2026-12-13T14:23:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'nest_dump_fernandez2014_moisture_co2: Use Fernandez et al. 2014 DOI:10.1111/aec.12059,
+    Methods, Results and original Figure 1. Preserve the 19-colony sampling, six-month
+    dry storage, ten-day pre-incubation, paired random 30-mL/10-mL water additions,
+    25 C incubation and 72-hour CO2 production endpoint. Do not infer an exact fold
+    change, field flux, exclusive microbial mechanism, taxon, nutrient release or
+    plant growth. Both selected originals remain local and unshared. Work by Codex
+    GPT-6 with native tools; append actual checks and source-access state when applied.
+    Scientific proposal: reviews/structured/20261213T063743Z-nest-dump-moisture-co2-and-identity-proposal/review.yaml.'
+  llm_assisted: true

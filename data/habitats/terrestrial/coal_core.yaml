@@ -15,32 +15,154 @@ synonyms:
   source: HabitatMech curation
 parent_habitats:
 - ENVO:02000091
-- habitatmech:GOLD.42259a4d7e
 source_attestations:
 - source: GOLD
   source_id: gold.ecosystem:7734
   source_label: Coal core
   source_path: Environmental > Terrestrial > Deep subsurface > Coalbed methane well
     > Coal core
+causal_graphs:
+- graph_id: coal_core_jones2010_core_derived_nutrient_and_inhibitor_responses
+  title: Nutrients and a methanogen inhibitor alter methane accumulation in core-derived
+    coal microcosms
+  description: A subsurface drill core supplies coal that was broken into pieces before
+    incubation. These measured responses do not establish intact-core flow behavior
+    or field methane production.
+  nodes:
+  - node_id: coal_core_jones2010_habitat
+    label: subsurface coal core
+    node_type: HABITAT
+    description: Coal recovered from 330 m depth in a USGS gas exploration test well,
+      Zavala County, Texas. The sampled core supplies the assay material; it is not
+      equated with a GOLD BioSample.
+    grounding: habitatmech:GOLD.e3e32db016
+  - node_id: coal_core_jones2010_nutrients
+    label: Nutrient medium versus nutrient-free salt solution
+    node_type: EXPERIMENTAL_FACTOR
+    description: Treatment 2 versus 6 in anaerobic broken-coal microcosms at 22 C.
+      The supplemented medium includes nitrogen, phosphorus, potassium, trace minerals
+      and vitamins; individual nutrient effects are not isolated.
+  - node_id: coal_core_jones2010_bes
+    label: Bromoethane sulfonate in nutrient-containing microcosms
+    node_type: EXPERIMENTAL_FACTOR
+    description: Treatment 4 adds 10 mM BES to coal and nutrient medium; treatment
+      2 is the comparison without BES. No added microbial consortium is included.
+  - node_id: coal_core_jones2010_methane
+    label: Methane accumulation in coal microcosms
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Methane measured by headspace gas chromatography during incubation.
+      This is not an intact-core or in-situ production rate.
+  edges:
+  - edge_id: coal_core_jones2010_nutrient_material
+    subject: coal_core_jones2010_habitat
+    predicate: provides_material_for_experimental_system
+    object: coal_core_jones2010_nutrients
+    evidence:
+    - reference: DOI:10.1128/AEM.00728-10
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Methods Source of coal material and Microcosm setup, Table 1: core-derived
+        coal was broken into pieces; approximately 7 g was incubated with 60 mL solution.
+        Core provenance is retained separately from the altered assay geometry.'
+  - edge_id: coal_core_jones2010_nutrient_response
+    subject: coal_core_jones2010_nutrients
+    predicate: increases
+    object: coal_core_jones2010_methane
+    evidence:
+    - reference: DOI:10.1128/AEM.00728-10
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Results Biostimulation and Figure 1 caption: methane is generated with
+        nutrients and not observed in the nutrient-free control. The two nutrient
+        bottles TX19/TX20 diverge late in incubation; no common yield, inferential
+        P value or uniform control replicate count is inferred.'
+  - edge_id: coal_core_jones2010_bes_material
+    subject: coal_core_jones2010_habitat
+    predicate: provides_material_for_experimental_system
+    object: coal_core_jones2010_bes
+    evidence:
+    - reference: DOI:10.1128/AEM.00728-10
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods Microcosm setup and Table 1 identify treatment 4 as the BES-treated
+        core-derived coal microcosm with nutrients.
+  - edge_id: coal_core_jones2010_bes_response
+    subject: coal_core_jones2010_bes
+    predicate: decreases
+    object: coal_core_jones2010_methane
+    evidence:
+    - reference: DOI:10.1128/AEM.00728-10
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Results Biostimulation and Figure 1 caption report no observed methane
+        with BES, compared with methane-generating nutrient microcosms. This encodes
+        inhibitor sensitivity without assigning an exclusive organism, gene or carbon-conversion
+        pathway.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: UNGROUNDED.'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
   action: CONFIRM_UNGROUNDED
   changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
-    GOLD ''Environmental > Terrestrial > Deep subsurface > Coalbed methane well >
-    Coal core'' denotes a drill core of subsurface coal. Define under ENVO:02000091
-    (coal) (PMID 20581832; DOI:10.1016/j.coal.2010.05.006). Path: Environmental >
-    Terrestrial > Deep subsurface > Coalbed methane well > Coal core (source concept
-    habitatmech:GOLD.e3e32db016)'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
+    the exact GOLD path denotes a subsurface coal drill-core material. Retain its
+    minted identity and ENVO:02000091 coal as a strictly broader material parent.
+    Jones et al. (2010), PMID:20817801, DOI:10.1128/AEM.00728-10, Methods Source of
+    coal material, documents coal collected as a core reached the surface from 330
+    m depth in a gas exploration test well. Its subsequent assays used broken pieces
+    and support only explicitly core-derived microcosm responses, not intact-core
+    flow behavior or in-situ productivity. Withdraw unrelated PMID 20581832 (Nanomaterials
+    in preventive dentistry, DOI:10.1038/nnano.2010.83) and the unestablished definition
+    support from DOI:10.1016/j.coal.2010.05.006, whose verified title concerns correlation
+    coefficients and cluster analysis in coal geochemistry. The latter article exists;
+    its complete text was not read. The GOLD coalbed-methane-well path is collection
+    context, not a superclass of coal material, and is excluded separately with an
+    exact source-path guard. Path: Environmental > Terrestrial > Deep subsurface >
+    Coalbed methane well > Coal core (source concept habitatmech:GOLD.e3e32db016)'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
   action: DEFINED
   changes: 'Defined as ''subsurface coal core'' under ENVO:02000091 ''coal''. ITEM
-    curation: GOLD ''Environmental > Terrestrial > Deep subsurface > Coalbed methane
-    well > Coal core'' denotes a drill core of subsurface coal. Define under ENVO:02000091
-    (coal) (PMID 20581832; DOI:10.1016/j.coal.2010.05.006). Path: Environmental >
-    Terrestrial > Deep subsurface > Coalbed methane well > Coal core'
+    curation: the exact GOLD path denotes a subsurface coal drill-core material. Retain
+    its minted identity and ENVO:02000091 coal as a strictly broader material parent.
+    Jones et al. (2010), PMID:20817801, DOI:10.1128/AEM.00728-10, Methods Source of
+    coal material, documents coal collected as a core reached the surface from 330
+    m depth in a gas exploration test well. Its subsequent assays used broken pieces
+    and support only explicitly core-derived microcosm responses, not intact-core
+    flow behavior or in-situ productivity. Withdraw unrelated PMID 20581832 (Nanomaterials
+    in preventive dentistry, DOI:10.1038/nnano.2010.83) and the unestablished definition
+    support from DOI:10.1016/j.coal.2010.05.006, whose verified title concerns correlation
+    coefficients and cluster analysis in coal geochemistry. The latter article exists;
+    its complete text was not read. The GOLD coalbed-methane-well path is collection
+    context, not a superclass of coal material, and is excluded separately with an
+    exact source-path guard. Path: Environmental > Terrestrial > Deep subsurface >
+    Coalbed methane well > Coal core'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
+  action: SOURCE_PARENT_EXCLUDED
+  changes: Excluded GOLD source-path parent contribution habitatmech:GOLD.42259a4d7e
+    for habitatmech:GOLD.e3e32db016 (Environmental > Terrestrial > Deep subsurface
+    > Coalbed methane well > Coal core). A coal drill core is recovered geological
+    material, not a subtype of the constructed coalbed methane well from which it
+    was obtained. Exclude only this exact GOLD context contribution; preserve the
+    independently curated ENVO:02000091 coal genus, source attestation and all unrelated
+    parents. Jones et al. 2010 DOI:10.1128/AEM.00728-10 Methods documents recovery
+    of coal core from a gas exploration test well.
+- timestamp: '2026-12-13T14:23:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'coal_core_jones2010_core_derived_nutrient_and_inhibitor_responses: Use
+    Jones et al.2010 PMID:20817801 DOI:10.1128/AEM.00728-10, complete primary main
+    text read via PMC. Repair this owner’s two rationale rows, removing unrelated
+    PMID20581832 and unestablished definition support from DOI:10.1016/j.coal.2010.05.006.
+    Exclude the exact GOLD well-context parent while retaining the independently curated
+    coal genus, definition and derived REVIEWED status. The source core supplies broken
+    pieces for nutrient and BES microcosms; do not infer intact-core flow or field
+    performance, common methane yield, individual nutrient limitation, or a taxon/gene
+    mediator. Preserve variable nutrient duplicates and uncertain control replication.
+    Native graph has four nodes and four edges. Work by Codex GPT-6 using native curation,
+    seeding and history tools. Record actual execution checks when applied; private
+    checks do not establish full acceptance. Scientific proposal: reviews/structured/20261213T020251Z-coal-core-citations-parent-and-assay-proposal/review.yaml.'
+  llm_assisted: true

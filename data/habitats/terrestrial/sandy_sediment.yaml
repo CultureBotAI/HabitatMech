@@ -147,8 +147,112 @@ characteristic_taxa:
   score: 1.66886
   rank: 25
   candidate_pool: 300
+causal_graphs:
+- graph_id: sandy_sediment_ahmerkamp2020_flow_oxygen_consumption
+  title: Porewater flow and oxygen consumption in reactors containing sandy sediment
+  description: A laboratory flow intervention using homogenized subtidal North Sea
+    sandy sediment. Randomly ordered flow settings increased measured bulk oxygen
+    consumption in the retained reactor measurements. The graph preserves material
+    provenance and the measured response without assigning the response to a taxon,
+    gene, isolated biological process, specific limiting solute or universal field
+    flux.
+  nodes:
+  - node_id: sandy_sediment_ahmerkamp2020_habitat
+    label: sandy sediment
+    node_type: HABITAT
+    grounding: ENVO:01000118
+    description: Methods Study site and Experimental setup, original PDF page 2; Table
+      1 and Results Sediment properties, page 5. Upper 2 cm of subtidal German Bight
+      sediment were collected in autumn 2014 using approximately 30 Van Veen grabs,
+      then gently homogenized. Four sieved fractions and the original mixed sediment
+      were placed in separate flow-through reactors. The source identifies the material
+      as marine silicate sand; reported median grain sizes range from 277 to 882 micrometers.
+      Medians are not substituted for the ontology definition's average diameter,
+      and collected grabs are not treated as independent reactor replicates.
+  - node_id: sandy_sediment_ahmerkamp2020_flow
+    label: Higher imposed porewater velocity in sandy-sediment reactors
+    node_type: EXPERIMENTAL_FACTOR
+    description: Methods Experimental setup, page 2, and Oxygen respiration, denitrification
+      and combined nitrate-nitrite production, page 4. Five vertical reactors, one
+      for each of four fractions and one for the mixed sediment, were supplied with
+      air-saturated seawater in the dark at 19 C. The study imposed eleven flow settings
+      over 21 days, corresponding to porewater velocities of approximately 1-30 cm
+      per hour. Flow settings were applied in random order, with some randomly selected
+      settings repeated; rates were assessed after stable inlet-outlet oxygen differences
+      developed, typically after 1.5 mean retention times. These are within-reactor
+      interventions, not five independent replicates of each sediment treatment.
+  - node_id: sandy_sediment_ahmerkamp2020_oxygen
+    label: Oxygen in reactor porewater
+    node_type: CHEMICAL
+    description: Dissolved oxygen measured at reactor inlet and outlet with optode
+      flow-through cells. Consumption rates were calculated using inlet-outlet concentration
+      differences and estimated retention time. The endpoint is bulk oxygen consumption,
+      without a sterile-control allocation between biological and chemical sinks.
+  edges:
+  - edge_id: sandy_sediment_ahmerkamp2020_material
+    subject: sandy_sediment_ahmerkamp2020_habitat
+    predicate: provides_material_for_experimental_system
+    object: sandy_sediment_ahmerkamp2020_flow
+    evidence:
+    - reference: DOI:10.1038/s41598-020-60557-7
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods Study site and Experimental setup, original PDF page 2; Table
+        1 and Results Sediment properties, page 5. Upper 2 cm of subtidal German Bight
+        sediment were collected in autumn 2014 using approximately 30 Van Veen grabs,
+        then gently homogenized. Four sieved fractions and the original mixed sediment
+        were placed in separate flow-through reactors. The source identifies the material
+        as marine silicate sand; reported median grain sizes range from 277 to 882
+        micrometers. Medians are not substituted for the ontology definition's average
+        diameter, and collected grabs are not treated as independent reactor replicates.
+        This edge records source material for an experimentally repacked system, not
+        an intact sediment-core or in-situ flow manipulation.
+  - edge_id: sandy_sediment_ahmerkamp2020_consumption
+    subject: sandy_sediment_ahmerkamp2020_flow
+    predicate: increases_consumption_rate_of
+    object: sandy_sediment_ahmerkamp2020_oxygen
+    evidence:
+    - reference: DOI:10.1038/s41598-020-60557-7
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods Experimental setup, page 2, and Oxygen respiration, denitrification
+        and combined nitrate-nitrite production, page 4. Five vertical reactors, one
+        for each of four fractions and one for the mixed sediment, were supplied with
+        air-saturated seawater in the dark at 19 C. The study imposed eleven flow
+        settings over 21 days, corresponding to porewater velocities of approximately
+        1-30 cm per hour. Flow settings were applied in random order, with some randomly
+        selected settings repeated; rates were assessed after stable inlet-outlet
+        oxygen differences developed, typically after 1.5 mean retention times. These
+        are within-reactor interventions, not five independent replicates of each
+        sediment treatment. Original Figure 4a and caption, page 8, visually inspected;
+        Results Oxygen respiration, page 8; Methods Flow characteristics, pages 2-3.
+        Higher imposed flow increased measured bulk oxygen consumption within each
+        tested sediment fraction among the retained measurements. Open symbols identify
+        observations affected by complete oxygen depletion or dispersion and are excluded
+        from the fitted response. The graph follows that caption and the Methods exclusion
+        criterion; the Discussion's conflicting above-unity Damkohler wording is not
+        used. No digitized slope, formal between-treatment significance, cell-specific
+        respiration estimate or independent field-site replication is asserted. The
+        source cannot distinguish bulk organic-carbon supply limitation from microscale
+        diffusion limitation, so neither is encoded as an established mediator.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-13T14:23:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'sandy_sediment_ahmerkamp2020_flow_oxygen_consumption: Use Ahmerkamp et
+    al. 2020, DOI:10.1038/s41598-020-60557-7, Methods pages 2-4, Table 1 page 5 and
+    Figure 4a with Results page 8. Preserve German Bight upper-sediment provenance,
+    four sieved fractions plus mixed sediment, one reactor per fraction, air-saturated
+    seawater at 19 C in the dark, and eleven randomly ordered flow settings over 21
+    days. Encode increased bulk oxygen consumption with higher imposed flow among
+    retained observations. Follow Methods and Figure 4 depletion/dispersion exclusions
+    while retaining the conflicting Discussion wording as a source limitation. Do
+    not infer a causal grain-shape effect, microbial taxon, limiting solute, isolated
+    biological sink, formal treatment significance or field flux. Work by Codex GPT-6
+    using the native causal-overlay and history tooling; actual checks must be recorded
+    when applied. Scientific proposal: reviews/structured/20261212T232922Z-sandy-sediment-flow-response-proposal/review.yaml.'
+  llm_assisted: true

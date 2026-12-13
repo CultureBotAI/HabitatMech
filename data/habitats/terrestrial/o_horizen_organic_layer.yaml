@@ -13,6 +13,90 @@ source_attestations:
   source_id: gold.ecosystem:8077
   source_label: O horizen/Organic layer
   source_path: Environmental > Terrestrial > Soil > Pasture > O horizen/Organic layer
+causal_graphs:
+- graph_id: pasture_o_martinsen2012_grazing_inorganic_nitrogen
+  title: Sheep stocking treatment changes extractable nitrogen in pasture organic
+    horizons
+  description: A seven-year randomized field experiment at Hol, Norway supports two
+    measured responses in pasture O-horizon soil. Grazing is the combined intervention;
+    neither a microbial taxon nor a specific mediator is isolated. The laboratory
+    endpoint retains the proportional change tested by the published log-scale model.
+  nodes:
+  - node_id: pasture_o_martinsen2012_soil
+    label: pasture soil O horizon
+    node_type: HABITAT
+    description: Organic horizons from grazed low-alpine grasslands at Hol. Location
+      C samples were collected in August 2008 after cutting vegetation and removing
+      Oi, using a 5.2-cm-diameter auger to at most 5 cm. Four or more cores were pooled
+      within each plot.
+    grounding: habitatmech:GOLD.b220a9866e
+  - node_id: pasture_o_martinsen2012_treatment
+    label: Seven years of high sheep density versus sheep exclusion
+    node_type: EXPERIMENTAL_FACTOR
+    description: 'Selected comparison: 80 domestic sheep per square kilometre versus
+      no sheep, approximately ten summer weeks annually from 2002 through the 2008
+      sampling. Three randomized blocks each contain one enclosure per density treatment;
+      enclosures, rather than plots or assay tubes, are the independent treatment
+      units. The study also included 25 sheep per square kilometre.'
+  - node_id: pasture_o_martinsen2012_initial_n
+    label: Extractable inorganic nitrogen before laboratory incubation
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Inorganic nitrogen per soil dry mass from a field-moist subsample
+      frozen at incubation day zero, after cold storage of the August sample until
+      October. Extraction used 25 mL 2 M KCl; ammonium and the nitrate-plus-nitrite
+      fraction were measured photometrically. This is an operational soil assay, not
+      an in situ pore-water concentration.
+  - node_id: pasture_o_martinsen2012_incubation_change
+    label: Proportional change in extractable inorganic nitrogen over 63 incubation
+      days
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Change from day zero to day 63 in matched subsamples of each plot
+      composite, assessed on the log concentration scale. Incubation was dark at 15
+      C with measures to limit water loss, followed by freezing, thawing and KCl extraction.
+      Most tubes held 5 g dry-equivalent field-moist soil; seven plots supplied 2.5-3.6
+      g. The endpoint is not a gross mineralization rate, field flux or microbial
+      growth measurement.
+  edges:
+  - edge_id: pasture_o_martinsen2012_comparison
+    subject: pasture_o_martinsen2012_soil
+    predicate: has_experimental_comparison
+    object: pasture_o_martinsen2012_treatment
+    evidence:
+    - reference: DOI:10.1657/1938-4246-44.1.67
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods, Site description and plot locations, page 68, and Soil sampling
+        and potential nitrogen mineralization, pages 70-72. Location C spans all nine
+        enclosures. Six of 89 plots were excluded; the final mixed model includes
+        83 plots and 247 observations. Subsampling and repeated endpoints do not increase
+        enclosure replication.
+  - edge_id: pasture_o_martinsen2012_initial_response
+    subject: pasture_o_martinsen2012_treatment
+    predicate: increases
+    object: pasture_o_martinsen2012_initial_n
+    evidence:
+    - reference: DOI:10.1657/1938-4246-44.1.67
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: 'Results, Potential nitrogen mineralization, page 75, and visually inspected
+        Table A2b, page 82: the high-versus-control coefficient at day zero is positive
+        (0.5737 on the natural-log scale, adjusted P=0.0085). Figure 3 shows the same
+        direction. Day zero denotes the laboratory baseline after storage, not a field
+        measurement immediately after collection.'
+  - edge_id: pasture_o_martinsen2012_incubation_response
+    subject: pasture_o_martinsen2012_treatment
+    predicate: increases
+    object: pasture_o_martinsen2012_incubation_change
+    evidence:
+    - reference: DOI:10.1657/1938-4246-44.1.67
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Original Figure 3, page 71, and Table A2b, page 82, visually inspected.
+        The high-versus-control by day-63-versus-day-zero interaction is positive
+        (0.5745 on the log scale, adjusted P<0.001). This supports a greater proportional
+        incubation response. It is not a test of an absolute nitrogen-release difference.
+        The discussion proposes nutrient return, trampling and substrate changes without
+        isolating those mediators.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -48,3 +132,20 @@ curation_history:
     Describing and Sampling Soils, version 4.0, chapter 2, gives the master horizon
     criteria (https://www.nrcs.usda.gov/resources/guides-and-instructions/field-book-for-describing-and-sampling-soils).
     GOLD supplies the setting and horizon designation.
+- timestamp: '2026-12-13T14:23:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'pasture_o_martinsen2012_grazing_inorganic_nitrogen: Use Martinsen et al.
+    2012, DOI:10.1657/1938-4246-44.1.67, original Location C methods, Figure 3 and
+    Table A2b. Preserve the O-horizon sample after Oi removal, three enclosure replicates
+    per density treatment in randomized blocks, and cold storage before day-zero measurement.
+    Encode higher extractable inorganic nitrogen at day zero and a larger proportional
+    day-63 incubation response under the high-density treatment versus sheep exclusion.
+    The latter follows the positive log-scale interaction, not an absolute nitrogen-release
+    test. Keep the 15 C dark incubation, matched plot subsamples and operational KCl
+    extraction endpoint. Do not assign an isolated microbial actor, gross process
+    rate, field flux or nutrient-return/trampling mediator. Retain documented discrepancies
+    in descriptive plot counts and net-change summaries. Work by Codex GPT-6 using
+    native causal, seeding and history tools; record actual execution checks when
+    applied. Scientific proposal: reviews/structured/20261213T002104Z-pasture-o-grazing-nitrogen-proposal/review.yaml.'
+  llm_assisted: true

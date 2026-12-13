@@ -50,8 +50,76 @@ characteristic_taxa:
   score: 3.0
   rank: 5
   candidate_pool: 5
+causal_graphs:
+- graph_id: dry_valley_goordial2016_permafrost_temperature_response
+  title: Higher incubation temperature increases acetate mineralization in one dry-valley
+    permafrost sample
+  description: Parallel +5 C and -5 C incubations of University Valley IT-5 cm core
+    material from 50-55 cm depth show a sample-specific laboratory response. This
+    is not a field warming experiment or a universal dry-valley response.
+  nodes:
+  - node_id: dry_valley_goordial2016_habitat
+    label: dry valley
+    node_type: HABITAT
+    description: University Valley provides the sampled ice-cemented permafrost. The
+      valley feature remains distinct from the sampled core material.
+    grounding: ENVO:00000128
+  - node_id: dry_valley_goordial2016_temperature
+    label: +5 C versus -5 C incubation of sampled permafrost
+    node_type: EXPERIMENTAL_FACTOR
+    description: Parallel fixed-temperature microcosms of 5 g material from the 50-55
+      cm depth of the IT-5 cm core, amended with labelled and cold acetate and followed
+      for approximately 600 days.
+  - node_id: dry_valley_goordial2016_mineralization
+    label: Cumulative labelled-acetate mineralization to carbon dioxide
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Radiocarbon recovered in the carbon dioxide trap, expressed as a
+      fraction of added label. This substrate-specific assay does not measure native
+      soil-organic-matter turnover or in-situ carbon flux.
+  edges:
+  - edge_id: dry_valley_goordial2016_sample_context
+    subject: dry_valley_goordial2016_habitat
+    predicate: undergoes_experimental_treatment
+    object: dry_valley_goordial2016_temperature
+    evidence:
+    - reference: DOI:10.1038/ismej.2015.239
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods identify University Valley core IT-5 cm and the 50-55 cm permafrost
+        sample. Treatment applies to laboratory aliquots of that sampled compartment,
+        not to the whole valley.
+  - edge_id: dry_valley_goordial2016_mineralization_response
+    subject: dry_valley_goordial2016_temperature
+    predicate: increases
+    object: dry_valley_goordial2016_mineralization
+    evidence:
+    - reference: DOI:10.1038/ismej.2015.239
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Figure 3 middle-column diamonds show substantially greater cumulative
+        mineralization at +5 C than at -5 C, with a clear live-versus-killed separation
+        only at +5 C. Methods specify triplicate microcosms and triplicate twice-autoclaved
+        controls. No cross-temperature P value or exact digitized effect size is asserted.
+        Laboratory aliquots do not supply independent field replication; four of seven
+        sampled soils showed no detectable acetate mineralization even at +5 C. No
+        specific taxon, liquid-water mediator or field-flux response is inferred.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-13T14:23:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'dry_valley_goordial2016_permafrost_temperature_response: Use Goordial
+    et al. 2016 DOI:10.1038/ismej.2015.239, primary main text and captions plus visually
+    inspected original PDF Figures 3-5. Encode only the parallel +5 C versus -5 C
+    experiment on the IT-5 cm core 50-55 cm permafrost sample and its labelled-acetate
+    mineralization endpoint. Preserve killed-control and triplicate-aliquot design,
+    sampled-compartment scope and other nonresponsive soils. Do not infer field warming,
+    native organic-matter turnover, liquid-water mediation, taxon activity or a cross-temperature
+    P value. Retain SEEDED status and PREGO associations. Source PDF and metadata
+    are durable locally with Drive publication pending. Work by Codex GPT-6 using
+    native causal, seeding and history tools; record actual execution checks when
+    applied. Scientific proposal: reviews/structured/20261213T022921Z-dry-valley-permafrost-temperature-proposal/review.yaml.'
+  llm_assisted: true

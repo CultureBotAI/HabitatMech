@@ -330,10 +330,17 @@ causal_graphs:
     node_type: EXPERIMENTAL_FACTOR
   - node_id: rifle_groundwater_early_dissolved_uranium
     label: early dissolved U(VI) concentration in groundwater
-    node_type: ENVIRONMENTAL_FACTOR
+    node_type: ENVIRONMENTAL_PARAMETER
   - node_id: rifle_groundwater_early_geobacteraceae_dna_fraction
-    label: early Geobacteraceae fraction of groundwater 16S rDNA clones
-    node_type: COMMUNITY
+    label: Groundwater 16S rDNA clone-library assay for the early Geobacteraceae fraction
+    node_type: EXPERIMENTAL_FACTOR
+    description: Filtered groundwater DNA was amplified with two 16S rDNA primer sets;
+      pooled PCR products were cloned and sequences from at least 30 clones per library
+      were compared with reference sequences. The endpoint is the fraction of analyzed
+      clones assigned to study-era Geobacteraceae, not an interacting assemblage,
+      absolute cell abundance, viable biomass or gene expression. Figure 7 compares
+      representative downgradient well M-07 with upgradient control B-02; wells share
+      one field treatment zone.
   edges:
   - edge_id: acetate_injection_decreases_early_groundwater_uranium
     subject: rifle_groundwater_acetate_injection
@@ -350,7 +357,7 @@ causal_graphs:
         neither a sustained remediation effect nor a measured U(IV) product is asserted.
   - edge_id: acetate_injection_increases_early_groundwater_geobacteraceae_fraction
     subject: rifle_groundwater_acetate_injection
-    predicate: increases
+    predicate: increases_geobacteraceae_clone_fraction_measured_by
     object: rifle_groundwater_early_geobacteraceae_dna_fraction
     description: Early enrichment over approximately weeks three to six in sampled
       downgradient groundwater compared with the upgradient control.
@@ -403,4 +410,15 @@ curation_history:
     ultra_small_bacteria_engage_in_interorganism_interactions, anaerobic_fermentation_drives_sequential_redox_handoffs.
     Add graph groundwater_rifle_acetate_initial_field_response. Preserve all original
     curation history and native mapping status.
+  llm_assisted: true
+- timestamp: '2026-12-13T14:23:23Z'
+  curator: codex-gpt-6
+  action: UPDATE_CAUSAL_GRAPH
+  changes: 'groundwater_rifle_acetate_initial_field_response: Represent dissolved
+    U(VI) concentration as ENVIRONMENTAL_PARAMETER and the Geobacteraceae clone-library
+    fraction through an explicit EXPERIMENTAL_FACTOR assay and increases_geobacteraceae_clone_fraction_measured_by.
+    Preserve the two parallel initial field responses, one treatment zone, sample-day
+    discrepancy, source reference and original history. No absolute population growth,
+    measured U(IV) product or isolated microbial mediation is inferred. Scientific
+    proposal: reviews/structured/20261213T000719Z-groundwater-endpoint-representation-proposal/review.yaml.'
   llm_assisted: true

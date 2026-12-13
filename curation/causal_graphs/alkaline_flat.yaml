@@ -1,0 +1,73 @@
+identifier: ENVO:00000196
+causal_graphs:
+- graph_id: alkaline_flat_perez2021_maize_co2
+  title: Maize residue addition increases cumulative CO2 in sampled alkaline lakebed soil
+  description: A local laboratory response in soil from the drained Texcoco lakebed. Carbon
+    sources and microbial mediators are not resolved.
+  nodes:
+  - node_id: alkaline_flat_perez2021_habitat
+    label: alkaline flat
+    node_type: HABITAT
+    description: The drained alkaline Texcoco lakebed supplies a local material example; class
+      membership is inferred from the reported setting and fine texture.
+    grounding: ENVO:00000196
+  - node_id: alkaline_flat_perez2021_soil
+    label: Sampled high-salinity alkaline lakebed soil
+    node_type: HABITAT
+    description: Clay soil, pH 10.3 and EC 33.4 dS/m; three separate 0-20 cm field composites,
+      each pooling twenty cores from one sampling area.
+  - node_id: alkaline_flat_perez2021_addition
+    label: Young maize residue addition versus unamended soil
+    node_type: EXPERIMENTAL_FACTOR
+    description: Addition of 2 g C/kg soil; 25 g portions incubated aerobically for 14 days
+      at 22 +/- 2 degrees C.
+  - node_id: alkaline_flat_perez2021_co2
+    label: Cumulative emitted carbon dioxide
+    node_type: CHEMICAL
+    description: NaOH-trapped CO2, expressed as carbon per dry-soil mass, with empty-jar background
+      correction. No isotopic or sterile-soil partitioning.
+  edges:
+  - edge_id: alkaline_flat_perez2021_source
+    subject: alkaline_flat_perez2021_habitat
+    predicate: provides_studied_soil
+    object: alkaline_flat_perez2021_soil
+    evidence:
+    - reference: DOI:10.3390/microorganisms9061297
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Introduction, Methods 2.2, Table 1 and Figure S1 identify the sampled former lakebed
+        and its alkaline, saline clay material. Not an identity match to the imported PREGO
+        isolate.
+  - edge_id: alkaline_flat_perez2021_comparison
+    subject: alkaline_flat_perez2021_soil
+    predicate: has_studied_amendment_comparison
+    object: alkaline_flat_perez2021_addition
+    evidence:
+    - reference: DOI:10.3390/microorganisms9061297
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Methods 2.3: field replication retained, residue and unamended treatments, jars
+        aired at day 7. This is a within-soil treatment comparison.'
+  - edge_id: alkaline_flat_perez2021_response
+    subject: alkaline_flat_perez2021_addition
+    predicate: increases_cumulative_emission_of
+    object: alkaline_flat_perez2021_co2
+    evidence:
+    - reference: DOI:10.3390/microorganisms9061297
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Results 3.1 and original Figure S2: selected high-EC grey-circle residue treatment
+        exceeds the open-circle control at day 14. No exact magnitude, treatment-specific significance
+        or taxon mediation asserted.'
+curation_history:
+- timestamp: '2026-12-13T14:23:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'alkaline_flat_perez2021_maize_co2: Use Perez-Hernandez et al. 2021, DOI:10.3390/microorganisms9061297,
+    original Table 1 and supplementary Figures S1/S2. Preserve the high-EC clay soil, field-composite
+    replication, within-soil maize addition contrast and cumulative CO2 endpoint. No exclusive
+    biological carbon source, taxon mediator, salinity intervention or exact effect size is
+    inferred. Original CC BY PDF and supplement are durably imported with publication pending.
+    Work by Codex GPT-6 with native tools; append actual checks and access state at application.
+    Scientific proposal: reviews/structured/20261213T060718Z-alkaline-flat-residue-co2-proposal/review.yaml.'
+  llm_assisted: true

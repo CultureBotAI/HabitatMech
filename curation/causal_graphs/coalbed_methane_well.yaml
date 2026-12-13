@@ -1,0 +1,86 @@
+identifier: habitatmech:GOLD.42259a4d7e
+causal_graphs:
+- graph_id: coal_well_zandt2018_combined_amendment_responses
+  title: Combined nutrient and acetate amendment in a single coal-well field comparison
+  description: One amended well and one unamended well at Lithgow State Coal Mine were monitored
+    for 25 months. Measured cell-count and methane responses support this bounded intervention
+    example. There are no independent replicate wells, and coal-to-methane conversion was not
+    demonstrated.
+  nodes:
+  - node_id: coal_well_zandt2018_habitat
+    label: coalbed methane well
+    node_type: HABITAT
+    description: A constructed coal-seam well provides the experimental setting. The Lithgow
+      coal seam is 80 m below ground, with approximately 450 L of formation water and 1000 L
+      headspace. This example is not equated with a GOLD sample.
+    grounding: habitatmech:GOLD.42259a4d7e
+  - node_id: coal_well_zandt2018_amendment
+    label: Combined ammonium, phosphate and acetate amendment
+    node_type: EXPERIMENTAL_FACTOR
+    description: The amended well receives 1.8 mM ammonium and 1.9 mM phosphate, plus 10 mM
+      acetate at months 0 and 4. One unamended well supplies the comparison. Nutrient, acetate,
+      handling and well-specific effects are not isolated; groundwater exchange was not measured.
+  - node_id: coal_well_zandt2018_methane
+    label: Measured total methane in the well
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Monthly GC-FID measurements account for headspace and dissolved methane. This
+      is a measured methane amount, not a coal-conversion flux or a sustainable gas yield.
+  - node_id: coal_well_zandt2018_cells
+    label: Total stained-cell concentration in well water
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Fixed water samples stained with SybrGreen I were counted by epifluorescence
+      microscopy. These counts are not a viability measurement, a taxon-specific growth rate
+      or a DNA sequencing abundance.
+  edges:
+  - edge_id: coal_well_zandt2018_context
+    subject: coal_well_zandt2018_habitat
+    predicate: has_studied_perturbation
+    object: coal_well_zandt2018_amendment
+    evidence:
+    - reference: DOI:10.1111/1751-7915.12853
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Experimental procedures Sample site and Results opening describe two field coal
+        wells, amendment through tubing and monthly monitoring. The intervention is in a constructed
+        well, not an extracted-coal bottle or an entire coal seam.
+  - edge_id: coal_well_zandt2018_methane_response
+    subject: coal_well_zandt2018_amendment
+    predicate: increases
+    object: coal_well_zandt2018_methane
+    evidence:
+    - reference: DOI:10.1111/1751-7915.12853
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Results Amendment stimulated microbial growth and methane production and Figure
+        1A caption report methane accumulation after a prolonged lag in the amended well, with
+        no methane production observed in the control over 25 months. One well per arm, unmeasured
+        water exchange and no reported inferential treatment test limit attribution. Inconsistent
+        cessation dates are not encoded; no coal-to-methane pathway or universal yield is inferred.
+  - edge_id: coal_well_zandt2018_cell_response
+    subject: coal_well_zandt2018_amendment
+    predicate: increases
+    object: coal_well_zandt2018_cells
+    evidence:
+    - reference: DOI:10.1111/1751-7915.12853
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Results and Figure 1B caption report increasing total cell counts in the amended
+        well and little initial-to-final change in the control. This is the observed single-well
+        comparison; no independent replication, significance test or nutrient-only causation
+        is claimed. Methods Cell counts identify fixed, stained-cell microscopy rather than
+        viable counts.
+curation_history:
+- timestamp: '2026-12-13T14:23:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'coal_well_zandt2018_combined_amendment_responses: Use in ’t Zandt et al. 2018 (online
+    2017), PMID:28925579 DOI:10.1111/1751-7915.12853; complete main text and captions read in
+    the validated CC BY XML. Repair the two active rationale rows and exclude the exact deep-subsurface
+    context parent while preserving human construction, definition, source and native status.
+    Add one four-node, three-edge graph for combined nutrient/acetate amendment and measured
+    methane and stained-cell responses in one amended and one control well. Do not infer independent
+    field replication, isolated nutrient causation, exact methane cessation timing, coal-conversion
+    flux or taxon/gene activity. Work by Codex GPT-6 using native curation, seeding and history
+    tools. Record actual checks upon execution; private validation is not full maintained acceptance.
+    Scientific proposal: reviews/structured/20261213T021326Z-coal-well-citations-parent-and-field-proposal/review.yaml.'
+  llm_assisted: true

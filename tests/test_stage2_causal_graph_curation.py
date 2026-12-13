@@ -20,6 +20,11 @@ def test_groundwater_causal_graph_overlay_is_present_and_grounded():
     nodes = {n["node_id"]: n for n in graph["nodes"]}
     treatment = "rifle_groundwater_acetate_injection"
     assert nodes[treatment]["node_type"] == "EXPERIMENTAL_FACTOR"
+    assert nodes["rifle_groundwater_early_dissolved_uranium"]["node_type"] == "ENVIRONMENTAL_PARAMETER"
+    assert (
+        nodes["rifle_groundwater_early_geobacteraceae_dna_fraction"]["node_type"]
+        == "EXPERIMENTAL_FACTOR"
+    )
     assert set(nodes) == {
         treatment,
         "rifle_groundwater_early_dissolved_uranium",
@@ -32,7 +37,11 @@ def test_groundwater_causal_graph_overlay_is_present_and_grounded():
         for edge in graph["edges"]
     } == {
         (treatment, "decreases", "rifle_groundwater_early_dissolved_uranium"),
-        (treatment, "increases", "rifle_groundwater_early_geobacteraceae_dna_fraction"),
+        (
+            treatment,
+            "increases_geobacteraceae_clone_fraction_measured_by",
+            "rifle_groundwater_early_geobacteraceae_dna_fraction",
+        ),
     }
     refs = {
         ev["reference"]
@@ -521,7 +530,11 @@ def test_cycle3_stage3_protein_examples_and_source_limited_notes_are_present():
         doc = yaml.safe_load((CAUSAL_GRAPHS_DIR / f"{slug}.yaml").read_text(encoding="utf-8"))
         hab_doc = yaml.safe_load(habitat_paths[slug].read_text(encoding="utf-8"))
         assert hab_doc["causal_graphs"] == doc["causal_graphs"]
-        assert doc["curation_history"][-1]["action"] == "REVISE_CAUSAL_GRAPH"
+        assert any(
+            event["action"] == "REVISE_CAUSAL_GRAPH"
+            for event in doc["curation_history"]
+        )
+        assert all(event in hab_doc["curation_history"] for event in doc["curation_history"])
         nodes = {n["node_id"]: n for n in doc["causal_graphs"][0]["nodes"]}
         for node_id, expected_ids in node_map.items():
             node = nodes[node_id]
@@ -580,7 +593,11 @@ def test_cycle3_stage3_protein_examples_and_source_limited_notes_are_present():
         doc = yaml.safe_load((CAUSAL_GRAPHS_DIR / f"{slug}.yaml").read_text(encoding="utf-8"))
         hab_doc = yaml.safe_load(habitat_paths[slug].read_text(encoding="utf-8"))
         assert hab_doc["causal_graphs"] == doc["causal_graphs"]
-        assert doc["curation_history"][-1]["action"] == "REVISE_CAUSAL_GRAPH"
+        assert any(
+            event["action"] == "REVISE_CAUSAL_GRAPH"
+            for event in doc["curation_history"]
+        )
+        assert all(event in hab_doc["curation_history"] for event in doc["curation_history"])
         nodes = {n["node_id"]: n for n in doc["causal_graphs"][0]["nodes"]}
         node = nodes[node_id]
         assert node["node_type"] == expected_type

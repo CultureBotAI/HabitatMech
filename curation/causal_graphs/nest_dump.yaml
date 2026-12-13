@@ -1,0 +1,77 @@
+identifier: habitatmech:GOLD.08b797ed27
+causal_graphs:
+- graph_id: nest_dump_fernandez2014_moisture_co2
+  title: Higher water addition increases CO2 production in sampled ant refuse material
+  description: A laboratory response of stored refuse from Acromyrmex lobicornis colonies in
+    north-western Patagonia. The local sampled substrate and water treatment are distinguished
+    from the broader insect nest refuse-dump habitat.
+  nodes:
+  - node_id: nest_dump_fernandez2014_habitat
+    label: insect nest refuse dump
+    node_type: HABITAT
+    description: The broad source-qualified habitat includes accumulated insect refuse; the
+      experiment uses external leaf-cutting ant refuse piles.
+    grounding: habitatmech:GOLD.08b797ed27
+  - node_id: nest_dump_fernandez2014_refuse
+    label: Sampled Acromyrmex lobicornis external refuse material
+    node_type: HABITAT
+    description: Refuse was collected from 19 colonies, stored dry for about six months and
+      pre-incubated for ten days at 15 C before the assay.
+  - node_id: nest_dump_fernandez2014_water
+    label: Single 30-mL versus 10-mL water addition
+    node_type: EXPERIMENTAL_FACTOR
+    description: Randomly assigned water treatments applied to paired 200-cubic-centimetre refuse
+      subsamples, approximately 50 g each, followed by sealed-flask incubation at 25 C.
+  - node_id: nest_dump_fernandez2014_co2
+    label: CO2 produced after 72 hours
+    node_type: CHEMICAL
+    description: CO2 trapped in NaOH and quantified by titration with blanks, expressed per
+      100 g dry substrate. This is the measured chemical endpoint, without a taxon-specific
+      mechanism.
+  edges:
+  - edge_id: nest_dump_fernandez2014_source
+    subject: nest_dump_fernandez2014_habitat
+    predicate: provides_studied_refuse
+    object: nest_dump_fernandez2014_refuse
+    evidence:
+    - reference: DOI:10.1111/aec.12059
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: 'Methods, article pages 199-200: external refuse piles of 19 mature colonies were
+        sampled in semi-arid north-western Patagonia. This local example is not identified with
+        the historical GOLD BioSamples.'
+  - edge_id: nest_dump_fernandez2014_comparison
+    subject: nest_dump_fernandez2014_refuse
+    predicate: has_studied_water_addition_comparison
+    object: nest_dump_fernandez2014_water
+    evidence:
+    - reference: DOI:10.1111/aec.12059
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Methods, article page 200: paired portions of each stored refuse sample received
+        randomly assigned water additions once at experiment start. The 48- and 72-hour measurements
+        are repeated times, not independent sites.'
+  - edge_id: nest_dump_fernandez2014_response
+    subject: nest_dump_fernandez2014_water
+    predicate: increases
+    object: nest_dump_fernandez2014_co2
+    evidence:
+    - reference: DOI:10.1111/aec.12059
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Results and original Figure 1, article page 200: at 72 hours the 30-mL refuse
+        treatment has greater CO2 production than the 10-mL treatment, with different Tukey
+        letters (P < 0.05). The 48-hour contrast is not significant. No exact effect size, hourly
+        field flux, nutrient release or plant-growth mechanism is asserted.'
+curation_history:
+- timestamp: '2026-12-13T14:23:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'nest_dump_fernandez2014_moisture_co2: Use Fernandez et al. 2014 DOI:10.1111/aec.12059,
+    Methods, Results and original Figure 1. Preserve the 19-colony sampling, six-month dry storage,
+    ten-day pre-incubation, paired random 30-mL/10-mL water additions, 25 C incubation and 72-hour
+    CO2 production endpoint. Do not infer an exact fold change, field flux, exclusive microbial
+    mechanism, taxon, nutrient release or plant growth. Both selected originals remain local
+    and unshared. Work by Codex GPT-6 with native tools; append actual checks and source-access
+    state when applied. Scientific proposal: reviews/structured/20261213T063743Z-nest-dump-moisture-co2-and-identity-proposal/review.yaml.'
+  llm_assisted: true

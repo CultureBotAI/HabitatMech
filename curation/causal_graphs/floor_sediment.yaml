@@ -1,0 +1,64 @@
+identifier: habitatmech:GOLD.5e356e8cab
+causal_graphs:
+- graph_id: floor_sediment_johnston2012_culture_ammonia
+  title: Sediment-derived inoculum enables ammonia accumulation in urine cultures
+  description: A controlled enrichment-culture example; no field response or specific microbial
+    mediator is established.
+  nodes:
+  - node_id: floor_sediment_johnston2012_habitat
+    label: Cave floor sediment
+    node_type: HABITAT
+    description: Source habitat of the Lechuguilla Cave example.
+    grounding: habitatmech:GOLD.5e356e8cab
+  - node_id: floor_sediment_johnston2012_sample
+    label: EC34B floor-sediment sample
+    node_type: HABITAT
+    description: One gram collected for primary enrichment; distinct from water and gypsum samples.
+  - node_id: floor_sediment_johnston2012_inoculation
+    label: Sediment-derived inoculum versus sterile uninoculated control
+    node_type: EXPERIMENTAL_FACTOR
+    description: Secondary cultures in unamended urine, oxic conditions, 20 degrees C, five
+      days.
+  - node_id: floor_sediment_johnston2012_ammonia
+    label: Ammonia accumulated in the culture medium
+    node_type: CHEMICAL
+    description: Measured spectroscopically; a chemical endpoint, not an enzyme or process.
+  edges:
+  - edge_id: floor_sediment_johnston2012_source
+    subject: floor_sediment_johnston2012_habitat
+    predicate: provides_studied_sediment
+    object: floor_sediment_johnston2012_sample
+    evidence:
+    - reference: DOI:10.4311/2011MB0227
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: 'Methods: Sample Collection for Cultivation and Metabolic Activity.'
+  - edge_id: floor_sediment_johnston2012_comparison
+    subject: floor_sediment_johnston2012_sample
+    predicate: provides_enrichment_inoculum_for
+    object: floor_sediment_johnston2012_inoculation
+    evidence:
+    - reference: DOI:10.4311/2011MB0227
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Methods and Figure 3: primary enrichment followed by laboratory subculture.'
+  - edge_id: floor_sediment_johnston2012_response
+    subject: floor_sediment_johnston2012_inoculation
+    predicate: enables_measured_accumulation_of
+    object: floor_sediment_johnston2012_ammonia
+    evidence:
+    - reference: DOI:10.4311/2011MB0227
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Results and Figure 5: detectable ammonia in EC34B oxic cultures; sterile controls
+        below detection. Three replicate assay samples, not independent field sites.'
+curation_history:
+- timestamp: '2026-12-13T14:23:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'floor_sediment_johnston2012_culture_ammonia: Use Johnston et al. 2012 DOI:10.4311/2011MB0227.
+    Preserve the EC34B sediment-derived enrichment, oxic unamended urine comparison, sterile
+    control and five-day ammonia endpoint. Do not infer enzyme, taxon or field-scale mediation.
+    Work by Codex GPT-6 with native tools; append actual checks and source-access state when
+    applied. Scientific proposal: reviews/structured/20261213T055305Z-cave-floor-sediment-culture-and-identity-proposal/review.yaml.'
+  llm_assisted: true

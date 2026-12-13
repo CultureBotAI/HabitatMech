@@ -1,0 +1,94 @@
+identifier: ENVO:01000181
+causal_graphs:
+- graph_id: mangrove_biome_craig2020_maternal_cohort_composition
+  title: Assigned red-mangrove maternal cohort alters the soil bacterial community fingerprint
+  description: A Rhizophora mangle planting experiment at Little Mud Creek, Florida, supports
+    a local treatment response among eight single-maternal-cohort plantings. Cohort assignment
+    includes genetic and other maternal effects; no isolated genotype, named bacterial taxon
+    or microbial process mechanism is established.
+  nodes:
+  - node_id: mangrove_biome_craig2020_habitat
+    label: mangrove biome
+    node_type: HABITAT
+    description: Tidal mangrove setting at Little Mud Creek in the Indian River Lagoon. Experimental
+      Rhizophora mangle and adjacent red-mangrove-dominated vegetation represent the Rhizophoraceae
+      component of the native definition.
+    grounding: ENVO:01000181
+  - node_id: mangrove_biome_craig2020_soil
+    label: Studied red-mangrove bulk-soil compartment
+    node_type: HABITAT
+    description: Sandy shell-bearing soil in a mangrove impoundment, sampled among prop roots
+      at morning low tide. Six cores from approximately the upper 10 cm were pooled per plot
+      in August 2016. This is bulk soil within the biome, not exclusively rhizosphere or a permanently
+      anoxic compartment.
+  - node_id: mangrove_biome_craig2020_cohort
+    label: Assigned single maternal cohort of red-mangrove propagules
+    node_type: EXPERIMENTAL_FACTOR
+    description: 'Eight maternal trees from two origin sites supplied separate cohorts. Twelve
+      propagules per plot were planted in November 2011 with stratified random treatment assignment.
+      The analysis uses 24 identifiable single-cohort plots, three per cohort. Maternal cohort
+      is a genotype proxy: propagules are at least half siblings, and neither mothers nor propagules
+      were genotyped.'
+  - node_id: mangrove_biome_craig2020_community
+    label: Sampled soil bacterial community fingerprint
+    node_type: COMMUNITY
+    description: Presence/absence composition of 50-500-bp bacterial 16S T-RFLP bins after MspI
+      digestion. Bins must appear in duplicate PCRs and at least two samples. The fingerprint
+      does not identify named taxa, absolute abundance, activity or species-level richness.
+  edges:
+  - edge_id: mangrove_biome_craig2020_compartment
+    subject: mangrove_biome_craig2020_habitat
+    predicate: contains_studied_soil_compartment
+    object: mangrove_biome_craig2020_soil
+    evidence:
+    - reference: DOI:10.1002/ece3.6989
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods 2.1-2.3 describes the tidal-channel planting experiment and adjacent Rhizophora-dominated
+        vegetation, sandy soil and pooled upper-soil cores. Seasonal inundation and low-tide
+        exposure are explicit. The soil is a sampled biome compartment; fine texture and permanent
+        anoxia are not required or inferred.
+  - edge_id: mangrove_biome_craig2020_comparison
+    subject: mangrove_biome_craig2020_soil
+    predicate: has_studied_planting_comparison
+    object: mangrove_biome_craig2020_cohort
+    evidence:
+    - reference: DOI:10.1002/ece3.6989
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods 2.2-2.3 describes 81 original plots and eight maternal cohorts, with three
+        sampled single-cohort plots per cohort. Treatment assignment was stratified random,
+        but only plots with visible identity tags were sampled after almost five years. Propagule
+        survival varied. Six pooled cores and duplicate PCRs are subsamples, not independent
+        field replicates.
+  - edge_id: mangrove_biome_craig2020_composition_response
+    subject: mangrove_biome_craig2020_cohort
+    predicate: alters_composition_of
+    object: mangrove_biome_craig2020_community
+    evidence:
+    - reference: DOI:10.1002/ece3.6989
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: 'Results 3.1 and original Table 2 report the nested maternal-cohort term: pseudo-F=1.641,
+        df=6, residual df=11, R2=0.345, P=0.031, n=24. This is an omnibus Jaccard PERMANOVA
+        response with 1000 permutations, after sequential adjustment for soil N/C, porewater
+        pH/salinity, remaining trees and origin site. Post-treatment covariates and selective
+        plot recovery limit an isolated causal estimate. No pairwise separation, isolated genetic
+        mechanism, nitrogen mediation or universal mangrove response is inferred; original figures
+        were not visually assessed.'
+curation_history:
+- timestamp: '2026-12-13T14:23:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'mangrove_biome_craig2020_maternal_cohort_composition: Use Craig et al. 2020 DOI:10.1002/ece3.6989
+    for the Little Mud Creek Rhizophora mangle planting experiment. Original Methods and Table
+    2 support a bounded omnibus soil bacterial fingerprint response among eight assigned maternal
+    cohorts in 24 single-cohort plots. Preserve stratified random assignment, visible-tag selection,
+    at-least-half-sibling proxies without genotyping, pooled cores and duplicate PCRs, and sequential
+    post-treatment adjustment. The COMMUNITY endpoint is presence/absence T-RFLP composition.
+    No isolated genetic, root-exudate, nitrogen or carbon-cycling mechanism is inferred. Retain
+    the source June-versus-August calendar inconsistency and explicit August sampling month.
+    The CC BY original XML is durably imported with publication pending, with no retry or shared
+    claim. Preserve native identity and source metadata. Work by Codex GPT-6 with native tools;
+    append actual executed checks and access state when applied. Scientific proposal: reviews/structured/20261213T043521Z-mangrove-maternal-cohort-proposal/review.yaml.'
+  llm_assisted: true

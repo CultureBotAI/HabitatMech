@@ -7,7 +7,7 @@ grounding_status: EXACT
 mapping_status: SEEDED
 synonyms:
 - synonym_text: desert
-  synonym_type: EXACT_SYNONYM
+  synonym_type: BROAD_SYNONYM
   source: ENVO
 - synonym_text: rock desert
   synonym_type: EXACT_SYNONYM
@@ -38,8 +38,100 @@ characteristic_taxa:
   score: 3.0
   rank: 1
   candidate_pool: 1
+causal_graphs:
+- graph_id: rocky_desert_bosch2024_substrate_hypolith_development
+  title: Installed marble favours early adherent communities in sampled desert-pavement
+    soil
+  description: A local field substrate comparison at the inland Namib array. Marble
+    and opaque travertine differ in several properties; the graph records the composite
+    treatment and does not isolate light or rainfall as its mechanism.
+  nodes:
+  - node_id: rocky_desert_bosch2024_habitat
+    label: rocky desert
+    node_type: HABITAT
+    description: The reported rock-covered desert pavement is a local example of the
+      rock-veneered plain described by this habitat.
+    grounding: ENVO:00000173
+  - node_id: rocky_desert_bosch2024_soil
+    label: Studied inland Namib desert-pavement soil surface
+    node_type: HABITAT
+    description: Entisol soil within one field array in the eastern Namib rainfall
+      zone; surrounding ground has a gravel-and-rock surface cover.
+  - node_id: rocky_desert_bosch2024_substrate
+    label: Installed marble versus opaque travertine tiles
+    node_type: EXPERIMENTAL_FACTOR
+    description: Both tile types measured 6 by 6 by 1 cm, were oven-sterilized and
+      embedded 0.5-1 cm in soil in a predetermined interleaved array. Sampling used
+      triplicate tiles per type and sampled year.
+  - node_id: rocky_desert_bosch2024_development
+    label: Early adherent hypolithic community development
+    node_type: BIOLOGICAL_PROCESS
+    description: Adherent material and cyanobacteria-enriched community composition
+      developed under marble. This is an early developing community, not a demonstrated
+      mature hypolithon or absolute biomass measurement.
+  edges:
+  - edge_id: rocky_desert_bosch2024_source
+    subject: rocky_desert_bosch2024_habitat
+    predicate: provides_studied_soil_surface
+    object: rocky_desert_bosch2024_soil
+    evidence:
+    - reference: DOI:10.1111/1758-2229.13290
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Experimental Procedures and original Figure 1E describe and show the
+        inland rock-covered desert pavement. Habitat membership is a curation inference
+        from that setting; the imported PREGO hot-spring taxon is not evidence for
+        this edge.
+  - edge_id: rocky_desert_bosch2024_comparison
+    subject: rocky_desert_bosch2024_soil
+    predicate: has_studied_substrate_comparison
+    object: rocky_desert_bosch2024_substrate
+    evidence:
+    - reference: DOI:10.1111/1758-2229.13290
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: 'Experimental Procedures, Hypolith array and sample collection, and original
+        Figure 1B/C: both selected tile types were installed in the same array in
+        2015. Random sampling is distinguished from the predetermined treatment layout;
+        replicate tiles are not independent field sites.'
+  - edge_id: rocky_desert_bosch2024_response
+    subject: rocky_desert_bosch2024_substrate
+    predicate: favours
+    object: rocky_desert_bosch2024_development
+    evidence:
+    - reference: DOI:10.1111/1758-2229.13290
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: 'Results, Visual evidence for temporal development and microbial community
+        structure, and original Figure 2B/D/E: marble supported adherent developing
+        communities while travertine showed no adherent hypolithon formation. Retain
+        this local composite-substrate contrast; no isolated light effect, exact universal
+        onset time, rain treatment, EPS pathway or named taxon mediation is claimed.'
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex:gpt-6
+  action: ANNOTATION_CORRECTED
+  changes: 'Corrected synonym_type for ''desert'' (ENVO) from ''EXACT_SYNONYM'' to
+    ''BROAD_SYNONYM''. Evidence: https://raw.githubusercontent.com/EnvironmentOntology/envo/master/envo.obo.
+    Restore the typed broad synonym in the inspected ENVO release 2026-10-23. Preserve
+    identity, definition, hierarchy and imported source assertions. No change to raw
+    inventories or the global lexical index.'
+- timestamp: '2026-12-13T14:23:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'rocky_desert_bosch2024_substrate_hypolith_development: Use Bosch et al.
+    2024, DOI:10.1111/1758-2229.13290, inspected original primary XML and Figures
+    1 and 2. Keep a separate sampled soil node and the within-inland-array marble
+    versus travertine comparison. Predetermined placement is not randomized treatment
+    allocation; texture, chemistry and optics are bundled. Preserve timeline inconsistencies
+    and avoid exact onset time, isolated light or rainfall causality, EPS mediation,
+    named causal taxa, metabolic rates or absolute biomass. The single inland array
+    does not establish independent site replication. Work by Codex GPT-6 with native
+    tools. The originals are CC BY 4.0; record actual source-registration results
+    and executed checks at application. Imported taxon habitat provenance remains
+    unresolved. Scientific proposal: reviews/structured/20261213T064952Z-rocky-desert-substrate-community-proposal/review.yaml.'
+  llm_assisted: true

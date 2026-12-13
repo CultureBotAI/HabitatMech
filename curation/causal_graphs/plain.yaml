@@ -1,0 +1,79 @@
+identifier: ENVO:00000086
+causal_graphs:
+- graph_id: plain_jordaan2020_namib_hydration_hydrogen
+  title: Wetting accelerates hydrogen uptake in sampled Namib gravel-plain soil
+  description: A local laboratory hydration response in soil from one Namib gravel plain. The
+    same Namib assay is proposed for the separate stony-desert owner and is not independent
+    replication. The sampled soil remains distinct from its plain setting; no specific taxon,
+    hydrogenase or carbon-fixation pathway is established.
+  nodes:
+  - node_id: plain_jordaan2020_habitat
+    label: plain
+    node_type: HABITAT
+    description: The reported Namib gravel plain supplies a local example of the broad plain
+      landform; its sampled soil is a component, not an equivalent identity.
+    grounding: ENVO:00000086
+  - node_id: plain_jordaan2020_soil
+    label: Sampled Namib gravel-plain surface soil
+    node_type: HABITAT
+    description: Collected from 0-10 cm depth. Three independent assay samples are reported;
+      the source does not establish three independently sampled field sites.
+  - node_id: plain_jordaan2020_wetting
+    label: Wetted soil versus native dry soil
+    node_type: EXPERIMENTAL_FACTOR
+    description: Approximately 4 g soil received 4 mL Milli-Q water and drained for 24 hours
+      in covered mesh-base vessels at ambient temperature.
+  - node_id: plain_jordaan2020_uptake
+    label: Biological hydrogen uptake measured by headspace depletion
+    node_type: BIOLOGICAL_PROCESS
+    description: Four-gram aliquots in 120-mL serum vials with air supplemented to approximately
+      10 ppmv H2. Gas chromatography and autoclaved controls support a biological uptake response.
+  edges:
+  - edge_id: plain_jordaan2020_source
+    subject: plain_jordaan2020_habitat
+    predicate: provides_studied_soil
+    object: plain_jordaan2020_soil
+    evidence:
+    - reference: DOI:10.1128/mSystems.01131-20
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods Soil collection and processing, page 13, explicitly identify Namib gravel-plain
+        soil. Habitat membership is inferred from that reported setting, not from the PREGO
+        taxon list.
+  - edge_id: plain_jordaan2020_comparison
+    subject: plain_jordaan2020_soil
+    predicate: has_studied_hydration_comparison
+    object: plain_jordaan2020_wetting
+    evidence:
+    - reference: DOI:10.1128/mSystems.01131-20
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods Gas chromatography analysis, page 15. This separate four-gram protocol
+        is not the Australian 350-g microcosm hydration cycle.
+  - edge_id: plain_jordaan2020_response
+    subject: plain_jordaan2020_wetting
+    predicate: accelerates
+    object: plain_jordaan2020_uptake
+    evidence:
+    - reference: DOI:10.1128/mSystems.01131-20
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Results pages 9-10 and original Figure 5c/d, page 11: the Namib blue-circle series
+        depletes H2 much faster after wetting, while heat-killed controls do not. Panel time
+        scales differ. No combined-desert fold change, Namib-specific P-value or exact rate
+        constant is asserted.'
+curation_history:
+- timestamp: '2026-12-13T14:23:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'plain_jordaan2020_namib_hydration_hydrogen: Use Jordaan et al. 2020, DOI:10.1128/mSystems.01131-20,
+    original Namib Results, Figure 5c/d and Methods. Preserve the separate Namib wetting and
+    drainage protocol, measured biological hydrogen uptake, heat-killed controls and different
+    dry/wet panel time scales. Do not transfer the Australian protocol, pooled effect sizes,
+    named genes or carbon-fixation assays. Three assay samples do not establish three field
+    sites. The original CC BY PDF is already durably imported; prior publication remains pending
+    and the earlier retrieval failed. This application preparation reused verified existing
+    bytes without a new acquisition or upload. The same Namib assay is proposed for stony desert
+    and is not independent replication. Work by Codex GPT-6 with native tools; append actual
+    checks and access state at application. Scientific proposal: reviews/structured/20261213T072603Z-plain-namib-hydration-proposal/review.yaml.'
+  llm_assisted: true

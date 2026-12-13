@@ -29,8 +29,109 @@ characteristic_taxa:
   score: 3.0
   rank: 1
   candidate_pool: 1
+causal_graphs:
+- graph_id: nitrobenzene_sediment_gerlach1999_starch_aqueous_responses
+  title: Starch amendment changes aqueous nitrobenzene and aniline in anaerobic sediment
+    microcosms
+  description: Laboratory-amended pond sediment provides an example of nitrobenzene-enriched
+    sediment. The graph encodes measured aqueous responses; direct microbial reduction
+    and microbially mediated chemical reduction are not distinguished.
+  nodes:
+  - node_id: nitrobenzene_sediment_gerlach1999_habitat
+    label: nitrobenzene enriched sediment
+    node_type: HABITAT
+    description: Freshwater-pond sediment from the former Alabama Army Ammunition
+      Plant, sieved at 1 cm and handled anaerobically, then amended with nitroaromatics
+      in the laboratory. This is not evidence of pre-existing nitrobenzene pollution
+      at the collection site.
+    grounding: ENVO:00002182
+  - node_id: nitrobenzene_sediment_gerlach1999_starch
+    label: Potato-starch amendment versus no added donor
+    node_type: EXPERIMENTAL_FACTOR
+    description: Anaerobic sediment-water bottles at 20 C, with donor added at tenfold
+      stoichiometric electron equivalents for nitro-group reduction. Nominal aqueous
+      nitrobenzene is 0.97 mmol/L before sorption; the study also tests trinitrobenzene.
+      Neither a contaminant-free comparison nor an isolated nitrobenzene-only exposure
+      is asserted.
+  - node_id: nitrobenzene_sediment_gerlach1999_nitrobenzene
+    label: Aqueous nitrobenzene concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Nitrobenzene measured by GC/MS in extracted aqueous supernatants.
+      Sediment-associated chemical was not extracted; a non-detect in water does not
+      establish complete whole-system removal.
+  - node_id: nitrobenzene_sediment_gerlach1999_aniline
+    label: Aqueous aniline concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Aniline measured in the same aqueous analysis as a nitrobenzene reduction
+      product. Its accumulation is not evidence of aromatic-ring mineralization or
+      detoxification.
+  edges:
+  - edge_id: nitrobenzene_sediment_gerlach1999_treatment_context
+    subject: nitrobenzene_sediment_gerlach1999_habitat
+    predicate: undergoes_experimental_treatment
+    object: nitrobenzene_sediment_gerlach1999_starch
+    evidence:
+    - reference: DOI:10.1016/S0169-7722(98)00139-9
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Methods 2.2-2.6, pages 93-95: native pond sediment is used in laboratory
+        nitroaromatic-amended microcosms. The comparison concerns donor supplementation
+        in that constructed habitat. The transformation experiment refers to the prior
+        bottle setup but does not separately specify n; do not transfer the six-vessel
+        mixing design as six independent transformation replicates.'
+  - edge_id: nitrobenzene_sediment_gerlach1999_nitrobenzene_response
+    subject: nitrobenzene_sediment_gerlach1999_starch
+    predicate: decreases
+    object: nitrobenzene_sediment_gerlach1999_nitrobenzene
+    evidence:
+    - reference: DOI:10.1016/S0169-7722(98)00139-9
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Results 3.3, pages 99-100, Figure 5 and Figure 7 captions: starch-supplemented
+        systems lose detectable aqueous nitrobenzene by 18 days, while unsupplemented
+        systems retain it. Qualitative reported contrast only; no plot digitization,
+        precise fold change or inferential P value. Nominal starting concentrations
+        neglect sorption.'
+  - edge_id: nitrobenzene_sediment_gerlach1999_aniline_response
+    subject: nitrobenzene_sediment_gerlach1999_starch
+    predicate: increases
+    object: nitrobenzene_sediment_gerlach1999_aniline
+    evidence:
+    - reference: DOI:10.1016/S0169-7722(98)00139-9
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Results 3.3, pages 99-100: aniline accumulates and persists in starch-supplemented
+        systems; none is detected in the unsupplemented systems. The text supports
+        this comparison without assigning an exact mass balance. Conclusions, page
+        102, explicitly leave direct versus indirect microbial reduction unresolved.
+        No organism or methane-producing guild is assigned as the causal actor.'
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-13T14:23:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'nitrobenzene_sediment_gerlach1999_starch_aqueous_responses: Use Gerlach
+    et al. 1999 DOI:10.1016/S0169-7722(98)00139-9, primary Methods and Results text
+    read through the institutional PDF web reader. Preserve the laboratory-amended
+    pond-sediment material, starch-versus-no-donor contrast, water-phase measurements
+    and qualitative response direction. No original figure pixels were inspected or
+    values digitized. Do not assign a precise transformation n, isolated nitrobenzene-only
+    exposure, whole-system mass balance, field-remediation benefit or particular taxon.
+    Retain the source distinction between direct microbial and microbially mediated
+    chemical reduction. Preserve SEEDED status and existing PREGO association metadata.
+    Work by Codex GPT-6 using native causal, seeding and history tools; include actual
+    execution checks when applied. Scientific proposal: reviews/structured/20261213T014302Z-nitrobenzene-sediment-starch-assay-proposal/review.yaml.'
+  llm_assisted: true
+- timestamp: '2026-12-13T14:38:49Z'
+  curator: codex-gpt-6
+  action: UPDATE_CAUSAL_GRAPH
+  changes: Use the canonical ENVO:00002182 label nitrobenzene enriched sediment for
+    the grounded habitat node, replacing the experiment-specific label nitrobenzene-enriched
+    sediment microcosm. Preserve the laboratory-amended pond-sediment scope in the
+    description and evidence, stable graph/node/edge IDs, response directions and
+    all source limitations. The applied ontology-label gate identified this mismatch;
+    data/raw/ontology_terms.tsv and the OAK result agree on the canonical label.
+  llm_assisted: true

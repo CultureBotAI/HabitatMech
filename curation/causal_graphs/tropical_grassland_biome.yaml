@@ -1,0 +1,70 @@
+identifier: ENVO:01000192
+causal_graphs:
+- graph_id: tropical_grassland_castaldi2010_incubation_temperature_co2
+  title: Higher incubation temperature increases cumulative CO2 release from sampled tropical
+    grassland soil
+  description: A local laboratory response; field fire effects, organism-specific mediation
+    and universal warming responses are not established.
+  nodes:
+  - node_id: tropical_grassland_castaldi2010_habitat
+    label: tropical grassland biome
+    node_type: HABITAT
+    description: Tchizalamou grassland context; climax succession was not experimentally assessed.
+    grounding: ENVO:01000192
+  - node_id: tropical_grassland_castaldi2010_soil
+    label: Sampled surface-soil compartment
+    node_type: HABITAT
+    description: Soil from 0-10 cm; sieved, air-dried and repacked for incubation.
+  - node_id: tropical_grassland_castaldi2010_temperature
+    label: Incubation at 37 rather than 25 degrees C
+    node_type: EXPERIMENTAL_FACTOR
+    description: Fifteen-day comparison across specified moisture treatments; assay triplicates
+      are not independent field replicates.
+  - node_id: tropical_grassland_castaldi2010_co2
+    label: Cumulative released carbon dioxide
+    node_type: CHEMICAL
+    description: Measured over 15 days per dry-soil mass; not a taxon-specific activity or field
+      flux.
+  edges:
+  - edge_id: tropical_grassland_castaldi2010_compartment
+    subject: tropical_grassland_castaldi2010_habitat
+    predicate: contains_studied_soil_compartment
+    object: tropical_grassland_castaldi2010_soil
+    evidence:
+    - reference: DOI:10.5194/bg-7-3459-2010
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods 2.1 and 2.4 identify the study setting and sampled compartment.
+  - edge_id: tropical_grassland_castaldi2010_comparison
+    subject: tropical_grassland_castaldi2010_soil
+    predicate: has_studied_incubation_comparison
+    object: tropical_grassland_castaldi2010_temperature
+    evidence:
+    - reference: DOI:10.5194/bg-7-3459-2010
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Methods 2.5: 50-g aliquots, triplicate half-litre flasks, no pre-incubation; 0,
+        25, 50 and 100% maximum water-holding capacity.'
+  - edge_id: tropical_grassland_castaldi2010_response
+    subject: tropical_grassland_castaldi2010_temperature
+    predicate: increases_cumulative_release_of
+    object: tropical_grassland_castaldi2010_co2
+    evidence:
+    - reference: DOI:10.5194/bg-7-3459-2010
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Results 3.5 and original Figure 7B support the temperature response. No exact effect
+        size or reconstructed gas-integration schedule is asserted. The conflicting N2O temperature
+        statements are excluded.
+curation_history:
+- timestamp: '2026-12-13T14:23:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'tropical_grassland_castaldi2010_incubation_temperature_co2: Use the reviewed Castaldi
+    et al. 2010 experiment, DOI:10.5194/bg-7-3459-2010. Preserve the assessed laboratory contrast,
+    measured chemical endpoint, assay replication and explicit source limitations. Do not extend
+    the result to the conflicting N2O claim, field fire effects or named microbial mediators.
+    The original CC BY PDF is durably imported with publication pending. Preserve native identity,
+    source units and associations. Work by Codex GPT-6 with native tools; append actual executed
+    checks and access state when applied. Scientific proposal: reviews/structured/20261213T050935Z-tropical-grassland-temperature-co2-proposal/review.yaml.'
+  llm_assisted: true

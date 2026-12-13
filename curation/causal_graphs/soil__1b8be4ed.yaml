@@ -30,14 +30,17 @@ causal_graphs:
       wells per condition are reported as biological replicates; independent preculture replication
       is not established.
   - node_id: saltmine_thanakarn2026_maximum_od
-    label: Maximum measured optical density of DSM 26770 cultures
-    node_type: QUALITY
-    description: 'Supplementary Tables S5 and S7 report maximum OD600 of 3.394 +/- 0.624 in
-      recommended medium and 1.862 +/- 0.180 in LB20, respectively (mean +/- SD, n=6). Table
-      S7 classifies this as a significant decrease at its p<0.01 threshold. Optical density
-      is a proxy: measurements above the instrument''s linear range were retained without dilution
-      or correction, and CFU, dry mass and metabolic viability were not measured. Specific growth
-      rate was classified as similar, so reduced growth rate or cell viability is not inferred.'
+    label: Plate-reader OD600 assay of DSM 26770 cultures
+    node_type: EXPERIMENTAL_FACTOR
+    description: 'Culture optical-density assay using a plate reader, medium-specific parallel
+      blanks and an initial-reading normalization to OD600 0.05. The highest reading in each
+      run supplies the maximum-OD endpoint. Supplementary Tables S5 and S7 report maximum OD600
+      of 3.394 +/- 0.624 in recommended medium and 1.862 +/- 0.180 in LB20, respectively (mean
+      +/- SD, n=6). Table S7 classifies this as a significant decrease at its p<0.01 threshold.
+      Optical density is a proxy: measurements above the instrument''s linear range were retained
+      without dilution or correction, and CFU, dry mass and metabolic viability were not measured.
+      Specific growth rate was classified as similar, so reduced growth rate or cell viability
+      is not inferred.'
   edges:
   - edge_id: saltmine_thanakarn2026_isolate_assay_context
     subject: saltmine_thanakarn2026_habitat
@@ -60,7 +63,7 @@ causal_graphs:
         provenance and assay context; habitat identity is not an experimental cause.
   - edge_id: saltmine_thanakarn2026_maximum_od_response
     subject: saltmine_thanakarn2026_lb20_regime
-    predicate: decreases
+    predicate: decreases_maximum_od600_measured_by
     object: saltmine_thanakarn2026_maximum_od
     evidence:
     - reference: DOI:10.3389/fbioe.2026.1923905
@@ -87,4 +90,12 @@ curation_history:
     a soil-derived isolate in broth, not an experiment on intact salt-mine soil or a response
     shared by its microbial community. Retain the complete intervention, measurement and inference
     limits. This example does not establish comprehensive habitat mechanism coverage.
+  llm_assisted: true
+- timestamp: '2026-12-13T14:23:23Z'
+  curator: codex-gpt-6
+  action: UPDATE_CAUSAL_GRAPH
+  changes: 'saltmine_thanakarn2026_isolate_medium_response: Represent the culture OD600 assay
+    as EXPERIMENTAL_FACTOR and retain maximum optical density in decreases_maximum_od600_measured_by.
+    Preserve the exact strain and medium contrast, high-OD limitation and similar growth rates;
+    optical density is not a direct viable-cell count. Scientific proposal: reviews/structured/20261212T221647Z-assay-node-types-nine-scoped-proposals/review.yaml.'
   llm_assisted: true

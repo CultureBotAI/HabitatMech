@@ -176,8 +176,113 @@ characteristic_taxa:
   score: 4.0
   rank: 25
   candidate_pool: 1189
+causal_graphs:
+- graph_id: cropland_biome_attard2010_tillage_potential
+  title: Introducing tillage lowers potential nitrite oxidation in cropland surface
+    soil
+  description: A field-management comparison in a barley, pea and wheat rotation at
+    Boigneville, France. The selected NT-versus-NN contrast concerns a laboratory
+    potential assay in the upper 5 cm of soil. It does not establish in-situ nitrogen
+    flux, a whole-profile response or microbial mediation.
+  nodes:
+  - node_id: cropland_biome_attard2010_habitat
+    label: cropland biome
+    node_type: HABITAT
+    description: Ecological setting represented by agricultural crop-rotation plots
+      at Boigneville. Regional biome assignment is contextual; the experiment did
+      not independently measure climactic succession or landscape settlement exclusion.
+    grounding: ENVO:01000245
+  - node_id: cropland_biome_attard2010_soil
+    label: Studied cropland surface-soil compartment
+    node_type: HABITAT
+    description: Upper 0-5 cm of a Haplic Luvisol with deep loam over cracked calcareous
+      material. Ten cores per plot and date were pooled and sieved at 4 mm. The soil
+      compartment is part of the cropland setting and does not redefine the biome
+      as soil.
+  - node_id: cropland_biome_attard2010_tillage
+    label: Introduced tillage versus continued no-till management
+    node_type: EXPERIMENTAL_FACTOR
+    description: After 14 years without tillage, half of each of four plots was tilled
+      in November 2005 (NT); the other half remained no-till (NN). NT received a second
+      tillage in October 2006. Crop rotation and fertilizer amount were shared. The
+      contrast does not use historically tilled controls or the separate tillage-cessation
+      treatment.
+  - node_id: cropland_biome_attard2010_pno
+    label: Potential nitrite oxidation in the upper 5 cm of soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Nitrite consumption measured over 30 hours at 28 C with 150-rpm shaking,
+      using fresh soil equivalent to 3 g dry mass in 30 mL solution with 5 micrograms
+      nitrite-N per gram dry soil. Sampling occurred 0.5, 4, 11 and 17 months after
+      the first intervention. The assay rate is not a directly measured field nitrogen
+      flux.
+  edges:
+  - edge_id: cropland_biome_attard2010_compartment
+    subject: cropland_biome_attard2010_habitat
+    predicate: contains_studied_soil_compartment
+    object: cropland_biome_attard2010_soil
+    evidence:
+    - reference: DOI:10.1111/j.1462-2920.2009.02070.x
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Study site, treatments and soil sampling, printed p. 322, describes crop-rotation
+        field plots and their Haplic Luvisol at Boigneville. Agricultural management
+        supports this bounded cropland context; native biome-level succession and
+        settlement conditions were not independently measured. Soil is a sampled component,
+        not a synonym for the biome.
+  - edge_id: cropland_biome_attard2010_comparison
+    subject: cropland_biome_attard2010_soil
+    predicate: has_studied_management_comparison
+    object: cropland_biome_attard2010_tillage
+    evidence:
+    - reference: DOI:10.1111/j.1462-2920.2009.02070.x
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Experimental procedure, p. 322, describes the November 2005 split of
+        four former no-till plots into NT and NN halves and the October 2006 second
+        tillage. Each treatment has four replicates reported as randomly distributed;
+        separate random allocation of halves is not described. Ten pooled surface
+        cores are subsamples. The selected contrast preserves shared rotation and
+        fertilizer inputs.
+  - edge_id: cropland_biome_attard2010_pno_response
+    subject: cropland_biome_attard2010_tillage
+    predicate: decreases
+    object: cropland_biome_attard2010_pno
+    evidence:
+    - reference: DOI:10.1111/j.1462-2920.2009.02070.x
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Results, p. 316, and visually inspected Figure 1, p. 317, show lower
+        NT open-circle than NN closed-circle PNO at all four post-intervention dates
+        in the 0-5 cm layer, with distinct letters (P<0.05), n=4 and standard-error
+        bars. Assay methods, pp. 322-323, and date-specific Fisher tests, p. 324,
+        support a potential activity response; a full paired/repeated-measures model
+        is not described. Original images confirm microgram units. Do not substitute
+        the historical NN-versus-TT fold difference, extrapolate to deeper soil or
+        infer taxon-mediated causality.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-13T14:23:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'cropland_biome_attard2010_tillage_potential: Use Attard et al. 2010 DOI:10.1111/j.1462-2920.2009.02070.x
+    for the Boigneville crop-rotation field experiment. The original Results, visually
+    inspected Figure 1 and experimental methods support lower potential nitrite oxidation
+    in NT than NN at four post-intervention dates in 0-5 cm soil. Preserve four former
+    no-till plots split into halves, shared agricultural inputs and pooled soil cores.
+    The source reports random distribution but not separate random allocation of halves;
+    date-specific Fisher tests lack a full paired/repeated-measures specification.
+    The 30-hour assay uses 3 g dry-equivalent fresh soil, 30 mL nitrite solution with
+    5 micrograms nitrite-N per gram, 28 C and 150 rpm. Original images correct extracted
+    microgram units. No historical-control fold difference, deeper-layer effect, field
+    nitrogen flux, taxon-mediated causal chain or protein identity is inferred. Crop
+    management is explicit; regional biome succession and settlement conditions remain
+    contextual. This is the same experiment already represented in arable land, not
+    independent replication. Preserve native metadata and the blank rank-18 source
+    taxon label. The existing licensed Wiley TDM original remains local and unregistered,
+    with no new acquisition or sharing claim. Work by Codex GPT-6 with native curation
+    and seeding tools; append actual executed checks and access state when applied.
+    Scientific proposal: reviews/structured/20261213T042149Z-cropland-tillage-potential-proposal/review.yaml.'
+  llm_assisted: true

@@ -178,8 +178,64 @@ characteristic_taxa:
   score: 4.0
   rank: 25
   candidate_pool: 42
+causal_graphs:
+- graph_id: anaerobic_sediment_lovley1986_iron_amendment
+  title: Ferric oxyhydroxide amendment in anaerobic sediment
+  description: A laboratory example using homogenized Potomac tidal-river sediment
+    preincubated anaerobically for at least one month. Table 3 supplies two parallel
+    product responses; no organism, molecular mediator, toxicity conclusion or field
+    flux is assigned.
+  nodes:
+  - node_id: anaerobic_sediment_lovley1986_amendment
+    label: Amorphous ferric oxyhydroxide amendment
+    node_type: EXPERIMENTAL_FACTOR
+    description: 50 micromoles Fe(III) per gram wet sediment versus equal-volume deoxygenated
+      water. Whole-sediment incubations used 5 or 10 mL in 25-mL vessels under N2/CO2
+      (93:7), at 20 degrees C in darkness without shaking.
+  - node_id: anaerobic_sediment_lovley1986_methane
+    label: Methane produced by day 15
+    node_type: CHEMICAL
+    description: Gas-chromatographic methane amount per gram wet sediment, not a field
+      emission rate.
+  - node_id: anaerobic_sediment_lovley1986_ferrous_iron
+    label: Extractable Fe(II) produced by day 15
+    node_type: CHEMICAL
+    description: Operational Fe(II) amount determined using HCl extraction and ferrozine,
+      normalized to wet sediment.
+  edges:
+  - edge_id: anaerobic_sediment_lovley1986_methane_response
+    subject: anaerobic_sediment_lovley1986_amendment
+    predicate: decreases
+    object: anaerobic_sediment_lovley1986_methane
+    evidence:
+    - reference: DOI:10.1128/aem.51.4.683-689.1986
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Table 3 reports a lower treated mean (five incubation replicates; standard
+        deviations). No formal significance test or independent field replication
+        is established.
+  - edge_id: anaerobic_sediment_lovley1986_ferrous_response
+    subject: anaerobic_sediment_lovley1986_amendment
+    predicate: increases
+    object: anaerobic_sediment_lovley1986_ferrous_iron
+    evidence:
+    - reference: DOI:10.1128/aem.51.4.683-689.1986
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Table 3 reports a higher treated mean. The paired products do not isolate
+        an electron-transfer protein or particular microbial population.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-13T14:23:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'anaerobic_sediment_lovley1986_iron_amendment: Add the Lovley and Phillips
+    1986 iron-amendment incubation graph with methane and Fe(II) responses. Preserve
+    preincubated anoxic Potomac sediment, the 15-day laboratory contrast, wet-sediment
+    units, five replicates and descriptive statistics. No formal significance test,
+    universal mechanism or PREGO association repair is asserted. Scientific proposal:
+    reviews/structured/20261212T213104Z-anaerobic-sediment-iron-assay-proposal/review.yaml.'
+  llm_assisted: true

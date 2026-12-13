@@ -15,6 +15,181 @@ source_attestations:
   source_path: Environmental > Terrestrial > Regolith
   mapping_predicate: skos:exactMatch
   notes: 3 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: regolith_amir2003_saprolite_amendment
+  title: Organic amendment of a sampled saprolitic regolith component
+  description: Curator-scoped component example, not a response of an intact regolith
+    layer. Geological profile usage includes saprolite (DOI:10.1002/2016JF003914,
+    section3); the experiment used sieved material from an exposed Tontouta mine saprolite.
+    This is the same experiment cited for the separate saprolite owner, not independent
+    replication.
+  nodes:
+  - node_id: regolith_amir2003_saprolite_organic_mix
+    label: Cellulose, pectin and starch amendment of sampled saprolite
+    node_type: EXPERIMENTAL_FACTOR
+    description: Each powder was supplied at 0.66%, described as a total 2% amendment.
+      Compare with humidified unamended material, without autoclaving or acidification.
+      Three 150-g preparations per treatment were held in 300-mL jars for nine months
+      at 28 C in darkness, initially at 80% field capacity and aerated every ten days.
+  - node_id: regolith_amir2003_saprolite_nickel
+    label: Nickel in the DTPA-extractable fraction
+    node_type: CHEMICAL
+    description: Atomic-absorption measurement normalized to soil mass; operational
+      extractability, not metal speciation or field transport.
+  - node_id: regolith_amir2003_saprolite_cobalt
+    label: Cobalt in the DTPA-extractable fraction
+    node_type: CHEMICAL
+    description: Atomic-absorption measurement normalized to soil mass; no organism,
+      enzyme or acidification mediator is assigned.
+  edges:
+  - edge_id: regolith_amir2003_saprolite_nickel_response
+    subject: regolith_amir2003_saprolite_organic_mix
+    predicate: increases_nine_month_DTPA_extractable_concentration_of
+    object: regolith_amir2003_saprolite_nickel
+    evidence:
+    - reference: DOI:10.1139/w03-039
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Experiment1, Table2: amended versus unamended incubated saprolite; 395
+        versus 342 micrograms per gram soil. The reported significance letters differ
+        at the stated P=0.05 threshold. The complete amendment response does not isolate
+        a microbial mediator or establish a field weathering rate.'
+  - edge_id: regolith_amir2003_saprolite_cobalt_response
+    subject: regolith_amir2003_saprolite_organic_mix
+    predicate: increases_nine_month_DTPA_extractable_concentration_of
+    object: regolith_amir2003_saprolite_cobalt
+    evidence:
+    - reference: DOI:10.1139/w03-039
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Experiment1, Table2: amended versus unamended incubated saprolite; 39
+        versus 22 micrograms per gram soil. The reported significance letters differ
+        at the stated P=0.05 threshold. The complete amendment response does not isolate
+        a microbial mediator or establish a field weathering rate.'
+- graph_id: regolith_napieralski2019_interface_inoculum_response
+  title: Regolith-derived inocula, quartz-diorite oxidation and subsequent acid extraction
+  description: An inoculum-source example from the rindlet-saprolite transition within
+    the sampled Guaba Ridge regolith profile. The laboratory substrate was fresh ground
+    quartz diorite, not the intact regolith layer. Near-neutral incubation and the
+    later nitric-acid extraction are separate assays. This same experiment is also
+    represented under the rock and saprolite-bedrock-interface owners; repeated placement
+    is not independent evidence.
+  nodes:
+  - node_id: regolith_napieralski2019_sampled_regolith
+    label: regolith
+    node_type: HABITAT
+    grounding: ENVO:01000747
+    description: In this example, three natural samples from the rindlet-saprolite
+      transition at Guaba Ridge, Puerto Rico, supplied culture inocula. The original
+      field profile is described as regolith containing soil, saprolite and the outer
+      rindlet zone. This sampled context is narrower than the whole habitat class;
+      no universal stratigraphy or publication-to-GOLD specimen equivalence is asserted.
+  - node_id: regolith_napieralski2019_inoculation
+    label: Live interface inocula in quartz-diorite enrichment cultures
+    node_type: EXPERIMENTAL_FACTOR
+    description: Duplicate reactors for each of three rindlet-saprolite interface
+      inocula (approximately 1 g inoculum) contained 5 g of fresh quartz diorite ground
+      below 45 micrometres in 50 mL artificial groundwater, with sterile air and 5%
+      carbon dioxide, at pH 6.7–7 in the dark for 864 days. Uninoculated sterile reactors
+      were the abiotic controls. This is a whole-inoculum treatment on ground rock;
+      it does not isolate a protein, organism or exclusively iron-mediated pathway.
+  - node_id: regolith_napieralski2019_fe_ratio
+    label: Dilute-HCl-extractable Fe(II) fraction of total iron
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The molar Fe(II)/total-Fe ratio in the solid-phase pool extracted
+      using 0.5 M HCl. A lower ratio indicates oxidation within this extractable pool;
+      it is not the fraction of all iron in the rock that was oxidized.
+  - node_id: regolith_napieralski2019_calcium
+    label: Calcium released in the subsequent nitric-acid extraction
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Calcium measured by ICP-OES after 864-day culture material was extracted
+      for 24 hours with 10 mM nitric acid. This is an acid-challenge endpoint, not
+      elevated dissolved calcium during the near-neutral incubation or a field flux.
+  - node_id: regolith_napieralski2019_magnesium
+    label: Magnesium released in the subsequent nitric-acid extraction
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Magnesium measured in the same 24-hour, 10 mM nitric-acid extraction
+      of endpoint culture material. The comparison tests subsequent acid susceptibility,
+      without identifying a unique mineral source for each ion.
+  - node_id: regolith_napieralski2019_potassium
+    label: Potassium released in the subsequent nitric-acid extraction
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Potassium measured in the same post-incubation nitric-acid assay.
+      Its direction differs from calcium and magnesium, so the result is not generalized
+      as increased release of every major cation.
+  edges:
+  - edge_id: regolith_napieralski2019_inoculum_provenance
+    subject: regolith_napieralski2019_sampled_regolith
+    predicate: supplies_inocula_for
+    object: regolith_napieralski2019_inoculation
+    evidence:
+    - reference: DOI:10.1073/pnas.1909970117
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Field-sampling and enrichment Methods plus original Figure1: interface
+        samples from cores A, B and C were collected at 785, 248 and 627 cm, respectively.
+        Figure1 describes the actual core material as subsurface regolith. This is
+        sampling provenance, not a treatment caused by habitat identity; the illustrative
+        roadcut is distinct from the augered field profile.'
+  - edge_id: regolith_napieralski2019_oxidation
+    subject: regolith_napieralski2019_inoculation
+    predicate: decreases
+    object: regolith_napieralski2019_fe_ratio
+    evidence:
+    - reference: DOI:10.1073/pnas.1909970117
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Results and original Figure 2A: the extractable Fe(II)/total-Fe ratio
+        declined in live diorite cultures, whereas sterile abiotic controls did not
+        show significant oxidation. Points and ranges summarize duplicate cultures
+        for each inoculum. The largest ratio decrease represents about 0.6% of total
+        rock Fe(II), not oxidation of that whole bulk pool. No specific Cyc2 protein
+        or exclusive metabolic pathway is established.'
+  - edge_id: regolith_napieralski2019_calcium_response
+    subject: regolith_napieralski2019_inoculation
+    predicate: increases_subsequent_acid_extractability_of
+    object: regolith_napieralski2019_calcium
+    evidence:
+    - reference: DOI:10.1073/pnas.1909970117
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Results, simulated weathering Methods and original Figure 7B: calcium
+        extraction was greater after microbial oxidation than in the pooled unoxidized
+        comparison. The text reports P=0.0120, while the figure uses two stars defined
+        as P<0.01; retain this discrepancy and claim only the shared P<0.05 direction.
+        Six endpoint biotic cultures are duplicates nested within three inocula; ten
+        unoxidized observations combine time-zero materials and abiotic endpoint controls.
+        This is not a direct field-release or iron-only mediation test.'
+  - edge_id: regolith_napieralski2019_magnesium_response
+    subject: regolith_napieralski2019_inoculation
+    predicate: increases_subsequent_acid_extractability_of
+    object: regolith_napieralski2019_magnesium
+    evidence:
+    - reference: DOI:10.1073/pnas.1909970117
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Results and original Figure 7B report greater magnesium extraction after
+        microbial oxidation (text P=0.0470). The 24-hour acid challenge follows the
+        864-day incubation. Preserve the same nested six-culture and pooled ten-observation
+        comparison as for calcium. No significant increase in aqueous major cations
+        was detected during incubation itself.
+  - edge_id: regolith_napieralski2019_potassium_response
+    subject: regolith_napieralski2019_inoculation
+    predicate: decreases_subsequent_acid_extractability_of
+    object: regolith_napieralski2019_potassium
+    evidence:
+    - reference: DOI:10.1073/pnas.1909970117
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Results and original Figure 7B show lower potassium release in the post-incubation
+        nitric-acid assay. Text P=0.0010 and the three-star figure category (defined
+        as P<0.001) differ at the threshold; retain the reported direction without
+        assigning a more precise significance category. The comparison pools six endpoint
+        biotic reactors (duplicates within three inocula) against ten time-zero and
+        abiotic observations. The authors propose potassium retention in oxidized
+        biotite, but neither structural mediation nor a single mineral source was
+        isolated. Sodium extraction and aqueous major-cation concentrations during
+        incubation did not change significantly.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -33,3 +208,27 @@ curation_history:
     (Environmental > Terrestrial > Regolith). Review #2433. Regolith is a layer of
     loose material covering rock. It is not a terrestrial biome. ENVO:01001275 solid
     layer remains its ontology parent.'
+- timestamp: '2026-12-13T14:23:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'regolith_amir2003_saprolite_amendment: Add both reviewed regolith-context
+    experiments: organic-mixture amendment of a saprolitic component with nine-month
+    DTPA-extractable Ni/Co responses, and regolith-interface inoculation of fresh
+    ground diorite with Fe oxidation followed by a separate acid-extraction assay.
+    Preserve sampling provenance, nested inocula, assay controls, Ca/K reporting discrepancies
+    and shared-study limits. These examples do not measure a whole-regolith field
+    rate or establish a frozen GOLD specimen-to-publication match. Scientific proposal:
+    reviews/structured/20261212T223926Z-regolith-two-experimental-contexts-proposal/review.yaml.'
+  llm_assisted: true
+- timestamp: '2026-12-13T14:23:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'regolith_napieralski2019_interface_inoculum_response: Add both reviewed
+    regolith-context experiments: organic-mixture amendment of a saprolitic component
+    with nine-month DTPA-extractable Ni/Co responses, and regolith-interface inoculation
+    of fresh ground diorite with Fe oxidation followed by a separate acid-extraction
+    assay. Preserve sampling provenance, nested inocula, assay controls, Ca/K reporting
+    discrepancies and shared-study limits. These examples do not measure a whole-regolith
+    field rate or establish a frozen GOLD specimen-to-publication match. Scientific
+    proposal: reviews/structured/20261212T223926Z-regolith-two-experimental-contexts-proposal/review.yaml.'
+  llm_assisted: true

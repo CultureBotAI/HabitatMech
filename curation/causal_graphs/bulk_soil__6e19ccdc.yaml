@@ -31,8 +31,8 @@ causal_graphs:
     description: Both meshes exclude roots; the wider mesh permits fungal hyphal ingrowth. The
       treatment includes the entire mesh/access contrast.
   - node_id: boreal_bulk_third_harvest_nitrogen_loss
-    label: Third-harvest total nitrogen loss from soil bags
-    node_type: STATE
+    label: Total nitrogen in the experimental soil bags
+    node_type: CHEMICAL
     description: Net total nitrogen loss expressed as a percentage of initial bag nitrogen at
       the September 2015 harvest. Total nitrogen was determined by elemental analysis; the endpoint
       does not identify the route by which nitrogen left the bag.
@@ -51,7 +51,7 @@ causal_graphs:
         contrast.
   - edge_id: boreal_bulk_wider_mesh_increases_third_harvest_nitrogen_loss
     subject: boreal_bulk_hypha_permitting_mesh
-    predicate: increases
+    predicate: increases_third_harvest_percentage_loss_of
     object: boreal_bulk_third_harvest_nitrogen_loss
     evidence:
     - reference: PMID:31484931
@@ -72,3 +72,11 @@ curation_history:
   changes: Add an experimentally root-excluded boreal soil mesh-access graph from PMID:31484931.
     Retain the complete 50 versus 1 micrometre treatment, third-harvest nitrogen endpoint and
     limits on allocation of mechanism and replication.
+- timestamp: '2026-12-13T14:23:23Z'
+  curator: codex-gpt-6
+  action: UPDATE_CAUSAL_GRAPH
+  changes: 'boreal_bulk_mesh_access_nitrogen_loss: Represent total nitrogen as CHEMICAL and
+    retain the third-harvest percentage-loss endpoint in increases_third_harvest_percentage_loss_of.
+    Preserve the root-excluding mesh comparison; this is the same experiment as the generic
+    bulk-soil example, not independent replication. Scientific proposal: reviews/structured/20261212T221647Z-assay-node-types-nine-scoped-proposals/review.yaml.'
+  llm_assisted: true

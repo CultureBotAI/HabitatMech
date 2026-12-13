@@ -1,0 +1,90 @@
+identifier: ENVO:01000202
+causal_graphs:
+- graph_id: temperate_broadleaf_chaignaud2018_ah_chloromethane_inhibition
+  title: KCN suppresses chloromethane loss in incubated Ah soil from a temperate beech forest
+  description: The July 2016 Ah-horizon compartment assay at the Steigerwald temperate beech-dominated
+    forest supplies a local soil example within the temperate broadleaf forest biome. The measured
+    response is loss of added headspace chloromethane under laboratory incubation, with and
+    without the complete KCN amendment.
+  nodes:
+  - node_id: temperate_broadleaf_chaignaud2018_habitat
+    label: temperate broadleaf forest biome
+    node_type: HABITAT
+    description: The regional forest setting represented by the temperate, beech-dominated Steigerwald
+      reserve in southern Germany. This does not assert climax succession for each sample patch
+      or a uniform response throughout the biome.
+    grounding: ENVO:01000202
+  - node_id: temperate_broadleaf_chaignaud2018_ah
+    label: Studied Steigerwald Ah-horizon soil
+    node_type: HABITAT
+    description: The authors separately sampled the Ah compartment of sandy-loam Dystric Cambisol
+      in a quasi-pristine deciduous forest. Material from three locations per compartment was
+      pooled in July 2016; the locations are not independent treatment replicates.
+  - node_id: temperate_broadleaf_chaignaud2018_kcn
+    label: KCN amendment in chloromethane microcosms
+    node_type: EXPERIMENTAL_FACTOR
+    description: Nominal 20 mM KCN added as the biological-inhibition control to 125 mL serum
+      bottles flushed with synthetic air and amended to 200 ppm chloromethane. The full chemical
+      treatment is retained; its chemical effects are not separated.
+  - node_id: temperate_broadleaf_chaignaud2018_loss
+    label: Headspace chloromethane loss during incubation
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Decline of residual headspace chloromethane measured by gas chromatography
+      in the July 2016 Ah-compartment experiment. This endpoint is neither demonstrated mineralization
+      to carbon dioxide nor an in situ atmospheric sink rate.
+  edges:
+  - edge_id: temperate_broadleaf_chaignaud2018_compartment
+    subject: temperate_broadleaf_chaignaud2018_habitat
+    predicate: contains_studied_soil_compartment
+    object: temperate_broadleaf_chaignaud2018_ah
+    evidence:
+    - reference: DOI:10.1038/s41396-018-0228-4
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Sampling-site Methods identify the temperate Steigerwald reserve, predominantly
+        European beech with minor oak, and sandy-loam Dystric Cambisol. Compartment Methods
+        explicitly identify the Ah horizon. This edge places a local sampled compartment within
+        the forest setting; it does not equate the biome with soil material.
+  - edge_id: temperate_broadleaf_chaignaud2018_treatment
+    subject: temperate_broadleaf_chaignaud2018_ah
+    predicate: has_studied_amendment
+    object: temperate_broadleaf_chaignaud2018_kcn
+    evidence:
+    - reference: DOI:10.1038/s41396-018-0228-4
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Compartment Methods describe the July 2016 pooled samples, air-flushed 125 mL bottles,
+        200 ppm chloromethane and nominal 20 mM KCN control. The text says duplicate bottles
+        and later triplicate treatments and controls; no definitive replicate count is assigned.
+  - edge_id: temperate_broadleaf_chaignaud2018_response
+    subject: temperate_broadleaf_chaignaud2018_kcn
+    predicate: decreases
+    object: temperate_broadleaf_chaignaud2018_loss
+    evidence:
+    - reference: DOI:10.1038/s41396-018-0228-4
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Compartment Results and original Figure 2C show declining residual chloromethane
+        in the July 2016 Ah samples, with no comparable decline in KCN-treated controls. This
+        controlled contrast supports inhibitor-sensitive loss consistent with biological consumption,
+        without separating chemical effects of KCN. No exact rate, unreported P value, Ah-specific
+        mineralization, methanol stimulation, gene, enzyme or taxon mediator is inferred from
+        the separate mixed-topsoil SIP experiment.
+curation_history:
+- timestamp: '2026-12-13T14:23:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'temperate_broadleaf_chaignaud2018_ah_chloromethane_inhibition: Use Chaignaud et
+    al. 2018 DOI:10.1038/s41396-018-0228-4. The source explicitly describes temperate beech-dominated
+    Steigerwald forest and its separately assayed Ah compartment. Original Figure 2C, visually
+    inspected, supports lower headspace chloromethane loss in nominal 20 mM KCN controls than
+    in untreated July 2016 microcosms. Preserve pooled sampling and the duplicate/triplicate
+    wording inconsistency. The full poison treatment does not separate chemical effects; headspace
+    disappearance is not demonstrated mineralization or field flux. Do not borrow genes, taxa
+    or methanol stimulation from the separate mixed-topsoil SIP experiment. Preserve native
+    identity, definition, parents, synonyms, status, source units and associations. Original
+    PDF and local catalog object are identical; the original XML-suffix file contains PDF bytes.
+    Existing publication remains pending and was not retried. Work by Codex GPT-6 with native
+    causal, seeding and history tools; append actual execution checks when applied. Scientific
+    proposal: reviews/structured/20261213T030239Z-temperate-broadleaf-chloromethane-proposal/review.yaml.'
+  llm_assisted: true

@@ -59,10 +59,14 @@ causal_graphs:
     description: Ten-day incubation endpoint from sieved, frozen and preincubated
       mineral E-horizon samples. It is not the field soil-surface carbon flux.
   - node_id: boreal_mineral_fitted_q10
-    label: Fitted laboratory temperature sensitivity of carbon mineralization
-    node_type: STATE
-    description: Q10 fitted from CO2 production measured at 2, 5, 10 and 15 C. This
-      parameter summarizes the laboratory response over that temperature range.
+    label: Laboratory carbon mineralization at 2, 5, 10 and 15 C
+    node_type: BIOLOGICAL_PROCESS
+    description: Carbon mineralization in prepared mineral E-horizon soil, measured
+      as CO2-C production normalized per gram of soil carbon. Rates were estimated
+      by linear regression over ten-day incubations at 2, 5, 10 and 15 C. The fitted
+      Q10 characterizes the proportional change in this laboratory process rate for
+      a 10 C temperature increase over the studied range; it does not measure field
+      soil-surface carbon flux.
   edges:
   - edge_id: boreal_mineral_has_fertigation_experiment
     subject: boreal_mineral_soil
@@ -101,7 +105,7 @@ causal_graphs:
         per-gram-soil denominator.
   - edge_id: boreal_mineral_fertigation_increases_q10
     subject: boreal_mineral_complete_fertigation
-    predicate: increases
+    predicate: increases_fitted_q10_of
     object: boreal_mineral_fitted_q10
     evidence:
     - reference: PMID:24455147
@@ -171,3 +175,11 @@ curation_history:
     Evidence: https://github.com/CultureBotAI/HabitatMech/pull/2421. Boreal forest
     mineral soil is a soil material within the new boreal forest soil class; the old
     biome parent has been replaced by a material.'
+- timestamp: '2026-12-13T14:23:23Z'
+  curator: codex-gpt-6
+  action: UPDATE_CAUSAL_GRAPH
+  changes: 'boreal_mineral_fertigation_respiration: Represent laboratory carbon mineralization
+    as BIOLOGICAL_PROCESS and retain its fitted temperature response in increases_fitted_q10_of.
+    Preserve the field-replicate and laboratory-incubation scope; the fitted response
+    is not a measured field carbon flux. Scientific proposal: reviews/structured/20261212T221647Z-assay-node-types-nine-scoped-proposals/review.yaml.'
+  llm_assisted: true

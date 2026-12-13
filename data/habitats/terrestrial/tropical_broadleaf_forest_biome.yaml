@@ -176,8 +176,119 @@ characteristic_taxa:
   score: 1.75104
   rank: 25
   candidate_pool: 2101
+causal_graphs:
+- graph_id: tropical_broadleaf_qiao2014_glucose_regimen_priming
+  title: Glucose delivery regimen changes estimated native-carbon respiration in tropical
+    forest soil
+  description: A 170-day incubation of mineral soil from the Xishuangbanna tropical
+    rainforest compares a single initial glucose pulse with monthly or weekly delivery
+    of the same total glucose carbon. The outcome is isotope-partitioned cumulative
+    native-soil-carbon respiration above the water control.
+  nodes:
+  - node_id: tropical_broadleaf_qiao2014_habitat
+    label: tropical broadleaf forest biome
+    node_type: HABITAT
+    description: The regional tropical broadleaved forest setting represented by Xishuangbanna.
+      Regional primary seasonal rainforest is described as climax vegetation; assignment
+      to this biome is an ecological inference. No shared plot identity between papers,
+      patch-specific climax measurement or biome-wide treatment response is asserted.
+    grounding: ENVO:01000200
+  - node_id: tropical_broadleaf_qiao2014_soil
+    label: Studied Xishuangbanna surface mineral soil
+    node_type: HABITAT
+    description: Upper 10 cm mineral soil collected in July 2009 after litter removal
+      at the tropical rainforest station. The sampled soil compartment is distinct
+      from the biome. Air drying, sieving and root picking before incubation do not
+      establish native bulk-soil or a specific horizon identity.
+  - node_id: tropical_broadleaf_qiao2014_regimen
+    label: Single glucose pulse versus monthly or weekly portions
+    node_type: EXPERIMENTAL_FACTOR
+    description: Equal total glucose carbon of 2% initial soil organic carbon, supplied
+      all at the start versus six monthly or 24 weekly portions over 170 days. Four
+      30-g soil bottles per treatment at 20 C and 70% water holding capacity; controls
+      receive water. The whole delivery regimen changes pulse size, timing and residence
+      time together.
+  - node_id: tropical_broadleaf_qiao2014_priming
+    label: Estimated cumulative native-carbon respiration above water control
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Weekly CO2 trapping and carbon-isotope measurements feed a two-endmember
+      source-partition model. Cumulative priming is total treatment CO2-C minus estimated
+      glucose-derived CO2-C minus water-control CO2-C, expressed per initial soil
+      organic carbon. This is a respiratory estimate, not direct carbon-stock loss.
+  edges:
+  - edge_id: tropical_broadleaf_qiao2014_setting
+    subject: tropical_broadleaf_qiao2014_habitat
+    predicate: has_studied_soil_example
+    object: tropical_broadleaf_qiao2014_soil
+    evidence:
+    - reference: DOI:10.1111/gcb.12458
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Qiao Methods, original page 3, identify the Xishuangbanna tropical rainforest
+        station at 560 m, a broadleaved tree assemblage, and July 2009 upper-10-cm
+        mineral-soil sampling after litter removal. The tropical soil is the sole
+        selected arm; subtropical Ailaoshan is not a tropical replicate.
+    - reference: DOI:10.3390/f10030242
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Mani and Cao 2019 study-area Methods describe primary tropical seasonal
+        rainforest below 1000 m as regional climax vegetation and use climate data
+        from the same named station. This supports regional ecological context only.
+        Their primary and secondary plots are not demonstrated to be the Qiao sampling
+        plots, and no climax state is measured at each Qiao patch.
+  - edge_id: tropical_broadleaf_qiao2014_treatment
+    subject: tropical_broadleaf_qiao2014_soil
+    predicate: has_studied_glucose_regimen
+    object: tropical_broadleaf_qiao2014_regimen
+    evidence:
+    - reference: DOI:10.1111/gcb.12458
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Qiao experimental Methods, original pages 3-4: 30 g air-dried, 2-mm-sieved,
+        root-picked soil per 250-mL bottle, preincubated 7 days at 20 C and 60% water
+        holding capacity, then held at 70% during the experiment. Uniformly 13C-labelled
+        glucose supplies 2% initial SOC in each regimen. The authors continuous treatment
+        is 24 weekly pulses, not continuous flow. Four bottle replicates do not establish
+        independent field replication or randomized allocation.'
+  - edge_id: tropical_broadleaf_qiao2014_response
+    subject: tropical_broadleaf_qiao2014_regimen
+    predicate: increases
+    object: tropical_broadleaf_qiao2014_priming
+    evidence:
+    - reference: DOI:10.1111/gcb.12458
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Qiao Results on original page 5 and visually inspected Figure 1e on page
+        6 show positive cumulative priming under the single initial addition, significantly
+        greater than monthly or weekly delivery (authors report Tukey HSD P<0.05).
+        The latter regimens fluctuate around zero. Calculations on page 4 partition
+        trapped CO2 by isotope mixing and subtract water-control respiration. The
+        comparison retains the entire delivery regimen and does not isolate frequency,
+        identify a microbial mediator, measure field flux, or demonstrate stable sequestration.
+        No exact curve values or independent supplementary-table audit are claimed.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-13T14:23:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'tropical_broadleaf_qiao2014_glucose_regimen_priming: Use Qiao et al. 2014
+    DOI:10.1111/gcb.12458, PMID:24293210 for the controlled incubation and Mani and
+    Cao 2019 DOI:10.3390/f10030242 for regional vegetation context. Original methods,
+    isotope calculations, Results and visually inspected Figure 1e support greater
+    estimated cumulative native-carbon priming under one initial glucose pulse than
+    monthly or weekly portions of the same total glucose carbon. Preserve the 170-day,
+    20 C, 70% water-holding-capacity conditions, four bottle replicates and entire
+    delivery regimen. Treat the estimated respiratory outcome as an environmental
+    measurement. The regional biome inference does not establish identical plots or
+    per-patch climax state. Do not infer a frequency-only effect, root-exudation experiment,
+    causal climate contrast, biochemical mediator, field carbon stock or stable sequestration.
+    Preserve native metadata. Qiao is reused from its validated local publication-pending
+    original; Mani/Cao is an openly licensed primary PDF from a public mirror; its
+    registration was still running at source capture, so the later actual terminal
+    outcome must be recorded before history is applied. Work by Codex GPT-6 with native
+    causal, seeding and history tools; append actual execution checks and source-access
+    outcome when applied. Scientific proposal: reviews/structured/20261213T032646Z-tropical-broadleaf-glucose-regimen-proposal/review.yaml.'
+  llm_assisted: true

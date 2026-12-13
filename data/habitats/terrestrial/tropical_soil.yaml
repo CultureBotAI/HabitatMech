@@ -225,11 +225,15 @@ causal_graphs:
     description: Twenty-four weekly portions versus one initial addition of the same
       total glucose-C; the authors call weekly pulses continuous addition.
   - node_id: tropical_calculated_net_carbon_balance
-    label: Calculated net laboratory carbon balance at day 170
-    node_type: STATE
-    description: Unrespired added glucose-C minus primed native soil C; this calculated
-      balance does not identify stable mineral-associated carbon or long-term field
-      sequestration.
+    label: 170-day tropical-soil isotope-partitioning incubation assay
+    node_type: EXPERIMENTAL_FACTOR
+    description: Laboratory soil-incubation assay combining weekly CO2 trapping, titration,
+      isotope-ratio measurements and an end-member mixing model. The day-170 carbon
+      balance is calculated as unrespired added glucose-C minus primed native soil
+      C, expressed per unit of starting soil organic carbon. Primed native C is treatment
+      CO2-C minus estimated glucose-derived CO2-C minus water-control CO2-C. This
+      calculated balance does not identify stable mineral-associated carbon or long-term
+      field sequestration.
   edges:
   - edge_id: tropical_soil_has_single_glucose_pulse
     subject: tropical_soil
@@ -299,7 +303,7 @@ causal_graphs:
         bulk-soil compartment.
   - edge_id: tropical_weekly_glucose_pulses_increases_calculated_net_carbon_balance
     subject: tropical_weekly_glucose_pulses
-    predicate: increases
+    predicate: increases_calculated_day_170_net_carbon_balance_in
     object: tropical_calculated_net_carbon_balance
     evidence:
     - reference: PMID:24293210
@@ -329,3 +333,13 @@ curation_history:
   changes: Add a scoped tropical-soil laboratory graph from PMID:24293210. Preserve
     equal total glucose input, distinct pulse regimes and isotope-partitioned endpoints;
     do not infer a native root-free compartment or long-term field carbon storage.
+- timestamp: '2026-12-13T14:23:23Z'
+  curator: codex-gpt-6
+  action: UPDATE_CAUSAL_GRAPH
+  changes: 'tropical_soil_glucose_input_timing: Represent the isotope-traced soil
+    incubation as EXPERIMENTAL_FACTOR and retain calculated day-170 net carbon balance
+    in increases_calculated_day_170_net_carbon_balance_in. Preserve the repeated versus
+    single glucose-input contrast and mass-balance definition; do not claim field
+    sequestration or independently verified long-term stabilization. Scientific proposal:
+    reviews/structured/20261212T221647Z-assay-node-types-nine-scoped-proposals/review.yaml.'
+  llm_assisted: true

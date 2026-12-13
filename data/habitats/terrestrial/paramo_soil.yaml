@@ -43,11 +43,14 @@ causal_graphs:
       came from one separate Matarredonda block and must not be treated as replicated
       Sumapaz measurements or an exact temperature dose for this graph.
   - node_id: paramo_soil_lasso2021_bay_decay
-    label: Bagged bay-leaf litter decay rate at Sumapaz
-    node_type: QUALITY
-    description: Fitted annual decay constant for approximately 1 g of air-dried,
-      UV-sterilized Laurus nobilis leaves in 1 mm nylon-mesh bags anchored on the
-      soil surface in July 2016 and sampled through 24 months. Mass loss is an integrated
+    label: Surface litterbag assay using bay leaves at Sumapaz
+    node_type: EXPERIMENTAL_FACTOR
+    description: Field litterbag assay using approximately 1 g of air-dried, UV-sterilized
+      Laurus nobilis leaves in 1 mm nylon-mesh bags anchored on the soil surface in
+      July 2016. One bag per plot was collected at 1, 3, 6, 12, 18 and 24 months,
+      cleaned, dried and weighed. The annual decay constant was estimated from the
+      slope of log percent mass remaining against time, constrained to the initial
+      100% mass, and reported as a positive magnitude. Mass loss is an integrated
       field endpoint; microbial respiration, photodegradation and other loss processes
       were not separately quantified.
   - node_id: paramo_soil_lasso2021_total_c
@@ -78,7 +81,7 @@ causal_graphs:
         site, Matarredonda, is not pooled into this graph.
   - edge_id: paramo_soil_lasso2021_bay_response
     subject: paramo_soil_lasso2021_otc
-    predicate: decreases
+    predicate: decreases_fitted_annual_decay_constant_measured_by
     object: paramo_soil_lasso2021_bay_decay
     evidence:
     - reference: DOI:10.3389/fevo.2021.615006
@@ -168,4 +171,12 @@ curation_history:
     experimental scope and stable graph/node/edge identifier. These items are NO_QUOTE,
     not validated abstract quotations. No evidence exception is added; strict evidence
     revalidation is pending.'
+  llm_assisted: true
+- timestamp: '2026-12-13T14:23:23Z'
+  curator: codex-gpt-6
+  action: UPDATE_CAUSAL_GRAPH
+  changes: 'paramo_soil_lasso2021_sumapaz_otc: Represent the bay-leaf litterbag assay
+    as EXPERIMENTAL_FACTOR and retain its fitted annual decay constant in decreases_fitted_annual_decay_constant_measured_by.
+    Preserve paired-block, open-top-chamber and litterbag scope; do not isolate microbial
+    decomposition from other mass-loss processes. Scientific proposal: reviews/structured/20261212T221647Z-assay-node-types-nine-scoped-proposals/review.yaml.'
   llm_assisted: true

@@ -84,8 +84,106 @@ characteristic_taxa:
   score: 3.0
   rank: 4
   candidate_pool: 4
+causal_graphs:
+- graph_id: steppe_zhao2016_rainfall_treatment_soil_respiration
+  title: Rainfall reduction and addition alter laboratory respiration of sampled steppe
+    soil
+  description: A randomized field rainfall experiment in Duolun County supplies topsoil
+    for a 2012 laboratory respiration assay. The selected -60% and +40% treatments
+    are each compared with ambient rainfall; the response is not assumed to increase
+    monotonically across all rainfall levels.
+  nodes:
+  - node_id: steppe_zhao2016_habitat
+    label: steppe
+    node_type: HABITAT
+    description: The semiarid temperate steppe at Duolun County is the experimental
+      setting. Its 0-10 cm topsoil is the assayed compartment.
+    grounding: ENVO:00000262
+  - node_id: steppe_zhao2016_reduction
+    label: 60% rainfall reduction relative to ambient
+    node_type: EXPERIMENTAL_FACTOR
+    description: Seasonal June-September rainfall interception since 2010, with six
+      randomized field plots per treatment. V-shaped plexiglass shelters exclude rain.
+  - node_id: steppe_zhao2016_addition
+    label: 40% rainfall addition relative to ambient
+    node_type: EXPERIMENTAL_FACTOR
+    description: Seasonal manual additions after rainfall events since 2010, with
+      six randomized field plots per treatment. Flat plexiglass in ambient and addition
+      plots addresses shading.
+  - node_id: steppe_zhao2016_respiration
+    label: Laboratory respiration of sampled steppe topsoil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Carbon dioxide released by fresh soil during 14 days at 25 C in darkness,
+      collected by alkali absorption and titration. Visible roots were removed before
+      incubation. This author-described microbial respiration endpoint is not in-situ
+      whole-soil heterotrophic flux.
+  edges:
+  - edge_id: steppe_zhao2016_reduction_context
+    subject: steppe_zhao2016_habitat
+    predicate: undergoes_experimental_treatment
+    object: steppe_zhao2016_reduction
+    evidence:
+    - reference: DOI:10.1038/srep24317
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods describe a randomized complete block design with six 4 x 4 m
+        plots at each of seven rainfall levels. This edge denotes treatment of steppe
+        plots, not the whole biome.
+  - edge_id: steppe_zhao2016_addition_context
+    subject: steppe_zhao2016_habitat
+    predicate: undergoes_experimental_treatment
+    object: steppe_zhao2016_addition
+    evidence:
+    - reference: DOI:10.1038/srep24317
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: The +40% treatment and ambient comparator are part of the same randomized
+        field experiment. Four cores were pooled per plot; cores do not increase the
+        field replicate count.
+  - edge_id: steppe_zhao2016_reduction_response
+    subject: steppe_zhao2016_reduction
+    predicate: decreases
+    object: steppe_zhao2016_respiration
+    evidence:
+    - reference: DOI:10.1038/srep24317
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Figure 4a shows lower 2012 respiration for -60% rainfall (letter group
+        d) than ambient rainfall (bc). Each value represents six plot composites,
+        incubated as fresh 20 g aliquots at 25 C for 14 days. Assay water-content
+        normalization is unspecified; this is the total field-treatment response retained
+        in the laboratory assay, not an isolated microbial acclimation mechanism.
+  - edge_id: steppe_zhao2016_addition_response
+    subject: steppe_zhao2016_addition
+    predicate: increases
+    object: steppe_zhao2016_respiration
+    evidence:
+    - reference: DOI:10.1038/srep24317
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Figure 4a shows higher 2012 respiration for +40% rainfall (letter group
+        a) than ambient rainfall (bc), with six plot composites per treatment. The
+        omnibus Table 1 P<0.001 is not an exact pairwise P value. No field-flux conversion,
+        direct carbon-use efficiency, PLFA mediation or taxon-specific mechanism is
+        inferred; the +60% treatment does not justify a universal increasing response.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-13T14:23:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'steppe_zhao2016_rainfall_treatment_soil_respiration: Use Zhao et al. 2016
+    DOI:10.1038/srep24317, complete primary main text and original Figure 4 visually
+    inspected. Encode -60% rainfall decreasing and +40% rainfall increasing the 2012
+    laboratory respiration endpoint relative to ambient. Six randomized field plots
+    per treatment supplied pooled topsoil; four cores per plot are not extra replicates.
+    Fresh 20 g soil was incubated at 25 C for 14 days. Preserve the field-treatment
+    versus laboratory-endpoint distinction and unspecified assay moisture normalization.
+    No field-flux conversion, direct carbon-use efficiency, PLFA mediator or taxon
+    activity is inferred. Retain SEEDED status and source metadata. Source files are
+    durable locally with Drive publication pending. Work by Codex GPT-6 using native
+    causal, seeding and history tools; record actual execution checks when applied.
+    Scientific proposal: reviews/structured/20261213T023746Z-steppe-rainfall-soil-respiration-proposal/review.yaml.'
+  llm_assisted: true

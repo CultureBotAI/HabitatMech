@@ -175,8 +175,153 @@ characteristic_taxa:
   score: 4.0
   rank: 25
   candidate_pool: 1755
+causal_graphs:
+- graph_id: temperate_coniferous_zosso2021_warming_lipid_responses
+  title: Whole-soil warming changes measured lipids in a coniferous forest soil profile
+  description: 'The Blodgett field experiment compares warmed and control plots in
+    a conifer-dominated forest. Three separate lipid measurements respond after 4.5
+    years: subsoil PLFA concentration, deeper core-lipid brGDGT concentration and
+    the profile-level anteiso/iso PLFA ratio. Their depth ranges and proxy limitations
+    remain distinct.'
+  nodes:
+  - node_id: temperate_coniferous_zosso2021_habitat
+    label: temperate coniferous forest biome
+    node_type: HABITAT
+    description: Regional ecological setting represented by the Blodgett coniferous
+      forest in the Sierra Nevada. The original describes a Mediterranean climate
+      with mean annual air temperature 12.5 C and dominant pine, cedar and fir species.
+      Temperate coniferous classification is an ecological inference; canopy light
+      attenuation and patch-specific climax state were not measured.
+    grounding: ENVO:01000211
+  - node_id: temperate_coniferous_zosso2021_soil
+    label: Studied Blodgett mineral-soil profile
+    node_type: HABITAT
+    description: Alfisol of granitic origin sampled in 10 cm increments to 90 cm after
+      removing the organic horizon in April 2018. This local mineral-soil profile
+      is a compartment within the forest setting, not the biome identity.
+  - node_id: temperate_coniferous_zosso2021_warming
+    label: Field whole-soil warming regimen versus control
+    node_type: EXPERIMENTAL_FACTOR
+    description: Three paired blocks each contained one warmed and one control circular
+      plot of 3 m diameter. Resistance heaters maintained about +4 C at 20-100 cm
+      and +2.6 C above 20 cm for 4.5 years. Controls contained sand-filled steel pipes.
+      The full field regimen includes accompanying drying and carbon changes; it is
+      not an isolated temperature-only contrast.
+  - node_id: temperate_coniferous_zosso2021_plfa
+    label: PLFA concentration in 30-90 cm soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Extracted phospholipid fatty acids quantified by gas chromatography
+      as nanomoles per gram soil. This depth-qualified concentration is a microbial
+      lipid proxy, not a direct cell count or a universally reduced biomass measurement.
+  - node_id: temperate_coniferous_zosso2021_brgdgt
+    label: Core-lipid brGDGT concentration in 50-90 cm soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Extracted branched glycerol dialkyl glycerol tetraethers semi-quantified
+      by HPLC-APCI-MS using a synthetic internal standard. This concentration does
+      not uniquely determine microbial necromass turnover, and its selected response
+      is restricted to the deeper subset.
+  - node_id: temperate_coniferous_zosso2021_ratio
+    label: Profile-level anteiso/iso PLFA ratio
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Ratio of measured anteiso to iso branched phospholipid fatty acids
+      analyzed across the sampled profile. A lower ratio does not by itself distinguish
+      membrane physiological adaptation from changes in community composition.
+  edges:
+  - edge_id: temperate_coniferous_zosso2021_compartment
+    subject: temperate_coniferous_zosso2021_habitat
+    predicate: contains_studied_soil_compartment
+    object: temperate_coniferous_zosso2021_soil
+    evidence:
+    - reference: DOI:10.5194/soil-7-477-2021
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Site and sampling Methods 2.1, p. 479, describe Blodgett coniferous forest
+        at about 38.91 N, 120.66 W, with ponderosa pine, sugar pine, incense cedar,
+        white fir and Douglas fir dominant. Reported Mediterranean climate, 12.5 C
+        mean annual air temperature and 1660 mm annual rainfall support regional ecological
+        classification. No canopy light measurement or plot-specific climax state
+        is inferred. Organic horizons were removed before mineral-soil sampling.
+  - edge_id: temperate_coniferous_zosso2021_treatment
+    subject: temperate_coniferous_zosso2021_soil
+    predicate: has_studied_whole_soil_warming_comparison
+    object: temperate_coniferous_zosso2021_warming
+    evidence:
+    - reference: DOI:10.5194/soil-7-477-2021
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: 'Methods 2.1, p. 479: three blocks of paired 3 m warmed/control plots,
+        vertical resistance heaters and shallow heating rings, about +4 C at 20-100
+        cm and +2.6 C above 20 cm. Sampling in April 2018 followed 4.5 years of warming.
+        Random assignment within pairs is not stated. Discussion 4.2 reports accompanying
+        drying; the complete field treatment is retained rather than treating temperature,
+        water content or carbon availability as an isolated mediator.'
+  - edge_id: temperate_coniferous_zosso2021_plfa_response
+    subject: temperate_coniferous_zosso2021_warming
+    predicate: decreases
+    object: temperate_coniferous_zosso2021_plfa
+    evidence:
+    - reference: DOI:10.5194/soil-7-477-2021
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Results 3.3, p. 481, and original Figure 1b, p. 482, report 28% lower
+        PLFA concentration in warmed 30-90 cm soil (mixed-effects subset model P<0.01,
+        F=9.69). Models use block, treatment, depth and interaction. Methods 2.3 permit
+        depth subsets after interaction testing or visual inspection, so this is an
+        exploratory conditional subset result, not a prespecified per-depth test.
+        Chloroform-fumigation microbial biomass carbon showed no significant overall
+        treatment response (P=0.59); the lipid response is not generalized to all
+        biomass measurements.
+  - edge_id: temperate_coniferous_zosso2021_brgdgt_response
+    subject: temperate_coniferous_zosso2021_warming
+    predicate: decreases
+    object: temperate_coniferous_zosso2021_brgdgt
+    evidence:
+    - reference: DOI:10.5194/soil-7-477-2021
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Results 3.4, pp. 482-483, and original Figure 1c report lower core-lipid
+        brGDGT concentration in warmed 50-90 cm soil (subset model P<0.01, F=12.13).
+        The whole-profile comparison is not significant (P=0.28). Retain the depth-subset
+        selection limitation and semi-quantitative assay; neither individual-bin significance
+        nor altered necromass decomposition rate is established.
+  - edge_id: temperate_coniferous_zosso2021_ratio_response
+    subject: temperate_coniferous_zosso2021_warming
+    predicate: decreases
+    object: temperate_coniferous_zosso2021_ratio
+    evidence:
+    - reference: DOI:10.5194/soil-7-477-2021
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Results 3.3, p. 481, and original Figure 3, p. 482, show a lower anteiso/iso
+        PLFA ratio under warming in the profile model (P=0.01, F=7.44). This is a
+        composition measurement, not a demonstrated physiological mediator. No arrow
+        connects it to PLFA loss, brGDGT loss, a particular taxon, soil respiration
+        or climate feedback. Plotted error bars are not used to assign significance
+        to each depth interval.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-13T14:23:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'temperate_coniferous_zosso2021_warming_lipid_responses: Use Zosso et al.
+    2021 DOI:10.5194/soil-7-477-2021 for the Blodgett whole-soil warming experiment.
+    Original Methods, Results and visually inspected Figures 1-4 support three distinct
+    measured responses after 4.5 years: lower PLFA concentration at 30-90 cm, lower
+    core-lipid brGDGT concentration at 50-90 cm, and a lower profile-level anteiso/iso
+    PLFA ratio. Preserve three paired blocks, different warming magnitudes above and
+    below 20 cm, the complete field regimen and accompanying drying. Random assignment
+    is not stated and depth subsets may follow interaction testing or visual inspection.
+    Retain nonsignificant microbial biomass carbon and whole-profile brGDGT comparisons.
+    Lipid concentrations do not directly measure cell counts or necromass turnover;
+    the ratio does not isolate physiological adaptation. Do not connect endpoints
+    as mediators or infer a respiration or climate-feedback chain. Temperate coniferous
+    classification is an ecological inference from climate and vegetation. Preserve
+    native metadata. Reuse validated CC BY original PDF/XML and byte-identical durable
+    local objects; historical receipts show pending publication and no new shared
+    claim is made. Work by Codex GPT-6 with native causal, seeding and history tools;
+    append actual executed checks and access outcome when applied. Scientific proposal:
+    reviews/structured/20261213T035700Z-temperate-coniferous-lipid-response-proposal/review.yaml.'
+  llm_assisted: true

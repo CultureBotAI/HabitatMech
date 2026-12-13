@@ -1,0 +1,70 @@
+identifier: ENVO:00000384
+causal_graphs:
+- graph_id: river_bed_arce2018_rainfall_ammonia_oxidation_assay
+  title: Simulated rainfall increases assay-estimated ammonia oxidation after six weeks of drying
+  description: A local laboratory comparison on sampled riverbed sediment; no general rewetting
+    response or specific microbial mediator is established.
+  nodes:
+  - node_id: river_bed_arce2018_habitat
+    label: river bed
+    node_type: HABITAT
+    description: The Fredersdorfer Muehlenfliess riverbed supplies the studied sediment example.
+    grounding: ENVO:00000384
+  - node_id: river_bed_arce2018_sediment
+    label: Sampled sediment used in deep microcosm layers
+    node_type: HABITAT
+    description: Repacked 3-15 cm layer, prepared from 0-15 cm field sediment; microcosm depth
+      is not an undisturbed field horizon.
+  - node_id: river_bed_arce2018_rainfall
+    label: 21 mm artificial rainfall versus no rainfall after six dry weeks
+    node_type: EXPERIMENTAL_FACTOR
+    description: Nitrogen-free simulated rain applied at 25 degrees C; three microcosms per
+      treatment cell.
+  - node_id: river_bed_arce2018_assay
+    label: Assay-estimated ammonia-oxidation rate
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Sediment collected 24 hours later; 72-hour paired acetylene-inhibition assay,
+      expressed per dry sediment mass and time.
+  edges:
+  - edge_id: river_bed_arce2018_source
+    subject: river_bed_arce2018_habitat
+    predicate: provides_studied_sediment
+    object: river_bed_arce2018_sediment
+    evidence:
+    - reference: DOI:10.3389/fmicb.2018.02794
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: 'Sediment Collection and Microcosm Set Up: three points within one reach; sieved
+        and repacked.'
+  - edge_id: river_bed_arce2018_comparison
+    subject: river_bed_arce2018_sediment
+    predicate: has_studied_rainfall_comparison
+    object: river_bed_arce2018_rainfall
+    evidence:
+    - reference: DOI:10.3389/fmicb.2018.02794
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Sediment Sampling and Analysis preserves an operational inhibitor-based estimate,
+        not a field flux.
+  - edge_id: river_bed_arce2018_response
+    subject: river_bed_arce2018_rainfall
+    predicate: increases_assay_estimated_rate
+    object: river_bed_arce2018_assay
+    evidence:
+    - reference: DOI:10.3389/fmicb.2018.02794
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Results AO Rates, Table 1, Figure 3B and detailed Discussion. Confined to the deep
+        layer after six weeks; no exact effect size or rainfall-pairwise P-value is asserted.
+curation_history:
+- timestamp: '2026-12-13T14:23:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'river_bed_arce2018_rainfall_ammonia_oxidation_assay: Use Arce et al. 2018, DOI:10.3389/fmicb.2018.02794.
+    Preserve the six-week drying contrast, 21 mm artificial rainfall versus none, repacked deep
+    microcosm layer and operational acetylene-inhibition rate. The sampled riverbed supplies
+    material; laboratory depth is not an undisturbed field horizon. Do not infer taxon-specific
+    mediation, isolated N2O pathways or uniform responses. The original CC BY PDF is durably
+    imported locally with publication pending. Work by Codex GPT-6 with native tools; append
+    actual executed checks and access state when applied. Scientific proposal: reviews/structured/20261213T053258Z-river-bed-rainfall-assay-proposal/review.yaml.'
+  llm_assisted: true

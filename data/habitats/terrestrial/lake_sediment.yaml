@@ -37,8 +37,51 @@ characteristic_taxa:
   score: 3.0
   rank: 1
   candidate_pool: 1
+causal_graphs:
+- graph_id: lake_sediment_lovley1983_molybdate_response
+  title: Molybdate addition in Lawrence Lake sediment
+  description: Laboratory response of mixed surface sediment from oligotrophic Lawrence
+    Lake, Michigan. This example does not establish a field flux, universal lake response,
+    or involvement of the record-associated taxon.
+  nodes:
+  - node_id: lake_sediment_lovley1983_molybdate
+    label: Sodium molybdate addition
+    node_type: EXPERIMENTAL_FACTOR
+    description: Molybdate versus untreated sediment; methods report a final concentration
+      range of 1–2 mM, without assigning an exact concentration to the selected comparison.
+      Sediment was transferred under nitrogen and incubated at 10 degrees C in darkness.
+  - node_id: lake_sediment_lovley1983_methane
+    label: Methane
+    node_type: CHEMICAL
+    description: Methane production measured by gas chromatography, expressed per
+      liter of incubated sediment per hour.
+  edges:
+  - edge_id: lake_sediment_lovley1983_methane_response
+    subject: lake_sediment_lovley1983_molybdate
+    predicate: increases_twenty_hour_production_rate_of
+    object: lake_sediment_lovley1983_methane
+    evidence:
+    - reference: DOI:10.1128/aem.45.1.187-192.1983
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Table 1, 5 October: five incubation replicates per treatment; control
+        mean 0.97 ± 0.09 micromoles per liter per hour (standard error), treated/control
+        ratio 3.91. No exact P value or treated standard error is reported. Replicates
+        do not establish independent lakes.'
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-13T14:23:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'lake_sediment_lovley1983_molybdate_response: Add the 5 October, 20-hour
+    molybdate versus untreated methane-production-rate contrast from Table 1 of Lovley
+    and Klug 1983, DOI:10.1128/aem.45.1.187-192.1983. Preserve oligotrophic Lawrence
+    Lake surface sediment, nitrogen handling, 10 C dark incubation, five incubation
+    replicates and the reported 1–2 mM Methods range. Encode the measured assay response
+    without claiming field flux, a tested sulfate-competition mediator, exact selected
+    dose or independent lake replication. Preserve the unrelated PREGO taxon association
+    and SEEDED status. Scientific proposal: reviews/structured/20261212T225221Z-lake-sediment-source-resolved-proposal/review.yaml.'
+  llm_assisted: true

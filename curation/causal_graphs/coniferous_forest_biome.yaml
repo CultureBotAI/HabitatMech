@@ -1,0 +1,109 @@
+identifier: ENVO:01000196
+causal_graphs:
+- graph_id: coniferous_biome_bodeker2014_pine_humus_salt_response
+  title: Pine-humus ammonium-sulfate treatment lowers extractable potential peroxidase activity
+  description: A two-day field comparison of ammonium sulfate against potassium sulfate in boreal
+    Scots-pine humus near Jadraas, Sweden, supplies a local soil example within coniferous forest
+    biome. Water-extractable ammonium and potential manganese-peroxidase activity are separate
+    measured responses to the complete salt comparison.
+  nodes:
+  - node_id: coniferous_biome_bodeker2014_habitat
+    label: coniferous forest biome
+    node_type: HABITAT
+    description: The regional setting represented by the boreal Scots-pine forest near Jadraas.
+      Scope follows ecological interpretation and the committed boreal-to-coniferous biome subclass
+      relation; the paper does not assign ENVO IDs. No patch-specific canopy density, light
+      exclusion, climax succession or universal biome response is inferred.
+    grounding: ENVO:01000196
+  - node_id: coniferous_biome_bodeker2014_humus
+    label: Studied pine-forest Oe/Oa humus
+    node_type: HABITAT
+    description: Humus from the named pine site, with intact litter and mineral soil removed.
+      The separate subarctic birch site is not a coniferous-forest replicate. Humus is represented
+      as a local sampled compartment, not the whole biome.
+  - node_id: coniferous_biome_bodeker2014_salt
+    label: Ammonium sulfate compared with potassium sulfate
+    node_type: EXPERIMENTAL_FACTOR
+    description: Twenty-nine plots per salt treatment, alternating along two transects. Each
+      20 by 20 cm plot received 250 mL of 57 mM salt solution through 25 injections at 2-10
+      cm depth; the ammonium-sulfate dose was 10 g N/m2. Sulfate was matched but potassium was
+      replaced by ammonium; this is not an isolated nitrogen effect.
+  - node_id: coniferous_biome_bodeker2014_mnp
+    label: Extractable potential manganese-peroxidase activity
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: DMAB/MBTH oxidation in humus-water extracts with manganese and peroxide at
+      25 C, with EDTA background and boiled controls. The potential activity per hour and g
+      organic matter was measured two days after field treatment. It does not identify a specific
+      protein or measure field organic-carbon loss.
+  - node_id: coniferous_biome_bodeker2014_ammonium
+    label: Water-extractable ammonium concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Flow-injection analysis of water extracts from three pooled surrounding humus
+      cores per sampled plot, two days after treatment, expressed as ammonium nitrogen per g
+      organic matter. This is not an in situ pore-water measurement.
+  edges:
+  - edge_id: coniferous_biome_bodeker2014_compartment
+    subject: coniferous_biome_bodeker2014_habitat
+    predicate: contains_studied_soil_compartment
+    object: coniferous_biome_bodeker2014_humus
+    evidence:
+    - reference: DOI:10.1111/nph.12791
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Field-site and sampling Methods identify the boreal Scots-pine forest and retained
+        Oe/Oa humus. The native ontology places the boreal biome within coniferous forest biome.
+        This is a scoped ecological and hierarchy inference; it does not equate humus material
+        with biome identity.
+  - edge_id: coniferous_biome_bodeker2014_treatment
+    subject: coniferous_biome_bodeker2014_humus
+    predicate: has_studied_perturbation
+    object: coniferous_biome_bodeker2014_salt
+    evidence:
+    - reference: DOI:10.1111/nph.12791
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Field Methods specify 29 pine-site plots per salt, alternating allocation, matched
+        sulfate solutions and sampling after two days. Allocation was not reported randomized.
+        Preserve the ammonium-versus-potassium substitution and the complete compound comparison.
+  - edge_id: coniferous_biome_bodeker2014_activity_response
+    subject: coniferous_biome_bodeker2014_salt
+    predicate: decreases
+    object: coniferous_biome_bodeker2014_mnp
+    evidence:
+    - reference: DOI:10.1111/nph.12791
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Original Figure 1b and the pine-site discussion show lower extractable potential
+        activity after ammonium-sulfate treatment than in potassium-sulfate controls. The assay
+        is described in Methods. Table 3 separately tests measured ammonium concentration, so
+        its association P value is not a treatment-contrast P value. No specific fungal protein,
+        transcript repression, abundance change or field carbon flux is inferred.
+  - edge_id: coniferous_biome_bodeker2014_ammonium_response
+    subject: coniferous_biome_bodeker2014_salt
+    predicate: increases
+    object: coniferous_biome_bodeker2014_ammonium
+    evidence:
+    - reference: DOI:10.1111/nph.12791
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Original Figure 1a and Results show higher water-extractable ammonium in pine-site
+        amended plots after two days. This is a separate response to the salt comparison; no
+        causal mediation edge from measured ammonium to peroxidase activity is asserted. The
+        plot design does not prove complete assay data for all 58 plots.
+curation_history:
+- timestamp: '2026-12-13T14:23:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'coniferous_biome_bodeker2014_pine_humus_salt_response: Use Bodeker et al. 2014 DOI:10.1111/nph.12791,
+    PMID:24725281. Original methods and visually inspected Figure 1 support higher extractable
+    ammonium and lower potential manganese-peroxidase activity after ammonium-sulfate treatment
+    than potassium-sulfate controls in Oe/Oa humus at the boreal Scots-pine site. The native
+    boreal-to-coniferous subclass relation supplies a broader regional context; do not invent
+    canopy, light or succession measurements. Preserve alternating allocation, 29 plots per
+    treatment, two-day sampling and the complete matched-sulfate cation substitution. Represent
+    both outcomes as environmental measurements, with no mediation edge, protein assignment
+    or field carbon-stock implication. Preserve native definition, parents, synonyms, status,
+    source units and associations. The validated local Wiley PDF matches its durable publication-pending
+    catalog object; no upload retry occurred. Work by Codex GPT-6 with native causal, seeding
+    and history tools; append actual execution checks when applied. Scientific proposal: reviews/structured/20261213T031151Z-coniferous-biome-pine-humus-salt-proposal/review.yaml.'
+  llm_assisted: true
