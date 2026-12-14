@@ -49,8 +49,8 @@ parameters rather than flattening them into one unsupported claim.
 |---|---:|---|---|---:|
 | HOST_ASSOCIATED | 1,656 | | EXACT | 1,042 |
 | ENGINEERED | 489 | | UNGROUNDED | 1,049 |
-| AQUATIC | 470 | | NARROW | 916 |
-| TERRESTRIAL | 360 | | NOT_APPLICABLE | 106 |
+| AQUATIC | 471 | | NARROW | 916 |
+| TERRESTRIAL | 359 | | NOT_APPLICABLE | 106 |
 | OTHER | 173 | | CLOSE | 93 |
 | FOOD | 59 | | BROAD | 12 |
 | AIR | 7 | |  |  |
@@ -58,7 +58,7 @@ parameters rather than flattening them into one unsupported claim.
 
 167 records are attested by at least two sources; 18 are attested by four or more.
 
-**1,425 records (44.3%) are `REVIEWED`;** the remaining 1,793 are `SEEDED`.
+**1,426 records (44.3%) are `REVIEWED`;** the remaining 1,792 are `SEEDED`.
 <!-- END GENERATED CORPUS STATS -->
 
 Run `just report` for the detailed live report. Class-level decisions deliberately

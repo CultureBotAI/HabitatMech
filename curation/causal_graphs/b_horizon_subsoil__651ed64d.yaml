@@ -1,7 +1,7 @@
 identifier: habitatmech:GOLD.fd21f91e1f
 causal_graphs:
 - graph_id: boreal_b_horizon_profile_carbon_response
-  title: 'Boreal B horizon: reconstructed-profile effects on mycelium and plant carbon'
+  title: 'Boreal B horizon: reconstructed-profile effects on plant-carbon tracer pools'
   description: Mahmood et al. 2024 reconstructed podzol profiles using O-, E- and illuvial B-horizon
     soils from an old Scots pine forest at Jadraas, central Sweden, at the boreal to boreonemoral
     boundary. Sieved native soils were arranged in 2.1-L containers planted with six pine seedlings
@@ -15,14 +15,12 @@ causal_graphs:
     by centrifugation and filtered at 0.45 micrometres. The causal exposure is the complete
     reconstructed-profile treatment, which changes both O and B soil amounts and nutrient inventories.
     It does not isolate nitrogen availability, organic matter chemistry or field soil depth.
-    The reported mycelial-biomass endpoint is based on the study sampling system; it is not
-    a census of all fungal biomass in intact forest subsoil. Detailed supplemental harvest Methods
-    S1 could not be retrieved from the inspected public routes; no unverified conversion from
-    mesh-bag mass to whole-layer mass is supplied. 13C in bulk soil and soil solution is retained
-    as a separate tracer endpoint from clean mycelial mass. No causal edge is inferred from
-    regressions among these responses. Natural magnesium and nitrogen isotope patterns and fungal
-    amplicon associations do not by themselves identify a mineral-weathering enzyme or isolate
-    a fungal species as the cause. Long-term carbon storage was not measured.
+    The graph retains 13C measured in bulk soil and filtered soil solution as distinct tracer
+    pools. These measurements do not separate fungal and root-derived contributions or quantify
+    a fungal growth rate. No causal edge is inferred from regressions among these responses.
+    Natural magnesium and nitrogen isotope patterns and fungal amplicon associations do not
+    by themselves identify a mineral-weathering enzyme or isolate a fungal species as the cause.
+    Long-term carbon storage was not measured.
   nodes:
   - node_id: boreal_b_horizon_soil
     label: Boreal forest soil B horizon
@@ -35,11 +33,6 @@ causal_graphs:
     node_type: EXPERIMENTAL_FACTOR
     description: The HOM versus MOM comparison changes O soil from 400 to 600 g and B soil from
       650 to 250 g, with 800 g E soil and total profile volume held constant.
-  - node_id: boreal_b_reported_mycelium
-    label: Reported B-layer mycelial biomass endpoint
-    node_type: STATE
-    description: The endpoint plotted as mg per soil layer in Figure 2B, obtained using the
-      two-compartment mycelial sampling system. Supplementary scaling details remain unverified.
   - node_id: boreal_b_soil_tracer
     label: Recently assimilated plant carbon detected in B-horizon soil
     node_type: CHEMICAL
@@ -74,19 +67,6 @@ causal_graphs:
         a one-week chase. Mycelium was sampled using two-compartment 50-micrometre mesh bags
         with inner horizon soil and outer glass beads. Soil solutions at final harvest were
         obtained by centrifugation and filtered at 0.45 micrometres.
-  - edge_id: boreal_b_profile_increases_reported_mycelium
-    subject: boreal_b_composite_profile_treatment
-    predicate: increases
-    object: boreal_b_reported_mycelium
-    evidence:
-    - reference: PMID:37697631
-      supports: SUPPORT
-      evidence_source: LABORATORY
-      notes: Primary Results and visually inspected Figure 2B show a higher reported B-layer
-        mycelial-biomass endpoint in HOM than MOM; the distinct letter groups indicate P < 0.05,
-        n = 3. Keep the whole-profile contrast and author-reported endpoint explicit. No exact
-        biomass multiplier or independent reconstruction of the uninspected supplemental scaling
-        calculation is claimed.
   - edge_id: boreal_b_profile_increases_soil_tracer
     subject: boreal_b_composite_profile_treatment
     predicate: increases
@@ -127,4 +107,36 @@ curation_history:
     Apply only the reviewed type/wording substitutions for boreal_b_soil_tracer, boreal_b_solution_tracer;
     preserve stable identities, treatment directions, assay scope, source evidence and earlier
     history. No new graph or independent experiment is added.
+  llm_assisted: true
+- timestamp: '2026-12-14T13:23:00Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: 'boreal_b_horizon_profile_carbon_response: Revise Boreal B horizon: reconstructed-profile
+    effects on plant-carbon tracer pools. Mahmood et al. 2024 reconstructed podzol profiles
+    using O-, E- and illuvial B-horizon soils from an old Scots pine forest at Jadraas, central
+    Sweden, at the boreal to boreonemoral boundary. Sieved native soils were arranged in 2.1-L
+    containers planted with six pine seedlings and grown for fourteen months in a phytotron.
+    The high-organic-layer treatment contained 600 g O soil, 800 g E soil and 250 g B soil;
+    the medium treatment contained 400 g O soil, 800 g E soil and 650 g B soil. The low and
+    no-organic-layer treatments also changed both O and B quantities while maintaining overall
+    profile volume. In the final month, three microcosms per treatment were selected for 13CO2
+    labelling in eight-hour episodes on three days, followed by a one-week chase. Mycelium was
+    sampled using two-compartment 50-micrometre mesh bags with inner horizon soil and outer
+    glass beads. Soil solutions at final harvest were obtained by centrifugation and filtered
+    at 0.45 micrometres. The causal exposure is the complete reconstructed-profile treatment,
+    which changes both O and B soil amounts and nutrient inventories. It does not isolate nitrogen
+    availability, organic matter chemistry or field soil depth. The graph retains 13C measured
+    in bulk soil and filtered soil solution as distinct tracer pools. These measurements do
+    not separate fungal and root-derived contributions or quantify a fungal growth rate. No
+    causal edge is inferred from regressions among these responses. Natural magnesium and nitrogen
+    isotope patterns and fungal amplicon associations do not by themselves identify a mineral-weathering
+    enzyme or isolate a fungal species as the cause. Long-term carbon storage was not measured.
+    Evidence: PMID:37697631. Retire only node boreal_b_reported_mycelium and edge boreal_b_profile_increases_reported_mycelium
+    because the mycelial-mass quantity is not faithfully represented by cellular STATE. Preserve
+    the contextual edge and two tracer response edges exactly. This does not reject the reported
+    biomass contrast or infer root-versus-fungal mediation. Preserve source attestations and
+    all prior actual graph events. Scientific proposal: reviews/structured/20261214T014830Z-boreal-b-tracer-only-repair-proposal/review.yaml.
+    This seventeen-owner composition reproduces the complete reviewed projection and preserves
+    3,201 unrelated concepts. Actual forced canary, generated products and acceptance remain
+    required after the authoritative write.'
   llm_assisted: true

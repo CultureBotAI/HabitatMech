@@ -125,8 +125,68 @@ characteristic_taxa:
   score: 1.00189
   rank: 18
   candidate_pool: 18
+causal_graphs:
+- graph_id: seep_fleming2018_azide_iron_accumulation
+  title: Azide response in freshwater iron-mat enrichments
+  description: Material from the Lakeside Drive freshwater iron seep supplied mixed-culture
+    enrichments. Azide addition reduced their assayed Fe(III) accumulation. This is
+    a laboratory treatment response, not a field flux estimate.
+  nodes:
+  - node_id: seep_fleming2018_habitat
+    label: seep
+    node_type: HABITAT
+    grounding: ENVO:01000262
+    description: Lakeside Drive freshwater iron-mat sampling context.
+  - node_id: seep_fleming2018_factor
+    label: Azide addition to iron-mat enrichments
+    node_type: EXPERIMENTAL_FACTOR
+    description: Five micromolar azide versus no azide in freshly inoculated, filtered
+      site water with FeS, incubated in darkness at 26 degrees Celsius.
+  - node_id: seep_fleming2018_response
+    label: Assayed Fe(III) accumulation in the enrichments
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: seep_fleming2018_context
+    subject: seep_fleming2018_habitat
+    predicate: provides_sample_for_experimental_system
+    object: seep_fleming2018_factor
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0017769
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods characterize the Lakeside Drive site as a freshwater iron seep.
+    - reference: DOI:10.1128/AEM.02239-17
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: Collection and enrichment methods identify the source material and assay.
+  - edge_id: seep_fleming2018_effect
+    subject: seep_fleming2018_factor
+    predicate: decreases_assayed
+    object: seep_fleming2018_response
+    evidence:
+    - reference: DOI:10.1128/AEM.02239-17
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: Results, Energy fueling, reports reduced Fe(III) accumulation with azide.
+        The comparison concerns xenic enrichments and a nonspecific inhibitor; it
+        does not isolate a species or molecular mechanism. Replicate allocation is
+        unclear. No significance claim, numerical effect size, pure-culture identity
+        or field response is inferred.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-14T13:23:00Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'seep_fleming2018_azide_iron_accumulation: Add Azide response in freshwater
+    iron-mat enrichments. Material from the Lakeside Drive freshwater iron seep supplied
+    mixed-culture enrichments. Azide addition reduced their assayed Fe(III) accumulation.
+    This is a laboratory treatment response, not a field flux estimate. Evidence:
+    DOI:10.1128/AEM.02239-17, DOI:10.1371/journal.pone.0017769. Preserve source attestations
+    and all prior actual graph events. Scientific proposal: reviews/structured/20261214T035355Z-seep-azide-iron-response-proposal/review.yaml.
+    This seventeen-owner composition reproduces the complete reviewed projection and
+    preserves 3,201 unrelated concepts. Actual forced canary, generated products and
+    acceptance remain required after the authoritative write.'
+  llm_assisted: true

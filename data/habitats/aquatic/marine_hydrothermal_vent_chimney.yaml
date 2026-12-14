@@ -1,0 +1,122 @@
+identifier: ENVO:01000129
+label: marine hydrothermal vent chimney
+definition: A column of solid material which has been progressively deposited around
+  a hydrothermal vent.
+definition_source: ENVO
+habitat_category: AQUATIC
+grounding_status: EXACT
+mapping_status: REVIEWED
+synonyms:
+- synonym_text: marine hydrothermal vent chimneys
+  synonym_type: RELATED_SYNONYM
+  source: PREGO
+parent_habitats:
+- ENVO:01001885
+source_attestations:
+- source: PREGO
+  source_id: ENVO:01000129
+  source_label: marine hydrothermal vent chimney
+  assertion_count: 1
+  assertion_unit: TAXON
+  score: 4.0
+  evidence_channels: environmental_samples
+characteristic_taxa:
+- taxon_id: NCBITaxon:36987
+  source: PREGO
+  score: 4.0
+  rank: 1
+  candidate_pool: 1
+causal_graphs:
+- graph_id: marine_chimney_pillot2021_current_consumption
+  title: Chimney-inoculated cultures consume more cathodic current
+  description: A laboratory enrichment from one Capelinhos active black-smoker chimney
+    sample provides a bounded example for the marine chimney habitat. In polarized
+    microbial electrochemical systems, inoculated cultures showed greater current
+    consumption than uninoculated controls; current declined after autoclaving. This
+    comparison does not establish natural vent electrical flux, a particular electron-uptake
+    mechanism, carbon transfer between named organisms or gene mediation.
+  nodes:
+  - node_id: marine_chimney_pillot2021_habitat
+    label: marine hydrothermal vent chimney
+    node_type: HABITAT
+    grounding: ENVO:01000129
+    description: The PL583-8 fragment came from an active black smoker at Capelinhos
+      in the Lucky Strike field. It is a publication-specific sample, not an identified
+      match to the historical PREGO association in this record.
+  - node_id: marine_chimney_pillot2021_inoculated_culture
+    label: Chimney-inoculated polarized cultures
+    node_type: EXPERIMENTAL_FACTOR
+    description: Crushed chimney material inoculated cultures maintained at 80 degrees
+      C in the reported mineral-medium and electron-acceptor conditions. The comparison
+      is with the corresponding uninoculated systems, not an isolated taxon or a manipulation
+      of one nutrient independently of the other culture conditions.
+  - node_id: marine_chimney_pillot2021_current
+    label: Increased cathodic current consumption
+    node_type: BIOLOGICAL_PROCESS
+    description: Chronoamperometry measured the culture-system current response. This
+      is not a direct measurement of biomass, in situ productivity or a specific organism's
+      carbon fixation. No effect size, variance or significance is assigned.
+  edges:
+  - edge_id: marine_chimney_pillot2021_culture_context
+    subject: marine_chimney_pillot2021_habitat
+    predicate: supplies_studied_culture_inoculum
+    object: marine_chimney_pillot2021_inoculated_culture
+    evidence:
+    - reference: DOI:10.1038/s41598-021-94135-2
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Methods identifies the PL583-8 chimney fragment and its use
+        as the culture inoculum. The habitat-context edge does not make every marine
+        chimney equivalent to the enriched community or to the native PREGO taxon.
+  - edge_id: marine_chimney_pillot2021_inoculation_response
+    subject: marine_chimney_pillot2021_inoculated_culture
+    predicate: increases
+    object: marine_chimney_pillot2021_current
+    evidence:
+    - reference: DOI:10.1038/s41598-021-94135-2
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Results compares rising inoculated-system current with stable
+        uninoculated controls and reports a decline after autoclaving. The main Methods
+        describes these controls. Figure 1 shows inoculated time series, not the control
+        curves. Independent reactor replication is not established; analytical triplicates
+        elsewhere are not reactor replicates. Retain only the qualitative current
+        response. Neither current alone nor amplicon associations identify direct
+        versus mediated electron uptake, a particular species' activity or an in situ
+        vent mechanism. The supplementary PDF remains unread, and inconsistent numerical
+        summaries are not imported.
+curation_history:
+- timestamp: '2026-08-16T05:58:02Z'
+  curator: seed_from_sources
+  action: SEEDED_FROM_SOURCES
+  changes: 'Seeded from data/raw/ inventories; attested by PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-14T00:00:00Z'
+  curator: codex-gpt-6
+  action: REVIEW
+  changes: 'Reviewed and endorsed the seeder''s own resolution. ITEM review of PREGO
+    ENVO:01000129: retain exact identity as marine hydrothermal vent chimney and its
+    existing ontology genus. Classify the explicitly marine chimney habitat as AQUATIC,
+    overriding the automatic terrestrial category. The vendored ontology label and
+    Pillot et al. (2021), DOI:10.1038/s41598-021-94135-2, Methods identify a marine
+    active black-smoker chimney sample. That publication supplies an independent bounded
+    culture example; it does not identify the historical PREGO sample. Preserve the
+    frozen PREGO taxon-count unit, score and source association. The unlabeled NCBITaxon:36987
+    association is ecologically discordant and remains a separate provenance finding;
+    this habitat-identity decision does not endorse its characteristic presence or
+    make it a mechanism participant. (source concept habitatmech:PREGO.1c3ed8b041)'
+- timestamp: '2026-12-14T13:23:00Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'marine_chimney_pillot2021_current_consumption: Add Chimney-inoculated
+    cultures consume more cathodic current. A laboratory enrichment from one Capelinhos
+    active black-smoker chimney sample provides a bounded example for the marine chimney
+    habitat. In polarized microbial electrochemical systems, inoculated cultures showed
+    greater current consumption than uninoculated controls; current declined after
+    autoclaving. This comparison does not establish natural vent electrical flux,
+    a particular electron-uptake mechanism, carbon transfer between named organisms
+    or gene mediation. Evidence: DOI:10.1038/s41598-021-94135-2. Preserve source attestations
+    and all prior actual graph events. Scientific proposal: reviews/structured/20261214T051436Z-marine-chimney-current-response-proposal/review.yaml.
+    This seventeen-owner composition reproduces the complete reviewed projection and
+    preserves 3,201 unrelated concepts. Actual forced canary, generated products and
+    acceptance remain required after the authoritative write.'
+  llm_assisted: true

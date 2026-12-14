@@ -13,7 +13,6 @@ synonyms:
   source: PREGO
 parent_habitats:
 - ENVO:00000247
-- ENVO:00000446
 source_attestations:
 - source: GOLD
   source_id: gold.ecosystem:4687
@@ -37,6 +36,53 @@ characteristic_taxa:
   score: 4.0
   rank: 1
   candidate_pool: 1
+causal_graphs:
+- graph_id: mud_volcano_slobodkin2024_c14_air_headspace
+  title: Air-headspace contrast in a Gladkovsky mud-pool sample
+  description: Sample C14 from a terrestrial mud volcano had lower assayed methane
+    oxidation with an air headspace than without air. This is a laboratory sample
+    comparison, not a universal oxygen effect or a field emission rate.
+  nodes:
+  - node_id: mud_volcano_slobodkin2024_habitat
+    label: mud volcano
+    node_type: HABITAT
+    grounding: ENVO:00000402
+    description: Gladkovsky mud-pool sediment C14 supplied the experimental material.
+  - node_id: mud_volcano_slobodkin2024_factor
+    label: Air-headspace incubation of sample C14
+    node_type: EXPERIMENTAL_FACTOR
+    description: The air treatment retained a 2 cubic centimetre gas phase with 2
+      cubic centimetres of sediment in a syringe. Parallel incubations without air
+      received the same labelled methane assay. Incubation lasted one day near field
+      temperature; pre-fixed samples served as controls.
+  - node_id: mud_volcano_slobodkin2024_rate
+    label: Radiotracer-derived methane oxidation rate
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The assay includes methane-derived carbon recovered in carbon dioxide,
+      dissolved organic carbon and biomass. It does not identify a specific organism
+      or electron acceptor.
+  edges:
+  - edge_id: mud_volcano_slobodkin2024_context
+    subject: mud_volcano_slobodkin2024_habitat
+    predicate: provides_sample_for_experimental_system
+    object: mud_volcano_slobodkin2024_factor
+    evidence:
+    - reference: DOI:10.3390/microorganisms12071349
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods 2.1-2.2 and Table 1 identify the collection setting and C14 sample.
+  - edge_id: mud_volcano_slobodkin2024_response
+    subject: mud_volcano_slobodkin2024_factor
+    predicate: decreases_assayed
+    object: mud_volcano_slobodkin2024_rate
+    evidence:
+    - reference: DOI:10.3390/microorganisms12071349
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Results 3.2 and visually inspected Figure 1, C14 bars. No numerical effect
+        size or statistical significance is asserted. Assay replication is not reported
+        in the inspected Methods or caption. The complete headspace contrast does
+        not isolate dissolved oxygen from gas-transfer effects.
 curation_history:
 - timestamp: '2026-08-13T00:00:00Z'
   curator: claude-opus-5
@@ -61,3 +107,28 @@ curation_history:
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD, PREGO. Grounding:
     EXACT.'
+- timestamp: '2026-12-14T00:00:00Z'
+  curator: codex-gpt-6
+  action: SOURCE_PARENT_EXCLUDED
+  changes: Excluded GOLD source-path parent contribution ENVO:00000446 for habitatmech:GOLD.fef26d8345
+    (Environmental > Terrestrial > Mud volcano). Exclude only the exact GOLD terrestrial-biome
+    context contribution to ENVO:00000402 mud volcano. A mud volcano is a geological
+    feature, not a biome. Preserve the independent frozen ontology ENVO:00000247 volcano
+    superclass, canonical identity and definition, both source attestations, 14 GOLD
+    ORGANISM assertions across three source nodes, the PREGO TAXON count, synonym,
+    taxon entry, mapping status and prior history. The unchanged taxon entry is not
+    newly certified by this hierarchy correction; the ontology volcano definition
+    also retains its upstream scope.
+- timestamp: '2026-12-14T13:23:00Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'mud_volcano_slobodkin2024_c14_air_headspace: Add Air-headspace contrast
+    in a Gladkovsky mud-pool sample. Sample C14 from a terrestrial mud volcano had
+    lower assayed methane oxidation with an air headspace than without air. This is
+    a laboratory sample comparison, not a universal oxygen effect or a field emission
+    rate. Evidence: DOI:10.3390/microorganisms12071349. Preserve source attestations
+    and all prior actual graph events. Scientific proposal: reviews/structured/20261214T031521Z-mud-volcano-c14-graph-and-parent-proposal/review.yaml.
+    This seventeen-owner composition reproduces the complete reviewed projection and
+    preserves 3,201 unrelated concepts. Actual forced canary, generated products and
+    acceptance remain required after the authoritative write.'
+  llm_assisted: true

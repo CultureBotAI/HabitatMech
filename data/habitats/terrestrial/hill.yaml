@@ -144,8 +144,75 @@ characteristic_taxa:
   score: 3.0
   rank: 11
   candidate_pool: 11
+causal_graphs:
+- graph_id: hill_qiu2023_chamber_treatment_incubation_respiration
+  title: Hilltop chamber treatment reduces subsequent soil-incubation CO2 efflux
+  description: A semi-arid grassland hilltop example from Qiu et al. (2023). The exposure
+    is the complete five-year open-top-chamber treatment, followed by a common-condition
+    soil incubation. It does not isolate temperature from other chamber effects, establish
+    a fungal mediator, or measure field CO2 flux in the sampling year.
+  nodes:
+  - node_id: hill_qiu2023_habitat
+    label: hill
+    node_type: HABITAT
+    grounding: ENVO:00000083
+  - node_id: hill_qiu2023_chamber_treatment
+    label: Five-year field open-top-chamber treatment
+    node_type: EXPERIMENTAL_FACTOR
+    description: Randomized field treatment at Yunwu Mountains Natural Preserve, with
+      four blocks and ambient or reduced precipitation; sampled in August 2020.
+  - node_id: hill_qiu2023_incubation_respiration
+    label: Soil respiration assayed as incubation CO2 efflux
+    node_type: BIOLOGICAL_PROCESS
+    description: Composite 0-10 cm soil samples, sieved and cleared of visible plant
+      residues, incubated aerobically for 28 days at 25 degrees C and 60 percent water-holding
+      capacity. Organism contributions and abiotic CO2 were not partitioned.
+  edges:
+  - edge_id: hill_qiu2023_has_studied_treatment
+    subject: hill_qiu2023_habitat
+    predicate: has_studied_treatment
+    object: hill_qiu2023_chamber_treatment
+    evidence:
+    - reference: DOI:10.1002/mlf2.12098
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: 'Methods, study site and experimental design: the experimental plots
+        are explicitly on a largely flat hilltop. This contextual link is not evidence
+        that hill geometry causes the treatment response. Local relief was not quantified.'
+  - edge_id: hill_qiu2023_chamber_reduces_incubation_efflux
+    subject: hill_qiu2023_chamber_treatment
+    predicate: decreases
+    object: hill_qiu2023_incubation_respiration
+    evidence:
+    - reference: DOI:10.1002/mlf2.12098
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Results and Figure 1 report lower mean incubation CO2 efflux for the
+        field chamber treatment across precipitation levels. The four-block factorial
+        comparison supports the whole treatment response. Correlations and structural
+        equation models do not establish fungal causation; field efflux in 2020 was
+        not measured.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-14T13:23:00Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'hill_qiu2023_chamber_treatment_incubation_respiration: Add a bounded hilltop
+    chamber-treatment response measured by soil incubation. Qiu et al. (2023), DOI:10.1002/mlf2.12098,
+    PMID:38818267, places the randomized field experiment on a hilltop and reports
+    decreased mean incubation CO2 efflux following five years of open-top-chamber
+    treatment. The exposure is the complete chamber treatment; the endpoint is the
+    subsequent standardized 28-day soil incubation. Preserve the distinction from
+    temperature-only effects, fungal mediation and in-situ field flux. Local relief
+    was not quantified. Original main text and captions were read, but figure pixels
+    and supplementary contents remain uninspected. The validated CC BY 4.0 XML is
+    locally durable with Drive publication pending. Preserve the exact hill identity,
+    source units and all eleven inherited taxon associations without newly certifying
+    characteristic presence. Scientific proposal: reviews/structured/20261214T053307Z-hill-chamber-incubation-response-proposal/review.yaml.
+    This seventeen-owner composition reproduces the complete reviewed projection and
+    preserves 3,201 unrelated concepts. Actual curation events, forced canaries, generation
+    and acceptance remain required.'
+  llm_assisted: true

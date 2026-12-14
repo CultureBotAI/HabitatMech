@@ -11,7 +11,6 @@ synonyms:
   source: GOLD
 parent_habitats:
 - ENVO:01000255
-- habitatmech:GOLD.46abb9a153
 source_attestations:
 - source: GOLD
   source_id: gold.ecosystem:5972
@@ -20,6 +19,54 @@ source_attestations:
   mapping_predicate: skos:exactMatch
   assertion_count: 1
   assertion_unit: ORGANISM
+causal_graphs:
+- graph_id: speleothem_ercole2001_live_isolate_precipitation
+  title: Carbonate precipitation in cultures of speleothem isolates
+  description: Live flowstone isolates produced carbonate crystals in laboratory cultures;
+    uninoculated and autoclaved-cell controls lacked detectable precipitation. This
+    comparison does not establish natural speleothem formation rates.
+  nodes:
+  - node_id: speleothem_ercole2001_habitat
+    label: speleothem
+    node_type: HABITAT
+    grounding: ENVO:00000327
+    description: Flowstone material sampled in Stiffe's Cave supplied the selected
+      isolates.
+  - node_id: speleothem_ercole2001_factor
+    label: Live flowstone-isolate inoculation of B-4M cultures
+    node_type: EXPERIMENTAL_FACTOR
+    description: Selected isolates were tested in aerobic plate cultures at three
+      temperatures, with uninoculated medium and autoclaved-cell controls. Experiments
+      were reported in triplicate; these are laboratory replicates.
+  - node_id: speleothem_ercole2001_process
+    label: Microbially induced carbonate crystal precipitation
+    node_type: BIOLOGICAL_PROCESS
+    description: Detectable culture crystals, principally calcite by X-ray diffraction;
+      no exclusive enzyme, metabolic pathway or field-community mechanism is assigned.
+  edges:
+  - edge_id: speleothem_ercole2001_context
+    subject: speleothem_ercole2001_habitat
+    predicate: provides_isolates_for_experimental_system
+    object: speleothem_ercole2001_factor
+    evidence:
+    - reference: DOI:10.5038/1827-806X.30.1.6
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Sample descriptions and isolate selection, printed pages 72 and 74.
+  - edge_id: speleothem_ercole2001_response
+    subject: speleothem_ercole2001_factor
+    predicate: enabled_detectable_precipitation_in
+    object: speleothem_ercole2001_process
+    evidence:
+    - reference: DOI:10.5038/1827-806X.30.1.6
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      snippet: No precipitation was detected in un-inoculated controls media or in
+        media that had been inoculated with autoclaved bacterial cells.
+      notes: Publisher abstract quoted verbatim; Methods and Results, printed pages
+        72-75, provide the assay scope. Extracted article text was read; original
+        figure pixels were unavailable. No quantitative temperature response, significance
+        threshold or strain-specific effect is asserted.
 curation_history:
 - timestamp: '2026-08-12T00:00:00Z'
   curator: claude-opus-5
@@ -31,3 +78,44 @@ curation_history:
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: EXACT.'
+- timestamp: '2026-12-14T00:00:00Z'
+  curator: codex-gpt-6
+  action: SOURCE_PARENT_EXCLUDED
+  changes: Excluded GOLD source-path parent contribution habitatmech:GOLD.46abb9a153
+    for habitatmech:GOLD.c9e3601950 (Environmental > Terrestrial > Deep subsurface
+    > Cave > Speleothems). Exclude only the exact GOLD cave-context parent contribution
+    to ENVO:00000327 speleothem. The frozen ENVO definition identifies a secondary
+    mineral deposit formed in caves; the GOLD parent denotes the cave environment,
+    not a strictly broader kind of mineral deposit. Preserve the independent ENVO:01000255
+    mineral deposit superclass, canonical identity and definition, one ORGANISM assertion,
+    GOLD Speleothems synonym, mapping status and prior history. This is a hierarchy
+    correction, not evidence of a microbial mechanism or identity with any experimental
+    sample.
+- timestamp: '2026-12-14T13:23:00Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'speleothem_ercole2001_live_isolate_precipitation: Add Carbonate precipitation
+    in cultures of speleothem isolates. Live flowstone isolates produced carbonate
+    crystals in laboratory cultures; uninoculated and autoclaved-cell controls lacked
+    detectable precipitation. This comparison does not establish natural speleothem
+    formation rates. Evidence: DOI:10.5038/1827-806X.30.1.6. Preserve source attestations
+    and all prior actual graph events. Scientific proposal: reviews/structured/20261214T025846Z-speleothem-culture-graph-and-parent-proposal/review.yaml.
+    This seventeen-owner composition reproduces the complete reviewed projection and
+    preserves 3,201 unrelated concepts. Actual forced canary, generated products and
+    acceptance remain required after the authoritative write.'
+  llm_assisted: true
+- timestamp: '2026-12-14T13:36:38Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: 'speleothem_ercole2001_live_isolate_precipitation: Replaced the speleothem
+    culture-response quotation from Ercole et al. (2001), DOI:10.5038/1827-806X.30.1.6,
+    with the publisher abstract sentence identifying uninoculated and autoclaved-cell
+    controls. The previous quotation is verified in the Results (printed page 75),
+    but the shared validator checks abstracts only. The newly acquired publisher abstract
+    was read and cached separately with source URL, original hash and journal license
+    attribution; full article retrieval remains unavailable. The reviewed graph, causal
+    scope, stable identifiers, laboratory conditions and qualitative endpoint are
+    unchanged. No Results text was mislabeled as an abstract and no validator exception
+    was added. This follows the applied graph event and history/other/speleothem/2026-12-14T132506Z-codex-gpt-6-58698f.yaml.
+    Overlay validation and regenerated-record checks are recorded separately.'
+  llm_assisted: true
