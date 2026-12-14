@@ -24,6 +24,55 @@ source_attestations:
   source_path: Environmental > Terrestrial > Deep subsurface > Aquifer > Rock core/Sediment
   assertion_count: 1
   assertion_unit: ORGANISM
+causal_graphs:
+- graph_id: aquifer_matrix_lear2007_acetate_iron
+  title: Acetate increases Fe(II) accumulation in aquifer sediment incubations
+  description: A laboratory example using Cambodian aquifer sediment SY9IIb. The comparison
+    is acetate amendment versus an unamended control, without added arsenate. It does
+    not establish an in-situ release rate.
+  nodes:
+  - node_id: aquifer_matrix_lear2007_habitat
+    label: aquifer rock or sediment
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.20fb5b0162
+    description: Fine-grained sediment collected at nine meters depth in Kean Svay,
+      Cambodia, represents the sediment component of this material class.
+  - node_id: aquifer_matrix_lear2007_factor
+    label: Addition of ten millimolar carbon-13-labeled acetate
+    node_type: EXPERIMENTAL_FACTOR
+    description: Sediment slurries in artificial groundwater were incubated under
+      nitrogen, in the dark at twenty degrees C, for thirty days.
+  - node_id: aquifer_matrix_lear2007_endpoint
+    label: Greater acid-extractable Fe(II) after thirty days
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The ferrozine assay measured Fe(II) following hydrochloric acid extraction
+      of sediment slurry. This is not a field reduction rate or a measurement confined
+      to dissolved iron.
+  edges:
+  - edge_id: aquifer_matrix_lear2007_context
+    subject: aquifer_matrix_lear2007_habitat
+    predicate: provides_material_for_experimental_system
+    object: aquifer_matrix_lear2007_factor
+    evidence:
+    - reference: DOI:10.1128/AEM.01654-06
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Methods, Experimental outline: SY9IIb sediment, three replicate microcosms
+        per treatment, twenty grams sediment and forty milliliters artificial groundwater.
+        No equivalence to an exact GOLD specimen is asserted.'
+  - edge_id: aquifer_matrix_lear2007_response
+    subject: aquifer_matrix_lear2007_factor
+    predicate: increased_acid_extractable_ferrous_iron
+    object: aquifer_matrix_lear2007_endpoint
+    evidence:
+    - reference: DOI:10.1128/AEM.01654-06
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Results, Acetate utilization and the microbial reduction of Fe(III)
+        and As(V), and Figure 1b: the day-thirty acetate-only treatment had greater
+        Fe(II) accumulation than the unamended control. Retain the community incubation
+        scope; no organism-specific, reductase-specific or universal aquifer response
+        is assigned.'
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -52,3 +101,14 @@ curation_history:
     is a related geologic body and not an is-a parent. parent_mode=REPLACE drops the
     source-derived Aquifer parent because the material composes an aquifer rather
     than being a kind of aquifer.
+- timestamp: '2026-12-14T04:19:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'aquifer_matrix_lear2007_acetate_iron: Added the reviewed graph. A laboratory
+    example using Cambodian aquifer sediment SY9IIb. The comparison is acetate amendment
+    versus an unamended control, without added arsenate. It does not establish an
+    in-situ release rate. Historical scientific proposal: reviews/structured/20261213T225650Z-aquifer-matrix-acetate-assay-proposal/review.yaml.
+    The exact execution-base composition and overlay schema passed before this authoritative-input
+    write. Native session history, record/site regeneration and full application acceptance
+    remain pending.'
+  llm_assisted: true

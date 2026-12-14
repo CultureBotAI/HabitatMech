@@ -5,7 +5,6 @@ grounding_status: NARROW
 mapping_status: SEEDED
 parent_habitats:
 - ENVO:00002007
-- habitatmech:GOLD.e00433021f
 source_attestations:
 - source: GOLD
   source_id: gold.ecosystem:4542
@@ -15,8 +14,136 @@ source_attestations:
   assertion_count: 2
   assertion_unit: ORGANISM
   notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: geologic_sediment_hayakawa2013_nitrate_and_sterilization_responses
+  title: Nitrate-addition and autoclaving responses in sulfide-deposit sediment
+  description: Two separate laboratory experiments use geological sediment from the
+    near-surface volcanic sulfide deposit at Goshogake, Japan. A nitrate-addition
+    contrast increases measured sulfate accumulation, while a separate autoclaving
+    contrast increases remaining nitrate-N. The riverbed material is a scoped example
+    for this broader sediment record; responses are not attributed to every GOLD source
+    member or an exclusive organism, electron donor or field pathway.
+  nodes:
+  - node_id: geologic_sediment_hayakawa2013_habitat
+    label: geological sediment sampled from a volcanic sulfide deposit
+    node_type: HABITAT
+    description: Sediment collected at 10-20 cm depth at one riverbed site along Yudamata
+      stream, Goshogake, Akita, Japan, in December 2009 and stored at 4 C. The material
+      contains pyrite and marcasite. Triplicate bottles are laboratory replicates
+      of this material, not independent sites or proof of identity with GOLD source
+      samples.
+    grounding: habitatmech:GOLD.eac5ec40c9
+  - node_id: geologic_sediment_hayakawa2013_nitrate_addition
+    label: Nitrate addition in the anoxic sulfate assay
+    node_type: EXPERIMENTAL_FACTOR
+    description: KNO3 solution at 100 mg nitrogen/L versus deionized-water control.
+      Approximately 20 g dry-equivalent fresh sediment and 400 mL solution in 550
+      mL bottles; N2 purge 30 minutes, 20 C in darkness, 208 days, three bottles per
+      treatment. Solutions were sampled repeatedly and bottles repurged with N2.
+  - node_id: geologic_sediment_hayakawa2013_sulfate_change
+    label: Increase in dissolved sulfate concentration during incubation
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Change in solution sulfate concentration over the long incubation,
+      measured by ion chromatography and reported in mmol/L. The Table 2 heading uses
+      rates of change, but the displayed concentration units do not specify a daily
+      rate or a mass-normalized field flux.
+  - node_id: geologic_sediment_hayakawa2013_autoclaving
+    label: Autoclaving in the separate nitrate-removal assay
+    node_type: EXPERIMENTAL_FACTOR
+    description: Sediment, solutions and assay apparatus sterilized at 121 C for 20
+      minutes versus untreated material. Approximately 15 g sediment and 50 mL KNO3
+      solution at 100 mg nitrogen/L in 150 mL bottles, N2 purged; three bottles per
+      treatment. Nitrate-N was measured after 15 days. Autoclaving can alter sediment
+      chemistry as well as biological activity.
+  - node_id: geologic_sediment_hayakawa2013_nitrate_remaining
+    label: Remaining dissolved nitrate-N concentration after 15 days
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Nitrate-N concentration measured in the separate sterilization assay.
+      A difference in remaining nitrate does not partition nitrate removal among denitrification,
+      DNRA, assimilation or other pathways.
+  edges:
+  - edge_id: geologic_sediment_hayakawa2013_sulfate_material
+    subject: geologic_sediment_hayakawa2013_habitat
+    predicate: provides_material_for_experimental_system
+    object: geologic_sediment_hayakawa2013_nitrate_addition
+    evidence:
+    - reference: DOI:10.1002/jgrg.20060
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Methods 2.1-2.3, pages 640-641: near-surface sulfide-deposit sediments,
+        source sampling and anoxic treatments. Select only riverbed KN versus riverbed
+        CT; mud-pool, added-glucose, carbonate and oxic treatments are not collapsed
+        into this contrast. Results 3.3 and Figure 7 identify both pyrite and marcasite
+        in the source material.'
+  - edge_id: geologic_sediment_hayakawa2013_sulfate_response
+    subject: geologic_sediment_hayakawa2013_nitrate_addition
+    predicate: increases
+    object: geologic_sediment_hayakawa2013_sulfate_change
+    evidence:
+    - reference: DOI:10.1002/jgrg.20060
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Table 2, page 643, visually inspected: riverbed KN anoxic has sulfate
+        change 2.4 +/- 0.66 mmol/L versus 0.23 +/- 0.53 mmol/L for CT anoxic (mean
+        +/- SD, n=3). Nonoverlapping c/d versus b letter groups denote Tukey P<0.05.
+        This directly supports the treatment response; nitrate-removal/sulfate correlation
+        and proposed FeS2 stoichiometry do not establish an exclusive donor or mediator
+        chain.'
+  - edge_id: geologic_sediment_hayakawa2013_nitrate_material
+    subject: geologic_sediment_hayakawa2013_habitat
+    predicate: provides_material_for_experimental_system
+    object: geologic_sediment_hayakawa2013_autoclaving
+    evidence:
+    - reference: DOI:10.1002/jgrg.20060
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Methods 2.2, page 641: a separate riverbed-sediment experiment compares
+        sterilized and untreated samples with different bottle, sediment and solution
+        quantities from the 208-day assay. Keep its experimental units and timing
+        separate.'
+  - edge_id: geologic_sediment_hayakawa2013_nitrate_response
+    subject: geologic_sediment_hayakawa2013_autoclaving
+    predicate: increases
+    object: geologic_sediment_hayakawa2013_nitrate_remaining
+    evidence:
+    - reference: DOI:10.1002/jgrg.20060
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Results 3.2 paragraph 26, page 643, and Figure 5a, page 646, visually
+        inspected: nitrate-N remaining after 15 days is higher in sterilized than
+        untreated riverbed sediment (P<0.01, t test, n=3 per treatment). No exact
+        bar values are digitized. The contrast supports a sterilization-sensitive
+        response consistent with biological involvement, while sterilization chemistry,
+        responsible organisms and the fraction removed by each pathway remain unresolved.'
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: NARROW.'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
+  action: SOURCE_PARENT_EXCLUDED
+  changes: Excluded GOLD source-path parent contribution habitatmech:GOLD.e00433021f
+    for habitatmech:GOLD.eac5ec40c9 (Environmental > Terrestrial > Geologic > Sediment).
+    Exclude only the GOLD terrestrial-geological-environment context contribution.
+    This source concept denotes sediment material; the curated parent definition denotes
+    a terrestrial biome environment determined by geological formations. Material
+    in a biome is not a subtype of that biome. Retain ENVO:00002007 sediment, source-path
+    identity, distinct assertion units, category and grounding status. Hayakawa et
+    al. 2013 DOI:10.1002/jgrg.20060 supplies a scoped natural sulfide-deposit sediment
+    assay, not item-level verification of every GOLD organism or BioSample.
+- timestamp: '2026-12-14T04:19:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'geologic_sediment_hayakawa2013_nitrate_and_sterilization_responses: Added
+    the reviewed graph. Two separate laboratory experiments use geological sediment
+    from the near-surface volcanic sulfide deposit at Goshogake, Japan. A nitrate-addition
+    contrast increases measured sulfate accumulation, while a separate autoclaving
+    contrast increases remaining nitrate-N. The riverbed material is a scoped example
+    for this broader sediment record; responses are not attributed to every GOLD source
+    member or an exclusive organism, electron donor or field pathway. Historical scientific
+    proposal: reviews/structured/20261213T192805Z-geologic-sediment-hayakawa-response-v2/review.yaml.
+    The exact execution-base composition and overlay schema passed before this authoritative-input
+    write. Native session history, record/site regeneration and full application acceptance
+    remain pending.'
+  llm_assisted: true

@@ -5,7 +5,6 @@ grounding_status: NARROW
 mapping_status: SEEDED
 parent_habitats:
 - ENVO:00002034
-- ENVO:00002144
 source_attestations:
 - source: GOLD
   source_id: gold.ecosystem:4643
@@ -14,8 +13,84 @@ source_attestations:
   mapping_predicate: skos:narrowMatch
   assertion_count: 2
   assertion_unit: ORGANISM
+causal_graphs:
+- graph_id: cave_biofilm_bay2025_hydrogen_response
+  title: Hydrogen-stimulated carbon incorporation in a cave-wall biofilm assay
+  description: Pooled brown wall biofilm from Harman 1 cave, Australia, had higher
+    mean radiolabelled carbon incorporation under 100 ppmv hydrogen than under the
+    dark ambient-headspace comparator after 96 h at 20 C. Each treatment had three
+    technical measurements; no pairing or biological-replicate significance is inferred.
+    This laboratory response does not establish ambient net carbon fixation, continuous
+    field growth, a particular taxon or pathway, or the response of the German GOLD
+    specimens.
+  nodes:
+  - node_id: cave_biofilm_bay2025_habitat
+    label: cave wall biofilm
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.82116f395f
+  - node_id: cave_biofilm_bay2025_hydrogen
+    label: 100 ppmv headspace hydrogen in dark Harman 1 biofilm incubations
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: cave_biofilm_bay2025_incorporation
+    label: Acid-resistant 14C incorporation in the biofilm assay
+    node_type: EXPERIMENTAL_FACTOR
+  edges:
+  - edge_id: cave_biofilm_bay2025_context
+    subject: cave_biofilm_bay2025_habitat
+    predicate: has_studied_biofilm_assay
+    object: cave_biofilm_bay2025_hydrogen
+    description: Context link to a wall-derived biofilm experiment.
+    evidence:
+    - reference: DOI:10.1038/s41467-025-65209-w
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Site/sampling and ex situ Methods identify Harman 1 brown biofilm; Results
+        identify wall collection. This Australian example is not assigned to the Sulzbrunn
+        samples.
+  - edge_id: cave_biofilm_bay2025_response
+    subject: cave_biofilm_bay2025_hydrogen
+    predicate: increased_radiocarbon_incorporation_in
+    object: cave_biofilm_bay2025_incorporation
+    description: Hydrogen addition increased mean reported tracer incorporation relative
+      to the dark comparator.
+    evidence:
+    - reference: DOI:10.1038/s41467-025-65209-w
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Figure 5d, 14CO2-fixation Methods and Supplementary Data 7a rows 18-20:
+        H1/Cave/Biofilm, technical triplicates of pooled material. 96 h, 20 C; NaH14CO3
+        tracer. Mean incorporation was higher under H2 than Dark; technical replicates
+        are not treated as paired samples. Heat-killed controls are described; raw
+        control counts are not in this sheet. No biological-replicate significance,
+        ambient flux, or exclusive pathway is inferred.'
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: NARROW.'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
+  action: SOURCE_PARENT_EXCLUDED
+  changes: Excluded GOLD source-path parent contribution ENVO:00002144 for habitatmech:GOLD.82116f395f
+    (Environmental > Terrestrial > Cave > Wall > Biofilm). Exclude only the GOLD cave-wall
+    location contribution. The source concept denotes biofilm growing on cave surfaces,
+    including submerged walls and ceiling snottites at Sulzbrunn, rather than the
+    solid cave-wall surface itself. A microbial aggregation is not a subtype of its
+    supporting wall. Retain the independently supported ENVO:00002034 biofilm superclass,
+    source path, count units and grounding. Karwautz et al. 2018, DOI:10.1038/ismej.2017.146,
+    Methods and Figure1; selected public GOLD path4643 specimens Gb0186022 and Gb0187789.
+- timestamp: '2026-12-14T04:19:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'cave_biofilm_bay2025_hydrogen_response: Added the reviewed graph. Pooled
+    brown wall biofilm from Harman 1 cave, Australia, had higher mean radiolabelled
+    carbon incorporation under 100 ppmv hydrogen than under the dark ambient-headspace
+    comparator after 96 h at 20 C. Each treatment had three technical measurements;
+    no pairing or biological-replicate significance is inferred. This laboratory response
+    does not establish ambient net carbon fixation, continuous field growth, a particular
+    taxon or pathway, or the response of the German GOLD specimens. Historical scientific
+    proposal: reviews/structured/20261213T185247Z-cave-biofilm-hydrogen-response-v2/review.yaml.
+    The exact execution-base composition and overlay schema passed before this authoritative-input
+    write. Native session history, record/site regeneration and full application acceptance
+    remain pending.'
+  llm_assisted: true

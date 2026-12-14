@@ -1,0 +1,203 @@
+identifier: ENVO:00002169
+label: coal mine
+habitat_category: ENGINEERED
+grounding_status: EXACT
+mapping_status: REVIEWED
+parent_habitats:
+- ENVO:00000076
+source_attestations:
+- source: GOLD
+  source_id: gold.ecosystem:8519
+  source_label: Coal mine
+  source_path: Environmental > Terrestrial > Deep subsurface > Coal mine
+  mapping_predicate: skos:exactMatch
+  notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: coal_mine_beckmann2011_substrate_carbon_responses
+  title: Methane responses and acetate formation in mine-coal enrichment cultures
+  description: Anoxic cultures were prepared from weathered hard coal collected in
+    sealed compartments of German mines closed in the 1960s. In sulfate-free mineral
+    medium at 15 PSU, both 10 mM uniformly 13C-labelled acetate and the combined 13C-bicarbonate/H2
+    treatment produced greater six-month methane accumulation than unamended coal
+    (Figure 1A, open symbols). The latter treatment also contained transient acetate
+    (Figure 1B); the authors report that this acetate incorporated labelled inorganic
+    carbon, with numerical isotope data not shown. Unamended coal also formed acetate,
+    so no acetate-increase comparison is asserted. These observations support substrate
+    responses and reported carbon conversion, without proving that all methane passed
+    exclusively through acetate or identifying a specific taxon, gene or protein mediator.
+    Methods report at least triplicate incubations and the figure reports five measurement
+    replicates; neither establishes five independent mines. No exact effect size,
+    significance test, field flux or native coal-carbon conversion is adopted.
+  nodes:
+  - node_id: coal_mine_beckmann2011_habitat
+    label: coal mine
+    node_type: HABITAT
+    grounding: ENVO:00002169
+    description: The sampled component is weathered hard coal from sealed mine compartments,
+      collected in May 2007. Neither mine timber nor mine drainage water is substituted
+      for the selected coal material; no historical GOLD specimen equivalence is claimed.
+  - node_id: coal_mine_beckmann2011_acetate_treatment
+    label: 10 mM uniformly 13C-labelled acetate in anoxic coal cultures
+    node_type: EXPERIMENTAL_FACTOR
+    description: Coal was homogenized under nitrogen and cultured in sulfate-free
+      mineral medium at 15 PSU. The comparison uses the unamended coal cultures in
+      the same study. The paper describes incubation under in situ conditions, with
+      field temperatures of 35-36 C, for six months. Its reported 500-mL Hungate volume
+      is not adopted.
+  - node_id: coal_mine_beckmann2011_inorganic_treatment
+    label: Combined 13C-bicarbonate and H2 treatment of anoxic coal cultures
+    node_type: EXPERIMENTAL_FACTOR
+    description: The source describes this condition as 13C-bicarbonate plus H2 in
+      Methods and H2-13CO2 in Results. Both components are retained as one treatment.
+      Effects of H2 alone versus inorganic carbon alone are not isolated; the same
+      sulfate-free 15-PSU culture setting applies.
+  - node_id: coal_mine_beckmann2011_methane_assay
+    label: Six-month headspace methane accumulation assay
+    node_type: EXPERIMENTAL_FACTOR
+    description: GC-MS followed headspace gases and methane isotopes. Figure 1A establishes
+      the qualitative comparative direction for coal cultures; reported methane isotope
+      results are not numerically displayed. No exact rate, amount, significance or
+      independent-mine replication is adopted.
+  - node_id: coal_mine_beckmann2011_acetate_assay
+    label: Transient acetate and reported 13C incorporation in the inorganic-carbon
+      treatment
+    node_type: EXPERIMENTAL_FACTOR
+    description: HPLC measures acetate in the cultures. Figure 1B shows transient
+      acetate in the H2/inorganic-carbon coal arm, while main Results report strong
+      13C labelling consistent with formation from supplied inorganic carbon. The
+      isotope values are not shown. Acetate also forms in unamended coal; this node
+      is not an increase-over-control claim.
+  edges:
+  - edge_id: coal_mine_beckmann2011_acetate_context
+    subject: coal_mine_beckmann2011_habitat
+    predicate: provides_coal_for_substrate_experiment
+    object: coal_mine_beckmann2011_acetate_treatment
+    evidence:
+    - reference: DOI:10.1128/AEM.02818-10
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original collection/culture Methods identify weathered mine-coal material
+        and the 10 mM labelled-acetate amendment. This edge supplies the material
+        context, not a field intervention on a whole mine.
+  - edge_id: coal_mine_beckmann2011_inorganic_context
+    subject: coal_mine_beckmann2011_habitat
+    predicate: provides_coal_for_substrate_experiment
+    object: coal_mine_beckmann2011_inorganic_treatment
+    evidence:
+    - reference: DOI:10.1128/AEM.02818-10
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: The same original Methods specify 13C-bicarbonate plus H2 cultures from
+        the homogenized mine samples. Figure 1 distinguishes coal with open symbols
+        and timber with filled symbols; only coal is selected here.
+  - edge_id: coal_mine_beckmann2011_acetate_methane_response
+    subject: coal_mine_beckmann2011_acetate_treatment
+    predicate: increases_methane_accumulation_measured_by
+    object: coal_mine_beckmann2011_methane_assay
+    evidence:
+    - reference: DOI:10.1128/AEM.02818-10
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Figure 1A visually shows greater six-month methane accumulation
+        for open-square labelled-acetate coal cultures than open-circle unamended
+        coal. Methods use GC-MS; main Results report methane derived from labelled
+        substrates but show no numerical isotope results. No effect size or statistical
+        significance is inferred from the plot.
+  - edge_id: coal_mine_beckmann2011_inorganic_methane_response
+    subject: coal_mine_beckmann2011_inorganic_treatment
+    predicate: increases_methane_accumulation_measured_by
+    object: coal_mine_beckmann2011_methane_assay
+    evidence:
+    - reference: DOI:10.1128/AEM.02818-10
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Figure 1A shows the open-triangle combined H2/inorganic-carbon
+        coal condition above unamended coal at six months. Retain the combined intervention;
+        the comparison does not isolate a direct H2-only effect or identify the route
+        producing all methane.
+  - edge_id: coal_mine_beckmann2011_labelled_acetate_formation
+    subject: coal_mine_beckmann2011_inorganic_treatment
+    predicate: supplies_carbon_for_reported_acetate_detected_by
+    object: coal_mine_beckmann2011_acetate_assay
+    evidence:
+    - reference: DOI:10.1128/AEM.02818-10
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Main Results explicitly report labelled acetate formed from supplied
+        13C inorganic carbon, with isotope data not shown. Figure 1B independently
+        corroborates transient acetate presence, not its isotope composition. Unamended
+        coal also forms acetate; this edge does not assert increased acetate concentration
+        over control or prove exclusive acetate mediation of all methane. No specific
+        acetogen or methanogen is assigned.
+curation_history:
+- timestamp: '2026-08-16T05:58:02Z'
+  curator: seed_from_sources
+  action: SEEDED_FROM_SOURCES
+  changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: EXACT.'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
+  action: REVIEW
+  changes: 'Reviewed and endorsed the seeder''s own resolution. ITEM curation: Endorse
+    the source coal-mine concept as ENVO:00002169 coal mine, a subtype of ENVO:00000076
+    mine. An excavation for coal extraction is an engineered habitat; set ENGINEERED
+    while preserving the exact identity, canonical label, source path and two upstream
+    node IDs. The GOLD deep-subsurface parent denotes location context, not a broader
+    mine class, and is excluded by the exact source-path row. Beckmann et al. DOI:10.1128/AEM.02818-10,
+    original Methods and Figure 1, supports a bounded anoxic culture example using
+    weathered coal from sealed abandoned mine compartments. The graph records greater
+    methane accumulation after acetate or combined H2/inorganic-carbon amendment and
+    reported labelled-acetate formation, with no exact species, gene, exclusive mediation
+    or field-flux claim. Preserve the zero frozen GOLD organism tally; descendant
+    sediment BioSamples do not supply a count for this owner. Path: Environmental
+    > Terrestrial > Deep subsurface > Coal mine (source concept habitatmech:GOLD.9f673e75b4)'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
+  action: SOURCE_PARENT_EXCLUDED
+  changes: Excluded GOLD source-path parent contribution habitatmech:GOLD.151ba43519
+    for habitatmech:GOLD.9f673e75b4 (Environmental > Terrestrial > Deep subsurface
+    > Coal mine). Exclude only the GOLD location-context contribution from deep terrestrial
+    subsurface environment to ENVO:00002169 coal mine. A constructed excavation is
+    not a subtype of the encompassing natural environmental system. Retain the ontology
+    mine superclass, exact source provenance and engineered category. Beckmann et
+    al. 2011 samples coal inside abandoned excavations; this supports a contextual
+    example, not that superclass claim. https://doi.org/10.1128/AEM.02818-10
+- timestamp: '2026-12-14T04:19:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'coal_mine_beckmann2011_substrate_carbon_responses: Added the reviewed
+    graph. Anoxic cultures were prepared from weathered hard coal collected in sealed
+    compartments of German mines closed in the 1960s. In sulfate-free mineral medium
+    at 15 PSU, both 10 mM uniformly 13C-labelled acetate and the combined 13C-bicarbonate/H2
+    treatment produced greater six-month methane accumulation than unamended coal
+    (Figure 1A, open symbols). The latter treatment also contained transient acetate
+    (Figure 1B); the authors report that this acetate incorporated labelled inorganic
+    carbon, with numerical isotope data not shown. Unamended coal also formed acetate,
+    so no acetate-increase comparison is asserted. These observations support substrate
+    responses and reported carbon conversion, without proving that all methane passed
+    exclusively through acetate or identifying a specific taxon, gene or protein mediator.
+    Methods report at least triplicate incubations and the figure reports five measurement
+    replicates; neither establishes five independent mines. No exact effect size,
+    significance test, field flux or native coal-carbon conversion is adopted. Historical
+    scientific proposal: reviews/structured/20261213T170330Z-coal-mine-culture-response-and-placement/review.yaml.
+    The exact execution-base composition and overlay schema passed before this authoritative-input
+    write. Native session history, record/site regeneration and full application acceptance
+    remain pending.'
+  llm_assisted: true
+- timestamp: '2026-12-14T04:41:51Z'
+  curator: codex-gpt-6
+  action: CORRECT_CAUSAL_GRAPH
+  changes: 'Remove 2 optional full-text snippet fields from this overlay under the
+    native abstract-only quotation contract. The excerpts and their original source
+    locators were inspected in full during scientific curation; the current gate reports
+    missing abstract caches and does not verify full-text Methods/Results quotations.
+    Retain every evidence reference, supports value, evidence-source class, detailed
+    note, experimental scope and graph/node/edge identifier. These evidence items
+    will be NO_QUOTE, not validated abstract quotations. No source cache is fabricated
+    and no evidence exception is added. The exact original quotations, locations and
+    notes remain in .temp/soil-causal-20261210/pending68-private-quote-correction/plan.json
+    and the historical scientific proposals. Actual source acquisitions and prior
+    scientific readings remain authoritative. Regeneration, strict evidence revalidation
+    and full QC are pending. Affected graph/edge/reference entries: coal_mine_beckmann2011_substrate_carbon_responses/coal_mine_beckmann2011_acetate_context
+    [DOI:10.1128/AEM.02818-10]; coal_mine_beckmann2011_substrate_carbon_responses/coal_mine_beckmann2011_labelled_acetate_formation
+    [DOI:10.1128/AEM.02818-10].'
+  llm_assisted: true

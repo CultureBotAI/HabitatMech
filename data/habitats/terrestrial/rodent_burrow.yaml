@@ -1,8 +1,7 @@
 identifier: habitatmech:GOLD.edb9d1fa5c
 label: rodent burrow
-definition: An animal habitation consisting of an underground tunnel system and nesting
-  chamber excavated by a rodent, containing nesting litter, ectoparasites, and rodent-associated
-  microorganisms.
+definition: An animal habitation consisting of an underground burrow or burrow system
+  excavated and used by rodents.
 definition_source: HabitatMech
 habitat_category: TERRESTRIAL
 grounding_status: UNGROUNDED
@@ -21,24 +20,99 @@ source_attestations:
   assertion_count: 1
   assertion_unit: ORGANISM
   notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: rodent_burrow_clark2016_moisture_assay
+  title: Moisture treatment increases net nitrogen mineralization in burrow soil
+  description: A local laboratory example from soil within vizcacha burrows. The graph
+    separates the sampled soil component from the habitation identity. It does not
+    assign the response to every rodent burrow or to historical GOLD samples.
+  nodes:
+  - node_id: rodent_burrow_clark2016_habitat
+    label: rodent burrow
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.edb9d1fa5c
+    description: The sampled component is soil from underground colonial burrows of
+      plains vizcachas at Los Valles, Argentina.
+  - node_id: rodent_burrow_clark2016_moisture
+    label: Burrow soil maintained above 25% field capacity
+    node_type: EXPERIMENTAL_FACTOR
+    description: The 50%, 75% and 100% field-capacity treatments are compared with
+      25%, separately at 15 and 25 degrees Celsius for 12 weeks. This is not a monotonic
+      dose-response claim.
+  - node_id: rodent_burrow_clark2016_net_mineralization
+    label: Twelve-week net nitrogen mineralization
+    node_type: BIOLOGICAL_PROCESS
+    description: The operational endpoint is the net change in extractable inorganic
+      nitrogen. It is not gross mineralization, nitrogen fixation, or a taxon-specific
+      rate.
+  edges:
+  - edge_id: rodent_burrow_clark2016_has_assay
+    subject: rodent_burrow_clark2016_habitat
+    predicate: has_experimental_comparison
+    object: rodent_burrow_clark2016_moisture
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2016.08.027
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods 2.1-2.5 establish the location, five colony systems and within-colony
+        pooling before laboratory allocation. This contextual link identifies a sampled
+        habitat component; habitat identity does not cause the treatment.
+  - edge_id: rodent_burrow_clark2016_increases_net_mineralization
+    subject: rodent_burrow_clark2016_moisture
+    predicate: increases
+    object: rodent_burrow_clark2016_net_mineralization
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2016.08.027
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods 2.5-2.7, Results 3.3 and inspected Figure 5b support the within-burrow-soil
+        comparison. No exact bar values, pairwise P values, microbial mediator, field
+        rainfall response or waste-deposition effect is inferred. Colony composites,
+        not pooled cores, supply replication. Supplemental Table S4 was not inspected.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: UNGROUNDED.'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
   action: CONFIRM_UNGROUNDED
   changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
-    GOLD ''Environmental > Terrestrial > Nest > Rodent burrow'' denotes an underground
-    rodent burrow habitation. Define under ENVO:00005803 (animal habitation) (PMID
-    28855508; DOI:10.1038/s41598-017-09965-w). Path: Environmental > Terrestrial >
-    Nest > Rodent burrow (source concept habitatmech:GOLD.edb9d1fa5c)'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
+    Preserve GOLD ''Environmental > Terrestrial > Nest > Rodent burrow'' as a minted
+    animal habitation, not the rodent organism or soil material. Clark et al. (2016),
+    DOI:10.1016/j.soilbio.2016.08.027, Methods 2.1-2.5 documents underground rodent
+    burrows and their sampled soil component. Withdraw the former unrelated citation
+    pair: one identifies a CFTR chaperone study and the other a hepatitis B study;
+    the prior identifiers remain recoverable in earlier table revisions and the scientific
+    assessment. The definition no longer requires nesting litter, ectoparasites or
+    a particular microbial assemblage. Preserve ENVO:00005803 animal habitation, the
+    source identity, synonym, count and current grounding/mapping status. This selected
+    study does not establish the historical GOLD sample identity or all burrow properties.
+    Path: Environmental > Terrestrial > Nest > Rodent burrow (source concept habitatmech:GOLD.edb9d1fa5c)'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
   action: DEFINED
   changes: 'Defined as ''rodent burrow'' under ENVO:00005803 ''animal habitation''.
-    ITEM curation: GOLD ''Environmental > Terrestrial > Nest > Rodent burrow'' denotes
-    an underground rodent burrow habitation. Define under ENVO:00005803 (animal habitation)
-    (PMID 28855508; DOI:10.1038/s41598-017-09965-w). Path: Environmental > Terrestrial
-    > Nest > Rodent burrow'
+    ITEM curation: Preserve GOLD ''Environmental > Terrestrial > Nest > Rodent burrow''
+    as a minted animal habitation, not the rodent organism or soil material. Clark
+    et al. (2016), DOI:10.1016/j.soilbio.2016.08.027, Methods 2.1-2.5 documents underground
+    rodent burrows and their sampled soil component. Withdraw the former unrelated
+    citation pair: one identifies a CFTR chaperone study and the other a hepatitis
+    B study; the prior identifiers remain recoverable in earlier table revisions and
+    the scientific assessment. The definition no longer requires nesting litter, ectoparasites
+    or a particular microbial assemblage. Preserve ENVO:00005803 animal habitation,
+    the source identity, synonym, count and current grounding/mapping status. This
+    selected study does not establish the historical GOLD sample identity or all burrow
+    properties. Path: Environmental > Terrestrial > Nest > Rodent burrow'
+- timestamp: '2026-12-14T04:19:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'rodent_burrow_clark2016_moisture_assay: Added the reviewed graph. A local
+    laboratory example from soil within vizcacha burrows. The graph separates the
+    sampled soil component from the habitation identity. It does not assign the response
+    to every rodent burrow or to historical GOLD samples. Historical scientific proposal:
+    reviews/structured/20261213T084438Z-rodent-burrow-moisture-proposal/review.yaml.
+    The exact execution-base composition and overlay schema passed before this authoritative-input
+    write. Native session history, record/site regeneration and full application acceptance
+    remain pending.'
+  llm_assisted: true

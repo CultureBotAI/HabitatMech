@@ -1,0 +1,74 @@
+identifier: habitatmech:GOLD.72719ea056
+causal_graphs:
+- graph_id: oil_produced_water_an2017_nitrate_response
+  title: Nitrate response in a saline produced-water-derived enrichment
+  description: A laboratory culture example from commingled treater water after oil separation;
+    the response is restricted to the reported enrichment and conditions.
+  nodes:
+  - node_id: oil_produced_water_an2017_habitat
+    label: oil reservoir produced water
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.72719ea056
+    description: Bakken oil-well produced water commingled in the treater facility; source of
+      the November 2013 10TW enrichment.
+  - node_id: oil_produced_water_an2017_nitrate
+    label: Addition of 10 mM nitrate
+    node_type: EXPERIMENTAL_FACTOR
+    description: Within the secondary 10TW_11/13 culture at 2.5 M NaCl, compare nitrate addition
+      with its absence. Anaerobic VFA/sulfate CSBK medium, 30 C; enrichments were duplicated.
+  - node_id: oil_produced_water_an2017_sulfate_reduction
+    label: Sulfate reduction to sulfide in the enrichment
+    node_type: BIOLOGICAL_PROCESS
+    description: Reported sulfate conversion assessed through sulfate and dissolved sulfide
+      measurements. The starting medium also contains sulfide reductant.
+  edges:
+  - edge_id: oil_produced_water_an2017_context
+    subject: oil_produced_water_an2017_habitat
+    predicate: has_material_experiment
+    object: oil_produced_water_an2017_nitrate
+    evidence:
+    - reference: DOI:10.3389/fmicb.2017.01164
+      supports: SUPPORT
+      evidence_source: OTHER
+      notes: Sample collection, Figure1 caption and enrichment Methods establish the produced-water-derived
+        facility material. Context placement does not equate it with the historical GOLD samples.
+  - edge_id: oil_produced_water_an2017_response
+    subject: oil_produced_water_an2017_nitrate
+    predicate: inhibits
+    object: oil_produced_water_an2017_sulfate_reduction
+    evidence:
+    - reference: DOI:10.3389/fmicb.2017.01164
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Enrichment Results referring to Figures S4A,B support this within-culture comparison.
+        Other source enrichments were not inhibited, and sulfate reduction followed nitrate
+        consumption at 1 M NaCl. No nitrite, enzyme or taxon mediator is assigned; no universal
+        field-treatment efficacy is claimed. Supplementary figures and raw data were not inspected.
+curation_history:
+- timestamp: '2026-12-14T04:19:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'oil_produced_water_an2017_nitrate_response: Added the reviewed graph. A laboratory
+    culture example from commingled treater water after oil separation; the response is restricted
+    to the reported enrichment and conditions. Historical scientific proposal: reviews/structured/20261213T135842Z-oil-produced-water-nitrate-and-metadata-proposal/review.yaml.
+    The exact execution-base composition and overlay schema passed before this authoritative-input
+    write. Native session history, record/site regeneration and full application acceptance
+    remain pending.'
+  llm_assisted: true
+- timestamp: '2026-12-14T04:41:51Z'
+  curator: codex-gpt-6
+  action: CORRECT_CAUSAL_GRAPH
+  changes: 'Remove 2 optional full-text snippet fields from this overlay under the native abstract-only
+    quotation contract. The excerpts and their original source locators were inspected in full
+    during scientific curation; the current gate reports missing abstract caches and does not
+    verify full-text Methods/Results quotations. Retain every evidence reference, supports value,
+    evidence-source class, detailed note, experimental scope and graph/node/edge identifier.
+    These evidence items will be NO_QUOTE, not validated abstract quotations. No source cache
+    is fabricated and no evidence exception is added. The exact original quotations, locations
+    and notes remain in .temp/soil-causal-20261210/pending68-private-quote-correction/plan.json
+    and the historical scientific proposals. Actual source acquisitions and prior scientific
+    readings remain authoritative. Regeneration, strict evidence revalidation and full QC are
+    pending. Affected graph/edge/reference entries: oil_produced_water_an2017_nitrate_response/oil_produced_water_an2017_context
+    [DOI:10.3389/fmicb.2017.01164]; oil_produced_water_an2017_nitrate_response/oil_produced_water_an2017_response
+    [DOI:10.3389/fmicb.2017.01164].'
+  llm_assisted: true

@@ -15,7 +15,6 @@ synonyms:
   source: HabitatMech curation
 parent_habitats:
 - ENVO:00002001
-- ENVO:00002185
 source_attestations:
 - source: GOLD
   source_id: gold.ecosystem:5427
@@ -24,6 +23,54 @@ source_attestations:
   assertion_count: 5
   assertion_unit: ORGANISM
   notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: oil_produced_water_an2017_nitrate_response
+  title: Nitrate response in a saline produced-water-derived enrichment
+  description: A laboratory culture example from commingled treater water after oil
+    separation; the response is restricted to the reported enrichment and conditions.
+  nodes:
+  - node_id: oil_produced_water_an2017_habitat
+    label: oil reservoir produced water
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.72719ea056
+    description: Bakken oil-well produced water commingled in the treater facility;
+      source of the November 2013 10TW enrichment.
+  - node_id: oil_produced_water_an2017_nitrate
+    label: Addition of 10 mM nitrate
+    node_type: EXPERIMENTAL_FACTOR
+    description: Within the secondary 10TW_11/13 culture at 2.5 M NaCl, compare nitrate
+      addition with its absence. Anaerobic VFA/sulfate CSBK medium, 30 C; enrichments
+      were duplicated.
+  - node_id: oil_produced_water_an2017_sulfate_reduction
+    label: Sulfate reduction to sulfide in the enrichment
+    node_type: BIOLOGICAL_PROCESS
+    description: Reported sulfate conversion assessed through sulfate and dissolved
+      sulfide measurements. The starting medium also contains sulfide reductant.
+  edges:
+  - edge_id: oil_produced_water_an2017_context
+    subject: oil_produced_water_an2017_habitat
+    predicate: has_material_experiment
+    object: oil_produced_water_an2017_nitrate
+    evidence:
+    - reference: DOI:10.3389/fmicb.2017.01164
+      supports: SUPPORT
+      evidence_source: OTHER
+      notes: Sample collection, Figure1 caption and enrichment Methods establish the
+        produced-water-derived facility material. Context placement does not equate
+        it with the historical GOLD samples.
+  - edge_id: oil_produced_water_an2017_response
+    subject: oil_produced_water_an2017_nitrate
+    predicate: inhibits
+    object: oil_produced_water_an2017_sulfate_reduction
+    evidence:
+    - reference: DOI:10.3389/fmicb.2017.01164
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Enrichment Results referring to Figures S4A,B support this within-culture
+        comparison. Other source enrichments were not inhibited, and sulfate reduction
+        followed nitrate consumption at 1 M NaCl. No nitrite, enzyme or taxon mediator
+        is assigned; no universal field-treatment efficacy is claimed. Supplementary
+        figures and raw data were not inspected.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -36,9 +83,14 @@ curation_history:
     GOLD ''Environmental > Terrestrial > Oil reservoir > Produced water'' denotes
     formation brine co-produced from an oil reservoir. Define under ENVO:00002001
     (waste water) and exclude bare ''Produced water'' because GOLD also has mine-water
-    and shale-gas produced water nodes (PMID 28539913; DOI:10.3389/fmicb.2017.00856).
-    Path: Environmental > Terrestrial > Oil reservoir > Produced water (source concept
-    habitatmech:GOLD.72719ea056)'
+    and shale-gas produced water nodes. Path: Environmental > Terrestrial > Oil reservoir
+    > Produced water Citation audit 2026-12-13 by Codex GPT-6: withdraw the unrelated
+    dental-biofilm DOI and myelitis PMID after inspecting their primary records. DOI:10.3389/fmicb.2017.01164
+    documents oil-well produced water and a conditional facility-derived enrichment
+    experiment, not historical GOLD specimen equivalence. ENVO:00002194 (oil field
+    production water) remains an exact-identity candidate requiring adjudication;
+    retaining the current identifier here does not endorse the earlier no-fit conclusion.
+    (source concept habitatmech:GOLD.72719ea056)'
 - timestamp: '2026-10-17T00:00:00Z'
   curator: antigravity
   action: DEFINED
@@ -46,8 +98,14 @@ curation_history:
     water''. ITEM curation: GOLD ''Environmental > Terrestrial > Oil reservoir > Produced
     water'' denotes formation brine co-produced from an oil reservoir. Define under
     ENVO:00002001 (waste water) and exclude bare ''Produced water'' because GOLD also
-    has mine-water and shale-gas produced water nodes (PMID 28539913; DOI:10.3389/fmicb.2017.00856).
-    Path: Environmental > Terrestrial > Oil reservoir > Produced water'
+    has mine-water and shale-gas produced water nodes. Path: Environmental > Terrestrial
+    > Oil reservoir > Produced water Citation audit 2026-12-13 by Codex GPT-6: withdraw
+    the unrelated dental-biofilm DOI and myelitis PMID after inspecting their primary
+    records. DOI:10.3389/fmicb.2017.01164 documents oil-well produced water and a
+    conditional facility-derived enrichment experiment, not historical GOLD specimen
+    equivalence. ENVO:00002194 (oil field production water) remains an exact-identity
+    candidate requiring adjudication; retaining the current identifier here does not
+    endorse the earlier no-fit conclusion.'
 - timestamp: '2026-10-17T00:00:00Z'
   curator: antigravity
   action: SOURCE_SYNONYM_EXCLUDED
@@ -58,3 +116,42 @@ curation_history:
     ambiguous, or names a host/disease/process rather than the defined habitat 'oil
     reservoir produced water'; suppress automatic exact-synonym retention while preserving
     verbatim source provenance.
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
+  action: SOURCE_PARENT_EXCLUDED
+  changes: Excluded GOLD source-path parent contribution ENVO:00002185 for habitatmech:GOLD.72719ea056
+    (Environmental > Terrestrial > Oil reservoir > Produced water). Exclude the exact
+    GOLD oil reservoir context contribution. ENVO:00002185 (oil reservoir) is a subsurface
+    landform, not a strictly broader water material. Preserve the independent ENVO:00002001
+    (waste water) genus, source path and attestation. ENVO:00002194 (oil field production
+    water) exact grounding remains unresolved; this parent correction does not decide
+    identity.
+- timestamp: '2026-12-14T04:19:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'oil_produced_water_an2017_nitrate_response: Added the reviewed graph.
+    A laboratory culture example from commingled treater water after oil separation;
+    the response is restricted to the reported enrichment and conditions. Historical
+    scientific proposal: reviews/structured/20261213T135842Z-oil-produced-water-nitrate-and-metadata-proposal/review.yaml.
+    The exact execution-base composition and overlay schema passed before this authoritative-input
+    write. Native session history, record/site regeneration and full application acceptance
+    remain pending.'
+  llm_assisted: true
+- timestamp: '2026-12-14T04:41:51Z'
+  curator: codex-gpt-6
+  action: CORRECT_CAUSAL_GRAPH
+  changes: 'Remove 2 optional full-text snippet fields from this overlay under the
+    native abstract-only quotation contract. The excerpts and their original source
+    locators were inspected in full during scientific curation; the current gate reports
+    missing abstract caches and does not verify full-text Methods/Results quotations.
+    Retain every evidence reference, supports value, evidence-source class, detailed
+    note, experimental scope and graph/node/edge identifier. These evidence items
+    will be NO_QUOTE, not validated abstract quotations. No source cache is fabricated
+    and no evidence exception is added. The exact original quotations, locations and
+    notes remain in .temp/soil-causal-20261210/pending68-private-quote-correction/plan.json
+    and the historical scientific proposals. Actual source acquisitions and prior
+    scientific readings remain authoritative. Regeneration, strict evidence revalidation
+    and full QC are pending. Affected graph/edge/reference entries: oil_produced_water_an2017_nitrate_response/oil_produced_water_an2017_context
+    [DOI:10.3389/fmicb.2017.01164]; oil_produced_water_an2017_nitrate_response/oil_produced_water_an2017_response
+    [DOI:10.3389/fmicb.2017.01164].'
+  llm_assisted: true

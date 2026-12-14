@@ -8,7 +8,7 @@ grounding_status: EXACT
 mapping_status: SEEDED
 synonyms:
 - synonym_text: spring (hydrographic)
-  synonym_type: EXACT_SYNONYM
+  synonym_type: BROAD_SYNONYM
   source: ENVO
 - synonym_text: sulfur springs
   synonym_type: RELATED_SYNONYM
@@ -183,8 +183,82 @@ characteristic_taxa:
   score: 4.0
   rank: 25
   candidate_pool: 70
+causal_graphs:
+- graph_id: sulfur_spring_alibaglouei2024_oxygen_growth
+  title: Headspace oxygen increases culture turbidity in a sulfur-spring isolate assay
+  description: Alibaglouei's 2024 master's thesis tested Thiomicrospira sp. R3 from
+    Ney Springs in defined medium. This graph describes an experimental oxygen contrast,
+    with OD600 as the endpoint. It does not establish a field growth rate, a universal
+    oxygen optimum or a gene-mediated pathway.
+  nodes:
+  - node_id: sulfur_spring_alibaglouei2024_habitat
+    label: sulfur spring
+    node_type: HABITAT
+    grounding: ENVO:00000126
+    description: Ney Springs is the reported origin of isolate R3. This provenance
+      does not equate R3 with any existing PREGO taxon association.
+  - node_id: sulfur_spring_alibaglouei2024_factor
+    label: R3 cultures supplied with 21 percent rather than 5 or 10 percent headspace
+      oxygen
+    node_type: EXPERIMENTAL_FACTOR
+    description: Thirty milliliters of medium in 250-milliliter bottles contained
+      30 mM thiosulfate and carbonate/bicarbonate buffer. Oxygen was introduced into
+      nitrogen-purged headspaces. Anaerobic cultures provided a further control; the
+      figure caption reports triplicates.
+  - node_id: sulfur_spring_alibaglouei2024_endpoint
+    label: Higher measured culture OD600 at later sampled times
+    node_type: QUALITY
+    description: Figure 2 shows higher OD600 at 21 percent oxygen than at 5 or 10
+      percent on days 2-5, with no growth reported anaerobically. Turbidity is not
+      a direct cell count or carbon-fixation measurement.
+  edges:
+  - edge_id: sulfur_spring_alibaglouei2024_context
+    subject: sulfur_spring_alibaglouei2024_habitat
+    predicate: provides_source_of_isolate_for_experimental_system
+    object: sulfur_spring_alibaglouei2024_factor
+    evidence:
+    - reference: http://rave.ohiolink.edu/etdc/view?acc_num=ucin1721234051109874
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Alibaglouei 2024, master's thesis, University of Cincinnati; Methods
+        2.1. The habitat edge records isolate provenance only.
+  - edge_id: sulfur_spring_alibaglouei2024_response
+    subject: sulfur_spring_alibaglouei2024_factor
+    predicate: increased_measured_culture_turbidity
+    object: sulfur_spring_alibaglouei2024_endpoint
+    evidence:
+    - reference: http://rave.ohiolink.edu/etdc/view?acc_num=ucin1721234051109874
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods 2.1; Results 3.2; Figure 2. The endpoint is restricted to the
+        tested culture conditions. No statistical test, precise effect size, oxygen-consumption
+        rate, sulfur flux, genetic mediator or direct biological oxidation of polysulfide
+        is asserted.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
+  action: ANNOTATION_CORRECTED
+  changes: 'Corrected synonym_type for ''spring (hydrographic)'' (ENVO) from ''EXACT_SYNONYM''
+    to ''BROAD_SYNONYM''. Evidence: https://raw.githubusercontent.com/EnvironmentOntology/envo/master/envo.obo.
+    Restore the explicit BROAD scope of spring (hydrographic) in the original ENVO:00000126
+    stanza. Original ENVO release2026-10-23 SHA256 3b10403c67f51eac849623bc96de757744a3bf29815b3341d0cd1a0f547f4932,
+    retrieved from the cited URL and previously registered. Preserve the exact ENVO
+    sulphur spring synonym, all three PREGO RELATED synonyms, mineral-spring superclass,70TAXON
+    source count,25attached ranked taxa and EXACT/SEEDED lifecycle. No raw ontology
+    refresh.'
+- timestamp: '2026-12-14T04:19:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'sulfur_spring_alibaglouei2024_oxygen_growth: Added the reviewed graph.
+    Alibaglouei''s 2024 master''s thesis tested Thiomicrospira sp. R3 from Ney Springs
+    in defined medium. This graph describes an experimental oxygen contrast, with
+    OD600 as the endpoint. It does not establish a field growth rate, a universal
+    oxygen optimum or a gene-mediated pathway. Historical scientific proposal: reviews/structured/20261213T214734Z-sulfur-spring-oxygen-assay-proposal/review.yaml.
+    The exact execution-base composition and overlay schema passed before this authoritative-input
+    write. Native session history, record/site regeneration and full application acceptance
+    remain pending.'
+  llm_assisted: true

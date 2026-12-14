@@ -8,7 +8,7 @@ grounding_status: EXACT
 mapping_status: SEEDED
 synonyms:
 - synonym_text: seep
-  synonym_type: EXACT_SYNONYM
+  synonym_type: RELATED_SYNONYM
   source: ENVO
 - synonym_text: springs
   synonym_type: RELATED_SYNONYM
@@ -173,8 +173,79 @@ characteristic_taxa:
   score: 3.0
   rank: 25
   candidate_pool: 56
+causal_graphs:
+- graph_id: spring_huber1998_combined_gas_growth
+  title: Joint oxygen and hydrogen change promotes spring-isolate culture growth
+  description: One Octopus Spring isolate provides a bounded laboratory example for
+    the broader spring owner. The source reports enhanced culture growth after oxygen
+    was increased and hydrogen added together. The two gases were not isolated as
+    separate causal factors.
+  nodes:
+  - node_id: spring_huber1998_habitat
+    label: spring
+    node_type: HABITAT
+    grounding: ENVO:00000027
+    description: OC 1/4 originated from streamers in the Octopus Spring outflow. This
+      source context does not identify the historical PREGO taxon observations.
+  - node_id: spring_huber1998_gas_change
+    label: Joint oxygen increase and hydrogen addition
+    node_type: EXPERIMENTAL_FACTOR
+    description: In synthetic Octopus Spring medium with thiosulfate, the reported
+      gas change raised oxygen from 0.05% to 3% and added 3% hydrogen. This represents
+      one combined culture treatment.
+  - node_id: spring_huber1998_growth
+    label: Growth response of the historical OC 1/4 isolate
+    node_type: BIOLOGICAL_PROCESS
+    description: The reported endpoint is culture growth, not a field production flux.
+      No precise rate, effect size, replicate count, significance or current culture-collection
+      equivalence is asserted.
+  edges:
+  - edge_id: spring_huber1998_has_culture_example
+    subject: spring_huber1998_habitat
+    predicate: has_studied_isolate_culture
+    object: spring_huber1998_gas_change
+    evidence:
+    - reference: PMID:9758770
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      snippet: upper outflow channel
+      notes: Original collection and cultivation sections establish the historical
+        strain and spring context. This is a context edge, not a habitat-wide effect.
+  - edge_id: spring_huber1998_combined_gases_promote_growth
+    subject: spring_huber1998_gas_change
+    predicate: promotes
+    object: spring_huber1998_growth
+    evidence:
+    - reference: PMID:9758770
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Enrichment and isolation reports the combined intervention.
+        Retain only its qualitative direction; the inspected account does not specify
+        experimental replication. The existing hot-spring graph cites the same paper,
+        so this placement is not independent evidence.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
+  action: ANNOTATION_CORRECTED
+  changes: 'Corrected synonym_type for ''seep'' (ENVO) from ''EXACT_SYNONYM'' to ''RELATED_SYNONYM''.
+    Evidence: https://purl.obolibrary.org/obo/envo.obo. The inspected ENVO 2026-10-23
+    spring stanza assigns RELATED scope to seep. Restore only this unique ENVO annotation.
+    The ontology separately identifies seep as a spring subtype. Preserve the independent
+    PREGO plural, all 25 displayed associations and 56 TAXON assertions, surface-landform
+    parent and EXACT/SEEDED lifecycle. The blank source taxon label remains unresolved.'
+- timestamp: '2026-12-14T04:19:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'spring_huber1998_combined_gas_growth: Added the reviewed graph. One Octopus
+    Spring isolate provides a bounded laboratory example for the broader spring owner.
+    The source reports enhanced culture growth after oxygen was increased and hydrogen
+    added together. The two gases were not isolated as separate causal factors. Historical
+    scientific proposal: reviews/structured/20261213T111348Z-spring-isolate-growth-proposal/review.yaml.
+    The exact execution-base composition and overlay schema passed before this authoritative-input
+    write. Native session history, record/site regeneration and full application acceptance
+    remain pending.'
+  llm_assisted: true

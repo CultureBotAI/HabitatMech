@@ -1,0 +1,60 @@
+identifier: habitatmech:GOLD.edb9d1fa5c
+causal_graphs:
+- graph_id: rodent_burrow_clark2016_moisture_assay
+  title: Moisture treatment increases net nitrogen mineralization in burrow soil
+  description: A local laboratory example from soil within vizcacha burrows. The graph separates
+    the sampled soil component from the habitation identity. It does not assign the response
+    to every rodent burrow or to historical GOLD samples.
+  nodes:
+  - node_id: rodent_burrow_clark2016_habitat
+    label: rodent burrow
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.edb9d1fa5c
+    description: The sampled component is soil from underground colonial burrows of plains vizcachas
+      at Los Valles, Argentina.
+  - node_id: rodent_burrow_clark2016_moisture
+    label: Burrow soil maintained above 25% field capacity
+    node_type: EXPERIMENTAL_FACTOR
+    description: The 50%, 75% and 100% field-capacity treatments are compared with 25%, separately
+      at 15 and 25 degrees Celsius for 12 weeks. This is not a monotonic dose-response claim.
+  - node_id: rodent_burrow_clark2016_net_mineralization
+    label: Twelve-week net nitrogen mineralization
+    node_type: BIOLOGICAL_PROCESS
+    description: The operational endpoint is the net change in extractable inorganic nitrogen.
+      It is not gross mineralization, nitrogen fixation, or a taxon-specific rate.
+  edges:
+  - edge_id: rodent_burrow_clark2016_has_assay
+    subject: rodent_burrow_clark2016_habitat
+    predicate: has_experimental_comparison
+    object: rodent_burrow_clark2016_moisture
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2016.08.027
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods 2.1-2.5 establish the location, five colony systems and within-colony pooling
+        before laboratory allocation. This contextual link identifies a sampled habitat component;
+        habitat identity does not cause the treatment.
+  - edge_id: rodent_burrow_clark2016_increases_net_mineralization
+    subject: rodent_burrow_clark2016_moisture
+    predicate: increases
+    object: rodent_burrow_clark2016_net_mineralization
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2016.08.027
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods 2.5-2.7, Results 3.3 and inspected Figure 5b support the within-burrow-soil
+        comparison. No exact bar values, pairwise P values, microbial mediator, field rainfall
+        response or waste-deposition effect is inferred. Colony composites, not pooled cores,
+        supply replication. Supplemental Table S4 was not inspected.
+curation_history:
+- timestamp: '2026-12-14T04:19:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'rodent_burrow_clark2016_moisture_assay: Added the reviewed graph. A local laboratory
+    example from soil within vizcacha burrows. The graph separates the sampled soil component
+    from the habitation identity. It does not assign the response to every rodent burrow or
+    to historical GOLD samples. Historical scientific proposal: reviews/structured/20261213T084438Z-rodent-burrow-moisture-proposal/review.yaml.
+    The exact execution-base composition and overlay schema passed before this authoritative-input
+    write. Native session history, record/site regeneration and full application acceptance
+    remain pending.'
+  llm_assisted: true

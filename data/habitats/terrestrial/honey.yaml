@@ -13,8 +13,6 @@ synonyms:
 - synonym_text: honeys
   synonym_type: RELATED_SYNONYM
   source: PREGO
-parent_habitats:
-- habitatmech:GOLD.076eb28273
 source_attestations:
 - source: GOLD
   source_id: gold.ecosystem:7277
@@ -49,6 +47,97 @@ characteristic_taxa:
   score: 3.0
   rank: 3
   candidate_pool: 3
+causal_graphs:
+- graph_id: honey_kwakman2011_rs_catalase
+  title: Catalase-sensitive activity in Revamil source honey
+  description: A controlled material assay for this honey type and challenge strain;
+    no native-hive or clinical efficacy inference.
+  nodes:
+  - node_id: honey_kwakman2011_rs_catalase_habitat
+    label: honey
+    node_type: HABITAT
+    grounding: BTO:0000605
+    description: Unprocessed Revamil source honey; a diluted material example rather
+      than an intact hive.
+  - node_id: honey_kwakman2011_rs_catalase_factor
+    label: Catalase treatment of diluted Revamil source honey
+    node_type: EXPERIMENTAL_FACTOR
+    description: Compare treated and untreated honey at 37 C in the twofold dilution
+      series starting at 40% (v/v). Other honey types are not interchangeable.
+  - node_id: honey_kwakman2011_rs_catalase_response
+    label: Loss of Escherichia coli ML-35p culturability over two hours
+    node_type: BIOLOGICAL_PROCESS
+    description: Decrease in recoverable colony-forming units in the liquid assay;
+      no exact effect size is adopted.
+  edges:
+  - edge_id: honey_kwakman2011_rs_catalase_context
+    subject: honey_kwakman2011_rs_catalase_habitat
+    predicate: has_material_experiment
+    object: honey_kwakman2011_rs_catalase_factor
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0017709
+      supports: SUPPORT
+      evidence_source: OTHER
+      notes: Honey and liquid-assay Methods establish material provenance; the experimental
+        strain is not asserted to be a honey resident.
+  - edge_id: honey_kwakman2011_rs_catalase_effect
+    subject: honey_kwakman2011_rs_catalase_factor
+    predicate: reduces
+    object: honey_kwakman2011_rs_catalase_response
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0017709
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Liquid-assay Methods and rapid-activity Results/Figure4A report diminished
+        activity after peroxide neutralization; the response is specific to the tested
+        source honey and strain. Three independent incubations were described; duplicate
+        plating is technical replication. No molecular sequence identity or general
+        effect across honey lots is claimed.
+- graph_id: honey_kwakman2011_manuka_mgo
+  title: Methylglyoxal-neutralization response in manuka honey
+  description: A controlled material assay for this honey type and challenge strain;
+    no native-hive or clinical efficacy inference.
+  nodes:
+  - node_id: honey_kwakman2011_manuka_mgo_habitat
+    label: honey
+    node_type: HABITAT
+    grounding: BTO:0000605
+    description: Non-sterilized commercial UMF 16+ manuka honey, tested as a dilution
+      series.
+  - node_id: honey_kwakman2011_manuka_mgo_factor
+    label: Glyoxalase I and glutathione treatment of diluted manuka honey
+    node_type: EXPERIMENTAL_FACTOR
+    description: Compare treated and untreated honey at 37 C in the twofold dilution
+      series starting at 40% (v/v). Other honey types are not interchangeable.
+  - node_id: honey_kwakman2011_manuka_mgo_response
+    label: Loss of Staphylococcus aureus AMC201 culturability over 24 hours
+    node_type: BIOLOGICAL_PROCESS
+    description: Decrease in recoverable colony-forming units in the liquid assay;
+      no exact effect size is adopted.
+  edges:
+  - edge_id: honey_kwakman2011_manuka_mgo_context
+    subject: honey_kwakman2011_manuka_mgo_habitat
+    predicate: has_material_experiment
+    object: honey_kwakman2011_manuka_mgo_factor
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0017709
+      supports: SUPPORT
+      evidence_source: OTHER
+      notes: Honey and liquid-assay Methods establish material provenance; the experimental
+        strain is not asserted to be a honey resident.
+  - edge_id: honey_kwakman2011_manuka_mgo_effect
+    subject: honey_kwakman2011_manuka_mgo_factor
+    predicate: reduces
+    object: honey_kwakman2011_manuka_mgo_response
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0017709
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methylglyoxal-neutralization Methods and Results/Figure3 report reduced
+        activity after the enzymatic treatment. This strain was methicillin-resistant;
+        that property is not generalized to honey-associated taxa. Three independent
+        incubations were described; duplicate plating is technical replication. No
+        molecular sequence identity or general effect across honey lots is claimed.
 curation_history:
 - timestamp: '2026-08-12T00:00:00Z'
   curator: claude-opus-5
@@ -70,3 +159,53 @@ curation_history:
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD, PREGO. Grounding:
     EXACT.'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
+  action: SOURCE_PARENT_EXCLUDED
+  changes: 'Excluded GOLD source-path parent contribution habitatmech:GOLD.076eb28273
+    for habitatmech:GOLD.8932cadbbe (Environmental > Terrestrial > Nest > Insects
+    nest > Beehive: Honey). Exclude the exact GOLD insect nest context contribution
+    to BTO:0000605 (honey). The native BTO definition denotes bee-produced material,
+    whereas the nest is a constructed habitation containing that material; it is not
+    a strictly broader material class. Preserve both GOLD/PREGO sources, original
+    path, counts, aliases and taxon-association provenance. https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0017709'
+- timestamp: '2026-12-14T04:19:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'honey_kwakman2011_rs_catalase: Added the reviewed graph. A controlled
+    material assay for this honey type and challenge strain; no native-hive or clinical
+    efficacy inference. Historical scientific proposal: reviews/structured/20261213T141239Z-honey-perturbation-and-parent-proposal/review.yaml.
+    The exact execution-base composition and overlay schema passed before this authoritative-input
+    write. Native session history, record/site regeneration and full application acceptance
+    remain pending.'
+  llm_assisted: true
+- timestamp: '2026-12-14T04:19:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'honey_kwakman2011_manuka_mgo: Added the reviewed graph. A controlled material
+    assay for this honey type and challenge strain; no native-hive or clinical efficacy
+    inference. Historical scientific proposal: reviews/structured/20261213T141239Z-honey-perturbation-and-parent-proposal/review.yaml.
+    The exact execution-base composition and overlay schema passed before this authoritative-input
+    write. Native session history, record/site regeneration and full application acceptance
+    remain pending.'
+  llm_assisted: true
+- timestamp: '2026-12-14T04:41:51Z'
+  curator: codex-gpt-6
+  action: CORRECT_CAUSAL_GRAPH
+  changes: 'Remove 4 optional full-text snippet fields from this overlay under the
+    native abstract-only quotation contract. The excerpts and their original source
+    locators were inspected in full during scientific curation; the current gate reports
+    missing abstract caches and does not verify full-text Methods/Results quotations.
+    Retain every evidence reference, supports value, evidence-source class, detailed
+    note, experimental scope and graph/node/edge identifier. These evidence items
+    will be NO_QUOTE, not validated abstract quotations. No source cache is fabricated
+    and no evidence exception is added. The exact original quotations, locations and
+    notes remain in .temp/soil-causal-20261210/pending68-private-quote-correction/plan.json
+    and the historical scientific proposals. Actual source acquisitions and prior
+    scientific readings remain authoritative. Regeneration, strict evidence revalidation
+    and full QC are pending. Affected graph/edge/reference entries: honey_kwakman2011_rs_catalase/honey_kwakman2011_rs_catalase_context
+    [DOI:10.1371/journal.pone.0017709]; honey_kwakman2011_rs_catalase/honey_kwakman2011_rs_catalase_effect
+    [DOI:10.1371/journal.pone.0017709]; honey_kwakman2011_manuka_mgo/honey_kwakman2011_manuka_mgo_context
+    [DOI:10.1371/journal.pone.0017709]; honey_kwakman2011_manuka_mgo/honey_kwakman2011_manuka_mgo_effect
+    [DOI:10.1371/journal.pone.0017709].'
+  llm_assisted: true

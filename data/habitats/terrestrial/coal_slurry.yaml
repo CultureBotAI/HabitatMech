@@ -1,7 +1,7 @@
 identifier: habitatmech:GOLD.2ffc007bf2
 label: coalbed methane well coal slurry
-definition: A coal suspension composed of fine coal particles and formation water
-  recovered from a deep subsurface coalbed methane well.
+definition: A slurry composed of fine coal particles and formation water recovered
+  from a deep subsurface coalbed methane well.
 definition_source: HabitatMech
 habitat_category: TERRESTRIAL
 grounding_status: UNGROUNDED
@@ -11,37 +11,84 @@ synonyms:
   synonym_type: EXACT_SYNONYM
   source: HabitatMech curation
 parent_habitats:
-- ENVO:02000091
-- habitatmech:GOLD.42259a4d7e
+- ENVO:03600017
 source_attestations:
 - source: GOLD
   source_id: gold.ecosystem:7735
   source_label: Coal slurry
   source_path: Environmental > Terrestrial > Deep subsurface > Coalbed methane well
     > Coal slurry
+causal_graphs:
+- graph_id: coal_slurry_platt2023_coal_substrate_methane_response
+  title: Coal substrate increases measured methane in slurry-derived enrichment cultures
+  description: A laboratory substrate comparison uses an enrichment derived from SS-13
+    down-well coal slurries collected at the Flowers-Goodale coal/sandstone interface
+    near Birney, Montana. The source culture was enriched for 361 days with coal and
+    formation water before inoculation. Unamended microcosms with 1 g prepared subbituminous
+    C coal, 1 mL inoculum and 9 mL reduced formation water were compared with unamended
+    glass-bead substrate controls. After 116 days in the dark at 21 +/- 1 C, the coal
+    treatment had greater reported methane in the headspace-based GC assay (main Results
+    P<0.05; Figure 1A; three bottles per condition, SD error bars). This is a whole-substrate
+    laboratory response, not fresh-slurry field flux, a response of the historical
+    GOLD specimens, or proof of a particular taxon, gene, chemical mediator or total
+    coal-to-methane mass balance. Three bottles are not three independent wells.
+  nodes:
+  - node_id: coal_slurry_platt2023_habitat
+    label: coalbed methane well coal slurry
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.2ffc007bf2
+    description: 'Selected material context: SS-13 down-well sampler slurries collected
+      in September 2015 from a coal/overlying-sandstone interface at the Birney Test
+      Site. The publication does not identify these as the GOLD source specimens.'
+  - node_id: coal_slurry_platt2023_substrate
+    label: Unamended Flowers-Goodale coal versus glass-bead substrate control
+    node_type: EXPERIMENTAL_FACTOR
+    description: Three bottles per condition receive the same 361-day slurry-derived
+      enrichment. Prepared coal is dried, crushed, sieved below 850 micrometres and
+      UV treated. Coal bottles contain 1 g coal and 10 mL liquid; both groups have
+      1 mL inoculum and 9 mL filtered, sparged, sulfide-reduced formation water. Controls
+      use 1-mm borosilicate glass beads. Neither selected treatment receives algae.
+  - node_id: coal_slurry_platt2023_methane
+    label: 116-day headspace-based methane assay
+    node_type: EXPERIMENTAL_FACTOR
+    description: GC with thermal conductivity detection measures 1-mL headspace samples
+      about every two weeks; removed gas is replaced with anoxic 5% CO2/balance N2.
+      The selected endpoint is the reported methane amount after 116 days at 21 +/-
+      1 C in the dark. No exact effect magnitude, dissolved/adsorbed gas balance or
+      isotope attribution is asserted.
+  edges:
+  - edge_id: coal_slurry_platt2023_source
+    subject: coal_slurry_platt2023_habitat
+    predicate: provides_slurry_derived_inoculum_for_experiment
+    object: coal_slurry_platt2023_substrate
+    evidence:
+    - reference: DOI:10.3389/fmicb.2023.1097500
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Site and sample collection Methods explicitly identify down-well slurry
+        cultures. They were enriched with 5 g FG coal and 45 mL filtered reduced formation
+        water for 361 days before the substrate experiment. This edge records provenance
+        rather than a direct field response; the collection site and historic GOLD
+        source are not equated.
+  - edge_id: coal_slurry_platt2023_response
+    subject: coal_slurry_platt2023_substrate
+    predicate: increases_reported_methane_measured_by
+    object: coal_slurry_platt2023_methane
+    evidence:
+    - reference: DOI:10.3389/fmicb.2023.1097500
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Treatment and gas-analysis Methods, main methane Results, and visually
+        inspected Figure 1A support greater reported methane with unamended SubC coal
+        than the unamended GB substrate control after 116 days (main Results P<0.05).
+        Error bars show SD of three bottles per treatment. No exact pairwise P value
+        or numerical effect is adopted. The response does not establish a taxon/gene
+        mediator, a total gas mass balance, or an algal-amendment final-yield effect.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: UNGROUNDED.'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
-  action: CONFIRM_UNGROUNDED
-  changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
-    GOLD ''Environmental > Terrestrial > Deep subsurface > Coalbed methane well >
-    Coal slurry'' denotes coal fines suspended in formation water from a coalbed methane
-    well. Define under ENVO:02000091 (coal) and exclude bare ''Coal slurry'' (PMID
-    20581832; DOI:10.1016/j.coal.2010.05.006). Path: Environmental > Terrestrial >
-    Deep subsurface > Coalbed methane well > Coal slurry (source concept habitatmech:GOLD.2ffc007bf2)'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
-  action: DEFINED
-  changes: 'Defined as ''coalbed methane well coal slurry'' under ENVO:02000091 ''coal''.
-    ITEM curation: GOLD ''Environmental > Terrestrial > Deep subsurface > Coalbed
-    methane well > Coal slurry'' denotes coal fines suspended in formation water from
-    a coalbed methane well. Define under ENVO:02000091 (coal) and exclude bare ''Coal
-    slurry'' (PMID 20581832; DOI:10.1016/j.coal.2010.05.006). Path: Environmental
-    > Terrestrial > Deep subsurface > Coalbed methane well > Coal slurry'
 - timestamp: '2026-10-17T00:00:00Z'
   curator: antigravity
   action: SOURCE_SYNONYM_EXCLUDED
@@ -52,3 +99,89 @@ curation_history:
     slurry' is context-dependent, ambiguous, or names a host/disease/process rather
     than the defined habitat 'coalbed methane well coal slurry'; suppress automatic
     exact-synonym retention while preserving verbatim source provenance.
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
+  action: CONFIRM_UNGROUNDED
+  changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
+    Preserve the minted coalbed-methane-well slurry identity and qualified synonym;
+    define this suspension under ENVO:03600017 slurry. ENVO:02000091 coal is the solid
+    component, not a superclass of the whole suspension. Exclude the exact GOLD well
+    parent as collection context. Inspected DOI:10.3389/fmicb.2023.1097500 (Platt
+    et al. 2023) documents down-well slurry cultures and a 361-day enrichment followed
+    by a controlled coal-versus-glass-bead methane assay. The graph is limited to
+    that 116-day laboratory substrate response, with three bottles per condition;
+    no field flux, taxon/gene mediation or historical GOLD specimen equivalence is
+    inferred. Withdraw PMID 20581832, which identifies a preventive-dentistry paper.
+    The prior DOI:10.1016/j.coal.2010.05.006 is a real coal-geochemistry statistics
+    paper, but its full text was not accessed and habitat support is unestablished.
+    Preserve source provenance, terrestrial category, ITEM depth and native REVIEWED
+    derivation; do not substitute the raw triad or BioSample counts for source-node
+    assertions. Path: Environmental > Terrestrial > Deep subsurface > Coalbed methane
+    well > Coal slurry (source concept habitatmech:GOLD.2ffc007bf2)'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
+  action: DEFINED
+  changes: 'Defined as ''coalbed methane well coal slurry'' under ENVO:03600017 ''slurry''.
+    ITEM curation: Preserve the minted coalbed-methane-well slurry identity and qualified
+    synonym; define this suspension under ENVO:03600017 slurry. ENVO:02000091 coal
+    is the solid component, not a superclass of the whole suspension. Exclude the
+    exact GOLD well parent as collection context. Inspected DOI:10.3389/fmicb.2023.1097500
+    (Platt et al. 2023) documents down-well slurry cultures and a 361-day enrichment
+    followed by a controlled coal-versus-glass-bead methane assay. The graph is limited
+    to that 116-day laboratory substrate response, with three bottles per condition;
+    no field flux, taxon/gene mediation or historical GOLD specimen equivalence is
+    inferred. Withdraw PMID 20581832, which identifies a preventive-dentistry paper.
+    The prior DOI:10.1016/j.coal.2010.05.006 is a real coal-geochemistry statistics
+    paper, but its full text was not accessed and habitat support is unestablished.
+    Preserve source provenance, terrestrial category, ITEM depth and native REVIEWED
+    derivation; do not substitute the raw triad or BioSample counts for source-node
+    assertions. Path: Environmental > Terrestrial > Deep subsurface > Coalbed methane
+    well > Coal slurry'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
+  action: SOURCE_PARENT_EXCLUDED
+  changes: 'Excluded GOLD source-path parent contribution habitatmech:GOLD.42259a4d7e
+    for habitatmech:GOLD.2ffc007bf2 (Environmental > Terrestrial > Deep subsurface
+    > Coalbed methane well > Coal slurry). Exclude only the exact GOLD containing-well
+    contribution: a coal-fines suspension is not a subtype of the borehole from which
+    it is recovered. Preserve minted identity, source attestation and the curated
+    ENVO:03600017 slurry genus. Platt et al. 2023 documents down-well slurry-derived
+    cultures, not a well-to-suspension subclass relation. https://doi.org/10.3389/fmicb.2023.1097500'
+- timestamp: '2026-12-14T04:19:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'coal_slurry_platt2023_coal_substrate_methane_response: Added the reviewed
+    graph. A laboratory substrate comparison uses an enrichment derived from SS-13
+    down-well coal slurries collected at the Flowers-Goodale coal/sandstone interface
+    near Birney, Montana. The source culture was enriched for 361 days with coal and
+    formation water before inoculation. Unamended microcosms with 1 g prepared subbituminous
+    C coal, 1 mL inoculum and 9 mL reduced formation water were compared with unamended
+    glass-bead substrate controls. After 116 days in the dark at 21 +/- 1 C, the coal
+    treatment had greater reported methane in the headspace-based GC assay (main Results
+    P<0.05; Figure 1A; three bottles per condition, SD error bars). This is a whole-substrate
+    laboratory response, not fresh-slurry field flux, a response of the historical
+    GOLD specimens, or proof of a particular taxon, gene, chemical mediator or total
+    coal-to-methane mass balance. Three bottles are not three independent wells. Historical
+    scientific proposal: reviews/structured/20261213T164707Z-coal-slurry-assay-hierarchy-and-citations/review.yaml.
+    The exact execution-base composition and overlay schema passed before this authoritative-input
+    write. Native session history, record/site regeneration and full application acceptance
+    remain pending.'
+  llm_assisted: true
+- timestamp: '2026-12-14T04:41:51Z'
+  curator: codex-gpt-6
+  action: CORRECT_CAUSAL_GRAPH
+  changes: 'Remove 2 optional full-text snippet fields from this overlay under the
+    native abstract-only quotation contract. The excerpts and their original source
+    locators were inspected in full during scientific curation; the current gate reports
+    missing abstract caches and does not verify full-text Methods/Results quotations.
+    Retain every evidence reference, supports value, evidence-source class, detailed
+    note, experimental scope and graph/node/edge identifier. These evidence items
+    will be NO_QUOTE, not validated abstract quotations. No source cache is fabricated
+    and no evidence exception is added. The exact original quotations, locations and
+    notes remain in .temp/soil-causal-20261210/pending68-private-quote-correction/plan.json
+    and the historical scientific proposals. Actual source acquisitions and prior
+    scientific readings remain authoritative. Regeneration, strict evidence revalidation
+    and full QC are pending. Affected graph/edge/reference entries: coal_slurry_platt2023_coal_substrate_methane_response/coal_slurry_platt2023_source
+    [DOI:10.3389/fmicb.2023.1097500]; coal_slurry_platt2023_coal_substrate_methane_response/coal_slurry_platt2023_response
+    [DOI:10.3389/fmicb.2023.1097500].'
+  llm_assisted: true

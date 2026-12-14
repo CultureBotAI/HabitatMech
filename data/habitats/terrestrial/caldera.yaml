@@ -13,7 +13,7 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: PREGO
 - synonym_text: crater
-  synonym_type: EXACT_SYNONYM
+  synonym_type: RELATED_SYNONYM
   source: ENVO
 parent_habitats:
 - ENVO:00000514
@@ -44,8 +44,80 @@ characteristic_taxa:
   score: 3.0
   rank: 3
   candidate_pool: 3
+causal_graphs:
+- graph_id: caldera_mohammadi2019_oxygen_hydrogen_respiration
+  title: Low oxygen increases hydrogen-supported respiration in a caldera soil isolate
+  description: Mohammadi et al. varied oxygen in whole-cell respiration assays of
+    strain 4AC from Solfatara soil within the Campi Flegrei caldera. This example
+    uses methane-grown continuous-culture cells without prior aeration, corresponding
+    to Table 1 footnote g.
+  nodes:
+  - node_id: caldera_mohammadi2019_habitat
+    label: caldera
+    node_type: HABITAT
+    grounding: ENVO:00000096
+    description: The caldera supplies the soil provenance of the cultured isolate,
+      identified in the study as Methylacidimicrobium tartarophylax 4AC.
+  - node_id: caldera_mohammadi2019_factor
+    label: Respiration-chamber oxygen below 40 micromolar compared with 100 micromolar
+    node_type: EXPERIMENTAL_FACTOR
+    description: Hydrogen-supported assays used whole-cell suspensions at 38 degrees
+      C and 1000 rpm. Cells had been grown continuously on methane under oxygen limitation
+      and were not pre-aerated.
+  - node_id: caldera_mohammadi2019_endpoint
+    label: Higher hydrogen-supported oxygen-consumption rate
+    node_type: QUALITY
+    description: The dry-mass-normalized respiration rate was higher at lower chamber
+      oxygen. Duplicate measurements differed by no more than ten percent; this is
+      a laboratory cell-suspension response.
+  edges:
+  - edge_id: caldera_mohammadi2019_context
+    subject: caldera_mohammadi2019_habitat
+    predicate: provides_isolate_for_experimental_system
+    object: caldera_mohammadi2019_factor
+    evidence:
+    - reference: DOI:10.3389/fmicb.2019.02352
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Materials and Methods, Microorganism and Medium Composition, page 3:
+        strain 4AC originated from Solfatara soil within the Campi Flegrei caldera.
+        Provenance only, not a field-response edge.'
+  - edge_id: caldera_mohammadi2019_response
+    subject: caldera_mohammadi2019_factor
+    predicate: increased_measured_hydrogen_supported_respiration
+    object: caldera_mohammadi2019_endpoint
+    evidence:
+    - reference: DOI:10.3389/fmicb.2019.02352
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Respiration Experiments, page 3; first Results subsection, page 4; Table
+        1, Continuous row marked g, page 5. Retain oxygen-consumption measurement
+        and culture history. No universal oxygen threshold, direct hydrogenase perturbation,
+        field flux or mechanism attribution to the record's PREGO taxa is claimed.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
+  action: ANNOTATION_CORRECTED
+  changes: 'Corrected synonym_type for ''crater'' (ENVO) from ''EXACT_SYNONYM'' to
+    ''RELATED_SYNONYM''. Evidence: https://raw.githubusercontent.com/EnvironmentOntology/envo/master/envo.obo.
+    Restore the explicit original ENVO:00000096 RELATED scope for crater. Original
+    ENVO release2026-10-23 SHA256 3b10403c67f51eac849623bc96de757744a3bf29815b3341d0cd1a0f547f4932
+    was retrieved from the cited URL and previously registered. Preserve caldera identity,
+    the original crater superclass, all three TAXON source assertions and ranked taxa,
+    other synonyms and EXACT/SEEDED lifecycle. No raw ontology refresh.'
+- timestamp: '2026-12-14T04:19:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'caldera_mohammadi2019_oxygen_hydrogen_respiration: Added the reviewed
+    graph. Mohammadi et al. varied oxygen in whole-cell respiration assays of strain
+    4AC from Solfatara soil within the Campi Flegrei caldera. This example uses methane-grown
+    continuous-culture cells without prior aeration, corresponding to Table 1 footnote
+    g. Historical scientific proposal: reviews/structured/20261213T223143Z-caldera-oxygen-assay-proposal/review.yaml.
+    The exact execution-base composition and overlay schema passed before this authoritative-input
+    write. Native session history, record/site regeneration and full application acceptance
+    remain pending.'
+  llm_assisted: true

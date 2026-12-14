@@ -1,8 +1,6 @@
 identifier: habitatmech:GOLD.5ac267ae18
 label: subsurface salt mine
-definition: A mine excavated into subterranean halite or potash evaporite formations
-  for rock salt extraction, harboring extremely halophilic archaea and bacteria in
-  brine inclusions and salt walls.
+definition: A mine excavated below ground for the extraction of rock salt.
 definition_source: HabitatMech
 habitat_category: TERRESTRIAL
 grounding_status: UNGROUNDED
@@ -19,31 +17,188 @@ synonyms:
   source: HabitatMech curation
 parent_habitats:
 - ENVO:00000076
-- habitatmech:GOLD.151ba43519
 source_attestations:
 - source: GOLD
   source_id: gold.ecosystem:8132
   source_label: Salt mine
   source_path: Environmental > Terrestrial > Deep subsurface > Salt mine
   notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: subsurface_saltmine_thanakarn2026_tunnel_soil_isolate_medium_response
+  title: Medium-regime response of an isolate from a salt-mine soil compartment
+  description: An isolate from Qiaohou salt-mine tunnel-wall soil supplies a bounded
+    laboratory example for this mine habitat. At 28 C, replacing recommended marine
+    broth with LB20, including the respective precultures, lowers the maximum OD600
+    of DSM 26770. The measured optical response does not establish slower growth,
+    loss of viability or a mine-wide community effect. This is the same experiment
+    represented for the salt-mine-soil record, not independent replication.
+  nodes:
+  - node_id: subsurface_saltmine_thanakarn2026_mine
+    label: subsurface salt mine
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.5ac267ae18
+    description: Qiaohou provides one underground salt-mine setting with a soil-bearing
+      tunnel wall. The graph links the mine context to a separately sampled soil compartment
+      and its collection isolate. Neither the soil nor the broth culture is equated
+      with the whole mine, and the experiment is not assigned to the historical GOLD
+      nodes.
+  - node_id: subsurface_saltmine_thanakarn2026_habitat
+    label: salt-mine soil
+    node_type: HABITAT
+    description: The DSMZ curator record in BacDive identifies the original source
+      of DSM 26770, also designated YIM QH88 and CCTCC AB 2012965, as salt-mine soil
+      from a tunnel wall at Qiaohou, Yunnan, China. Thanakarn et al. obtained the
+      collection strain for cultivation experiments and call it Halomonas qiaohouensis.
+      The source designation links this experiment to one soil-derived isolate; it
+      is not evidence of abundance, activity, or representative occurrence throughout
+      salt-mine soils.
+    grounding: habitatmech:GOLD.a73e965336
+  - node_id: subsurface_saltmine_thanakarn2026_lb20_regime
+    label: LB20 cultivation regime replacing recommended marine broth
+    node_type: EXPERIMENTAL_FACTOR
+    description: DSM 26770 is cultured at 28 degrees Celsius in LB broth containing
+      20 g/L NaCl instead of the collection-recommended Medium 514 regime, reported
+      for this strain as marine broth at nominal 2 percent NaCl. The respective media
+      are also used for preculture. The comparison therefore changes the complete
+      medium and cultivation history, not a single nutrient or isolated salt concentration.
+      Fresh cultures start at OD600 0.05 in 200-microliter wells with gas-permeable
+      seals and double-orbital shaking at 200 rpm. The study uses 46-136-hour runs
+      to stationary phase; an exact DSM 26770 run duration is not established. Six
+      replicate wells per condition are reported as biological replicates; independent
+      preculture replication is not established.
+  - node_id: subsurface_saltmine_thanakarn2026_maximum_od
+    label: Plate-reader OD600 assay of DSM 26770 cultures
+    node_type: EXPERIMENTAL_FACTOR
+    description: 'Culture optical-density assay using a plate reader, medium-specific
+      parallel blanks and an initial-reading normalization to OD600 0.05. The highest
+      reading in each run supplies the maximum-OD endpoint. Supplementary Tables S5
+      and S7 report maximum OD600 of 3.394 +/- 0.624 in recommended medium and 1.862
+      +/- 0.180 in LB20, respectively (mean +/- SD, n=6). Table S7 classifies this
+      as a significant decrease at its p<0.01 threshold. Optical density is a proxy:
+      measurements above the instrument''s linear range were retained without dilution
+      or correction, and CFU, dry mass and metabolic viability were not measured.
+      Specific growth rate was classified as similar, so reduced growth rate or cell
+      viability is not inferred.'
+  edges:
+  - edge_id: subsurface_saltmine_thanakarn2026_compartment_context
+    subject: subsurface_saltmine_thanakarn2026_mine
+    predicate: has_sampled_soil_compartment_in_example
+    object: subsurface_saltmine_thanakarn2026_habitat
+    evidence:
+    - reference: https://bacdive.dsmz.de/strain/130352
+      supports: SUPPORT
+      evidence_source: OTHER
+      notes: DSMZ curator reference 21898 identifies the isolation source as soil
+        from a Qiaohou salt-mine tunnel wall. This is a containment/provenance edge,
+        not a causal effect of habitat identity. Exact strain designations tie the
+        compartment to DSM 26770; atlas sample counts and genome-based predictions
+        are not used.
+    - reference: DOI:10.1002/jobm.201200200
+      supports: SUPPORT
+      evidence_source: OTHER
+      notes: Xiao et al. (2013), original page 943, Site description and sampling,
+        independently documents soil sampled from underground Qiaohou and Yipinglang
+        mine tunnel walls. This supports the mine/soil-compartment distinction. Its
+        observational community differences are not converted to a causal mechanism,
+        and its 2007 sample is not asserted to be the exact strain-isolation specimen.
+  - edge_id: subsurface_saltmine_thanakarn2026_isolate_assay_context
+    subject: subsurface_saltmine_thanakarn2026_habitat
+    predicate: has_soil_derived_isolate_experiment
+    object: subsurface_saltmine_thanakarn2026_lb20_regime
+    evidence:
+    - reference: https://bacdive.dsmz.de/strain/130352
+      supports: SUPPORT
+      evidence_source: OTHER
+      notes: BacDive strain 130352, DSMZ curator reference 21898, links DSM 26770
+        to YIM QH88 and to salt-mine tunnel-wall soil at Qiaohou. This is isolate-provenance
+        evidence, not experimental evidence for the optical-density response. Other
+        strains, genome predictions and atlas sample counts on the page are excluded.
+    - reference: DOI:10.3389/fbioe.2026.1923905
+      supports: SUPPORT
+      evidence_source: OTHER
+      notes: Original Methods 2.1-2.3 and Supplementary Tables S1, S5 and S7 identify
+        DSM 26770, its 28-degree-Celsius recommended condition, and the matched-temperature
+        medium comparison. OTHER denotes a laboratory cultivation intervention. The
+        habitat edge records source provenance and assay context; habitat identity
+        is not an experimental cause.
+  - edge_id: subsurface_saltmine_thanakarn2026_maximum_od_response
+    subject: subsurface_saltmine_thanakarn2026_lb20_regime
+    predicate: decreases_maximum_od600_measured_by
+    object: subsurface_saltmine_thanakarn2026_maximum_od
+    evidence:
+    - reference: DOI:10.3389/fbioe.2026.1923905
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Supplementary Table S7 explicitly labels the DSM 26770 maximum-OD comparison
+        with recommended medium as Decrease; its footnote specifies p<0.01. Table
+        S5 supplies the recommended-medium values. Main Methods 2.6 describes six
+        replicates, two-tailed unpaired tests, a Welch sensitivity analysis and Benjamini-Hochberg
+        adjustment with q=0.10; no exact strain-specific adjusted p value is supplied
+        in these tables. Medium-specific parallel blanks and initial-reading normalization
+        are described in Methods 2.3. Uncontrolled pH and aeration, medium-dependent
+        oxygen transfer, uncorrected high-OD nonlinearity and uncertain independent
+        preculture replication limit interpretation. No single ingredient, osmoadaptation
+        pathway, protein mediator, viable-cell loss, salt-mine field process or community
+        response is assigned.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: UNGROUNDED.'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
   action: CONFIRM_UNGROUNDED
-  changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
-    GOLD ''Environmental > Terrestrial > Deep subsurface > Salt mine'' denotes an
-    underground rock salt (halite) mine. Define under ENVO:00000076 (mine) (PMID 25120536;
-    DOI:10.3389/fmicb.2014.00399). Path: Environmental > Terrestrial > Deep subsurface
-    > Salt mine (source concept habitatmech:GOLD.5ac267ae18)'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
+  changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM scope:
+    the qualified GOLD path denotes an underground salt mine, an excavation with mine-associated
+    microbial habitats. Retain the minted identity and ENVO:00000076 mine genus. Xiao
+    et al., DOI:10.1002/jobm.201200200, original sampling Methods page 943, documents
+    underground salt-mine tunnel-wall soil; it does not establish universal community
+    composition. Withdraw the previous unrelated anammox-biogeography DOI and vaccine-study
+    PMID from active support; exact rejected identifiers and evidence remain in the
+    scientific review and prior Git revision. Thanakarn et al., DOI:10.3389/fbioe.2026.1923905,
+    supports only the separately scoped DSM 26770 culture-medium comparison. The deep-terrestrial
+    environmental system is a geological location context, not the excavation genus.
+    No depth value or deep-crust physiology is inferred. Path: Environmental > Terrestrial
+    > Deep subsurface > Salt mine (source concept habitatmech:GOLD.5ac267ae18)'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
   action: DEFINED
   changes: 'Defined as ''subsurface salt mine'' under ENVO:00000076 ''mine''. ITEM
-    curation: GOLD ''Environmental > Terrestrial > Deep subsurface > Salt mine'' denotes
-    an underground rock salt (halite) mine. Define under ENVO:00000076 (mine) (PMID
-    25120536; DOI:10.3389/fmicb.2014.00399). Path: Environmental > Terrestrial > Deep
-    subsurface > Salt mine'
+    scope: the qualified GOLD path denotes an underground salt mine, an excavation
+    with mine-associated microbial habitats. Retain the minted identity and ENVO:00000076
+    mine genus. Xiao et al., DOI:10.1002/jobm.201200200, original sampling Methods
+    page 943, documents underground salt-mine tunnel-wall soil; it does not establish
+    universal community composition. Withdraw the previous unrelated anammox-biogeography
+    DOI and vaccine-study PMID from active support; exact rejected identifiers and
+    evidence remain in the scientific review and prior Git revision. Thanakarn et
+    al., DOI:10.3389/fbioe.2026.1923905, supports only the separately scoped DSM 26770
+    culture-medium comparison. The deep-terrestrial environmental system is a geological
+    location context, not the excavation genus. No depth value or deep-crust physiology
+    is inferred. Path: Environmental > Terrestrial > Deep subsurface > Salt mine'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
+  action: SOURCE_PARENT_EXCLUDED
+  changes: Excluded GOLD source-path parent contribution habitatmech:GOLD.151ba43519
+    for habitatmech:GOLD.5ac267ae18 (Environmental > Terrestrial > Deep subsurface
+    > Salt mine). Exclude only the immediate GOLD geological-context contribution.
+    The target is an underground mine excavation (ENVO:00000076 genus), while the
+    parent denotes a deep continental environmental system. Location within a geological
+    setting does not make the excavation a subclass of that environmental system.
+    Preserve the source path, source node ids, independent mine genus and native status.
+    Xiao et al., DOI:10.1002/jobm.201200200, sampling Methods page 943, supports the
+    tunnel/soil setting without establishing deep-crust depth.
+- timestamp: '2026-12-14T04:19:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'subsurface_saltmine_thanakarn2026_tunnel_soil_isolate_medium_response:
+    Added the reviewed graph. An isolate from Qiaohou salt-mine tunnel-wall soil supplies
+    a bounded laboratory example for this mine habitat. At 28 C, replacing recommended
+    marine broth with LB20, including the respective precultures, lowers the maximum
+    OD600 of DSM 26770. The measured optical response does not establish slower growth,
+    loss of viability or a mine-wide community effect. This is the same experiment
+    represented for the salt-mine-soil record, not independent replication. Historical
+    scientific proposal: reviews/structured/20261213T151317Z-subsurface-salt-mine-isolate-and-identity-proposal/review.yaml.
+    The exact execution-base composition and overlay schema passed before this authoritative-input
+    write. Native session history, record/site regeneration and full application acceptance
+    remain pending.'
+  llm_assisted: true

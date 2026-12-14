@@ -1,0 +1,89 @@
+identifier: ENVO:00000305
+causal_graphs:
+- graph_id: peninsula_tveit2015_peat_temperature_assay
+  title: Higher incubation temperature increases methane production in peat sampled on a peninsula
+  description: A soil-component example from Knudsenheia on the Broggerhalvoya peninsula. The
+    10 versus 1 Celsius comparison uses equal 39-day incubations after 171 days of preincubation.
+    One field peat block supplied two laboratory aliquot series. This is the same experiment
+    used in the island example, not independent replication or a universal peninsula response.
+  nodes:
+  - node_id: peninsula_tveit2015_habitat
+    label: peninsula
+    node_type: HABITAT
+    grounding: ENVO:00000305
+    description: The sampled peat is a material component at Knudsenheia on Broggerhalvoya.
+      It does not replace the peninsula landform identity or identify the historical PREGO samples.
+  - node_id: peninsula_tveit2015_temperature
+    label: Peat slurry incubated at 10 rather than 1 degrees Celsius
+    node_type: EXPERIMENTAL_FACTOR
+    description: Uninhibited A/B aliquots from peat block e, under anoxic dark conditions, with
+      equal 39-day durations after 171 days at 4 Celsius.
+  - node_id: peninsula_tveit2015_methane
+    label: Peat-slurry methane production rate
+    node_type: BIOLOGICAL_PROCESS
+    description: Methane accumulated in incubation, measured by gas chromatography, corrected
+      for sampling and dissolved methane, and normalized to dry soil mass and elapsed time.
+  edges:
+  - edge_id: peninsula_tveit2015_has_assay
+    subject: peninsula_tveit2015_habitat
+    predicate: has_experimental_comparison
+    object: peninsula_tveit2015_temperature
+    evidence:
+    - reference: DOI:10.1073/pnas.1420797112
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original sampling and gradient Methods identify the Knudsenheia peat and selected
+        comparison. This context edge does not assert that peninsula identity causes incubation
+        temperature.
+    - reference: https://data.npolar.no/placename/6e80eed3-7ce9-5478-8f19-3f644474e80d
+      supports: SUPPORT
+      evidence_source: DATABASE
+      notes: The complete original official API item for Knudsenheia locates it on northern
+        Broggerhalvoya. Geographic context only.
+    - reference: https://data.npolar.no/placename/40cbebc1-5117-54ca-a1c6-201d46deb35d
+      supports: SUPPORT
+      evidence_source: DATABASE
+      notes: The matching complete official placename item, read in the original query response,
+        explicitly identifies Broggerhalvoya as a peninsula south of Kongsfjorden. This supports
+        landform placement only.
+  - edge_id: peninsula_tveit2015_increases_methane
+    subject: peninsula_tveit2015_temperature
+    predicate: increases
+    object: peninsula_tveit2015_methane
+    evidence:
+    - reference: DOI:10.1073/pnas.1420797112
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Initial Results and inspected Figure 1A/B support the 10 versus 1 Celsius comparison.
+        A/B are laboratory aliquots from one field block; no independent field replication,
+        pairwise P value, exact effect size, microbial taxon assignment or field flux is inferred.
+curation_history:
+- timestamp: '2026-12-14T04:19:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'peninsula_tveit2015_peat_temperature_assay: Added the reviewed graph. A soil-component
+    example from Knudsenheia on the Broggerhalvoya peninsula. The 10 versus 1 Celsius comparison
+    uses equal 39-day incubations after 171 days of preincubation. One field peat block supplied
+    two laboratory aliquot series. This is the same experiment used in the island example, not
+    independent replication or a universal peninsula response. Historical scientific proposal:
+    reviews/structured/20261213T103512Z-peninsula-peat-temperature-proposal/review.yaml. The
+    exact execution-base composition and overlay schema passed before this authoritative-input
+    write. Native session history, record/site regeneration and full application acceptance
+    remain pending.'
+  llm_assisted: true
+- timestamp: '2026-12-14T04:41:51Z'
+  curator: codex-gpt-6
+  action: CORRECT_CAUSAL_GRAPH
+  changes: 'Remove 1 optional full-text snippet fields from this overlay under the native abstract-only
+    quotation contract. The excerpts and their original source locators were inspected in full
+    during scientific curation; the current gate reports missing abstract caches and does not
+    verify full-text Methods/Results quotations. Retain every evidence reference, supports value,
+    evidence-source class, detailed note, experimental scope and graph/node/edge identifier.
+    These evidence items will be NO_QUOTE, not validated abstract quotations. No source cache
+    is fabricated and no evidence exception is added. The exact original quotations, locations
+    and notes remain in .temp/soil-causal-20261210/pending68-private-quote-correction/plan.json
+    and the historical scientific proposals. Actual source acquisitions and prior scientific
+    readings remain authoritative. Regeneration, strict evidence revalidation and full QC are
+    pending. Affected graph/edge/reference entries: peninsula_tveit2015_peat_temperature_assay/peninsula_tveit2015_increases_methane
+    [DOI:10.1073/pnas.1420797112].'
+  llm_assisted: true

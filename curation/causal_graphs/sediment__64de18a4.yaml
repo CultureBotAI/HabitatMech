@@ -1,0 +1,76 @@
+identifier: habitatmech:GOLD.1b9242774a
+causal_graphs:
+- graph_id: salt_mine_sediment_wang2012_salt_requirement
+  title: Salt-dependent growth of a salt-mine-sediment isolate on nutrient agar
+  description: Wang et al. tested the salt requirement of Fodinibius salinus YIM D17, also deposited
+    as DSM 21935. At 37 C, the reported 10 percent NaCl nutrient-agar condition supports growth
+    whereas the reported salt-free condition lies outside both published growth ranges. This
+    is a qualitative culture response of one sediment-derived isolate. It does not establish
+    a sediment-community response, growth rate, viability loss or molecular osmoadaptation pathway.
+  nodes:
+  - node_id: salt_mine_sediment_wang2012_habitat
+    label: salt-mine sediment
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.1b9242774a
+    description: The original isolate came from sediment in the Fenggang salt mine, Yunnan,
+      China. GOLD organism Go0103638 links DSM 21935 and the isolation paper to this exact ecosystem
+      path. The experiment used a purified isolate, not intact sediment. Collection depth and
+      in situ activity are not established by this placement.
+  - node_id: salt_mine_sediment_wang2012_salt_condition
+    label: Nutrient agar with 10 percent NaCl versus the reported salt-free condition
+    node_type: EXPERIMENTAL_FACTOR
+    description: The salt series tested no NaCl and nominal concentrations from 1 to 30 percent
+      by mass per volume on nutrient agar and separately on tryptone soy agar, at 37 C. This
+      comparison selects only nutrient agar. The salt-series incubation duration, replicate
+      count and quantitative growth metric are not specified in the inspected text.
+  - node_id: salt_mine_sediment_wang2012_growth
+    label: Reported growth of Fodinibius salinus YIM D17 on nutrient agar
+    node_type: QUALITY
+    description: 'The paper reports growth at 10 percent NaCl; its reported growth ranges exclude
+      the tested salt-free condition. The endpoint is qualitative growth detection, without
+      a numerical rate or effect size. Nutrient-agar permissiveness is essential: no growth
+      was reported on tryptone soy agar across the tested salt concentrations.'
+  edges:
+  - edge_id: salt_mine_sediment_wang2012_isolate_context
+    subject: salt_mine_sediment_wang2012_habitat
+    predicate: provides_isolate_for_experimental_system
+    object: salt_mine_sediment_wang2012_salt_condition
+    evidence:
+    - reference: DOI:10.1099/ijs.0.025502-0
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original article page 390, isolation paragraph, and page 395, type-strain description,
+        read in the author-uploaded full-text transcription. YIM D17 equals ACCC 10716 and DSM
+        21935. This edge records isolate provenance and assay context; the habitat was not an
+        experimental treatment.
+  - edge_id: salt_mine_sediment_wang2012_growth_response
+    subject: salt_mine_sediment_wang2012_salt_condition
+    predicate: permits_growth_relative_to_reported_salt_free_condition
+    object: salt_mine_sediment_wang2012_growth
+    evidence:
+    - reference: DOI:10.1099/ijs.0.025502-0
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Page 391, NaCl-tolerance methods and growth-results paragraph; page 392 Table 1;
+        page 395 species description. The methods include a no-NaCl comparison and the 10 percent
+        condition. Text reports a 4-23 percent growth range, while Table 1 reports 5-20 percent.
+        Both include 10 percent and exclude zero; boundary thresholds are unresolved and not
+        encoded. The results explicitly restrict growth to nutrient agar rather than tryptone
+        soy agar. No monotonic salt benefit, sodium-specific mechanism, field salinity, statistical
+        significance or community-wide response is inferred. The full-text transcription was
+        read; the PDF could not be retrieved and the table image was not independently checked.
+curation_history:
+- timestamp: '2026-12-14T04:19:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'salt_mine_sediment_wang2012_salt_requirement: Added the reviewed graph. Wang et
+    al. tested the salt requirement of Fodinibius salinus YIM D17, also deposited as DSM 21935.
+    At 37 C, the reported 10 percent NaCl nutrient-agar condition supports growth whereas the
+    reported salt-free condition lies outside both published growth ranges. This is a qualitative
+    culture response of one sediment-derived isolate. It does not establish a sediment-community
+    response, growth rate, viability loss or molecular osmoadaptation pathway. Historical scientific
+    proposal: reviews/structured/20261213T201655Z-salt-mine-sediment-salt-requirement-proposal/review.yaml.
+    The exact execution-base composition and overlay schema passed before this authoritative-input
+    write. Native session history, record/site regeneration and full application acceptance
+    remain pending.'
+  llm_assisted: true

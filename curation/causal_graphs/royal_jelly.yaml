@@ -1,0 +1,86 @@
+identifier: FOODON:03301033
+causal_graphs:
+- graph_id: royal_jelly_xia2024_culture_optical_density
+  title: Royal-jelly amendment and E. coli culture optical density
+  description: 'A bounded material assay: 20 mg/mL royal jelly versus no royal jelly in E. coli
+    K-12 MG1655 LB cultures at 37 C and 200 rpm. Hourly OD600 monitoring over 12 hours showed
+    lower stationary-phase optical density in the treated cultures. Three independent experiments
+    were reported; optical density is not a viable-cell count, and no native-hive or clinical
+    response is inferred.'
+  nodes:
+  - node_id: royal_jelly_xia2024_material
+    label: royal jelly
+    node_type: HABITAT
+    grounding: FOODON:03301033
+    description: Royal jelly harvested from queen cells approximately 72 hours after larval
+      grafting, stored at -20 C and dissolved in deionized water. This prepared material is
+      not an intact hive or a historical GOLD specimen.
+  - node_id: royal_jelly_xia2024_addition
+    label: 20 mg/mL royal-jelly amendment versus no jelly
+    node_type: EXPERIMENTAL_FACTOR
+    description: Cultures of E. coli K-12 MG1655 in LB were divided into treatment flasks at
+      OD600=0.1 and incubated at 37 C and 200 rpm. This graph selects the 20 mg/mL and zero-jelly
+      arms of the reported 0-50 mg/mL series.
+  - node_id: royal_jelly_xia2024_od_assay
+    label: OD600 assay of E. coli K-12 MG1655 cultures
+    node_type: EXPERIMENTAL_FACTOR
+    description: Hourly optical-density measurement over 12 hours; the response predicate denotes
+      lower stationary-phase OD600. Do not substitute CFU, viable biomass or cell death. No
+      digitized effect size or independent jelly-lot replication is asserted.
+  edges:
+  - edge_id: royal_jelly_xia2024_material_context
+    subject: royal_jelly_xia2024_material
+    predicate: provides_material_for_experimental_treatment
+    object: royal_jelly_xia2024_addition
+    evidence:
+    - reference: DOI:10.1038/s41598-024-70164-5
+      supports: SUPPORT
+      evidence_source: OTHER
+      notes: Materials and methods, Bacteria strain and fresh royal jelly, identifies the collected
+        material. The challenge strain is a laboratory model and is not asserted to reside naturally
+        in the two GOLD source records.
+  - edge_id: royal_jelly_xia2024_optical_response
+    subject: royal_jelly_xia2024_addition
+    predicate: reduces_stationary_phase_od600_measured_by
+    object: royal_jelly_xia2024_od_assay
+    evidence:
+    - reference: DOI:10.1038/s41598-024-70164-5
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Bacteria growth Methods, Anti-bacterial activity Results and Figure 1B support
+        the lower optical-density endpoint for the selected 20 mg/mL arm. Three independent
+        experiments are reported; jelly-lot independence is not established. The source describes
+        this as growth inhibition, but the active claim preserves OD600 and adopts no numerical
+        effect estimate. CRP/IHF mediation, proteomic network links, oxidative-stress mediation
+        and killing are not demonstrated by this contrast.
+curation_history:
+- timestamp: '2026-12-14T04:19:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'royal_jelly_xia2024_culture_optical_density: Added the reviewed graph. A bounded
+    material assay: 20 mg/mL royal jelly versus no royal jelly in E. coli K-12 MG1655 LB cultures
+    at 37 C and 200 rpm. Hourly OD600 monitoring over 12 hours showed lower stationary-phase
+    optical density in the treated cultures. Three independent experiments were reported; optical
+    density is not a viable-cell count, and no native-hive or clinical response is inferred.
+    Historical scientific proposal: reviews/structured/20261213T145800Z-royal-jelly-optical-assay-and-parents-proposal/review.yaml.
+    The exact execution-base composition and overlay schema passed before this authoritative-input
+    write. Native session history, record/site regeneration and full application acceptance
+    remain pending.'
+  llm_assisted: true
+- timestamp: '2026-12-14T04:41:51Z'
+  curator: codex-gpt-6
+  action: CORRECT_CAUSAL_GRAPH
+  changes: 'Remove 2 optional full-text snippet fields from this overlay under the native abstract-only
+    quotation contract. The excerpts and their original source locators were inspected in full
+    during scientific curation; the current gate reports missing abstract caches and does not
+    verify full-text Methods/Results quotations. Retain every evidence reference, supports value,
+    evidence-source class, detailed note, experimental scope and graph/node/edge identifier.
+    These evidence items will be NO_QUOTE, not validated abstract quotations. No source cache
+    is fabricated and no evidence exception is added. The exact original quotations, locations
+    and notes remain in .temp/soil-causal-20261210/pending68-private-quote-correction/plan.json
+    and the historical scientific proposals. Actual source acquisitions and prior scientific
+    readings remain authoritative. Regeneration, strict evidence revalidation and full QC are
+    pending. Affected graph/edge/reference entries: royal_jelly_xia2024_culture_optical_density/royal_jelly_xia2024_material_context
+    [DOI:10.1038/s41598-024-70164-5]; royal_jelly_xia2024_culture_optical_density/royal_jelly_xia2024_optical_response
+    [DOI:10.1038/s41598-024-70164-5].'
+  llm_assisted: true

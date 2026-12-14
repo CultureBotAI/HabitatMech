@@ -11,38 +11,125 @@ synonyms:
 - synonym_text: Flow back/Produced fluids
   synonym_type: EXACT_SYNONYM
   source: HabitatMech curation
-- synonym_text: shale gas flowback fluid
-  synonym_type: EXACT_SYNONYM
-  source: HabitatMech curation
 parent_habitats:
 - ENVO:00002001
-- habitatmech:GOLD.2e9692d86d
 source_attestations:
 - source: GOLD
   source_id: gold.ecosystem:5876
   source_label: Flow back/Produced fluids
   source_path: Environmental > Terrestrial > Deep subsurface > Shale gas reservoir
     > Flow back/Produced fluids
+causal_graphs:
+- graph_id: flowback_booker2017_live_cell_gaseous_sulfide
+  title: Gas-phase sulfide from a produced-fluid-derived isolate
+  description: A laboratory example using a culture isolated from Utica Shale produced
+    fluid. The source experiment is also cited for the shale-carbon reservoir; this
+    is not independent replication.
+  nodes:
+  - node_id: flowback_booker2017_habitat
+    label: shale gas flowback and produced fluid
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.d96dd38f86
+    description: The sampled example is produced fluid recovered from a gas-water
+      separator, within the broader flowback-and-produced-fluid class. It supplied
+      the culture inoculum; the publication sample is not identified with a historical
+      GOLD specimen.
+  - node_id: flowback_booker2017_viability
+    label: Live versus heat-killed cells in a thiosulfate-containing culture
+    node_type: EXPERIMENTAL_FACTOR
+    description: The paper calls the isolate Halanaerobium WG8. The gas-phase assay
+      used anaerobic saltwater medium with 1 mM thiosulfate and no cysteine-HCl, at
+      40 C in darkness for ten days. This differs from the 10 mM thiosulfate growth/proteomics
+      experiment.
+  - node_id: flowback_booker2017_gas_sulfide
+    label: Gas-phase hydrogen sulfide recovered in zinc acetate traps
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Captured sulfide was assayed colorimetrically after shaking. This
+      is an incompletely recovered gaseous fraction, not total sulfide production
+      or a field corrosion measurement.
+  edges:
+  - edge_id: flowback_booker2017_isolate_context
+    subject: flowback_booker2017_habitat
+    predicate: has_material_derived_isolate_experiment
+    object: flowback_booker2017_viability
+    evidence:
+    - reference: DOI:10.1128/mSphereDirect.00257-17
+      supports: SUPPORT
+      evidence_source: OTHER
+      notes: Fluid-sampling and isolate Methods establish source and culture context.
+        This is a contextual edge; culture purity was checked by microscopy and 16S
+        sequencing. No exact active taxon or sequence identifier is inferred from
+        WG8.
+  - edge_id: flowback_booker2017_viability_response
+    subject: flowback_booker2017_viability
+    predicate: increases
+    object: flowback_booker2017_gas_sulfide
+    evidence:
+    - reference: DOI:10.1128/mSphereDirect.00257-17
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Results, Figure3A caption and sulfide-measurement Methods report more
+        trapped H2S with live cells than heat-killed controls. Both receive thiosulfate;
+        this is not an isolated thiosulfate-addition effect. The Methods and caption
+        use different replicate descriptions, so no exact n or numerical effect is
+        adopted. No gene-mediated field response is inferred.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: UNGROUNDED.'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
   action: CONFIRM_UNGROUNDED
   changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
     GOLD ''Environmental > Terrestrial > Deep subsurface > Shale gas reservoir > Flow
     back/Produced fluids'' denotes flowback and produced water from hydraulically
-    fractured shale gas wells. Define under ENVO:00002001 (waste water) (PMID 27642859;
-    DOI:10.1038/nmicrobiol.2016.146). Path: Environmental > Terrestrial > Deep subsurface
-    > Shale gas reservoir > Flow back/Produced fluids (source concept habitatmech:GOLD.d96dd38f86)'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
+    fractured shale gas wells. Define under ENVO:00002001 (waste water) (DOI:10.1038/nmicrobiol.2016.146).
+    Path: Environmental > Terrestrial > Deep subsurface > Shale gas reservoir > Flow
+    back/Produced fluids Citation audit: retain the verified Daly et al. (2016) DOI;
+    withdraw the unverified PMID pairing. Original publisher title and produced-fluid
+    description were read. Booker et al. (2017), DOI:10.1128/mSphereDirect.00257-17,
+    reference 3 independently links the same Daly title and DOI to PMID:27595198;
+    that PubMed page itself was unavailable. No alternate title is assigned to withdrawn
+    PMID:27642859. (source concept habitatmech:GOLD.d96dd38f86)'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
   action: DEFINED
   changes: 'Defined as ''shale gas flowback and produced fluid'' under ENVO:00002001
     ''waste water''. ITEM curation: GOLD ''Environmental > Terrestrial > Deep subsurface
     > Shale gas reservoir > Flow back/Produced fluids'' denotes flowback and produced
     water from hydraulically fractured shale gas wells. Define under ENVO:00002001
-    (waste water) (PMID 27642859; DOI:10.1038/nmicrobiol.2016.146). Path: Environmental
-    > Terrestrial > Deep subsurface > Shale gas reservoir > Flow back/Produced fluids'
+    (waste water) (DOI:10.1038/nmicrobiol.2016.146). Path: Environmental > Terrestrial
+    > Deep subsurface > Shale gas reservoir > Flow back/Produced fluids Citation audit:
+    retain the verified Daly et al. (2016) DOI; withdraw the unverified PMID pairing.
+    Original publisher title and produced-fluid description were read. Booker et al.
+    (2017), DOI:10.1128/mSphereDirect.00257-17, reference 3 independently links the
+    same Daly title and DOI to PMID:27595198; that PubMed page itself was unavailable.
+    No alternate title is assigned to withdrawn PMID:27642859. Remove the curated
+    exact alias shale gas flowback fluid because it covers only the flowback part
+    of the defined flowback-and-produced-fluid class. Preserve the combined original
+    source label, definition, identifier and parent mode. No imported source alias
+    is erased.'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
+  action: SOURCE_PARENT_EXCLUDED
+  changes: Excluded GOLD source-path parent contribution habitatmech:GOLD.2e9692d86d
+    for habitatmech:GOLD.d96dd38f86 (Environmental > Terrestrial > Deep subsurface
+    > Shale gas reservoir > Flow back/Produced fluids). Exclude the GOLD reservoir
+    context-parent contribution for shale gas flowback and produced fluid. The fluid
+    is recovered from a shale well; it is not a subclass of the geological formation.
+    The inspected sampling Methods at https://journals.asm.org/doi/10.1128/mspheredirect.00257-17
+    distinguish produced fluids from the well and input holding tank. Preserve waste
+    water ENVO:00002001, the complete source attestation, definition, aliases and
+    reviewed decision.
+- timestamp: '2026-12-14T04:19:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'flowback_booker2017_live_cell_gaseous_sulfide: Added the reviewed graph.
+    A laboratory example using a culture isolated from Utica Shale produced fluid.
+    The source experiment is also cited for the shale-carbon reservoir; this is not
+    independent replication. Historical scientific proposal: reviews/structured/20261213T133429Z-shale-fluid-gas-assay-and-metadata-proposal/review.yaml.
+    The exact execution-base composition and overlay schema passed before this authoritative-input
+    write. Native session history, record/site regeneration and full application acceptance
+    remain pending.'
+  llm_assisted: true

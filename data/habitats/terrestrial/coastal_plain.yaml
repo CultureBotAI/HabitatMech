@@ -201,8 +201,117 @@ characteristic_taxa:
   score: 3.0
   rank: 25
   candidate_pool: 27
+causal_graphs:
+- graph_id: coastal_plain_minick2019_saltwater_gas_production
+  title: Saltwater treatments reduce gas production in sampled coastal-plain wetland
+    soil
+  description: A 98-day laboratory response of surface organic soil from four plots
+    in one freshwater forested wetland at Alligator River National Wildlife Refuge,
+    North Carolina. Only the wood-free, flooded incubations are represented. The water
+    mixtures differed in dissolved constituents and microbial inocula; this is a total
+    treatment effect, not an isolated sulfate, osmotic or pH mechanism. The sampled
+    soil is a component of this coastal-plain setting, not an equivalent habitat identity
+    or a representative of all coastal plains.
+  nodes:
+  - node_id: coastal_plain_minick2019_habitat
+    label: coastal plain
+    node_type: HABITAT
+    description: The lower coastal-plain setting of the North Carolina study supplies
+      a geographically bounded example.
+    grounding: ENVO:00000090
+  - node_id: coastal_plain_minick2019_soil
+    label: Sampled freshwater forested-wetland surface organic soil
+    node_type: HABITAT
+    description: Seven hummock monoliths per plot were composited from four plots
+      to approximately 6.3 cm depth. Roots and large organic material were removed;
+      soil was stored at 4 degrees C for seven weeks.
+  - node_id: coastal_plain_minick2019_saltwater
+    label: 2.5 or 5.0 ppt saltwater mixtures versus freshwater
+    node_type: EXPERIMENTAL_FACTOR
+    description: Wood-free soil was flooded at 100% water-holding capacity with mixtures
+      of Milltail Creek freshwater and Roanoke Sound water, then incubated in darkness
+      for 98 days at 20-23 degrees C. The 8-micrometre-filtered waters were not sterile
+      filtered and differed in organic carbon and ions.
+  - node_id: coastal_plain_minick2019_co2
+    label: Carbon dioxide production measured cumulatively over 98 days
+    node_type: COMMUNITY_PROCESS
+    description: Headspace measurements were integrated as cumulative CO2-C production
+      per gram of dry soil. This is potential production in the microcosm, not a field
+      atmospheric flux.
+  - node_id: coastal_plain_minick2019_ch4
+    label: Methane production measured cumulatively over 98 days
+    node_type: COMMUNITY_PROCESS
+    description: Headspace measurements were integrated as cumulative CH4-C production
+      per gram of dry soil. The graph does not assign an organism or methanogenesis
+      pathway.
+  edges:
+  - edge_id: coastal_plain_minick2019_source
+    subject: coastal_plain_minick2019_habitat
+    predicate: provides_studied_soil
+    object: coastal_plain_minick2019_soil
+    evidence:
+    - reference: DOI:10.5194/bg-16-4671-2019
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods 2.1-2.2 identify the Alligator River National Wildlife Refuge
+        forest and its surface organic soil; Discussion places the study in the lower
+        coastal-plain physiographic region. This local habitat placement does not
+        derive from the imported PREGO taxon list.
+  - edge_id: coastal_plain_minick2019_comparison
+    subject: coastal_plain_minick2019_soil
+    predicate: has_studied_water_treatment_comparison
+    object: coastal_plain_minick2019_saltwater
+    evidence:
+    - reference: DOI:10.5194/bg-16-4671-2019
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods 2.2-2.4. Four plot-composite replicates were compared across
+        flooded freshwater and two saltwater-mixture treatments without wood amendment.
+        Water levels were maintained and lids loosened between measurement intervals.
+        The treatment did not independently vary each ion, carbon source or introduced
+        microorganism.
+  - edge_id: coastal_plain_minick2019_co2_response
+    subject: coastal_plain_minick2019_saltwater
+    predicate: reduces
+    object: coastal_plain_minick2019_co2
+    evidence:
+    - reference: DOI:10.5194/bg-16-4671-2019
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Results 3.2, original Figure 3a on PDF page 9 and Table 4 on page 10.
+        The wood-free freshwater bar has significance group A; both saltwater bars
+        have group B (post-hoc P<0.05, n=4). The CO2 effect is not extended to wood-amended
+        flooded soils, whose bars share group B.
+  - edge_id: coastal_plain_minick2019_ch4_response
+    subject: coastal_plain_minick2019_saltwater
+    predicate: reduces
+    object: coastal_plain_minick2019_ch4
+    evidence:
+    - reference: DOI:10.5194/bg-16-4671-2019
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Results 3.2 and original Figure 3d on PDF page 9: the wood-free freshwater
+        treatment has group A and both saltwater treatments have group B (P<0.05,
+        n=4). Panel d uses a broken y-axis. No magnitude is digitized from the plot,
+        and no pathway change or sulfate-mediated competition is inferred from this
+        contrast.'
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-14T04:19:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'coastal_plain_minick2019_saltwater_gas_production: Added the reviewed
+    graph. A 98-day laboratory response of surface organic soil from four plots in
+    one freshwater forested wetland at Alligator River National Wildlife Refuge, North
+    Carolina. Only the wood-free, flooded incubations are represented. The water mixtures
+    differed in dissolved constituents and microbial inocula; this is a total treatment
+    effect, not an isolated sulfate, osmotic or pH mechanism. The sampled soil is
+    a component of this coastal-plain setting, not an equivalent habitat identity
+    or a representative of all coastal plains. Historical scientific proposal: reviews/structured/20261213T075629Z-coastal-plain-saltwater-proposal/review.yaml.
+    The exact execution-base composition and overlay schema passed before this authoritative-input
+    write. Native session history, record/site regeneration and full application acceptance
+    remain pending.'
+  llm_assisted: true

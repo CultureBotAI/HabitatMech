@@ -1,0 +1,88 @@
+identifier: PO:0025281
+causal_graphs:
+- graph_id: pollen_kesnerova2017_extract_cfu_response
+  title: Pollen extract and B. asteroides culture colony counts
+  description: 'A prepared-material assay: Bifidobacterium asteroides ESL0170 in carbohydrate-free
+    MRS received 10% v/v pollen water extract or a matched 10% water control. After 16 hours
+    at 34 C under anaerobic conditions, the extract treatment had higher CFU counts (five replicates
+    per group; Figure 5, Welch t test P<0.001). One pooled extract batch was used. This does
+    not establish growth on intact grains, a specific substrate mediator, or a response in native
+    hive communities.'
+  nodes:
+  - node_id: pollen_kesnerova2017_pollen
+    label: pollen
+    node_type: HABITAT
+    grounding: PO:0025281
+    description: Pollen is the source material for a processed water extract. The experiment
+      is an example for the material class and is not attributed to the historical GOLD source
+      specimen.
+  - node_id: pollen_kesnerova2017_extract_amendment
+    label: 10% pollen-extract amendment versus matched water control
+    node_type: EXPERIMENTAL_FACTOR
+    description: A single sterilized pollen batch was crushed, homogenized in water, heated
+      at 80 C for 3 minutes, centrifuged twice, pooled and frozen. Cultures in carbohydrate-free
+      MRS received 10% v/v extract or water and began at OD600 0.05.
+  - node_id: pollen_kesnerova2017_cfu_assay
+    label: CFU assay of B. asteroides ESL0170 cultures
+    node_type: EXPERIMENTAL_FACTOR
+    description: Serial-dilution colony counts at 0 and 16 hours, using the source strain-specific
+      culture conditions. The selected outcome is higher 16-hour CFU in extract-amended cultures;
+      five assay replicates do not establish replication across independent pollen batches.
+      No exact effect size is digitized.
+  edges:
+  - edge_id: pollen_kesnerova2017_material_context
+    subject: pollen_kesnerova2017_pollen
+    predicate: provides_material_for_experimental_treatment
+    object: pollen_kesnerova2017_extract_amendment
+    evidence:
+    - reference: DOI:10.1371/journal.pbio.2003467
+      supports: SUPPORT
+      evidence_source: OTHER
+      notes: Results, In vitro recapitulation of metabolic functions, and S5 Text page 3 establish
+        that the treatment used a prepared pollen water extract. Heating and particle removal
+        distinguish the assay material from intact grains and stored hive pollen.
+  - edge_id: pollen_kesnerova2017_cfu_response
+    subject: pollen_kesnerova2017_extract_amendment
+    predicate: increases_16h_colony_count_measured_by
+    object: pollen_kesnerova2017_cfu_assay
+    evidence:
+    - reference: DOI:10.1371/journal.pbio.2003467
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: The in vitro Methods specify matched 10% water/extract amendments in carbohydrate-free
+        MRS and CFU sampling at 0 and 16 hours. Figure 5A visually confirms a higher 16-hour
+        B. asteroides count with extract (P<0.001, Welch t test); S1 Table identifies ESL0170
+        and 34 C anaerobic conditions. This is an assay response, not a substrate-specific or
+        native-community mechanism. No numerical effect magnitude is adopted.
+curation_history:
+- timestamp: '2026-12-14T04:19:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'pollen_kesnerova2017_extract_cfu_response: Added the reviewed graph. A prepared-material
+    assay: Bifidobacterium asteroides ESL0170 in carbohydrate-free MRS received 10% v/v pollen
+    water extract or a matched 10% water control. After 16 hours at 34 C under anaerobic conditions,
+    the extract treatment had higher CFU counts (five replicates per group; Figure 5, Welch
+    t test P<0.001). One pooled extract batch was used. This does not establish growth on intact
+    grains, a specific substrate mediator, or a response in native hive communities. Historical
+    scientific proposal: reviews/structured/20261213T155003Z-pollen-extract-cfu-and-parent-proposal/review.yaml.
+    The exact execution-base composition and overlay schema passed before this authoritative-input
+    write. Native session history, record/site regeneration and full application acceptance
+    remain pending.'
+  llm_assisted: true
+- timestamp: '2026-12-14T04:41:51Z'
+  curator: codex-gpt-6
+  action: CORRECT_CAUSAL_GRAPH
+  changes: 'Remove 2 optional full-text snippet fields from this overlay under the native abstract-only
+    quotation contract. The excerpts and their original source locators were inspected in full
+    during scientific curation; the current gate reports missing abstract caches and does not
+    verify full-text Methods/Results quotations. Retain every evidence reference, supports value,
+    evidence-source class, detailed note, experimental scope and graph/node/edge identifier.
+    These evidence items will be NO_QUOTE, not validated abstract quotations. No source cache
+    is fabricated and no evidence exception is added. The exact original quotations, locations
+    and notes remain in .temp/soil-causal-20261210/pending68-private-quote-correction/plan.json
+    and the historical scientific proposals. Actual source acquisitions and prior scientific
+    readings remain authoritative. Regeneration, strict evidence revalidation and full QC are
+    pending. Affected graph/edge/reference entries: pollen_kesnerova2017_extract_cfu_response/pollen_kesnerova2017_material_context
+    [DOI:10.1371/journal.pbio.2003467]; pollen_kesnerova2017_extract_cfu_response/pollen_kesnerova2017_cfu_response
+    [DOI:10.1371/journal.pbio.2003467].'
+  llm_assisted: true

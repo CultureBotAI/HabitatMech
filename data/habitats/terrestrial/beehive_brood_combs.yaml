@@ -1,7 +1,7 @@
 identifier: habitatmech:GOLD.230a05ae80
 label: beehive brood comb
-definition: An animal habitation component consisting of hexagonal beeswax cells within
-  a honeybee hive where the queen lays eggs and worker bees rear larvae and pupae.
+definition: A construction made by bees that consists of an arrangement of brood cells
+  used for offspring development within a nest.
 definition_source: HabitatMech
 habitat_category: TERRESTRIAL
 grounding_status: UNGROUNDED
@@ -10,36 +10,177 @@ synonyms:
 - synonym_text: 'Beehive: Brood combs'
   synonym_type: EXACT_SYNONYM
   source: HabitatMech curation
-- synonym_text: honeybee brood comb
-  synonym_type: EXACT_SYNONYM
-  source: HabitatMech curation
 parent_habitats:
-- ENVO:00005803
-- habitatmech:GOLD.076eb28273
+- ENVO:01001813
 source_attestations:
 - source: GOLD
   source_id: gold.ecosystem:7298
   source_label: 'Beehive: Brood combs'
   source_path: 'Environmental > Terrestrial > Nest > Insects nest > Beehive: Brood
     combs'
+causal_graphs:
+- graph_id: brood_comb_paludo2018_feeding_pupation
+  title: Fungal-cell and ergosterol feeding responses in stingless-bee brood development
+  description: Two laboratory feeding assays used Scaptotrigona depilis from Brazilian
+    colonies, with eggs transferred to freeze-thawed brood-cell larval food and reared
+    at 29 C. After hatching, adding cultured Zygosaccharomyces sp. SDBC30G1 increased
+    the Figure 4d pupation readout relative to sterile 30G broth. A separate pure-ergosterol
+    assay at 2.5 micromolar increased the Figure 4e pupation readout relative to a
+    solvent-matched control without fungus or sterol. Each treatment comprised three
+    experimental runs of 16 larvae, not 48 independent colonies. These are separate
+    intervention effects; they do not show that ergosterol exclusively mediates the
+    fungal-cell effect or establish a steroid-conversion pathway, fungicide response,
+    adult survival or colony productivity. This is an explicitly scoped brood-cell
+    example, not an identification of the bee species or mechanism in the Costa Rican
+    GOLD specimens.
+  nodes:
+  - node_id: brood_comb_paludo2018_habitat
+    label: beehive brood comb
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.230a05ae80
+  - node_id: brood_comb_paludo2018_fungal_cells
+    label: Cultured Zygosaccharomyces sp. SDBC30G1 added to S. depilis larval food
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: brood_comb_paludo2018_ergosterol
+    label: Pure ergosterol added to S. depilis larval food at 2.5 micromolar
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: brood_comb_paludo2018_fungal_assay
+    label: Pupation percentage in the fungal-feeding assay (Figure 4d)
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: brood_comb_paludo2018_sterol_assay
+    label: Pupation percentage in the separate sterol-feeding assay (Figure 4e)
+    node_type: EXPERIMENTAL_FACTOR
+  edges:
+  - edge_id: brood_comb_paludo2018_fungal_cells_context
+    subject: brood_comb_paludo2018_habitat
+    predicate: has_studied_brood_cell_feeding_assay
+    object: brood_comb_paludo2018_fungal_cells
+    description: Experimental context for one stingless-bee brood-cell system; no
+      exact equivalence to the GOLD specimens is asserted.
+    evidence:
+    - reference: DOI:10.1038/s41598-018-19583-9
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Experimental Procedures, Insect collection and microbial isolation
+        and the two larvae in vitro culturing sections; Figure 1. Eggs and larval
+        food originated from S. depilis brood cells; the cultured SDBC30G1 strain
+        was isolated from this brood-cell system. The study colonies were maintained
+        at Ribeirao Preto, Brazil; GOLD specimen names provide no species identification.
+        This edge is contextual, not a causal effect.
+  - edge_id: brood_comb_paludo2018_ergosterol_context
+    subject: brood_comb_paludo2018_habitat
+    predicate: has_studied_brood_cell_feeding_assay
+    object: brood_comb_paludo2018_ergosterol
+    description: Experimental context for one stingless-bee brood-cell system; no
+      exact equivalence to the GOLD specimens is asserted.
+    evidence:
+    - reference: DOI:10.1038/s41598-018-19583-9
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Experimental Procedures, Insect collection and microbial isolation
+        and the two larvae in vitro culturing sections; Figure 1. The separate sterol
+        assay used the same brood-cell-derived larval-rearing system with pure ergosterol
+        and solvent-matched controls. The study colonies were maintained at Ribeirao
+        Preto, Brazil; GOLD specimen names provide no species identification. This
+        edge is contextual, not a causal effect.
+  - edge_id: brood_comb_paludo2018_fungal_cells_pupation_response
+    subject: brood_comb_paludo2018_fungal_cells
+    predicate: increased_pupation_percentage_measured_in
+    object: brood_comb_paludo2018_fungal_assay
+    description: Whole cultured-cell addition increased the plotted pupation endpoint
+      compared with the same volume of sterile 30G broth.
+    evidence:
+    - reference: DOI:10.1038/s41598-018-19583-9
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Results, S. depilis-associated Zygosaccharomyces sp. helps larval
+        development; Figure 4d and culturing Methods. The main text reports about
+        71% with SDBC30G1 versus 6% without fungus, across three runs of 16 larvae
+        per treatment, with Cochran-Mantel-Haenszel P<0.0001. Both Figure 4d/e axes
+        say Pupation (%), despite completed-metamorphosis language elsewhere. The
+        graph retains the plotted endpoint. No killed-cell or ergosterol-depleted
+        fungal treatment is reported; do not infer a unique chemical mediator or independent-colony
+        sample size of 48.
+  - edge_id: brood_comb_paludo2018_ergosterol_pupation_response
+    subject: brood_comb_paludo2018_ergosterol
+    predicate: increased_pupation_percentage_measured_in
+    object: brood_comb_paludo2018_sterol_assay
+    description: Pure ergosterol addition increased the pupation readout compared
+      with the control lacking fungus and sterol, with ethyl acetate included in controls.
+    evidence:
+    - reference: DOI:10.1038/s41598-018-19583-9
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Results, Fungal steroid promotes larval metamorphosis; Figure
+        4e and ergosterol culturing Methods. The main text reports about 65% pupation
+        at 2.5 micromolar ergosterol versus 8% without fungus or sterol, across three
+        runs of 16 larvae per treatment, Cochran-Mantel-Haenszel P<0.0001. Positive
+        and negative controls also received 2% ethyl acetate. This separate rescue
+        establishes a supplementation effect, not exclusive mediation of the fungal-cell
+        response, biochemical conversion to a particular ecdysteroid or statistical
+        equivalence with fungal feeding.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: UNGROUNDED.'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
   action: CONFIRM_UNGROUNDED
   changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
-    GOLD ''Environmental > Terrestrial > Nest > Insects nest > Beehive: Brood combs''
-    denotes the wax brood comb of a honeybee hive. Define under ENVO:00005803 (animal
-    habitation) (PMID 24086674; DOI:10.1038/ismej.2013.173). Path: Environmental >
-    Terrestrial > Nest > Insects nest > Beehive: Brood combs (source concept habitatmech:GOLD.230a05ae80)'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
+    Preserve the GOLD brood-comb structure as a minted habitat. Public GOLD export
+    metadata for Gb0315443, Gb0315444 and Gb0315445 (path7298; EMP500 Gs0154244) explicitly
+    describes stingless-bee brood combs from La Selva, Costa Rica, without identifying
+    a bee species. The former honeybee-only, hexagonal definition and exact honeybee
+    synonym are unsupported. Define a bee-built arrangement of brood cells under ENVO:01001813
+    construction. The containing insect nest is the only inherited parent and is not
+    a superclass of its component; REPLACE removes that context contribution, while
+    the old authored whole-animal-habitation genus is replaced. Preserve the original
+    source synonym, identifier, slug and TERRESTRIAL category. Paludo et al. (2018),
+    DOI:10.1038/s41598-018-19583-9, documents brood-cell fungi and controlled S. depilis
+    feeding assays in Brazil; neither that bee species nor its response is assigned
+    to the Costa Rican samples. Replace the old unsupported PMID/DOI pairing with
+    these inspected sources. The current public export is identity evidence only;
+    preserve frozen counts and do not sum three BioSamples, six sequencing projects
+    or triad counts. Path: Environmental > Terrestrial > Nest > Insects nest > Beehive:
+    Brood combs (source concept habitatmech:GOLD.230a05ae80)'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
   action: DEFINED
-  changes: 'Defined as ''beehive brood comb'' under ENVO:00005803 ''animal habitation''.
-    ITEM curation: GOLD ''Environmental > Terrestrial > Nest > Insects nest > Beehive:
-    Brood combs'' denotes the wax brood comb of a honeybee hive. Define under ENVO:00005803
-    (animal habitation) (PMID 24086674; DOI:10.1038/ismej.2013.173). Path: Environmental
-    > Terrestrial > Nest > Insects nest > Beehive: Brood combs'
+  changes: 'Defined as ''beehive brood comb'' under ENVO:01001813 ''construction''.
+    ITEM curation: Preserve the GOLD brood-comb structure as a minted habitat. Public
+    GOLD export metadata for Gb0315443, Gb0315444 and Gb0315445 (path7298; EMP500
+    Gs0154244) explicitly describes stingless-bee brood combs from La Selva, Costa
+    Rica, without identifying a bee species. The former honeybee-only, hexagonal definition
+    and exact honeybee synonym are unsupported. Define a bee-built arrangement of
+    brood cells under ENVO:01001813 construction. The containing insect nest is the
+    only inherited parent and is not a superclass of its component; REPLACE removes
+    that context contribution, while the old authored whole-animal-habitation genus
+    is replaced. Preserve the original source synonym, identifier, slug and TERRESTRIAL
+    category. Paludo et al. (2018), DOI:10.1038/s41598-018-19583-9, documents brood-cell
+    fungi and controlled S. depilis feeding assays in Brazil; neither that bee species
+    nor its response is assigned to the Costa Rican samples. Replace the old unsupported
+    PMID/DOI pairing with these inspected sources. The current public export is identity
+    evidence only; preserve frozen counts and do not sum three BioSamples, six sequencing
+    projects or triad counts. Path: Environmental > Terrestrial > Nest > Insects nest
+    > Beehive: Brood combs'
+- timestamp: '2026-12-14T04:19:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'brood_comb_paludo2018_feeding_pupation: Added the reviewed graph. Two
+    laboratory feeding assays used Scaptotrigona depilis from Brazilian colonies,
+    with eggs transferred to freeze-thawed brood-cell larval food and reared at 29
+    C. After hatching, adding cultured Zygosaccharomyces sp. SDBC30G1 increased the
+    Figure 4d pupation readout relative to sterile 30G broth. A separate pure-ergosterol
+    assay at 2.5 micromolar increased the Figure 4e pupation readout relative to a
+    solvent-matched control without fungus or sterol. Each treatment comprised three
+    experimental runs of 16 larvae, not 48 independent colonies. These are separate
+    intervention effects; they do not show that ergosterol exclusively mediates the
+    fungal-cell effect or establish a steroid-conversion pathway, fungicide response,
+    adult survival or colony productivity. This is an explicitly scoped brood-cell
+    example, not an identification of the bee species or mechanism in the Costa Rican
+    GOLD specimens. Historical scientific proposal: reviews/structured/20261213T180026Z-brood-comb-stingless-feeding/review.yaml.
+    The exact execution-base composition and overlay schema passed before this authoritative-input
+    write. Native session history, record/site regeneration and full application acceptance
+    remain pending.'
+  llm_assisted: true

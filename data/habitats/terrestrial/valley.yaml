@@ -74,7 +74,7 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: PREGO
 - synonym_text: graben
-  synonym_type: EXACT_SYNONYM
+  synonym_type: RELATED_SYNONYM
   source: ENVO
 - synonym_text: gulch
   synonym_type: EXACT_SYNONYM
@@ -131,7 +131,7 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: PREGO
 - synonym_text: ravine
-  synonym_type: EXACT_SYNONYM
+  synonym_type: RELATED_SYNONYM
   source: ENVO
 - synonym_text: re-entrant
   synonym_type: EXACT_SYNONYM
@@ -146,7 +146,7 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: PREGO
 - synonym_text: seachannel
-  synonym_type: EXACT_SYNONYM
+  synonym_type: RELATED_SYNONYM
   source: ENVO
 - synonym_text: shelf valley
   synonym_type: EXACT_SYNONYM
@@ -170,7 +170,7 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: PREGO
 - synonym_text: trench
-  synonym_type: EXACT_SYNONYM
+  synonym_type: RELATED_SYNONYM
   source: ENVO
 - synonym_text: vale
   synonym_type: EXACT_SYNONYM
@@ -185,7 +185,7 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: PREGO
 - synonym_text: water gap
-  synonym_type: EXACT_SYNONYM
+  synonym_type: RELATED_SYNONYM
   source: ENVO
 parent_habitats:
 - ENVO:03000015
@@ -306,8 +306,124 @@ characteristic_taxa:
   score: 3.0
   rank: 18
   candidate_pool: 18
+causal_graphs:
+- graph_id: valley_goordial2016_permafrost_temperature_response
+  title: Higher incubation temperature increases acetate mineralization in one valley
+    permafrost sample
+  description: Parallel +5 C and -5 C incubations of University Valley IT-5 cm core
+    material from 50-55 cm depth supply one sampled-soil example within the valley
+    landform. The dry-valley proposal uses the same observations, not independent
+    experimental replication. No whole-valley or universal temperature response is
+    asserted.
+  nodes:
+  - node_id: valley_goordial2016_habitat
+    label: valley
+    node_type: HABITAT
+    description: University Valley provides the sampled ice-cemented permafrost. The
+      native ontology makes dry valley a subclass of valley; the landform remains
+      distinct from its sampled material. No historical PREGO taxon is assigned activity
+      in this experiment.
+    grounding: ENVO:00000100
+  - node_id: valley_goordial2016_temperature
+    label: +5 C versus -5 C incubation of sampled permafrost
+    node_type: EXPERIMENTAL_FACTOR
+    description: Parallel fixed-temperature microcosms of 5 g material from the 50-55
+      cm depth of the IT-5 cm core, amended with labelled and cold acetate and followed
+      for approximately 600 days.
+  - node_id: valley_goordial2016_mineralization
+    label: Cumulative labelled-acetate mineralization to carbon dioxide
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Radiocarbon recovered in the carbon dioxide trap, expressed as a
+      fraction of added label. This substrate-specific assay does not measure native
+      soil-organic-matter turnover or in-situ carbon flux.
+  edges:
+  - edge_id: valley_goordial2016_sample_context
+    subject: valley_goordial2016_habitat
+    predicate: has_experimental_comparison
+    object: valley_goordial2016_temperature
+    evidence:
+    - reference: DOI:10.1038/ismej.2015.239
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods identify University Valley core IT-5 cm and the 50-55 cm permafrost
+        sample. The fixed-temperature comparison applies to laboratory aliquots of
+        that material. The same source observations also support the dry-valley proposal;
+        this placement is not an independent experiment.
+  - edge_id: valley_goordial2016_mineralization_response
+    subject: valley_goordial2016_temperature
+    predicate: increases
+    object: valley_goordial2016_mineralization
+    evidence:
+    - reference: DOI:10.1038/ismej.2015.239
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Figure 3 middle-column diamonds show substantially greater cumulative
+        mineralization at +5 C than at -5 C, with a clear live-versus-killed separation
+        only at +5 C. Methods specify triplicate microcosms and triplicate twice-autoclaved
+        controls. No cross-temperature P value or exact digitized effect size is asserted.
+        Laboratory aliquots do not supply independent field replication; four of seven
+        sampled soils showed no detectable acetate mineralization even at +5 C. No
+        specific taxon, liquid-water mediator or field-flux response is inferred.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
+  action: ANNOTATION_CORRECTED
+  changes: 'Corrected synonym_type for ''graben'' (ENVO) from ''EXACT_SYNONYM'' to
+    ''RELATED_SYNONYM''. Evidence: https://purl.obolibrary.org/obo/envo.obo. The inspected
+    ENVO 2026-10-23 OBO explicitly assigns this synonym scope. Correct only the unique
+    source/text/old-value match. Preserve all PREGO annotations and the eighteen collision
+    aliases pending a source-aware hook; do not infer habitat equivalence from a related
+    or narrow alias.'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
+  action: ANNOTATION_CORRECTED
+  changes: 'Corrected synonym_type for ''ravine'' (ENVO) from ''EXACT_SYNONYM'' to
+    ''RELATED_SYNONYM''. Evidence: https://purl.obolibrary.org/obo/envo.obo. The inspected
+    ENVO 2026-10-23 OBO explicitly assigns this synonym scope. Correct only the unique
+    source/text/old-value match. Preserve all PREGO annotations and the eighteen collision
+    aliases pending a source-aware hook; do not infer habitat equivalence from a related
+    or narrow alias.'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
+  action: ANNOTATION_CORRECTED
+  changes: 'Corrected synonym_type for ''seachannel'' (ENVO) from ''EXACT_SYNONYM''
+    to ''RELATED_SYNONYM''. Evidence: https://purl.obolibrary.org/obo/envo.obo. The
+    inspected ENVO 2026-10-23 OBO explicitly assigns this synonym scope. Correct only
+    the unique source/text/old-value match. Preserve all PREGO annotations and the
+    eighteen collision aliases pending a source-aware hook; do not infer habitat equivalence
+    from a related or narrow alias.'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
+  action: ANNOTATION_CORRECTED
+  changes: 'Corrected synonym_type for ''trench'' (ENVO) from ''EXACT_SYNONYM'' to
+    ''RELATED_SYNONYM''. Evidence: https://purl.obolibrary.org/obo/envo.obo. The inspected
+    ENVO 2026-10-23 OBO explicitly assigns this synonym scope. Correct only the unique
+    source/text/old-value match. Preserve all PREGO annotations and the eighteen collision
+    aliases pending a source-aware hook; do not infer habitat equivalence from a related
+    or narrow alias.'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
+  action: ANNOTATION_CORRECTED
+  changes: 'Corrected synonym_type for ''water gap'' (ENVO) from ''EXACT_SYNONYM''
+    to ''RELATED_SYNONYM''. Evidence: https://purl.obolibrary.org/obo/envo.obo. The
+    inspected ENVO 2026-10-23 OBO explicitly assigns this synonym scope. Correct only
+    the unique source/text/old-value match. Preserve all PREGO annotations and the
+    eighteen collision aliases pending a source-aware hook; do not infer habitat equivalence
+    from a related or narrow alias.'
+- timestamp: '2026-12-14T04:19:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'valley_goordial2016_permafrost_temperature_response: Added the reviewed
+    graph. Parallel +5 C and -5 C incubations of University Valley IT-5 cm core material
+    from 50-55 cm depth supply one sampled-soil example within the valley landform.
+    The dry-valley proposal uses the same observations, not independent experimental
+    replication. No whole-valley or universal temperature response is asserted. Historical
+    scientific proposal: reviews/structured/20261213T093337Z-valley-permafrost-temperature-proposal/review.yaml.
+    The exact execution-base composition and overlay schema passed before this authoritative-input
+    write. Native session history, record/site regeneration and full application acceptance
+    remain pending.'
+  llm_assisted: true

@@ -143,8 +143,90 @@ characteristic_taxa:
   score: 3.0
   rank: 12
   candidate_pool: 12
+causal_graphs:
+- graph_id: mountain_adamczyk2021_soil_exudate_assay
+  title: Artificial exudate addition increases carbon dioxide production in mountain
+    soil
+  description: A controlled incubation of southeast active-layer soil from Muot da
+    Barba Peider supplies a component-level example. Mountain landform identity remains
+    distinct from sampled soil. The comparison is addition of a mixture, not live-root
+    exudation or whole-mountain carbon loss.
+  nodes:
+  - node_id: mountain_adamczyk2021_habitat
+    label: mountain
+    node_type: HABITAT
+    grounding: ENVO:00000081
+    description: Soil was sampled from the southeast flank of a mountain ridge in
+      the Swiss Alps at 2979 m. This source context is independent of inherited PREGO
+      taxon associations.
+  - node_id: mountain_adamczyk2021_addition
+    label: Artificial root-exudate mixture added to mountain soil
+    node_type: EXPERIMENTAL_FACTOR
+    description: After 46 days of acclimatisation, a sterile-filtered mixture was
+      added approximately weekly over 29 days. Each comparison uses the water control
+      at the same incubation temperature, 4 or 15 degrees Celsius.
+  - node_id: mountain_adamczyk2021_respiration
+    label: Soil carbon dioxide production
+    node_type: BIOLOGICAL_PROCESS
+    description: Headspace carbon dioxide accumulation over the short measurement
+      interval, expressed per dry soil mass and time. Added versus native carbon and
+      individual microbial sources were not resolved.
+  edges:
+  - edge_id: mountain_adamczyk2021_has_assay
+    subject: mountain_adamczyk2021_habitat
+    predicate: has_experimental_comparison
+    object: mountain_adamczyk2021_addition
+    evidence:
+    - reference: DOI:10.1111/1462-2920.15383
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Experimental Procedures identify the mountain, southeast active-layer
+        sampling and incubation design. Four field samples supply replication; repeated
+        gas measurements are not additional field samples. This is a context link
+        to a soil component.
+  - edge_id: mountain_adamczyk2021_increases_respiration
+    subject: mountain_adamczyk2021_addition
+    predicate: increases
+    object: mountain_adamczyk2021_respiration
+    evidence:
+    - reference: DOI:10.1111/1462-2920.15383
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Results, Soil basal respiration methods and inspected Figure 1 support
+        the response in southeast active-layer soil at each temperature. No pairwise
+        P value, native-carbon priming, particular compound effect, taxon mediation
+        or field flux is inferred. Supplementary Table S1 was not inspected.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-14T04:19:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'mountain_adamczyk2021_soil_exudate_assay: Added the reviewed graph. A
+    controlled incubation of southeast active-layer soil from Muot da Barba Peider
+    supplies a component-level example. Mountain landform identity remains distinct
+    from sampled soil. The comparison is addition of a mixture, not live-root exudation
+    or whole-mountain carbon loss. Historical scientific proposal: reviews/structured/20261213T085838Z-mountain-soil-exudate-proposal/review.yaml.
+    The exact execution-base composition and overlay schema passed before this authoritative-input
+    write. Native session history, record/site regeneration and full application acceptance
+    remain pending.'
+  llm_assisted: true
+- timestamp: '2026-12-14T04:41:51Z'
+  curator: codex-gpt-6
+  action: CORRECT_CAUSAL_GRAPH
+  changes: 'Remove 1 optional full-text snippet fields from this overlay under the
+    native abstract-only quotation contract. The excerpts and their original source
+    locators were inspected in full during scientific curation; the current gate reports
+    missing abstract caches and does not verify full-text Methods/Results quotations.
+    Retain every evidence reference, supports value, evidence-source class, detailed
+    note, experimental scope and graph/node/edge identifier. These evidence items
+    will be NO_QUOTE, not validated abstract quotations. No source cache is fabricated
+    and no evidence exception is added. The exact original quotations, locations and
+    notes remain in .temp/soil-causal-20261210/pending68-private-quote-correction/plan.json
+    and the historical scientific proposals. Actual source acquisitions and prior
+    scientific readings remain authoritative. Regeneration, strict evidence revalidation
+    and full QC are pending. Affected graph/edge/reference entries: mountain_adamczyk2021_soil_exudate_assay/mountain_adamczyk2021_increases_respiration
+    [DOI:10.1111/1462-2920.15383].'
+  llm_assisted: true

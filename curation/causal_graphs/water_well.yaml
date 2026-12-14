@@ -1,0 +1,72 @@
+identifier: ENVO:01000002
+causal_graphs:
+- graph_id: water_well_grundger2015_methane_assay
+  title: Hydrogen and carbon dioxide addition increases methane production in well-water cultures
+  description: Water collected from well10 in a German groundwater-management system supplies
+    one material-component experiment for a water well. Combined hydrogen/carbon-dioxide amendment
+    increases methane production relative to no additional substrate. This is the same well
+    sample and culture experiment as the deep-aquifer proposal, not independent replication
+    or a response demonstrated for every water well.
+  nodes:
+  - node_id: water_well_grundger2015_habitat
+    label: water well
+    node_type: HABITAT
+    grounding: ENVO:01000002
+    description: A well provides access to aquifer groundwater. The source sampled a continuously
+      running groundwater-management well near a German lignite mine. The sampled water is a
+      material component; the well, aquifer and pumped water remain distinct. It is not linked
+      to the historical GOLD organism assertions or biofilm triad samples.
+  - node_id: water_well_grundger2015_addition
+    label: Combined hydrogen and carbon dioxide added to groundwater cultures
+    node_type: EXPERIMENTAL_FACTOR
+    description: An 80/20 percent hydrogen/carbon-dioxide mixture was supplied to well-10 groundwater
+      cultures, compared with no additional substrate. Both conditions used the same anaerobic
+      freshwater medium and dark incubation at 30 degrees Celsius.
+  - node_id: water_well_grundger2015_methane
+    label: Methane production in groundwater cultures
+    node_type: BIOLOGICAL_PROCESS
+    description: Headspace methane measured by gas chromatography and used to calculate a production
+      rate over incubation time. This is a laboratory culture response, not an in situ aquifer
+      flux.
+  edges:
+  - edge_id: water_well_grundger2015_has_assay
+    subject: water_well_grundger2015_habitat
+    predicate: has_experimental_comparison
+    object: water_well_grundger2015_addition
+    evidence:
+    - reference: DOI:10.3389/fmicb.2015.00200
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Sampling and Cultivation Methods identify groundwater from the deep aquifer system
+        and the parallel substrate comparison. Ten millilitres of groundwater were mixed with
+        five millilitres of medium. Three culture bottles per condition are technical incubation
+        replicates from one well sample, not independent aquifers. This edge supplies component
+        context.
+  - edge_id: water_well_grundger2015_increases_methane
+    subject: water_well_grundger2015_addition
+    predicate: increases
+    object: water_well_grundger2015_methane
+    evidence:
+    - reference: DOI:10.3389/fmicb.2015.00200
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: The methane-production Results and inspected Figure 2A support an increase for
+        well 10 with the combined gas treatment relative to the no-added-substrate control.
+        No numerical rate, fold change or pairwise P value is adopted. The source differs between
+        73 and 94 days and between rate units; the direction is supported without selecting
+        among those numbers. Separate hydrogen and carbon-dioxide effects, a specific taxon
+        mediator, coal-carbon conversion and field flux are not inferred.
+curation_history:
+- timestamp: '2026-12-14T04:19:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'water_well_grundger2015_methane_assay: Added the reviewed graph. Water collected
+    from well10 in a German groundwater-management system supplies one material-component experiment
+    for a water well. Combined hydrogen/carbon-dioxide amendment increases methane production
+    relative to no additional substrate. This is the same well sample and culture experiment
+    as the deep-aquifer proposal, not independent replication or a response demonstrated for
+    every water well. Historical scientific proposal: reviews/structured/20261213T110143Z-water-well-groundwater-proposal/review.yaml.
+    The exact execution-base composition and overlay schema passed before this authoritative-input
+    write. Native session history, record/site regeneration and full application acceptance
+    remain pending.'
+  llm_assisted: true

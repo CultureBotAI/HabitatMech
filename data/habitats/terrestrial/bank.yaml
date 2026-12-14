@@ -8,10 +8,10 @@ grounding_status: EXACT
 mapping_status: SEEDED
 synonyms:
 - synonym_text: mount
-  synonym_type: EXACT_SYNONYM
+  synonym_type: BROAD_SYNONYM
   source: ENVO
 - synonym_text: shore
-  synonym_type: EXACT_SYNONYM
+  synonym_type: RELATED_SYNONYM
   source: ENVO
 parent_habitats:
 - ENVO:00002000
@@ -30,8 +30,84 @@ characteristic_taxa:
   score: 3.0
   rank: 1
   candidate_pool: 1
+causal_graphs:
+- graph_id: bank_uchida2018_glucose_denitrification_potential
+  title: Glucose addition increases denitrification potential in one riverbank topsoil
+  description: Uchida et al. tested Shibetsu riverbank soils in acetylene-blocked
+    microcosms. This example is restricted to topsoil from site A.
+  nodes:
+  - node_id: bank_uchida2018_habitat
+    label: bank
+    node_type: HABITAT
+    grounding: ENVO:00000141
+    description: Riverbank topsoil supplied the experimental material.
+  - node_id: bank_uchida2018_factor
+    label: Glucose plus nitrate compared with nitrate alone
+    node_type: EXPERIMENTAL_FACTOR
+    description: Topsoil from 0-15 cm was incubated for two hours at 25 degrees C
+      under nitrogen with acetylene. Three assay replicates used each composite soil
+      sample.
+  - node_id: bank_uchida2018_endpoint
+    label: Higher acetylene-blocked denitrification potential
+    node_type: QUALITY
+    description: Measured headspace N2O accumulation increased in site A. This laboratory
+      endpoint does not measure ambient field emissions.
+  edges:
+  - edge_id: bank_uchida2018_context
+    subject: bank_uchida2018_habitat
+    predicate: provides_sample_for_experimental_system
+    object: bank_uchida2018_factor
+    evidence:
+    - reference: DOI:10.1155/2018/2530946
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods 2.1 and 2.3; sample provenance only.
+  - edge_id: bank_uchida2018_response
+    subject: bank_uchida2018_factor
+    predicate: increased_measured_denitrification_potential
+    object: bank_uchida2018_endpoint
+    evidence:
+    - reference: DOI:10.1155/2018/2530946
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods 2.3 and 2.5; Results 3.2; Figure 1a. Retain the site-specific
+        comparison. No microbial taxon, gene, field rate or pH-mediated mechanism
+        is assigned.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
+  action: ANNOTATION_CORRECTED
+  changes: 'Corrected synonym_type for ''mount'' (ENVO) from ''EXACT_SYNONYM'' to
+    ''BROAD_SYNONYM''. Evidence: https://raw.githubusercontent.com/EnvironmentOntology/envo/master/envo.obo.
+    Restore the explicit original ENVO:00000141 scope for mount. Original ENVO release2026-10-23
+    SHA256 3b10403c67f51eac849623bc96de757744a3bf29815b3341d0cd1a0f547f4932 was retrieved
+    from the cited URL and previously registered. Preserve the bank identity, slope
+    superclass, PREGO source assertion, taxon association and EXACT/SEEDED lifecycle.
+    The seawater-origin concern for DSM18339 remains open; no taxon is assigned as
+    a graph mediator. No raw ontology refresh.'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
+  action: ANNOTATION_CORRECTED
+  changes: 'Corrected synonym_type for ''shore'' (ENVO) from ''EXACT_SYNONYM'' to
+    ''RELATED_SYNONYM''. Evidence: https://raw.githubusercontent.com/EnvironmentOntology/envo/master/envo.obo.
+    Restore the explicit original ENVO:00000141 scope for shore. Original ENVO release2026-10-23
+    SHA256 3b10403c67f51eac849623bc96de757744a3bf29815b3341d0cd1a0f547f4932 was retrieved
+    from the cited URL and previously registered. Preserve the bank identity, slope
+    superclass, PREGO source assertion, taxon association and EXACT/SEEDED lifecycle.
+    The seawater-origin concern for DSM18339 remains open; no taxon is assigned as
+    a graph mediator. No raw ontology refresh.'
+- timestamp: '2026-12-14T04:19:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'bank_uchida2018_glucose_denitrification_potential: Added the reviewed
+    graph. Uchida et al. tested Shibetsu riverbank soils in acetylene-blocked microcosms.
+    This example is restricted to topsoil from site A. Historical scientific proposal:
+    reviews/structured/20261213T220615Z-bank-glucose-assay-proposal/review.yaml. The
+    exact execution-base composition and overlay schema passed before this authoritative-input
+    write. Native session history, record/site regeneration and full application acceptance
+    remain pending.'
+  llm_assisted: true

@@ -1,0 +1,85 @@
+identifier: ENVO:00002114
+causal_graphs:
+- graph_id: chemically_enriched_gerlach1999_starch_aqueous_responses
+  title: Starch treatment changes aqueous endpoints in chemically enriched sediment
+  description: A laboratory enrichment example, using the same experiment as the nitrobenzene-enriched-sediment
+    graph. This adds no independent replication and does not generalize across chemicals.
+  nodes:
+  - node_id: chemically_enriched_gerlach1999_habitat
+    label: chemically enriched sediment
+    node_type: HABITAT
+    description: Pond sediment amended with nitroaromatics in the laboratory; no pre-existing
+      site contamination is inferred.
+    grounding: ENVO:00002114
+  - node_id: chemically_enriched_gerlach1999_starch
+    label: Potato starch versus no added donor
+    node_type: EXPERIMENTAL_FACTOR
+    description: Anaerobic bottles, 20 C, tenfold stoichiometric donor equivalents; nominal
+      nitrobenzene 0.97 mmol/L neglects sorption. Nitrobenzene-only exposure is not established.
+  - node_id: chemically_enriched_gerlach1999_nitrobenzene
+    label: Aqueous nitrobenzene concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: GC/MS of supernatant; sediment-associated chemical was not extracted.
+  - node_id: chemically_enriched_gerlach1999_aniline
+    label: Aqueous aniline concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Aqueous reduction product; not a mineralization or detoxification endpoint.
+  edges:
+  - edge_id: chemically_enriched_gerlach1999_context
+    subject: chemically_enriched_gerlach1999_habitat
+    predicate: undergoes_experimental_treatment
+    object: chemically_enriched_gerlach1999_starch
+    evidence:
+    - reference: DOI:10.1016/S0169-7722(98)00139-9
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Methods 2.2-2.6: laboratory amendment establishes this example. Transformation-assay
+        n is not separately specified.'
+  - edge_id: chemically_enriched_gerlach1999_nitrobenzene_response
+    subject: chemically_enriched_gerlach1999_starch
+    predicate: decreases
+    object: chemically_enriched_gerlach1999_nitrobenzene
+    evidence:
+    - reference: DOI:10.1016/S0169-7722(98)00139-9
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Results 3.3, pp. 99-100: starch systems reach aqueous non-detection by day 18;
+        unsupplemented systems retain nitrobenzene. No whole-system removal or precise effect
+        size is inferred.'
+  - edge_id: chemically_enriched_gerlach1999_aniline_response
+    subject: chemically_enriched_gerlach1999_starch
+    predicate: increases
+    object: chemically_enriched_gerlach1999_aniline
+    evidence:
+    - reference: DOI:10.1016/S0169-7722(98)00139-9
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Results 3.3: aniline accumulates with starch and is undetected without donor.
+        Conclusions leave direct versus indirect microbial reduction unresolved; no taxon is
+        assigned.'
+curation_history:
+- timestamp: '2026-12-14T04:19:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'chemically_enriched_gerlach1999_starch_aqueous_responses: Added the reviewed graph.
+    A laboratory enrichment example, using the same experiment as the nitrobenzene-enriched-sediment
+    graph. This adds no independent replication and does not generalize across chemicals. Historical
+    scientific proposal: reviews/structured/20261213T131116Z-chemically-enriched-sediment-aqueous-proposal/review.yaml.
+    The exact execution-base composition and overlay schema passed before this authoritative-input
+    write. Native session history, record/site regeneration and full application acceptance
+    remain pending.'
+  llm_assisted: true
+- timestamp: '2026-12-14T04:41:51Z'
+  curator: codex-gpt-6
+  action: CORRECT_CAUSAL_GRAPH
+  changes: Correct the grounded habitat node label from Chemically enriched sediment microcosm
+    to the canonical chemically enriched sediment for ENVO:00002114. The current OAK validation
+    and committed ontology slice agree on that canonical label. The node denotes chemically
+    enriched sediment in a laboratory microcosm, and its unchanged description retains pond-sediment
+    amendment with nitroaromatics and excludes inferred pre-existing site contamination. The
+    microcosm qualifier is experimental context, not part of the ontology label. Preserve the
+    grounding, graph/node/edge identifiers, all three evidence-backed response/context edges,
+    treatment and endpoint descriptions, citations and source notes. This corrects label correspondence
+    without changing scientific claims. Record and site regeneration, fresh label validation
+    and full QC remain pending.
+  llm_assisted: true

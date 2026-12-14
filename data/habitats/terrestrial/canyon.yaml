@@ -26,7 +26,7 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: PREGO
 - synonym_text: chasm
-  synonym_type: EXACT_SYNONYM
+  synonym_type: RELATED_SYNONYM
   source: ENVO
 - synonym_text: defilar
   synonym_type: RELATED_SYNONYM
@@ -47,7 +47,7 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: PREGO
 - synonym_text: gap
-  synonym_type: EXACT_SYNONYM
+  synonym_type: RELATED_SYNONYM
   source: ENVO
 - synonym_text: gorge
   synonym_type: EXACT_SYNONYM
@@ -59,7 +59,7 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: PREGO
 - synonym_text: gulch
-  synonym_type: EXACT_SYNONYM
+  synonym_type: RELATED_SYNONYM
   source: ENVO
 - synonym_text: quebrada
   synonym_type: EXACT_SYNONYM
@@ -74,10 +74,10 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: PREGO
 - synonym_text: ravine
-  synonym_type: EXACT_SYNONYM
+  synonym_type: RELATED_SYNONYM
   source: ENVO
 - synonym_text: valley
-  synonym_type: EXACT_SYNONYM
+  synonym_type: RELATED_SYNONYM
   source: ENVO
 parent_habitats:
 - ENVO:00000100
@@ -96,8 +96,137 @@ characteristic_taxa:
   score: 3.0
   rank: 1
   candidate_pool: 1
+causal_graphs:
+- graph_id: canyon_kacan2007_temperature_biomass
+  title: Temperature affects biomass of a gorge-rock cyanobacterial culture
+  description: Kacan compared cultivation temperatures for Scytonema hofmanni UTEX
+    1581. This example uses the day-35 biomass comparison at 25 versus 30 degrees
+    C in Figure 17. The culture catalog supplies the gorge-rock provenance; the experiment
+    was conducted in medium.
+  nodes:
+  - node_id: canyon_kacan2007_habitat
+    label: canyon
+    node_type: HABITAT
+    grounding: ENVO:00000169
+    description: UTEX 1581 was collected from rocks along the Gorge trail at Watkins
+      Glen. The steep-sided erosional gorge is consistent with the canyon habitat
+      definition.
+  - node_id: canyon_kacan2007_factor
+    label: Cultivation at 25 rather than 30 degrees C
+    node_type: EXPERIMENTAL_FACTOR
+    description: Cultures received BG11 medium, five percent carbon dioxide aeration,
+      25 micromoles photons per square meter per second, and a twelve-hour light and
+      twelve-hour dark cycle.
+  - node_id: canyon_kacan2007_endpoint
+    label: Higher reported biomass after 35 days
+    node_type: QUALITY
+    description: Figure 17 reports biomass in dry-mass-equivalent units, with medians
+      and minimum-to-maximum ranges for three replicates. This endpoint is distinct
+      from cell counts and modeled carrying capacity.
+  edges:
+  - edge_id: canyon_kacan2007_context
+    subject: canyon_kacan2007_habitat
+    predicate: provides_isolate_for_experimental_system
+    object: canyon_kacan2007_factor
+    evidence:
+    - reference: https://utex.org/products/utex-b-1581
+      supports: SUPPORT
+      evidence_source: OTHER
+      notes: Algae Details identifies the origin as rocks along the Gorge trail at
+        Watkins Glen State Park. Preserve UTEX 1581; catalog relatedness does not
+        equate it with the record's UTEX 2349 taxon.
+    - reference: https://parks.ny.gov/visit/state-parks/watkins-glen-state-park
+      supports: SUPPORT
+      evidence_source: OTHER
+      notes: Welcome and Finger Lakes Story describe the gorge's cliffs and stream
+        erosion. Canyon applicability is a geographic classification inference; this
+        evidence does not establish a response.
+    - reference: DOI:10.18453/rosdok_id00000307
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods 2.1.1, printed page 9, identifies the experimental culture as
+        UTEX B 1581.
+  - edge_id: canyon_kacan2007_response
+    subject: canyon_kacan2007_factor
+    predicate: increased_reported_culture_biomass
+    object: canyon_kacan2007_endpoint
+    evidence:
+    - reference: DOI:10.18453/rosdok_id00000307
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods 2.2.1.2 and 2.3.1.2, printed pages 11-12 and 21; Results 3.1.2
+        and Figure 17, page 33. Retain the day-35 biomass endpoint and culture conditions.
+        No universal temperature optimum, field productivity, toxin mechanism or response
+        of UTEX 2349 is inferred. The culture had a long laboratory maintenance history.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
+  action: ANNOTATION_CORRECTED
+  changes: 'Corrected synonym_type for ''chasm'' (ENVO) from ''EXACT_SYNONYM'' to
+    ''RELATED_SYNONYM''. Evidence: https://raw.githubusercontent.com/EnvironmentOntology/envo/master/envo.obo.
+    Restore the original ENVO:00000169 RELATED scope for chasm. Original ENVO release
+    2026-10-23 SHA256 3b10403c67f51eac849623bc96de757744a3bf29815b3341d0cd1a0f547f4932
+    was retrieved from the cited URL and previously registered. Preserve canyon identity,
+    valley superclass, the single TAXON assertion and ranked taxon, other synonyms
+    and EXACT/SEEDED lifecycle. Five separate ENVO/PREGO synonym collisions remain
+    unresolved; preserve both sources. No raw ontology refresh.'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
+  action: ANNOTATION_CORRECTED
+  changes: 'Corrected synonym_type for ''gap'' (ENVO) from ''EXACT_SYNONYM'' to ''RELATED_SYNONYM''.
+    Evidence: https://raw.githubusercontent.com/EnvironmentOntology/envo/master/envo.obo.
+    Restore the original ENVO:00000169 RELATED scope for gap. Original ENVO release
+    2026-10-23 SHA256 3b10403c67f51eac849623bc96de757744a3bf29815b3341d0cd1a0f547f4932
+    was retrieved from the cited URL and previously registered. Preserve canyon identity,
+    valley superclass, the single TAXON assertion and ranked taxon, other synonyms
+    and EXACT/SEEDED lifecycle. Five separate ENVO/PREGO synonym collisions remain
+    unresolved; preserve both sources. No raw ontology refresh.'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
+  action: ANNOTATION_CORRECTED
+  changes: 'Corrected synonym_type for ''gulch'' (ENVO) from ''EXACT_SYNONYM'' to
+    ''RELATED_SYNONYM''. Evidence: https://raw.githubusercontent.com/EnvironmentOntology/envo/master/envo.obo.
+    Restore the original ENVO:00000169 RELATED scope for gulch. Original ENVO release
+    2026-10-23 SHA256 3b10403c67f51eac849623bc96de757744a3bf29815b3341d0cd1a0f547f4932
+    was retrieved from the cited URL and previously registered. Preserve canyon identity,
+    valley superclass, the single TAXON assertion and ranked taxon, other synonyms
+    and EXACT/SEEDED lifecycle. Five separate ENVO/PREGO synonym collisions remain
+    unresolved; preserve both sources. No raw ontology refresh.'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
+  action: ANNOTATION_CORRECTED
+  changes: 'Corrected synonym_type for ''ravine'' (ENVO) from ''EXACT_SYNONYM'' to
+    ''RELATED_SYNONYM''. Evidence: https://raw.githubusercontent.com/EnvironmentOntology/envo/master/envo.obo.
+    Restore the original ENVO:00000169 RELATED scope for ravine. Original ENVO release
+    2026-10-23 SHA256 3b10403c67f51eac849623bc96de757744a3bf29815b3341d0cd1a0f547f4932
+    was retrieved from the cited URL and previously registered. Preserve canyon identity,
+    valley superclass, the single TAXON assertion and ranked taxon, other synonyms
+    and EXACT/SEEDED lifecycle. Five separate ENVO/PREGO synonym collisions remain
+    unresolved; preserve both sources. No raw ontology refresh.'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
+  action: ANNOTATION_CORRECTED
+  changes: 'Corrected synonym_type for ''valley'' (ENVO) from ''EXACT_SYNONYM'' to
+    ''RELATED_SYNONYM''. Evidence: https://raw.githubusercontent.com/EnvironmentOntology/envo/master/envo.obo.
+    Restore the original ENVO:00000169 RELATED scope for valley. Original ENVO release
+    2026-10-23 SHA256 3b10403c67f51eac849623bc96de757744a3bf29815b3341d0cd1a0f547f4932
+    was retrieved from the cited URL and previously registered. Preserve canyon identity,
+    valley superclass, the single TAXON assertion and ranked taxon, other synonyms
+    and EXACT/SEEDED lifecycle. Five separate ENVO/PREGO synonym collisions remain
+    unresolved; preserve both sources. No raw ontology refresh.'
+- timestamp: '2026-12-14T04:19:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'canyon_kacan2007_temperature_biomass: Added the reviewed graph. Kacan
+    compared cultivation temperatures for Scytonema hofmanni UTEX 1581. This example
+    uses the day-35 biomass comparison at 25 versus 30 degrees C in Figure 17. The
+    culture catalog supplies the gorge-rock provenance; the experiment was conducted
+    in medium. Historical scientific proposal: reviews/structured/20261213T224307Z-canyon-temperature-assay-proposal/review.yaml.
+    The exact execution-base composition and overlay schema passed before this authoritative-input
+    write. Native session history, record/site regeneration and full application acceptance
+    remain pending.'
+  llm_assisted: true

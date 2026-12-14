@@ -5,7 +5,6 @@ grounding_status: NARROW
 mapping_status: SEEDED
 parent_habitats:
 - ENVO:00002007
-- habitatmech:GOLD.dc8c747045
 source_attestations:
 - source: GOLD
   source_id: gold.ecosystem:7103
@@ -15,8 +14,84 @@ source_attestations:
   assertion_count: 1
   assertion_unit: ORGANISM
   notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: subsurface_sediment_holmes2015_acetate_response
+  title: Acetate-enhanced Fe(II) accumulation in Rifle subsurface-sediment incubations
+  description: Background subsurface sediments from Rifle, Colorado, accumulated more
+    measured Fe(II) after acetate addition than no-acetate controls following an initial
+    lag. This is a scoped laboratory response in sediment-groundwater incubations,
+    not a universal rate, a taxon-specific pathway, evidence of phage-mediated control,
+    or an assay of the source-linked GOLD organism.
+  nodes:
+  - node_id: subsurface_sediment_holmes2015_habitat
+    label: subsurface sediment
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.5707adcc9e
+  - node_id: subsurface_sediment_holmes2015_acetate
+    label: 2 mM acetate addition to anoxic Rifle sediment incubations
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: subsurface_sediment_holmes2015_ferrous_iron
+    label: Measured Fe(II) accumulation in sediment incubations
+    node_type: EXPERIMENTAL_FACTOR
+  edges:
+  - edge_id: subsurface_sediment_holmes2015_context
+    subject: subsurface_sediment_holmes2015_habitat
+    predicate: has_studied_sediment_incubation
+    object: subsurface_sediment_holmes2015_acetate
+    description: Context link to the sediment experiment near the Rifle field plot.
+    evidence:
+    - reference: DOI:10.1038/ismej.2014.128
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Rifle sediment-incubation Methods identify background subsurface sediments
+        collected near the acetate-injection plot. Collection depth and saturation
+        relative to the water table are not established, and the experiment is not
+        assigned to a particular GOLD source organism.
+  - edge_id: subsurface_sediment_holmes2015_response
+    subject: subsurface_sediment_holmes2015_acetate
+    predicate: increased_measured_accumulation_of
+    object: subsurface_sediment_holmes2015_ferrous_iron
+    description: Acetate-amended incubations showed higher Fe(II) than no-acetate
+      controls after the initial lag.
+    evidence:
+    - reference: DOI:10.1038/ismej.2014.128
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Rifle sediment-incubation and analytical Methods, Figure 8c: three amended
+        and three no-acetate incubations, 40 g sediment plus 6 ml groundwater, 60
+        ml sealed bottles, N2 atmosphere, 20 C, 20-day monitoring. Methods quantify
+        Fe(II) by ferrozine after HCl extraction. The direction of the plotted treatment
+        response is retained without a new significance test, raw-data estimate, sterile-control
+        inference or exclusive microbial mediator.'
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: NARROW.'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
+  action: SOURCE_PARENT_EXCLUDED
+  changes: Excluded GOLD source-path parent contribution habitatmech:GOLD.dc8c747045
+    for habitatmech:GOLD.5707adcc9e (Environmental > Terrestrial > Subsurface > Sediment).
+    Exclude only the GOLD continental-subsurface-environment context contribution.
+    This source concept denotes subsurface sediment material, whereas GOLD.dc8c747045
+    is explicitly defined as the environmental system comprising sediments, aquifers
+    and bedrock. Material within that system is not a subtype of the system. Retain
+    ENVO:00002007 sediment and the source path, count units, grounding and category.
+    Holmes et al. 2015, DOI:10.1038/ismej.2014.128, Rifle sediment-incubation Methods,
+    provides a scoped subsurface-sediment example rather than item-level verification
+    of the GOLD organism.
+- timestamp: '2026-12-14T04:19:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'subsurface_sediment_holmes2015_acetate_response: Added the reviewed graph.
+    Background subsurface sediments from Rifle, Colorado, accumulated more measured
+    Fe(II) after acetate addition than no-acetate controls following an initial lag.
+    This is a scoped laboratory response in sediment-groundwater incubations, not
+    a universal rate, a taxon-specific pathway, evidence of phage-mediated control,
+    or an assay of the source-linked GOLD organism. Historical scientific proposal:
+    reviews/structured/20261213T190912Z-subsurface-sediment-acetate-response/review.yaml.
+    The exact execution-base composition and overlay schema passed before this authoritative-input
+    write. Native session history, record/site regeneration and full application acceptance
+    remain pending.'
+  llm_assisted: true

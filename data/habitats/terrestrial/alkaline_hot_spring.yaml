@@ -28,8 +28,75 @@ characteristic_taxa:
   score: 3.0
   rank: 1
   candidate_pool: 1
+causal_graphs:
+- graph_id: alkaline_hot_spring_huber1998_combined_gas_growth
+  title: Joint oxygen and hydrogen change promotes alkaline-hot-spring isolate growth
+  description: One historical Octopus Spring isolate provides a bounded laboratory
+    example. The collected streamers were in an outflow at 82 to 88 degrees C and
+    pH 8.0. The culture response followed a joint oxygen increase and hydrogen addition;
+    it is not a field response or a test of alkaline pH.
+  nodes:
+  - node_id: alkaline_hot_spring_huber1998_habitat
+    label: alkaline hot spring
+    node_type: HABITAT
+    grounding: ENVO:00002119
+    description: OC 1/4 originated from the documented hot, alkaline Octopus Spring
+      outflow. The historical PREGO Chloroflexus association is a separate source
+      assertion and is not the cultured experimental organism.
+  - node_id: alkaline_hot_spring_huber1998_gas_change
+    label: Joint oxygen increase and hydrogen addition
+    node_type: EXPERIMENTAL_FACTOR
+    description: In synthetic Octopus Spring medium with thiosulfate, the reported
+      gas change raised oxygen from 0.05% to 3% and added 3% hydrogen. This represents
+      one combined culture treatment. Routine culture medium was adjusted to pH 7;
+      source-water pH is not an experimental culture condition.
+  - node_id: alkaline_hot_spring_huber1998_growth
+    label: Growth response of the historical OC 1/4 isolate
+    node_type: BIOLOGICAL_PROCESS
+    description: The reported endpoint is culture growth, not a field production flux.
+      No precise rate, effect size, replicate count, significance or current culture-collection
+      equivalence is asserted.
+  edges:
+  - edge_id: alkaline_hot_spring_huber1998_has_culture_example
+    subject: alkaline_hot_spring_huber1998_habitat
+    predicate: has_studied_isolate_culture
+    object: alkaline_hot_spring_huber1998_gas_change
+    evidence:
+    - reference: PMID:9758770
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      snippet: upper outflow channel
+      notes: Original collection reports the source-water temperature and pH. This
+        context edge places a studied isolate under its source habitat; neither pH
+        nor geothermal heating was manipulated.
+  - edge_id: alkaline_hot_spring_huber1998_combined_gases_promote_growth
+    subject: alkaline_hot_spring_huber1998_gas_change
+    predicate: promotes
+    object: alkaline_hot_spring_huber1998_growth
+    evidence:
+    - reference: PMID:9758770
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Enrichment and isolation reports the combined intervention.
+        Retain only its qualitative direction; the inspected account does not specify
+        experimental replication. The existing hot-spring graph cites the same paper,
+        so this placement is not independent evidence. The separate spring proposal
+        uses this same experiment and is not independent replication.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-14T04:19:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'alkaline_hot_spring_huber1998_combined_gas_growth: Added the reviewed
+    graph. One historical Octopus Spring isolate provides a bounded laboratory example.
+    The collected streamers were in an outflow at 82 to 88 degrees C and pH 8.0. The
+    culture response followed a joint oxygen increase and hydrogen addition; it is
+    not a field response or a test of alkaline pH. Historical scientific proposal:
+    reviews/structured/20261213T112129Z-alkaline-hot-spring-isolate-proposal/review.yaml.
+    The exact execution-base composition and overlay schema passed before this authoritative-input
+    write. Native session history, record/site regeneration and full application acceptance
+    remain pending.'
+  llm_assisted: true

@@ -15,13 +15,62 @@ synonyms:
   source: ENVO
 parent_habitats:
 - ENVO:00000322
-- habitatmech:GOLD.46abb9a153
 source_attestations:
 - source: GOLD
   source_id: gold.ecosystem:8480
   source_label: Lava tube
   source_path: Environmental > Terrestrial > Deep subsurface > Cave > Lava tube
   mapping_predicate: skos:closeMatch
+causal_graphs:
+- graph_id: lava_tunnel_bay2025_hydrogen_response
+  title: Hydrogen-stimulated radiocarbon incorporation in Tunnel Cave sediment
+  description: Pooled sediment from the interior of Tunnel Cave, an Australian basalt
+    lava tube, showed a higher mean acid-resistant radiocarbon incorporation under
+    dark 100 ppmv hydrogen than under the dark ambient-headspace comparator after
+    96 h at 20 C. The three aliquots per treatment were technical replicates. This
+    laboratory response does not establish an ambient net or gross carbon-fixation
+    rate, continuous field growth or a particular pathway or organism.
+  nodes:
+  - node_id: lava_tunnel_bay2025_habitat
+    label: lava tunnel
+    node_type: HABITAT
+    grounding: ENVO:00000110
+  - node_id: lava_tunnel_bay2025_hydrogen
+    label: 100 ppmv headspace hydrogen in dark Tunnel Cave sediment incubations
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: lava_tunnel_bay2025_incorporation
+    label: Reported acid-resistant 14C incorporation in the sediment assay
+    node_type: EXPERIMENTAL_FACTOR
+  edges:
+  - edge_id: lava_tunnel_bay2025_context
+    subject: lava_tunnel_bay2025_habitat
+    predicate: has_studied_sediment_assay
+    object: lava_tunnel_bay2025_hydrogen
+    description: Context link to a pooled sediment experiment from a basalt lava tube.
+    evidence:
+    - reference: DOI:10.1038/s41467-025-65209-w
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Introduction and site/sampling Methods identify the basalt lava-tube
+        study sites, including Tunnel Cave (3H-9). Supplementary Data 7a rows 24-26
+        select TC/Cave/Basalt sediment. This example is not equated with the GOLD
+        path specimen or the separate Harman 1 biofilm assay.
+  - edge_id: lava_tunnel_bay2025_response
+    subject: lava_tunnel_bay2025_hydrogen
+    predicate: increased_mean_radiocarbon_incorporation_in
+    object: lava_tunnel_bay2025_incorporation
+    description: Hydrogen addition increased the mean reported tracer incorporation
+      relative to the dark comparator.
+    evidence:
+    - reference: DOI:10.1038/s41467-025-65209-w
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Radiotracer Methods, Figure 5d and Supplementary Data 7a rows 24-26:
+        pooled TC sediment, technical triplicates, NaH14CO3 tracer, 96 h at 20 C.
+        The mean H2 value exceeds the mean Dark value. Heat-killed controls are described;
+        their raw counts and exact blank subtraction are not verified in this sheet.
+        No independent biological replication, significance, ambient carbon flux,
+        exclusive autotrophy or taxon-specific mediation is inferred.'
 curation_history:
 - timestamp: '2026-08-16T00:00:00Z'
   curator: claude-opus-5
@@ -40,3 +89,30 @@ curation_history:
   changes: 'Retained GOLD label ''Lava tube'' as RELATED_SYNONYM: a CLOSE source mapping
     does not establish exact lexical equivalence. Independent ontology synonyms and
     verbatim attestations are preserved (#1459).'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
+  action: SOURCE_PARENT_EXCLUDED
+  changes: Excluded GOLD source-path parent contribution habitatmech:GOLD.46abb9a153
+    for habitatmech:GOLD.86f60889a6 (Environmental > Terrestrial > Deep subsurface
+    > Cave > Lava tube). Exclude only this GOLD deep-subsurface Cave context contribution.
+    The independent ENVO lava-tunnel identity denotes tunnels formed by drained molten
+    lava, with no deep-subsurface restriction. A narrower source path does not establish
+    that the entire ontology class is a subtype of that contextual GOLD parent. Retain
+    the independently supported ENVO:00000322 volcanic-cave superclass, existing CLOSE
+    source mapping and historical item review, synonyms, attestation and count omission.
+    No definition, source merge, exact specimen equivalence or mapping-status promotion
+    is introduced.
+- timestamp: '2026-12-14T04:19:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'lava_tunnel_bay2025_hydrogen_response: Added the reviewed graph. Pooled
+    sediment from the interior of Tunnel Cave, an Australian basalt lava tube, showed
+    a higher mean acid-resistant radiocarbon incorporation under dark 100 ppmv hydrogen
+    than under the dark ambient-headspace comparator after 96 h at 20 C. The three
+    aliquots per treatment were technical replicates. This laboratory response does
+    not establish an ambient net or gross carbon-fixation rate, continuous field growth
+    or a particular pathway or organism. Historical scientific proposal: reviews/structured/20261213T235241Z-lava-tunnel-hydrogen-assay-proposal/review.yaml.
+    The exact execution-base composition and overlay schema passed before this authoritative-input
+    write. Native session history, record/site regeneration and full application acceptance
+    remain pending.'
+  llm_assisted: true

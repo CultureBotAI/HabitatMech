@@ -9,10 +9,9 @@ grounding_status: EXACT
 mapping_status: SEEDED
 synonyms:
 - synonym_text: Wall
-  synonym_type: EXACT_SYNONYM
+  synonym_type: BROAD_SYNONYM
   source: GOLD
 parent_habitats:
-- ENVO:00000067
 - ENVO:00000191
 - ENVO:01001311
 - ENVO:01001483
@@ -25,8 +24,113 @@ source_attestations:
   assertion_count: 2
   assertion_unit: ORGANISM
   notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: cave_wall_lange2024_magnesium_supplementation
+  title: Magnesium enrichment of carbonates in cultures of a cave-wall isolate
+  description: Lange-Enyedi et al. varied magnesium sulfate supplementation of solid
+    media inoculated with strain OAR-202, isolated from an aragonite-coated cave wall.
+    Carbonates recovered from the highest supplemented medium had higher measured
+    magnesium content than those from the medium with no added magnesium sulfate.
+    This is a bounded culture comparison, not a field mineralization rate or a monotonic
+    dose-response claim.
+  nodes:
+  - node_id: cave_wall_lange2024_habitat
+    label: cave wall
+    node_type: HABITAT
+    grounding: ENVO:00002144
+    description: Wet wall surfaces in an aphotic gallery of Obstans Ice Cave were
+      swabbed. OAR denotes the aragonite-coated wall sample, from which OAR-202 was
+      isolated. The paper identifies this strain as Peribacillus simplex using partial
+      16S sequence comparison. No active taxon-ID instance or equivalence to a particular
+      GOLD organism is asserted.
+  - node_id: cave_wall_lange2024_factor
+    label: Magnesium sulfate supplementation of OAR-202 culture medium
+    node_type: EXPERIMENTAL_FACTOR
+    description: Compare B4M1.5 with B4 at 21 degrees C after 26 weeks. Table S11
+      reports 5.2 g/L versus no added MgSO4 x 7H2O, with the same calcium acetate,
+      glucose, yeast extract and agar concentrations and initial pH 7.5. The supplemented
+      medium has a reported Mg/Ca molar ratio of 1.5. Magnesium and sulfate additions
+      are not separated experimentally.
+  - node_id: cave_wall_lange2024_endpoint
+    label: Higher magnesium content of recovered culture carbonates
+    node_type: QUALITY
+    description: SEM-EDS measurements and the reported calcite unit-cell refinements
+      support higher magnesium content at the highest supplementation than at no supplementation.
+      Baseline carbonates have measurable magnesium. This endpoint is composition,
+      not precipitate mass, microbial growth, independent culture replication or an
+      exclusive EPS mechanism.
+  edges:
+  - edge_id: cave_wall_lange2024_context
+    subject: cave_wall_lange2024_habitat
+    predicate: provides_isolate_for_experimental_system
+    object: cave_wall_lange2024_factor
+    evidence:
+    - reference: DOI:10.1038/s41598-024-53131-y
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods, Sampling and Cultivation, identification and characterization
+        of bacterial strains; Results, Description of the sampling site; supplementary
+        Tables S4 and S5. OAR is explicitly aragonite coating a cave wall. The OAR-202
+        identity is also explicit in the precipitation Methods and Results. This edge
+        records sample-to-isolate provenance; it does not attribute the culture response
+        to an intact wall community.
+  - edge_id: cave_wall_lange2024_response
+    subject: cave_wall_lange2024_factor
+    predicate: increased_measured_magnesium_content_of
+    object: cave_wall_lange2024_endpoint
+    evidence:
+    - reference: DOI:10.1038/s41598-024-53131-y
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Methods, Microbially induced carbonate precipitation experiments; Results,
+        Microbially induced calcium and magnesium carbonate precipitating experiments;
+        original Figure 6 and complete Tables S10-S11. Table S10 reports mean Mg of
+        1.3 mol% for B4 and 10.4 mol% for B4M1.5. These are within-material EDS measurements:
+        three baseline measurements and two reported high-supplement measurements,
+        with the third high-supplement value marked no data. Independent culture replication
+        and a significance test are not established. Intermediate EDS values are nonmonotonic,
+        and the B4M0.25 mean differs between Figure 6 and Table S10; neither supports
+        a monotonic quantitative response. Unit-cell estimates and EDS values are
+        distinct measures. The original figure was visually inspected. No claim of
+        increased total precipitation, isolated magnesium-ion action, EPS mediation
+        or in situ formation follows from this comparison.'
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: EXACT.'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
+  action: SOURCE_PARENT_EXCLUDED
+  changes: Excluded GOLD source-path parent contribution ENVO:00000067 for habitatmech:GOLD.c698546979
+    (Environmental > Terrestrial > Cave > Wall). Exclude only the exact GOLD cave-context
+    contribution to ENVO:00002144 cave wall. The frozen ENVO definition makes the
+    wall a surface layer forming part of the cave boundary, whereas ENVO:00000067
+    is a subterranean open area or chamber; a wall is not a type of cave. Preserve
+    all three ontology subclass parents, both ORGANISM assertions, canonical identity,
+    definition, category and EXACT/SEEDED status. DOI:10.1038/s41598-024-53131-y supports
+    the separately scoped wall-isolate assay, not a new occurrence count.
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
+  action: ANNOTATION_CORRECTED
+  changes: 'Corrected synonym_type for ''Wall'' (GOLD) from ''EXACT_SYNONYM'' to ''BROAD_SYNONYM''.
+    Evidence: https://purl.obolibrary.org/obo/ENVO_00002144. The frozen ENVO definition
+    restricts cave wall to the solid boundary of a cave. Bare Wall from the exact
+    GOLD Cave > Wall path is broader and context-dependent, not a stand-alone exact
+    synonym of cave wall. Change only this unique GOLD annotation; preserve the verbatim
+    source label, both ORGANISM assertions, canonical identity, definition and lifecycle
+    status.'
+- timestamp: '2026-12-14T04:19:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'cave_wall_lange2024_magnesium_supplementation: Added the reviewed graph.
+    Lange-Enyedi et al. varied magnesium sulfate supplementation of solid media inoculated
+    with strain OAR-202, isolated from an aragonite-coated cave wall. Carbonates recovered
+    from the highest supplemented medium had higher measured magnesium content than
+    those from the medium with no added magnesium sulfate. This is a bounded culture
+    comparison, not a field mineralization rate or a monotonic dose-response claim.
+    Historical scientific proposal: reviews/structured/20261213T205413Z-cave-wall-mineral-composition-proposal/review.yaml.
+    The exact execution-base composition and overlay schema passed before this authoritative-input
+    write. Native session history, record/site regeneration and full application acceptance
+    remain pending.'
+  llm_assisted: true

@@ -40,7 +40,6 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: PREGO
 parent_habitats:
-- ENVO:00000446
 - ENVO:01001813
 source_attestations:
 - source: BACDIVE
@@ -229,6 +228,59 @@ characteristic_taxa:
   score: 4.0
   rank: 25
   candidate_pool: 32
+causal_graphs:
+- graph_id: animal_habitation_clark2016_moisture_assay
+  title: Moisture treatment increases net nitrogen mineralization in burrow soil
+  description: One laboratory example from soil sampled within colonial vizcacha burrow
+    systems at Los Valles, Argentina. The sampled soil component is distinct from
+    animal-habitation identity. The rodent-burrow proposal uses the same experiment,
+    not independent replication. No response of all animal dwellings or historical
+    source samples is asserted.
+  nodes:
+  - node_id: animal_habitation_clark2016_habitat
+    label: animal habitation
+    node_type: HABITAT
+    grounding: ENVO:00005803
+    description: The sampled soil comes from underground dwellings occupied by communal
+      groups of plains vizcachas. These burrow systems meet the native animal-habitation
+      definition. Source-associated taxa from PREGO and BacDive are not identified
+      as participants in this experiment.
+  - node_id: animal_habitation_clark2016_moisture
+    label: Burrow soil maintained above 25% field capacity
+    node_type: EXPERIMENTAL_FACTOR
+    description: The 50%, 75% and 100% field-capacity treatments are compared with
+      25%, separately at 15 and 25 degrees Celsius for 12 weeks. This is not a monotonic
+      dose-response claim.
+  - node_id: animal_habitation_clark2016_net_mineralization
+    label: Twelve-week net nitrogen mineralization
+    node_type: BIOLOGICAL_PROCESS
+    description: The operational endpoint is the net change in extractable inorganic
+      nitrogen. It is not gross mineralization, nitrogen fixation, or a taxon-specific
+      rate.
+  edges:
+  - edge_id: animal_habitation_clark2016_has_assay
+    subject: animal_habitation_clark2016_habitat
+    predicate: has_experimental_comparison
+    object: animal_habitation_clark2016_moisture
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2016.08.027
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods 2.1-2.5 establish the location, five colony systems and within-colony
+        pooling before laboratory allocation. This contextual link identifies a sampled
+        habitat component; habitat identity does not cause the treatment.
+  - edge_id: animal_habitation_clark2016_increases_net_mineralization
+    subject: animal_habitation_clark2016_moisture
+    predicate: increases
+    object: animal_habitation_clark2016_net_mineralization
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2016.08.027
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods 2.5-2.7, Results 3.3 and inspected Figure 5b support the within-burrow-soil
+        comparison. No exact bar values, pairwise P values, microbial mediator, field
+        rainfall response or waste-deposition effect is inferred. Colony composites,
+        not pooled cores, supply replication. Supplemental Table S4 was not inspected.
 curation_history:
 - timestamp: '2026-08-13T00:00:00Z'
   curator: claude-opus-5
@@ -266,3 +318,28 @@ curation_history:
   changes: 'Retained GOLD label ''Nest'' as RELATED_SYNONYM: a CLOSE source mapping
     does not establish exact lexical equivalence. Independent ontology synonyms and
     verbatim attestations are preserved (#1459).'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
+  action: SOURCE_PARENT_EXCLUDED
+  changes: Excluded GOLD source-path parent contribution ENVO:00000446 for habitatmech:GOLD.13ccce210a
+    (Environmental > Terrestrial > Nest). The GOLD Nest node contributes a Terrestrial
+    path context that resolves to ENVO:00000446 terrestrial biome. An animal dwelling
+    is not a climactic terrestrial ecosystem, and terrestrial location is not a broader
+    identity. Exclude only this exact GOLD parent contribution. Retain the independent
+    ENVO:01001813 construction parent, exact animal-habitation identity, REVIEWED
+    lifecycle, all three source attestations and their distinct count units. The Clark2016
+    burrow-soil assay is a sampled component example, not identity evidence for historical
+    source members.
+- timestamp: '2026-12-14T04:19:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'animal_habitation_clark2016_moisture_assay: Added the reviewed graph.
+    One laboratory example from soil sampled within colonial vizcacha burrow systems
+    at Los Valles, Argentina. The sampled soil component is distinct from animal-habitation
+    identity. The rodent-burrow proposal uses the same experiment, not independent
+    replication. No response of all animal dwellings or historical source samples
+    is asserted. Historical scientific proposal: reviews/structured/20261213T094055Z-animal-habitation-burrow-soil-proposal/review.yaml.
+    The exact execution-base composition and overlay schema passed before this authoritative-input
+    write. Native session history, record/site regeneration and full application acceptance
+    remain pending.'
+  llm_assisted: true

@@ -1,0 +1,92 @@
+identifier: ENVO:00000133
+causal_graphs:
+- graph_id: glacier_wejnerowski2023_cryoconite_culture_granulation
+  title: Mineral addition affects a glacier-derived cryoconite culture response
+  description: One sampled surface component and its derived culture experiment are placed within
+    glacier context. The same Wejnerowski2023 experiment is represented for cryoconite owners;
+    this adds zero independent experiments. No whole-glacier, in-situ melting, albedo or nitrogen
+    response is asserted.
+  nodes:
+  - node_id: glacier_wejnerowski2023_glacier
+    label: glacier
+    node_type: HABITAT
+    grounding: ENVO:00000133
+    description: The glaciers supplying the study material; the ice-mass habitat is distinct
+      from its surface deposit and the derived laboratory cultures.
+  - node_id: glacier_wejnerowski2023_cryoconite
+    label: cryoconite deposit
+    node_type: HABITAT
+    grounding: ENVO:03000038
+    description: Glacier-surface material sampled at the four reported Arctic localities. Publication-specific
+      sampling is not an identity match to historical GOLD specimens.
+  - node_id: glacier_wejnerowski2023_mineral_treatment
+    label: Fine mineral substrate added to cryoconite-derived cyanobacterial cultures
+    node_type: EXPERIMENTAL_FACTOR
+    description: Cultures received 1 mL distilled water alone or with furnaced cryoconite or
+      quartz powder; Greenlandic isolates also received powdered local rock treatments. Four
+      replicates were prepared per experimental group. Incubation lasted six months at 3 degrees
+      C under 33-44 micromol photons per square metre per second, with periodic gentle shaking.
+      The paper identifies strains 101-103 as Phormidesmis priestleyi and strain 104 as Microcoleus
+      autumnalis, and also tests a mixture of strains 102-103.
+  - node_id: glacier_wejnerowski2023_granule_formation
+    label: Morphologically scored granule formation in cryoconite-derived cultures
+    node_type: BIOLOGICAL_PROCESS
+    description: Formation of regular or irregular spherical or oval structures was scored separately
+      from carpet-like mats during weekly observations in the final three months. The substrate
+      model reports a higher granule-formation probability with mineral material than in water
+      alone; no difference among mineral types was detected.
+  edges:
+  - edge_id: glacier_wejnerowski2023_sampled_component
+    subject: glacier_wejnerowski2023_glacier
+    predicate: has_sampled_component
+    object: glacier_wejnerowski2023_cryoconite
+    evidence:
+    - reference: DOI:10.1111/jpy.13372
+      supports: SUPPORT
+      evidence_source: OTHER
+      notes: Original strain-isolation Methods and Figure1 locate the sampled cryoconite on
+        glaciers. This is a component-context link, not a claim that a glacier is a sediment
+        or that all glaciers carry the measured culture response.
+  - edge_id: glacier_wejnerowski2023_isolate_context
+    subject: glacier_wejnerowski2023_cryoconite
+    predicate: has_material_derived_isolate_experiment
+    object: glacier_wejnerowski2023_mineral_treatment
+    evidence:
+    - reference: DOI:10.1111/jpy.13372
+      supports: SUPPORT
+      evidence_source: OTHER
+      notes: Methods on strain isolation and experimental design, and Figure 1, establish source
+        material and treatment context. This edge is contextual. Cultures were purified by filament
+        isolation and antibiotic rinsing, with purity assessed microscopically; absolute exclusion
+        of every other microorganism is not independently proven. No active taxon or sequence
+        accession is inferred from strain names.
+  - edge_id: glacier_wejnerowski2023_mineral_response
+    subject: glacier_wejnerowski2023_mineral_treatment
+    predicate: increases_probability_of
+    object: glacier_wejnerowski2023_granule_formation
+    evidence:
+    - reference: DOI:10.1111/jpy.13372
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Experimental-design and statistical Methods, Results and Discussion on substrate
+        effects, and visually inspected Figure 3 support this laboratory treatment response.
+        The model includes strain as a random intercept. The accepted manuscript reverses the
+        Figure 3 panel letters in its prose; the plotted granule panel is identified by its
+        title and response axis. No numerical effect size is inferred from the plotted bands.
+        EPS staining and microscopy support a proposed mediator, but EPS production was not
+        independently manipulated. The authors acknowledge possible nutrient carryover from
+        stock culture medium. No independent evidence for a gene-specific, in situ albedo, freezing-tolerance
+        or nitrogen-cycling effect is asserted by this edge.
+curation_history:
+- timestamp: '2026-12-14T04:19:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'glacier_wejnerowski2023_cryoconite_culture_granulation: Added the reviewed graph.
+    One sampled surface component and its derived culture experiment are placed within glacier
+    context. The same Wejnerowski2023 experiment is represented for cryoconite owners; this
+    adds zero independent experiments. No whole-glacier, in-situ melting, albedo or nitrogen
+    response is asserted. Historical scientific proposal: reviews/structured/20261213T132348Z-glacier-component-and-metadata-proposal/review.yaml.
+    The exact execution-base composition and overlay schema passed before this authoritative-input
+    write. Native session history, record/site regeneration and full application acceptance
+    remain pending.'
+  llm_assisted: true

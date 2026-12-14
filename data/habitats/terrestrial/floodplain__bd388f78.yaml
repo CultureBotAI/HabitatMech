@@ -5,15 +5,125 @@ grounding_status: NARROW
 mapping_status: SEEDED
 parent_habitats:
 - ENVO:00000255
-- ENVO:00000446
 source_attestations:
 - source: GOLD
   source_id: gold.ecosystem:4666
   source_label: Floodplain
   source_path: Environmental > Terrestrial > Floodplain
   mapping_predicate: skos:narrowMatch
+causal_graphs:
+- graph_id: gold_floodplain_roley2012_streamwater_assay
+  title: Stream-water addition increases an assay response in constructed floodplain
+    soil
+  description: Soil from constructed lateral floodplains at Shatto Ditch, Indiana,
+    supplies an experimental example within an area subject to periodic flooding.
+    The flood-plain region retains its identity; the experiment tests its sampled
+    soil component. Experiment 2 compares added unfiltered stream water with no surface-water
+    addition at base flow. Its response is the operational acetylene-block denitrification
+    assay. Water addition changes moisture, nutrient supply and potentially introduced
+    organisms together, so the graph does not isolate a mediator. The observed flood
+    sequence is separate from this laboratory comparison. The experiment is also represented
+    under floodplain-soil, riverside, riparian and catchment-soil owners; these graph
+    placements are shared evidence rather than independent replication. This source-qualified
+    GOLD placement does not establish identity between the study samples and historical
+    GOLD source members, or justify merging native habitat owners.
+  nodes:
+  - node_id: gold_floodplain_roley2012_area
+    label: Floodplain
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.2a339523f6
+    description: Constructed lateral floodplains along a 600 m reach of Shatto Ditch
+      are periodically inundated areas in a terrestrial streamside setting. The experiment
+      samples their upper 5 cm of soil. The sampled soil is a component of the area,
+      not its identity. These study samples are not asserted to be historical GOLD
+      source members.
+  - node_id: gold_floodplain_roley2012_addition
+    label: Stream-water addition to base-flow floodplain-soil assays
+    node_type: EXPERIMENTAL_FACTOR
+    description: Unfiltered stream water is added in the +SW treatment; the Dry treatment
+      receives no surface-water addition and retains field soil moisture. Cores from
+      five evenly spaced sites are pooled within site before soil allocation to assay
+      bottles. Methods reports fifteen cores without unambiguously stating whether
+      that number is total or per site; no exact per-site core count is asserted.
+      Site composites are the sampling units. Pooled cores and different nutrient
+      treatments do not supply independent field replicates.
+  - node_id: gold_floodplain_roley2012_denitrification
+    label: Denitrification measured by acetylene-block soil assay
+    node_type: BIOLOGICAL_PROCESS
+    description: Rate inferred from nitrous-oxide accumulation during approximately
+      four hours at room temperature in nitrogen-sparged, chloramphenicol-treated
+      bottles containing acetylene. The assay suppresses nitrous-oxide reduction and
+      new enzyme synthesis. Its response does not identify a microbial taxon, protein
+      or field gas flux.
+  edges:
+  - edge_id: gold_floodplain_roley2012_has_assay
+    subject: gold_floodplain_roley2012_area
+    predicate: has_experimental_comparison
+    object: gold_floodplain_roley2012_addition
+    evidence:
+    - reference: DOI:10.1029/2012JG001950
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Methods 2.1, 2.2 and 2.4, paragraphs 9-14 and 24, establish
+        the constructed lateral floodplains, periodic inundation, five sampling sites,
+        pooled 5-cm cores, and Experiment 2's 45 mL soil aliquots. Denitrification
+        was measured within sixteen hours of collection. The experiment-specific soil
+        volume differs from the general assay's 25 mL volume. This contextual edge
+        identifies a sampled component of the flood-plain area and its laboratory
+        comparison; it does not assert that habitat identity causes the treatment
+        or that the sampled area represents every flood plain.
+  - edge_id: gold_floodplain_roley2012_increases_denitrification
+    subject: gold_floodplain_roley2012_addition
+    predicate: increases
+    object: gold_floodplain_roley2012_denitrification
+    evidence:
+    - reference: DOI:10.1029/2012JG001950
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original Results 3.2 paragraph 39 reports higher acetylene-block denitrification
+        after +SW than Dry on both base-flow dates, with within-date ANOVA and Tukey
+        comparisons reported as P < 0.02. The visually inspected Figure 4a shows separate
+        letter groups and standard-error bars; its caption states P < 0.01 for the
+        letter groups. No bar heights are digitized. Methods 2.4 describes the later
+        collection as one month after the 5 May 2010 flood, whereas Results and Figure
+        4a identify July 2010; no exact elapsed time is inferred. This preparation
+        comparison does not isolate nutrient supply, water content, inoculation or
+        redox as a causal mediator and does not measure field nitrogen removal or
+        natural nitrous-oxide emissions.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: NARROW.'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
+  action: SOURCE_PARENT_EXCLUDED
+  changes: Excluded GOLD source-path parent contribution ENVO:00000446 for habitatmech:GOLD.2a339523f6
+    (Environmental > Terrestrial > Floodplain). The GOLD Floodplain node denotes a
+    floodplain area. Its path-level Terrestrial context resolves to ENVO:00000446
+    terrestrial biome, but a floodplain area is not necessarily a biome. Exclude only
+    this exact GOLD parent contribution; retain the independent ENVO:00000255 flood
+    plain parent, minted source identity, NARROW/SEEDED lifecycle and source attestation.
+    The Roley2012 sampled soil component does not change this landform identity or
+    establish historical sample equivalence.
+- timestamp: '2026-12-14T04:19:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'gold_floodplain_roley2012_streamwater_assay: Added the reviewed graph.
+    Soil from constructed lateral floodplains at Shatto Ditch, Indiana, supplies an
+    experimental example within an area subject to periodic flooding. The flood-plain
+    region retains its identity; the experiment tests its sampled soil component.
+    Experiment 2 compares added unfiltered stream water with no surface-water addition
+    at base flow. Its response is the operational acetylene-block denitrification
+    assay. Water addition changes moisture, nutrient supply and potentially introduced
+    organisms together, so the graph does not isolate a mediator. The observed flood
+    sequence is separate from this laboratory comparison. The experiment is also represented
+    under floodplain-soil, riverside, riparian and catchment-soil owners; these graph
+    placements are shared evidence rather than independent replication. This source-qualified
+    GOLD placement does not establish identity between the study samples and historical
+    GOLD source members, or justify merging native habitat owners. Historical scientific
+    proposal: reviews/structured/20261213T083503Z-gold-floodplain-soil-assay-proposal/review.yaml.
+    The exact execution-base composition and overlay schema passed before this authoritative-input
+    write. Native session history, record/site regeneration and full application acceptance
+    remain pending.'
+  llm_assisted: true

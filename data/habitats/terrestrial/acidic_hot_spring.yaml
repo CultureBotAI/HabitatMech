@@ -49,8 +49,76 @@ characteristic_taxa:
   score: 3.0
   rank: 3
   candidate_pool: 3
+causal_graphs:
+- graph_id: acidic_hot_spring_h55_sulfide_inhibition
+  title: Sulfide inhibits arsenite oxidation by an acidic-hot-spring isolate
+  description: A laboratory experiment with historical Hydrogenobaculum strain H55
+    links aqueous sulfide addition to lower arsenite oxidation. H55 came from an acidic
+    geothermal spring mat. This culture example does not establish a spring-wide flux,
+    a specific enzyme target or the physiology of the separate PREGO strains.
+  nodes:
+  - node_id: acidic_hot_spring_h55_habitat
+    label: acidic hot spring
+    node_type: HABITAT
+    grounding: ENVO:00002120
+    description: The study describes a Norris Geyser Basin acidic geothermal spring
+      and a brown-mat isolate from approximately 55 degrees C and pH 3.1. This is
+      source context, not an experimental habitat-wide manipulation.
+  - node_id: acidic_hot_spring_h55_sulfide
+    label: Aqueous sulfide addition to H55 cultures
+    node_type: EXPERIMENTAL_FACTOR
+    description: The Figure 4 assay used 60 micromolar aqueous sulfide, 30 micromolar
+      arsenite and H55 cells at 55 degrees C, pH 3.0 and 5% air. Sulfide was supplied
+      from the beginning or added after two hours; omitted-sulfide cultures were the
+      comparator.
+  - node_id: acidic_hot_spring_h55_arsenite_oxidation
+    label: Arsenite oxidation by H55 in culture
+    node_type: BIOLOGICAL_PROCESS
+    description: The measured endpoint was the fraction of arsenic present as arsenate
+      during the short assay. The selected evidence supports qualitative inhibition,
+      without a numerical field rate, effect size or enzyme-level mechanism.
+  edges:
+  - edge_id: acidic_hot_spring_h55_has_culture_example
+    subject: acidic_hot_spring_h55_habitat
+    predicate: has_studied_isolate_culture
+    object: acidic_hot_spring_h55_sulfide
+    evidence:
+    - reference: doi:10.1128/AEM.70.3.1865-1868.2004
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original sampling, enrichment and isolate characterization establish
+        the acidic geothermal spring origin and H55 designation. This is a context
+        relation. H55 is not equated to the PREGO Hydrogenobaculum sp. Y04AAS1 association.
+  - edge_id: acidic_hot_spring_h55_sulfide_inhibits_oxidation
+    subject: acidic_hot_spring_h55_sulfide
+    predicate: inhibits
+    object: acidic_hot_spring_h55_arsenite_oxidation
+    evidence:
+    - reference: doi:10.1128/AEM.70.3.1865-1868.2004
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Original sulfide experiment and visually inspected Figure 4 compare omitted
+        sulfide with initial and two-hour additions. The arsenate trajectory stays
+        low with initial sulfide and plateaus after the spike while the untreated
+        trajectory continues upward. Noninoculated controls are shown. The caption
+        reports one of two independent experiments and means of three replicate samples,
+        not three independently replicated field sites. No precise rate, significance,
+        cell-killing mechanism or direct oxidase target is inferred.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-14T04:19:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'acidic_hot_spring_h55_sulfide_inhibition: Added the reviewed graph. A
+    laboratory experiment with historical Hydrogenobaculum strain H55 links aqueous
+    sulfide addition to lower arsenite oxidation. H55 came from an acidic geothermal
+    spring mat. This culture example does not establish a spring-wide flux, a specific
+    enzyme target or the physiology of the separate PREGO strains. Historical scientific
+    proposal: reviews/structured/20261213T113001Z-acidic-hot-spring-sulfide-proposal/review.yaml.
+    The exact execution-base composition and overlay schema passed before this authoritative-input
+    write. Native session history, record/site regeneration and full application acceptance
+    remain pending.'
+  llm_assisted: true

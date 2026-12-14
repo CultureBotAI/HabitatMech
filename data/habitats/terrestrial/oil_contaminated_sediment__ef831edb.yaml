@@ -1,8 +1,7 @@
 identifier: habitatmech:GOLD.b38b3eaad3
 label: oil-contaminated sediment
 definition: A sediment polluted with crude oil or refined petroleum hydrocarbons from
-  natural seeps, pipeline leaks, or oil spills, selecting for hydrocarbonoclastic
-  microbial communities.
+  natural seeps, pipeline leaks, or oil spills.
 definition_source: HabitatMech
 habitat_category: TERRESTRIAL
 grounding_status: UNGROUNDED
@@ -13,31 +12,105 @@ synonyms:
   source: HabitatMech curation
 parent_habitats:
 - ENVO:00002007
-- habitatmech:GOLD.e00433021f
 source_attestations:
 - source: GOLD
   source_id: gold.ecosystem:5771
   source_label: Oil-contaminated sediment
   source_path: Environmental > Terrestrial > Geologic > Oil-contaminated sediment
   notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: oil_sediment_roling2002_nutrient_response
+  title: Nutrient amendment of oil-treated sediment microcosms
+  description: A laboratory example within the sediment class; field transport and
+    community mediation remain outside the graph.
+  nodes:
+  - node_id: oil_sediment_roling2002_habitat
+    label: oil-contaminated sediment
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.b38b3eaad3
+    description: Stert Flats intertidal sand was artificially contaminated with weathered
+      Forties crude oil.
+  - node_id: oil_sediment_roling2002_nutrients
+    label: Combined nitrate and phosphate amendment
+    node_type: EXPERIMENTAL_FACTOR
+    description: Compare 0.75% N and 0.075% P relative to oil mass per application
+      against oil alone; three independent microcosms per arm. Repeated additions,
+      simulated tides, 20 +/- 3 C, 28 days.
+  - node_id: oil_sediment_roling2002_loss
+    label: Loss of total GC-resolvable hydrocarbons relative to hopane
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Start/end chemical analysis normalized to a degradation-resistant
+      oil constituent to distinguish physical removal.
+  edges:
+  - edge_id: oil_sediment_roling2002_context
+    subject: oil_sediment_roling2002_habitat
+    predicate: has_material_experiment
+    object: oil_sediment_roling2002_nutrients
+    evidence:
+    - reference: DOI:10.1128/AEM.68.11.5537-5548.2002
+      supports: SUPPORT
+      evidence_source: OTHER
+      notes: 'Field-site and microcosm Methods, Table1: contextual experiment placement,
+        not evidence that the historical GOLD sample was tested.'
+  - edge_id: oil_sediment_roling2002_response
+    subject: oil_sediment_roling2002_nutrients
+    predicate: increases
+    object: oil_sediment_roling2002_loss
+    evidence:
+    - reference: DOI:10.1128/AEM.68.11.5537-5548.2002
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Oil-chemistry Methods and Results/Figure2D support greater normalized
+        hydrocarbon loss with joint nutrient addition. No isolated N/P effect, universal
+        dose trend, exact taxon mediator or total mineralization claim.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: UNGROUNDED.'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
   action: CONFIRM_UNGROUNDED
   changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
     GOLD ''Environmental > Terrestrial > Geologic > Oil-contaminated sediment'' denotes
-    petroleum-contaminated sediment. Define under ENVO:00002007 (sediment) (PMID 28539913;
-    DOI:10.3389/fmicb.2017.00856). Path: Environmental > Terrestrial > Geologic >
-    Oil-contaminated sediment (source concept habitatmech:GOLD.b38b3eaad3)'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
+    petroleum-contaminated sediment. Define under ENVO:00002007 (sediment). Path:
+    Environmental > Terrestrial > Geologic > Oil-contaminated sediment Citation audit:
+    withdraw the unrelated dental-biofilm DOI and myelitis PMID after inspecting their
+    primary records. DOI:10.1128/AEM.68.11.5537-5548.2002 provides an oil-treated
+    sediment experiment, not historical GOLD sample equivalence. Retain the explicit
+    source-material identity and sediment genus. (source concept habitatmech:GOLD.b38b3eaad3)'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
   action: DEFINED
   changes: 'Defined as ''oil-contaminated sediment'' under ENVO:00002007 ''sediment''.
     ITEM curation: GOLD ''Environmental > Terrestrial > Geologic > Oil-contaminated
     sediment'' denotes petroleum-contaminated sediment. Define under ENVO:00002007
-    (sediment) (PMID 28539913; DOI:10.3389/fmicb.2017.00856). Path: Environmental
-    > Terrestrial > Geologic > Oil-contaminated sediment'
+    (sediment). Path: Environmental > Terrestrial > Geologic > Oil-contaminated sediment
+    Citation audit: withdraw the unrelated dental-biofilm DOI and myelitis PMID after
+    inspecting their primary records. DOI:10.1128/AEM.68.11.5537-5548.2002 provides
+    an oil-treated sediment experiment, not historical GOLD sample equivalence. Retain
+    the explicit source-material identity and sediment genus. Remove the universal
+    community-selection clause from the identity definition; the scoped experimental
+    response belongs in the causal overlay. Preserve the exact synonym and ADD parent
+    mode.'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
+  action: SOURCE_PARENT_EXCLUDED
+  changes: Excluded GOLD source-path parent contribution habitatmech:GOLD.e00433021f
+    for habitatmech:GOLD.b38b3eaad3 (Environmental > Terrestrial > Geologic > Oil-contaminated
+    sediment). Exclude the exact GOLD geological-environment context parent from this
+    sediment material. The maintained parent definition denotes a terrestrial biome
+    environment, whereas ENVO:00002007 is particulate material. Preserve the independent
+    sediment genus, original source path, nodes and attestation. The laboratory source
+    https://journals.asm.org/doi/10.1128/aem.68.11.5537-5548.2002 is a scoped example,
+    not a replacement habitat identity.
+- timestamp: '2026-12-14T04:19:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'oil_sediment_roling2002_nutrient_response: Added the reviewed graph. A
+    laboratory example within the sediment class; field transport and community mediation
+    remain outside the graph. Historical scientific proposal: reviews/structured/20261213T134426Z-oil-sediment-nutrient-and-metadata-proposal/review.yaml.
+    The exact execution-base composition and overlay schema passed before this authoritative-input
+    write. Native session history, record/site regeneration and full application acceptance
+    remain pending.'
+  llm_assisted: true

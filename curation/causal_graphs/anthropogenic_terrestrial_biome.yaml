@@ -1,0 +1,90 @@
+identifier: ENVO:01000219
+causal_graphs:
+- graph_id: anthrome_attard2010_tillage_potential
+  title: Tillage lowers a surface-soil nitrite-oxidation assay response in an agricultural anthrome
+  description: A crop-rotation field supplies one managed-soil example within an anthropogenic
+    terrestrial biome. This is the same Boigneville experiment represented in arable land and
+    the cropland proposal, not additional independent evidence. It does not establish a response
+    across all anthropogenic biomes.
+  nodes:
+  - node_id: anthrome_attard2010_habitat
+    label: anthropogenic terrestrial biome
+    node_type: HABITAT
+    description: A terrestrial setting whose community structure is determined by human activity.
+      Long-term crop rotation and agricultural management at Boigneville provide this bounded
+      context. The sampled soil is a component, not the biome identity.
+    grounding: ENVO:01000219
+  - node_id: anthrome_attard2010_soil
+    label: Studied agricultural surface-soil compartment
+    node_type: HABITAT
+    description: Upper 0-5 cm of a Haplic Luvisol with deep loam over cracked calcareous material.
+      Ten cores per plot and date were pooled and sieved at 4 mm. The soil compartment is part
+      of the cropland setting and does not redefine the biome as soil.
+  - node_id: anthrome_attard2010_tillage
+    label: Introduced tillage versus continued no-till management
+    node_type: EXPERIMENTAL_FACTOR
+    description: After 14 years without tillage, half of each of four plots was tilled in November
+      2005 (NT); the other half remained no-till (NN). NT received a second tillage in October
+      2006. Crop rotation and fertilizer amount were shared. The contrast does not use historically
+      tilled controls or the separate tillage-cessation treatment.
+  - node_id: anthrome_attard2010_pno
+    label: Potential nitrite oxidation in the upper 5 cm of soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Nitrite consumption measured over 30 hours at 28 C with 150-rpm shaking, using
+      fresh soil equivalent to 3 g dry mass in 30 mL solution with 5 micrograms nitrite-N per
+      gram dry soil. Sampling occurred 0.5, 4, 11 and 17 months after the first intervention.
+      The assay rate is not a directly measured field nitrogen flux.
+  edges:
+  - edge_id: anthrome_attard2010_compartment
+    subject: anthrome_attard2010_habitat
+    predicate: contains_studied_soil_compartment
+    object: anthrome_attard2010_soil
+    evidence:
+    - reference: DOI:10.1111/j.1462-2920.2009.02070.x
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Study site and sampling, printed p. 322, identify managed crop-rotation plots and
+        their Haplic Luvisol. This supports a soil-component example within a human-structured
+        terrestrial setting. The native ontology places cropland biome beneath anthropogenic
+        terrestrial biome, but the source does not measure a whole-biome response.
+  - edge_id: anthrome_attard2010_comparison
+    subject: anthrome_attard2010_soil
+    predicate: has_studied_management_comparison
+    object: anthrome_attard2010_tillage
+    evidence:
+    - reference: DOI:10.1111/j.1462-2920.2009.02070.x
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Experimental procedure, p. 322, describes the November 2005 split of four former
+        no-till plots into NT and NN halves and the October 2006 second tillage. Each treatment
+        has four replicates reported as randomly distributed; separate random allocation of
+        halves is not described. Ten pooled surface cores are subsamples. The selected contrast
+        preserves shared rotation and fertilizer inputs.
+  - edge_id: anthrome_attard2010_pno_response
+    subject: anthrome_attard2010_tillage
+    predicate: decreases
+    object: anthrome_attard2010_pno
+    evidence:
+    - reference: DOI:10.1111/j.1462-2920.2009.02070.x
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Results, p. 316, and visually inspected Figure 1, p. 317, show lower NT open-circle
+        than NN closed-circle PNO at all four post-intervention dates in the 0-5 cm layer, with
+        distinct letters (P<0.05), n=4 and standard-error bars. Assay methods, pp. 322-323,
+        and date-specific Fisher tests, p. 324, support a potential activity response; a full
+        paired/repeated-measures model is not described. Original images confirm microgram units.
+        Do not substitute the historical NN-versus-TT fold difference, extrapolate to deeper
+        soil or infer taxon-mediated causality.
+curation_history:
+- timestamp: '2026-12-14T04:19:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'anthrome_attard2010_tillage_potential: Added the reviewed graph. A crop-rotation
+    field supplies one managed-soil example within an anthropogenic terrestrial biome. This
+    is the same Boigneville experiment represented in arable land and the cropland proposal,
+    not additional independent evidence. It does not establish a response across all anthropogenic
+    biomes. Historical scientific proposal: reviews/structured/20261213T125257Z-anthrome-managed-soil-potential-proposal/review.yaml.
+    The exact execution-base composition and overlay schema passed before this authoritative-input
+    write. Native session history, record/site regeneration and full application acceptance
+    remain pending.'
+  llm_assisted: true

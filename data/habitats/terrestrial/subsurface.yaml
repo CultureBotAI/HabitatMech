@@ -13,25 +13,71 @@ source_attestations:
   source_id: gold.ecosystem:7102
   source_label: Subsurface
   source_path: Environmental > Terrestrial > Subsurface
+causal_graphs:
+- graph_id: continental_subsurface_grundger2015_methane_assay
+  title: Hydrogen and carbon dioxide addition increases methane production in aquifer
+    groundwater cultures
+  description: Groundwater from well 10 in a German coal-bearing aquifer supplies
+    one component-level example of the continental subsurface. The combined hydrogen/carbon-dioxide
+    amendment increases methane production relative to the no-added-substrate culture.
+    This is the same well sample and experiment as the separate deep-aquifer proposal,
+    not independent evidence or a response shared by all subsurface materials.
+  nodes:
+  - node_id: continental_subsurface_grundger2015_habitat
+    label: continental subsurface environment
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.dc8c747045
+    description: The GOLD owner denotes the environmental system beneath terrestrial
+      land. The experiment samples groundwater from its aquifer component near a German
+      lignite mine. It is independent of the historical GOLD context node and does
+      not redefine the owner as groundwater alone.
+  - node_id: continental_subsurface_grundger2015_addition
+    label: Combined hydrogen and carbon dioxide added to groundwater cultures
+    node_type: EXPERIMENTAL_FACTOR
+    description: An 80/20 percent hydrogen/carbon-dioxide mixture was supplied to
+      well-10 groundwater cultures, compared with no additional substrate. Both conditions
+      used the same anaerobic freshwater medium and dark incubation at 30 degrees
+      Celsius.
+  - node_id: continental_subsurface_grundger2015_methane
+    label: Methane production in groundwater cultures
+    node_type: BIOLOGICAL_PROCESS
+    description: Headspace methane measured by gas chromatography and used to calculate
+      a production rate over incubation time. This is a laboratory culture response,
+      not an in situ aquifer flux.
+  edges:
+  - edge_id: continental_subsurface_grundger2015_has_assay
+    subject: continental_subsurface_grundger2015_habitat
+    predicate: has_experimental_comparison
+    object: continental_subsurface_grundger2015_addition
+    evidence:
+    - reference: DOI:10.3389/fmicb.2015.00200
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Sampling and Cultivation Methods identify groundwater from the deep aquifer
+        system and the parallel substrate comparison. Ten millilitres of groundwater
+        were mixed with five millilitres of medium. Three culture bottles per condition
+        are technical incubation replicates from one well sample, not independent
+        aquifers. This edge supplies component context.
+  - edge_id: continental_subsurface_grundger2015_increases_methane
+    subject: continental_subsurface_grundger2015_addition
+    predicate: increases
+    object: continental_subsurface_grundger2015_methane
+    evidence:
+    - reference: DOI:10.3389/fmicb.2015.00200
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: The methane-production Results and inspected Figure 2A support an increase
+        for well 10 with the combined gas treatment relative to the no-added-substrate
+        control. No numerical rate, fold change or pairwise P value is adopted. The
+        source differs between 73 and 94 days and between rate units; the direction
+        is supported without selecting among those numbers. Separate hydrogen and
+        carbon-dioxide effects, a specific taxon mediator, coal-carbon conversion
+        and field flux are not inferred.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: UNGROUNDED.'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
-  action: CONFIRM_UNGROUNDED
-  changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
-    GOLD ''Environmental > Terrestrial > Subsurface'' denotes the continental subsurface
-    environment (PMID 27002060; DOI:10.1038/nmicrobiol.2016.35). Path: Environmental
-    > Terrestrial > Subsurface (source concept habitatmech:GOLD.dc8c747045)'
-- timestamp: '2026-10-17T00:00:00Z'
-  curator: antigravity
-  action: DEFINED
-  changes: 'Defined as ''continental subsurface environment'' under ENVO:01000254
-    ''environmental system''. ITEM curation: GOLD ''Environmental > Terrestrial >
-    Subsurface'' denotes the continental subsurface environment (PMID 27002060; DOI:10.1038/nmicrobiol.2016.35).
-    Path: Environmental > Terrestrial > Subsurface'
 - timestamp: '2026-10-17T00:00:00Z'
   curator: antigravity
   action: SOURCE_SYNONYM_EXCLUDED
@@ -42,3 +88,51 @@ curation_history:
     or names a host/disease/process rather than the defined habitat 'continental subsurface
     environment'; suppress automatic exact-synonym retention while preserving verbatim
     source provenance.
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
+  action: CONFIRM_UNGROUNDED
+  changes: 'Confirmed UNGROUNDED: no ontology term fits this concept. ITEM curation:
+    Preserve GOLD ''Environmental > Terrestrial > Subsurface'' as the minted continental
+    subsurface environmental system under ENVO:01000254 (environmental system). The
+    broad definition is curator-authored from this terrestrial source context. Withdraw
+    the former citation support: PMID:27002060 identifies a Salix contamination-transcriptomics
+    study; DOI:10.1038/nmicrobiol.2016.35 identifies a marine-sediment Bathyarchaeota
+    acetogenesis study (PMID:27572832), not the same paper or direct support for this
+    continental definition. Gruendger et al. (2015), PMID:25852663; DOI:10.3389/fmicb.2015.00200,
+    provides one continental groundwater-aquifer example and a separately curated
+    culture experiment. It does not establish every listed subsurface component or
+    the historical GOLD context node. Preserve identifier, definition, parent, source-label
+    exclusion and existing UNGROUNDED/REVIEWED status. The GOLD node has no counted
+    organism, study or biosample assertions. Path: Environmental > Terrestrial > Subsurface
+    (source concept habitatmech:GOLD.dc8c747045)'
+- timestamp: '2026-12-13T00:00:00Z'
+  curator: codex-gpt-6
+  action: DEFINED
+  changes: 'Defined as ''continental subsurface environment'' under ENVO:01000254
+    ''environmental system''. ITEM curation: Preserve GOLD ''Environmental > Terrestrial
+    > Subsurface'' as the minted continental subsurface environmental system under
+    ENVO:01000254 (environmental system). The broad definition is curator-authored
+    from this terrestrial source context. Withdraw the former citation support: PMID:27002060
+    identifies a Salix contamination-transcriptomics study; DOI:10.1038/nmicrobiol.2016.35
+    identifies a marine-sediment Bathyarchaeota acetogenesis study (PMID:27572832),
+    not the same paper or direct support for this continental definition. Gruendger
+    et al. (2015), PMID:25852663; DOI:10.3389/fmicb.2015.00200, provides one continental
+    groundwater-aquifer example and a separately curated culture experiment. It does
+    not establish every listed subsurface component or the historical GOLD context
+    node. Preserve identifier, definition, parent, source-label exclusion and existing
+    UNGROUNDED/REVIEWED status. The GOLD node has no counted organism, study or biosample
+    assertions. Path: Environmental > Terrestrial > Subsurface'
+- timestamp: '2026-12-14T04:19:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'continental_subsurface_grundger2015_methane_assay: Added the reviewed
+    graph. Groundwater from well 10 in a German coal-bearing aquifer supplies one
+    component-level example of the continental subsurface. The combined hydrogen/carbon-dioxide
+    amendment increases methane production relative to the no-added-substrate culture.
+    This is the same well sample and experiment as the separate deep-aquifer proposal,
+    not independent evidence or a response shared by all subsurface materials. Historical
+    scientific proposal: reviews/structured/20261213T110206Z-continental-subsurface-groundwater-proposal/review.yaml.
+    The exact execution-base composition and overlay schema passed before this authoritative-input
+    write. Native session history, record/site regeneration and full application acceptance
+    remain pending.'
+  llm_assisted: true

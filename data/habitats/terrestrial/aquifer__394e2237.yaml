@@ -15,8 +15,79 @@ source_attestations:
   assertion_count: 40
   assertion_unit: ORGANISM
   notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: deep_aquifer_grundger2015_methane_assay
+  title: Hydrogen and carbon dioxide addition increases methane production in aquifer
+    groundwater cultures
+  description: A controlled culture comparison using groundwater from well 10 in an
+    author-described deep coal-bearing aquifer system supplies a component-level example.
+    Aquifer identity remains distinct from its sampled water. The study does not report
+    a numeric depth for this well.
+  nodes:
+  - node_id: deep_aquifer_grundger2015_habitat
+    label: Aquifer in the deep terrestrial subsurface
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.193fc3b328
+    description: The exact GOLD owner denotes an aquifer under Deep subsurface. The
+      selected paper identifies its source as groundwater from deep aquifers near
+      an open-cast lignite mine; its well sample is independent of the frozen GOLD
+      organism assertions.
+  - node_id: deep_aquifer_grundger2015_addition
+    label: Combined hydrogen and carbon dioxide added to groundwater cultures
+    node_type: EXPERIMENTAL_FACTOR
+    description: An 80/20 percent hydrogen/carbon-dioxide mixture was supplied to
+      well-10 groundwater cultures, compared with no additional substrate. Both conditions
+      used the same anaerobic freshwater medium and dark incubation at 30 degrees
+      Celsius.
+  - node_id: deep_aquifer_grundger2015_methane
+    label: Methane production in groundwater cultures
+    node_type: BIOLOGICAL_PROCESS
+    description: Headspace methane measured by gas chromatography and used to calculate
+      a production rate over incubation time. This is a laboratory culture response,
+      not an in situ aquifer flux.
+  edges:
+  - edge_id: deep_aquifer_grundger2015_has_assay
+    subject: deep_aquifer_grundger2015_habitat
+    predicate: has_experimental_comparison
+    object: deep_aquifer_grundger2015_addition
+    evidence:
+    - reference: DOI:10.3389/fmicb.2015.00200
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Sampling and Cultivation Methods identify groundwater from the deep aquifer
+        system and the parallel substrate comparison. Ten millilitres of groundwater
+        were mixed with five millilitres of medium. Three culture bottles per condition
+        are technical incubation replicates from one well sample, not independent
+        aquifers. This edge supplies component context.
+  - edge_id: deep_aquifer_grundger2015_increases_methane
+    subject: deep_aquifer_grundger2015_addition
+    predicate: increases
+    object: deep_aquifer_grundger2015_methane
+    evidence:
+    - reference: DOI:10.3389/fmicb.2015.00200
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: The methane-production Results and inspected Figure 2A support an increase
+        for well 10 with the combined gas treatment relative to the no-added-substrate
+        control. No numerical rate, fold change or pairwise P value is adopted. The
+        source differs between 73 and 94 days and between rate units; the direction
+        is supported without selecting among those numbers. Separate hydrogen and
+        carbon-dioxide effects, a specific taxon mediator, coal-carbon conversion
+        and field flux are not inferred.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: NARROW.'
+- timestamp: '2026-12-14T04:19:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'deep_aquifer_grundger2015_methane_assay: Added the reviewed graph. A controlled
+    culture comparison using groundwater from well 10 in an author-described deep
+    coal-bearing aquifer system supplies a component-level example. Aquifer identity
+    remains distinct from its sampled water. The study does not report a numeric depth
+    for this well. Historical scientific proposal: reviews/structured/20261213T091515Z-deep-aquifer-methane-proposal/review.yaml.
+    The exact execution-base composition and overlay schema passed before this authoritative-input
+    write. Native session history, record/site regeneration and full application acceptance
+    remain pending.'
+  llm_assisted: true

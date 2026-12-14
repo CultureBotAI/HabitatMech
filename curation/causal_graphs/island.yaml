@@ -1,0 +1,88 @@
+identifier: ENVO:00000098
+causal_graphs:
+- graph_id: island_tveit2015_peat_temperature_assay
+  title: Higher incubation temperature increases methane production in peat sampled on an island
+  description: A Knudsenheia peat incubation supplies one soil-component example on Spitsbergen.
+    The selected comparison is 10 versus 1 degrees Celsius for 39 days after 171 days of preincubation.
+    Only one field peat block supplied the temperature gradient; paired series are laboratory
+    aliquots. This does not establish a general mechanism for all islands or field methane emissions.
+  nodes:
+  - node_id: island_tveit2015_habitat
+    label: island
+    node_type: HABITAT
+    grounding: ENVO:00000098
+    description: Knudsenheia lies on Broggerhalvoya on Spitsbergen. The sampled peat is a component
+      of that island; PREGO taxon associations are not assay participants.
+  - node_id: island_tveit2015_temperature
+    label: Peat slurry incubated at 10 rather than 1 degrees Celsius
+    node_type: EXPERIMENTAL_FACTOR
+    description: Uninhibited A/B aliquots from peat block e, under anoxic dark conditions, with
+      equal 39-day durations after 171 days at 4 Celsius.
+  - node_id: island_tveit2015_methane
+    label: Peat-slurry methane production rate
+    node_type: BIOLOGICAL_PROCESS
+    description: Methane accumulated during incubation, measured by gas chromatography, corrected
+      for sampling and dissolved methane, and normalized to dry soil mass and elapsed time.
+  edges:
+  - edge_id: island_tveit2015_has_assay
+    subject: island_tveit2015_habitat
+    predicate: has_experimental_comparison
+    object: island_tveit2015_temperature
+    evidence:
+    - reference: DOI:10.1073/pnas.1420797112
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Sampling and temperature-gradient Methods identify the Knudsenheia peat and the
+        selected assay. The geographic sources below locate the site within an island; peat
+        is not substituted for the landform identity.
+    - reference: https://data.npolar.no/placename/6e80eed3-7ce9-5478-8f19-3f644474e80d
+      supports: SUPPORT
+      evidence_source: DATABASE
+      notes: Norwegian Polar Institute official Knudsenheia entry places the locality on northern
+        Broggerhalvoya. This supports sampling context, not the temperature response.
+    - reference: DOI:10.1017/S0016756800048913
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: The publisher abstract explicitly places Broggerhalvoya on the northwest coast
+        of the island of Vestspitsbergen. This geographic claim supplies island context only.
+  - edge_id: island_tveit2015_increases_methane
+    subject: island_tveit2015_temperature
+    predicate: increases
+    object: island_tveit2015_methane
+    evidence:
+    - reference: DOI:10.1073/pnas.1420797112
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Initial Results and inspected Figure 1A/B support the selected 10 versus 1 Celsius
+        response. Two uninhibited gradient series use aliquots from a single field block. No
+        pairwise P value, exact effect size, causal taxon assignment or field flux is inferred.
+curation_history:
+- timestamp: '2026-12-14T04:19:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'island_tveit2015_peat_temperature_assay: Added the reviewed graph. A Knudsenheia
+    peat incubation supplies one soil-component example on Spitsbergen. The selected comparison
+    is 10 versus 1 degrees Celsius for 39 days after 171 days of preincubation. Only one field
+    peat block supplied the temperature gradient; paired series are laboratory aliquots. This
+    does not establish a general mechanism for all islands or field methane emissions. Historical
+    scientific proposal: reviews/structured/20261213T102112Z-island-peat-temperature-proposal/review.yaml.
+    The exact execution-base composition and overlay schema passed before this authoritative-input
+    write. Native session history, record/site regeneration and full application acceptance
+    remain pending.'
+  llm_assisted: true
+- timestamp: '2026-12-14T04:41:51Z'
+  curator: codex-gpt-6
+  action: CORRECT_CAUSAL_GRAPH
+  changes: 'Remove 1 optional full-text snippet fields from this overlay under the native abstract-only
+    quotation contract. The excerpts and their original source locators were inspected in full
+    during scientific curation; the current gate reports missing abstract caches and does not
+    verify full-text Methods/Results quotations. Retain every evidence reference, supports value,
+    evidence-source class, detailed note, experimental scope and graph/node/edge identifier.
+    These evidence items will be NO_QUOTE, not validated abstract quotations. No source cache
+    is fabricated and no evidence exception is added. The exact original quotations, locations
+    and notes remain in .temp/soil-causal-20261210/pending68-private-quote-correction/plan.json
+    and the historical scientific proposals. Actual source acquisitions and prior scientific
+    readings remain authoritative. Regeneration, strict evidence revalidation and full QC are
+    pending. Affected graph/edge/reference entries: island_tveit2015_peat_temperature_assay/island_tveit2015_increases_methane
+    [DOI:10.1073/pnas.1420797112].'
+  llm_assisted: true
