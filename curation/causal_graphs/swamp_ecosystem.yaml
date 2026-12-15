@@ -1,0 +1,68 @@
+identifier: ENVO:00000233
+causal_graphs:
+- graph_id: swamp_westermann1987_nitrate_denitrification
+  title: Nitrate addition increases denitrification activity in alder swamp soil slurries
+  description: Westermann and Ahring compared nitrate-amended and unamended soil from a permanently
+    waterlogged red alder stand. The response is a short-term laboratory estimate of community
+    denitrification activity.
+  nodes:
+  - node_id: swamp_westermann1987_owner
+    label: swamp ecosystem
+    node_type: HABITAT
+    grounding: ENVO:00000233
+  - node_id: swamp_westermann1987_site
+    label: Permanently waterlogged alder swamp in Dyrehaven, Denmark
+    node_type: HABITAT
+    description: The study sampled the upper 10 cm of soil in a one-hectare stand of Alnus glutinosa
+      north of Copenhagen.
+  - node_id: swamp_westermann1987_nitrate
+    label: Sodium nitrate addition to alder swamp soil slurries
+    node_type: EXPERIMENTAL_FACTOR
+    description: The authors blended cores with anoxic porewater from the swamp. Nitrate-amended
+      and control vials received aliquots from the same slurry batch on each sampling date.
+      The treatment supplied sodium nitrate at 1 mM. Background nitrate was 11 micromolar on
+      June 24 and 15 micromolar on November 1.
+  - node_id: swamp_westermann1987_denitrification
+    label: Potential denitrification activity measured by nitrous oxide accumulation
+    node_type: COMMUNITY_PROCESS
+    description: Acetylene blocked nitrous oxide reduction. The authors measured headspace nitrous
+      oxide by gas chromatography, corrected for dissolved gas, and calculated rates during
+      the initial linear period at 15 C.
+  edges:
+  - edge_id: swamp_westermann1987_site_context
+    subject: swamp_westermann1987_owner
+    predicate: has_studied_habitat_example
+    object: swamp_westermann1987_site
+    evidence:
+    - reference: DOI:10.1128/aem.53.10.2554-2559.1987
+      notes: The Sampling section on page 2554 identifies the permanently waterlogged red alder
+        stand as the source of the swamp soil.
+  - edge_id: swamp_westermann1987_slurry_provenance
+    subject: swamp_westermann1987_site
+    predicate: provides_soil_for_experimental_comparison
+    object: swamp_westermann1987_nitrate
+    evidence:
+    - reference: DOI:10.1128/aem.53.10.2554-2559.1987
+      notes: Methods on pages 2554 and 2555 describe preparation within two hours of coring.
+        Each nitrogen-flushed 50 mL vial received 20 mL of slurry.
+  - edge_id: swamp_westermann1987_nitrate_response
+    subject: swamp_westermann1987_nitrate
+    predicate: increases
+    object: swamp_westermann1987_denitrification
+    evidence:
+    - reference: DOI:10.1128/aem.53.10.2554-2559.1987
+      evidence_source: IN_VITRO
+      notes: Table 2 reports mean rates in micromoles per liter per hour for three vials per
+        condition. On June 24 the control averaged 0.02 (SD 0.00) and the nitrate treatment
+        1.67 (SD 0.16). On November 1 the corresponding rates were 0.02 (SD 0.00) and 1.40 (SD
+        0.11). The vials share one source batch per date. Acetylene-block measurements estimate
+        assay activity under added nitrate and support inference at the slurry scale.
+curation_history:
+- timestamp: '2026-12-15T10:31:54Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Added swamp_westermann1987_nitrate_denitrification for the individual study site,
+    nitrate treatment and potential denitrification measured in alder swamp soil slurries on
+    two dates. Westermann and Ahring (1987), DOI:10.1128/aem.53.10.2554-2559.1987, Table 2.
+    Scientific review reviews/structured/20261215T103009Z-swamp-slurry-and-synonym-scopes/review.yaml.
+  llm_assisted: true
