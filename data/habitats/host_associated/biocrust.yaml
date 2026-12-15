@@ -19,6 +19,77 @@ source_attestations:
   source_path: Host-associated > Algae > Biocrust
   mapping_predicate: skos:exactMatch
   notes: 3 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: biocrust_ferrenberg2015_summer_watering
+  title: Repeated summer watering shifted the relative cover of mosses and cyanobacteria
+    in Utah soil biocrusts
+  description: A long-term field experiment near Castle Valley compared watered plots
+    with ambient controls. Soil biocrust provides a studied example of the broader
+    biocrust habitat.
+  nodes:
+  - node_id: biocrust_ferrenberg2015_owner
+    label: biocrust
+    node_type: HABITAT
+    grounding: ENVO:01000909
+  - node_id: biocrust_ferrenberg2015_plots
+    label: Soil biocrust in Castle Valley sandy-loam plots
+    node_type: HABITAT
+  - node_id: biocrust_ferrenberg2015_watering
+    label: Repeated small summer water additions compared with ambient precipitation
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: biocrust_ferrenberg2015_moss_cover
+    label: Relative cover of visible moss in the biocrust
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: biocrust_ferrenberg2015_cyanobacterial_cover
+    label: Relative cover of visible cyanobacteria in the biocrust
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: biocrust_ferrenberg2015_field_context
+    subject: biocrust_ferrenberg2015_owner
+    predicate: has_studied_example
+    object: biocrust_ferrenberg2015_plots
+    evidence:
+    - reference: PMID:26371310
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Materials and Methods describes biocrust growing on sandy loam at the
+        climate-manipulation site near Castle Valley, Utah.
+  - edge_id: biocrust_ferrenberg2015_assignment
+    subject: biocrust_ferrenberg2015_plots
+    predicate: was_studied_under
+    object: biocrust_ferrenberg2015_watering
+    evidence:
+    - reference: PMID:26371310
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Materials and Methods describes 20 plots in a randomized complete-block
+        design. The comparison uses the watering-only and untreated arms, with five
+        plots each. Watered plots received repeated 1.2 mm additions during summer
+        beginning in 2006. The treatment changed both event frequency and total water
+        input.
+  - edge_id: biocrust_ferrenberg2015_moss_response
+    subject: biocrust_ferrenberg2015_watering
+    predicate: decreases
+    object: biocrust_ferrenberg2015_moss_cover
+    evidence:
+    - reference: PMID:26371310
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Figure 3, upper panel, and Figure 4 show lower proportional moss cover
+        in the watered plots at the end of the survey. Cover was scored in 40 by 40
+        cm frames. Table 2 tests treatment over time across all four arms.
+  - edge_id: biocrust_ferrenberg2015_cyanobacterial_response
+    subject: biocrust_ferrenberg2015_watering
+    predicate: increases
+    object: biocrust_ferrenberg2015_cyanobacterial_cover
+    evidence:
+    - reference: PMID:26371310
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Figure 3, lower panel, and the watering bar in Figure 4 show higher relative
+        cyanobacterial cover at the end of the survey. A larger share of visible cover
+        can accompany losses of other groups. Absolute cyanobacterial biomass and
+        cell growth were outside this measurement.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -34,3 +105,9 @@ curation_history:
     GOLD context contribution. Preserve independent parents, identity, source path/node/count/unit,
     taxa, native status and prior history. No source-scope or mapping-endpoint certification
     is implied.'
+- timestamp: '2026-12-15T10:09:07Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'biocrust_ferrenberg2015_summer_watering: Record the Castle Valley summer-watering
+    effects on soil biocrust cover. Scientific review: reviews/structured/20261215T100558Z-biocrust-standalone-current/review.yaml.'
+  llm_assisted: true

@@ -11,6 +11,72 @@ source_attestations:
   source_label: Seagrass bed sediment
   source_path: Environmental > Aquatic > Marine > Intertidal zone > Seagrass bed sediment
   mapping_predicate: skos:narrowMatch
+causal_graphs:
+- graph_id: seagrass_sediment_jonkers2000_dms
+  title: Combined darkness and anoxia increased headspace dimethyl sulfide above seagrass
+    sediment cores
+  description: Jonkers and colleagues compared two incubation conditions for intact
+    cores from an intertidal Zostera noltii bed in the Bassin d’Arcachon. They measured
+    net gas accumulation above the sediment over 27 hours.
+  nodes:
+  - node_id: seagrass_sediment_jonkers2000_owner
+    label: Seagrass bed sediment
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.e63a1a61c3
+  - node_id: seagrass_sediment_jonkers2000_cores
+    label: Intact cores of vegetated sediment from Cap de Prat
+    node_type: HABITAT
+    description: Sediment occupied by Zostera noltii at intertidal station B in the
+      Bassin d’Arcachon, France. The investigators separately sampled nearby unvegetated
+      sediment.
+  - node_id: seagrass_sediment_jonkers2000_treatment
+    label: Anoxic and dark incubation compared with oxic and light incubation
+    node_type: EXPERIMENTAL_FACTOR
+    description: Duplicate vegetated cores were assigned to each condition. Oxygen
+      and illumination varied together.
+  - node_id: seagrass_sediment_jonkers2000_accumulation
+    label: Net dimethyl sulfide accumulation in the enclosed headspace
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Gas-phase dimethyl sulfide measured above the vegetated sediment.
+      The investigators expressed the endpoint both as a headspace concentration and
+      as a rate per unit chamber footprint.
+  edges:
+  - edge_id: seagrass_sediment_jonkers2000_context
+    subject: seagrass_sediment_jonkers2000_owner
+    predicate: has_studied_example
+    object: seagrass_sediment_jonkers2000_cores
+    evidence:
+    - reference: PMID:10640669
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Sections 2.1 and 2.4 and Figure 1 identify the sampling station, the
+        intertidal seagrass bed and the cores collected from the vegetated area.
+  - edge_id: seagrass_sediment_jonkers2000_assignment
+    subject: seagrass_sediment_jonkers2000_cores
+    predicate: provided_material_for
+    object: seagrass_sediment_jonkers2000_treatment
+    evidence:
+    - reference: PMID:10640669
+      supports: SUPPORT
+      evidence_source: MESOCOSM
+      notes: Section 2.4 describes four relatively undisturbed cores with seagrass.
+        Two separate cores received each combined treatment in outdoor tanks. An enclosed
+        chamber above each sediment surface collected the gas.
+  - edge_id: seagrass_sediment_jonkers2000_response
+    subject: seagrass_sediment_jonkers2000_treatment
+    predicate: increases
+    object: seagrass_sediment_jonkers2000_accumulation
+    evidence:
+    - reference: PMID:10640669
+      supports: SUPPORT
+      evidence_source: MESOCOSM
+      notes: Section 3.4, intact-core result following Figure 5. At 27 hours the mean
+        headspace dimethyl sulfide concentration for anoxic, dark vegetated cores
+        was 0.172 nmol/mL, equivalent to 97.0 nmol per square metre of sediment per
+        hour. Gas from oxic, illuminated cores was below detection. The comparison
+        measures net accumulation and leaves gross production, consumption, separate
+        light and oxygen effects, and field emissions unresolved. Figure 5 presents
+        a separate amended-slurry experiment.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -50,3 +116,9 @@ curation_history:
     paths/nodes/counts/units, omitted counts and independent genera. Original occurrence
     membership remains unavailable. No source-scope, endpoint or SSSOM/KGX certification
     is implied.
+- timestamp: '2026-12-15T10:09:07Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'seagrass_sediment_jonkers2000_dms: Record net headspace dimethyl sulfide
+    accumulation in seagrass-bed sediment cores. Scientific review: reviews/structured/20261215T100539Z-seagrass-bed-sediment-standalone-current/review.yaml.'
+  llm_assisted: true
