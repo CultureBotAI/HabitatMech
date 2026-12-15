@@ -96,6 +96,58 @@ causal_graphs:
         is F(1,16)=45.26, P<0.001; the N interactions with oxygen and PK are not significant.
         Sequence-based diversity does not establish absolute bacterial abundance or causal mediation
         of biomass changes.
+- graph_id: twin_cays_interior_mangrove_peat_phosphorus
+  title: Phosphorus addition raised the soil surface in interior mangrove plots at Twin Cays
+  description: At three sites in the Belizean archipelago, McKee and colleagues assigned whole transects
+    to nutrient additions or a control. They measured elevation change relative to a benchmark and
+    fine-root accumulation in interior red-mangrove peat.
+  nodes:
+  - node_id: twin_cays_mangrove_soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.abc3a7c55b
+    label: marine intertidal mangrove soil
+  - node_id: twin_cays_phosphorus
+    node_type: EXPERIMENTAL_FACTOR
+    label: Phosphorus addition in interior mangrove plots
+  - node_id: twin_cays_elevation
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Annual change in peat surface elevation relative to a benchmark
+  - node_id: twin_cays_fine_roots
+    node_type: BIOLOGICAL_PROCESS
+    label: Fine-root accumulation in soil ingrowth bags
+  edges:
+  - edge_id: twin_cays_treatment
+    subject: twin_cays_mangrove_soil
+    predicate: has_studied_treatment
+    object: twin_cays_phosphorus
+    evidence:
+    - reference: DOI:10.1111/j.1466-8238.2007.00317.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Each of three sites had one randomly assigned transect per treatment. Phosphorus and
+        control plots were compared within the interior zone.
+  - edge_id: twin_cays_elevation_gain
+    subject: twin_cays_phosphorus
+    predicate: increases
+    object: twin_cays_elevation
+    evidence:
+    - reference: DOI:10.1111/j.1466-8238.2007.00317.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In Table 1, interior peat gained 4.8 ± 1.0 mm per year under phosphorus addition and
+        lost 3.7 ± 1.0 mm per year in controls. Rates are means and standard errors of three plot
+        slopes per treatment from three years of measurements.
+  - edge_id: twin_cays_fine_root_gain
+    subject: twin_cays_phosphorus
+    predicate: increases
+    object: twin_cays_fine_roots
+    evidence:
+    - reference: DOI:10.1111/j.1466-8238.2007.00317.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Fine-root accumulation in interior plots averaged 339 ± 44 g per square metre per year
+        with phosphorus and 43 ± 24 in controls (Table 1, mean ± SE). The nutrient response depended
+        on forest zone.
 curation_history:
 - timestamp: '2026-12-10T18:28:31Z'
   curator: codex-gpt-6
@@ -110,4 +162,10 @@ curation_history:
   changes: Correct the Craig diversity representation to a sampled COMMUNITY with separate Shannon-
     and Simpson-specific response predicates. Preserve every graph/edge ID, evidence, experimental
     scope, prior events and the current marine-intertidal material identity.
+  llm_assisted: true
+- timestamp: '2026-12-15T22:50:14Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the field experiment with the interior zone, unfertilized controls and plot replication
+    explicit. Scientific review 20261215T224928Z-twin-cays-mangrove-soil.
   llm_assisted: true
