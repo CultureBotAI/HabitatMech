@@ -14,6 +14,101 @@ source_attestations:
   mapping_predicate: skos:narrowMatch
   assertion_count: 4
   assertion_unit: ORGANISM
+causal_graphs:
+- graph_id: salt_pan_sediment_mcgonigle2022_aerobic_substrate_carbon_recovery
+  title: Glucose and acetate carbon recovered in headspace carbon dioxide from Bonneville
+    salt-pan sediment
+  description: McGonigle et al. (2022) traced two separately supplied carbon substrates
+    in aerobic incubations of hypersaline sediment. This is the same experiment represented
+    on the saline-pan landform record (ENVO:00000279), here attached to the material
+    placed in the tubes. The article reports no killed-sediment comparison for this
+    endpoint. The observations establish conversion under the assay conditions. Field
+    rates, taxon attribution and the biological fraction of conversion were unmeasured.
+  nodes:
+  - node_id: salt_pan_sediment_mcgonigle2022_material
+    label: Salt flat/salt pan sediment
+    node_type: HABITAT
+    description: Sediment material deposited in a salt flat or salt pan.
+    grounding: habitatmech:GOLD.1bb701a40c
+  - node_id: salt_pan_sediment_mcgonigle2022_bonneville
+    label: Bonneville Salt Flats evaporite sediments
+    node_type: HABITAT
+    description: In September 2016 the investigators sampled visibly distinct sediment
+      layers in the upper 30 cm. Four Utah sites supplied material for the incubations.
+  - node_id: salt_pan_sediment_mcgonigle2022_glucose
+    label: Aerobic sediment slurry amended with carbon-13-labeled glucose
+    node_type: EXPERIMENTAL_FACTOR
+    description: The sediment slurry received saltwater medium containing labeled
+      glucose. The incubation ran for 60 days under light at room temperature.
+  - node_id: salt_pan_sediment_mcgonigle2022_acetate
+    label: Aerobic sediment slurry amended with carbon-13-labeled acetate
+    node_type: EXPERIMENTAL_FACTOR
+    description: The sediment slurry received saltwater medium containing labeled
+      acetate. The incubation ran for 60 days under light at room temperature.
+  - node_id: salt_pan_sediment_mcgonigle2022_carbon_dioxide
+    label: Substrate-derived carbon-13 in headspace carbon dioxide
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The authors scored conversion as present when headspace carbon dioxide
+      was enriched in carbon-13 by isotope-ratio mass spectrometry.
+  edges:
+  - edge_id: salt_pan_sediment_mcgonigle2022_sample
+    subject: salt_pan_sediment_mcgonigle2022_material
+    predicate: has_sampled_material_example
+    object: salt_pan_sediment_mcgonigle2022_bonneville
+    evidence:
+    - reference: PMID:36377900
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Sampling and DNA extraction, Figure S1 and Table 1. Sediment samples
+        came from the upper 30 cm of the Bonneville Salt Flats. The incubation subset
+        comprised two layers at site 41, three at site 33, four at site 56 and three
+        at site 12B.
+  - edge_id: salt_pan_sediment_mcgonigle2022_exposure_glucose
+    subject: salt_pan_sediment_mcgonigle2022_bonneville
+    predicate: provided_material_for
+    object: salt_pan_sediment_mcgonigle2022_glucose
+    evidence:
+    - reference: PMID:36377900
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: Stable isotope incubation methods. The investigators prepared slurries
+        of collected sediment and incubated aliquots with medium amended with carbon-13-labeled
+        glucose. The glucose and acetate incubations used separate substrate additions.
+  - edge_id: salt_pan_sediment_mcgonigle2022_glucose_to_co2
+    subject: salt_pan_sediment_mcgonigle2022_glucose
+    predicate: yields_labeled_carbon_dioxide
+    object: salt_pan_sediment_mcgonigle2022_carbon_dioxide
+    evidence:
+    - reference: PMID:36377900
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: Table 1, aerobic glucose to CO2 row, and Stable isotope incubation results.
+        All 12 site–layer entries were positive for conversion of supplied glucose
+        carbon to headspace carbon dioxide. Each table cell contains one binary result.
+        The paper reports a tracer endpoint and gives no rate per mass or time.
+  - edge_id: salt_pan_sediment_mcgonigle2022_exposure_acetate
+    subject: salt_pan_sediment_mcgonigle2022_bonneville
+    predicate: provided_material_for
+    object: salt_pan_sediment_mcgonigle2022_acetate
+    evidence:
+    - reference: PMID:36377900
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: Stable isotope incubation methods. The investigators prepared slurries
+        of collected sediment and incubated aliquots with medium amended with carbon-13-labeled
+        acetate. The glucose and acetate incubations used separate substrate additions.
+  - edge_id: salt_pan_sediment_mcgonigle2022_acetate_to_co2
+    subject: salt_pan_sediment_mcgonigle2022_acetate
+    predicate: yields_labeled_carbon_dioxide
+    object: salt_pan_sediment_mcgonigle2022_carbon_dioxide
+    evidence:
+    - reference: PMID:36377900
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: Table 1, aerobic acetate to CO2 row, and Stable isotope incubation results.
+        All 12 site–layer entries were positive for conversion of supplied acetate
+        carbon to headspace carbon dioxide. Each table cell contains one binary result.
+        The paper reports a tracer endpoint and gives no rate per mass or time.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -53,3 +148,9 @@ curation_history:
     identity, source paths/nodes/counts/units, omitted counts and independent genera.
     Original occurrence membership remains unavailable. No source-scope, endpoint
     or SSSOM/KGX certification is implied.
+- timestamp: '2026-12-15T11:22:57Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured aerobic glucose- and acetate-carbon tracer outcomes for
+    Bonneville salt-pan sediment. Scientific review reviews/structured/20261215T112150Z-salt-pan-sediment-carbon-tracers/review.yaml.
+  llm_assisted: true
