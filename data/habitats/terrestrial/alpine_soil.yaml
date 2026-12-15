@@ -128,6 +128,79 @@ causal_graphs:
         N2O production did not show a significant warming effect (TDEA P=0.34). No
         total field-emission increase, fungal dominance, archaeal exclusion or protein-specific
         mechanism is inferred.
+- graph_id: alpine_soil_swiss_gloria_ph_silt_community_richness
+  title: Soil pH, silt content and microbial richness on ten Swiss Alpine summits
+  description: In a field survey of 135 soil samples, Adamczyk and colleagues related
+    observed marker-gene richness to measured soil properties. The models accounted
+    for the grouping of plots by region, summit and aspect.
+  nodes:
+  - node_id: swiss_alpine_soil
+    label: alpine soil
+    node_type: HABITAT
+    grounding: ENVO:00005741
+    description: Alpine soils at ten summits in the Swiss National Park and Valais.
+  - node_id: swiss_soil_ph
+    label: soil pH
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The study measured pH in calcium chloride extracts of the sampled
+      soils.
+  - node_id: swiss_soil_silt
+    label: silt content of soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The silt fraction was estimated by hydrometer analysis.
+  - node_id: swiss_bacterial_community
+    label: bacterial community in the sampled alpine soils
+    node_type: COMMUNITY
+    description: The richness endpoint counts observed bacterial operational taxonomic
+      units in the survey.
+  - node_id: swiss_fungal_community
+    label: fungal community in the sampled alpine soils
+    node_type: COMMUNITY
+    description: The richness endpoint counts observed fungal operational taxonomic
+      units in the survey.
+  edges:
+  - edge_id: swiss_soil_ph_context
+    subject: swiss_alpine_soil
+    predicate: was_characterized_by
+    object: swiss_soil_ph
+    evidence:
+    - reference: PMID:31156590
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Soil pH ranged from 3.8 to 7.6 across the surveyed sites. The low and
+        high endpoints were in soils on siliceous and calcareous parent materials,
+        respectively.
+  - edge_id: swiss_soil_silt_context
+    subject: swiss_alpine_soil
+    predicate: was_characterized_by
+    object: swiss_soil_silt
+    evidence:
+    - reference: PMID:31156590
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors measured soil texture and reported a mean silt content of
+        42% and a range of 6% to 72% across the surveyed soils.
+  - edge_id: swiss_soil_ph_richness
+    subject: swiss_soil_ph
+    predicate: was_positively_associated_with_observed_richness_in
+    object: swiss_bacterial_community
+    evidence:
+    - reference: PMID:31156590
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the individual-predictor mixed-effects analysis, observed bacterial
+        richness increased with pH (standardized slope 0.48, F = 16.7, P < 0.001).
+        The study compared naturally varying soils.
+  - edge_id: swiss_soil_silt_richness
+    subject: swiss_soil_silt
+    predicate: was_negatively_associated_with_observed_richness_in
+    object: swiss_fungal_community
+    evidence:
+    - reference: PMID:31156590
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Silt content was inversely related to observed fungal richness in the
+        reported field analysis (standardized slope −0.34, F = 7.29, P < 0.01).
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -176,4 +249,11 @@ curation_history:
     16S rRNA gene-copy pool as CHEMICAL rather than cellular QUALITY. Preserve qPCR
     gene-copy units and the warming contrast; do not equate gene copies with viable
     cells or activity. Scientific proposal: reviews/structured/20261212T221647Z-assay-node-types-nine-scoped-proposals/review.yaml.'
+  llm_assisted: true
+- timestamp: '2026-12-15T14:12:57Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add field associations between soil pH and bacterial richness and between
+    silt content and fungal richness across ten Swiss summits. Adamczyk et al. (2019),
+    PMID:31156590. Scientific review 20261215T141014Z-swiss-alpine-soil-and-summit-field-survey.
   llm_assisted: true

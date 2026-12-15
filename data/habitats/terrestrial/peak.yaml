@@ -83,8 +83,63 @@ characteristic_taxa:
   score: 3.0
   rank: 1
   candidate_pool: 1
+causal_graphs:
+- graph_id: swiss_gloria_summit_aspect_soil_temperature
+  title: Summer soil temperature on opposite aspects of Swiss mountain summits
+  description: Adamczyk and colleagues compared monitored summit plots in three regions
+    of the Swiss Alps. Supplementary Data S1 contains paired northern and southern
+    plots for nine of ten summits. In each pair, mean summer soil temperature was
+    higher on the southern aspect.
+  nodes:
+  - node_id: swiss_peak
+    label: peak
+    node_type: HABITAT
+    grounding: ENVO:00000480
+    description: The GLORIA observation grids lay five vertical metres below the highest
+      point of each sampled summit.
+  - node_id: swiss_southern_aspect
+    label: southern versus northern summit aspect
+    node_type: ENVIRONMENTAL_FACTOR
+    description: The two cardinal exposures were compared within the same summit.
+  - node_id: swiss_summer_soil_temperature
+    label: mean summer soil temperature
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The study averaged summer temperatures over June to August. Methods
+      gives the hourly logger depth as 10 cm, while Results describes the seasonal
+      means at 5 cm.
+  edges:
+  - edge_id: swiss_peak_aspect_context
+    subject: swiss_peak
+    predicate: was_surveyed_across
+    object: swiss_southern_aspect
+    evidence:
+    - reference: PMID:31156590
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The study used plots near ten alpine summits between 2,360 and 3,212
+        m elevation. The supplementary table lists both northern and southern summit
+        exposures for nine of the ten sites.
+  - edge_id: swiss_peak_summer_contrast
+    subject: swiss_southern_aspect
+    predicate: was_associated_with_higher
+    object: swiss_summer_soil_temperature
+    evidence:
+    - reference: PMID:31156590
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In Supplementary Data S1 the nine within-summit differences range from
+        1.25 to 4.58 °C. The largest was at Mot dal Gajer (MDG), with 6.20 °C on the
+        northern aspect and 10.78 °C on the southern aspect. These are observational
+        comparisons of seasonal means.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-15T14:12:57Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add paired summer soil temperature observations by summit aspect and retain
+    the published depth discrepancy. Adamczyk et al. (2019), PMID:31156590. Scientific
+    review 20261215T141014Z-swiss-alpine-soil-and-summit-field-survey.
+  llm_assisted: true
