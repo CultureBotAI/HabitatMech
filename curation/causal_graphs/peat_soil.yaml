@@ -221,6 +221,46 @@ causal_graphs:
       notes: The primary abstract identifies B2T as a methane-oxidizing organism with
         particulate methane monooxygenase. This supports the culture-level pathway,
         without assigning its measured activity to one referenced fragment sequence.
+- graph_id: riau_plantation_peat_water_table_and_surface_subsidence
+  title: Water table depth and peat surface subsidence in Acacia plantations in Riau
+  description: In drained plantations on peat domes in Sumatra, Hooijer and colleagues tracked the peat
+    surface against poles anchored in the mineral substrate. They measured water levels at the same
+    locations.
+  nodes:
+  - node_id: riau_plantation_peat_soil
+    label: peat soil
+    node_type: HABITAT
+    grounding: ENVO:00005774
+  - node_id: riau_peat_mean_water_table_depth
+    label: depth of the water table below the peat surface in the monitored plantations
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: riau_peat_surface_lowering_rate
+    label: annual subsidence of the peat surface relative to the underlying mineral substrate
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: riau_drained_peat_water_table_observations
+    subject: riau_plantation_peat_soil
+    predicate: exhibited
+    object: riau_peat_mean_water_table_depth
+    evidence:
+    - reference: DOI:10.5194/bg-9-1053-2012
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: The 125 Acacia plantation locations in Table 1 had peat averaging 9 m thick and a water
+        table averaging 0.70 m below the surface (SD 0.20 m). Depth and subsidence were averaged over
+        matching observation periods.
+  - edge_id: riau_deeper_water_tables_and_faster_surface_subsidence
+    subject: riau_peat_mean_water_table_depth
+    predicate: was_positively_associated_with
+    object: riau_peat_surface_lowering_rate
+    evidence:
+    - reference: DOI:10.5194/bg-9-1053-2012
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Across the 125 Acacia plantation locations, each additional metre of depth below the surface
+        corresponded to 4.98 cm per year faster subsidence in the fitted relation (slope magnitude SE
+        0.86, R² = 0.21, P < 0.001). Figure 5 and section 3.7 use negative values for positions below
+        the surface. Table 2 gives the mean subsidence rate as 5.0 cm per year (SD 2.2).
 curation_history:
 - timestamp: '2026-09-04T00:00:00Z'
   curator: codex
@@ -258,4 +298,10 @@ curation_history:
     this soil/culture graph pending compartment-specific assessment. Verified both
     named UniProt fragments and removed the unsubstantiated global coverage claim.
     See issue #2378.'
+  llm_assisted: true
+- timestamp: '2026-12-15T15:36:34Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add water table depth and peat surface subsidence measured at Acacia plantation locations
+    in Riau. DOI:10.5194/bg-9-1053-2012. Scientific review 20261215T153602Z-riau-peat-soil-water-table-and-subsidence.
   llm_assisted: true
