@@ -283,6 +283,51 @@ causal_graphs:
       snippet: ecosystem multifunctionality
       notes: Wagg and colleagues experimentally showed that soil biodiversity
         and community composition influence multiple soil functions.
+- graph_id: terrestrial_biome_djukic_tea_litter_mass
+  title: Early litter mass loss in soils across nine terrestrial biomes
+  description: Field teams placed green tea and rooibos in paired litter bags in surface soil. After
+    standardization to 90 days, less of the green tea remained in each of the nine biome groups.
+  nodes:
+  - node_id: terrestrial_biome_djukic_field_sites
+    label: terrestrial biome
+    node_type: HABITAT
+    grounding: ENVO:00000446
+  - node_id: terrestrial_biome_djukic_litter_choice
+    label: green tea compared with rooibos in paired soil litter bags
+    node_type: EXPERIMENTAL_FACTOR
+    description: Both substrates were placed in the upper 5 cm of soil at the participating sites.
+  - node_id: terrestrial_biome_djukic_remaining_mass
+    label: percentage of initial dry litter mass remaining after 90 days
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Field teams recovered and dried the bag contents. The authors adjusted observations
+      from different incubation lengths to a common 90-day interval.
+  edges:
+  - edge_id: terrestrial_biome_djukic_site_litter_comparison
+    subject: terrestrial_biome_djukic_field_sites
+    predicate: has_studied_treatment
+    object: terrestrial_biome_djukic_litter_choice
+    description: The TeaComposition study compared the two substrates at 336 sites covering nine
+      terrestrial biomes.
+    evidence:
+    - reference: DOI:10.1016/j.scitotenv.2018.01.012
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Djukic et al. (2018), Methods 2.1–2.3 and Table 1. Teams deployed both kinds of litter
+        at each site. At sites with other experimental treatments, the analysis used the control
+        plots.
+  - edge_id: terrestrial_biome_djukic_green_less_mass_remains
+    subject: terrestrial_biome_djukic_litter_choice
+    predicate: decreases
+    object: terrestrial_biome_djukic_remaining_mass
+    description: Green tea retained a smaller percentage of its initial mass than rooibos in every
+      biome group.
+    evidence:
+    - reference: DOI:10.1016/j.scitotenv.2018.01.012
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Djukic et al. (2018), Methods 2.4.1, Results 3.1 and Figure 3. The pooled litter-type
+        test gave F = 9802 and P < 0.01. The effect varied among biomes. The measurement includes
+        losses by leaching as well as decomposition.
 curation_history:
 - timestamp: '2026-09-04T00:00:00Z'
   curator: codex
@@ -306,4 +351,11 @@ curation_history:
   action: REVISE_CAUSAL_GRAPH
   changes: 'Documented multispecies enzyme-pool scope and protein_examples
     inapplicability on extracellular_enzymes.'
+  llm_assisted: true
+- timestamp: '2026-12-15T17:04:26Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Djukic et al. (2018) paired soil litter comparison across nine terrestrial biomes.
+    Green tea retained less of its initial dry mass than rooibos in every group. Scientific review
+    20261215T170306Z-terrestrial-biome-litter-loss.
   llm_assisted: true
