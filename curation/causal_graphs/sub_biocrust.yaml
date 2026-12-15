@@ -80,6 +80,92 @@ causal_graphs:
         PLFA biomarkers. No exact amount, significance contrast, causal fungal transport, leaching
         mechanism or exclusive biocrust origin is assigned; the caption comparison labels are
         inconsistent with the plotted treatment groups.
+- graph_id: moab_natural_crust_subsoil_nutrients_and_respiration
+  title: Nutrients and respiration of mineral soil beneath Moab biocrusts
+  description: Young and colleagues compared natural patches at one semidesert site in Utah. They
+    measured nutrients beneath field crusts in 2017 and tested respiration in a separate collection
+    in 2019.
+  nodes:
+  - node_id: studied_soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.10fdf7ff5a
+    label: sub-biocrust soil
+  - node_id: moss_vs_dark
+    node_type: ENVIRONMENTAL_FACTOR
+    label: Mineral soil beneath moss versus dark cyanobacterial crust
+  - node_id: ammonium
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Extractable ammonium in 2–10 cm mineral soil
+  - node_id: phosphate
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Olsen-extractable phosphate in 2–10 cm mineral soil
+  - node_id: leachate_source
+    node_type: EXPERIMENTAL_FACTOR
+    label: Source of leachate applied to collected 2–5 cm soil
+  - node_id: incubated_respiration
+    node_type: BIOLOGICAL_PROCESS
+    label: Soil respiration in a 24-hour dark incubation
+  edges:
+  - edge_id: moab_subsoil_sampling
+    subject: studied_soil
+    predicate: was_studied_under
+    object: moss_vs_dark
+    evidence:
+    - reference: DOI:10.1016/j.geoderma.2021.115495
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Three cores from 2–10 cm below the crust surface formed each mineral-soil composite.
+        The field survey included ten composites for each crust type.
+  - edge_id: moab_moss_dark_ammonium
+    subject: moss_vs_dark
+    predicate: was_associated_with_higher
+    object: ammonium
+    evidence:
+    - reference: DOI:10.1016/j.geoderma.2021.115495
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: For mineral soil beneath moss compared with dark cyanobacterial crust, the mean ammonium
+        ratio was 2.2 (95% CI 1.56–3.04), Figure 3C.
+  - edge_id: moab_moss_dark_phosphate
+    subject: moss_vs_dark
+    predicate: was_associated_with_higher
+    object: phosphate
+    evidence:
+    - reference: DOI:10.1016/j.geoderma.2021.115495
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The mean phosphate ratio for soil beneath moss versus dark cyanobacterial crust was
+        1.62 (95% CI 1.29–2.03), Figure 3F.
+  - edge_id: moab_leachate_treatment
+    subject: studied_soil
+    predicate: was_studied_under
+    object: leachate_source
+    evidence:
+    - reference: DOI:10.1016/j.geoderma.2021.115495
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The 2019 experiment crossed mineral soil collected beneath different crusts with leachate
+        from different sources, then measured respiration.
+  - edge_id: moab_leachate_respiration
+    subject: leachate_source
+    predicate: showed_no_detectable_difference_in
+    object: incubated_respiration
+    evidence:
+    - reference: DOI:10.1016/j.geoderma.2021.115495
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The test of leachate source gave F = 0.89 and p = 0.452. The endpoint was short-term
+        respiration in collected soil.
+  - edge_id: moab_soil_origin_respiration
+    subject: moss_vs_dark
+    predicate: was_associated_with_higher
+    object: incubated_respiration
+    evidence:
+    - reference: DOI:10.1016/j.geoderma.2021.115495
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Across leachate treatments, 2–5 cm soil collected beneath moss had 1.74 times the respiration
+        of soil collected beneath dark cyanobacterial crust (95% CI 1.56–1.95), Figure 6.
 curation_history:
 - timestamp: '2026-12-10T23:09:45Z'
   curator: codex-gpt-6
@@ -88,3 +174,9 @@ curation_history:
   changes: Add four scoped edges for underlying-soil bulk carbon and 13C-PLFA assays. Preserve
     the light/shading contrast, reported replication discrepancy and unresolved transfer mechanism;
     do not infer chamber-replicated warming or fungal causation.
+- timestamp: '2026-12-15T21:54:49Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the field nutrient contrasts and the separate leachate-incubation results for collected
+    mineral soil. Scientific review 20261215T215356Z-moab-sub-biocrust-soil.
+  llm_assisted: true
