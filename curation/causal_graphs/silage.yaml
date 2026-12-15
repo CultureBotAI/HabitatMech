@@ -1,0 +1,64 @@
+identifier: ENVO:00003030
+causal_graphs:
+- graph_id: frankenforst_maize_silage_aerobic_temperature_response
+  title: Heating and residual lactic acid in air-exposed maize silage
+  description: Shan and colleagues sampled untreated whole-crop maize silage from three bunker silos
+    at Frankenforst Research Farm in Germany. They exposed silage from each silo to air in jars at
+    two temperatures and followed it for seven days.
+  nodes:
+  - node_id: frankenforst_maize_silage
+    node_type: HABITAT
+    grounding: ENVO:00003030
+    label: silage
+    description: Fermented maize forage sampled from the three control silos.
+  - node_id: frankenforst_warmer_air_exposure
+    node_type: EXPERIMENTAL_FACTOR
+    label: Incubation of air-exposed silage at 33 °C compared with 23 °C
+  - node_id: frankenforst_heating_threshold
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Time for silage to warm to 2 °C above chamber temperature
+    description: The threshold was reached after 30 hours at 33 °C and 54 hours at 23 °C in the mean
+      time series.
+  - node_id: frankenforst_final_lactic_acid
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Residual lactic acid after 168 hours
+    description: At day seven the silage contained 4.13 g lactic acid/kg dry matter at 33 °C and
+      6.21 g/kg at 23 °C.
+  edges:
+  - edge_id: frankenforst_silage_exposure
+    subject: frankenforst_maize_silage
+    predicate: has_studied_condition
+    object: frankenforst_warmer_air_exposure
+    evidence:
+    - reference: PMID:33888808
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The control material came from one farm. The authors incubated replicate samples from
+        each of its three silos at both temperatures.
+  - edge_id: frankenforst_earlier_heating
+    subject: frankenforst_warmer_air_exposure
+    predicate: shortened
+    object: frankenforst_heating_threshold
+    evidence:
+    - reference: PMID:33888808
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The Figure 1 time courses average three replicates. The authors specify a two-degree
+        rise above each chamber temperature and give the two crossing times in Results.
+  - edge_id: frankenforst_lower_residual_acid
+    subject: frankenforst_warmer_air_exposure
+    predicate: decreased
+    object: frankenforst_final_lactic_acid
+    evidence:
+    - reference: PMID:33888808
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The untreated columns of Table 2 report residual lactic acid on a dry-matter basis after
+        168 hours of exposure to air. This comparison is within the Frankenforst samples.
+curation_history:
+- timestamp: '2026-12-15T20:19:33Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the two-temperature comparison for heating time and residual lactic acid in the untreated
+    Frankenforst maize silage. Scientific review 20261215T201855Z-maize-silage-air-exposure.
+  llm_assisted: true
