@@ -16,6 +16,89 @@ source_attestations:
     lake > Sediment–water interface
   assertion_count: 1
   assertion_unit: ORGANISM
+causal_graphs:
+- graph_id: salton_sea_benthic_nutrient_gradients
+  title: Ammonium and phosphorus gradients across the Salton Sea lakebed
+  description: In April 1999, Schroeder, Orem and Kharaka compared overlying lake
+    water with water extracted from sediment cores at two northern sites in California's
+    Salton Sea. They used the measured profiles to estimate the diffusive component
+    of nutrient transport toward the lake water.
+  nodes:
+  - node_id: interface
+    label: hypersaline lake sediment-water interface
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.1218ad430c
+    description: The sampled boundary at sites 9 and 10 in the Salton Sea, a terminal
+      lake with about 44 g/L dissolved solids.
+  - node_id: ammonium_gradient
+    label: Ammonium concentration gradient
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Ammonium concentrations in the sediment porewater relative to those
+      in the overlying lake water.
+  - node_id: phosphorus_gradient
+    label: Dissolved reactive phosphorus concentration gradient
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Concentrations of dissolved reactive phosphorus in the sediment porewater
+      relative to those in the overlying lake water.
+  - node_id: ammonium_diffusion
+    label: Estimated outward diffusive flux of ammonium
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Ammonium transport from the sediment porewater toward the overlying
+      water, calculated separately for each site.
+  - node_id: phosphorus_diffusion
+    label: Estimated outward diffusive flux of dissolved reactive phosphorus
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Dissolved reactive phosphorus transport from the sediment porewater
+      toward the overlying water, calculated separately for each site.
+  edges:
+  - edge_id: interface_ammonium_profile
+    subject: interface
+    predicate: exhibited
+    object: ammonium_gradient
+    evidence:
+    - reference: DOI:10.1023/A:1016557012305
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Figure 10 and the nutrient fluxes section show higher ammonium concentrations
+        in sediment porewater than in the overlying water at both sites. At site 9
+        the deepest water sample (about 15 m) contained approximately 0.45 mg N/L,
+        compared with about 2.6 mg N/L in the shallowest porewater sample (about 1
+        cm into the bed). These values are read from separate axes in Figure 10.
+  - edge_id: interface_phosphorus_profile
+    subject: interface
+    predicate: exhibited
+    object: phosphorus_gradient
+    evidence:
+    - reference: DOI:10.1023/A:1016557012305
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Figure 10 compares dissolved reactive phosphorus in water samples and
+        in porewater from the April cores. At site 9 the deepest water sample contained
+        less than 0.01 mg P/L and the shallowest porewater sample about 0.3 mg P/L.
+        The porewater increase with depth was steeper at site 9 for both nutrients.
+  - edge_id: ammonium_diffusion_estimate
+    subject: ammonium_gradient
+    predicate: provided_input_for
+    object: ammonium_diffusion
+    evidence:
+    - reference: DOI:10.1023/A:1016557012305
+      supports: SUPPORT
+      evidence_source: COMPUTATIONAL
+      notes: The Fick-law calculation on p. 37 gave outward ammonium fluxes of 2.5
+        × 10⁻⁶ µg cm⁻² s⁻¹ at site 9 and 1.4 × 10⁻⁶ µg cm⁻² s⁻¹ at site 10. It used
+        the porewater concentration slope, estimated porosity, a literature diffusion
+        coefficient and unit tortuosity.
+  - edge_id: phosphorus_diffusion_estimate
+    subject: phosphorus_gradient
+    predicate: provided_input_for
+    object: phosphorus_diffusion
+    evidence:
+    - reference: DOI:10.1023/A:1016557012305
+      supports: SUPPORT
+      evidence_source: COMPUTATIONAL
+      notes: The same calculation on p. 37 gave outward dissolved reactive phosphorus
+        fluxes of 3.2 × 10⁻⁷ µg cm⁻² s⁻¹ at site 9 and 1.2 × 10⁻⁷ µg cm⁻² s⁻¹ at site
+        10. These profile-based estimates cover diffusive transport at the two sites.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -52,3 +135,9 @@ curation_history:
     ambiguous, or names a host/disease/process rather than the defined habitat 'hypersaline
     lake sediment-water interface'; suppress automatic exact-synonym retention while
     preserving verbatim source provenance.
+- timestamp: '2026-12-15T19:40:07Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured Salton Sea porewater and overlying-water nutrient gradients
+    and their site-specific calculated diffusive fluxes. Scientific review 20261215T193938Z-salton-benthic-nutrient-gradients.
+  llm_assisted: true
