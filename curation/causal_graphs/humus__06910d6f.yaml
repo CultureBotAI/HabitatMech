@@ -50,6 +50,64 @@ causal_graphs:
         and substrate controls. The diacetyl-chitobiose peak increases qualitatively. No effect
         size, statistical significance or cellulose activity is asserted; Methods and caption
         disagree on incubation duration.
+- graph_id: monteverde_forest_floor_humus_seasonal_water_and_temperature
+  title: Wet- and dry-season moisture and temperature of forest-floor humus at Monteverde
+  description: Bohlman and colleagues repeatedly sampled the surface organic horizon of a tropical
+    lower montane forest in the Monteverde Cloud Forest Reserve, Costa Rica.
+  nodes:
+  - node_id: monteverde_humus
+    label: tropical forest humus
+    grounding: habitatmech:GOLD.e2eda4df10
+    node_type: HABITAT
+    description: The terrestrial 0–10 cm forest-floor horizon is called FF-O in the Methods and Table
+      1 and FF-H in the figure captions.
+  - node_id: monteverde_dry_wet_seasons
+    label: Dry season compared with wet season at Monteverde
+    node_type: ENVIRONMENTAL_FACTOR
+    description: February–April and May–October sampling dates, respectively, in the same four-hectare
+      forest plot.
+  - node_id: monteverde_humus_water
+    label: Forest-floor humus water mass fraction
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Water mass divided by fresh sample mass, determined from fresh and oven-dried weights.
+  - node_id: monteverde_humus_temperature
+    label: Forest-floor humus temperature
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Temperature measured with a probe about 5 cm below the forest-floor surface.
+  edges:
+  - edge_id: monteverde_humus_site
+    subject: monteverde_humus
+    predicate: was_monitored_across
+    object: monteverde_dry_wet_seasons
+    evidence:
+    - reference: DOI:10.2307/2388898
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Study site and Methods (pp. 14–15), and Figure 5. The investigators sampled the surface
+        organic horizon at nine randomly selected forest-floor locations per sampling day. The study
+        separately sampled canopy material and the deeper 10–20 cm A horizon.
+  - edge_id: monteverde_dry_humus_moisture
+    subject: monteverde_dry_wet_seasons
+    predicate: was_associated_with_lower_mean
+    object: monteverde_humus_water
+    evidence:
+    - reference: DOI:10.2307/2388898
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 1 (p. 16), FF-O soil moisture row. The dry-season mean was 0.62 ± 0.03 versus
+        0.67 ± 0.05 in the wet season (mass fractions, mean ± SD). The table lists 21 dry and 40
+        wet sampling occasions.
+  - edge_id: monteverde_dry_humus_temperature
+    subject: monteverde_dry_wet_seasons
+    predicate: was_associated_with_lower_mean
+    object: monteverde_humus_temperature
+    evidence:
+    - reference: DOI:10.2307/2388898
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 1 (p. 16), FF-O temperature row. The dry-season mean was 15.5 ± 1.3 °C versus
+        17.0 ± 0.8 °C in the wet season (mean ± SD). This is a seasonal comparison of daytime field
+        readings.
 curation_history:
 - timestamp: '2026-12-11T23:53:41Z'
   curator: codex-gpt-6
@@ -59,4 +117,10 @@ curation_history:
     establish native protein expression, fungal antagonism or chitin turnover in forest humus.
     Preserve the cited intervention, measured endpoint and inference limits; this example does
     not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-15T21:32:16Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Monteverde seasonal moisture and temperature observations in the terrestrial humus
+    horizon while preserving the prior recombinant-protein graph. Scientific review 20261215T213151Z-monteverde-forest-floor-humus.
   llm_assisted: true
