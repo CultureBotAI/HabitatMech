@@ -450,6 +450,57 @@ causal_graphs:
         growth response or a particular taxon''s uptake. Absolute tracer values are
         not compared to the separate recovery cohort, which received a shorter 30-minute
         labeling pulse.'
+- graph_id: hengill_grassland_soil_warming_and_topsoil_organic_carbon
+  title: Grassland topsoil carbon stocks along two geothermal warming gradients in
+    Iceland
+  description: At the ForHot site in the Hengill geothermal area, researchers sampled
+    unmanaged subarctic grassland soils in 2013 and 2018. They compared soil carbon
+    stocks across natural differences in soil temperature and corrected stocks to
+    an equivalent mass of soil.
+  nodes:
+  - node_id: hengill_grassland_soil
+    label: grassland soil
+    node_type: HABITAT
+    grounding: ENVO:00005750
+  - node_id: hengill_natural_soil_warming
+    label: geothermal soil warming relative to ambient plots at 10 cm depth
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: hengill_topsoil_organic_carbon
+    label: mass-corrected soil organic carbon stock in the upper 10 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: hengill_grassland_underwent_geothermal_soil_warming
+    subject: hengill_grassland_soil
+    predicate: exhibited
+    object: hengill_natural_soil_warming
+    evidence:
+    - reference: DOI:10.5194/bg-19-3381-2022
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Appendix A describes two unmanaged grasslands with brown Andosols. One
+        area warmed after a 2008 earthquake shifted geothermal activity. The other
+        had been warm for more than 50 years. The analyses used gradients up to 6.4
+        °C above local ambient conditions.
+  - edge_id: hengill_warmer_grassland_soils_had_less_topsoil_carbon
+    subject: hengill_natural_soil_warming
+    predicate: was_associated_with_a_decrease_in
+    object: hengill_topsoil_organic_carbon
+    evidence:
+    - reference: DOI:10.5194/bg-19-3381-2022
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: In Figure 1a, the fitted stock was lower by 3.0 ± 0.4 tonnes of carbon
+        per hectare per degree Celsius of warming (slope magnitude ± SE, P < 0.001).
+        The analysis combined 78 topsoil observations from the two grasslands. For
+        the 10–30 cm layer sampled in the long-term warmed grassland, the authors
+        detected no significant relationship.
+    - reference: DOI:10.5281/zenodo.4745479
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: The archived stocks_data.csv provides the corrected carbon stock, warming,
+        plot, year and depth. The usable observations within the study range include
+        78 topsoil records and 40 subsoil records. The subsoil observations are all
+        from the long-term warmed grassland.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -542,3 +593,10 @@ curation_history:
     not claim their mycorrhizal or vegetation-context statements are false. The mixed
     enzyme node is retired with the out-of-compartment assay, not because absence
     of protein coverage was established. See issue #2381.'
+- timestamp: '2026-12-15T15:22:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the depth-specific field association between geothermal warming and
+    mass-corrected topsoil carbon at the ForHot grasslands in Iceland. DOI:10.5194/bg-19-3381-2022.
+    Scientific review 20261215T152117Z-hengill-grassland-soil-carbon-stocks.
+  llm_assisted: true
