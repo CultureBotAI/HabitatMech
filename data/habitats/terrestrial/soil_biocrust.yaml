@@ -224,6 +224,72 @@ causal_graphs:
         differ together, so this edge represents the joint comparison. The paper explicitly
         calls for direct enzyme characterization; the RNA result does not prove high-affinity
         uc/ah catalysis or urea transfer between partners.'
+- graph_id: colorado_plateau_biocrust_annual_trampling
+  title: Long-term trampling reduced moss and lichen cover and chlorophyll in Utah
+    soil biocrusts
+  description: Arches National Park and two Island in the Sky sites (ISKY-1 and ISKY-2)
+    in Canyonlands National Park, Utah. The blackbrush shrubland plots had biological
+    soil crust. At each site, a randomized complete-block trial compared five annually
+    trampled plots with five undisturbed plots, each about 10 m². Trampling began
+    in 1995. The April 2004 pigment samples followed the 2003 disturbance by approximately
+    11 months.
+  nodes:
+  - node_id: colorado_biocrust
+    label: soil biocrust
+    node_type: HABITAT
+    description: Biological soil crust at three Utah shrubland sites.
+    grounding: ENVO:01000910
+  - node_id: colorado_annual_trampling
+    label: Annual trampling compared with undisturbed plots
+    node_type: EXPERIMENTAL_FACTOR
+    description: Assigned field treatment within blocks at each of the three sites.
+  - node_id: colorado_moss_lichen_cover
+    label: Combined moss and lichen cover
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Percentage of the plot surface covered by mosses and lichens, assessed
+      together.
+  - node_id: colorado_crust_chlorophyll
+    label: Surface-soil chlorophyll a
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Extracted chlorophyll a per square centimetre of soil surface.
+  edges:
+  - edge_id: colorado_crust_field_trial
+    subject: colorado_biocrust
+    predicate: was_studied_under
+    object: colorado_annual_trampling
+    evidence:
+    - reference: DOI:10.1038/ismej.2011.153
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Table 1 and Methods, pp. 887–888. At each site, a randomized complete-block
+        trial compared five annually trampled plots with five undisturbed plots, each
+        about 10 m². Trampling began in 1995. The April 2004 pigment samples followed
+        the 2003 disturbance by approximately 11 months.
+  - edge_id: colorado_trampling_cover
+    subject: colorado_annual_trampling
+    predicate: reduced
+    object: colorado_moss_lichen_cover
+    evidence:
+    - reference: DOI:10.1038/ismej.2011.153
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Results, p. 891. At Arches, ISKY-1 and ISKY-2, respectively, combined
+        moss and lichen cover was 17%, 4% and 7% on undisturbed plots and 0%, 0% and
+        0.1% on trampled plots. Each within-site comparison had P < 0.05. Investigators
+        scored cover visually in ten frames per plot.
+  - edge_id: colorado_trampling_chlorophyll
+    subject: colorado_annual_trampling
+    predicate: reduced_mean
+    object: colorado_crust_chlorophyll
+    evidence:
+    - reference: DOI:10.1038/ismej.2011.153
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Pigment methods, p. 888, Figure 1b and Results, p. 891. Chlorophyll a
+        per unit soil surface was 52% lower at ISKY-1 and 42% lower at ISKY-2 on trampled
+        plots (each P < 0.05). At Arches the mean was 20% lower (one-tailed P < 0.10).
+        Figure 1b reports µg/cm² and one standard error. Ten random surface scoops
+        from the upper 0–0.5 cm were combined for each plot.
 curation_history:
 - timestamp: '2026-08-16T00:00:00Z'
   curator: claude-opus-5
@@ -273,3 +339,9 @@ curation_history:
     Biological identifies the soil biocrust only within Soil > Soil crust > Biological.
     Preserve the source label and full attestation path without asserting the standalone
     adjective as an exact synonym.'
+- timestamp: '2026-12-15T22:47:48Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the three-site field comparison of combined moss and lichen cover and
+    surface-soil chlorophyll a after annual plot trampling. Scientific review 20261215T224705Z-colorado-soil-biocrust-trampling.
+  llm_assisted: true
