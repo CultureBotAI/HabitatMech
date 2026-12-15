@@ -266,6 +266,76 @@ causal_graphs:
         during incubation with wheat.
       notes: Root-endosphere Pseudomonas sp. LTGT-11-2Z directly promotes host plant
         drought resistance (PMID:32220847).
+- graph_id: sorghum_field_root_endosphere_drought_and_rewatering
+  title: Drought and rewatering of the field-grown sorghum root endosphere
+  description: A field irrigation experiment at Parlier, California followed bacterial
+    community diversity and composition in the root endosphere of two sorghum cultivars.
+    Normally irrigated plots supplied the comparison.
+  nodes:
+  - node_id: sorghum_field_root_endosphere
+    label: root endosphere
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.af0c4ac629
+    description: The sampled root interior of field-grown sorghum, analyzed separately
+      from rhizosphere and bulk soil.
+  - node_id: sorghum_field_withheld_irrigation
+    label: preflowering or postflowering drought treatment
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: sorghum_root_shannon_diversity
+    label: root bacterial community with lower Shannon diversity
+    node_type: COMMUNITY
+  - node_id: sorghum_preflowering_rewatering
+    label: rewatering after preflowering drought
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: sorghum_root_community_progression
+    label: root bacterial community resembling that of younger irrigated roots
+    node_type: COMMUNITY
+  edges:
+  - edge_id: sorghum_root_field_drought_treatments
+    subject: sorghum_field_root_endosphere
+    predicate: was_sampled_under
+    object: sorghum_field_withheld_irrigation
+    evidence:
+    - reference: PMID:29666229
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The field experiment compared the root endosphere of two sorghum cultivars
+        under preflowering drought, postflowering drought and normal irrigation. Figure
+        1C reports root measurements.
+  - edge_id: sorghum_drought_reduced_root_shannon_diversity
+    subject: sorghum_field_withheld_irrigation
+    predicate: yielded
+    object: sorghum_root_shannon_diversity
+    evidence:
+    - reference: PMID:29666229
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The Results accompanying Figure 1C summarize the decrease in root bacterial
+        Shannon diversity under the drought treatments as approximately 20% relative
+        to the irrigated control.
+  - edge_id: sorghum_root_sampling_after_rewatering
+    subject: sorghum_field_root_endosphere
+    predicate: was_sampled_after
+    object: sorghum_preflowering_rewatering
+    evidence:
+    - reference: PMID:29666229
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The preflowering drought ended after time point 8. Sampling continued
+        in the same irrigation treatment plots, with time point 9 representing the
+        first week following rewatering.
+  - edge_id: sorghum_rewatering_shifted_root_community
+    subject: sorghum_preflowering_rewatering
+    predicate: was_followed_by
+    object: sorghum_root_community_progression
+    evidence:
+    - reference: PMID:29666229
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Within one week of rewatering, the root community shifted toward the
+        compositional progression observed earlier in normally irrigated roots. Figures
+        1E and 1G and the root profiles in Figure 2E and 2F support the comparison
+        with younger controls.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -312,4 +382,11 @@ curation_history:
   changes: Added 4 verified UniProtKB protein_examples (UniProtKB:Q51813, UniProtKB:B2TBV3,
     UniProtKB:P06117, UniProtKB:O51917) to GENE_OR_PROTEIN node endosphere_acds_acc_deaminase_nifh_superoxide_dismutase_siderophore_and_t6ss_system
     backed by PMID:32220847, PMID:35250913, PMID:36416970, PMID:36977576.
+  llm_assisted: true
+- timestamp: '2026-12-15T16:21:39Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the field comparison of root endosphere bacterial community diversity
+    and composition under drought and after rewatering in sorghum. Xu et al. (2018),
+    PMID:29666229, Figures 1 and 2. Scientific review reviews/structured/20261215T162041Z-sorghum-root-endosphere-field-drought/review.yaml.
   llm_assisted: true
