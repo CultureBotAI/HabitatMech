@@ -128,6 +128,70 @@ causal_graphs:
         the recalcitrant organic-N model pool. Table 2 provides the positive fitted
         rate for sample 12. Neither the chemical identity or persistence of this conceptual
         pool nor a uniquely microbial assimilation pathway is established.
+- graph_id: subtropical_a_zhou2019_high_n_total_plfa
+  title: High nitrogen addition lowered total phospholipid fatty acid concentration
+    in a subtropical forest A horizon
+  description: Zhou et al. compared nitrogen additions in a natural mixed forest in
+    Fujian, China. This graph describes the high-nitrogen treatment and the measured
+    soil lipid response at the end of the field experiment.
+  nodes:
+  - node_id: subtropical_a_zhou2019_horizon
+    label: subtropical forest soil A horizon
+    node_type: HABITAT
+    description: Mineral A horizon beneath subtropical forest.
+    grounding: habitatmech:GOLD.224d905e99
+  - node_id: subtropical_a_zhou2019_site
+    label: Mineral A horizon of the Fujian mixed-forest plots
+    node_type: HABITAT
+    description: The study sampled the upper 10 cm beneath surface litter in a stand
+      dominated by Castanopsis carlesii and Schima superba in the Castanopsis kawakamii
+      Nature Reserve.
+  - node_id: subtropical_a_zhou2019_treatment
+    label: Monthly high ammonium nitrate addition versus water control
+    node_type: EXPERIMENTAL_FACTOR
+    description: The high-nitrogen plots received ammonium nitrate below the canopy.
+      Control plots received the same volume of deionized water. Both remained exposed
+      to atmospheric deposition.
+  - node_id: subtropical_a_zhou2019_plfa
+    label: Total concentration of the selected soil phospholipid fatty acids
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Sum of the 23 consistently detected phospholipid fatty acid biomarkers
+      in the soil extract, measured by gas chromatography and reported in nmol per
+      gram of soil.
+  edges:
+  - edge_id: subtropical_a_zhou2019_habitat_example
+    subject: subtropical_a_zhou2019_horizon
+    predicate: has_studied_habitat_example
+    object: subtropical_a_zhou2019_site
+    evidence:
+    - reference: DOI:10.3390/f10050435
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Sections 2.1 and 2.3. In January 2016 the authors removed the litter
+        and sampled the 0–10 cm A horizon. They took five cores per subplot.
+  - edge_id: subtropical_a_zhou2019_field_comparison
+    subject: subtropical_a_zhou2019_site
+    predicate: is_site_of_experimental_comparison
+    object: subtropical_a_zhou2019_treatment
+    evidence:
+    - reference: DOI:10.3390/f10050435
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Section 2.2. Twelve 20 × 20 m plots received randomly assigned control,
+        low-nitrogen or high-nitrogen treatments, four plots per treatment. Monthly
+        applications began in November 2012.
+  - edge_id: subtropical_a_zhou2019_high_n_decreases_total_plfa
+    subject: subtropical_a_zhou2019_treatment
+    predicate: decreases
+    object: subtropical_a_zhou2019_plfa
+    evidence:
+    - reference: DOI:10.3390/f10050435
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Sections 2.5, 2.8 and 3.3, Figure 3 and supplemental Table S3. Total
+        PLFA averaged 32.01 ± 2.33 nmol/g soil in the high-nitrogen arm and 48.37
+        ± 4.09 nmol/g soil in the water controls (mean ± SD, four plots per arm).
+        The groups differed at p < 0.05 by one-way ANOVA with Tukey’s HSD.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -190,4 +254,11 @@ curation_history:
     among independently sampled forests. Preserve the cited intervention, measured
     endpoint and inference limits; this example does not establish comprehensive mechanism
     coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-15T10:16:28Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the randomized Fujian high-nitrogen versus water-control comparison
+    for total soil phospholipid fatty acid concentration in the mineral A horizon.
+    Scientific review reviews/structured/20261215T101513Z-subtropical-forest-a-horizon-total-plfa-proposal/review.yaml.
   llm_assisted: true
