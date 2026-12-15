@@ -12,8 +12,75 @@ source_attestations:
   source_label: Sediment
   source_path: Environmental > Aquatic > Freshwater > Floodplain > Sediment
   mapping_predicate: skos:narrowMatch
+causal_graphs:
+- graph_id: berger_bottoms_flood_sediment
+  title: Thickness and grain size of flood sediment at Berger Bottoms
+  description: Field investigators surveyed newly deposited sediment on the Missouri
+    River floodplain at Berger, Missouri, after the July 1993 levee breach and subsequent
+    floods.
+  nodes:
+  - node_id: berger_bottoms_floodplain_sediment
+    label: Sediment
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.85affaecba
+    description: The survey distinguished flood deposits from the underlying floodplain
+      soil at site 1, 5.5 river miles downstream of Hermann.
+  - node_id: berger_bottoms_flooding
+    label: flooding at the Berger Bottoms levee breach
+    node_type: ENVIRONMENTAL_FACTOR
+    description: The levee breached on July 8, 1993. The survey followed smaller floods
+      in September 1993 and April 1994 and records their cumulative effects.
+  - node_id: berger_bottoms_deposit_thickness
+    label: thickness of the flood deposit
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Thickness was measured at field observation points across the deposit.
+  - node_id: berger_bottoms_sample_grain_size
+    label: median particle diameter of the flood deposit
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The investigators determined a median grain diameter for each of
+      28 flood-sediment samples across the site.
+  edges:
+  - edge_id: berger_floodplain_deposit_followed_flooding
+    subject: berger_bottoms_floodplain_sediment
+    predicate: accumulated_during
+    object: berger_bottoms_flooding
+    evidence:
+    - reference: DOI:10.3133/wri974110
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Schalk and Jacobson (1997), Methods and Site 1, distinguished new deposits
+        from pre-flood soil. Site 1 was surveyed after the April 1994 flood, so the
+        observations integrate the intervening events.
+  - edge_id: berger_flooding_left_measured_deposit
+    subject: berger_bottoms_flooding
+    predicate: was_followed_by_a_measured
+    object: berger_bottoms_deposit_thickness
+    evidence:
+    - reference: DOI:10.3133/wri974110
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The largest measured thickness at site 1 was 7.7 ft. The authors report
+        approximately 0.1 ft vertical measurement accuracy (Methods and Table 4).
+  - edge_id: berger_deposit_varied_in_median_size
+    subject: berger_bottoms_floodplain_sediment
+    predicate: varied_spatially_in
+    object: berger_bottoms_sample_grain_size
+    evidence:
+    - reference: DOI:10.3133/wri974110
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Of 28 samples at site 1, sample 3 near the scour had the largest median
+        diameter, 0.593 mm. Sample 27, farthest downvalley, had the smallest, 0.011
+        mm (Site 1 and Figure 5).
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: NARROW.'
+- timestamp: '2026-12-15T20:23:27Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the maximum measured flood-deposit thickness and sample grain-size
+    contrast at Berger Bottoms, documented by Schalk and Jacobson (1997), Table 4
+    and Figure 5. Scientific review reviews/structured/20261215T202257Z-berger-bottoms-floodplain-deposit/review.yaml.
+  llm_assisted: true
