@@ -91,6 +91,51 @@ causal_graphs:
         replication or uncertainty for this endpoint. No iron-replete comparison establishes
         induction by iron limitation; recovery does not demonstrate cellular iron uptake, mineral
         weathering or a field production rate.
+- graph_id: pumpanen_boreal_e_horizon_surface_efflux
+  title: Soil CO₂ efflux at exposed E and C horizons after clear-cutting in southern Finland
+  description: Pumpanen and colleagues monitored soil CO₂ efflux at differently prepared surfaces
+    in a boreal conifer forest clear-cut on a haplic podzol.
+  nodes:
+  - node_id: finland_boreal_e_soil
+    label: boreal forest soil E horizon
+    grounding: habitatmech:GOLD.7bbfe1f8d2
+    node_type: HABITAT
+    description: Eluvial mineral soil in a Scots pine–Norway spruce stand in southern Finland (61°48′N,
+      24°19′E) that was clear-cut in February 1998.
+  - node_id: finland_boreal_e_c_preparations
+    label: Site preparation exposing the E horizon versus the C horizon
+    node_type: EXPERIMENTAL_FACTOR
+    description: The surface organic layer was removed to expose the E horizon. Deeper excavation
+      exposed the C horizon in a pit beside the mound.
+  - node_id: finland_boreal_surface_efflux
+    label: Soil CO₂ efflux at the exposed mineral surface
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Surface flux calculated from the increase in CO₂ concentration inside a closed chamber.
+      CO₂ reaching the chamber could originate below the exposed surface.
+  edges:
+  - edge_id: finland_e_preparation_context
+    subject: finland_boreal_e_soil
+    predicate: was_studied_in
+    object: finland_boreal_e_c_preparations
+    evidence:
+    - reference: DOI:10.60910/arqp-rv4t
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Methods (pp. 200–202) and Figures 1–2. Eight clear-cut blocks each contained four preparations,
+        with one permanent collar per preparation. Both the exposed E and exposed C surfaces were
+        sampled within each block.
+  - edge_id: finland_e_c_surface_co2_contrast
+    subject: finland_boreal_e_c_preparations
+    predicate: yielded_higher_mean
+    object: finland_boreal_surface_efflux
+    evidence:
+    - reference: DOI:10.60910/arqp-rv4t
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 4 (p. 206) reports 0.19 ± 0.02 at the exposed E surface versus 0.13 ± 0.02 g CO₂
+        m⁻² h⁻¹ at the exposed C surface (mean ± SE) across all-block measurements in 1998–2000.
+        These surface measurements integrate the underlying soil profile. Table 3 tests each treatment
+        against the uncut forest and gives no E-versus-C test.
 curation_history:
 - timestamp: '2026-12-11T02:53:58Z'
   curator: codex-gpt-6
@@ -100,4 +145,10 @@ curation_history:
     accession, seven-day iron-limited broth and processed-filtrate scope. No iron-limitation
     treatment effect, cellular iron uptake, field weathering or quantitative graph value is
     inferred.
+  llm_assisted: true
+- timestamp: '2026-12-15T21:40:14Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Finnish exposed E- and C-surface CO₂ efflux comparison while preserving the existing
+    E-horizon isolate assays. Scientific review 20261215T213935Z-hyytiala-boreal-e-horizon-efflux.
   llm_assisted: true
