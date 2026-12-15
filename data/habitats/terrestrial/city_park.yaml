@@ -122,6 +122,80 @@ causal_graphs:
         is the complete PbCl2 amendment under equal urea and moisture conditions.
         Gene abundances, pH correlations and proposed reductase responses do not identify
         an experimentally established mediator.
+- graph_id: city_park_olson2013_compost_tillage_conductivity
+  title: Field treatment and saturated hydraulic conductivity of Maple Lakes Park
+    soil
+  description: Olson and colleagues compared an untreated turf plot with two managed
+    plots at Maple Lakes Park in the Minneapolis metropolitan area. Infiltrometer
+    measurements from the treated plots gave higher geometric mean saturated hydraulic
+    conductivities than the concurrent control in summer 2009 and spring 2010.
+  nodes:
+  - node_id: olson_maple_lakes_soil
+    label: city park soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.046cccd783
+    description: The managed turf soil at Maple Lakes Park was in an open area near
+      a playground and ponds in a residential development.
+  - node_id: olson_maple_tillage
+    label: deep tillage, spading and grass reestablishment
+    node_type: EXPERIMENTAL_FACTOR
+    description: The comparison plot received no remediation.
+  - node_id: olson_maple_compost_tillage
+    label: deep tillage, compost incorporation and grass reestablishment
+    node_type: EXPERIMENTAL_FACTOR
+    description: The combined treatment plot was compared with the same untreated
+      plot.
+  - node_id: olson_maple_ksat
+    label: geometric mean field estimate of saturated hydraulic conductivity
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The researchers estimated conductivity from modified Philip-Dunne
+      infiltrometer measurements.
+  edges:
+  - edge_id: olson_maple_tillage_context
+    subject: olson_maple_lakes_soil
+    predicate: was_studied_under
+    object: olson_maple_tillage
+    evidence:
+    - reference: DOI:10.1016/j.jenvman.2012.10.057
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Sections 2.1.3 and 2.2 identify the park turf and the tilled and untreated
+        comparison plots.
+  - edge_id: olson_maple_compost_context
+    subject: olson_maple_lakes_soil
+    predicate: was_studied_under
+    object: olson_maple_compost_tillage
+    evidence:
+    - reference: DOI:10.1016/j.jenvman.2012.10.057
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Section 2.2 describes the separate plot in which the team incorporated
+        compost during tillage.
+  - edge_id: olson_maple_tillage_response
+    subject: olson_maple_tillage
+    predicate: yielded_higher_field_estimates_of
+    object: olson_maple_ksat
+    evidence:
+    - reference: DOI:10.1016/j.jenvman.2012.10.057
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 5 compares geometric means within each sampling period. At Maple
+        Lakes Park the tilled plot had 2.3 times the control value in summer 2009
+        and 2.1 times the control value in spring 2010. Spatial measurements were
+        taken within a single plot per treatment at this park.
+  - edge_id: olson_maple_compost_response
+    subject: olson_maple_compost_tillage
+    predicate: yielded_higher_field_estimates_of
+    object: olson_maple_ksat
+    evidence:
+    - reference: DOI:10.1016/j.jenvman.2012.10.057
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 5 compares the tilled compost plot with its concurrent untreated
+        plot at Maple Lakes Park. Their geometric mean conductivity ratio was 5.7
+        in summer 2009 and 5.5 in spring 2010. The comparison describes the whole
+        management treatment. Storm runoff and pore connectivity were not measured
+        endpoints of this comparison.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -165,4 +239,10 @@ curation_history:
     activity, microbial taxon or gene-mediated pathway is established. Preserve the
     cited intervention, measured endpoint and inference limits; this example does
     not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-15T13:25:19Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Maple Lakes Park turf plot comparison in Olson et al. (2013), Table
+    5. Scientific review 20261215T132425Z-city-park-turf-hydraulic-conductivity.
   llm_assisted: true
