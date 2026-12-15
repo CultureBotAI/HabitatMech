@@ -49,6 +49,81 @@ causal_graphs:
         13C at site A, including incubations with added clay minerals. The isotope
         identifies the carbon source; it does not resolve a particular transporter,
         enzyme or strain.
+- graph_id: austre_broggerbreen_chamber_soil_temperature_water_nitrogen
+  title: Temperature, moisture and topsoil nitrogen in open-top chamber plots at Austre Brøggerbreen
+  description: Hayashi et al. monitored repacked local soil at two Svalbard sites. Each site had
+    one open-top chamber and one uncovered plot. Temperature and water content were recorded in the
+    cores, and separate cores were sampled for total nitrogen.
+  nodes:
+  - node_id: austre_deglaciated_soil
+    label: deglaciated soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.8fb6349ffa
+    description: Bare early-successional ground exposed by retreat of Austre Brøggerbreen near Ny-Ålesund,
+      Svalbard.
+  - node_id: austre_field_chamber
+    label: Open-top chamber compared with an uncovered plot
+    node_type: EXPERIMENTAL_FACTOR
+    description: Locally collected soil from approximately 0–20 cm was sieved, mixed and packed into
+      cores in both plots at each site in July 2015. The field experiment ended in July 2019.
+  - node_id: austre_core_temperature
+    label: Mean soil temperature in the monitored cores
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: austre_core_moisture
+    label: Mean volumetric water content in the monitored cores
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: austre_topsoil_total_n
+    label: Total nitrogen concentration in the upper 2 cm of cores at Site 2
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Total nitrogen per gram of dry soil in the recovered surface layer.
+  edges:
+  - edge_id: austre_plot_material
+    subject: austre_deglaciated_soil
+    predicate: supplied_soil_for
+    object: austre_field_chamber
+    evidence:
+    - reference: PMID:41260704
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Research sites, Figure 1 and Supplement §2. Aerial photographs bracket ice retreat at
+        Site 1 between 1969 and 1977 and at Site 2 between 1936 and 1969. The two sites were about
+        350 m apart. Soil came from around each site.
+  - edge_id: austre_higher_temperature
+    subject: austre_field_chamber
+    predicate: had_higher
+    object: austre_core_temperature
+    evidence:
+    - reference: PMID:41260704
+      supports: SUPPORT
+      evidence_source: MESOCOSM
+      notes: Table 1. Means of daily soil temperatures in chamber and uncovered cores were −0.30
+        and −0.69 °C at Site 1, and −1.02 and −1.58 °C at Site 2. Sensors recorded every four hours
+        from 24 July 2015 at Site 1 and 27 July 2015 at Site 2 through 16 July 2019. Daily pairs
+        are repeated observations within each pair of plots.
+  - edge_id: austre_higher_moisture
+    subject: austre_field_chamber
+    predicate: had_higher
+    object: austre_core_moisture
+    evidence:
+    - reference: PMID:41260704
+      supports: SUPPORT
+      evidence_source: MESOCOSM
+      notes: Table 1. Mean volumetric water content in chamber and uncovered cores was 0.102 and
+        0.099 at Site 1, and 0.096 and 0.094 at Site 2. Each contrast compares the means of daily
+        observations from the two plots at that site.
+  - edge_id: austre_lower_topsoil_n_gain
+    subject: austre_field_chamber
+    predicate: showed_a_smaller_increase_in
+    object: austre_topsoil_total_n
+    evidence:
+    - reference: PMID:41260704
+      supports: SUPPORT
+      evidence_source: MESOCOSM
+      notes: At Site 2 the common mixed starting soil averaged 234 ± 9 µg N/g in 2015. In July 2019
+        the upper 2 cm averaged 264 ± 9 µg N/g in the chamber and 297 ± 10 µg N/g in the uncovered
+        plot (Table S1, means ± SD, three sampled cores per plot in 2019). Figure 3 and Results report
+        a greater increase in the uncovered plot. These concentrations describe the repacked surface
+        soil at this site.
 curation_history:
 - timestamp: '2026-12-10T11:13:45Z'
   curator: codex-gpt-6
@@ -58,4 +133,10 @@ curation_history:
     causal-effect assertions because site-A DNA fractionation lacked replication;
     retained the potential-activity and carbon-source scope without claiming transport
     mechanisms.
+  llm_assisted: true
+- timestamp: '2026-12-15T23:51:18Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Austre Brøggerbreen chamber comparisons for soil temperature, water content and
+    Site 2 surface total nitrogen while retaining the earlier tracer graph. Scientific review 20261215T235049Z-austre-broggerbreen-deglaciated-soil.
   llm_assisted: true
