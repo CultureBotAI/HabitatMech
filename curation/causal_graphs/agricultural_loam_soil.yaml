@@ -14,6 +14,12 @@ curation_history:
     cited intervention, measured endpoint and inference limits; this example does not establish
     comprehensive mechanism coverage for the habitat.
   llm_assisted: true
+- timestamp: '2026-12-15T19:06:20Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the replicated field comparison of wheel compaction and steady-state surface infiltration
+    at Zürich-Reckenholz. Scientific review 20261215T190542Z-reckenholz-loam-surface-infiltration.
+  llm_assisted: true
 causal_graphs:
 - graph_id: agricultural_loam_zhang2012_dcd_response
   title: Dicyandiamide responses in an acidic agricultural-loam incubation
@@ -137,3 +143,52 @@ causal_graphs:
         day 30. Triplicate fractionation profiles have standard-error bars. This supports inhibitor-sensitive
         carbon incorporation in the assayed population; it does not identify the molecular binding
         target of DCD.'
+- graph_id: agricultural_loam_reckenholz_compaction_infiltration
+  title: Wheel compaction reduced surface infiltration in agricultural loam at Zürich-Reckenholz
+  description: In a replicated field experiment, researchers compared water entry at the soil surface
+    after three vehicle passes with entry in plots that received no experimental traffic.
+  nodes:
+  - node_id: reckenholz_agricultural_loam
+    label: agricultural loam soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.842c30e44d
+    description: Previously ploughed arable soil at the Swiss Soil Structure Observatory, sown to
+      a grass–legume ley before the experiment. Agroscope describes the site texture as loam. Texture
+      varies among the experimental blocks.
+  - node_id: reckenholz_full_plot_wheel_compaction
+    label: whole-plot wheel compaction
+    node_type: EXPERIMENTAL_FACTOR
+    description: A two-axle agricultural vehicle made three passes across the moist soil, track by
+      track, on 26 March 2014. Matched control plots received no experimental compaction. All plots
+      were under ley when traffic was applied.
+  - node_id: reckenholz_steady_surface_infiltration
+    label: steady-state surface water infiltration rate
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Water entry into the surface was measured in place with a 20 cm diameter single ring
+      and about 5 mm of ponded head, at three positions per plot.
+  edges:
+  - edge_id: reckenholz_loam_underwent_field_compaction
+    subject: reckenholz_agricultural_loam
+    predicate: has_studied_perturbation
+    object: reckenholz_full_plot_wheel_compaction
+    evidence:
+    - reference: DOI:10.1002/saj2.20240
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Keller et al. (2021), Methods 2.1. The previously cultivated field had a deep gleyic
+        Cambisol described as loamy. The authors report site-average clay, silt and sand contents
+        of 27%, 48% and 25%. Each compaction and management combination occurred in three field blocks
+        at this site.
+  - edge_id: reckenholz_wheel_compaction_reduced_surface_infiltration
+    subject: reckenholz_full_plot_wheel_compaction
+    predicate: decreases
+    object: reckenholz_steady_surface_infiltration
+    evidence:
+    - reference: DOI:10.1002/saj2.20240
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Keller et al. (2021), Methods 2.1–2.2, Results 3.1 and Figure 2. Shortly after compaction,
+        plot means were near 0.01 mm/min in compacted soil and about 8 mm/min in controls, estimated
+        from the logarithmic plot. The authors summarize the decline as roughly three orders of magnitude
+        (P < 0.05). The same field trial supplied the ley and bare-soil series. The three replicate
+        blocks support the comparison. Measurements within plots are subsamples.
