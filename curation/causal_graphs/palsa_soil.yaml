@@ -15,6 +15,12 @@ curation_history:
     and inference limits; this example does not establish comprehensive mechanism coverage for
     the habitat.
   llm_assisted: true
+- timestamp: '2026-12-15T23:37:34Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the progressively thawed palsa peat cores and their cover-specific surface nitrous
+    oxide flux contrasts. Scientific review 20261215T233654Z-kilpisjarvi-palsa-soil-thaw.
+  llm_assisted: true
 causal_graphs:
 - graph_id: palsa_soil_ayala2025_litter_co2_response
   title: Litter addition increases CO2 production in a sampled palsa peat-soil context
@@ -83,3 +89,57 @@ causal_graphs:
         or a metabolite-mediated causal chain. Figure 4 was inspected for these scope limits;
         its carbon-source partition and putative metabolite pathways are not additional graph
         edges.'
+- graph_id: finnish_palsa_peat_thaw_depth_and_nitrous_oxide_flux
+  title: Surface nitrous oxide flux increased as thaw entered previously frozen palsa peat
+  description: Intact peat cores from a palsa in Finnish Lapland thawed progressively from the surface
+    downward in a chamber. Voigt et al. compared surface gas flux during thaw of the active layer
+    and later thaw of the underlying permafrost. The two comparisons here concern cores kept at their
+    natural water-table level.
+  nodes:
+  - node_id: finnish_thaw_palsa_soil
+    label: palsa soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.a369c928f0
+  - node_id: finnish_palsa_deeper_thaw
+    label: Progressive thaw into permafrost in peat cores at the natural water table
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: finnish_palsa_bare_flux
+    label: Surface nitrous oxide flux from naturally bare palsa peat cores
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: finnish_palsa_vegetated_flux
+    label: Surface nitrous oxide flux from vegetated palsa peat cores
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: finnish_palsa_thaw_experiment
+    subject: finnish_thaw_palsa_soil
+    predicate: has_studied_treatment
+    object: finnish_palsa_deeper_thaw
+    evidence:
+    - reference: PMID:28559346
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Intact bare and vegetated peat cores collected at one palsa underwent progressive top-down
+        thaw. Half of the cores retained their natural soil moisture conditions and half received
+        a raised water table.
+  - edge_id: finnish_palsa_bare_flux_increase
+    subject: finnish_palsa_deeper_thaw
+    predicate: associated_with_higher
+    object: finnish_palsa_bare_flux
+    evidence:
+    - reference: PMID:28559346
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Mean bare-core flux increased from 0.56 to 2.81 mg N₂O m⁻² d⁻¹ between the two thaw
+        phases. The mean includes three cores. The authors plotted the fourth bare, dry core, which
+        had especially high flux, separately.
+  - edge_id: finnish_palsa_vegetated_flux_increase
+    subject: finnish_palsa_deeper_thaw
+    predicate: associated_with_higher
+    object: finnish_palsa_vegetated_flux
+    evidence:
+    - reference: PMID:28559346
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Mean flux from the four vegetated cores at the natural water table rose from 0.14 to
+        0.20 mg N₂O m⁻² d⁻¹. The authors measured emissions at the core surface through successive
+        thaw phases.
