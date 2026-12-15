@@ -85,6 +85,74 @@ causal_graphs:
     node_id: botanical_garden_soil_amacker2025_community
     node_type: COMMUNITY
   title: Two inoculum preparations alter community composition before planting
+- graph_id: botanical_garden_soil_craiova2017_cover_crop
+  title: Soil moisture and bulk density under two no-till treatments at Craiova
+  description: Osiceanu and colleagues compared maize plots at the Botanic Garden
+    of the University of Craiova in 2017. The pea treatment included the growing cover
+    crop and its chopped residues left on the soil. The comparison plots had no mulch.
+    The study reports three replicates per treatment at this site.
+  nodes:
+  - node_id: craiova2017_garden_soil
+    label: botanical garden soil
+    grounding: habitatmech:GOLD.d47196cd59
+    node_type: HABITAT
+    description: Soil in the experimental maize plots at the Botanic Garden of the
+      University of Craiova, Romania. The investigators sampled by soil depth and
+      did not identify a root-free fraction.
+  - node_id: craiova2017_pea_cover
+    label: No-till pea cover with retained residue versus bare no-till soil
+    node_type: EXPERIMENTAL_FACTOR
+    description: The investigators sowed pea on 15 March, terminated the cover on
+      25 April and chopped it a week later. Its residues remained on the soil surface
+      in treatment V3. The no-till comparison V2 had no mulch. Seedbed preparation
+      was confined to the planting row.
+  - node_id: craiova2017_surface_moisture
+    label: Soil moisture at 0–10 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The authors report soil moisture as a percentage, without specifying
+      a mass or volume basis.
+  - node_id: craiova2017_bulk_density
+    label: Soil bulk density at 5–15 cm on 15 June 2017
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The June bulk-density column gives mass per volume for the 5–15 cm
+      layer.
+  edges:
+  - edge_id: craiova2017_field_context
+    subject: craiova2017_garden_soil
+    predicate: is_experimental_context_for
+    object: craiova2017_pea_cover
+    evidence:
+    - reference: https://anale.agro-craiova.ro/index.php/aamc/article/download/577/538
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Osiceanu et al. (2017), Methods pp. 189–190 and Figure 1. Five field
+        treatments had three replications each. The Methods identify V3 as pea cover
+        and V2 as the bare no-till comparison. Plot allocation and within-plot sample
+        counts are unspecified.
+  - edge_id: craiova2017_surface_moisture_contrast
+    subject: craiova2017_pea_cover
+    predicate: had_higher_measured_value_of
+    object: craiova2017_surface_moisture
+    evidence:
+    - reference: https://anale.agro-craiova.ro/index.php/aamc/article/download/577/538
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Table 2, p. 191. At 0–10 cm, V3 and V2 had 14.3% and 13.5% soil moisture
+        on 15 June, then 13.5% and 12.5% on 10 July. At 10–20 cm the June ordering
+        was reversed (14.0% and 14.5%). Table 2 gives no uncertainty or significance
+        test.
+  - edge_id: craiova2017_density_contrast
+    subject: craiova2017_pea_cover
+    predicate: had_lower_measured_value_of
+    object: craiova2017_bulk_density
+    evidence:
+    - reference: https://anale.agro-craiova.ro/index.php/aamc/article/download/577/538
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Table 2, p. 191. On 15 June at 5–15 cm, bulk density was 1.27 g/cm³ under
+        V3 and 1.45 g/cm³ under V2. This is a comparison of the whole field treatments.
+        Table 2 gives no dispersion or test for density, and the July density heading
+        omits the sampling depth.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -139,4 +207,10 @@ curation_history:
     with a stable reference to the shared experimental example. Preserve the non-independence
     qualification, graph/node/edge identifiers, all scientific claims, evidence and
     prior events.'
+  llm_assisted: true
+- timestamp: '2026-12-15T21:51:09Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the 2017 Craiova no-till field comparisons of soil moisture and bulk
+    density. Scientific review 20261215T215006Z-craiova-botanical-garden-soil.
   llm_assisted: true
