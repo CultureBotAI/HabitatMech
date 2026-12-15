@@ -9,6 +9,61 @@ source_attestations:
   source_label: Cave stream sediment
   source_path: Environmental > Aquatic > Deep subsurface > Groundwater > Cave stream
     sediment
+causal_graphs:
+- graph_id: cave_stream_gonzalezlemos2015_flood_sand
+  title: Sand deposition during the June 2010 cave-stream flood at Cueva Fría
+  description: A perennial stream overflowed into the cave passage at Cueva Fría in
+    Asturias, Spain. Field mapping and repeat photographs document a localized deposit
+    of stream-borne sand after the June 2010 flood. The evidence represents one natural
+    event in one cave.
+  nodes:
+  - node_id: cave_stream_gonzalezlemos2015_sediment
+    label: Cave-stream sediment at Cueva Fría
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.5c3db359b7
+    description: Sandy fluvial material transported by the cave stream during an overflow.
+  - node_id: cave_stream_gonzalezlemos2015_overflow
+    label: June 2010 overflow of the Cueva Fría stream
+    node_type: ENVIRONMENTAL_FACTOR
+    description: A documented natural flood during which the perennial stream overflowed
+      into the cave passage.
+  - node_id: cave_stream_gonzalezlemos2015_sand_thickness
+    label: Thickness of the local sand deposit after overflow
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: A pool area near the stream filled with sand to a depth of approximately
+      one metre.
+  edges:
+  - edge_id: cave_stream_gonzalezlemos2015_material_context
+    subject: cave_stream_gonzalezlemos2015_sediment
+    predicate: was_transported_during
+    object: cave_stream_gonzalezlemos2015_overflow
+    evidence:
+    - reference: DOI:10.1016/j.geomorph.2014.08.029
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: The authors mapped fluvially transported deposits and compared successive
+        photographs of Cueva Fría. This example concerns sand transported by the local
+        stream during a flood. The field site is a literature example of the material;
+        the frozen GOLD entry does not identify this site.
+  - edge_id: cave_stream_gonzalezlemos2015_sand_deposition
+    subject: cave_stream_gonzalezlemos2015_overflow
+    predicate: increased
+    object: cave_stream_gonzalezlemos2015_sand_thickness
+    evidence:
+    - reference: DOI:10.1016/j.geomorph.2014.08.029
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: The study reports a deposit approaching one metre near the stream after
+        the June 2010 overflow. This is a local thickness. The observations provide
+        neither a cave-wide mean nor a sediment flux, recurrence interval or microbial
+        response.
+    - reference: https://www.egu.eu/media/awards/union-osp-award/2014/saul_gonzalez_lemos.pdf
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: González-Lemos and Stoll, EGU 2014, flooding-evidence panel, photo set
+        1 and caption. Successive photographs show the pool area before and after
+        sand filled it. The authors report up to one metre of fill there. This is
+        an earlier presentation of the same field event.
 curation_history:
 - timestamp: '2026-08-12T00:00:00Z'
   curator: claude-opus-5
@@ -35,3 +90,10 @@ curation_history:
     contribution. Preserve independent parents, frozen source identity/counts/units
     or omissions and native lifecycle. Later examples do not reconstruct frozen membership;
     shared synonym and endpoint issues remain separate.'
+- timestamp: '2026-12-15T12:27:30Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Cueva Fría June 2010 cave-stream overflow and its localized sand
+    deposit. The primary field study and earlier photo series document a fill approaching
+    one metre near the stream. Scientific review 20261215T122658Z-cave-stream-sediment-flood-deposition.
+  llm_assisted: true
