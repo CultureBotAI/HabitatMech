@@ -14,8 +14,82 @@ source_attestations:
   mapping_predicate: skos:narrowMatch
   assertion_count: 8
   assertion_unit: ORGANISM
+causal_graphs:
+- graph_id: drainage_ditch_sediment_extractable_phosphorus
+  title: Two phosphorus extractions of Lower Mississippi Alluvial Valley drainage-ditch
+    sediment
+  description: Kröger and Moore (2011) compared phosphorus fractions measured in dried
+    bed sediment from agricultural drainage ditches. At each of the eight sampling
+    locations, the mean phosphorus yield per gram of dry sediment was higher for the
+    acid ammonium oxalate procedure than for the water-extractable fraction.
+  nodes:
+  - node_id: drainage_ditch_sediment_owner
+    label: Sediment
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.c6f845a8b8
+    description: Bed material in a freshwater drainage ditch.
+  - node_id: drainage_ditch_sediment_alluvial_valley
+    label: Agricultural drainage-ditch bed sediment from the Lower Mississippi Alluvial
+      Valley
+    node_type: HABITAT
+    description: Sediment collected from the upper 15 cm of the channel bed at eight
+      study locations in 2008.
+  - node_id: drainage_ditch_sediment_phosphorus_extractions
+    label: Acid ammonium oxalate and water-extractable phosphorus procedures
+    node_type: EXPERIMENTAL_FACTOR
+    description: Laboratory comparison of two procedures applied to air-dried, sieved
+      ditch sediment.
+  - node_id: drainage_ditch_sediment_phosphorus_yield
+    label: Greater phosphorus yield in the acid oxalate extract
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The site-mean mass of phosphorus recovered per gram of dry sediment
+      by each procedure.
+  edges:
+  - edge_id: drainage_ditch_sediment_study_material
+    subject: drainage_ditch_sediment_owner
+    predicate: has_studied_habitat_example
+    object: drainage_ditch_sediment_alluvial_valley
+    evidence:
+    - reference: https://doi.org/10.1016/j.ecoleng.2011.06.042
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Kröger and Moore (2011), section 2.1 and Figure 1. The authors sampled
+        channel-bed sediment in row-crop drainage ditches at eight inland sites over
+        four quarterly visits.
+  - edge_id: drainage_ditch_sediment_supplied_extractions
+    subject: drainage_ditch_sediment_alluvial_valley
+    predicate: supplied_material_for
+    object: drainage_ditch_sediment_phosphorus_extractions
+    evidence:
+    - reference: https://doi.org/10.1016/j.ecoleng.2011.06.042
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Kröger and Moore (2011), sections 2.1 and 2.2. The two sediment measurements
+        were acid ammonium oxalate-extractable phosphorus and the water-extractable
+        phosphorus control from the sorption assay.
+  - edge_id: drainage_ditch_sediment_fraction_contrast
+    subject: drainage_ditch_sediment_phosphorus_extractions
+    predicate: yielded_measured_difference_in
+    object: drainage_ditch_sediment_phosphorus_yield
+    evidence:
+    - reference: https://doi.org/10.1016/j.ecoleng.2011.06.042
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Kröger and Moore (2011), section 3 and Table 1. Acid oxalate and water-extractable
+        phosphorus, respectively, were 0.10 ± 0.02 and 0.004 ± 0.003 mg P/g at Jonesboro
+        and 0.61 ± 0.09 and 0.033 ± 0.010 mg P/g at Portageville (means ± SD across
+        sampling periods). All eight site means had the same ordering. These are operationally
+        defined fractions measured by different analytical procedures.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: NARROW.'
+- timestamp: '2026-12-15T12:04:01Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Added the laboratory comparison of acid ammonium oxalate-extractable and
+    water-extractable phosphorus in agricultural drainage-ditch bed sediment. All
+    eight site means in Kröger and Moore (2011), DOI 10.1016/j.ecoleng.2011.06.042,
+    Table 1, were higher under the acid oxalate procedure. Scientific review reviews/structured/20261215T120339Z-ditch-sediment-phosphorus-extraction/review.yaml.
+  llm_assisted: true
