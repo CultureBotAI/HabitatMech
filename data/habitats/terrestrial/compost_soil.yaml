@@ -250,6 +250,59 @@ causal_graphs:
         and mean plus/minus SD; no contrast-specific P value is imported. The preparation
         comparison does not identify which matrix polymer was cleaved or distinguish
         detachment from altered growth or killing.
+- graph_id: sere2010_homecourt_compost_horizon_ph
+  title: Surface soil derived from green-waste compost became less alkaline in two
+    Homécourt profiles
+  description: Séré and colleagues followed the upper soil horizons of two constructed
+    Technosols in outdoor lysimetric plots at Homécourt, France. Both surface horizons
+    formed from green-waste compost. The observed change in each profile spans the
+    May 2004 and May 2006 sampling campaigns.
+  nodes:
+  - node_id: sere2010_compost_soil
+    label: compost soil
+    node_type: HABITAT
+    grounding: ENVO:00005747
+    description: The upper soil horizon of each Homécourt profile formed from a 10
+      cm layer of green-waste compost composed mainly of urban tree and grass cuttings.
+      The deeper horizons had different parent materials.
+  - node_id: sere2010_compost_horizon_interval
+    label: Field development from 6 to 30 months after profile construction
+    node_type: ENVIRONMENTAL_FACTOR
+    description: One 10 × 10 m field plot contained profile T and another contained
+      profile P. Both were built in December 2003 and initially left to spontaneous
+      vegetation. The researchers sowed ryegrass and alfalfa after 1.5 years.
+  - node_id: sere2010_compost_horizon_ph
+    label: pH of the compost-derived surface soil horizon
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The authors report soil pH measured in water. Three subsamples per
+      horizon or subhorizon provided one composite for analysis in each sampled pit.
+  edges:
+  - edge_id: sere2010_compost_soil_observation
+    subject: sere2010_compost_soil
+    predicate: was_monitored_during
+    object: sere2010_compost_horizon_interval
+    evidence:
+    - reference: DOI:10.1007/s11368-010-0206-6
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods §§2.1–2.3 and Figure 1 identify the compost-derived surface horizons
+        of the two lysimetric plots. A pit was sampled in each plot during each May
+        campaign from 2004 through 2006. Profile T had treated soil below the compost.
+        Profile P had a mixture of treated soil and paper-mill sludge below the compost,
+        above a deeper sludge horizon.
+  - edge_id: sere2010_compost_horizon_ph_decline
+    subject: sere2010_compost_horizon_interval
+    predicate: was_accompanied_by_a_decrease_in
+    object: sere2010_compost_horizon_ph
+    evidence:
+    - reference: DOI:10.1007/s11368-010-0206-6
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Results §3.4 and Figure 4a–b give surface-horizon pH at 6 and 30 months.
+        It fell from 8.6 to 8.1 in profile T and from 8.6 to 8.0 in profile P. Each
+        profile design occupied one plot. The repeated field observations identify
+        the direction of change within each horizon; the contribution of vegetation,
+        weathering or underlying material was not isolated.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -271,4 +324,10 @@ curation_history:
     microbial interaction is inferred. Preserve the cited intervention, measured endpoint
     and inference limits; this example does not establish comprehensive mechanism
     coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-15T21:33:02Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Record the field pH decline in the compost-derived horizons of the two
+    Homécourt profiles. Scientific review 20261215T213220Z-homecourt-compost-soil-horizon-ph.
   llm_assisted: true
