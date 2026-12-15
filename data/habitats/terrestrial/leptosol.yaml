@@ -83,6 +83,46 @@ causal_graphs:
         at alpha 0.05; Figure 3 does not define its error-bar statistic. The Discussion
         leaves carbon colimitation and intracellular versus extracellular phosphate
         processing unresolved.
+- graph_id: polaca_olive_leptosol_sediment_loss
+  title: Sediment loss from grass-covered and tilled olive orchard Leptosol under
+    simulated rainfall
+  description: Bogunovic and colleagues applied the same rainfall simulation to wet
+    soils at eight points per management type in Polača, Croatia, in April 2019. They
+    collected sediment carried from each experimental plot.
+  nodes:
+  - node_id: polaca_leptosol
+    node_type: HABITAT
+    grounding: ENVO:00002241
+    label: leptosol
+  - node_id: polaca_olive_management
+    node_type: EXPERIMENTAL_FACTOR
+    label: Grass-covered olive orchard with retained mowings versus tilled olive orchard
+  - node_id: polaca_storm_soil_loss
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Mass of soil lost per square metre during the simulated storm
+  edges:
+  - edge_id: polaca_leptosol_management
+    subject: polaca_leptosol
+    predicate: was_studied_under
+    object: polaca_olive_management
+    evidence:
+    - reference: DOI:10.2478/johh-2020-0033
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors identified the Croatian soil as a Leptosol. Each established
+        orchard management type included eight sampling positions along a transect.
+        Simulated rainfall was applied for 30 minutes at 58 mm/h.
+  - edge_id: polaca_soil_loss_response
+    subject: polaca_olive_management
+    predicate: was_associated_with_lower
+    object: polaca_storm_soil_loss
+    evidence:
+    - reference: DOI:10.2478/johh-2020-0033
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In Figure 2D and the associated results, mean soil loss was 1.8 g/m²
+        in the grass-covered orchard and 31.5 g/m² in the tilled orchard. The plots
+        had different management histories before the rainfall simulation.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -121,4 +161,10 @@ curation_history:
     experimental scope and stable graph/node/edge identifier. These items are NO_QUOTE,
     not validated abstract quotations. No evidence exception is added; strict evidence
     revalidation is pending.'
+  llm_assisted: true
+- timestamp: '2026-12-15T22:25:11Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the observed comparison of grass-covered and tilled orchard Leptosol
+    under the shared rainfall simulation. Scientific review 20261215T222353Z-croatian-olive-terrace-leptosol.
   llm_assisted: true
