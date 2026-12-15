@@ -268,6 +268,62 @@ causal_graphs:
         replicates support the chemical endpoint. Nominal nitrogen addition is not
         equated with the measured starting extractable pool, and molecular assays
         pooled across replicates are not used as independent causal evidence.
+- graph_id: therwil_farm_soil_rain_exclusion
+  title: Partial rain exclusion changed soil water and a fungal lipid marker in wheat
+    fields
+  description: The 2017 Therwil field experiment compared partial rain shelters, rain-permeable
+    shelter controls and open subplots in Swiss winter wheat. Investigators sampled
+    the upper 20 cm of farm soil in four plots under each of two farming systems.
+  nodes:
+  - node_id: therwil_farm_soil
+    label: farm soil
+    node_type: HABITAT
+    grounding: ENVO:00005749
+  - node_id: therwil_rain_exclusion
+    label: Partial exclusion of incoming rain by field shelters
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: therwil_soil_water
+    label: Volumetric water content in the upper 20 cm of soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: therwil_fungal_marker
+    label: Soil abundance of the fungal neutral lipid marker 16:1ω5
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The authors used this neutral lipid fatty acid as an indicator of
+      arbuscular mycorrhizal fungi in sampled soil.
+  edges:
+  - edge_id: therwil_shelter_design
+    subject: therwil_farm_soil
+    predicate: has_studied_treatment
+    object: therwil_rain_exclusion
+    evidence:
+    - reference: PMID:33016314
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Each field plot contained three subplots. The partial roof intercepted
+        about 65% of incoming rain on average. The roof control admitted rain, and
+        the open control had no shelter.
+  - edge_id: therwil_lower_soil_water
+    subject: therwil_rain_exclusion
+    predicate: decreases
+    object: therwil_soil_water
+    evidence:
+    - reference: PMID:33016314
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 2 shows lower volumetric soil water content under rain exclusion
+        than under either control at 4, 8 and 13 weeks. At week 13 the rain-exclusion
+        subplots fell below the estimated wilting point.
+  - edge_id: therwil_higher_soil_marker
+    subject: therwil_rain_exclusion
+    predicate: increases
+    object: therwil_fungal_marker
+    evidence:
+    - reference: PMID:33016314
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors report higher soil 16:1ω5 neutral lipid abundance under the
+        roof relative to open controls in both farming systems. The rise under the
+        roof occurred later in the conventional system (Figure 3D–E).
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -310,4 +366,11 @@ curation_history:
     substitutions for farm_nitrate_pool, farm_ammonium_pool; preserve stable identities,
     treatment directions, assay scope, source evidence and earlier history. No new
     graph or independent experiment is added.
+  llm_assisted: true
+- timestamp: '2026-12-15T22:55:24Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the field treatment and its two measured outcomes while preserving
+    the existing nitrogen-pool graph and both independent source attestations. Scientific
+    review 20261215T225418Z-therwil-farm-soil-rainout.
   llm_assisted: true
