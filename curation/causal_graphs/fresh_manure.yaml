@@ -1,0 +1,54 @@
+identifier: habitatmech:GOLD.e68bf4e281
+causal_graphs:
+- graph_id: dai2014_fresh_cattle_manure_ammoniacal_nitrogen
+  title: Ammoniacal nitrogen accumulated after mixing fresh cattle feces and urine
+  description: Dai and Karring followed a composite of fresh beef-cattle excreta at 25 °C. They measured
+    the increase in total ammoniacal nitrogen in the manure above its initial fecal and urinary contributions.
+  nodes:
+  - node_id: dai2014_fresh_manure_material
+    label: fresh manure
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.e68bf4e281
+    description: Beef-cattle feces and urine were collected separately at excretion, pooled and refrigerated
+      at 4 °C until the fresh-material assay began within two days of collection.
+  - node_id: dai2014_cattle_manure_time
+    label: Time after mixing fresh cattle feces and urine at 25 °C
+    node_type: EXPERIMENTAL_FACTOR
+    description: The laboratory time course used pooled cattle feces and actual cattle urine in a
+      3:2 mass-to-volume ratio in covered vessels.
+  - node_id: dai2014_cattle_manure_formed_tan
+    label: Increase in manure total ammoniacal nitrogen concentration above baseline
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Newly formed total ammoniacal nitrogen in mol/L was calculated from concentrations
+      in the manure relative to the initial contribution from each excreta pool.
+  edges:
+  - edge_id: dai2014_cattle_manure_assay
+    subject: dai2014_fresh_manure_material
+    predicate: provides_material_for
+    object: dai2014_cattle_manure_time
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0110402
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Methods on pp. 2 and 4 identify feces and urine collected directly from beef cattle.
+        Each pool represented five animals. The authors mixed the pools and followed the manure in
+        triplicate.
+  - edge_id: dai2014_cattle_manure_tan_accumulation
+    subject: dai2014_cattle_manure_time
+    predicate: was_followed_by_an_increase_in
+    object: dai2014_cattle_manure_formed_tan
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0110402
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Figure 3B (p. 6, open squares) shows approximately 0.09 mol/L newly formed total ammoniacal
+        nitrogen at 8 h and about 0.14 mol/L at later observations. The authors calculated an initial
+        rate of 0.33 mmol/L/min from the five-minute measurement and fitted a plateau of 0.14 mol/L.
+        These measurements describe nitrogen in the manure.
+curation_history:
+- timestamp: '2026-12-15T20:58:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the observed increase in total ammoniacal nitrogen after fresh beef-cattle feces and
+    urine were mixed. Scientific review 20261215T205807Z-fresh-cattle-manure-ammoniacal-nitrogen.
+  llm_assisted: true
