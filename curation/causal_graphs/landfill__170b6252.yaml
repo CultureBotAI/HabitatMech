@@ -26,6 +26,12 @@ curation_history:
     endpoint and inference limits; this example does not establish comprehensive mechanism coverage
     for the habitat.
   llm_assisted: true
+- timestamp: '2026-12-15T22:28:31Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured BH2 soil porewater chloride profile from the Huainan landfill and retain
+    the existing amended-matrix experiment. Scientific review 20261215T222801Z-huainan-landfill-soil-porewater.
+  llm_assisted: true
 causal_graphs:
 - graph_id: landfill_soil_he2022_amended_matrix_response
   title: Aged-refuse mixing increases measured methane consumption in landfill-soil microcosms
@@ -95,3 +101,45 @@ causal_graphs:
         from the plotted means. The complete mixture effect does not isolate nutrient supply,
         introduced methanotrophs or EPS-mediated gas transport; the article provides no sterile-control
         or isotope partition for this selected response.
+- graph_id: huainan_landfill_soil_chloride_depth_profile
+  title: Porewater chloride at different depths beneath the Huainan landfill
+  description: Xie et al. measured chloride in pore water from soil samples beneath and around a
+    municipal landfill in Huainan, China. This profile describes one borehole inside the waste footprint
+    after 17 years of landfill operation.
+  nodes:
+  - node_id: huainan_landfill_soil
+    label: landfill soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.de8a7c8184
+    description: Natural soil beneath the municipal waste footprint at borehole BH2.
+  - node_id: huainan_bh2_depth
+    label: Sampling depth in the BH2 soil profile
+    node_type: ENVIRONMENTAL_FACTOR
+    description: Depth positions in the silty clay and clay shown in the site cross section.
+  - node_id: huainan_bh2_porewater_chloride
+    label: Soil porewater chloride concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Chloride concentrations in pore water from depth-resolved soil samples, reported
+      in mg/L.
+  edges:
+  - edge_id: huainan_landfill_soil_sampling_depth
+    subject: huainan_landfill_soil
+    predicate: was_sampled_across
+    object: huainan_bh2_depth
+    evidence:
+    - reference: DOI:10.1007/s11356-015-5504-5
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Figure 1 places BH2 within the landfill footprint. Figure 2 identifies the soil strata
+        and sampling positions at this borehole.
+  - edge_id: huainan_bh2_depth_chloride_contrast
+    subject: huainan_bh2_depth
+    predicate: was_associated_with_variation_in
+    object: huainan_bh2_porewater_chloride
+    evidence:
+    - reference: DOI:10.1007/s11356-015-5504-5
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Figure 4, red open circles. At depths of 2, 7 and 9 m the plotted BH2 concentrations
+        were approximately 650, 700 and 210 mg/L, respectively. These are graphical readings at different
+        depths in one borehole. The higher concentration at 7 m than at 9 m describes a spatial contrast.
