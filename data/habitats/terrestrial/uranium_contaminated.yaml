@@ -82,6 +82,69 @@ causal_graphs:
         step or uranium(VI)-to-uranium(IV) reduction is assigned. The dose is omitted
         because Methods express it as mg U/L whereas Results initially express it
         as mg uranyl nitrate/L. Incubation time includes 35 hours before uranium addition.
+- graph_id: ili_farmland_phosphate_exchangeable_uranium
+  title: Water-soluble phosphate fertilizers lowered extractable uranium in sampled
+    agricultural soil
+  description: Dong and colleagues collected alkaline agricultural topsoil in the
+    Ili mining area of Xinjiang and compared phosphate-amended soil with a control
+    in a laboratory experiment.
+  nodes:
+  - node_id: ili_farmland_soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.d722422e31
+    label: uranium-contaminated soil
+  - node_id: ili_potassium_dihydrogen_phosphate
+    node_type: EXPERIMENTAL_FACTOR
+    label: Potassium dihydrogen phosphate treatment of the sampled soil
+  - node_id: ili_monocalcium_phosphate
+    node_type: EXPERIMENTAL_FACTOR
+    label: Calcium dihydrogen phosphate treatment of the sampled soil
+  - node_id: ili_exchangeable_soil_uranium
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Extractable soil uranium after seven days
+  edges:
+  - edge_id: ili_soil_potassium_phosphate_arm
+    subject: ili_farmland_soil
+    predicate: was_studied_under
+    object: ili_potassium_dihydrogen_phosphate
+    evidence:
+    - reference: DOI:10.1016/j.envres.2022.115172
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Dong et al. treated soil collected from the upper 20 cm of an agricultural
+        field in Xinjiang with several fertilizers, including potassium dihydrogen
+        phosphate.
+  - edge_id: ili_soil_calcium_phosphate_arm
+    subject: ili_farmland_soil
+    predicate: was_studied_under
+    object: ili_monocalcium_phosphate
+    evidence:
+    - reference: DOI:10.1016/j.envres.2022.115172
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The study included a separate arm with water-soluble calcium dihydrogen
+        phosphate, Ca(H2PO4)2, applied to the same collected soil.
+  - edge_id: ili_potassium_phosphate_soil_response
+    subject: ili_potassium_dihydrogen_phosphate
+    predicate: decreased
+    object: ili_exchangeable_soil_uranium
+    evidence:
+    - reference: DOI:10.1016/j.envres.2022.115172
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Figure 1a and its results text report 70.5% less extractable uranium
+        in the potassium dihydrogen phosphate treatment than in control soil at day
+        seven.
+  - edge_id: ili_calcium_phosphate_soil_response
+    subject: ili_monocalcium_phosphate
+    predicate: decreased
+    object: ili_exchangeable_soil_uranium
+    evidence:
+    - reference: DOI:10.1016/j.envres.2022.115172
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At day seven, the calcium dihydrogen phosphate treatment had 68.2% less
+        extractable uranium than the control in the Figure 1a comparison.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -169,4 +232,10 @@ curation_history:
     This seventeen-owner composition reproduces the complete reviewed projection and
     preserves 3,201 unrelated concepts. Actual forced canary, generated products and
     acceptance remain required after the authoritative write.'
+  llm_assisted: true
+- timestamp: '2026-12-15T21:29:21Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the two seven-day fertilizer comparisons for extractable uranium in
+    collected Ili topsoil. Scientific review 20261215T212847Z-ili-uranium-agricultural-soil.
   llm_assisted: true
