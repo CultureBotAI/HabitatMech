@@ -67,6 +67,79 @@ causal_graphs:
       notes: Results, experiment 3, Fig. 2b. Thymol-treated slurry lacked the acidification
         seen with indigenous microbes. Initial abiotic oxidation still occurred; microbial
         activity is not required for every oxidation step.
+- graph_id: soderfjarden_coastal_acid_sulfate_soil_groundwater
+  title: Groundwater under three drainage regimes in coastal acid sulfate soil at
+    Söderfjärden
+  description: Three adjacent fields on a reclaimed Finnish coastal polder each received
+    a different drainage regime. Repeated water-table measurements describe these
+    particular fields. Each regime occupied one field.
+  nodes:
+  - node_id: soderfjarden_coastal_acid_sulfate_soil
+    label: coastal acid sulfate soil
+    node_type: HABITAT
+    description: Soil developed from sulfide-bearing Holocene marine sediment in a
+      reclaimed lowland near Vaasa, Finland.
+    grounding: habitatmech:GOLD.6d518b2c16
+  - node_id: soderfjarden_three_drainage_fields
+    label: the three Söderfjärden fields under different drainage management
+    node_type: EXPERIMENTAL_FACTOR
+    description: The fields had conventional subsurface drainage (CONV), controlled
+      drainage (CD), or controlled drainage with supplemental pumping when water was
+      available (CDI). The CDI field received no supplemental irrigation in 2015 or
+      2017.
+  - node_id: soderfjarden_median_water_table_depth
+    label: median groundwater depth below the soil surface
+    node_type: ENVIRONMENTAL_FACTOR
+    description: Water depth is expressed as centimetres below the surface. Smaller
+      depths indicate a shallower water table.
+  - node_id: soderfjarden_days_water_table_reached_sulfidic_horizon
+    label: days on which groundwater fell to the sulfidic Cg horizon
+    node_type: ENVIRONMENTAL_FACTOR
+    description: The reduced Cg horizon starts below approximately 150 cm in the described
+      profile.
+  edges:
+  - edge_id: soderfjarden_coastal_soil_field_context
+    subject: soderfjarden_coastal_acid_sulfate_soil
+    predicate: was_studied_in
+    object: soderfjarden_three_drainage_fields
+    description: The study followed groundwater in three managed coastal acid sulfate
+      soil fields.
+    evidence:
+    - reference: DOI:10.1007/s10661-020-08697-1
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Yli-Halla et al. (2020), Experimental field and its management and Figure
+        1. These adjacent fields occupied 18.5 ha in a polder reclaimed in the 1920s.
+        Field and horizon descriptions place the acid sulfate soil in its coastal
+        setting.
+  - edge_id: soderfjarden_fields_median_groundwater_depth
+    subject: soderfjarden_three_drainage_fields
+    predicate: had_observed_median_depths_of
+    object: soderfjarden_median_water_table_depth
+    description: Median water-table depths were 92 cm in CDI, 100 cm in CD and 126
+      cm in CONV.
+    evidence:
+    - reference: DOI:10.1007/s10661-020-08697-1
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Yli-Halla et al. (2020), Water management and groundwater level and Figure
+        4. Each field had three manual observation positions and one continuous logger.
+        These are repeated observations within one field per management regime. The
+        authors report these medians in the text.
+  - edge_id: soderfjarden_fields_days_at_sulfidic_depth
+    subject: soderfjarden_three_drainage_fields
+    predicate: had_observed_day_counts_for
+    object: soderfjarden_days_water_table_reached_sulfidic_horizon
+    description: During November 2011 to December 2017, groundwater fell to the Cg
+      horizon on 137 days in CDI, 259 days in CD and 631 days in CONV.
+    evidence:
+    - reference: DOI:10.1007/s10661-020-08697-1
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Yli-Halla et al. (2020), Water management and groundwater level, Figure
+        4 and soil profile in Figure 1. The counts compare monitored groundwater with
+        horizon depth. They give no direct measurement of sulfide oxidation or acid
+        production.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -136,3 +209,9 @@ curation_history:
     retention. Preserve the verbatim GOLD label and full coastal source path, minted
     identity, native definition, soil/coastal-soil parents, and all three experimental
     graph edges.
+- timestamp: '2026-12-15T18:13:56Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Söderfjärden field comparison of median groundwater depths and
+    days reaching the sulfidic soil horizon. Scientific review 20261215T181328Z-coastal-acid-sulfate-soil-groundwater.
+  llm_assisted: true
