@@ -168,6 +168,82 @@ causal_graphs:
     node_id: boreal_forest_initial_co2_at_21c
     node_type: COMMUNITY_PROCESS
   title: 'Boreal forest soil: laboratory temperature and moisture responses'
+- graph_id: krycklan_spruce_soil_winter_snow_and_summer_doc
+  title: Winter snow cover changed frost depth and summer soil-water carbon in boreal
+    forest
+  description: Haei and colleagues diverted snow, added insulation or left winter
+    cover undisturbed in a riparian spruce forest in northern Sweden. They measured
+    soil frost and sampled soil water during the following summers.
+  nodes:
+  - node_id: krycklan_boreal_soil
+    label: boreal forest soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.a653b66a73
+  - node_id: krycklan_snow_exclusion
+    label: Interception of winter snow and return before snowmelt
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: krycklan_added_insulation
+    label: Added winter insulation of the soil surface
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: krycklan_frost_depth
+    label: Soil frost depth
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: krycklan_shallow_doc
+    label: Summer dissolved organic carbon concentration in soil water at 10 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: krycklan_roof_design
+    subject: krycklan_boreal_soil
+    predicate: has_studied_treatment
+    object: krycklan_snow_exclusion
+    evidence:
+    - reference: DOI:10.1088/1748-9326/8/2/024017
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Three winter-roof plots intercepted snowfall. The collected snow was
+        returned to the ground before melt to retain the spring water input.
+  - edge_id: krycklan_insulation_design
+    subject: krycklan_boreal_soil
+    predicate: has_studied_treatment
+    object: krycklan_added_insulation
+    evidence:
+    - reference: DOI:10.1088/1748-9326/8/2/024017
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Three plots received added insulation at the ground surface, and three
+        additional plots retained ambient winter cover.
+  - edge_id: krycklan_deeper_freeze
+    subject: krycklan_snow_exclusion
+    predicate: increases
+    object: krycklan_frost_depth
+    evidence:
+    - reference: DOI:10.1088/1748-9326/8/2/024017
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Mean frost depth was 49 ± 6 cm under winter snow interception and 29
+        ± 3 cm under ambient cover. Section 2.2 reports standard deviations.
+  - edge_id: krycklan_shallower_freeze
+    subject: krycklan_added_insulation
+    predicate: decreases
+    object: krycklan_frost_depth
+    evidence:
+    - reference: DOI:10.1088/1748-9326/8/2/024017
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The insulated plots averaged 4 ± 5 cm of frost versus 29 ± 3 cm in the
+        controls (mean ± SD, section 2.2).
+  - edge_id: krycklan_summer_doc_increase
+    subject: krycklan_snow_exclusion
+    predicate: increases
+    object: krycklan_shallow_doc
+    evidence:
+    - reference: DOI:10.1088/1748-9326/8/2/024017
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In repeated summer samples at 10 cm, mean concentrations were 106 ± 44
+        mg/L after winter snow interception and 64 ± 23 mg/L in controls (mean ± SD,
+        section 3.1.1). The study found no significant treatment effect deeper in
+        the soil.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -261,4 +337,10 @@ curation_history:
     than the identity of this material. Preserve the cited intervention, measured
     endpoint and inference limits; this example does not establish comprehensive mechanism
     coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-15T23:01:47Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the winter field treatments with the measured frost depth and summer
+    soil-water DOC response qualified by sampling depth. Scientific review 20261215T230103Z-krycklan-boreal-soil-snow.
   llm_assisted: true
