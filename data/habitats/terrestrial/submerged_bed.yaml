@@ -7,7 +7,7 @@ grounding_status: EXACT
 mapping_status: SEEDED
 synonyms:
 - synonym_text: BOTTOM
-  synonym_type: EXACT_SYNONYM
+  synonym_type: BROAD_SYNONYM
   source: ENVO
 - synonym_text: bed
   synonym_type: RELATED_SYNONYM
@@ -31,8 +31,88 @@ characteristic_taxa:
   score: 3.0
   rank: 1
   candidate_pool: 1
+causal_graphs:
+- graph_id: submerged_bed_lovley1983_molybdate_response
+  title: Molybdate increases methane production in a submerged-bed sediment assay
+  description: One Lawrence Lake laboratory example. The first two edges describe
+    sampling and experimental provenance. This reuses the assay represented under
+    lake sediment, not an independent experiment or a general response of submerged
+    beds.
+  nodes:
+  - node_id: submerged_bed_lovley1983_habitat
+    label: submerged bed
+    node_type: HABITAT
+    grounding: ENVO:00000501
+    description: The studied example is the submerged bottom of Lawrence Lake, Michigan.
+  - node_id: submerged_bed_lovley1983_sample
+    label: Mixed Lawrence Lake surface sediment
+    node_type: HABITAT
+    description: Dredged flocculent sediment and associated water from within the
+      12 m depth contour; transferred to laboratory incubations.
+  - node_id: submerged_bed_lovley1983_factor
+    label: Sodium molybdate versus untreated sediment
+    node_type: EXPERIMENTAL_FACTOR
+    description: Methods give 1–2 mM final concentration without assigning an exact
+      dose to the selected row. Nitrogen handling; 10 degrees C in darkness; the selected
+      incubation lasted 20 hours.
+  - node_id: submerged_bed_lovley1983_methane
+    label: Methane
+    node_type: CHEMICAL
+    description: Production measured by gas chromatography per liter of sediment per
+      hour.
+  edges:
+  - edge_id: submerged_bed_lovley1983_source
+    subject: submerged_bed_lovley1983_habitat
+    predicate: provides_studied_sediment
+    object: submerged_bed_lovley1983_sample
+    description: Sampling provenance; no causal effect is assigned to habitat membership.
+    evidence:
+    - reference: DOI:10.1128/aem.45.1.187-192.1983
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: 'Sampling methods, pages 187–188: submerged lake-bottom surface material
+        was collected with an Eckman dredge.'
+  - edge_id: submerged_bed_lovley1983_comparison
+    subject: submerged_bed_lovley1983_sample
+    predicate: is_used_in_experimental_comparison
+    object: submerged_bed_lovley1983_factor
+    description: The sampled material supplies the laboratory treatment comparison.
+    evidence:
+    - reference: DOI:10.1128/aem.45.1.187-192.1983
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Methods and Results, page 188: well-mixed samples were used for the
+        perturbation experiments. Incubation changes the original field setting.'
+  - edge_id: submerged_bed_lovley1983_response
+    subject: submerged_bed_lovley1983_factor
+    predicate: increases_twenty_hour_production_rate_of
+    object: submerged_bed_lovley1983_methane
+    evidence:
+    - reference: DOI:10.1128/aem.45.1.187-192.1983
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Table 1, 5 October: n=5 per treatment; control 0.97 ± 0.09 micromoles
+        per liter per hour (SE), treated/control ratio 3.91. No exact P value or treated
+        SE is given there. No field flux, named-strain mediator or uniform bed response
+        is inferred.'
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-14T00:00:00Z'
+  curator: codex-gpt-6
+  action: ANNOTATION_CORRECTED
+  changes: 'Corrected synonym_type for ''BOTTOM'' (ENVO) from ''EXACT_SYNONYM'' to
+    ''BROAD_SYNONYM''. Evidence: https://raw.githubusercontent.com/EnvironmentOntology/envo/master/envo.obo.
+    Retained ENVO release 2026-10-23, SHA256 3b10403c67f51eac849623bc96de757744a3bf29815b3341d0cd1a0f547f4932,
+    types BOTTOM as BROAD for ENVO:00000501. Restore that exact source scope. Preserve
+    the PREGO bed alias, source count, taxon association and native status.'
+- timestamp: '2026-12-15T10:29:02Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'submerged_bed_lovley1983_molybdate_response. 5 October, 20-hour assay
+    of mixed lake-bottom sediment and water: treated-to-control methane-production
+    rate ratio 3.91 after molybdate addition, with five replicates per treatment.
+    The ENVO release also supports restoring broad scope to BOTTOM. Reviewed in reviews/structured/20261215T102507Z-submerged-bed-source-review/review.yaml.'
+  llm_assisted: true

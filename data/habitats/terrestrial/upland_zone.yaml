@@ -12,6 +12,99 @@ source_attestations:
   source_id: gold.ecosystem:7287
   source_label: Upland zone
   source_path: Environmental > Terrestrial > Soil > Lakeshore > Upland zone
+causal_graphs:
+- graph_id: upland_zone_romanenko2026_nc51_heat_recovery
+  title: Heat treatment reduces colony recovery of a Lake Syltran-Kel soil isolate
+  description: A qualified lakeshore-upland example based on the reported soil sampling
+    location and its photograph. Two context edges connect lakeshore-slope soil to
+    a selected isolate culture experiment. The response edge records lower culturable
+    recovery of strain nc5.1T after 80 C for 30 min than after a room-temperature
+    treatment. It does not describe an in situ soil process, all viable cells, a sporulation
+    mechanism or a general upland community response.
+  nodes:
+  - node_id: upland_nc51_habitat
+    label: lakeshore upland zone soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.16ef0500e1
+    description: Soil in the upland portion of a lakeshore landscape. The selected
+      example is interpreted from the study's sampled vegetated slope beside Lake
+      Syltran-Kel; no universal drainage class or distance from water is assigned.
+  - node_id: upland_nc51_sampling_context
+    label: Soil from the vegetated slope beside Lake Syltran-Kel
+    node_type: HABITAT
+    description: Soil sampled in July 2023 at 3-5 cm depth from five subsites within
+      an approximately 1 by 1 m area near the lake in Kabardino-Balkaria, Russia.
+      Figure 8, identified as the soil sampling location, shows grassy sloping ground
+      beside and above the lake waterline. It has no exact sample marker, distance
+      scale, water-table measurement or flooding history. The example is not identified
+      as any original GOLD project or biosample.
+  - node_id: upland_nc51_heat_comparison
+    label: Culture treatment at 80 C for 30 min versus room temperature
+    node_type: EXPERIMENTAL_FACTOR
+    description: Matched 1 mL aliquots of a 12 h strain nc5.1 culture grown in T3
+      medium at 28 C and 190 rpm received 80 C for 30 min or 22 +/- 2 C. The authors
+      report three biological replicates. Dilutions were plated as 10 microliter spots
+      on T3 agar, followed by 18 h incubation at 28 C and CFU per mL calculation.
+      This laboratory treatment is separate from the heat-selection step used to obtain
+      the isolate from the original soil suspension.
+  - node_id: upland_nc51_strain
+    label: Strain nc5.1T, reported as Psychrobacillus syltrankelensis
+    node_type: TAXON
+    description: The purified soil isolate reported as type strain nc5.1T and deposited
+      as RCAM 07221. No taxon or protein accession, formal nomenclatural status, habitat
+      prevalence or community representativeness is inferred. The endpoint is colony-forming
+      recovery after the specified treatment and recovery conditions.
+  edges:
+  - edge_id: upland_nc51_context
+    subject: upland_nc51_habitat
+    predicate: has_studied_habitat_example
+    object: upland_nc51_sampling_context
+    description: Qualified habitat-context assignment from the authors' sampling account
+      and photograph; this edge is not a causal relationship.
+    evidence:
+    - reference: DOI:10.1128/spectrum.02919-25
+      notes: Romanenko et al. 2026, Sample collection and storage and original Figure
+        8. The Methods locate the shallow soil sample near Lake Syltran-Kel, and the
+        sampling-location photograph shows a vegetated slope beside and above the
+        waterline. Assigning this example to the lakeshore-upland context is a geographic
+        interpretation of those observations, not the authors' measured hydrologic
+        classification. Neither altitude alone nor generic proximity to a lake establishes
+        this habitat assignment. No fixed distance, drainage class or identity with
+        the GOLD source members is claimed.
+  - edge_id: upland_nc51_assay_provenance
+    subject: upland_nc51_sampling_context
+    predicate: provided_isolate_for_experimental_comparison
+    object: upland_nc51_heat_comparison
+    description: Isolation and assay provenance. A selected purified soil isolate
+      was tested in culture; soil communities were not assigned the heat treatment.
+    evidence:
+    - reference: DOI:10.1128/spectrum.02919-25
+      notes: Sample collection and storage describes heat treatment of a soil-water
+        suspension at 80 C for 30 min, plating on T3 agar, colony selection and repeated
+        purification. Morphological characterization describes the separate heat-versus-room-temperature
+        comparison using a 12 h nc5.1 culture, matched aliquots and three biological
+        replicates. This is selection and culture provenance, not an unbiased community
+        sample or evidence that the soil itself experienced this temperature regime.
+  - edge_id: upland_nc51_recovery_response
+    subject: upland_nc51_heat_comparison
+    predicate: decreases_culturable_recovery_of
+    object: upland_nc51_strain
+    description: Under the specified recovery assay, heat-treated aliquots yielded
+      fewer CFU per mL than the room-temperature aliquots.
+    evidence:
+    - reference: DOI:10.1128/spectrum.02919-25
+      evidence_source: IN_VITRO
+      notes: Morphological characteristics results, original Figure 4 and the heat-assay
+        Methods report (4.67 +/- 0.08) x 10^8 CFU/mL before heating and (1.83 +/-
+        0.32) x 10^3 CFU/mL after heating, as mean +/- SEM for three biological replicates.
+        Reported colony counts are 45, 47 and 48 at dilution 10^-5 before heating,
+        and 22, 12 and 21 without dilution after heating. The unequal dilution ranges
+        must be retained when interpreting the plates. No treatment-contrast P value
+        was identified in the inspected results. Lower CFU recovery does not separately
+        quantify all viable cells, dormancy or irreversible killing. Staining did
+        not detect endospores under the tested conditions; neither this observation
+        nor genomic predictions establishes molecular mediation of the colony-recovery
+        response.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -65,3 +158,11 @@ curation_history:
     and model evidence do not establish a selected owner-specific microbial causal
     contrast; no graph is inferred. Path: Environmental > Terrestrial > Soil > Lakeshore
     > Upland zone'
+- timestamp: '2026-12-15T10:29:02Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: upland_zone_romanenko2026_nc51_heat_recovery. Purified strain nc5.1T from
+    soil near Lake Syltran-Kel gave lower colony recovery after the heat challenge
+    than in the room-temperature aliquots. Three biological replicates were reported.
+    Reviewed in reviews/structured/20261215T102509Z-upland-zone-source-review/review.yaml.
+  llm_assisted: true

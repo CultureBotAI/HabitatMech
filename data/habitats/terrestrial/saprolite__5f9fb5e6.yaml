@@ -16,6 +16,82 @@ source_attestations:
   source_id: gold.ecosystem:5821
   source_label: Saprolite
   source_path: Environmental > Terrestrial > Soil > Vadose zone > Saprolite
+causal_graphs:
+- graph_id: vadose_saprolite_hall2016_acetate
+  title: Acetate increases extractable Fe(II) formation in a Guaba Ridge saprolite
+    slurry
+  description: A laboratory comparison uses Guaba Ridge saprolite sampled at 1.5-1.8
+    m. Vadose context follows the cited earlier site hydrology, not a moisture measurement
+    on the exact assay aliquots. Acetate increases the measured Fe reduction rate
+    during eight days of anaerobic slurry incubation. This does not isolate microbial
+    mediation, identify a taxon or protein, or measure an in situ weathering rate.
+  nodes:
+  - node_id: vadose_saprolite_hall2016_habitat
+    label: vadose zone saprolite
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.29bc65288a
+  - node_id: vadose_saprolite_hall2016_material
+    label: Guaba Ridge saprolite sampled at 1.5-1.8 m
+    node_type: HABITAT
+    description: Intermediate material from a tropical forest profile whose soil-to-saprolite
+      transition is approximately 1 m. Earlier site hydrology describes unsaturated
+      upper saprolite and perched saturation near bedrock. This is a site-context
+      interpretation, not a formal C-horizon assignment or identity with GOLD specimens.
+  - node_id: vadose_saprolite_hall2016_acetate
+    label: 0.5 mM sodium acetate in an eight-day anaerobic slurry incubation
+    node_type: EXPERIMENTAL_FACTOR
+    description: Compared with deionized-water control, without added iron or nitrate.
+      Material-to-water ratio 1:2; headspace 90% N2, 8% CO2 and 2% H2. Four treatment
+      replicates use material composited from three auger holes within a 15 m radius;
+      these are not four independent field sites.
+  - node_id: vadose_saprolite_hall2016_feii
+    label: 0.5 M HCl-extractable Fe(II) production rate
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Analytical readout of potential Fe reduction, measured by ferrozine
+      and reported per soil mass per day. Neither bulk-rock reduction nor microbial
+      cell abundance is the response encoded here.
+  edges:
+  - edge_id: vadose_saprolite_hall2016_context
+    subject: vadose_saprolite_hall2016_habitat
+    predicate: has_studied_habitat_example
+    object: vadose_saprolite_hall2016_material
+    description: Context edge with an explicit cross-study hydrological interpretation.
+    evidence:
+    - reference: https://doi.org/10.1007/s10533-016-0251-3
+      notes: Site description and sampling Methods identify Guaba Ridge saprolite
+        below approximately 1 m and a separate 1.5-1.8 m sample.
+    - reference: https://doi.org/10.1016/S0016-7037(97)00335-9
+      notes: Study area, hydrology Results and Figure 4 describe unsaturated upper
+        Guaba Ridge regolith with negative pressure heads, and perched saturation
+        near the saprolite-bedrock interface. This earlier site characterization does
+        not measure the exact 2010 assay aliquots.
+  - edge_id: vadose_saprolite_hall2016_assay
+    subject: vadose_saprolite_hall2016_material
+    predicate: provides_material_for
+    object: vadose_saprolite_hall2016_acetate
+    description: Material provenance for a laboratory perturbation.
+    evidence:
+    - reference: https://doi.org/10.1007/s10533-016-0251-3
+      notes: Chemical analyses and laboratory experiments describe the eight-day slurry
+        treatments. Only the intermediate-depth acetate versus water comparison is
+        selected. The deep acetate-plus-nitrate arm used a different depth in that
+        same slurry experiment. A separate surface glucose experiment used non-slurried
+        material.
+  - edge_id: vadose_saprolite_hall2016_response
+    subject: vadose_saprolite_hall2016_acetate
+    predicate: increases
+    object: vadose_saprolite_hall2016_feii
+    description: The acetate treatment has a higher measured reduction rate than the
+      water control.
+    evidence:
+    - reference: https://doi.org/10.1007/s10533-016-0251-3
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Results and publisher Figure 5a show distinct b versus a significance
+        groups at 1.5-1.8 m (ANOVA/Tukey p<0.05; n=4 per treatment). The endpoint
+        is extractable Fe(II) formation. No sterile matched-material contrast isolates
+        biological mediation, and no significant amendment response in cultivable
+        Fe reducer abundance is reported at this depth.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -62,3 +138,12 @@ curation_history:
     not a broader material class. Exclude only this guarded GOLD contribution; retain
     independent rock or saprolite superclasses, source identity and raw attestations.
     https://github.com/CultureBotAI/HabitatMech/issues/2433
+- timestamp: '2026-12-15T10:29:01Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: vadose_saprolite_hall2016_acetate. At 1.5–1.8 m, acetate increased Fe reduction
+    relative to the water control in anaerobic saprolite slurries, measured by formation
+    of acid-extractable Fe(II). Four assay replicates per treatment. The nitrate-plus-acetate
+    result was measured in deeper material from the same slurry experiment. Reviewed
+    in reviews/structured/20261215T102505Z-saprolite--5f9fb5e6-source-review/review.yaml.
+  llm_assisted: true

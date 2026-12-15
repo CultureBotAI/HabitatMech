@@ -1,0 +1,79 @@
+identifier: ENVO:01000003
+causal_graphs:
+- graph_id: oil_well_oceanotoga2011_fermentation
+  title: Glucose fermentation by a Bombay High well-fluid isolate
+  description: One strain-specific laboratory example; sampling and isolation edges encode provenance.
+    It does not establish a field process or indigenous reservoir origin.
+  nodes:
+  - node_id: oil_well_oceanotoga2011_habitat
+    label: oil well
+    node_type: HABITAT
+    grounding: ENVO:01000003
+    description: The studied example comprises offshore oil-producing wellheads at Bombay High, India.
+  - node_id: oil_well_oceanotoga2011_fluid
+    label: Sampled Bombay High formation fluid
+    node_type: HABITAT
+    description: Wellhead fluid partly mixed with injected seawater; a sampled material, not the well
+      identity.
+  - node_id: oil_well_oceanotoga2011_strain
+    label: Oceanotoga teriensis OCT74T
+    node_type: TAXON
+    description: 'Purified culture: JCM 15580T = LMG 24865T. Possible seawater origin remains unresolved.'
+  - node_id: oil_well_oceanotoga2011_fermentation
+    label: Glucose fermentation in OCT74T culture
+    node_type: BIOLOGICAL_PROCESS
+    description: Anaerobic laboratory metabolism; no rate or yield is assigned.
+  - node_id: oil_well_oceanotoga2011_hydrogen
+    label: Hydrogen
+    node_type: CHEMICAL
+    description: Reported gaseous fermentation product measured in culture headspace.
+  edges:
+  - edge_id: oil_well_oceanotoga2011_sampling
+    subject: oil_well_oceanotoga2011_habitat
+    predicate: provides_sampled_fluid
+    object: oil_well_oceanotoga2011_fluid
+    description: Sampling provenance.
+    evidence:
+    - reference: DOI:10.1099/ijs.0.018036-0
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: 'Page 554: formation-fluid collection at wellheads, December 2007–January 2008.'
+  - edge_id: oil_well_oceanotoga2011_isolation
+    subject: oil_well_oceanotoga2011_fluid
+    predicate: yields_isolated_culture_of
+    object: oil_well_oceanotoga2011_strain
+    description: Isolation provenance, not evidence of native reservoir residence.
+    evidence:
+    - reference: DOI:10.1099/ijs.0.018036-0
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Pages 554–555: repeated single-colony purification; page 558: possible injected-seawater
+        origin.'
+  - edge_id: oil_well_oceanotoga2011_metabolism
+    subject: oil_well_oceanotoga2011_strain
+    predicate: performs_in_culture
+    object: oil_well_oceanotoga2011_fermentation
+    evidence:
+    - reference: DOI:10.1099/ijs.0.018036-0
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Pages 555–556 and species description: tested glucose utilization and fermentation-product
+        characterization.'
+  - edge_id: oil_well_oceanotoga2011_product
+    subject: oil_well_oceanotoga2011_fermentation
+    predicate: produces
+    object: oil_well_oceanotoga2011_hydrogen
+    evidence:
+    - reference: DOI:10.1099/ijs.0.018036-0
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Page 556: headspace GC with thermal-conductivity detection identifies hydrogen. Qualitative
+        product claim; no blank-adjusted effect, field flux or molecular mediator is inferred.'
+curation_history:
+- timestamp: '2026-12-15T10:29:02Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: oil_well_oceanotoga2011_fermentation. The authors report hydrogen in the headspace of a glucose-fermenting
+    culture of OCT74T, isolated from formation fluids sampled at Bombay High wellheads. The constructed
+    well retains its well parent. Its surrounding deep subsurface is a location context. Reviewed in reviews/structured/20261215T102507Z-oil-well-source-review/review.yaml.
+  llm_assisted: true

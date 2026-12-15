@@ -32,8 +32,104 @@ characteristic_taxa:
   score: 4.0
   rank: 2
   candidate_pool: 2
+causal_graphs:
+- graph_id: crevice_uam816_light_scytonemin
+  title: Added UVA increases day-6 scytonemin content in a calcite-fissure isolate
+  description: Chroococcidiopsis UAM816 originated from calcite fissures in the Atacama
+    Desert. Three context and provenance edges connect this source habitat to a laboratory
+    light comparison. The response edge records higher total scytonemin per dry biomass
+    after six days with added UVA than with the same PAR alone. It does not establish
+    biosynthetic flux, pigment-mediated protection, field activity or a response shared
+    by all crevice organisms.
+  nodes:
+  - node_id: crevice_casero2021_habitat
+    label: crevice
+    node_type: HABITAT
+    grounding: ENVO:01000294
+    description: Rock-fissure habitat; the studied example is a network of deep fissures
+      in calcite.
+  - node_id: crevice_casero2021_context
+    label: Chasmoendolithic calcite fissures at Valle de la Luna
+    node_type: HABITAT
+    description: The cited source-habitat study describes calcite fissure colonisation
+      extending 20-30 mm into rocks. This depth describes the studied habitat, not
+      a measured depth assigned to the exact UAM816 isolation point.
+  - node_id: crevice_casero2021_isolate
+    label: Chroococcidiopsis UAM816
+    node_type: TAXON
+    description: Culture originally isolated from calcite chasmoendolithic habitat
+      in Valle de la Luna. The assay cultures were not axenic; the authors report
+      a small heterotrophic contribution. No exact taxon, sequence or protein accession
+      is assigned.
+  - node_id: crevice_casero2021_factor
+    label: Added UVA during six days of PAR exposure
+    node_type: EXPERIMENTAL_FACTOR
+    description: Membrane-supported UAM816 cultures on BG11 agar received 40 W m^-2
+      PAR plus 2 W m^-2 UVA (315-400 nm), compared with the same PAR alone. The study
+      reports triplicate experiments.
+  - node_id: crevice_casero2021_scytonemin
+    label: Scytonemin
+    node_type: CHEMICAL
+    description: Total pigment measured by HPLC and normalized to dry biomass. Reduced
+      and oxidized forms were detected, but their original proportions were not established.
+  edges:
+  - edge_id: crevice_casero2021_context_edge
+    subject: crevice_casero2021_habitat
+    predicate: has_studied_habitat_example
+    object: crevice_casero2021_context
+    description: Habitat context, not a causal edge or a claim that every crevice
+      is calcite.
+    evidence:
+    - reference: https://doi.org/10.5194/bg-10-2439-2013
+      notes: DiRuggiero et al. 2013, rock micromorphology results, Figure 2 and discussion
+        describe the Valle de la Luna calcite habitat as deep cracks and fissures,
+        with colonisation as deep as 20-30 mm. The rock interior is distinct from
+        soil or a human gingival crevice.
+  - edge_id: crevice_casero2021_isolation
+    subject: crevice_casero2021_context
+    predicate: provides_isolation_source_for
+    object: crevice_casero2021_isolate
+    description: Source-to-isolate provenance.
+    evidence:
+    - reference: PMID:33537015
+      notes: Culture Organisms and Conditions identifies UAM816 as isolated from a
+        chasmoendolithic microhabitat within calcite from Valle de la Luna, Atacama.
+        UAM813 is a separate halite isolate and is not the subject of this graph.
+  - edge_id: crevice_casero2021_assay
+    subject: crevice_casero2021_isolate
+    predicate: is_used_in_experimental_comparison
+    object: crevice_casero2021_factor
+    description: The isolated culture is used in the controlled light comparison.
+    evidence:
+    - reference: PMID:33537015
+      notes: Culture methods describe BG11 cultures filtered onto membranes, transferred
+        to BG11 agar and acclimated for 48 hours before PAR versus PAR plus UVA exposure.
+        Scytonemin was sampled over 15 days; the selected comparison is day 6. These
+        are laboratory conditions, not native rock-fissure conditions; cultures were
+        not axenic.
+  - edge_id: crevice_casero2021_response
+    subject: crevice_casero2021_factor
+    predicate: increases_dry_mass_normalized_content_of
+    object: crevice_casero2021_scytonemin
+    description: At day 6, total scytonemin content is higher with added UVA than
+      with PAR alone.
+    evidence:
+    - reference: PMID:33537015
+      notes: Scytonemin Production results and the visually checked lower panel of
+        Figure 3 report 29.6 +/- 5.1 versus 11.4 +/- 3.9 micrograms scytonemin per
+        mg dry weight at day 6 (mean +/- SD), with a between-treatment t-test p <
+        0.05. HPLC quantifies extracted total pigment. The response is not assigned
+        to every timepoint, a biosynthetic rate, a particular redox form or protective
+        mediation.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-15T10:29:01Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'crevice_uam816_light_scytonemin. Day 6, UAM816 calcite-fissure-derived
+    culture: UVA plus PAR gave 29.6 ± 5.1 versus 11.4 ± 3.9 micrograms total scytonemin
+    per mg dry mass under PAR alone. Reviewed in reviews/structured/20261215T102500Z-crevice-source-review/review.yaml.'
+  llm_assisted: true

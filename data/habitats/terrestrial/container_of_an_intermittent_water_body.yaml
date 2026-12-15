@@ -184,8 +184,101 @@ characteristic_taxa:
   score: 4.0
   rank: 25
   candidate_pool: 42
+causal_graphs:
+- graph_id: intermittent_basin_carrino2012_nitrate_response
+  title: Nitrate response in soil sampled from intermittent vernal-pool basins
+  description: One soil microcosm example linked to its intermittent-basin setting.
+    The first two edges describe sampling and assay provenance. This reuses the Carrino-Kyker
+    2012 experiment already represented for vernal pool wetland soil; it is not independent
+    replication or evidence of a general basin response. The selected pH-6 comparison
+    measures headspace nitrous oxide under imposed anoxia and acetylene.
+  nodes:
+  - node_id: intermittent_basin_carrino2012_basin
+    label: container of an intermittent water body
+    node_type: HABITAT
+    grounding: ENVO:00000549
+    description: The studied example is the landform basin of a seasonal vernal pool,
+      distinct from the water it temporarily contains and its soil material.
+  - node_id: intermittent_basin_carrino2012_soil
+    label: vernal pool wetland soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.30027d024a
+    description: Top 2–5 cm soil collected from four flooded vernal pools in northeastern
+      Ohio in November 2007, then air-dried, sieved through 2 mm and premixed. The
+      jars are replicates of this mixture, not independent field-pool replicates.
+  - node_id: intermittent_basin_carrino2012_nitrate
+    label: Nitrate pulse versus water control at pH 6 in flooded soil microcosms
+    node_type: EXPERIMENTAL_FACTOR
+    description: Six jars per treatment, each with 50 g premixed soil, an equal mass
+      of sterile sand, 800 mg beech leaf disks and 150 mL autoclaved deionized water.
+      Incubation was at 16 ± 1 degrees C with a 12-hour light/dark cycle. pH was adjusted
+      with acid/base additions. On day 29, the nitrate arm received 10 mg nitrate-N
+      as KNO3 in 20 mL solution; controls received sterile deionized water. This is
+      a soil–sand–leaf system, so the endpoint is not assigned exclusively to soil
+      organisms.
+  - node_id: intermittent_basin_carrino2012_n2o
+    label: Nitrous oxide
+    node_type: CHEMICAL
+    description: Headspace N2O measured by gas chromatography with electron-capture
+      detection on days 30 and 31. Vacuum/N2 purging and acetylene addition imposed
+      assay conditions intended to measure potential denitrification. Dissolved N2O
+      was omitted, headspace pressure was not controlled during sampling, and jars
+      were opened after 16 hours before acetylene was replenished. The result is not
+      an in situ emission rate or an isotope-resolved nitrate fate.
+  edges:
+  - edge_id: intermittent_basin_carrino2012_sampling
+    subject: intermittent_basin_carrino2012_basin
+    predicate: provides_studied_soil
+    object: intermittent_basin_carrino2012_soil
+    description: Sampling context, not a causal effect of landform identity.
+    evidence:
+    - reference: PMID:22530997
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Introduction pp. 660–661 and sampling Methods p. 661 describe seasonal
+        shallow vernal pools and collection of their surface soil while flooded. Assigning
+        their physical basins to ENVO:00000549 is a curator interpretation of that
+        setting; water and sampled soil are not equated with the container.
+  - edge_id: intermittent_basin_carrino2012_has_assay
+    subject: intermittent_basin_carrino2012_soil
+    predicate: has_experimental_assay
+    object: intermittent_basin_carrino2012_nitrate
+    evidence:
+    - reference: PMID:22530997
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Original Methods, experimental design and potential-denitrification
+        assay: a four-pH by three-N-treatment factorial experiment used six jars per
+        condition. This graph selects pH 6, nitrate addition versus water control.
+        Field soils were premixed; leaf disks came from a separate beech-leaf collection.
+        This edge records habitat-to-assay context, not that habitat identity causes
+        the intervention.'
+  - edge_id: intermittent_basin_carrino2012_nitrate_n2o
+    subject: intermittent_basin_carrino2012_nitrate
+    predicate: increases
+    object: intermittent_basin_carrino2012_n2o
+    evidence:
+    - reference: PMID:22530997
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Original Results and Figure 3, visually inspected: the pH-6 nitrate
+        treatment had detectable acetylene-block N2O on days 30 and 31, whereas the
+        water control was below detection. Below detection does not mean zero. Figure
+        3 p values compare pH levels within nitrate treatments; they do not test the
+        nitrate-versus-water contrast, so no between-treatment significance or numerical
+        effect size is claimed. No sterilization control or isotope tracer establishes
+        an exclusive biological pathway or the origin of each N atom. Community profiles
+        and the later pooled metagenomes are not causal microbial mediators.'
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-15T10:29:02Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: intermittent_basin_carrino2012_nitrate_response. At pH 6, nitrate-amended
+    jars gave detectable acetylene-block headspace N₂O on days 30 and 31; water controls
+    were below detection. The six jars per condition used soil pooled from four vernal
+    pools. Reviewed in reviews/structured/20261215T102508Z-container-of-an-intermittent-water-body-source-review/review.yaml.
+  llm_assisted: true
