@@ -51,6 +51,46 @@ causal_graphs:
         factors together and does not isolate nitrate, anoxia or inoculation. Methods
         and Figure 4a differ on the post-flood date; no exact interval or bar-height
         estimate is encoded. No organism or protein is assigned.'
+- graph_id: vindel_riparian_soil_reach_redox
+  title: Riparian soil redox potential along tranquil and turbulent reaches of the
+    Vindel River
+  description: During the 2001 snowmelt flood recession in northern Sweden, Renöfält
+    and colleagues compared riverbank soils at the transition from herbaceous vegetation
+    to shrubs. The measurements represent those sites and dates.
+  nodes:
+  - node_id: vindel_riparian_soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.0a25c948fa
+    label: unclassified riparian soil
+  - node_id: vindel_reach_type
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Tranquil versus turbulent river reaches
+  - node_id: vindel_soil_redox
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Soil oxidation–reduction potential at 15 cm depth
+  edges:
+  - edge_id: vindel_soil_reach_comparison
+    subject: vindel_riparian_soil
+    predicate: was_studied_across
+    object: vindel_reach_type
+    evidence:
+    - reference: DOI:10.1111/j.1365-2664.2006.01223.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The field team installed platinum electrodes in riparian soil at six
+        Vindel River sites in June 2001. Probe tips reached 15 cm below the ground
+        along the herb–shrub transition.
+  - edge_id: vindel_tranquil_reach_lower_orp
+    subject: vindel_reach_type
+    predicate: was_associated_with_lower
+    object: vindel_soil_redox
+    evidence:
+    - reference: DOI:10.1111/j.1365-2664.2006.01223.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Soil redox potential averaged 66.8 mV lower along tranquil reaches across
+        the five July dates in Figure 6. The reach difference was significant on three
+        dates. Reach type also varied with substrate and channel geometry.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -110,4 +150,10 @@ curation_history:
   changes: 'Add the bounded mechanism graph assessed in immutable review 20261212T194040Z-riparian-current-precision-proposal.
     Preserve the reviewed experimental, material and measurement scope; shared evidence
     is not independent replication. Sources: DOI:10.1029/2012JG001950.'
+  llm_assisted: true
+- timestamp: '2026-12-15T22:29:45Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the observed soil redox comparison for the two Vindel River reach types.
+    Scientific review 20261215T222905Z-vindel-riparian-soil.
   llm_assisted: true
