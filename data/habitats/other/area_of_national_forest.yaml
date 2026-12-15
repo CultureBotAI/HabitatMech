@@ -34,8 +34,70 @@ characteristic_taxa:
   score: 3.0
   rank: 1
   candidate_pool: 1
+causal_graphs:
+- graph_id: white_mountain_national_forest_soil_response_to_snow_removal
+  title: Soil cooling and fine-root injury after snow removal at Hubbard Brook
+  description: Plots at Hubbard Brook Experimental Forest in New Hampshire's White
+    Mountain National Forest received an early-winter snow removal treatment for two
+    winters. The study compared soil temperatures and sugar maple root condition with
+    nearby reference plots.
+  nodes:
+  - node_id: white_mountain_national_forest_habitat
+    label: area of national forest
+    node_type: HABITAT
+    grounding: ENVO:00000360
+  - node_id: hubbard_brook_snow_removal
+    label: six weeks of early-winter snow removal at Hubbard Brook
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: hubbard_brook_soil_temperature
+    label: minimum winter soil temperature at 7 cm depth
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: hubbard_brook_fine_root_leakage
+    label: relative electrolyte leakage from sugar maple fine roots
+    node_type: BIOLOGICAL_PROCESS
+  edges:
+  - edge_id: white_mountain_forest_plot_treatment
+    subject: white_mountain_national_forest_habitat
+    predicate: included_plots_subject_to
+    object: hubbard_brook_snow_removal
+    evidence:
+    - reference: DOI:10.1007/s00442-012-2393-x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Four 13 by 13 m plots received the treatment in December 2008 and December
+        2009. Four plots retained their natural snowpack. Researchers left a shallow
+        protective layer of snow on the treatment plots.
+  - edge_id: hubbard_brook_removal_lowers_shallow_soil_minimum
+    subject: hubbard_brook_snow_removal
+    predicate: decreased
+    object: hubbard_brook_soil_temperature
+    evidence:
+    - reference: DOI:10.1007/s00442-012-2393-x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In Table 1, mean winter minima at 7 cm were −3.99 °C in treated plots
+        and 0.23 °C in reference plots in 2008–2009 (P = 0.0003). The corresponding
+        values in 2009–2010 were −3.63 °C and 0.28 °C (P = 0.0061).
+  - edge_id: hubbard_brook_removal_increases_fine_root_leakage
+    subject: hubbard_brook_snow_removal
+    predicate: increased
+    object: hubbard_brook_fine_root_leakage
+    evidence:
+    - reference: DOI:10.1007/s00442-012-2393-x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In April 2010, sugar maple fine roots from the treated plots showed 37%
+        greater relative electrolyte leakage than roots from reference plots (Figure
+        1, P = 0.005). The authors interpreted this as sublethal injury.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-15T15:14:01Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Record lower minimum soil temperatures and increased fine-root electrolyte
+    leakage after snow removal in White Mountain National Forest. DOI:10.1007/s00442-012-2393-x.
+    Scientific review 20261215T151221Z-white-mountain-national-forest-soil-cooling.
+  llm_assisted: true
