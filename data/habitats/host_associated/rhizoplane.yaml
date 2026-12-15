@@ -155,6 +155,46 @@ causal_graphs:
         exchange. The Discussion explicitly leaves the root polysaccharide-trigger
         mechanism unresolved; in-vitro pellicle experiments are not substituted for
         root evidence.
+- graph_id: delaware_rice_root_plaque_seasonal_iron
+  title: Seasonal accumulation of iron in plaque on rice root surfaces
+  description: Chan and colleagues followed rice in 12 outdoor paddy plots in Newark,
+    Delaware. They measured iron extractable from deposits on the roots at five growth
+    stages.
+  nodes:
+  - node_id: rice_root_surface
+    node_type: HABITAT
+    grounding: ENVO:01001181
+    label: rhizoplane
+  - node_id: rice_seasonal_stage
+    node_type: EXPERIMENTAL_FACTOR
+    label: Sampling stage of paddy-grown rice from vegetative growth to harvest
+  - node_id: rice_plaque_iron
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Extractable iron in surface plaque per gram of dry root
+  edges:
+  - edge_id: rice_surface_stage_series
+    subject: rice_root_surface
+    predicate: was_sampled_across
+    object: rice_seasonal_stage
+    evidence:
+    - reference: DOI:10.1128/aem.00570-23
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The investigators collected a different rice plant in each of the 12
+        outdoor paddy plots at each sampling time. They removed the rhizosphere soil
+        before extracting the plaque iron.
+  - edge_id: rice_stage_plaque_iron
+    subject: rice_seasonal_stage
+    predicate: was_associated_with_increasing
+    object: rice_plaque_iron
+    evidence:
+    - reference: DOI:10.1128/aem.00570-23
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 1A gives the plot-level time series. The fastest increases occurred
+        from days 71 to 88 and 88 to 98 after transplanting, from heading through
+        harvest. This comparison follows the growing season and does not isolate the
+        effect of plant development.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -207,4 +247,10 @@ curation_history:
     experimental scope and stable graph/node/edge identifier. These items are NO_QUOTE,
     not validated abstract quotations. No evidence exception is added; strict evidence
     revalidation is pending.'
+  llm_assisted: true
+- timestamp: '2026-12-15T22:07:50Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the plaque iron time course as a field observation with its sampling
+    compartment and normalization. Scientific review 20261215T220702Z-rice-field-root-plaque.
   llm_assisted: true
