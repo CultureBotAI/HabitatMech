@@ -1,0 +1,69 @@
+identifier: habitatmech:GOLD.9f9173804a
+causal_graphs:
+- graph_id: heron_island_coastal_sand_oxygen_exchange
+  title: Oxygen exchange across coastal carbonate sand at Heron Island
+  description: Investigators measured oxygen exchange in benthic chambers over shallow sand at Shark
+    Bay on the eastern shore of Heron Island, Australia. Two field incubations compared light conditions
+    and chamber stirring.
+  nodes:
+  - node_id: heron_marine_coastal_sand
+    node_type: HABITAT
+    label: Sand
+    grounding: habitatmech:GOLD.9f9173804a
+    description: Permeable marine carbonate sand at Shark Bay was enclosed in place at low tide.
+  - node_id: heron_field_chambers
+    node_type: EXPERIMENTAL_FACTOR
+    label: Light and dark chambers over intact sand
+    description: Oxygen sensors monitored the water above the sediment in chambers that admitted
+      daylight or were covered. A rotating disk controlled the stirring in each chamber.
+  - node_id: heron_light_dark_net_flux
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Net release of oxygen in daylight and uptake in darkness
+    description: With all chambers stirred at 20 rpm in the second incubation, mean outward oxygen
+      flux was 78.6 mmol m⁻² d⁻¹ in two daylight chambers. Four dark chambers had a mean inward flux
+      of 67.2 mmol m⁻² d⁻¹.
+  - node_id: heron_dark_stirring_oxygen
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Greater oxygen uptake in the faster-stirred dark chamber
+    description: During the first incubation, oxygen uptake was 55.8 mmol m⁻² d⁻¹ at 20 rpm and 25.4
+      mmol m⁻² d⁻¹ at 10 rpm. Each value describes one dark chamber.
+  edges:
+  - edge_id: heron_coastal_sand_field_incubation
+    subject: heron_marine_coastal_sand
+    predicate: has_studied_condition
+    object: heron_field_chambers
+    evidence:
+    - reference: https://doi.org/10.1016/j.ecss.2003.08.013
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Rasheed and colleagues placed chambers directly over the carbonate sand at Shark Bay.
+        The accepted article in Chapter 5 of Wild’s dissertation describes the site and both in situ
+        incubations.
+  - edge_id: heron_illumination_changes_net_flux
+    subject: heron_field_chambers
+    predicate: shows_light_dependent_change_in
+    object: heron_light_dark_net_flux
+    evidence:
+    - reference: https://doi.org/10.1016/j.ecss.2003.08.013
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Chapter 5, Tables 2 and 3, incubation 2. The flux signs are positive for release from
+        sediment and negative for uptake. All six chambers had the same stirring setting.
+  - edge_id: heron_dark_stirring_observation
+    subject: heron_field_chambers
+    predicate: yielded_observed_contrast_in
+    object: heron_dark_stirring_oxygen
+    evidence:
+    - reference: https://doi.org/10.1016/j.ecss.2003.08.013
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Tables 2 and 3 and Figure 2, incubation 1. The fast and slow dark conditions each had
+        one chamber. Oxygen influx into the sediment was roughly twice as large in the faster-stirred
+        chamber.
+curation_history:
+- timestamp: '2026-12-15T18:02:43Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the local field chamber oxygen fluxes and distinguish the replicated light comparison
+    from the single-chamber stirring comparison. Scientific review 20261215T180206Z-heron-coastal-sand-oxygen.
+  llm_assisted: true
