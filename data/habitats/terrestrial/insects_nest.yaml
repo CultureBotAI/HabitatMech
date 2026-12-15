@@ -20,6 +20,90 @@ source_attestations:
   assertion_count: 1
   assertion_unit: ORGANISM
   notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: insect_nest_streptomyces107_fungal_growth
+  title: 'Termite nest isolate Streptomyces #107 reduces fungal growth in a plate
+    assay'
+  description: An isolate from fecal nest material of laboratory-maintained Hodotermopsis
+    sjostedti was tested against Metarhizium anisopliae NBRC 31961. The first three
+    edges preserve habitat, material and isolate provenance; the final edge records
+    the controlled dual-culture response. No specific antibiotic, field effect or
+    property of all insect nests is inferred.
+  nodes:
+  - node_id: insect_nest_nakashima2025_habitat
+    label: insect nest
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.076eb28273
+    description: The studied example is a Hodotermopsis sjostedti nest maintained
+      in a laboratory breeding case.
+  - node_id: insect_nest_nakashima2025_material
+    label: Fecal nest material from laboratory termite colonies
+    node_type: HABITAT
+    description: Actinobacteria were isolated from nest material collected from six
+      laboratory breeding cases. This material is a studied component, not the identity
+      of every insect nest.
+  - node_id: insect_nest_nakashima2025_isolate
+    label: 'Streptomyces isolate #107'
+    node_type: TAXON
+    description: One nest-material isolate selected for experiments. The paper reports
+      16S similarity to S. murinus; no exact taxon identifier, sequence accession
+      or protein instance is assigned here.
+  - node_id: insect_nest_nakashima2025_factor
+    label: 'Streptomyces #107 pre-established in dual-culture plates'
+    node_type: EXPERIMENTAL_FACTOR
+    description: Streptomyces was grown at the edge of ISP2 agar for five days before
+      a fungal plug was added on the opposite side. Five plates with and five without
+      Streptomyces were compared for the selected fungal strain.
+  - node_id: insect_nest_nakashima2025_growth
+    label: Mycelial growth of Metarhizium anisopliae NBRC 31961
+    node_type: BIOLOGICAL_PROCESS
+    description: Fungal growth area was compared between dual-culture conditions.
+      This graph records a qualitative reduction and does not assign a numerical effect
+      size.
+  edges:
+  - edge_id: insect_nest_nakashima2025_material_context
+    subject: insect_nest_nakashima2025_habitat
+    predicate: has_studied_material_component
+    object: insect_nest_nakashima2025_material
+    description: Nest-to-material context, not a subtype or causal claim.
+    evidence:
+    - reference: PMID:40604166
+      notes: Introduction and Isolation of actinobacteria identify fecal nest material
+        and collections from six laboratory H. sjostedti breeding cases. The source
+        colonies originated in Japan; the isolation material was obtained in the laboratory.
+  - edge_id: insect_nest_nakashima2025_isolation
+    subject: insect_nest_nakashima2025_material
+    predicate: provides_isolation_source_for
+    object: insect_nest_nakashima2025_isolate
+    description: Material-to-isolate provenance.
+    evidence:
+    - reference: PMID:40604166
+      notes: 'Results, Figure 2b,c and isolation methods describe nest-material isolates
+        and selection of Streptomyces #107. Reference sequences in the phylogeny do
+        not establish the accession of the assayed isolate.'
+  - edge_id: insect_nest_nakashima2025_assay
+    subject: insect_nest_nakashima2025_isolate
+    predicate: is_used_in_experimental_comparison
+    object: insect_nest_nakashima2025_factor
+    description: The isolated strain supplies the experimentally varied biological
+      component.
+    evidence:
+    - reference: PMID:40604166
+      notes: Antimicrobial activity methods describe pre-establishment of the Streptomyces
+        isolate on ISP2 agar before adding the fungal plug. Statistical analysis specifies
+        with/without Streptomyces treatments, five replicates each.
+  - edge_id: insect_nest_nakashima2025_response
+    subject: insect_nest_nakashima2025_factor
+    predicate: reduces
+    object: insect_nest_nakashima2025_growth
+    description: 'Fungal mycelial growth is lower in plates containing pre-established
+      Streptomyces #107.'
+    evidence:
+    - reference: PMID:40604166
+      notes: 'Figure 3a,c and Results report lower M. anisopliae growth with Streptomyces
+        #107 than without it; the Wilcoxon rank-sum comparison has P=0.0210. Methods
+        identify NBRC 31961 and fungal growth area. The comparison does not isolate
+        a particular antimicrobial compound or prove a field effect.'
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -57,3 +141,22 @@ curation_history:
     edge is inferred. Preserve the identifier, animal-habitation parent, definition,
     exact synonym, source count and existing grounding/mapping status. Path: Environmental
     > Terrestrial > Nest > Insects nest'
+- timestamp: '2026-12-15T04:34:22Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'insect_nest_streptomyces107_fungal_growth: Add Termite nest isolate Streptomyces
+    #107 reduces fungal growth in a plate assay. An isolate from fecal nest material
+    of laboratory-maintained Hodotermopsis sjostedti was tested against Metarhizium
+    anisopliae NBRC 31961. The first three edges preserve habitat, material and isolate
+    provenance; the final edge records the controlled dual-culture response. No specific
+    antibiotic, field effect or property of all insect nests is inferred. Evidence:
+    PMID:40604166. Streptomyces #107 isolated from laboratory termite nest material
+    reduces M. anisopliae NBRC 31961 growth in a controlled plate comparison. Preserve
+    nest, material and isolate provenance. No antibiotic mediation or universal insect-nest
+    property. Link the actual saved fixed68 finding head before persistence or application.
+    CC BY originals remain local after generic registration failures. Preserve source
+    attestations and previous actual events. The private composed projection exactly
+    matched the read individual proposal. Actual application, canary, regenerated
+    products and acceptance checks must be reported at execution; no actual event
+    is recorded by this plan. Actual saved scientific review: reviews/structured/20261215T005107Z-insect-nest-isolate-proposal-current/review.yaml.'
+  llm_assisted: true

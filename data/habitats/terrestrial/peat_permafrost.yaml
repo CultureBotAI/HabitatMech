@@ -7,14 +7,12 @@ habitat_category: TERRESTRIAL
 grounding_status: UNGROUNDED
 mapping_status: REVIEWED
 synonyms:
-- synonym_text: Peat permafrost
-  synonym_type: EXACT_SYNONYM
-  source: HabitatMech curation
 - synonym_text: frozen palsa peat
   synonym_type: EXACT_SYNONYM
   source: HabitatMech curation
 parent_habitats:
 - ENVO:00000134
+- habitatmech:GOLD.a369c928f0
 source_attestations:
 - source: GOLD
   source_id: gold.ecosystem:7689
@@ -136,7 +134,14 @@ curation_history:
     GOLD parent. The meta-analysis full methods were not inspected and are not asserted
     to lack relevant peat data. See issue #2386. This is a scoped evidence correction,
     not a new exhaustive ontology search. (source concept habitatmech:GOLD.78b905bd97)'
-- timestamp: '2026-12-10T00:00:00Z'
+- timestamp: '2026-12-10T12:16:24Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Added controlled Peera palsa permafrost pond-water responses from DOI:10.1029/2025JG008847.
+    Separate gas endpoints and preserve the pooled-replicate design and joint chemical/microbial
+    treatment scope.
+  llm_assisted: true
+- timestamp: '2026-12-12T00:00:00Z'
   curator: codex-gpt-6
   action: DEFINED
   changes: 'Defined as ''palsa peat permafrost'' under ENVO:00000134 ''permafrost''.
@@ -149,21 +154,40 @@ curation_history:
     The definition and exact synonyms are unchanged; the enclosing palsa landform
     is excluded separately as a context-only GOLD parent. The meta-analysis full methods
     were not inspected and are not asserted to lack relevant peat data. See issue
-    #2386. This is a scoped evidence correction, not a new exhaustive ontology search.'
-- timestamp: '2026-12-10T12:16:24Z'
+    #2386. This is a scoped evidence correction, not a new exhaustive ontology search.
+    Follow-up 2026-12-12: The unqualified source label Peat permafrost denotes a broader
+    frozen-peat material than the defined palsa-specific layer. Remove it from authored
+    exact synonyms and suppress its automatic displaced-label fallback. Retain frozen
+    palsa peat as exact, the full GOLD path and verbatim source label, material definition,
+    permafrost parent and the source-scoped pond-water graph. The separately retained
+    peat permafrost owner GOLD.dd598a891d supplies a native broader-material witness;
+    Baysinger 2025 DOI:10.1029/2025JG008847 supplies the directly inspected palsa
+    example. No identity merge is proposed.'
+- timestamp: '2026-12-12T00:00:00Z'
   curator: codex-gpt-6
-  action: ADD_CAUSAL_GRAPH
-  changes: Added controlled Peera palsa permafrost pond-water responses from DOI:10.1029/2025JG008847.
-    Separate gas endpoints and preserve the pooled-replicate design and joint chemical/microbial
-    treatment scope.
-  llm_assisted: true
-- timestamp: '2026-12-11T00:00:00Z'
+  action: CURATION_INPUT_RETIRED
+  changes: 'Retired application of gold_parent_exclusions.tsv row habitatmech:GOLD.78b905bd97;
+    the original row remains preserved with SHA256 5c54075fbc4a4a1d0258111d17a5856be0f90e104b47bf5d708f2b33de88d003.
+    Current owner: habitatmech:GOLD.78b905bd97. Expected restored parent: habitatmech:GOLD.a369c928f0.
+    Evidence: https://doi.org/10.1029/2025JG008847. Reassessed both current definitions:
+    palsa soil is soil forming part of a palsa, while this child is a perennially
+    frozen histic-peat layer within its core. Baysinger 2025 Methods 2.1-2.5 and Tables
+    1-2 directly describe the sampled frozen peat as the palsa permafrost soil horizon.
+    A layer of this soil material remains a soil material; the old whole-landform
+    objection does not justify suppressing the new soil parent. Retire only this exact
+    exclusion, preserving it as provenance and retaining the permafrost parent, source
+    attestations and scoped graph. No landform parent, active-layer identity or experimental
+    observation is transferred.'
+- timestamp: '2026-12-12T00:00:00Z'
   curator: codex-gpt-6
-  action: SOURCE_PARENT_EXCLUDED
-  changes: 'Excluded GOLD source-path parent contribution habitatmech:GOLD.a369c928f0
-    for habitatmech:GOLD.78b905bd97 (Environmental > Terrestrial > Soil > Palsa >
-    Peat permafrost). The record denotes a permafrost layer of frozen peat, not a
-    soil-material class. The new palsa soil parent is material within the landform
-    and is not a superclass of the layer; retain permafrost ENVO:00000134. Exact source
-    path retained. Reconciled upstream PR #2421 with the branch item review; no graph
-    or source observation is transferred. https://github.com/CultureBotAI/HabitatMech/issues/2460'
+  action: SOURCE_SYNONYM_EXCLUDED
+  changes: Omitted automatic retention of displaced source label 'Peat permafrost'
+    when defining habitatmech:GOLD.78b905bd97 as 'palsa peat permafrost'. Verbatim
+    source attestations are preserved. The unqualified source label Peat permafrost
+    denotes a broader frozen-peat material than the defined palsa-specific layer.
+    Remove it from authored exact synonyms and suppress its automatic displaced-label
+    fallback. Retain frozen palsa peat as exact, the full GOLD path and verbatim source
+    label, material definition, permafrost parent and the source-scoped pond-water
+    graph. The separately retained peat permafrost owner GOLD.dd598a891d supplies
+    a native broader-material witness; Baysinger 2025 DOI:10.1029/2025JG008847 supplies
+    the directly inspected palsa example. No identity merge is proposed.

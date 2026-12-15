@@ -1,0 +1,78 @@
+identifier: ENVO:00000264
+causal_graphs:
+- graph_id: seamount_loihi_pv1_iron_supplied_culture_growth
+  title: Growth of a Loihi Seamount iron-mat isolate in iron-supplied culture
+  description: A culture experiment with Mariprofundus ferrooxydans PV-1 isolated from a Loihi
+    Seamount hydrothermal iron mat. The graph concerns measured cell growth under the tested
+    conditions; it does not assign the mechanism to every seamount or infer measured carbon
+    fixation, a particular enzyme, or field productivity.
+  nodes:
+  - node_id: seamount
+    label: seamount
+    node_type: HABITAT
+    grounding: ENVO:00000264
+    description: Submerged mountain landform. The experiment uses an isolate from its hydrothermal
+      iron-mat component at Loihi.
+  - node_id: loihi_mat_isolate_pv1
+    label: Mariprofundus ferrooxydans PV-1
+    node_type: TAXON
+    description: PV-1, the assayed isolate identified as ATCC BAA-1019 / JCM 14766, originated
+      from a 1996 iron-mat sample at Naha Vents, Loihi, 1325 m depth. This is separate from
+      the PREGO association list.
+  - node_id: pv1_iron_supplied_microaerobic_culture
+    label: Iron supplied to microaerobic artificial-seawater cultures
+    node_type: EXPERIMENTAL_FACTOR
+    description: FeS gradient cultures or Fe0 particle cultures with limited oxygen. Figure
+      1 includes an agarose control without FeS. The tested culture conditions are not a description
+      of every seamount.
+  - node_id: pv1_cell_growth_in_iron_culture
+    label: PV-1 cell growth in iron-supplied culture
+    node_type: BIOLOGICAL_PROCESS
+    description: Growth assessed by direct cell counts in duplicate samples. This endpoint is
+      not a measured carbon-fixation flux or community primary productivity.
+  edges:
+  - edge_id: seamount_iron_mat_is_isolation_context_for_pv1
+    subject: seamount
+    predicate: provides isolation context for
+    object: loihi_mat_isolate_pv1
+    description: Habitat-to-isolate provenance through the sampled Loihi hydrothermal iron mat.
+    evidence:
+    - reference: PMID:17668050
+      notes: Source and growth conditions identifies the PV-1 iron-mat sample, Naha Vents location,
+        year and depth. The landform is not treated as the culture medium.
+  - edge_id: loihi_pv1_undergoes_assayed_growth
+    subject: loihi_mat_isolate_pv1
+    predicate: undergoes
+    object: pv1_cell_growth_in_iron_culture
+    description: The cultured PV-1 strain is the organism counted in the growth experiment.
+    evidence:
+    - reference: PMID:17668050
+      notes: Growth Methods and Figure 1 identify PV-1, daily destructive harvesting of two
+        plates, and direct counts. No exact UniProt mediator is assigned.
+  - edge_id: iron_supply_supports_pv1_growth_in_tested_cultures
+    subject: pv1_iron_supplied_microaerobic_culture
+    predicate: supports
+    object: pv1_cell_growth_in_iron_culture
+    description: Iron-supplied microaerobic cultures support PV-1 growth under the tested conditions.
+    evidence:
+    - reference: PMID:17668050
+      notes: Growth Results report growth with FeS and Fe0; Figure 1 includes the no-FeS agarose
+        control. The claim is qualitative and condition-specific. Discussion explicitly says
+        CO2 fixation had not been demonstrated; Fe0-to-Fe(II) chemistry is proposed rather than
+        directly established.
+curation_history:
+- timestamp: '2026-12-15T04:34:22Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'seamount_loihi_pv1_iron_supplied_culture_growth: Add Growth of a Loihi Seamount
+    iron-mat isolate in iron-supplied culture. A culture experiment with Mariprofundus ferrooxydans
+    PV-1 isolated from a Loihi Seamount hydrothermal iron mat. The graph concerns measured cell
+    growth under the tested conditions; it does not assign the mechanism to every seamount or
+    infer measured carbon fixation, a particular enzyme, or field productivity. Evidence: PMID:17668050.
+    Loihi PV-1 iron-supplied culture growth with explicit isolate provenance; six native RELATED
+    synonym corrections. Residual aliases remain open. Carbon fixation and a specific mediator
+    are not claimed; new PDF sharing is unverified. Preserve source attestations and prior actual
+    events. The private composed projection exactly matched the previously read proposal. Actual
+    application, canary, regenerated products and acceptance checks must be reported at execution;
+    this preparation records no event. Actual saved scientific review: reviews/structured/20261215T004957Z-seamount-isolate-growth-proposal-current/review.yaml.'
+  llm_assisted: true

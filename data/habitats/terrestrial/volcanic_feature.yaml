@@ -12,10 +12,9 @@ synonyms:
   synonym_type: EXACT_SYNONYM
   source: GOLD
 - synonym_text: volcanic landform
-  synonym_type: EXACT_SYNONYM
+  synonym_type: RELATED_SYNONYM
   source: ENVO
 parent_habitats:
-- ENVO:00000446
 - ENVO:01001884
 source_attestations:
 - source: GOLD
@@ -26,8 +25,103 @@ source_attestations:
   assertion_count: 64
   assertion_unit: ORGANISM
   notes: 3 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: volcanic_feature_mohammadi2019_oxygen_hydrogen_respiration
+  title: Low oxygen increases hydrogen-supported respiration in a Solfatara soil isolate
+  description: Mohammadi et al. varied oxygen in whole-cell assays of strain 4AC,
+    isolated from soil at the Solfatara crater within the Campi Flegrei caldera. This
+    volcanic-feature example uses methane-grown continuous-culture cells without prior
+    aeration, corresponding to Table 1 footnote g. The same experiment appears under
+    the caldera owner; it is one laboratory assay, not independent evidence for all
+    volcanic features.
+  nodes:
+  - node_id: volcanic_feature_mohammadi2019_habitat
+    label: volcanic feature
+    node_type: HABITAT
+    grounding: ENVO:00000094
+    description: Solfatara crater soil supplies the provenance of the cultured isolate
+      identified in the study as Methylacidimicrobium tartarophylax 4AC. The landform
+      is sampling context; its soil was not the respiration assay material.
+  - node_id: volcanic_feature_mohammadi2019_factor
+    label: Respiration-chamber oxygen below 40 micromolar compared with 100 micromolar
+    node_type: EXPERIMENTAL_FACTOR
+    description: Hydrogen-supported assays used whole-cell suspensions at 38 degrees
+      C and 1000 rpm. Cells had been grown continuously on methane under oxygen limitation
+      and were not pre-aerated.
+  - node_id: volcanic_feature_mohammadi2019_endpoint
+    label: Hydrogen-supported respiration of cultured whole cells
+    node_type: BIOLOGICAL_PROCESS
+    description: The dry-mass-normalized respiration rate was higher at lower chamber
+      oxygen. Duplicate measurements differed by no more than ten percent; this is
+      a laboratory cell-suspension response.
+  edges:
+  - edge_id: volcanic_feature_mohammadi2019_context
+    subject: volcanic_feature_mohammadi2019_habitat
+    predicate: provides_isolate_for_experimental_system
+    object: volcanic_feature_mohammadi2019_factor
+    evidence:
+    - reference: DOI:10.3389/fmicb.2019.02352
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'Materials and Methods, Microorganism and Medium Composition, page 3:
+        strain 4AC originated from Solfatara soil within the Campi Flegrei caldera.
+        Provenance only, not a field-response edge.'
+  - edge_id: volcanic_feature_mohammadi2019_response
+    subject: volcanic_feature_mohammadi2019_factor
+    predicate: increased_measured_hydrogen_supported_respiration
+    object: volcanic_feature_mohammadi2019_endpoint
+    evidence:
+    - reference: DOI:10.3389/fmicb.2019.02352
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Respiration Experiments, page 3; first Results subsection, page 4; Table
+        1, Continuous row marked g, page 5. Hydrogen-supported oxygen consumption
+        was below 1 at 100 micromolar O2 and 3.9 below 40 micromolar O2, expressed
+        in nmol O2/min/mg dry weight. Duplicate measurements differed by at most ten
+        percent. Retain the culture history and oxygen-consumption endpoint; no direct
+        hydrogen uptake rate, universal oxygen threshold, protein perturbation, formal
+        significance test, intact-soil response or field flux is inferred.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: EXACT.'
+- timestamp: '2026-12-14T00:00:00Z'
+  curator: codex-gpt-6
+  action: SOURCE_PARENT_EXCLUDED
+  changes: Excluded GOLD source-path parent contribution ENVO:00000446 for habitatmech:GOLD.7db97c2b91
+    (Environmental > Terrestrial > Volcanic). Exclude only the GOLD terrestrial-biome
+    context contribution to ENVO:00000094 volcanic feature. A volcanic landform is
+    not a biome. Preserve the independent ENVO:01001884 surface landform superclass,
+    canonical identity and definition, all three GOLD nodes and the 64 ORGANISM assertion
+    count. The separate 22-biosample triad summary describes environmental context
+    and sample material; it neither replaces the habitat identity nor supplies a causal
+    claim.
+- timestamp: '2026-12-14T00:00:00Z'
+  curator: codex-gpt-6
+  action: ANNOTATION_CORRECTED
+  changes: 'Corrected synonym_type for ''volcanic landform'' (ENVO) from ''EXACT_SYNONYM''
+    to ''RELATED_SYNONYM''. Evidence: https://raw.githubusercontent.com/EnvironmentOntology/envo/master/envo.obo.
+    The inspected original ENVO release 2026-10-23, SHA256 3b10403c67f51eac849623bc96de757744a3bf29815b3341d0cd1a0f547f4932,
+    types volcanic landform as RELATED. Correct only this exact record/source/text/old-value
+    annotation; retain the GOLD source label, identity, source path, counts and native
+    status. The general flat-synonym extraction issue remains outside this scoped
+    correction.'
+- timestamp: '2026-12-15T04:34:22Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'volcanic_feature_mohammadi2019_oxygen_hydrogen_respiration: Add Low oxygen
+    increases hydrogen-supported respiration in a Solfatara soil isolate. Mohammadi
+    et al. varied oxygen in whole-cell assays of strain 4AC, isolated from soil at
+    the Solfatara crater within the Campi Flegrei caldera. This volcanic-feature example
+    uses methane-grown continuous-culture cells without prior aeration, corresponding
+    to Table 1 footnote g. The same experiment appears under the caldera owner; it
+    is one laboratory assay, not independent evidence for all volcanic features. Evidence:
+    DOI:10.3389/fmicb.2019.02352. Exact GOLD biome-context parent exclusion, RELATED
+    ontology synonym correction, and one explicitly scoped Solfatara soil-isolate
+    assay reused from the caldera owner. No independent replication or whole-habitat
+    causal claim. Preserve source attestations and prior actual events. The private
+    composed projection exactly matched the previously read proposal. Actual application,
+    canary, regenerated products and acceptance checks must be reported at execution;
+    this preparation records no event. Actual saved scientific review: reviews/structured/20261215T004943Z-volcanic-feature-soil-isolate-proposal-current/review.yaml.'
+  llm_assisted: true
