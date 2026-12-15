@@ -1,0 +1,62 @@
+identifier: habitatmech:GOLD.96f7d4c555
+causal_graphs:
+- graph_id: salt_marsh_sediment_avalon_placement_properties
+  title: Physical properties of Avalon salt-marsh surface sediment more than six years after thin-layer placement
+  description: >-
+    In August 2023, Cheng et al. compared surface sediment from two vegetated Avalon marsh sites where dredged sediment had been placed in 2016 with one vegetated site that received no placement. The placement sites had higher dry bulk density and lower gravimetric moisture content.
+  nodes:
+  - node_id: avalon_salt_marsh_sediment
+    label: Salt marsh sediment
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.96f7d4c555
+    description: Surface sediment from vegetated sites in the coastal salt marsh near Avalon, New Jersey.
+  - node_id: avalon_sediment_placement_comparison
+    label: Sites with prior thin-layer placement of dredged sediment and a contemporaneous untreated site
+    node_type: EXPERIMENTAL_FACTOR
+    description: The retrospective comparison used the upper 0–5 cm at three stations per site. Duplicate cores were combined within each station.
+  - node_id: avalon_surface_sediment_bulk_density
+    label: Dry bulk density of the surface sediment
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: avalon_surface_sediment_gravimetric_moisture
+    label: Gravimetric moisture content of the surface sediment
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: avalon_sediment_restoration_context
+    subject: avalon_salt_marsh_sediment
+    predicate: was_sampled_in
+    object: avalon_sediment_placement_comparison
+    evidence:
+    - reference: DOI:10.3389/fevo.2025.1605785
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: >-
+        Cheng et al. (2025), sections 2.1–2.3 and Figure 1. More than six years after restoration, the authors sampled two vegetated sites with sediment placement and one vegetated untreated site. The nine station composites came from 18 surface cores.
+  - edge_id: avalon_bulk_density_contrast
+    subject: avalon_sediment_placement_comparison
+    predicate: was_associated_with_higher
+    object: avalon_surface_sediment_bulk_density
+    evidence:
+    - reference: DOI:10.3389/fevo.2025.1605785
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: >-
+        Cheng et al. (2025), section 3.1 and Table 1. Mean dry bulk density was 0.66 g/cm³ at the placement sites and 0.24 g/cm³ at the untreated site. These are contemporaneous treatment and control means following the nonrandomized restoration.
+  - edge_id: avalon_moisture_content_contrast
+    subject: avalon_sediment_placement_comparison
+    predicate: was_associated_with_lower
+    object: avalon_surface_sediment_gravimetric_moisture
+    evidence:
+    - reference: DOI:10.3389/fevo.2025.1605785
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: >-
+        Cheng et al. (2025), section 3.1 and Table 1. Mean gravimetric moisture content was 49.1% at the placement sites and 75.8% at the untreated site in August 2023. Each arm was represented by the sampled sites and their nested stations.
+curation_history:
+- timestamp: '2026-12-15T13:30:37Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Record the August 2023 dry bulk density and gravimetric moisture contrasts at vegetated
+    Avalon salt-marsh sites following thin-layer placement. Limit both comparisons to two placement
+    sites and one untreated site. Cheng et al. (2025), DOI 10.3389/fevo.2025.1605785. Scientific
+    review reviews/structured/20261215T133008Z-avalon-salt-marsh-sediment-physical-properties/review.yaml.
+  llm_assisted: true
