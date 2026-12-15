@@ -63,6 +63,82 @@ characteristic_taxa:
   score: 3.0
   rank: 3
   candidate_pool: 3
+causal_graphs:
+- graph_id: cravotta_orchard_mine_drainage_chemistry
+  title: Water chemistry along a limestone drain receiving acidic Orchard Mine discharge
+  description: Cravotta and Trahan collected water along one of three parallel oxic
+    limestone drains receiving discharge from the Orchard Mine in Pennsylvania. On
+    16 August 1995, pH was higher and dissolved iron and aluminium concentrations
+    were lower at the outlet of drain 1 than at its inlet.
+  nodes:
+  - node_id: cravotta_orchard_acid_mine_drainage
+    label: acid mine drainage
+    node_type: HABITAT
+    grounding: ENVO:00001997
+    description: Acidic water discharging at the collapsed entrance to the Orchard
+      Mine drift in the Southern Anthracite Coalfield, Pennsylvania.
+  - node_id: cravotta_orchard_drain_positions
+    label: inlet and outlet of oxic limestone drain 1
+    node_type: ENVIRONMENTAL_FACTOR
+    description: Water from the mine entered a buried limestone-filled drain. The
+      sampled positions on 16 August 1995 were the inlet at 0 m and the outlet at
+      24.4 m.
+  - node_id: cravotta_orchard_ph
+    label: field pH of the water
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Electrometric pH measured in a flow cell in the field.
+  - node_id: cravotta_orchard_dissolved_iron
+    label: dissolved iron concentration in the water
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Iron in the 0.45 µm filtrate, expressed in milligrams per litre.
+  - node_id: cravotta_orchard_dissolved_aluminium
+    label: dissolved aluminium concentration in the water
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Aluminium in the 0.45 µm filtrate, expressed in milligrams per litre.
+  edges:
+  - edge_id: cravotta_orchard_drainage_sampled_in_drain
+    subject: cravotta_orchard_acid_mine_drainage
+    predicate: was_sampled_at
+    object: cravotta_orchard_drain_positions
+    evidence:
+    - reference: DOI:10.1016/S0883-2927(98)00066-3
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Sections 2.1–2.2, Figure 1 and Table 2 identify the acidic mine discharge,
+        the three parallel drains and the selected profile in drain 1 on 16 August
+        1995.
+  - edge_id: cravotta_orchard_outlet_had_higher_ph
+    subject: cravotta_orchard_drain_positions
+    predicate: had_higher_outlet_value_of
+    object: cravotta_orchard_ph
+    evidence:
+    - reference: DOI:10.1016/S0883-2927(98)00066-3
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Section 2.2 and Table 2. Field pH was 3.4 at 0 m and 6.8 at 24.4 m in
+        the same drain on 16 August 1995.
+  - edge_id: cravotta_orchard_outlet_had_lower_dissolved_iron
+    subject: cravotta_orchard_drain_positions
+    predicate: had_lower_outlet_concentration_of
+    object: cravotta_orchard_dissolved_iron
+    evidence:
+    - reference: DOI:10.1016/S0883-2927(98)00066-3
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Section 2.2 and Table 2. Dissolved iron measured 1.37 mg/L at the inlet
+        and 0.003 mg/L at the outlet on 16 August 1995. These are elemental concentrations
+        in filtered water at two positions in one drain.
+  - edge_id: cravotta_orchard_outlet_had_lower_dissolved_aluminium
+    subject: cravotta_orchard_drain_positions
+    predicate: had_lower_outlet_concentration_of
+    object: cravotta_orchard_dissolved_aluminium
+    evidence:
+    - reference: DOI:10.1016/S0883-2927(98)00066-3
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Section 2.2 and Table 2. Dissolved aluminium measured 0.83 mg/L at the
+        inlet and 0.03 mg/L at the outlet on 16 August 1995. This comparison concerns
+        the filtered water from the same profile as the iron and pH measurements.
 curation_history:
 - timestamp: '2026-08-13T00:00:00Z'
   curator: claude-opus-5
@@ -119,3 +195,9 @@ curation_history:
     units or omissions, ontology definition, and native lifecycle; later source examples
     do not reconstruct frozen membership. Shared synonym1249 and endpoint1398 issues
     remain separate.'
+- timestamp: '2026-12-15T17:43:15Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add measured inlet and outlet pH, dissolved iron and dissolved aluminium
+    from Orchard Mine drain 1. Scientific review 20261215T174231Z-orchard-acid-mine-drainage-chemistry.
+  llm_assisted: true
