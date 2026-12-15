@@ -25,6 +25,12 @@ curation_history:
     intervention, measured endpoint and inference limits; this example does not establish comprehensive
     mechanism coverage for the habitat.
   llm_assisted: true
+- timestamp: '2026-12-15T23:04:24Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add peat lawn surface subsidence observed after experimental drawdown at the Saint-Charles-de-Bellechasse
+    fen. Scientific review 20261215T230320Z-quebec-fen-peat-lawn-subsidence.
+  llm_assisted: true
 causal_graphs:
 - graph_id: fen_peat_preston2012_surface_co2_response
   title: 'Fen peat soil: surface-peat CO2 responses to temperature and headspace treatment'
@@ -120,3 +126,51 @@ causal_graphs:
         a controlled headspace contrast, not evidence that field drainage caused an ecosystem
         carbon loss. Enzyme activities did not explain the gas response; no enzyme-mediated
         edge is added.
+- graph_id: fen_peat_whittington2006_lawn_subsidence
+  title: Peat lawn subsidence after water-table drawdown in a Québec string fen
+  description: Whittington and Price measured the change in peat lawn elevation from May 2002 to May
+    2004 in a patterned fen near Saint-Charles-de-Bellechasse. One pool was drained during the study
+    and another served as the unmanipulated reference.
+  nodes:
+  - node_id: fen_peat_whittington2006_peat
+    label: fen peat soil
+    grounding: habitatmech:GOLD.7aa9e7da9a
+    node_type: HABITAT
+    description: Peat lawns extending between the pool-edge mat and the raised ridge in a remnant
+      string fen in Québec. The investigators followed the same pool systems through time. Harvested
+      peat fields bordered the remnant.
+  - node_id: fen_peat_whittington2006_drawdown
+    label: Experimental pool drawdown with an unmanipulated reference pool
+    node_type: EXPERIMENTAL_FACTOR
+    description: On 11 June 2002 the researchers connected one pool to a peripheral drainage canal,
+      lowering its water level by about 20 cm. They left the reference pool’s water level unmanipulated.
+  - node_id: fen_peat_whittington2006_surface
+    label: Lowering of the peat lawn surface from May 2002 to May 2004
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Change in lawn height relative to the piezometer pipes. The researchers measured
+      the distance from each pipe top to the ground surface. Exposed pipe sections recorded the position
+      of the surface before drainage.
+  edges:
+  - edge_id: fen_peat_whittington2006_field_comparison
+    subject: fen_peat_whittington2006_peat
+    predicate: has_experimental_comparison
+    object: fen_peat_whittington2006_drawdown
+    evidence:
+    - reference: DOI:10.1002/hyp.6376
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Study site and Methods, pp. 3590–3592. The pool system was the intervention unit. The
+        experimental and control pools each had a transect crossing mat, lawn and ridge. A separate
+        pool drained around 1994 provides historical context.
+  - edge_id: fen_peat_whittington2006_lawn_response
+    subject: fen_peat_whittington2006_drawdown
+    predicate: was_followed_by_greater
+    object: fen_peat_whittington2006_surface
+    evidence:
+    - reference: DOI:10.1002/hyp.6376
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Results, p. 3592 and Figure 2, p. 3593. From May 2002 to May 2004 the experimental lawn
+        subsided 15 cm and the unmanipulated lawn 2 cm. The figure shows the pre-drainage surface
+        on the experimental transect pipes. These are changes at the monitored lawns in one pool per
+        condition. Repeated readings and positions along the transects do not replicate drainage.
