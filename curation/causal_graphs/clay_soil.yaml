@@ -17,6 +17,12 @@ curation_history:
   changes: Add the two measured Kotkanoja field runoff pathways under contrasting autumn tillage.
     Scientific review 20261215T201208Z-kotkanoja-field-clay-runoff.
   llm_assisted: true
+- timestamp: '2026-12-15T23:17:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Lower-site comparisons and state the outcome at the Upper site. Scientific review
+    20261215T231640Z-swedish-clay-subsoil-traffic.
+  llm_assisted: true
 causal_graphs:
 - graph_id: clay_soil_jin2013_litter_co2_response
   title: Grass-litter addition increases cumulative CO2 release from incubated Houston Black
@@ -142,3 +148,67 @@ causal_graphs:
         were 377 mm for B+D and 506 mm for A+C over the first treatment period. The corresponding
         calibration depths were 490 and 508 mm. The tipping-bucket measurements quantify water recovered
         in the drains. They do not provide an infiltration or groundwater recharge estimate.
+- graph_id: uppsala_clay_subsoil_field_traffic_and_transport
+  title: Vehicle traffic changed transport through clay subsoil at one of two Swedish sites
+  description: A field trial near Uppsala assigned traffic and control treatments to plots in four
+    blocks at each site. A year later, researchers tested two intact columns from 30–50 cm depth
+    per plot. The responses below occurred at the Lower site. The same measures showed no significant
+    treatment effect at the Upper site.
+  nodes:
+  - node_id: uppsala_clay_soil
+    label: clay soil
+    grounding: ENVO:00002262
+    node_type: HABITAT
+  - node_id: uppsala_lower_field_traffic
+    label: Four field passes with a three-axle dumper at the Lower site
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: uppsala_subsoil_water_conductivity
+    label: Saturated hydraulic conductivity of the subsoil columns
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: uppsala_subsoil_air_permeability
+    label: Subsoil column air permeability at field water content
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: uppsala_subsoil_relative_tracer_arrival
+    label: Relative arrival time of bromide at five percent of input concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: uppsala_lower_traffic_design
+    subject: uppsala_clay_soil
+    predicate: has_studied_treatment
+    object: uppsala_lower_field_traffic
+    evidence:
+    - reference: DOI:10.1016/j.still.2015.09.013
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Each field block had one trafficked plot and one control plot. The largest wheel load
+        was 5.8 Mg.
+  - edge_id: uppsala_lower_water_conductivity_decline
+    subject: uppsala_lower_field_traffic
+    predicate: decreases
+    object: uppsala_subsoil_water_conductivity
+    evidence:
+    - reference: DOI:10.1016/j.still.2015.09.013
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Intact columns from control plots averaged 10.9 cm/h in the saturated hydraulic conductivity
+        assay. Columns from trafficked plots averaged about 0.1 cm/h.
+  - edge_id: uppsala_lower_air_permeability_decline
+    subject: uppsala_lower_field_traffic
+    predicate: decreases
+    object: uppsala_subsoil_air_permeability
+    evidence:
+    - reference: DOI:10.1016/j.still.2015.09.013
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Mean air permeability measured at the water content at sampling was 12.1 μm² in control
+        columns and 4.0 μm² in columns from trafficked plots.
+  - edge_id: uppsala_lower_tracer_arrival_increase
+    subject: uppsala_lower_field_traffic
+    predicate: increases
+    object: uppsala_subsoil_relative_tracer_arrival
+    evidence:
+    - reference: DOI:10.1016/j.still.2015.09.013
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the Lower-site bromide experiments the dimensionless relative arrival time averaged
+        0.25 in trafficked columns and 0.13 in controls.
