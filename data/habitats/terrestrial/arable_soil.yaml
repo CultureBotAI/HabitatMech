@@ -74,6 +74,72 @@ causal_graphs:
       evidence_source: LABORATORY
       notes: Original Figure 1B supports the higher endpoint with acetylene. Error
         bars describe triplicate microcosms; no unreported P value is supplied.
+- graph_id: broadbalk_arable_topsoil_manure_carbon_nitrogen
+  title: Farmyard manure and topsoil carbon and nitrogen in the Broadbalk wheat experiment
+  description: The Rothamsted archive records soil chemical measurements from fixed
+    fertilizer treatments. In Section 1, two continuous-wheat strips sampled on the
+    same dates had different long-term manure histories. Six sampling years had winter
+    wheat and 2015 had spring wheat.
+  nodes:
+  - node_id: broadbalk_arable_soil
+    label: arable soil
+    node_type: HABITAT
+    grounding: ENVO:00005742
+    description: Auger samples came from the upper 23 cm of the Broadbalk arable field
+      in Harpenden, UK.
+  - node_id: broadbalk_manure_vs_nil
+    label: Farmyard manure strip and nil fertilizer strip in Section 1
+    node_type: EXPERIMENTAL_FACTOR
+    description: Strip 2.2 had the long-term cattle farmyard manure treatment. Its
+      rate was 35 t ha⁻¹ in the selected sampling years. Strip 3 received the nil
+      fertilizer treatment.
+  - node_id: broadbalk_topsoil_carbon
+    label: Higher topsoil organic carbon concentration in the manured strip
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Organic carbon was higher in strip 2.2 at all seven paired sampling
+      dates from 1992 to 2020. The 2020 concentrations were 3.1804% and 0.9079% in
+      strips 2.2 and 3, respectively.
+  - node_id: broadbalk_topsoil_nitrogen
+    label: Higher topsoil total nitrogen concentration in the manured strip
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Total nitrogen was higher in strip 2.2 at the same seven sampling
+      dates. The 2020 concentrations were 0.3062% and 0.1010% in strips 2.2 and 3,
+      respectively.
+  edges:
+  - edge_id: broadbalk_arable_soil_treatments
+    subject: broadbalk_arable_soil
+    predicate: has_studied_condition
+    object: broadbalk_manure_vs_nil
+    evidence:
+    - reference: https://doi.org/10.23637/rbk1-bksoils-01
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Glendining, Gregory and Poulton (2025), Broadbalk soil chemical properties
+        1843–2021, Electronic Rothamsted Archive, Rothamsted Research, Harpenden,
+        UK. The soil_data and fym_factor_data sheets identify the continuous-wheat
+        plots and the applied treatments.
+  - edge_id: broadbalk_manure_strip_carbon
+    subject: broadbalk_manure_vs_nil
+    predicate: was_associated_with
+    object: broadbalk_topsoil_carbon
+    evidence:
+    - reference: https://doi.org/10.23637/rbk1-bksoils-01
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The SOC_pct field gives the concentration of organic carbon. The 2020
+        pair appears on rows 3788 and 3789 of soil_data. These are contemporaneous
+        samples from two fixed strips with different treatment histories.
+  - edge_id: broadbalk_manure_strip_nitrogen
+    subject: broadbalk_manure_vs_nil
+    predicate: was_associated_with
+    object: broadbalk_topsoil_nitrogen
+    evidence:
+    - reference: https://doi.org/10.23637/rbk1-bksoils-01
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The tot_N_pct field in soil_data gives total nitrogen concentration.
+        The contrast was observed in the same 0–23 cm samples used for organic carbon
+        and does not independently estimate a manure treatment effect across fields.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -112,4 +178,11 @@ curation_history:
     experimental scope and stable graph/node/edge identifier. These items are NO_QUOTE,
     not validated abstract quotations. No evidence exception is added; strict evidence
     revalidation is pending.'
+  llm_assisted: true
+- timestamp: '2026-12-15T18:07:22Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Broadbalk Section 1 comparison of strips 2.2 and 3 across seven
+    dates, including field carbon and nitrogen concentrations for the 2020 topsoil
+    samples. Scientific review 20261215T180645Z-broadbalk-arable-topsoil.
   llm_assisted: true
