@@ -81,6 +81,54 @@ causal_graphs:
         replication, absolute sorption mass or specific binding mediator is asserted. Char and
         Stream have different responses or preparation and are not generalized from this Peat
         contrast.
+- graph_id: lucas_2012_amazonian_eluvial_soil_water_doc
+  title: Dissolved organic carbon in water from eluvial and spodic horizons of an Amazonian forest
+    Podzol
+  description: Lucas and colleagues sampled water at two horizon-specific positions in a forest soil
+    study area near São Gabriel da Cachoeira, Brazil, during three rainfall periods in 2007–2008.
+  nodes:
+  - node_id: lucas_tropical_forest_e_horizon
+    label: tropical forest soil E horizon
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.cd2c75c5f4
+    description: White-sand eluvial (Es) horizon beneath Amazonian campinarana forest, with a water
+      table perched above the Bh–Bhs horizons.
+  - node_id: lucas_es_bhs_water_sampling
+    label: Water at the Es sampling point versus the deeper Bhs point
+    node_type: HABITAT
+    description: W2-150 was 150 cm deep in the sandy Es horizon, about 50 cm above Bh. S1-240 was
+      240 cm deep in sandy-clay Bhs on the surveyed catena. W2-150 lay outside that transect in the
+      podzolic campinarana area.
+  - node_id: lucas_soil_water_doc
+    label: Dissolved organic carbon concentration in the sampled water
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Carbon concentration in filtered lysimeter water, measured with a total organic
+      carbon analyzer and expressed in milligrams per liter.
+  edges:
+  - edge_id: lucas_eluvial_sampling_context
+    subject: lucas_tropical_forest_e_horizon
+    predicate: supplied_the_eluvial_water_samples_in
+    object: lucas_es_bhs_water_sampling
+    evidence:
+    - reference: DOI:10.5194/bg-9-3705-2012
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Sections 2.1–2.2 and Figures 1–2 distinguish the Es sampler outside the surveyed transect
+        from the Bhs station on it. Free water was sampled in July 2007, January–February 2008 and
+        May 2008, spanning lower to higher recent rainfall.
+  - edge_id: lucas_es_water_higher_doc
+    subject: lucas_es_bhs_water_sampling
+    predicate: had_higher_mean_at_the_es_station_for
+    object: lucas_soil_water_doc
+    evidence:
+    - reference: DOI:10.5194/bg-9-3705-2012
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Table 2 gives a mean of 40 mg/L at W2-150 (range 35–52) and 15 mg/L at S1-240 (12–19).
+        Supplementary Table S1 gives 9 and 12 water observations, respectively, from the same 12
+        sampling dates. Each of the nine dates with measurements at both stations shows the higher
+        concentration in Es water. This spatial contrast does not quantify adsorption, microbial
+        processing or mass transported between the horizons.
 curation_history:
 - timestamp: '2026-12-13T14:23:23Z'
   curator: codex-gpt-6
@@ -93,4 +141,10 @@ curation_history:
     sorption mass, field flux, intact-horizon microbial activity or a binding mediator. Exclude
     Stream and Char generalizations and retain the earlier joint C/E biological finding. Scientific
     proposal: reviews/structured/20261212T231314Z-tropical-e-kaolinite-leachate-proposal/review.yaml.'
+  llm_assisted: true
+- timestamp: '2026-12-15T21:51:20Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the observed Alto Rio Negro soil-water DOC contrast and retain the existing Restinga
+    column graph. Scientific review 20261215T215041Z-alto-rio-negro-tropical-e-horizon.
   llm_assisted: true
