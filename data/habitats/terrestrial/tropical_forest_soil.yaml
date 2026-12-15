@@ -91,6 +91,70 @@ causal_graphs:
         contrast does not imply positive priming for all input schedules or a directly
         observed biochemical mechanism. No unreported point-specific significance
         or numerical effect is assigned.
+- graph_id: gigante_forest_soil_litter_transfer_respiration
+  title: Mineral-soil respiration after litter transfers in a tropical forest
+  description: At Gigante Peninsula, Panama, Sayer and colleagues raked litter monthly
+    from five forest plots and spread it over five others. Five additional plots retained
+    natural inputs. Surface chambers measured CO₂ release from soil on which the litter
+    layer had been cleared for measurement.
+  nodes:
+  - node_id: gigante_forest_soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.afbd4f90f7
+    label: tropical forest soil
+  - node_id: gigante_litter_addition
+    node_type: EXPERIMENTAL_FACTOR
+    label: Monthly addition of litter to approximately double natural inputs
+  - node_id: gigante_litter_removal
+    node_type: EXPERIMENTAL_FACTOR
+    label: Monthly raking and removal of litter
+  - node_id: gigante_soil_respiration
+    node_type: BIOLOGICAL_PROCESS
+    label: Mineral-soil respiration measured as surface CO₂ efflux
+  edges:
+  - edge_id: gigante_addition_design
+    subject: gigante_forest_soil
+    predicate: has_studied_treatment
+    object: gigante_litter_addition
+    evidence:
+    - reference: PMID:18074023
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Fifteen 45 m by 45 m forest plots were allocated by stratified randomisation.
+        Litter from removal plots was transferred monthly to addition plots. Five
+        plots received each treatment, including controls.
+  - edge_id: gigante_removal_design
+    subject: gigante_forest_soil
+    predicate: has_studied_treatment
+    object: gigante_litter_removal
+    evidence:
+    - reference: PMID:18074023
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Raking began in January 2003 and removed most of the litter from five
+        plots each month. The control plots retained ambient litter inputs.
+  - edge_id: gigante_higher_soil_respiration
+    subject: gigante_litter_addition
+    predicate: increases
+    object: gigante_soil_respiration
+    evidence:
+    - reference: PMID:18074023
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: During treatment years two through five, mean soil respiration was 43%
+        higher in addition plots than in controls. Figure 1 tracks chamber measurements
+        over bare soil. The first treatment year showed no detectable response.
+  - edge_id: gigante_lower_soil_respiration
+    subject: gigante_litter_removal
+    predicate: decreases
+    object: gigante_soil_respiration
+    evidence:
+    - reference: PMID:18074023
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: From May 2004, about 17 months after treatment started, respiration averaged
+        20% lower than in controls. Only two of the twelve month-specific contrasts
+        in Figure 2 were significantly lower.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -143,4 +207,10 @@ curation_history:
     mineral-associated carbon, or a named microbial taxon is assigned. Preserve the
     cited intervention, measured endpoint and inference limits; this example does
     not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-15T22:40:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the two field litter treatments and measured respiration contrasts
+    using the ambient plots as the comparator. Scientific review 20261215T224000Z-gigante-tropical-soil-litter.
   llm_assisted: true
