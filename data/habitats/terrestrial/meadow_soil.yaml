@@ -313,6 +313,58 @@ causal_graphs:
         growth response or a particular taxon''s uptake. Absolute tracer values are
         not compared to the separate recovery cohort, which received a shorter 30-minute
         labeling pulse.'
+- graph_id: park_grass_meadow_soil_chalk_and_ph
+  title: Soil pH under contrasting chalk treatments at Park Grass
+  description: Soil sampled from two subplots of the same fertilized hay meadow at
+    Rothamsted had different pH under long-term chalk management. The comparison concerns
+    the upper 23 cm of soil on plot 11/1.
+  nodes:
+  - node_id: park_grass_meadow_soil
+    label: meadow soil
+    node_type: HABITAT
+    grounding: ENVO:00005761
+    description: Soil from the Park Grass experimental hay meadow at Harpenden, England.
+  - node_id: park_grass_subplot_chalk_contrast
+    label: chalk applied to target pH 7 in subplot 11/1a versus no chalk in 11/1d
+    node_type: EXPERIMENTAL_FACTOR
+    description: Under the scheme introduced in 1965, both subplots received the same
+      mineral fertilizers, including 144 kg N per hectare per year as ammonium sulphate.
+      The subplots also differed in their earlier liming histories.
+  - node_id: park_grass_measured_topsoil_ph
+    label: pH measured in water for soil from 0 to 23 cm depth
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: park_grass_meadow_received_chalk_regimes
+    subject: park_grass_meadow_soil
+    predicate: was_studied_under
+    object: park_grass_subplot_chalk_contrast
+    evidence:
+    - reference: DOI:10.23637/rpg5-PGsoilpH-1876-2023-01
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Poulton et al. (2025), Park Grass Soil pH 1876–2023, soil_pH_data and
+        liming_factor_data. Plot 11-1a and plot 11-1d share fertilizer treatment N3+PKNaMg.
+        Subplot a received ground chalk as needed to target pH 7, while d received
+        none under this scheme.
+  - edge_id: park_grass_chalked_subplot_had_higher_ph
+    subject: park_grass_subplot_chalk_contrast
+    predicate: had_higher_measured_value_of
+    object: park_grass_measured_topsoil_ph
+    evidence:
+    - reference: DOI:10.1016/S0146-6380(98)00188-0
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Van Bergen et al. (1998), Table 1. For the study sampled in May 1995
+        and May 1996, soil pH measured at a 1:2.5 soil-to-water ratio was 6.25 on
+        11/1a and 3.74 on 11/1d. The table gives one value per subplot without separate
+        values for the two years.
+    - reference: DOI:10.23637/rpg5-PGsoilpH-1876-2023-01
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Poulton et al. (2025), soil_pH_data, March 1984, pH_soil_including_mat.
+        Corresponding measurements including the surface mat were 6.6 on 11-1a and
+        3.5 on 11-1d, matching the 1984 column of van Bergen et al., Table 2. On 11-1d
+        the archive separately records 3.4 when the mat was excluded.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -357,3 +409,9 @@ curation_history:
   changes: Add a primary-source intervention-response graph scoped to the sampled
     soil, full treatment, measured endpoints and replication limits; preserve source
     identity, associations and native status.
+- timestamp: '2026-12-15T16:35:26Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured 0–23 cm soil pH comparison between chalk-managed and comparison
+    subplots of Park Grass plot 11/1. Scientific review 20261215T163334Z-park-grass-meadow-soil-liming.
+  llm_assisted: true
