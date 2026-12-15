@@ -143,6 +143,46 @@ causal_graphs:
         standard-error bars. This supports inhibitor-sensitive carbon incorporation
         in the assayed population; it does not identify the molecular binding target
         of DCD.'
+- graph_id: almond_orchard_soil_winter_flood_water_response
+  title: Winter floodwater and soil moisture in two California almond orchards
+  description: Ma and colleagues flooded almond orchard plots near Delhi and Modesto
+    during winter dormancy. They recorded the rise and subsequent decline of soil
+    water content with sensors at several depths.
+  nodes:
+  - node_id: california_almond_orchard_soil
+    label: orchard soil
+    node_type: HABITAT
+    grounding: ENVO:00005772
+  - node_id: almond_orchard_winter_flooding
+    label: winter flood irrigation in the monitored orchard plots
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: almond_orchard_soil_water_content
+    label: transient increase in volumetric soil water content at 45 cm depth
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: orchard_soil_received_winter_floodwater
+    subject: california_almond_orchard_soil
+    predicate: was_subject_to
+    object: almond_orchard_winter_flooding
+    evidence:
+    - reference: DOI:10.3733/ca.2022a0008
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Table 1 and Figure 3 identify the winter-watered orchard plots. Individual
+        applications supplied 8 inches of water at Delhi and 6 inches at Modesto.
+        The Delhi soil was sandy and the Modesto soil was a fine sandy loam.
+  - edge_id: orchard_flooding_raised_soil_water_content
+    subject: almond_orchard_winter_flooding
+    predicate: increased
+    object: almond_orchard_soil_water_content
+    evidence:
+    - reference: DOI:10.3733/ca.2022a0008
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Figure 3 shows soil moisture rising after a single flood at each site.
+        At 45 cm the maximum was reached after one hour at Delhi and after more than
+        24 hours at Modesto. The authors report that soil moisture returned to its
+        pre-flood level within 24 hours at Delhi and after more than 72 hours at Modesto.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -178,3 +218,9 @@ curation_history:
     an environmental measurement, not expression or enzyme activity. Preserved the
     native orchard-soil identity, source attestation and SEEDED mapping status; no
     definition or grounding change and no organism-specific protein claim.
+- timestamp: '2026-12-15T15:50:53Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add soil moisture responses to winter flood irrigation at the Delhi and
+    Modesto almond orchards. DOI:10.3733/ca.2022a0008. Scientific review 20261215T155004Z-almond-orchard-soil-winter-flooding.
+  llm_assisted: true
