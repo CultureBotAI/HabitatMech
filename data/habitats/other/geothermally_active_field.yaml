@@ -30,6 +30,52 @@ characteristic_taxa:
   score: 3.0
   rank: 1
   candidate_pool: 1
+causal_graphs:
+- graph_id: forhot_reykir_temperature_surface_soil_water
+  title: Surface soil water along a geothermal temperature gradient at Reykir
+  description: Sigurdsson et al. monitored naturally warmed grassland near Hveragerði,
+    Iceland. In 2014 they compared the seasonal mean surface soil water content of
+    plots spanning a geothermal temperature gradient.
+  nodes:
+  - node_id: forhot_reykir_geothermal_field
+    label: geothermally active field
+    node_type: HABITAT
+    grounding: ENVO:01001851
+    description: The recently warmed grassland at Reykir lay above geothermal channels
+      whose location changed following the 2008 earthquake.
+  - node_id: forhot_gn_mean_annual_soil_temperature
+    label: plot mean annual soil temperature at 10 cm depth
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Loggers recorded temperature hourly beside permanent plots on five
+      transects spanning the natural gradient in the recently warmed grassland.
+  - node_id: forhot_gn_seasonal_surface_soil_water
+    label: seasonal mean volumetric water content of the upper 5 cm of soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The authors measured volumetric water content with a handheld probe
+      in eight field campaigns at the grassland site in 2014.
+  edges:
+  - edge_id: forhot_field_temperature_gradient
+    subject: forhot_reykir_geothermal_field
+    predicate: exhibited
+    object: forhot_gn_mean_annual_soil_temperature
+    evidence:
+    - reference: DOI:10.16886/IAS.2016.05
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Methods pp. 56–60 and Figure 1. The researchers positioned permanent
+        plots along existing hot spots and measured the variation in soil temperature
+        at 10 cm below the surface.
+  - edge_id: forhot_soil_temperature_water_content
+    subject: forhot_gn_mean_annual_soil_temperature
+    predicate: was_negatively_associated_with
+    object: forhot_gn_seasonal_surface_soil_water
+    evidence:
+    - reference: DOI:10.16886/IAS.2016.05
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 4, p. 64, 2014 recently warmed grassland (GN). The fitted slope
+        was −0.74 volumetric percentage points per °C across 30 plot means (R² = 0.44,
+        P < 0.001). The comparison uses naturally varying field temperatures.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -51,3 +97,9 @@ curation_history:
   action: SOURCE_ATTESTATION_CORRECTED
   changes: Preserved curated PREGO source-to-record mapping ENVO:00000373 skos:broadMatch
     ENVO:01001851; source counts and taxa are unchanged (#1888).
+- timestamp: '2026-12-15T15:22:06Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured 2014 relation between soil temperature and surface water
+    content in the Reykir geothermal field. Scientific review 20261215T152010Z-geothermal-field-surface-water.
+  llm_assisted: true
