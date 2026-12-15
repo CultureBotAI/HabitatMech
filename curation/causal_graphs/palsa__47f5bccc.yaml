@@ -12,6 +12,12 @@ curation_history:
     the cited intervention, measured endpoint and inference limits; this example does not establish
     comprehensive mechanism coverage for the habitat.
   llm_assisted: true
+- timestamp: '2026-12-15T19:43:29Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Finnish paired-mound comparison and retain the separate litter-incubation graph.
+    Scientific review 20261215T194259Z-vaisjeaggi-palsa-peat.
+  llm_assisted: true
 causal_graphs:
 - graph_id: palsa_peat_ayala2025_litter_co2_response
   title: Litter addition increases CO2 production in active-layer palsa peat incubations
@@ -76,3 +82,80 @@ causal_graphs:
         or a metabolite-mediated causal chain. Figure 4 was inspected for these scope limits;
         its carbon-source partition and putative metabolite pathways are not additional graph
         edges.'
+- graph_id: vaisjeaggi_palsa_peat_snow_fence_temperature_and_thaw
+  title: Snow accumulation, winter temperature and thaw depth in two Finnish palsas
+  description: At Vaisjeäggi mire, Seppälä followed a small peat mound enclosed by a snow fence and
+    a similar unfenced mound from 1997 to 2002. The study compared the seasonal responses of this
+    one pair.
+  nodes:
+  - node_id: vaisjeaggi_peat_palsa_soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.4ea90c256b
+    label: peat palsa soil
+    description: Surface peat over a perennially frozen core in northern Finland. The fenced mound
+      was approximately 80 cm high, 11 m long and 8 m wide.
+  - node_id: vaisjeaggi_palsa_fence
+    node_type: EXPERIMENTAL_FACTOR
+    label: Snow fence around one palsa
+    description: A 1.5 m fence was installed around one mound in August 1997. A storm damaged part
+      of it in the first winter and it was repaired the following summer. A nearby mound of similar
+      size was left unfenced.
+  - node_id: vaisjeaggi_snow_depth
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Snow depth over the peat
+    description: The snowpack over the fenced mound reached about 50 cm when the comparison mound
+      carried about 6 cm.
+  - node_id: vaisjeaggi_subsurface_temperature
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: February 2001 peat temperature at 20 cm
+    description: Mean February temperature 20 cm beneath the surface was −4.0 °C in the fenced mound
+      and −6.5 °C in the unfenced mound.
+  - node_id: vaisjeaggi_active_layer_depth
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Seasonal depth of thaw in the peat
+    description: On 8 September 2000 the three depths were 48–51 cm inside the fence and 55–56 cm
+      on the comparison mound. The direction reversed in late September 2001. The two ranges overlapped
+      in late August 2002.
+  edges:
+  - edge_id: vaisjeaggi_peat_fence_comparison
+    subject: vaisjeaggi_peat_palsa_soil
+    predicate: has_studied_condition
+    object: vaisjeaggi_palsa_fence
+    evidence:
+    - reference: https://www.arlis.org/docs/vol1/ICOP/55700698/Pdf/Chapter_177.pdf
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: The Field Experiment section documents the peat mounds and the placement and repair
+        of the fence. Table 2 reports thaw depths of 44 and 51 cm on 8 August 1997 for the experimental
+        and control mounds.
+  - edge_id: vaisjeaggi_fence_trapped_snow
+    subject: vaisjeaggi_palsa_fence
+    predicate: increased
+    object: vaisjeaggi_snow_depth
+    evidence:
+    - reference: https://www.arlis.org/docs/vol1/ICOP/55700698/Pdf/Chapter_177.pdf
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: The Results give simultaneous snow depths on the two mounds. Figure 2 maps accumulation
+        within the enclosure in April 2000 and April 2001.
+  - edge_id: vaisjeaggi_fence_peat_temperature
+    subject: vaisjeaggi_palsa_fence
+    predicate: was_associated_with
+    object: vaisjeaggi_subsurface_temperature
+    evidence:
+    - reference: https://www.arlis.org/docs/vol1/ICOP/55700698/Pdf/Chapter_177.pdf
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Table 1 gives February 2001 means in the two columns for 20 cm depth. Figure 5 shows
+        the time series from that winter.
+  - edge_id: vaisjeaggi_fence_seasonal_thaw
+    subject: vaisjeaggi_palsa_fence
+    predicate: was_associated_with
+    object: vaisjeaggi_active_layer_depth
+    evidence:
+    - reference: https://www.arlis.org/docs/vol1/ICOP/55700698/Pdf/Chapter_177.pdf
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Table 2 gives individual probe depths by date. On 28 September 2001 the author reports
+        means of 52.6 cm inside and 50.8 cm outside. Measurement points within a mound share one
+        treatment assignment.
