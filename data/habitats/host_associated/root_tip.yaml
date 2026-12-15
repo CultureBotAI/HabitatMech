@@ -37,8 +37,83 @@ characteristic_taxa:
   score: 3.0
   rank: 3
   candidate_pool: 3
+causal_graphs:
+- graph_id: maize_root_tip_mucilage_compact_soil_pressure
+  title: Mucilage and root-cap effects on growth pressure in compact loamy sand
+  description: A controlled experiment on living maize roots separated cap removal
+    from mucilage replacement. The pressure contrasts are treatment means within this
+    experiment. The reported tests concern the factorial main effects.
+  nodes:
+  - node_id: root_tip
+    label: root tip
+    node_type: HABITAT
+    grounding: BTO:0001191
+  - node_id: maize_intact_tip_mucilage_restoration
+    label: Restoration of mucilage to intact maize seminal root tips
+    node_type: EXPERIMENTAL_FACTOR
+    description: The comparison holds cap presence constant in the compact loamy sand
+      treatment.
+  - node_id: maize_tip_cap_removal_without_mucilage
+    label: Removal of the root cap from maize seminal roots without added mucilage
+    node_type: EXPERIMENTAL_FACTOR
+    description: The comparison holds the absence of added mucilage constant.
+  - node_id: maize_tip_soil_contact_pressure
+    label: Root growth pressure at the maize root tip–soil interface
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Pressure exerted by the growing root against compact loamy sand,
+      determined from force and the root cross-sectional area.
+  edges:
+  - edge_id: maize_tip_mucilage_comparison
+    subject: root_tip
+    predicate: has_studied_treatment
+    object: maize_intact_tip_mucilage_restoration
+    evidence:
+    - reference: DOI:10.1093/aob/mch166
+      supports: SUPPORT
+      evidence_source: IN_VIVO
+      notes: Experiment 2 compares living maize seminal roots with intact caps, with
+        or without restored mucilage.
+  - edge_id: maize_tip_cap_comparison
+    subject: root_tip
+    predicate: has_studied_treatment
+    object: maize_tip_cap_removal_without_mucilage
+    evidence:
+    - reference: DOI:10.1093/aob/mch166
+      supports: SUPPORT
+      evidence_source: IN_VIVO
+      notes: Experiment 2 also compares intact and decapped root tips with no mucilage
+        added back. The soil bulk density was 1.5 Mg/m³.
+  - edge_id: maize_tip_mucilage_pressure_response
+    subject: maize_intact_tip_mucilage_restoration
+    predicate: decreases
+    object: maize_tip_soil_contact_pressure
+    evidence:
+    - reference: DOI:10.1093/aob/mch166
+      supports: SUPPORT
+      evidence_source: IN_VIVO
+      notes: In Table 2 the intact-root mean was 0.272 MPa without mucilage and 0.222
+        MPa with mucilage restored. The mucilage main effect had P < 0.01 in the factorial
+        analysis.
+  - edge_id: maize_tip_decap_pressure_response
+    subject: maize_tip_cap_removal_without_mucilage
+    predicate: increases
+    object: maize_tip_soil_contact_pressure
+    evidence:
+    - reference: DOI:10.1093/aob/mch166
+      supports: SUPPORT
+      evidence_source: IN_VIVO
+      notes: In Table 2 mean growth pressure without added mucilage was 0.272 MPa
+        for intact roots and 0.328 MPa for decapped roots. The cap main effect had
+        P < 0.001. Each treatment had seven to nine replicates.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-15T16:18:33Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured effects of root-cap removal and mucilage restoration on
+    maize root growth pressure in compact loamy sand. DOI:10.1093/aob/mch166. Scientific
+    review 20261215T161739Z-maize-root-tip-soil-pressure.
+  llm_assisted: true
