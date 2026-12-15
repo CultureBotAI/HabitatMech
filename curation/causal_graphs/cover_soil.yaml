@@ -60,6 +60,70 @@ causal_graphs:
         5A and its error bars were visually inspected. The authors state that the exact cause
         is unknown. This edge therefore does not assert a taxon, enzyme, oxygen-diffusion or
         microbial-growth mediator.
+- graph_id: leon_county_landfill_cover_methane_isotopes
+  title: Methane oxidation estimates under two landfill soil cover conditions
+  description: Chanton and Liptay followed ten fixed sampling locations at a closed Florida landfill.
+    They measured the isotopic composition of methane emitted at the surface and estimated the fraction
+    oxidized on its way through the cover.
+  nodes:
+  - node_id: leon_landfill_cover
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.9585ae445d
+    label: landfill cover soil
+  - node_id: leon_cover_condition
+    node_type: EXPERIMENTAL_FACTOR
+    label: Mulch and topsoil present versus clay exposed by erosion
+  - node_id: leon_fraction_oxidized
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Isotope-based estimate of the fraction of rising methane oxidized
+  - node_id: leon_sampling_season
+    node_type: EXPERIMENTAL_FACTOR
+    label: Summer versus winter sampling at the landfill
+  - node_id: leon_emitted_methane_isotope
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Carbon isotope composition of methane emitted at the soil surface
+  edges:
+  - edge_id: leon_cover_comparison
+    subject: leon_landfill_cover
+    predicate: was_studied_under
+    object: leon_cover_condition
+    evidence:
+    - reference: DOI:10.1029/1999GB900087
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Six chamber collars were on mulch and topsoil, and four were on clay where rain had
+        removed the surface layer. The cover conditions occurred at different locations on one landfill.
+  - edge_id: leon_cover_oxidation_estimate
+    subject: leon_cover_condition
+    predicate: was_associated_with_higher
+    object: leon_fraction_oxidized
+    evidence:
+    - reference: DOI:10.1029/1999GB900087
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors estimated mean summertime oxidation of 55% where mulch and topsoil remained
+        and 33% on exposed clay. The corresponding seasonally integrated estimates were 26% and 14%.
+        These estimates depend on the isotope fractionation model.
+  - edge_id: leon_seasonal_sampling
+    subject: leon_landfill_cover
+    predicate: was_sampled_across
+    object: leon_sampling_season
+    evidence:
+    - reference: DOI:10.1029/1999GB900087
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The team collected gas twice per month at the marked chamber sites from December 1996
+        through January 1998.
+  - edge_id: leon_observed_methane_isotopes
+    subject: leon_sampling_season
+    predicate: was_associated_with_higher
+    object: leon_emitted_methane_isotope
+    evidence:
+    - reference: DOI:10.1029/1999GB900087
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Surface-emitted methane δ¹³C ranged from approximately −54‰ in winter to −40‰ in summer.
+        Figure 3 distinguishes these observations from the anoxic reference gas.
 curation_history:
 - timestamp: '2026-12-10T19:24:07Z'
   curator: codex-gpt-6
@@ -68,3 +132,9 @@ curation_history:
   changes: Add a scoped landfill-cover soil temperature-cycle experiment and methane-oxidation
     response. Preserve the prepared soil, two source sites, triplicate microcosms and field-capacity
     condition; do not infer a taxon, enzyme or sole mechanistic mediator.
+- timestamp: '2026-12-15T22:19:48Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the field isotope observations and separately identify the isotope-based estimates
+    of methane oxidation. Scientific review 20261215T221853Z-leon-county-landfill-cover-soil.
+  llm_assisted: true
