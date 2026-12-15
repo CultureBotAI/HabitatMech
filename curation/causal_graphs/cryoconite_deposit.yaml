@@ -61,6 +61,55 @@ causal_graphs:
         independently manipulated. The authors acknowledge possible nutrient carryover from
         stock culture medium. No independent evidence for a gene-specific, in situ albedo, freezing-tolerance
         or nitrogen-cycling effect is asserted by this edge.
+- graph_id: longyearbreen_cryoconite_light_dark_carbon_exchange
+  title: Light and dark carbon exchange in Longyearbreen cryoconite aggregates
+  description: Hodson and colleagues compared carbon exchange in glacier-surface cryoconite aggregates held in illuminated and dark flasks on the ice at Longyearbreen, Svalbard, in summer 2008.
+  nodes:
+  - node_id: longyearbreen_cryoconite_material
+    label: cryoconite deposit
+    node_type: HABITAT
+    grounding: ENVO:03000038
+    description: Aggregates collected from the glacier ablation area supplied the Cryoplot incubations.
+  - node_id: longyearbreen_aggregate_light_exposure
+    label: ambient light versus darkness on the glacier
+    node_type: EXPERIMENTAL_FACTOR
+    description: Flasks containing cryoconite aggregates were placed on the glacier at the depth of nearby holes. The dark flasks were foil-wrapped and covered with ice chips. Incubations lasted one to three days.
+  - node_id: longyearbreen_aggregate_net_carbon_release
+    label: net inorganic carbon release per gram of dry cryoconite per day
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The authors used changes in total dissolved inorganic carbon, corrected for carbonate dissolution, to estimate light net community exchange and dark respiration. Positive values represent release and negative values represent uptake.
+  - node_id: longyearbreen_aggregate_primary_production
+    label: estimated gross primary production of cryoconite aggregates
+    node_type: BIOLOGICAL_PROCESS
+    description: The study estimated photosynthetic carbon fixation from the difference between the net exchange in illuminated flasks and respiration in dark flasks.
+  edges:
+  - edge_id: longyearbreen_cryoconite_supplied_light_dark_comparison
+    subject: longyearbreen_cryoconite_material
+    predicate: supplied_material_for
+    object: longyearbreen_aggregate_light_exposure
+    evidence:
+    - reference: DOI:10.3189/002214310791968403
+      supports: SUPPORT
+      evidence_source: MESOCOSM
+      notes: Methods on pp. 350–351 identify cryoconite sampled across the ablation area and incubated next to the Cryoplot in sealed flasks. The layer of aggregates and the position in the ice approximated the local setting.
+  - edge_id: longyearbreen_light_lowered_net_carbon_release
+    subject: longyearbreen_aggregate_light_exposure
+    predicate: produced_lower_mean_in_light_for
+    object: longyearbreen_aggregate_net_carbon_release
+    evidence:
+    - reference: DOI:10.3189/002214310791968403
+      supports: SUPPORT
+      evidence_source: MESOCOSM
+      notes: Table 3 on p. 357 gives light means of −2.13, +2.72, +0.78 and +0.38 versus dark means of +23.6, +11.0, +25.1 and +22.9 µg C per g dry cryoconite per day on July 26 and August 10, 12 and 16, respectively. The table gives standard deviations but no per-date number of independent flasks or light–dark significance test.
+  - edge_id: longyearbreen_net_carbon_exchange_used_to_estimate_primary_production
+    subject: longyearbreen_aggregate_net_carbon_release
+    predicate: was_used_to_estimate
+    object: longyearbreen_aggregate_primary_production
+    evidence:
+    - reference: DOI:10.3189/002214310791968403
+      supports: SUPPORT
+      evidence_source: MESOCOSM
+      notes: Equation 4 and the four Cryoplot rows in Table 3 give fixation magnitudes of 25.7, 8.31, 24.4 and 22.5 µg C per g dry cryoconite per day. These are light–dark difference estimates expressed here as positive fixation magnitudes. The authors used the inorganic-carbon estimates because bubbles in the illuminated flasks could bias estimates based on dissolved oxygen.
 curation_history:
 - timestamp: '2026-12-12T13:23:55Z'
   curator: codex-gpt-6
@@ -88,4 +137,11 @@ curation_history:
   action: REVISE_CAUSAL_GRAPH
   changes: Classified the mineral-addition response in the Wejnerowski et al. (2023) culture experiment
     as IN_VITRO. All three habitat placements refer to the same experiment (DOI:10.1111/jpy.13372).
+  llm_assisted: true
+- timestamp: '2026-12-15T21:44:51Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add light and dark inorganic carbon exchange in Longyearbreen cryoconite aggregates from
+    Hodson et al. (2010), Table 3. Four on-ice Cryoplot comparisons distinguish carbonate-corrected
+    net exchange from primary production estimated by difference. Scientific review reviews/structured/20261215T214401Z-longyearbreen-cryoconite-aggregate-carbon/review.yaml.
   llm_assisted: true
