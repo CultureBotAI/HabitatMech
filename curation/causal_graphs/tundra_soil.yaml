@@ -256,6 +256,57 @@ causal_graphs:
         the relative proportion of CAZy annotations by 7.9% in the 15-25 cm layer (reported
         LME P<0.05). The correlation with ecosystem respiration is not represented as proof
         of gene-level mediation.'
+- graph_id: ny_alesund_grazer_exclusion_and_tundra_soil_temperature
+  title: Grazer exclusion increased moss thickness and lowered August soil temperature in Svalbard
+    tundra
+  description: Fences excluded barnacle geese and Svalbard reindeer from moss-dominated tundra at
+    Ny-Ålesund for seven years. Researchers compared moss cover thickness and the temperature of
+    soil immediately beneath it with measurements in adjacent grazed areas.
+  nodes:
+  - node_id: ny_alesund_tundra_soil
+    label: tundra soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.d808a23d62
+  - node_id: ny_alesund_grazer_exclusion
+    label: Seven years of joint goose and reindeer exclusion
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: ny_alesund_moss_thickness
+    label: Thickness of the moss layer over the soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: ny_alesund_august_soil_temperature
+    label: Soil temperature directly beneath the moss on 17 August 1999
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: ny_alesund_field_treatment
+    subject: ny_alesund_tundra_soil
+    predicate: has_studied_treatment
+    object: ny_alesund_grazer_exclusion
+    evidence:
+    - reference: DOI:10.1007/s003000000170
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors describe four 1 m² exclosures set up in 1992 in moss-dominated tundra. Each
+        fenced area was compared with the grazed area outside it.
+  - edge_id: ny_alesund_thicker_moss
+    subject: ny_alesund_grazer_exclusion
+    predicate: increases
+    object: ny_alesund_moss_thickness
+    evidence:
+    - reference: DOI:10.1007/s003000000170
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Moss thickness averaged 52 mm inside and 33 mm outside the exclosures. Thickness was
+        measured in cores from the field sites.
+  - edge_id: ny_alesund_cooler_soil
+    subject: ny_alesund_grazer_exclusion
+    predicate: decreases
+    object: ny_alesund_august_soil_temperature
+    evidence:
+    - reference: DOI:10.1007/s003000000170
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: On 17 August 1999 the mean soil temperature was 4.8 °C in exclosures and 5.7 °C in grazed
+        areas. Thermistors were placed just beneath the moss.
 curation_history:
 - timestamp: '2026-12-10T12:32:43Z'
   curator: codex-gpt-6
@@ -264,4 +315,10 @@ curation_history:
     recovery, gene-relative abundance and inferred biological interpretation remain distinct.
     Habitat/source identity corrections and generated projections require their separate maintained-input
     changes; no generated record was hand-edited.
+  llm_assisted: true
+- timestamp: '2026-12-15T23:28:47Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the Ny-Ålesund field comparison of moss thickness and August soil temperature following
+    seven years of joint grazer exclusion. Scientific review 20261215T232816Z-ny-alesund-tundra-soil-grazing.
   llm_assisted: true
