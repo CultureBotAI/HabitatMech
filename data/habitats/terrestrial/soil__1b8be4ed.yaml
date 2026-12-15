@@ -98,6 +98,70 @@ causal_graphs:
         preculture replication limit interpretation. No single ingredient, osmoadaptation
         pathway, protein mediator, viable-cell loss, salt-mine field process or community
         response is assigned.
+- graph_id: khewra_underground_soil_position_moisture_ph
+  title: Moisture and pH of soils from three positions inside the Khewra Salt Mine
+  description: A field survey in Punjab, Pakistan, compared soil near a roof drip,
+    soil attached to wall halite and soil from a mining face. The authors measured
+    water content and soil-suspension pH on the collected material.
+  nodes:
+  - node_id: khewra_salt_mine_soil
+    label: salt mine soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.a73e965336
+    description: Saline soil collected inside the Khewra Salt Mine in Jhelum District,
+      Punjab, Pakistan.
+  - node_id: khewra_underground_soil_positions
+    label: Roof-drip, halite-wall and cutting-face soil positions
+    node_type: ENVIRONMENTAL_FACTOR
+    description: Table 1 identifies soil sample 1A near a roof drip, 2A attached to
+      halite on a wall and 3A at the mining face. These positions were observed in
+      one mine.
+  - node_id: khewra_soil_moisture
+    label: Soil moisture content
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Percentage moisture determined from fresh and dried sample weights.
+      The paper leaves the mass denominator unspecified.
+  - node_id: khewra_soil_ph
+    label: Soil suspension pH
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: pH measured on suspensions of soil in distilled water at a 1:5 mass-to-volume
+      ratio.
+  edges:
+  - edge_id: khewra_soil_field_context
+    subject: khewra_salt_mine_soil
+    predicate: was_sampled_at
+    object: khewra_underground_soil_positions
+    evidence:
+    - reference: DOI:10.3390/biology14030316
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Figure 1 and Table 1 identify the underground soil material. The three
+        soil rows are distinct from the pond brines in Table 2. Section 2.2 describes
+        two selected sites more generally. No numerical soil sampling depth is given.
+  - edge_id: khewra_roof_drip_soil_moisture_contrast
+    subject: khewra_underground_soil_positions
+    predicate: showed_the_highest_roof_drip_value_for
+    object: khewra_soil_moisture
+    evidence:
+    - reference: DOI:10.3390/biology14030316
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Table 1 reports 26.59% moisture in soil near the roof drip, 10% in the
+        wall-associated soil and 8.27% at the cutting face. These are three reported
+        samples. The study gives no independent replicate count at each position and
+        does not isolate a causal effect of dripping water.
+  - edge_id: khewra_roof_drip_soil_ph_contrast
+    subject: khewra_underground_soil_positions
+    predicate: showed_the_lowest_roof_drip_value_for
+    object: khewra_soil_ph
+    evidence:
+    - reference: DOI:10.3390/biology14030316
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Section 2.4 and Table 1 report laboratory measurements of soil collected
+        near the roof drip (pH 7.9), on wall halite (8.2) and at the cutting face
+        (8.65). The comparison documents a spatial difference in these particular
+        samples.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -150,4 +214,10 @@ curation_history:
     Preserve the exact strain and medium contrast, high-OD limitation and similar
     growth rates; optical density is not a direct viable-cell count. Scientific proposal:
     reviews/structured/20261212T221647Z-assay-node-types-nine-scoped-proposals/review.yaml.'
+  llm_assisted: true
+- timestamp: '2026-12-15T22:09:29Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Khewra three-position comparison of measured soil moisture and
+    pH and preserve the Chinese laboratory isolate graph. Scientific review 20261215T220904Z-khewra-underground-soil-moisture.
   llm_assisted: true
