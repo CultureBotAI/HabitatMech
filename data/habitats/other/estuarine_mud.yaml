@@ -27,8 +27,62 @@ characteristic_taxa:
   score: 3.0
   rank: 1
   candidate_pool: 1
+causal_graphs:
+- graph_id: estuarine_mud_biezelingse_jet_erosion
+  title: Onset of surface erosion under a water jet in Westerschelde estuarine mud
+  description: De Brouwer et al. measured the jet velocity at which surface mud began
+    to resuspend at two muddy stations on the Biezelingse Ham intertidal flat in 1998.
+  nodes:
+  - node_id: biezelingse_estuarine_mud
+    label: estuarine mud
+    node_type: HABITAT
+    grounding: ENVO:00002160
+    description: Exposed surface sediment at stations 1 and 2 in the Westerschelde
+      estuary, the Netherlands. About 90% of the sediment at these stations was finer
+      than 63 µm.
+  - node_id: biezelingse_applied_jet_velocity
+    label: Water jet applied to the mud surface at different velocities
+    node_type: EXPERIMENTAL_FACTOR
+    description: The cohesive strength meter directed a water jet perpendicular to
+      the bed inside a water-filled chamber at the sampling station.
+  - node_id: biezelingse_surface_resuspension
+    label: Onset of resuspension of surface mud
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Incipient erosion was detected by the meter as sediment began to
+      resuspend. The critical jet velocity is an operational measure of surface stability.
+  edges:
+  - edge_id: biezelingse_mud_jet_assay
+    subject: biezelingse_estuarine_mud
+    predicate: was_studied_under
+    object: biezelingse_applied_jet_velocity
+    evidence:
+    - reference: DOI:10.1016/S0278-4343(00)00017-0
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Sections 2.1 and 2.7 describe the muddy stations and the in situ cohesive
+        strength test on the natural sediment surface. Station 3 contained sandier
+        material.
+  - edge_id: biezelingse_jet_onset_of_erosion
+    subject: biezelingse_applied_jet_velocity
+    predicate: induced
+    object: biezelingse_surface_resuspension
+    evidence:
+    - reference: DOI:10.1016/S0278-4343(00)00017-0
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Section 3.3 and Figure 6A–B report the applied jet velocity at incipient
+        erosion. The plotted May and June thresholds are approximately 5.8 and 1.7
+        m/s at station 1 and 6.4 and 3.3 m/s at station 2, respectively. Sampling
+        month and naturally occurring biofilms were observed conditions.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-15T14:03:14Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Record in situ jet-induced surface erosion at the two muddy stations in
+    Biezelingse Ham, with distinct May and June critical jet velocities. De Brouwer
+    et al. (2000), DOI 10.1016/S0278-4343(00)00017-0. Scientific review reviews/structured/20261215T140215Z-biezelingse-estuarine-mud-erosion/review.yaml.
+  llm_assisted: true
