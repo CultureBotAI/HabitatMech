@@ -113,6 +113,62 @@ causal_graphs:
         does not specify replication or uncertainty for this endpoint. No iron-replete
         comparison establishes induction by iron limitation; recovery does not demonstrate
         cellular iron uptake, mineral weathering or a field production rate.
+- graph_id: rodalund_wood_ash_organic_horizon_phosphorus
+  title: Wood ash increased two phosphorus pools in a boreal forest organic horizon
+  description: At Rödålund in northern Sweden, an experiment crossed a single wood
+    ash application with a nitrogen fertilization treatment in a Scots pine stand.
+    In 2018, investigators sampled the forest floor above the mineral soil and estimated
+    phosphorus speciation using bulk X-ray absorption spectra.
+  nodes:
+  - node_id: rodalund_boreal_organic_soil
+    label: boreal forest soil O horizon
+    grounding: habitatmech:GOLD.3d33a253af
+    node_type: HABITAT
+  - node_id: rodalund_ash_subplots
+    label: Wood ash applied in 2005 versus subplots without ash
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: rodalund_calcium_bound_phosphorus
+    label: Estimated calcium-bound phosphorus concentration in the organic horizon
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: rodalund_aluminum_associated_phosphorus
+    label: Estimated concentration of phosphorus adsorbed to aluminum phases in the
+      organic horizon
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: rodalund_organic_horizon_trial
+    subject: rodalund_boreal_organic_soil
+    predicate: was_studied_under
+    object: rodalund_ash_subplots
+    evidence:
+    - reference: DOI:10.1016/j.foreco.2022.120432
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Sections 2.1–2.2 identify the Albic Podzol, its organic horizon and the
+        split-plot design. The investigators pooled ten organic-horizon cores per
+        subplot in August 2018. Wood ash had been applied once in 2005.
+  - edge_id: rodalund_ash_calcium_bound_phosphorus
+    subject: rodalund_ash_subplots
+    predicate: increased
+    object: rodalund_calcium_bound_phosphorus
+    evidence:
+    - reference: DOI:10.1016/j.foreco.2022.120432
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 3A and its results text give 4.4 mmol P/kg with ash and 0.4 mmol
+        P/kg without ash, averaging over nitrogen treatment. The split-plot test for
+        the ash effect gave P = 0.048. The concentrations derive from fits to bulk
+        phosphorus K-edge XANES spectra.
+  - edge_id: rodalund_ash_aluminum_associated_phosphorus
+    subject: rodalund_ash_subplots
+    predicate: increased
+    object: rodalund_aluminum_associated_phosphorus
+    evidence:
+    - reference: DOI:10.1016/j.foreco.2022.120432
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 3B reports an ash effect on estimated aluminum-adsorbed phosphorus
+        (P = 0.009). The authors give 4.4 mmol P/kg with ash alone, 1.9 with ash and
+        nitrogen, 1.2 in the control and 0.7 with nitrogen alone.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -182,4 +238,10 @@ curation_history:
     isolate, marker accession, seven-day iron-limited broth and processed-filtrate
     scope. No iron-limitation treatment effect, cellular iron uptake, field weathering
     or quantitative graph value is inferred.
+  llm_assisted: true
+- timestamp: '2026-12-15T21:37:31Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the two estimated phosphorus responses to wood ash in the sampled boreal
+    organic horizon. Scientific review 20261215T213644Z-rodalund-boreal-organic-horizon.
   llm_assisted: true
