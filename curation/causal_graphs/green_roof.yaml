@@ -68,6 +68,42 @@ causal_graphs:
         sizes. Richness wording is inconsistent in the Results and is not used for an additional
         generalized richness edge. Whole-soil treatment, potentially interacting cover types
         and possible movement between adjacent trays constrain inference.
+- graph_id: kontich_green_roof_substrate_field_wetting
+  title: Water content of green roof soil during field wetting in Kontich
+  description: Water was applied to a planted roof in Belgium. A probe within its shallow growing substrate recorded the moisture response as wetting progressed.
+  nodes:
+  - node_id: kontich_sedum_roof_soil
+    label: green roof soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.5d6193a7b8
+    description: The Sedum-covered building roof in Kontich had a 7 cm layer of predominantly mineral growing substrate above its drainage fabric.
+  - node_id: kontich_rooftop_wetting
+    label: field wetting of the planted roof surface
+    node_type: EXPERIMENTAL_FACTOR
+    description: The authors wetted an area of about 90 m² on one roof after sensor 1 had stabilized at a dry baseline.
+  - node_id: kontich_soil_volumetric_water_content
+    label: substrate volumetric water content at sensor 1
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: A capacitance probe placed horizontally about 3.5 cm below the surface measured water volume per unit substrate volume.
+  edges:
+  - edge_id: kontich_green_roof_soil_underwent_wetting
+    subject: kontich_sedum_roof_soil
+    predicate: was_studied_under
+    object: kontich_rooftop_wetting
+    evidence:
+    - reference: DOI:10.1016/j.buildenv.2014.07.025
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Sections 2.1–2.3 describe the roof, growing medium and moisture probes. Figure 1 and the wetting description on page 4 locate the water application on the roof itself.
+  - edge_id: kontich_wetting_increased_soil_water_content
+    subject: kontich_rooftop_wetting
+    predicate: increased
+    object: kontich_soil_volumetric_water_content
+    evidence:
+    - reference: DOI:10.1016/j.buildenv.2014.07.025
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Section 5 and Figure 8 report 0.10 m³/m³ before wetting and 0.19, 0.24 and 0.33 m³/m³ during wetting at sensor 1. The authors describe the final value as near saturation. These are successive measurements in one roof, with its initial state as the comparison.
 curation_history:
 - timestamp: '2026-12-10T20:55:29Z'
   curator: codex-gpt-6
@@ -77,3 +113,10 @@ curation_history:
     green-roof soil. Preserve rooftop tray, plant-cover, sampling-year and fungal DNA-community
     scope, including unequal dispersion. The combined treatment does not isolate AM fungi or
     establish plant benefit, root colonization, activity or a protein mechanism.
+- timestamp: '2026-12-15T19:35:30Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add directly measured green roof substrate water content during field wetting in Kontich.
+    Van Renterghem and Botteldooren (2014), section 5 and Figure 8, DOI 10.1016/j.buildenv.2014.07.025.
+    Scientific review reviews/structured/20261215T193412Z-kontich-green-roof-soil-water/review.yaml.
+  llm_assisted: true
