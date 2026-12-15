@@ -88,6 +88,61 @@ causal_graphs:
     node_id: shrubland_soil_salazar2018_respiration
     node_type: ENVIRONMENTAL_PARAMETER
   title: Short-term respiration response to rewetting prepared shrubland soil
+- graph_id: garraf_shrubland_rain_exclusion_soil_water_and_protease
+  title: Seasonal rain exclusion reduced autumn soil water and spring protease activity
+    in a Catalan shrubland
+  description: Sardans et al. compared drought and control plots in a Mediterranean
+    shrubland. They measured autumn water content and spring enzyme activity on separate
+    dates after five to six years of plot treatment.
+  nodes:
+  - node_id: garraf_shrubland_soil
+    label: shrubland soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.d4baa2c1f1
+  - node_id: garraf_rain_exclusion
+    label: Seasonal rainfall exclusion in shrubland plots
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: garraf_autumn_soil_water
+    label: Autumn 2004 water content of shrubland topsoil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: garraf_spring_soil_protease
+    label: Spring topsoil protease activity measured with casein
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: garraf_shrubland_design
+    subject: garraf_shrubland_soil
+    predicate: has_studied_treatment
+    object: garraf_rain_exclusion
+    evidence:
+    - reference: DOI:10.1016/j.apsoil.2007.12.011
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Three plots per treatment at a calcareous shrubland in the Garraf mountains
+        received seasonal rain exclusion or served as controls. Topsoil at 0–10 cm
+        was sampled after five to six years of treatment.
+  - edge_id: garraf_shrubland_water
+    subject: garraf_rain_exclusion
+    predicate: decreases
+    object: garraf_autumn_soil_water
+    evidence:
+    - reference: DOI:10.1016/j.apsoil.2007.12.011
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In autumn 2004 the mean gravimetric water content was 8.7% under rain
+        exclusion and 12.1% in control soil. This comparison concerns the collection
+        date in Table 1.
+  - edge_id: garraf_shrubland_protease
+    subject: garraf_rain_exclusion
+    predicate: decreases
+    object: garraf_spring_soil_protease
+    evidence:
+    - reference: DOI:10.1016/j.apsoil.2007.12.011
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The spring 2004 and 2005 means were about 21% and 12% lower, respectively,
+        under drought than in control plots (Table 2). The authors assayed sieved,
+        field-moist topsoil with added casein. The repeated-measures drought–control
+        comparison gave P = 0.030.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -148,4 +203,10 @@ curation_history:
     with a stable reference to the shared experimental example. Preserve the non-independence
     qualification, graph/node/edge identifiers, all scientific claims, evidence and
     prior events.'
+  llm_assisted: true
+- timestamp: '2026-12-15T23:50:28Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the Garraf shrubland rainfall-exclusion study with its autumn water
+    and spring protease comparisons. Scientific review 20261215T234935Z-garraf-shrubland-soil-enzymes.
   llm_assisted: true
