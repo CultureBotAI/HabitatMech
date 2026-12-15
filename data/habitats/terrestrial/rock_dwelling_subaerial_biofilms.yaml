@@ -233,6 +233,77 @@ causal_graphs:
         properties of the stone.
       notes: Desiccated subaerial biofilms alter stone-biofilm interface wettability,
         preventing rapid water uptake and delaying water evaporation (PMID:36669662).
+- graph_id: naquane_rock70_biofilm_fluorescence
+  title: Biofilm fluorescence during recolonization of an outdoor engraved rock at
+    Naquane
+  description: Forty months after cleaning Rock 70, two chlorophyll fluorescence indicators
+    were lower in the area protected by an upslope runoff-diversion wall than in the
+    unprotected area of the same outcrop. The contrast concerns recolonization indicators
+    on one rock at the Naquane National Park of Rock Engravings, Valle Camonica, Italy.
+  nodes:
+  - node_id: naquane_rock70_surface_biofilm
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.02bb8b9d08
+    label: subaerial rock biofilm
+    description: The outdoor engraved surface of Rock 70 bore a cyanobacteria-dominated
+      biofilm before cleaning in 2019. The authors monitored return of phototrophic
+      colonization on that surface.
+  - node_id: naquane_rock70_protected_comparison
+    node_type: ENVIRONMENTAL_FACTOR
+    label: Wall-protected versus unprotected areas of cleaned Rock 70 at 40 months
+    description: One upslope wall diverted surface water from part of the outcrop.
+      The right-hand part remained unprotected. Nearby trees were also pruned or removed.
+      The comparison used six protected and four unprotected parcels in November 2022.
+  - node_id: naquane_rock70_basal_fluorescence
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Basal chlorophyll fluorescence on the rock surface
+    description: Basal fluorescence (F0) at the sampling parcels, an indicator related
+      to chlorophyll a content. Figure 5A gives the instrument scale.
+  - node_id: naquane_rock70_psii_yield
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Maximum quantum efficiency of photosystem II
+    description: The dimensionless fluorescence ratio Fv/Fm is an indicator of photosystem
+      II function in the recolonizing phototrophs.
+  edges:
+  - edge_id: naquane_rock70_field_context
+    subject: naquane_rock70_surface_biofilm
+    predicate: studied_under
+    object: naquane_rock70_protected_comparison
+    evidence:
+    - reference: DOI:10.1017/S0024282923000452
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Favero-Longo et al. (2023), Methods, pp. 412–413, and Fig. 5. Rock 70
+        was cleaned in summer 2019, and one wall was built in autumn 2019. Fluorimetric
+        monitoring used six protected and four unprotected parcels on this outcrop.
+        Three uncleaned reference parcels were on adjacent Rock 71. Parcels sample
+        spatial variation within areas of one rock.
+  - edge_id: naquane_rock70_basal_signal_contrast
+    subject: naquane_rock70_protected_comparison
+    predicate: had_lower_measured_value_of
+    object: naquane_rock70_basal_fluorescence
+    evidence:
+    - reference: DOI:10.1017/S0024282923000452
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Fig. 5A, p. 418, approximate medians read from the horizontal box lines.
+        At 40 months protected and unprotected parcels gave about 3 and 19 on the
+        F0 scale. Their different letters indicate a within-date Tukey comparison
+        at P < 0.05. At 20 months (March 2021), the protected and unprotected areas
+        shared a letter.
+  - edge_id: naquane_rock70_psii_yield_contrast
+    subject: naquane_rock70_protected_comparison
+    predicate: had_lower_measured_value_of
+    object: naquane_rock70_psii_yield
+    evidence:
+    - reference: DOI:10.1017/S0024282923000452
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Fig. 5B, p. 418, approximate plotted medians at 40 months were zero for
+        protected and 0.34 for unprotected parcels, with different Tukey letters at
+        P < 0.05. The 20-month groups shared a letter. One protected parcel near the
+        foot of the rock still showed fluorescence. The ratio measures photosynthetic
+        function in the sampled surface community.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -271,4 +342,10 @@ curation_history:
     73102 (NCBITaxon:63737) protein_examples (UniProtKB:B2J727 Npun_F0456 CrtB/EpsH,
     UniProtKB:B2IXH4 Npun_R1275 ScyB, UniProtKB:B2IXH1 Npun_R1272 ScyE PEP-CTERM,
     and UniProtKB:B2IXH0 Npun_R1271 ScyF PEP-CTERM) backed by PMID:40358234 and PMID:35208882.'
+  llm_assisted: true
+- timestamp: '2026-12-15T20:28:33Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the 40-month chlorophyll fluorescence comparison on Naquane Rock 70.
+    Scientific review 20261215T202749Z-naquane-rock70-biofilm-field.
   llm_assisted: true
