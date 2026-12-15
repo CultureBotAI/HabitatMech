@@ -101,6 +101,59 @@ causal_graphs:
         0.05. The two carbon treatments were not significantly different. This contrast
         does not establish a named enzyme, a taxon-specific pathway, or mitigation
         of nitrate leaching in the field; treatment and batch remain coupled.
+- graph_id: pasture_mineral_burgess2000_loosening
+  title: Mechanical loosening and macroporosity beneath grazed pasture at Ruakura
+  description: Burgess and colleagues compared mechanically loosened and untreated
+    plots under the same dairy grazing regime. They sampled mineral soil beneath the
+    pasture at two sites on one farm and measured its pore space on intact cores 40
+    weeks after treatment.
+  nodes:
+  - node_id: pasture_mineral_burgess2000_soil
+    label: pasture mineral soil
+    grounding: habitatmech:GOLD.debc272058
+    node_type: HABITAT
+    description: Te Kowhai silt loam at 10–20 cm beneath perennial ryegrass and white
+      clover on the No. 1 Dairying Research Corporation Farm, Ruakura, Hamilton, New
+      Zealand. Both sites had been grazed by dairy cattle for at least 20 years. The
+      soil contained the clay mineral halloysite.
+  - node_id: pasture_mineral_burgess2000_loosening
+    label: Mechanical loosening to 22 cm under continued grazing
+    node_type: EXPERIMENTAL_FACTOR
+    description: The researchers passed a rigid-tine aerator through treatment plots
+      on 7 November 1996. Control plots received the same grazing management and no
+      mechanical loosening.
+  - node_id: pasture_mineral_burgess2000_macroporosity
+    label: Macroporosity of intact soil cores at 40 weeks
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Percentage of soil volume occupied by pores larger than 30 µm in
+      diameter. Cores were saturated and equilibrated at −10 kPa to determine this
+      fraction for each depth.
+  edges:
+  - edge_id: pasture_mineral_burgess2000_field_context
+    subject: pasture_mineral_burgess2000_soil
+    predicate: was_subject_to_field_treatment
+    object: pasture_mineral_burgess2000_loosening
+    evidence:
+    - reference: DOI:10.1080/00288233.2000.9513428
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Burgess et al. (2000), Methods pp. 280–281. Each of two sites had two
+        17 × 6 m plots per treatment in a randomized incomplete plot design, giving
+        four plots per treatment on one farm.
+  - edge_id: pasture_mineral_burgess2000_pore_response
+    subject: pasture_mineral_burgess2000_loosening
+    predicate: increases
+    object: pasture_mineral_burgess2000_macroporosity
+    evidence:
+    - reference: DOI:10.1080/00288233.2000.9513428
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Results p. 285, Macroporosity. At 40 weeks, loosened and control plots
+        had 14% and 10% macroporosity at 10–15 cm, and 18% and 13% at 15–20 cm (P
+        < 0.05). Methods pp. 282–283 describe the intact cores and plot-level averages.
+        Loosened plots were sampled 10 and 25 cm from each side of a tine slot and
+        in the closed slot itself at 40 weeks. The control contributed one core per
+        plot and depth.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -139,4 +192,10 @@ curation_history:
     contrasts in nitrate-supplemented pasture subsoil cores. Retain the measured N2O-plus-N2
     endpoint, experimental units and consecutive treatment batches; leave individual
     enzymes, isotope-resolved nitrogen fate and field mitigation unresolved.
+  llm_assisted: true
+- timestamp: '2026-12-15T22:27:44Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the 40-week Ruakura field comparison of macroporosity at two pasture
+    mineral soil depths after mechanical loosening. Scientific review 20261215T222708Z-ruakura-pasture-soil-macroporosity.
   llm_assisted: true
