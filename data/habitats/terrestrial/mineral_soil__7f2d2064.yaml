@@ -116,6 +116,69 @@ causal_graphs:
         0.2 in the irrigation control, mean ± SE, P < 0.05. This is a fitted response
         parameter from the controlled incubations, not a measured increase in field
         carbon loss or a separated nitrogen-only mechanism.'
+- graph_id: karkkila_ploughed_bc_mineral_soil
+  title: Composition of exposed BC mineral soil after forest ploughing
+  description: Lindroos and Ilvesniemi compared exposed and undisturbed BC material
+    in one boreal spruce plot in southern Finland seventeen years after ploughing.
+  nodes:
+  - node_id: studied_soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.cf61f100c6
+    label: boreal forest mineral soil
+  - node_id: karkkila_exposed_bc
+    node_type: ENVIRONMENTAL_FACTOR
+    label: Plough-exposed versus undisturbed BC mineral material
+  - node_id: karkkila_cao
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Total calcium concentration expressed as CaO
+  - node_id: karkkila_mgo
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Total magnesium concentration expressed as MgO
+  - node_id: karkkila_zr
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Total zirconium concentration
+  edges:
+  - edge_id: karkkila_bc_sampling
+    subject: studied_soil
+    predicate: was_studied_under
+    object: karkkila_exposed_bc
+    evidence:
+    - reference: DOI:10.14214/sf.10648
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In one 30 × 30 m plot, each condition contributed one BC composite from
+        8–11 randomly chosen sampling points. The exposed sample came from the upper
+        5 cm of tilts and furrows.
+  - edge_id: karkkila_exposed_cao
+    subject: karkkila_exposed_bc
+    predicate: was_associated_with_lower
+    object: karkkila_cao
+    evidence:
+    - reference: DOI:10.14214/sf.10648
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At the seventeen-year sampling, X-ray fluorescence gave lower CaO in
+        the exposed composite than in undisturbed BC soil, Figure 2.
+  - edge_id: karkkila_exposed_mgo
+    subject: karkkila_exposed_bc
+    predicate: was_associated_with_lower
+    object: karkkila_mgo
+    evidence:
+    - reference: DOI:10.14214/sf.10648
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Section 3.2 reports less MgO in the plough-exposed BC material than in
+        the undisturbed BC composite from the same plot.
+  - edge_id: karkkila_exposed_zr
+    subject: karkkila_exposed_bc
+    predicate: was_associated_with_higher
+    object: karkkila_zr
+    evidence:
+    - reference: DOI:10.14214/sf.10648
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The exposed BC composite had a higher zirconium concentration at the
+        same sampling, Figure 2 and section 3.2.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -182,4 +245,10 @@ curation_history:
     as BIOLOGICAL_PROCESS and retain its fitted temperature response in increases_fitted_q10_of.
     Preserve the field-replicate and laboratory-incubation scope; the fitted response
     is not a measured field carbon flux. Scientific proposal: reviews/structured/20261212T221647Z-assay-node-types-nine-scoped-proposals/review.yaml.'
+  llm_assisted: true
+- timestamp: '2026-12-15T21:53:56Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the three measured compositional differences between exposed and undisturbed
+    Karkkila BC material. Scientific review 20261215T215305Z-karkkila-boreal-mineral-soil.
   llm_assisted: true
