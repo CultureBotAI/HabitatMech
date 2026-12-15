@@ -61,6 +61,85 @@ causal_graphs:
       evidence_source: LABORATORY
       notes: Fig. 2b. Combined addition also stimulated late-stage mineral-soil respiration.
         Nitrogen alone did not; the graph does not assert universal nitrogen limitation.
+- graph_id: puca_proglacial_surface_pigments_and_shear
+  title: Soil pigments and surface shear resistance across the Puca Glacier forefield
+  description: Schmidt et al. compared surfaces at four estimated times since ice retreat at the
+    Puca Glacier, Peru. The investigators measured pigments in shallow soil cores that had undergone
+    a field nitrogen-fixation assay before freezing and extraction. Shear resistance was measured
+    separately in place.
+  nodes:
+  - node_id: puca_proglacial_soil
+    label: proglacial soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.a3ca3bd7a0
+    description: Soils exposed in front of the Puca Glacier in the Cordillera Vilcanota, Peru.
+  - node_id: puca_exposure_classes
+    label: Estimated time since deglaciation
+    node_type: ENVIRONMENTAL_FACTOR
+    description: The four classes represent newly exposed soil, soil uncovered for 1–1.5 and 4–5
+      years, and soil estimated to have been exposed for about 79 years. Each class was sampled at
+      a different position in the forefield.
+  - node_id: puca_chlorophyll_a
+    label: Soil chlorophyll a concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Chlorophyll a measured in pigment extracts of surface soil from the upper 2 cm.
+  - node_id: puca_scytonemin
+    label: Soil scytonemin concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Scytonemin measured in pigment extracts of surface soil from the upper 2 cm.
+  - node_id: puca_surface_shear
+    label: Soil surface shear resistance
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Resistance measured in the field with a hand vane inserted into the upper 0.5 cm
+      of soil.
+  edges:
+  - edge_id: puca_proglacial_soil_sampling_context
+    subject: puca_proglacial_soil
+    predicate: was_sampled_across
+    object: puca_exposure_classes
+    evidence:
+    - reference: DOI:10.1098/rspb.2008.0808
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Section 2a and Figure 1 place the youngest soil at the glacier terminus. Ground observations
+        and aerial imagery constrained the younger exposure ages. The authors estimated age at the
+        oldest site by extrapolating from a mapped former ice margin.
+  - edge_id: puca_age_chlorophyll_contrast
+    subject: puca_exposure_classes
+    predicate: was_associated_with_higher
+    object: puca_chlorophyll_a
+    evidence:
+    - reference: DOI:10.1098/rspb.2008.0808
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Figure 2b, left axis. Mean concentrations read from the figure were approximately 0.5,
+        0.7, 2.2 and 8.6 µg/g in the 0-, 1-, 4- and 79-year classes. Eight spatial samples per class.
+        The 4-year mean exceeded both younger means and the 79-year mean exceeded the 4-year mean
+        (Tukey comparisons, p < 0.05).
+  - edge_id: puca_age_scytonemin_contrast
+    subject: puca_exposure_classes
+    predicate: was_associated_with_higher
+    object: puca_scytonemin
+    evidence:
+    - reference: DOI:10.1098/rspb.2008.0808
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Figure 2b, right axis. Mean concentrations plotted near zero at 0 and 1 years, approximately
+        12 µg/g at 4 years and 100 µg/g at 79 years. Eight spatial samples per class. Both younger
+        classes shared one significance group, and the 4- and 79-year classes each occupied a separate
+        higher group (p < 0.05).
+  - edge_id: puca_age_shear_contrast
+    subject: puca_exposure_classes
+    predicate: was_associated_with_higher
+    object: puca_surface_shear
+    evidence:
+    - reference: DOI:10.1098/rspb.2008.0808
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Figure 2c. Mean surface resistance was approximately 0.25, 0.36, 0.40 and 0.43 kg/cm²
+        at 0, 1, 4 and 79 years, respectively (4, 4, 6 and 6 measurements). The 4- and 79-year means
+        each exceeded the newly exposed mean (p < 0.05). The 1-year mean overlapped both significance
+        groups. Soil loss was not measured.
 curation_history:
 - timestamp: '2026-12-10T11:13:45Z'
   curator: codex-gpt-6
@@ -72,3 +151,10 @@ curation_history:
     C/N stimulated late-stage mineral-soil respiration. Preserved the source-defined
     proglacial-soil identity and did not assert biomass increases, a universal nitrogen
     limitation or a causal glacier-retreat effect.
+- timestamp: '2026-12-15T22:17:45Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Puca Glacier field comparison of measured surface-soil pigments and shear resistance
+    across estimated exposure ages, preserving the existing Svalbard nutrient experiment. Scientific
+    review 20261215T221720Z-puca-proglacial-soil-surface.
+  llm_assisted: true
