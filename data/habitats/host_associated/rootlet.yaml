@@ -26,8 +26,77 @@ characteristic_taxa:
   score: 3.0
   rank: 1
   candidate_pool: 1
+causal_graphs:
+- graph_id: rootlet_duolun2014_grass_vessels_water_addition
+  title: Water addition and vessel anatomy in small distal grass roots at Duolun
+  description: Two steppe grasses showed distinct anatomical responses in the first
+    two root orders in a long-running randomized field experiment. Root cross-sections
+    were sampled in early August 2014.
+  nodes:
+  - node_id: rootlet
+    label: rootlet
+    node_type: HABITAT
+    description: First- and second-order distal roots of the field-grown grasses Stipa
+      krylovii and Agropyron cristatum.
+    grounding: BTO:0001192
+  - node_id: water
+    label: Summer water addition versus ambient precipitation
+    node_type: EXPERIMENTAL_FACTOR
+    description: Established temperate steppe plots at Duolun in Inner Mongolia, China.
+      Four of eight plots were randomly assigned to sprinkler water addition.
+  - node_id: stipa_density
+    label: Stipa krylovii vessel density
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Number of vessels per unit cross-sectional area of the stele in the
+      selected small roots.
+  - node_id: agropyron_number
+    label: Agropyron cristatum vessel number
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Number of vessels counted per cross-section of the selected small
+      roots.
+  edges:
+  - edge_id: rootlet_field_study
+    subject: rootlet
+    predicate: was_studied_under
+    object: water
+    evidence:
+    - reference: DOI:10.1111/1365-2435.13420
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Methods §§2.1 and 2.2.4. Watered plots received 15 mm weekly in July
+        and August, 120 mm per year. The study sampled about ten first- or second-order
+        root segments per species per plot for anatomical measurements.
+  - edge_id: water_stipa_density
+    subject: water
+    predicate: increased
+    object: stipa_density
+    evidence:
+    - reference: DOI:10.1111/1365-2435.13420
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 2a and Results §3.2. Vessel density was about 120% higher with
+        water addition (p < 0.05). The estimate is read from the figure. Table 1 and
+        Methods §2.2.4 define VD as vessel count per unit stele area; the figure caption
+        mislabels it as diameter.
+  - edge_id: water_agropyron_number
+    subject: water
+    predicate: increased
+    object: agropyron_number
+    evidence:
+    - reference: DOI:10.1111/1365-2435.13420
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 2b and Results §3.2. Vessel number per root cross-section was
+        about 32% higher with water addition (p < 0.05), estimated from the plotted
+        response relative to the ambient plots.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by PREGO. Grounding: EXACT.'
+- timestamp: '2026-12-15T18:12:09Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add measured vessel anatomy responses of two grasses in the first two distal
+    root orders following summer water addition at Duolun. Scientific review 20261215T181129Z-duolun-steppe-rootlet-vessel-anatomy.
+  llm_assisted: true
