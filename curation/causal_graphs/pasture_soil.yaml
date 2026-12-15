@@ -14,6 +14,13 @@ curation_history:
     effect. Preserve the cited intervention, measured endpoint and inference limits; this example
     does not establish comprehensive mechanism coverage for the habitat.
   llm_assisted: true
+- timestamp: '2026-12-15T22:28:22Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the field management comparison from Drewry and Paton (2000), Tables 2 and 3, on
+    pasture soil macroporosity at Brydone. The two depths and December sampling years refer to the
+    same three site blocks. Scientific review reviews/structured/20261215T222746Z-brydone-dairy-pasture-soil-macroporosity/review.yaml.
+  llm_assisted: true
 causal_graphs:
 - graph_id: pasture_soil_ryals2013_wetting_co2_response
   title: Wetting dry livestock-grazed soil produces a short carbon-dioxide pulse
@@ -81,3 +88,49 @@ causal_graphs:
         soils, so it is not used as the wetting-effect significance. Five jars derived from
         treatment-composited soil. No nitrogen-pathway, microbial-only respiration, priming
         or field-wide flux claim is assigned.
+- graph_id: brydone_pasture_grazing_macroporosity
+  title: Dairy pasture soils had more macropore volume under cut-and-carry management at Brydone
+  description: On a Southland dairy farm, Drewry and Paton assigned plots to conventional rotational
+    grazing or cattle exclusion with mowing, clipping removal and replacement nitrogen. Macroporosity
+    in the top 10 cm of soil was greater under cut-and-carry management in both December samplings.
+  nodes:
+  - node_id: brydone_dairy_pasture_soil
+    label: pasture soil
+    node_type: HABITAT
+    grounding: ENVO:00005773
+    description: Surface soil in ryegrass and white clover pasture at three silt-loam sites on one
+      dairy farm at Brydone, New Zealand.
+  - node_id: brydone_cut_and_carry
+    label: cattle exclusion with mowing, clipping removal and replacement nitrogen
+    node_type: EXPERIMENTAL_FACTOR
+    description: The comparison plots followed the farm's rotational dairy-cow grazing schedule.
+      The authors treated the three soil sites as blocks, with one plot per treatment per block.
+  - node_id: brydone_soil_macroporosity
+    label: soil macropore volume fraction
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Percentage of soil volume occupied by pores greater than 30 µm equivalent diameter,
+      measured on intact cores from 0–5 and 5–10 cm depth.
+  edges:
+  - edge_id: brydone_pasture_soil_sampled_in_management_trial
+    subject: brydone_dairy_pasture_soil
+    predicate: was_sampled_under
+    object: brydone_cut_and_carry
+    evidence:
+    - reference: DOI:10.1080/00288233.2000.9513438
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: The Site, Grazing treatments, Measurements and Design sections describe the randomized
+        block field trial. Soil cores were collected after the fifth grazing rotation each December.
+        The three cores per treatment and depth were subsamples.
+  - edge_id: brydone_cut_and_carry_increased_soil_macroporosity
+    subject: brydone_cut_and_carry
+    predicate: increased
+    object: brydone_soil_macroporosity
+    evidence:
+    - reference: DOI:10.1080/00288233.2000.9513438
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Table 2 reports 8.4% soil macroporosity under conventional grazing and 15.8% under
+        cut-and-carry at 0–5 cm in December 1995. At 5–10 cm the means were 7.4% and 10.9%.
+        Table 3 gives 8.5% and 15.0% at 0–5 cm and 5.5% and 12.5% at 5–10 cm in December 1996.
+        The comparisons apply to the complete management treatments.
