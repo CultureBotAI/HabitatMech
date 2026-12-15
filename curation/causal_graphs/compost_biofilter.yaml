@@ -1,0 +1,74 @@
+identifier: ENVO:00002153
+causal_graphs:
+- graph_id: compost_biofilter_frasi2020_methane_loading
+  title: Methane loading and fractional removal in a compost biofilter column
+  description: Frasi and colleagues measured methane entering and leaving a laboratory column packed
+    with material from a full-scale compost biofilter. At the same assigned packing moisture, the
+    later, higher-load phase had a lower mean fraction removed.
+  nodes:
+  - node_id: frasi_compost_filter
+    label: compost biofilter at the source facility
+    node_type: HABITAT
+    grounding: ENVO:00002153
+    description: The full-scale filter supplied compost and sand packing in a 5:1 volumetric ratio.
+  - node_id: frasi_column_b
+    label: biofilter column B with a 30% target packing moisture by wet mass
+    node_type: HABITAT
+    description: Table 1 gives the measured water content of this packing as 32.60 ± 0.52% by wet
+      mass.
+  - node_id: frasi_load_change
+    label: later higher methane load in column B
+    node_type: EXPERIMENTAL_FACTOR
+    description: The 100–200 and above-300 g CH4 per square metre per day load bands were ordered
+      phases in the same column series, with an intervening 200–300 phase. The mean loads for the
+      selected phases were 155.7 and 399.9 g CH4 per square metre per day.
+  - node_id: frasi_fraction_removed
+    label: mean fraction of incoming methane removed across the column
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The authors calculated whole-column oxidation efficiency from inlet and outlet methane
+      flows. This measurement describes net removal across the packing.
+  edges:
+  - edge_id: frasi_packing_source
+    subject: frasi_compost_filter
+    predicate: provided_filter_material_for
+    object: frasi_column_b
+    evidence:
+    - reference: DOI:10.3390/en13112872
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Sections 2.1 and 2.3 trace the column packing to cores of a full-scale compost biofilter.
+        The compost came from separated organic wastes and was mixed with sand. This is provenance
+        for the laboratory experiment.
+  - edge_id: frasi_column_treatment
+    subject: frasi_column_b
+    predicate: underwent_experimental_comparison
+    object: frasi_load_change
+    evidence:
+    - reference: DOI:10.3390/en13112872
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Section 2 and Table 2 identify the packing assigned to column B and the successive load
+        configurations. Both selected phases used landfill gas. Repeated sampling in one column supplies
+        no independent column replicates.
+  - edge_id: frasi_lower_efficiency
+    subject: frasi_load_change
+    predicate: had_lower_measured_value_of
+    object: frasi_fraction_removed
+    description: The higher-load phase had lower fractional removal and a higher absolute removal
+      rate.
+    evidence:
+    - reference: DOI:10.3390/en13112872
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Equation 1, Section 3.4 and Table 2. Mean fractional removal in column B fell from 95.8%
+        to 59.3% across the selected load phases. The rate per unit area rose from 149.2 to 237.1
+        g CH4 per square metre per day. The high-load configuration was sampled twice. Phase order,
+        loading and operating conditions covaried. The values establish the observed column response;
+        they provide neither a moisture optimum nor an organism-specific inhibition threshold.
+curation_history:
+- timestamp: '2026-12-15T13:11:00Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the successive column B load phases and measured methane balance from Frasi et al.
+    (2020), Table 2. Scientific review 20261215T130944Z-compost-biofilter-methane-loading.
+  llm_assisted: true
