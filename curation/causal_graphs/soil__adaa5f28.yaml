@@ -20,6 +20,12 @@ curation_history:
     graph/node/edge identifier. These items are NO_QUOTE, not validated abstract quotations.
     No evidence exception is added; strict evidence revalidation is pending.'
   llm_assisted: true
+- timestamp: '2026-12-15T21:50:35Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Bromélias interior and elfin forest soil comparison with field evidence for both
+    chemical measurements. Scientific review 20261215T214653Z-ibitipoca-cave-soil.
+  llm_assisted: true
 causal_graphs:
 - graph_id: cave_soil_huang2026_isolate_guided_benzaldehyde_assay
   title: Cave-soil isolate provenance and a benzaldehyde fungal-growth assay
@@ -99,3 +105,54 @@ causal_graphs:
         material, so its 100-percent inhibition is not used as this causal comparison. Omics
         associations do not establish a ROS-to-DNA-to-apoptosis causal chain, and no such chain
         is included.
+- graph_id: ibitipoca_bromelias_cave_surface_soil
+  title: Surface soil chemistry inside Bromélias Cave and in adjacent elfin forest
+  description: A 2024 preprint by Schaefer and colleagues reports paired habitat descriptions from
+    Ibitipoca State Park in Brazil. The comparison here uses the interior and elfin forest groups
+    at Bromélias Cave.
+  nodes:
+  - node_id: bromelias_cave_soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.5aba47d0e6
+    label: cave soil
+  - node_id: bromelias_interior_location
+    node_type: ENVIRONMENTAL_FACTOR
+    label: Cave interior compared with adjacent elfin forest at Bromélias
+  - node_id: bromelias_soil_carbon
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Organic carbon content of surface soil
+  - node_id: bromelias_soil_phosphorus
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Mehlich-1 extractable phosphorus in surface soil
+  edges:
+  - edge_id: bromelias_sampling_locations
+    subject: bromelias_cave_soil
+    predicate: was_studied_under
+    object: bromelias_interior_location
+    evidence:
+    - reference: DOI:10.21203/rs.3.rs-5020227/v1
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors sampled the upper 20 cm of soil and reported three composite samples per
+        location. Table 2 identifies the cave-interior soil separately from the adjacent elfin forest
+        soil at Bromélias.
+  - edge_id: bromelias_interior_soil_carbon
+    subject: bromelias_interior_location
+    predicate: was_associated_with_lower
+    object: bromelias_soil_carbon
+    evidence:
+    - reference: DOI:10.21203/rs.3.rs-5020227/v1
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Across three composites per location, Table 2 reports 7.3–8.9% organic carbon in the
+        interior soil and 18.2–20.3% in the elfin forest soil at Bromélias.
+  - edge_id: bromelias_interior_soil_phosphorus
+    subject: bromelias_interior_location
+    predicate: was_associated_with_higher
+    object: bromelias_soil_phosphorus
+    evidence:
+    - reference: DOI:10.21203/rs.3.rs-5020227/v1
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Each of the three Bromélias interior soil composites had more extractable phosphorus
+        than each of the three forest composites in Table 2. The preprint describes a field comparison.
