@@ -17,11 +17,12 @@ causal_graphs:
 - graph_id: riparian_tree_jordan1998_nitrate_solution
   title: Nitrate-solution addition and transient nitrous-oxide efflux in riparian
     forest soil
-  description: A field amendment sequence in one Maryland riparian forest. The selected
-    comparison uses chambers without acetylene and fluxes before their water/nitrate
-    treatment sequence. It supports a response to nitrate solution under the tested
-    conditions; the design does not isolate nitrate from solution water and treatment
-    timing or measure total denitrification.
+  description: Jordan et al. monitored soil gas exchange in a Maryland riparian forest
+    during sequential field amendments. Across eight campaigns, all nine chambers
+    receiving nitrate solution without acetylene emitted more nitrous-oxide nitrogen
+    after addition than the cumulative amount projected from their own pretreatment
+    rates. Water had been added earlier in seven campaigns. The comparison uses each
+    chamber’s historical baseline.
   nodes:
   - node_id: riparian_tree_jordan1998_soil
     label: riparian tree stand soil
@@ -39,12 +40,12 @@ causal_graphs:
       received nitrogen-sparged solution and no acetylene. Treatments were sequential,
       without a simultaneous randomized water-only comparison.
   - node_id: riparian_tree_jordan1998_n2o
-    label: Transient nitrous-oxide efflux above the pretreatment baseline
-    node_type: COMMUNITY_PROCESS
-    description: Nitrous-oxide flux calculated from continuous flow-through chamber
-      gas measurements. The endpoint is emitted nitrous oxide, not directly measured
-      dinitrogen, a complete nitrogen balance, a named enzyme response or a pathway-specific
-      production rate.
+    label: Cumulative nitrous-oxide nitrogen efflux above the projected baseline
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Table 5 reports excess N₂O-N emitted per unit area (mg N m⁻²). The
+      authors integrated chamber flux after solution addition and subtracted the amount
+      expected if the rate measured before water or nitrate addition had persisted
+      for the same period.
   edges:
   - edge_id: riparian_tree_jordan1998_context
     subject: riparian_tree_jordan1998_soil
@@ -60,18 +61,19 @@ causal_graphs:
         are treatment locations in one forest, not nine independent forest sites.
   - edge_id: riparian_tree_jordan1998_response
     subject: riparian_tree_jordan1998_solution
-    predicate: increases
+    predicate: was_followed_by
     object: riparian_tree_jordan1998_n2o
     evidence:
     - reference: DOI:10.1016/S0038-0717(98)00013-3
       supports: SUPPORT
       evidence_source: FIELD_STUDY
-      notes: Results and Table 5 report positive additional nitrous-oxide efflux in
-        all nine no-acetylene nitrate treatments, calculated against continuation
-        of pretreatment flux before water or nitrate addition. Responses were transient.
-        Earlier water additions are sequential context, not simultaneous controls.
-        No nitrate-only effect, statistical significance, seasonal contrast or ambient
-        dinitrogen-production rate is inferred.
+      notes: Jordan et al. (1998), Methods, Tables 1 and 5. Each of the nine no-acetylene
+        entries has positive integrated excess N₂O-N after nitrate solution addition.
+        The paired chamber received the same liquid amendment with acetylene. Earlier
+        water additions and the concurrent sucrose treatments in some campaigns provide
+        different comparisons. A contemporaneous water-only control and pathway-specific
+        production measurements would be needed to attribute the excess specifically
+        to nitrate-driven microbial production.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -111,4 +113,12 @@ curation_history:
     nine no-acetylene chamber locations in one forest and the measured nitrous-oxide
     endpoint. Leave nitrate-only mediation, ambient dinitrogen production and individual
     molecular pathways unresolved.
+  llm_assisted: true
+- timestamp: '2026-12-15T11:18:29Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Distinguish the field amendment sequence from nitrate-specific causation.
+    Jordan et al. (1998), Tables 1 and 5, calculated cumulative N₂O-N release above
+    a projected pretreatment baseline for nine no-acetylene chambers. Record that
+    temporal contrast and its gas-flux endpoint. Scientific review reviews/structured/20261215T111814Z-riparian-tree-soil-chamber-baseline/review.yaml.
   llm_assisted: true
