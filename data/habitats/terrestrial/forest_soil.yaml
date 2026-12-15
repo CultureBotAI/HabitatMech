@@ -498,6 +498,73 @@ causal_graphs:
         The relative abundance and vertical distribution of saprotrophic Agaricomycetes
         did not significantly change, so no compensating saprotroph-proliferation
         edge is asserted.
+- graph_id: prospect_hill_forest_soil_warming_and_carbon
+  title: Forest soil respiration and forest-floor carbon under long-term warming
+  description: At Prospect Hill in Massachusetts, buried cables warmed the soil of
+    a mixed hardwood stand. The investigators compared heated plots with plots in
+    which unpowered cables had been installed.
+  nodes:
+  - node_id: prospect_hill_forest_soil
+    node_type: HABITAT
+    label: forest soil
+    grounding: ENVO:00002261
+    description: A stony loam with an organic-rich forest floor under red maple and
+      black oak at Harvard Forest.
+  - node_id: prospect_hill_long_term_warming
+    node_type: EXPERIMENTAL_FACTOR
+    label: Soil warmed 5 °C above ambient
+    description: The 18-plot field experiment included heated plots, unpowered-cable
+      controls and undisturbed plots. The published comparison used the heated and
+      unpowered-cable plots.
+  - node_id: prospect_hill_multiphase_respiration
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Soil respiration response across four periods
+    description: Heated plots had higher soil respiration in 1991–2000 and 2008–2013.
+      Respiration in heated plots was generally similar to or lower than in the disturbance
+      controls in 2001–2007 and 2014–2016.
+  - node_id: prospect_hill_forest_floor_carbon
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Lower carbon stock in the heated forest floor
+    description: The authors measured a warming-related loss of 800 ± 300 g C m⁻²
+      in the forest floor over 26 years, equivalent to 31% of its carbon stock.
+  edges:
+  - edge_id: prospect_hill_soil_warming_treatment
+    subject: prospect_hill_forest_soil
+    predicate: has_studied_condition
+    object: prospect_hill_long_term_warming
+    evidence:
+    - reference: https://doi.org/10.1126/science.aan2874
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Melillo and colleagues describe the mixed hardwood stand, 6 × 6 m plots
+        and the purpose of using controls with unpowered cables.
+  - edge_id: prospect_hill_warming_respiration_phases
+    subject: prospect_hill_long_term_warming
+    predicate: produced
+    object: prospect_hill_multiphase_respiration
+    evidence:
+    - reference: https://doi.org/10.1126/science.aan2874
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 1 and the accompanying Results identify the four periods of total
+        soil respiration. The response includes both root and microbial respiration.
+    - reference: https://doi.org/10.6073/pasta/fabc7cb23d98452d7b429f266cc85fe5
+      evidence_source: FIELD_STUDY
+      supports: PARTIAL
+      notes: Frey and Melillo, Harvard Forest Data Archive HF005 v38, table hf005-05,
+        archive individual flux observations for heated and disturbance-control plots.
+        The annual rates and phases are reported in the original paper.
+  - edge_id: prospect_hill_warming_forest_floor_stock
+    subject: prospect_hill_long_term_warming
+    predicate: reduced
+    object: prospect_hill_forest_floor_carbon
+    evidence:
+    - reference: https://doi.org/10.1126/science.aan2874
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The direct stock measurements reported with Figure S1 distinguish the
+        organic forest floor from the underlying mineral soil. The upper 30 cm of
+        mineral soil showed no statistically significant stock change in those measurements.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -622,4 +689,11 @@ curation_history:
     on the canonical owner; the cited experiment does not identify the original GOLD
     organisms. No protein example or mechanism edge is added or removed from the surviving
     graph set.'
+  llm_assisted: true
+- timestamp: '2026-12-15T18:15:06Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the four reported periods of soil respiration response and the directly
+    measured change in forest-floor carbon stocks, using the unpowered-cable controls.
+    Scientific review 20261215T181326Z-prospect-hill-forest-soil.
   llm_assisted: true
