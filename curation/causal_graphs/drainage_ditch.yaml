@@ -1,0 +1,66 @@
+identifier: ENVO:00000140
+causal_graphs:
+- graph_id: drainage_ditch_legierse2023_enrichment_methane_assay
+  title: Enrichment inoculation and labelled methane oxidation in ditch microcosms
+  description: Laboratory response of brackish peat sediment from Westzaan; a bounded example within drainage
+    ditches, not a field emission estimate.
+  nodes:
+  - node_id: drainage_ditch_legierse2023_habitat
+    label: drainage ditch
+    node_type: HABITAT
+    grounding: ENVO:00000140
+  - node_id: drainage_ditch_legierse2023_community
+    label: Microbial assemblage in Westzaan brackish-ditch sediment
+    node_type: COMMUNITY
+  - node_id: drainage_ditch_legierse2023_factor
+    label: Addition of mixed enrichment versus an uninoculated tracer-amended comparison
+    node_type: EXPERIMENTAL_FACTOR
+    description: The inoculated and uninoculated comparison bottles both received labelled nitrate and
+      carbon-13 methane. The inoculated arm also received washed mixed enrichment biomass. Anoxic, dark
+      microcosms contained Westzaan peat sediment and site water. A separate third arm received neither
+      tracers nor inoculum.
+  - node_id: drainage_ditch_legierse2023_endpoint
+    label: Headspace carbon-13 to carbon-12 carbon dioxide ratio
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: drainage_ditch_legierse2023_origin
+    subject: drainage_ditch_legierse2023_habitat
+    predicate: supplies_sampled_sediment_community
+    object: drainage_ditch_legierse2023_community
+    evidence:
+    - reference: DOI:10.1093/femsle/fnad041
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Methods locate the sampled brackish peat ditch at Westzaan. This edge records sample provenance.
+  - edge_id: drainage_ditch_legierse2023_context
+    subject: drainage_ditch_legierse2023_community
+    predicate: is_sampled_assemblage_in
+    object: drainage_ditch_legierse2023_factor
+    evidence:
+    - reference: DOI:10.1093/femsle/fnad041
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Four bottles per treatment were prepared; one was sacrificed for DNA extraction, leaving
+        three endpoint replicates.
+  - edge_id: drainage_ditch_legierse2023_response
+    subject: drainage_ditch_legierse2023_factor
+    predicate: increases_observed_ratio_of
+    object: drainage_ditch_legierse2023_endpoint
+    evidence:
+    - reference: DOI:10.1093/femsle/fnad041
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Results and Figure 3A show a greater headspace carbon-13 to carbon-12 CO2 ratio after addition
+        of the mixed enrichment relative to the uninoculated tracer-amended comparison. Both received
+        labelled nitrate and carbon-13 methane. The separate no-additions control was outside this contrast.
+        The observed ratio does not provide a field flux, an organism-specific effect or an exclusive
+        nitrogen pathway.
+curation_history:
+- timestamp: '2026-12-15T10:16:10Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Adding mixed enrichment to brackish ditch-sediment microcosms increased the observed headspace
+    carbon-13 to carbon-12 CO2 ratio relative to the uninoculated tracer-amended comparison. Both selected
+    arms received labelled nitrate and carbon-13 methane. The separately unamended third arm is outside
+    the contrast. Assessed in 20261215T101304Z-drainage-ditch-assay-review.
+  llm_assisted: true

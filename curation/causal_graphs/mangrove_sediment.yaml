@@ -1,0 +1,112 @@
+identifier: habitatmech:GOLD.376c23f892
+causal_graphs:
+- graph_id: mangrove_sediment_wang2024_sediment_incubation_assay_response
+  title: Carbon and energy treatment and nitrogen-fixation assay responses in a mangrove sediment incubation
+  description: A bounded laboratory comparison for the 6-8 cm layer of one Zhangzhou mangrove sediment
+    core. The combined inorganic-carbon and energy-source regimen produced higher acetylene-reduction
+    activity and recovered-material nitrogen-isotope enrichment than the sucrose regimen. The experiment
+    does not isolate one donor, identify the active microbial mediator, or establish an in situ nitrogen-fixation
+    rate.
+  nodes:
+  - node_id: mangrove_sediment_wang2024_habitat
+    label: mangrove sediment
+    node_type: HABITAT
+    description: Sediment material from a mangrove setting, retaining the GOLD owner distinct from mangrove
+      soil, swamp and area. This graph does not add a strict intertidal-zone parent or an exact ontology
+      grounding.
+  - node_id: mangrove_sediment_wang2024_incubation
+    label: Studied 6-8 cm Zhangzhou sediment incubation
+    node_type: HABITAT
+    description: Material from the 6-8 cm interval of one 20-cm sediment core collected after ebb in August
+      2022 from the Zhangzhou mangrove wetland, Jiulong River tributaries, Fujian, China. About 1 g sediment
+      was incubated with 10 ml autoclaved MMJ medium in a 60-ml serum bottle, at 30 degrees C and 180
+      rpm in darkness. The selected deeper-layer assays used elemental sulfur at 5 g/L under anoxic conditions.
+      This is a laboratory preparation from a local sediment example, not a field-rate measurement.
+  - node_id: mangrove_sediment_wang2024_regimen
+    label: Combined inorganic-carbon and energy regimen versus sucrose regimen
+    node_type: EXPERIMENTAL_FACTOR
+    description: The reported chemolithoautotrophic regimen supplies 10 mM sodium thiosulfate and 10 mM
+      sodium bicarbonate with an H2-containing gas phase; the comparison supplies 10 mM sucrose as carbon
+      and energy source. Treat these as complete experimental regimens. The paper does not fully specify
+      the matched gas composition for every comparison, the 15N2 gas substitution, random allocation,
+      or replicate number. No effect is attributed separately to hydrogen, thiosulfate or bicarbonate.
+  - node_id: mangrove_sediment_wang2024_ara
+    label: Higher acetylene-reduction assay activity
+    node_type: STATE
+    description: Greater reported acetylene-reduction activity for the 6-8 cm sediment treatment under
+      the combined inorganic regimen than under sucrose. Headspace ethylene was measured by GC-FID after
+      adding 10% acetylene; Figure 6C reports assay activity in nmol per g sediment per day. This readout
+      is not asserted to be a directly measured in situ N2-fixation flux.
+  - node_id: mangrove_sediment_wang2024_isotope
+    label: Higher recovered-material 15N enrichment after ten days
+    node_type: STATE
+    description: Higher delta-15N relative to air, in per mille, for material recovered from the 6-8 cm
+      sediment incubation under the inorganic regimen than under sucrose. Figure 6D is a ten-day isotope-incorporation
+      endpoint, not a nitrogen-fixation rate, atomic percent, or proof that a named taxon performed the
+      reaction.
+  edges:
+  - edge_id: mangrove_sediment_wang2024_sampled_material
+    subject: mangrove_sediment_wang2024_habitat
+    predicate: has_studied_sediment_preparation
+    object: mangrove_sediment_wang2024_incubation
+    evidence:
+    - reference: DOI:10.1093/ismejo/wrae119
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods, Site description and sampling, and Supplementary Figure S1 locate the material in
+        the Zhangzhou mangrove wetland and specify one 20-cm-long, 11-cm-diameter core split into ten
+        intervals. The selected 6-8 cm layer is one interval, not an independent site replicate. The source
+        reports no mangrove-root invasion or apparent bioturbation at the sampled position. This supports
+        local sediment applicability without merging distinct habitat identities.
+  - edge_id: mangrove_sediment_wang2024_tested_regimen
+    subject: mangrove_sediment_wang2024_incubation
+    predicate: has_studied_treatment_comparison
+    object: mangrove_sediment_wang2024_regimen
+    evidence:
+    - reference: DOI:10.1093/ismejo/wrae119
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: Methods, Characterization of N2 fixation, specifies the sediment mass, medium, dark shaken
+        incubation, inorganic carbon/energy additions and sucrose comparison. Deeper layers were incubated
+        anoxically with 5 g/L elemental sulfur. The supplied substrate mixture and gas context are a combined
+        regimen; controls do not isolate a single electron donor. The unamended sediment control is shown
+        but is not the selected comparison.
+  - edge_id: mangrove_sediment_wang2024_ara_response
+    subject: mangrove_sediment_wang2024_regimen
+    predicate: increases_assayed_activity_relative_to_sucrose
+    object: mangrove_sediment_wang2024_ara
+    evidence:
+    - reference: DOI:10.1093/ismejo/wrae119
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: Results, Nitrogen fixation activity in the isolates and mangrove sediments, and inspected
+        Figure 6C show higher activity for the 6-8 cm inorganic-regimen bar (letter a) than the sucrose
+        bar (letter b). The caption reports Student t-test P<0.05 and standard-deviation error bars, but
+        replicate number and independence are unspecified in the inspected Methods and caption. No precise
+        rate is digitized from the bar. The first surface group is labeled 2-4 cm in the figure but 0-2
+        cm in Methods; this unresolved mismatch is not transferred to the consistently labeled 6-8 cm
+        comparison.
+  - edge_id: mangrove_sediment_wang2024_isotope_response
+    subject: mangrove_sediment_wang2024_regimen
+    predicate: increases_recovered_material_isotope_enrichment_relative_to_sucrose
+    object: mangrove_sediment_wang2024_isotope
+    evidence:
+    - reference: DOI:10.1093/ismejo/wrae119
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: Methods specifies ten-day sediment incubation followed by centrifugation, two cold Tris/artificial-seawater
+        washes, freeze drying and elemental-analysis isotope-ratio mass spectrometry. Inspected Figure
+        6D shows higher delta-15N for the 6-8 cm inorganic regimen (a) than sucrose (b); the caption reports
+        Student t-test P<0.05 and SD bars. The Methods mentions atomic percent, while the plotted endpoint
+        is delta-15N per mille; retain the actual plotted measure. This supports an isotope-incorporation
+        response under the complete regimen, not a field flux or causal attribution to the metagenomically
+        predicted taxa, genes or pathways.
+curation_history:
+- timestamp: '2026-12-15T10:16:08Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: The combined inorganic regimen gave higher plotted acetylene-reduction activity than sucrose
+    in Figure 6C, and higher δ¹⁵N of recovered sediment material after ten days in Figure 6D. At 6–8 cm,
+    each panel labels the inorganic and sucrose bars a and b. The caption describes Student’s t tests
+    (P < 0.05) and SD bars. Assessed in 20261215T101304Z-mangrove-sediment-assay-review.
+  llm_assisted: true
