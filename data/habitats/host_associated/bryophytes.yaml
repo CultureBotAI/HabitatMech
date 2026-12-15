@@ -18,6 +18,72 @@ source_attestations:
   source_label: Bryophytes
   source_path: Host-associated > Plants > Bryophytes
   notes: 3 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: ruby_range_moss_removal_surface_water_content
+  title: Clipping tundra moss increased near-surface water content in the Ruby Range
+  description: A field experiment in southwestern Yukon compared clipped and intact
+    moss layers beneath birch and willow canopies. Researchers measured volumetric
+    water content across three dates in the following summer.
+  nodes:
+  - node_id: ruby_range_bryophyte_environment
+    node_type: HABITAT
+    label: bryophyte-associated environment
+    grounding: habitatmech:GOLD.35beb98884
+    description: The experiment examined moss-covered ground under shrubs in alpine
+      tundra.
+  - node_id: ruby_range_shrub_moss_layer
+    node_type: HABITAT
+    label: Living moss layer beneath birch and willow canopies
+    description: Paired plots at ten sites contained shade-tolerant mosses, including
+      Hylocomium splendens, Aulacomnium and Polytrichum species.
+  - node_id: ruby_range_clipped_moss
+    node_type: EXPERIMENTAL_FACTOR
+    label: Removal of the upper 5 cm of moss in late summer 2012
+    description: One plot beneath each focal shrub was randomly assigned to clipping.
+      The paired plot retained its living moss layer.
+  - node_id: ruby_range_summer_water_content
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Higher summer water content below the clipped plot surface
+    description: In summer 2013, volumetric water content in the top 12 cm below the
+      surface averaged 32% in clipped plots and 19% in intact plots.
+  edges:
+  - edge_id: ruby_range_bryophyte_moss_setting
+    subject: ruby_range_bryophyte_environment
+    predicate: has_studied_example
+    object: ruby_range_shrub_moss_layer
+    evidence:
+    - reference: https://doi.org/10.1371/journal.pone.0164143
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The site description and field design identify a mixed moss layer below
+        neighbouring Betula and Salix canopies at about 1,600 m in the Ruby Range.
+  - edge_id: ruby_range_moss_layer_clipping
+    subject: ruby_range_shrub_moss_layer
+    predicate: has_studied_condition
+    object: ruby_range_clipped_moss
+    evidence:
+    - reference: https://doi.org/10.1371/journal.pone.0164143
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The methods and supporting design diagram describe the 40 plots, random
+        assignment within shrub pairs and removal of the green surface layer.
+  - edge_id: ruby_range_clipping_increases_surface_moisture
+    subject: ruby_range_clipped_moss
+    predicate: increased
+    object: ruby_range_summer_water_content
+    evidence:
+    - reference: https://doi.org/10.1371/journal.pone.0164143
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 3c and the Results report summer treatment means. Table 2 gives
+        P = 0.004 for moss removal in the model of log-transformed water content.
+        The probe was inserted from the surface in each treatment.
+    - reference: https://doi.org/10.1371/journal.pone.0164143.s002
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The microhabitat worksheet contains 120 readings per treatment over three
+        dates, drawn from 20 plots per treatment. The raw mean water contents round
+        to the values in the article.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -50,3 +116,9 @@ curation_history:
     or names a host/disease/process rather than the defined habitat 'bryophyte-associated
     environment'; suppress automatic exact-synonym retention while preserving verbatim
     source provenance.
+- timestamp: '2026-12-15T17:58:21Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the paired clipping experiment and its summer volumetric water-content
+    contrast under Betula and Salix shrubs in the Ruby Range. Scientific review 20261215T175608Z-alpine-moss-soil-moisture.
+  llm_assisted: true
