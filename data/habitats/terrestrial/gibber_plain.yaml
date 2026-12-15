@@ -89,6 +89,60 @@ causal_graphs:
         a specific gene-to-process causal edge. Added hydrogen did not significantly
         stimulate carbon fixation in the separate tracer assay, so hydrogen-driven
         carbon fixation is not inferred.
+- graph_id: gibber_mcnaughton2024_field_saltation
+  title: Wind shear and the onset of particle saltation on South Australian gibber
+    soil
+  description: In August 2023, McNaughton and colleagues applied increasing wind shear
+    directly to natural soil surfaces on the eastern Arcoona Plateau near Pernatty.
+    They measured the onset of saltation in sandy and rocky background areas outside
+    a mine’s tailings footprint.
+  nodes:
+  - node_id: gibber_mcnaughton2024_soil
+    label: gibber plain desert soil
+    grounding: habitatmech:GOLD.1ae8ae7f23
+    node_type: HABITAT
+    description: Four test locations in gibber plain bushland outside the tailings
+      deposition area had no previous disturbance from mining. The study grouped these
+      background surfaces as sandy (BK1) and rocky (BK2).
+  - node_id: gibber_mcnaughton2024_shear
+    label: Increasing wind shear applied to the soil surface in situ
+    node_type: EXPERIMENTAL_FACTOR
+    description: A portable chamber applied increasing wind shear during each 10–12
+      minute field test. The authors converted the blade speed to a friction speed
+      using assumed dry silt-clay lakebed roughness, then calculated an equivalent
+      wind speed at 10 m above ground.
+  - node_id: gibber_mcnaughton2024_saltation
+    label: Onset of wind-driven particle saltation
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The study identified the onset of bouncing particle motion when both
+      optical gate sensors exceeded 10 particles per second. Table 3 reports the mean
+      equivalent wind speed at this threshold for each surface group.
+  edges:
+  - edge_id: gibber_mcnaughton2024_field_test
+    subject: gibber_mcnaughton2024_soil
+    predicate: was_subject_to_field_treatment
+    object: gibber_mcnaughton2024_shear
+    evidence:
+    - reference: DOI:10.36487/ACG_repo/2415_11
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods §§2.1 and 2.3.1 (pp. 170–171) and Figure 3 identify the August
+        2023 background in-situ tests. Four natural bushland locations were selected
+        on the local gibber plain. The tailings, floodplain and lagoon had separate
+        test locations.
+  - edge_id: gibber_mcnaughton2024_particle_motion
+    subject: gibber_mcnaughton2024_shear
+    predicate: induced
+    object: gibber_mcnaughton2024_saltation
+    evidence:
+    - reference: DOI:10.36487/ACG_repo/2415_11
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods §2.3.2 (pp. 172–173) and Results §3.5, Table 3 (p. 176). Both
+        sandy and rocky groups showed saltation. Its mean onset was 16.3 m/s for BK1
+        and 12.7 m/s for BK2, each with two background measurements. The velocities
+        express chamber shear as a 10-m wind equivalent. The study gives no uncertainty
+        for these group means or statistical test of their difference.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -140,4 +194,10 @@ curation_history:
     taxon or carbon-fixation pathway. Preserve the cited intervention, measured endpoint
     and inference limits; this example does not establish comprehensive mechanism
     coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-15T22:44:54Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add optical saltation thresholds measured under increasing chamber wind
+    shear on Arcoona Plateau gibber plain soil. Scientific review 20261215T224414Z-arcoona-gibber-soil-field-saltation.
   llm_assisted: true
