@@ -116,6 +116,56 @@ causal_graphs:
         peat. This is a controlled headspace contrast, not evidence that field drainage
         caused an ecosystem carbon loss. Enzyme activities did not explain the gas
         response; no enzyme-mediated edge is added.
+- graph_id: bog_peat_wilson2021_spruce_porewater_dic_radiocarbon
+  title: Peat warming and porewater radiocarbon in the SPRUCE bog enclosures
+  description: Wilson and colleagues measured the radiocarbon composition of dissolved
+    inorganic carbon in porewater from the perched ombrotrophic S1 bog in Minnesota.
+    The comparison uses the warmest two enclosures at ambient atmospheric CO₂ and
+    the unheated enclosure.
+  nodes:
+  - node_id: spruce_bog_peat_soil
+    label: bog peat soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.cdd860b392
+    description: Peat in the S1 bog at the Marcell Experimental Forest, northern Minnesota.
+      Porewater was sampled below the hollow surface.
+  - node_id: spruce_peat_warming
+    label: SPRUCE enclosure warming at ambient atmospheric CO₂
+    node_type: EXPERIMENTAL_FACTOR
+    description: Target warming of +6.75 °C in plot 8 and +9 °C in plot 17 relative
+      to unheated plot 6. Deep peat heating began in June 2014 and air heating was
+      added in August 2015.
+  - node_id: spruce_porewater_dic_radiocarbon
+    label: Radiocarbon composition of dissolved inorganic carbon in peat porewater
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Δ¹⁴C of dissolved inorganic carbon in porewater, expressed in per
+      mil. More negative values indicate greater radiocarbon depletion.
+  edges:
+  - edge_id: spruce_bog_peat_warming_context
+    subject: spruce_bog_peat_soil
+    predicate: was_subject_to
+    object: spruce_peat_warming
+    evidence:
+    - reference: DOI:10.1029/2021JG006511
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Wilson et al. (2021), sections 2.1–2.2. The enclosures were installed
+        in a perched ombrotrophic bog and sampled with piezometers down to 200 cm
+        below the peat hollow surface. Plots 8 and 17 were heated while plot 6 was
+        unheated. Each received ambient atmospheric CO₂.
+  - edge_id: spruce_warming_porewater_dic_depletion
+    subject: spruce_peat_warming
+    predicate: was_associated_with_a_decrease_in
+    object: spruce_porewater_dic_radiocarbon
+    evidence:
+    - reference: DOI:10.1029/2021JG006511
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: Wilson et al. (2021), sections 2.3 and 3.1 and Figure 1a–b. Porewater
+        DIC became more depleted in ¹⁴C over time in the two heated enclosures. The
+        authors report a difference approaching 50‰ relative to the unheated enclosure
+        at 200 cm. This is their approximate maximum across the compared profiles.
+        One ambient-CO₂ enclosure represented each temperature.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -182,4 +232,11 @@ curation_history:
     broader mire graph selects Victor Fen rather than pooling fen and bog data. Preserve
     the cited intervention, measured endpoint and inference limits; this example does
     not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-15T16:30:06Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the SPRUCE field comparison of peat porewater DIC radiocarbon in
+    two warmed enclosures and the unheated enclosure at ambient atmospheric CO2. Retain
+    the original Victor Bog surface-peat graph. Scientific review 20261215T162613Z-spruce-ombrotrophic-peat-dic-radiocarbon.
   llm_assisted: true
