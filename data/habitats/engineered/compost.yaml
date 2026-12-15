@@ -400,6 +400,60 @@ causal_graphs:
       snippet: lignocellulolytic thermophilic bacteria
       notes: Finore et al. identify lignocellulolytic thermophiles as accelerators
         of plant-residue and green-waste composting.
+- graph_id: compost_islam2026_silt_loam_field_capacity
+  title: Compost incorporation increased water retained at 33 kPa in silt loam columns
+  description: Islam et al. compared silt loam amended with compost at 50% of the
+    initial mix volume with soil-only controls. The columns received repeated water
+    additions for six months before water retention was measured in samples of the
+    packed material.
+  nodes:
+  - node_id: islam_compost_amendment
+    label: compost
+    node_type: HABITAT
+    grounding: ENVO:00002170
+    description: The two composts were produced at North Carolina State University
+      from wood chips and food waste or from poultry manure and food waste.
+  - node_id: islam_silt_loam_compost_rate
+    label: 50% compost by volume versus no compost in silt loam columns
+    node_type: EXPERIMENTAL_FACTOR
+    description: The experiment included three columns per compost-source and rate
+      combination for each soil texture. The silt loam comparison pools the two source
+      series, with six columns at each selected rate.
+  - node_id: islam_recipient_soil_field_capacity
+    label: volumetric water content of silt loam mixtures at 33 kPa
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Samples from each column were saturated and equilibrated on a pressure
+      plate. Gravimetric retention and final column bulk density provided volumetric
+      water content at field capacity.
+  edges:
+  - edge_id: islam_compost_column_treatment
+    subject: islam_compost_amendment
+    predicate: was_applied_in
+    object: islam_silt_loam_compost_rate
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0355866
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: Methods, pp. 3–5. Separate batches of food-waste compost made with wood
+        chips or poultry manure were mixed with silt loam. Soil-only controls were
+        packed by the same procedure. The columns were placed randomly in the laboratory.
+  - edge_id: islam_compost_raised_field_capacity
+    subject: islam_silt_loam_compost_rate
+    predicate: increased
+    object: islam_recipient_soil_field_capacity
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0355866
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: Figure 4A, p. 10. After six months, the 50% and 0% silt loam means carry
+        different Tukey letters (c and d, P ≤ 0.05). The response is water retained
+        in the column material at 33 kPa.
+    - reference: DOI:10.1371/journal.pone.0355866.s002
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: The authors’ S1 File, FC-WP-PAW sheet, gives the observations underlying
+        Figure 4A. Mean field-capacity water content was 0.282 cm³/cm³ at 50% compost
+        and 0.168 cm³/cm³ at 0%, pooling six columns per rate.
 curation_history:
 - timestamp: '2026-08-13T00:00:00Z'
   curator: claude-opus-5
@@ -477,4 +531,10 @@ curation_history:
     without adding taxa or changing evidence. The graph concerns active thermophilic
     composting, not universal mature-compost conditions; heat loss and excessive temperature
     can limit decomposition (#1665).
+  llm_assisted: true
+- timestamp: '2026-12-15T14:27:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the six-month 50% versus 0% compost-amendment comparison for water
+    retained by silt loam at 33 kPa. Scientific review 20261215T142614Z-compost-silt-loam-field-capacity.
   llm_assisted: true
