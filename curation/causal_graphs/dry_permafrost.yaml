@@ -61,6 +61,85 @@ causal_graphs:
         No exact effect size or significance test is invented. This is a biomass-plus-buffer
         perturbation, not evidence that indigenous taxa resumed activity or that an
         individual protein caused the response.'
+- graph_id: mckay_university_valley_dry_permafrost_temperature_vapour
+  title: Seasonal temperature and water vapour in dry permafrost at University Valley, Antarctica
+  description: A weather station monitored the dry soil above a 42 cm ice table. Temperature and
+    humidity observations at more than one depth show how conditions within the dry layer varied
+    between austral summer and early winter.
+  nodes:
+  - node_id: mckay_university_valley_dry_soil
+    label: dry permafrost
+    grounding: habitatmech:GOLD.52092cfbb2
+    node_type: HABITAT
+    description: The dry layer at the main University Valley meteorological station in the McMurdo
+      Dry Valleys, 1677 m above sea level. The 20 cm sensor lay above the ice-cemented ground.
+  - node_id: mckay_university_valley_seasons
+    label: Summer and early winter at the University Valley station
+    node_type: ENVIRONMENTAL_FACTOR
+    description: Repeated field readings at fixed depths within one station profile over the 2009–2010
+      austral summer and the following early winter.
+  - node_id: mckay_dry_permafrost_20cm_temperature
+    label: Soil temperature at 20 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Temperature recorded hourly within the dry soil in the authors’ calibrated University
+      Valley weather-station archive.
+  - node_id: mckay_dry_permafrost_density_variations
+    label: Changes in water vapour density at 20 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Water vapour per unit volume calculated using temperature and humidity in the dry
+      layer. The authors compared this time series with the near-surface series.
+  - node_id: mckay_dry_column_gradient
+    label: Direction of the water vapour concentration gradient across the dry layer
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The density difference between the near-surface soil and the 42 cm ice boundary
+      indicates the expected direction of diffusion. Flux magnitude was not directly measured.
+  edges:
+  - edge_id: mckay_university_valley_station_context
+    subject: mckay_university_valley_dry_soil
+    predicate: was_monitored_during
+    object: mckay_university_valley_seasons
+    evidence:
+    - reference: DOI:10.1017/S0954102025100448
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: The Environmental data section identifies the University Valley meteorological station,
+        and Figure 5 identifies dry soil at 20 cm and the ice boundary at 42 cm. Air measurements
+        and other stations in the region concern separate compartments.
+  - edge_id: mckay_dry_permafrost_seasonal_temperature
+    subject: mckay_university_valley_seasons
+    predicate: showed_lower_early_winter_values_for
+    object: mckay_dry_permafrost_20cm_temperature
+    evidence:
+    - reference: DOI:10.5281/zenodo.10553882
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: In the 2009–2010 calibrated weather-station HOBO file, the mean of the hourly cm20_T
+        observations was −10.10 °C in January 2010 (744 readings) and −28.28 °C in April 2010 (720
+        readings). These are calculated means for two complete calendar months at the same sensor.
+  - edge_id: mckay_surface_to_subsurface_vapour_lag
+    subject: mckay_university_valley_seasons
+    predicate: showed_a_lag_behind_the_surface_in
+    object: mckay_dry_permafrost_density_variations
+    evidence:
+    - reference: DOI:10.1017/S0954102025100448
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Figure 5a–b and its Results report an approximately three-day lag at 20 cm relative
+        to near-surface changes at approximately 1–3 cm during the two intervals shown. Both series
+        are derived from the field sensors. The paper gives no uncertainty for this lag.
+  - edge_id: mckay_seasonal_vapour_gradient
+    subject: mckay_university_valley_seasons
+    predicate: showed_a_seasonal_reversal_in
+    object: mckay_dry_column_gradient
+    evidence:
+    - reference: DOI:10.1017/S0954102025100448
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: In Figure 5 the near-surface density generally fell below the ice-boundary density in
+        April and rose above it during snowy December conditions. These gradients imply diffusion
+        upward in early winter and downward during summer snow cover. The authors also note brief
+        reversals. The ice-boundary comparison uses its temperature and saturation with respect to
+        ice.
 curation_history:
 - timestamp: '2026-12-10T12:16:24Z'
   curator: codex-gpt-6
@@ -68,4 +147,10 @@ curation_history:
   changes: Added the source-scoped OR1 biomass amendment response from Goordial et
     al. 2016 (PMID:27323892; DOI:10.1038/ismej.2015.239). Keep introduced isolate,
     native habitat and tracer endpoint distinct.
+  llm_assisted: true
+- timestamp: '2026-12-15T22:00:40Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the University Valley dry-layer station observations while preserving the historical
+    isolate amendment graph and its scope. Scientific review 20261215T220015Z-university-valley-dry-permafrost-vapour.
   llm_assisted: true
