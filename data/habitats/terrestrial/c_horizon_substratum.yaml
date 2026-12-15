@@ -108,6 +108,47 @@ causal_graphs:
         C-horizon Epicoccum culture filtrate. Chromatographic identification does
         not demonstrate mineral dissolution, cellular iron uptake, competitive benefit
         or a production rate in the habitat.
+- graph_id: hyytiala_exposed_c_horizon_forest_control_efflux
+  title: CO₂ efflux at an exposed C horizon and an adjacent uncut forest
+  description: Pumpanen and colleagues measured surface efflux after harvesting and
+    site preparation in a Finnish boreal forest. The exposed C-horizon surface lay
+    at the base of an excavated pit.
+  nodes:
+  - node_id: hyytiala_c_soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.3bbb8de388
+    label: boreal forest soil C horizon
+  - node_id: hyytiala_c_exposure
+    node_type: EXPERIMENTAL_FACTOR
+    label: Exposed C-horizon pit after clear-cutting compared with adjacent uncut
+      forest
+  - node_id: hyytiala_c_surface_flux
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: CO₂ efflux measured at the soil surface
+  edges:
+  - edge_id: hyytiala_c_field_preparation
+    subject: hyytiala_c_soil
+    predicate: was_studied_under
+    object: hyytiala_c_exposure
+    evidence:
+    - reference: DOI:10.60910/arqp-rv4t
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 2 identifies the excavated surface as the C horizon. The study
+        monitored one such preparation in each of eight blocks after the stand was
+        clear-cut.
+  - edge_id: hyytiala_c_forest_surface_comparison
+    subject: hyytiala_c_exposure
+    predicate: was_associated_with_lower
+    object: hyytiala_c_surface_flux
+    evidence:
+    - reference: DOI:10.60910/arqp-rv4t
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The 24 June 1998 means were 0.06 at the exposed C surface and 0.47 in
+        the uncut forest (g CO₂ m⁻² h⁻¹, p < 0.05, Table 3). Across eight dates the
+        means were 0.13 and 0.49 (Table 4). These are chamber fluxes from the soil
+        profile.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -176,4 +217,10 @@ curation_history:
     recovery edges from Ahmed and Holmström, DOI:10.1080/01490451.2014.925011. Preserve
     selected-isolate, culture, analytical and horizon scope. No iron-limitation treatment
     effect, cellular iron uptake or field-weathering mechanism is inferred.
+  llm_assisted: true
+- timestamp: '2026-12-15T21:58:38Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Hyytiälä exposed C-horizon versus uncut forest surface comparison.
+    Scientific review 20261215T215745Z-boreal-c-horizon-field.
   llm_assisted: true
