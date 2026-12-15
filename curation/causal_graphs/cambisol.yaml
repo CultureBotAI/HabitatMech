@@ -65,6 +65,57 @@ causal_graphs:
         means 0.4775 and 0.8725 across the two halves of four beds per treatment. The graph
         retains the observed treatment-response direction, not a new significance claim. Neither
         individual amendment effects nor a sole sorption, pH or microbial mediator are established.
+- graph_id: czech_cambisol_combined_fertilization_soil_carbon
+  title: Long-term manure and mineral fertilization increased two carbon measures in Czech Cambisols
+  description: Four long-term field trials on cultivated Cambisols compared a combined farmyard manure
+    and mineral fertilizer treatment with an unfertilized control. Soil samples collected after the
+    2022 barley harvest were combined by plot.
+  nodes:
+  - node_id: czech_trial_cambisol
+    label: cambisol
+    node_type: HABITAT
+    grounding: ENVO:00002235
+  - node_id: czech_cambisol_combined_fertilizer
+    label: Farmyard manure plus the highest mineral fertilizer treatment
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: czech_cambisol_organic_carbon
+    label: Soil organic carbon content relative to the site mean
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: czech_cambisol_extractable_carbon
+    label: Hot-water-extractable soil carbon relative to the site mean
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: czech_cambisol_trial_design
+    subject: czech_trial_cambisol
+    predicate: has_studied_treatment
+    object: czech_cambisol_combined_fertilizer
+    evidence:
+    - reference: DOI:10.3390/agronomy13122960
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The trials used three randomized blocks at each of four sites. The F+M3 plots received
+        farmyard manure and the highest mineral NPK treatment. The control plots received neither
+        input.
+  - edge_id: czech_cambisol_organic_carbon_response
+    subject: czech_cambisol_combined_fertilizer
+    predicate: increases
+    object: czech_cambisol_organic_carbon
+    evidence:
+    - reference: DOI:10.3390/agronomy13122960
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 3 reports 1.08 for F+M3 and 0.889 for the unfertilized control. Each plot value
+        was expressed relative to the corresponding site mean before the treatment comparison.
+  - edge_id: czech_cambisol_extractable_carbon_response
+    subject: czech_cambisol_combined_fertilizer
+    predicate: increases
+    object: czech_cambisol_extractable_carbon
+    evidence:
+    - reference: DOI:10.3390/agronomy13122960
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The hot-water-extractable carbon ratios were 1.13 for F+M3 and 0.860 for the unfertilized
+        control in Table 3. These are dimensionless ratios for carbon extracted from soil samples.
 curation_history:
 - timestamp: '2026-12-10T19:08:08Z'
   curator: codex-gpt-6
@@ -73,3 +124,9 @@ curation_history:
   changes: Add the inspected combined vermicompost/biochar treatment and operational lead-pool
     response. Retain the prepared soil, one-source site, four-bed/two-half sampling scope and
     explicit shared-experiment reuse; do not infer component-specific or microbial mediation.
+- timestamp: '2026-12-15T23:33:53Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the combined fertilization treatment and two site-normalized soil carbon outcomes
+    from the Czech Cambisol field trials. Scientific review 20261215T233312Z-czech-cambisol-field-fertilization.
+  llm_assisted: true
