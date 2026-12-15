@@ -15,8 +15,80 @@ source_attestations:
   source_path: Host-associated > Fungi > Mycorrhiza
   mapping_predicate: skos:exactMatch
   notes: 3 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: tomato_mycorrhiza_phosphorus_uptake_pathways
+  title: Two arbuscular mycorrhizal fungi supplied different shares of tomato phosphorus
+  description: Smith and colleagues traced phosphorus from a root-free soil compartment
+    to tomato plants in controlled pots. The fungal pathway supplied a large share
+    of plant phosphorus even when total phosphorus uptake did not increase. Fungal
+    names follow the original paper.
+  nodes:
+  - node_id: tomato_mycorrhiza_habitat
+    node_type: HABITAT
+    label: mycorrhiza
+    grounding: BTO:0000893
+  - node_id: tomato_mycorrhiza_beg87
+    node_type: EXPERIMENTAL_FACTOR
+    label: Tomato roots colonized by Glomus intraradices BEG 87
+  - node_id: tomato_mycorrhiza_beg20
+    node_type: EXPERIMENTAL_FACTOR
+    label: Tomato roots colonized by Glomus caledonium BEG 20
+  - node_id: tomato_mycorrhiza_phosphate_transfer
+    node_type: BIOLOGICAL_PROCESS
+    label: Transfer of soil phosphorus to tomato through fungal hyphae
+  edges:
+  - edge_id: tomato_mycorrhiza_beg87_association
+    subject: tomato_mycorrhiza_habitat
+    predicate: has_studied_example
+    object: tomato_mycorrhiza_beg87
+    evidence:
+    - reference: DOI:10.1111/j.1469-8137.2004.01039.x
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The pot study verified colonization of Riogrande 76R tomato with this
+        fungal isolate. Three pots per treatment were harvested at each sampling time.
+  - edge_id: tomato_mycorrhiza_beg20_association
+    subject: tomato_mycorrhiza_habitat
+    predicate: has_studied_example
+    object: tomato_mycorrhiza_beg20
+    evidence:
+    - reference: DOI:10.1111/j.1469-8137.2004.01039.x
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The study examined an independently assigned tomato treatment with BEG
+        20. A mesh separated roots from the labelled soil while permitting hyphal
+        access.
+  - edge_id: tomato_mycorrhiza_beg87_transfer
+    subject: tomato_mycorrhiza_beg87
+    predicate: mediates
+    object: tomato_mycorrhiza_phosphate_transfer
+    evidence:
+    - reference: DOI:10.1111/j.1469-8137.2004.01039.x
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At five and six weeks the authors estimated that this fungal pathway
+        supplied close to 100% of plant phosphorus uptake. The calculation combined
+        tracer recovery with hyphal length densities (Figure 7c). Uncolonized plants
+        took up negligible tracer.
+  - edge_id: tomato_mycorrhiza_beg20_transfer
+    subject: tomato_mycorrhiza_beg20
+    predicate: mediates
+    object: tomato_mycorrhiza_phosphate_transfer
+    evidence:
+    - reference: DOI:10.1111/j.1469-8137.2004.01039.x
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The same calculation gave a share of about 25–30% for this association
+        at the two harvests (Figure 7c). Figure 5c shows no positive effect on total
+        tomato phosphorus uptake compared with the uncolonized low-phosphorus treatment.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: EXACT.'
+- timestamp: '2026-12-15T23:06:33Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the two tomato associations and their measured participation in phosphorus
+    uptake. Scientific review 20261215T230526Z-mycorrhizal-phosphate-tracer.
+  llm_assisted: true
