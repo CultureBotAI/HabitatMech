@@ -231,20 +231,12 @@ characteristic_taxa:
   candidate_pool: 237
 causal_graphs:
 - graph_id: tidal_mudflat_cable_bacteria_esox_and_desulfobulbaceae_srb_redox_connector
-  title: Tidal mudflat periodic tidal redox alternation, Candidatus Electrothrix cable
-    bacteria electrogenic sulfur oxidation, and Desulfobulbaceae/SRB HS--SO42- redox
-    connector mechanism
-  description: Intertidal mudflat sediments experience periodic alternation of tidal
-    flooding and air exposure alongside salinity fluctuations and vertical oxygen-sulfide
-    gradients. These tidal redox and sulfide replenishment regimes select for centimeter-long
-    multicellular filamentous cable bacteria (Candidatus Electrothrix and Ca. Electronema
-    in the family Desulfobulbaceae) interacting with sulfate-reducing bacteria (such
-    as Desulfobacca spp. and Desulfatiglans spp.). Cable bacteria express periplasmic
-    cytochromes, conductive periplasmic fibers, reversed canonical sulfate-reduction
-    enzymes, and Wood-Ljungdahl CO2 fixation and N2 fixation pathways, catalyzing
-    electrogenic sulfur oxidation (e-SOx) coupled to cathodic oxygen respiration and
-    maintaining a dynamic HS--SO42- redox connector that drives deep sediment oxidation
-    and organic pollutant biodegradation.
+  title: Tidal mudflat porewater chemistry and sediment redox studies
+  description: A June 2003 field deployment at the Skidaway Island mud flat recorded
+    porewater sulfide over a tidal cycle. A separate experiment used Pearl River estuary
+    riverbank sediment under simulated flooding and exposure. The linked community
+    and process studies address sediment redox mechanisms in their respective study
+    settings.
   nodes:
   - node_id: tidal_mudflat
     label: tidal mudflat
@@ -254,12 +246,10 @@ causal_graphs:
       subject to periodic tidal flooding and exposure, salinity fluctuations, and
       millimeter-scale vertical redox gradients.
   - node_id: intertidal_tidal_flooding_exposure_and_oxygen_sulfide_redox_gradient
-    label: tidal flooding-exposure alternation and vertical oxygen-sulfide sediment
-      gradient
+    label: simulated flooding and exposure of intertidal riverbank sediment
     node_type: ENVIRONMENTAL_FACTOR
-    description: Periodic oxygen permeation during tidal exposure and sulfide replenishment
-      during tidal flooding across surface oxic and deeper anoxic intertidal mudflat
-      sediment layers.
+    description: Experimental flooding and exposure of material from a mangrove-dominated
+      riverbank in the Pearl River estuary, with measured changes in sediment chemistry.
   - node_id: mudflat_cable_bacteria_and_desulfobacca_desulfatiglans_srb_guild
     label: filamentous cable bacteria (Candidatus Electrothrix) and sulfate-reducing
       Desulfobacca/Desulfatiglans guild
@@ -405,25 +395,27 @@ causal_graphs:
       in deeper sediment to cathodic oxygen reduction at the sediment surface, regenerating
       deep sulfate (5-10 mm) to sustain the HS--SO42- redox connector and stimulate
       anaerobic organic pollutant degradation.
+  - node_id: skidaway_island_mudflat_porewater_sulfide_10_5_cm
+    label: porewater dissolved sulfide at 10.5 cm during a Skidaway Island tide
+    node_type: ENVIRONMENTAL_FACTOR
+    description: Voltammetric concentration of the operational sum of dissolved sulfide
+      species (ΣH₂S), measured at a fixed depth below the sediment–water interface
+      at the mud flat site in June 2003.
   edges:
   - edge_id: tidal_mudflat_maintains_tidal_flooding_exposure_and_redox_gradients
     subject: tidal_mudflat
-    predicate: maintains
+    predicate: has_related_experimental_model
     object: intertidal_tidal_flooding_exposure_and_oxygen_sulfide_redox_gradient
-    description: Intertidal mudflat sediments undergo periodic tidal flooding and
-      exposure cycles that alternate oxygen permeation with anoxic sulfate reduction
-      and sulfide replenishment.
+    description: Simulated tides in riverbank sediment provide an experimental comparison
+      for redox conditions during exposure and flooding.
     evidence:
     - reference: PMID:39173361
-      snippet: Periodic oxygen permeation is critical for pollutant removal within
-        intertidal sediments. However, tidal effects on the vertical redox profile
-        associated with cable bacterial activity is not well understood. In this study,
-        we simulated and quantified the effects of tidal flooding, exposing, and their
-        periodic alternation on vertical redox reactions and phenanthrene removal
-        driven by cable bacteria in the riverbank sediment.
-      notes: Yang et al. 2024 (PMID:39173361) demonstrated that periodic alternation
-        of tidal flooding and exposure governs vertical redox profiles and sulfide
-        replenishment in intertidal sediments.
+      supports: PARTIAL
+      evidence_source: LABORATORY
+      notes: Yang et al. (2024), sediment sampling and abstract. The experiment used
+        amended surface sediment from a mangrove-dominated Pearl River estuary bank.
+        The authors report decreases in Fe(II) and sulfide during exposure. The material
+        and imposed water levels provide an analogue for a tidal mudflat.
   - edge_id: tidal_redox_and_salinity_gradients_select_for_cable_bacteria_and_srb_guild
     subject: intertidal_tidal_flooding_exposure_and_oxygen_sulfide_redox_gradient
     predicate: selects for
@@ -492,6 +484,23 @@ causal_graphs:
       notes: Cable bacteria e-SOx lowers Fe(II) and sulfide and generates deep sediment
         sulfate (5-10 mm) that fuels anaerobic organic oxidation in intertidal sediments
         (PMID:39173361).
+  - edge_id: skidaway_mudflat_observed_sulfide_during_tide
+    subject: tidal_mudflat
+    predicate: had_measured_porewater_time_series
+    object: skidaway_island_mudflat_porewater_sulfide_10_5_cm
+    description: At the Skidaway Island mud flat, porewater sulfide at 10.5 cm fell
+      from roughly 1,250–1,300 µM early in one tidal cycle to about 250–300 µM and
+      later rose to about 1,400 µM.
+    evidence:
+    - reference: DOI:10.1186/1467-4866-8-6
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Taillefert, Neuhuber and Bristow (2007), Sampling Site, Methods and Figure
+        6a,f. The concentration estimates are read from the plotted time series at
+        the fixed electrode in the mud flat. Local well levels and the Fort Pulaski
+        tide are plotted separately. Dissolved oxygen was below the approximately
+        4 µM detection limit in the sampled porewater. The study measured concentrations,
+        without partitioning the contributions of transport and reaction.
 curation_history:
 - timestamp: '2026-08-12T00:00:00Z'
   curator: claude-opus-5
@@ -550,4 +559,11 @@ curation_history:
     UniProtKB:A0A3S3QHY2 H206_01147 AcsB, and UniProtKB:A0A444J3A3 H206_06176 nifH)
     and Candidatus Electronema aureum (NCBITaxon:2005002; UniProtKB:A0A521G5H7 CDV28_10159
     DsrA) backed by PMID:31427514.'
+  llm_assisted: true
+- timestamp: '2026-12-15T18:06:01Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Qualify the physical riverbank-sediment comparison as a laboratory analogue
+    and document the fixed-depth sulfide series measured in the Skidaway Island mud
+    flat. Scientific review 20261215T180522Z-tidal-mudflat-porewater-evidence.
   llm_assisted: true
