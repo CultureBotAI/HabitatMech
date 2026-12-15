@@ -89,6 +89,59 @@ causal_graphs:
         or irreversible killing. Staining did not detect endospores under the tested conditions; neither
         this observation nor genomic predictions establishes molecular mediation of the colony-recovery
         response.
+- graph_id: upland_zone_geneva2003_lawn_soil_wetting
+  title: Water application increased soil water content in an upslope lawn near Geneva Lake
+  description: On 16 September 2003, Graczyk and Greb applied water upslope of the lawn probe at Site
+    B, Geneva Lake, Wisconsin. The probe measured a rise in soil water content during the first application.
+  nodes:
+  - node_id: geneva_upland_soil
+    label: lakeshore upland zone soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.16ef0500e1
+    description: The lawn soil on the upslope part of the monitored lakeshore transect is a study example
+      based on its mapped landscape position.
+  - node_id: geneva_lawn_water_application
+    label: First water application above the Site B lawn probe
+    node_type: EXPERIMENTAL_FACTOR
+    description: The investigators applied 112.5 US gallons at 4.69 gallons per minute from 10:37 to
+      11:01 on 16 September 2003. This pulse preceded the separate applications at the wooded site and
+      then the lawn later that day.
+  - node_id: geneva_lawn_soil_water_content
+    label: Soil water content at 10 and 30 cm below the lawn surface
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Water content in percent, recorded by sensors at two depths on the same soil probe.
+      The readings represent one position and one application.
+  edges:
+  - edge_id: geneva_lawn_experiment_context
+    subject: geneva_upland_soil
+    predicate: was_studied_in
+    object: geneva_lawn_water_application
+    description: The measured soil was in the upslope lawn on a terrestrial transect leading toward
+      Geneva Lake.
+    evidence:
+    - reference: DOI:10.3133/ofr20061191
+      evidence_source: FIELD_STUDY
+      supports: PARTIAL
+      notes: Methods, pp. 1–2, and Figure 5, p. 3. Probe 1 stood in the upslope lawn, 25 feet upgradient
+        of the lawn/wooded-buffer boundary. The authors mapped surface drainage and the direction to
+        the lake. Assigning this position to the lakeshore upland zone is a landscape interpretation.
+        The study supplies neither a formal upland delineation nor a link to the original GOLD specimen
+        records.
+  - edge_id: geneva_lawn_wetting_response
+    subject: geneva_lawn_water_application
+    predicate: increased
+    object: geneva_lawn_soil_water_content
+    description: Soil water content rose at both depths on the upslope lawn probe between the reading
+      before water addition and the reading one minute before application ended.
+    evidence:
+    - reference: DOI:10.3133/ofr20061191
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 8, p. 6, and Appendix 1b, Sheet1, rows 8141–8146. Between 10:35 and 11:00, water
+        content rose from 18.77% to 40.71% at 10 cm and from 14.21% to 30.21% at 30 cm. The local rain
+        gauge logged 0 inches of precipitation throughout these readings. The comparison follows one
+        field pulse over time. The depth readings are from one probe, and the study did not report a
+        parallel untreated lawn for this comparison.
 curation_history:
 - timestamp: '2026-12-15T10:29:02Z'
   curator: codex-gpt-6
@@ -104,4 +157,10 @@ curation_history:
     upland designation is a geographic interpretation. The authors directly connect the isolate to the
     collected soil and report fewer recovered colonies after the culture treatment. Scientific review
     reviews/structured/20261215T111028Z-lakeshore-upland-evidence-scope/review.yaml.
+  llm_assisted: true
+- timestamp: '2026-12-15T13:08:20Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the first Site B water application on 16 September 2003 and measured soil wetting at
+    the upslope lawn probe near Geneva Lake, Wisconsin. Scientific review 20261215T130702Z-lakeshore-upland-geneva-soil-wetting.
   llm_assisted: true
