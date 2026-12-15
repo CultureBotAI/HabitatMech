@@ -17,6 +17,75 @@ source_attestations:
   source_label: Adjacent soil
   source_path: Environmental > Aquatic > Thermal springs > Runoff channel > Adjacent
     soil
+causal_graphs:
+- graph_id: thermal_margin_lynn1969_algal_light_response
+  title: Light-dependent radiocarbon uptake in algal tufts from a Yellowstone hot-spring
+    margin
+  description: Lynn and Brock mapped a Zygogonium mat on moist acidic ground northwest
+    of Norris Junction. Its lower margin met two hot-spring outflows. They tested
+    the light response of algal tufts from that mat in vials. The exact tuft collection
+    points within the mat were unspecified.
+  nodes:
+  - node_id: thermal_margin_lynn1969_soil
+    label: thermal spring runoff channel adjacent soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.245555f695
+  - node_id: thermal_margin_lynn1969_mat
+    label: Soil-surface Zygogonium mat northwest of Norris Junction
+    node_type: HABITAT
+    description: This continuous mat reached the confluence of two hot-spring effluents.
+      The authors identified the alga to genus. They also described a second mat at
+      Sylvan Springs and assigned the physiological experiments to the Norris Junction
+      mat.
+  - node_id: thermal_margin_lynn1969_irradiance
+    label: Light exposure of algal tufts in filtered mat water
+    node_type: EXPERIMENTAL_FACTOR
+    description: The field experiment varied incident sunlight using neutral-density
+      filters and included a dark incubation.
+  - node_id: thermal_margin_lynn1969_photosynthesis
+    label: Chlorophyll-normalized radiocarbon uptake by the algal tufts
+    node_type: BIOLOGICAL_PROCESS
+    description: Incorporation of radiolabel from added inorganic carbon was the assay
+      for photosynthetic activity. The reported unit was counts per minute per microgram
+      of chlorophyll.
+  edges:
+  - edge_id: thermal_margin_lynn1969_mat_context
+    subject: thermal_margin_lynn1969_soil
+    predicate: underlies_part_of
+    object: thermal_margin_lynn1969_mat
+    evidence:
+    - reference: PMID:27096335
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: The distribution account on pp. 181–182 and the photograph and map in
+        Figures 3–4 locate the lower end of this mat where two warm effluents meet.
+        The authors describe the mats on moist acidic soil. The map shows that the
+        mat extends inland from the channel margin.
+  - edge_id: thermal_margin_lynn1969_tuft_assay
+    subject: thermal_margin_lynn1969_mat
+    predicate: provided_material_for
+    object: thermal_margin_lynn1969_irradiance
+    evidence:
+    - reference: PMID:27096335
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: The authors identify the mapped Norris Junction mat as the source for
+        the experiments on p. 182. The physiological methods on p. 183 specify algal
+        tufts and filtered mat water rather than soil cores.
+  - edge_id: thermal_margin_lynn1969_light_response
+    subject: thermal_margin_lynn1969_irradiance
+    predicate: increases
+    object: thermal_margin_lynn1969_photosynthesis
+    evidence:
+    - reference: PMID:27096335
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: The light assay on p. 183 and Figure 6 report very little uptake in darkness
+        and increasing uptake across the tested light levels, with the highest plotted
+        uptake at full sunlight. Incubations used filtered mat water at pH 2.4. Figure
+        6 supplies neither replicate counts nor error bars. This result applies to
+        tufts in vials. It does not measure carbon fixation by bulk soil or isolate
+        an effect of channel proximity.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -68,3 +137,9 @@ curation_history:
     soil' is broader or context-dependent outside its GOLD path and is not an exact
     synonym of 'thermal spring runoff channel adjacent soil'; suppress automatic exact-synonym
     retention while preserving verbatim source provenance.
+- timestamp: '2026-12-15T10:40:53Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'thermal_margin_lynn1969_algal_light_response: Record the light response
+    of algal tufts from a mapped thermal runoff margin. Scientific proposal: reviews/structured/20261215T103556Z-adjacent-soil-post-seven-proposal/review.yaml.'
+  llm_assisted: true

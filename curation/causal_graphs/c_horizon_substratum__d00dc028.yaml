@@ -1,0 +1,59 @@
+identifier: habitatmech:GOLD.c1dd680dc7
+causal_graphs:
+- graph_id: tropical_c_tobon2021_experimental_infiltration
+  title: Delayed wetting of a gravelly C horizon during surface infiltration
+  description: Field infiltration experiment in volcanic soil beneath San Gerardo tropical montane
+    cloud forest near Monteverde, Costa Rica. The response describes the mean trajectory across
+    five experimental locations on the studied hillsides during a short dry spell in March 2004.
+  nodes:
+  - node_id: tropical_c_tobon2021_horizon
+    label: Tropical forest soil C horizon
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.c1dd680dc7
+    description: The study identified a gravelly mineral C layer between the Bw and buried Ab
+      horizons. The central moisture probe sampled this layer at 25 cm.
+  - node_id: tropical_c_tobon2021_surface_water
+    label: Sustained experimental surface water application
+    node_type: EXPERIMENTAL_FACTOR
+    description: The researchers applied water through a surface tension-disc infiltrometer.
+      Methods report 30 mm over 270 minutes and successive supply heads of −15, −10 and −5 cm.
+      The Figure 5 caption identifies the displayed infiltration curves with the −5 cm supply
+      head.
+  - node_id: tropical_c_tobon2021_volume_water
+    label: Volumetric water content in the gravelly C horizon
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Time-domain reflectometry at 25 cm depth directly below the disc, recorded
+      at five-minute intervals. The 18 cm and 35 cm interface measurements represent different
+      positions in the profile.
+  edges:
+  - edge_id: tropical_c_tobon2021_horizon_endpoint
+    subject: tropical_c_tobon2021_horizon
+    predicate: is_site_of_measurement_of
+    object: tropical_c_tobon2021_volume_water
+    evidence:
+    - reference: DOI:10.1002/hyp.14426
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: The site description, Table 1, Methods p. 5 and Figure 5 identify the 25 cm probe
+        as sampling the gravelly C horizon of the cloud-forest soil.
+  - edge_id: tropical_c_tobon2021_delayed_wetting
+    subject: tropical_c_tobon2021_surface_water
+    predicate: increases_after_a_lag
+    object: tropical_c_tobon2021_volume_water
+    evidence:
+    - reference: DOI:10.1002/hyp.14426
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Results section 4.3, pp. 7–8, and Figure 5, p. 11, show that the five-location
+        mean 25 cm moisture trace stayed nearly level at first, rose around 120 minutes after
+        surface application began, and approached a plateau around 180 minutes. The comparison
+        uses the initial and later portions of the same wetting sequence. The paper supplies
+        neither a concurrent unwatered control nor individual response times. The endpoint is
+        soil moisture. Lateral transport and microbial responses were outside this measurement.
+curation_history:
+- timestamp: '2026-12-15T10:40:53Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: 'tropical_c_tobon2021_experimental_infiltration: Record the delayed wetting measured
+    in a tropical forest soil C horizon. Scientific proposal: reviews/structured/20261215T103553Z-c-horizon-substratum--d00dc028-post-seven-proposal/review.yaml.'
+  llm_assisted: true
