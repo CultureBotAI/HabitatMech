@@ -160,6 +160,85 @@ causal_graphs:
         ecological hypotheses.
       notes: Endolithic photoautotrophs drive photosynthesis-based primary production
         in the outer centimeters of rock.
+- graph_id: yungay_halite_colonized_pores_and_water
+  title: Humidity and brine in endolithic halite at Yungay
+  description: Wierzchos et al. monitored air and the colonized interior of halite
+    at a desert field station for one year. They also imaged a halite sample during
+    a controlled rise in relative humidity.
+  nodes:
+  - node_id: yungay_endolithic_environment
+    label: endolithic environment
+    node_type: HABITAT
+    grounding: ENVO:01000303
+  - node_id: yungay_colonized_halite
+    label: Colonized halite interior at the Yungay field station
+    node_type: HABITAT
+  - node_id: yungay_relative_humidity
+    label: Mean annual relative humidity in the halite interior compared with outside
+      air
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: yungay_brine_signal
+    label: Time above the interior electrical-conductivity threshold for brine
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: yungay_humidity_increase
+    label: Chamber relative humidity raised from 71% to 77% for a halite specimen
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: yungay_brine_area
+    label: Area with the electron-microscopy image contrast of brine
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: yungay_halite_example
+    subject: yungay_endolithic_environment
+    predicate: has_studied_example
+    object: yungay_colonized_halite
+    evidence:
+    - reference: DOI:10.5194/bg-9-2275-2012
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors located a colonized intermediate zone within halite pinnacles
+        at Yungay and monitored the microclimate at the field station.
+  - edge_id: yungay_halite_humidity
+    subject: yungay_colonized_halite
+    predicate: had_higher_mean
+    object: yungay_relative_humidity
+    evidence:
+    - reference: DOI:10.5194/bg-9-2275-2012
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: From January 2010 to January 2011 relative humidity averaged 54.74% inside
+        the halite and 34.75% in the exterior air (Table 2).
+  - edge_id: yungay_halite_wetness
+    subject: yungay_colonized_halite
+    predicate: had_measured_duration
+    object: yungay_brine_signal
+    evidence:
+    - reference: DOI:10.5194/bg-9-2275-2012
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The electrical-conductivity signal indicated liquid in the interior for
+        5,362 hours in the monitoring year (Table 2). Conductivity measured wetness,
+        without quantifying the volume of brine.
+  - edge_id: yungay_halite_specimen_treatment
+    subject: yungay_endolithic_environment
+    predicate: has_studied_treatment
+    object: yungay_humidity_increase
+    evidence:
+    - reference: DOI:10.5194/bg-9-2275-2012
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The authors used environmental scanning electron microscopy to observe
+        pieces of field-collected halite as they changed the chamber humidity.
+  - edge_id: yungay_humidity_brine_contrast
+    subject: yungay_humidity_increase
+    predicate: increases
+    object: yungay_brine_area
+    evidence:
+    - reference: DOI:10.5194/bg-9-2275-2012
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In the Figure 9 image sequence, regions assigned to brine expanded as
+        humidity rose. At 77% relative humidity the authors observed partial dissolution
+        of the granular salt phase.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -171,4 +250,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Added endolithic_rock_pore_uv_desiccation_refuge mechanism graph for endolithic
     environment (ENVO:01000303) backed by PMID:17506683, PMID:39228380, PMID:19850879.
+  llm_assisted: true
+- timestamp: '2026-12-15T23:42:35Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the Yungay sensor comparisons and controlled halite humidification
+    observations. Scientific review 20261215T234157Z-yungay-halite-pore-water.
   llm_assisted: true
