@@ -11,6 +11,12 @@ curation_history:
     inference limits; this example does not establish comprehensive mechanism coverage for the
     habitat.
   llm_assisted: true
+- timestamp: '2026-12-15T20:12:44Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the two measured Kotkanoja field runoff pathways under contrasting autumn tillage.
+    Scientific review 20261215T201208Z-kotkanoja-field-clay-runoff.
+  llm_assisted: true
 causal_graphs:
 - graph_id: clay_soil_jin2013_litter_co2_response
   title: Grass-litter addition increases cumulative CO2 release from incubated Houston Black
@@ -69,3 +75,70 @@ causal_graphs:
         this qualitative edge relies on the explicit Results statement. No pooled effect magnitude
         or universal pairwise significance is assigned. Methods 2.2 and Discussion 4.2 state
         that carbon-source partitioning assumes no priming; those derived fractions are excluded.
+- graph_id: kotkanoja_clay_soil_winter_tillage_and_runoff
+  title: Surface runoff and subsurface drainflow under two autumn tillage regimes at Kotkanoja
+  description: At one gently sloping Finnish heavy-clay field, researchers monitored two 0.5 ha plots
+    per regime. In the first three-year treatment period, the plots left untilled over winter delivered
+    more water as surface runoff and less to subsurface drains than the autumn-ploughed plots. The
+    same plot groups already differed in surface runoff during the two-year calibration.
+  nodes:
+  - node_id: kotkanoja_field_clay_soil
+    node_type: HABITAT
+    grounding: ENVO:00002262
+    label: clay soil
+    description: The Kotkanoja experimental field in Jokioinen, Finland, had a mean slope of 2%. The
+      measured clay fraction was 61% at 0–20 cm and 83% at 20–40 cm.
+  - node_id: kotkanoja_autumn_compared_management
+    node_type: EXPERIMENTAL_FACTOR
+    label: Plots left untilled over winter compared with autumn mouldboard-ploughed plots
+    description: From September 1993 through August 1996, plots B and D retained grass cover in the
+      first winter and barley stubble in the following winters. Plots A and C were autumn-ploughed.
+      The four hydrologically separated plots received spring seedbed preparation and barley cropping
+      in this period.
+  - node_id: kotkanoja_cumulative_surface_runoff
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Cumulative surface runoff depth
+    description: Water collected at the lower plot boundaries over the first three-year treatment
+      period, expressed in millimetres of water over the plot area.
+  - node_id: kotkanoja_cumulative_subsurface_drainflow
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Cumulative subsurface drainflow depth
+    description: Water collected through each plot's drain pipes at about 1 m depth over the same
+      three years, expressed in millimetres of water over the plot area.
+  edges:
+  - edge_id: kotkanoja_clay_field_comparison
+    subject: kotkanoja_field_clay_soil
+    predicate: studied_under
+    object: kotkanoja_autumn_compared_management
+    evidence:
+    - reference: DOI:10.2137/145960607784125429
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Turtola et al. (2007), Methods and Tables 1–2, pp. 334–335. Particle-size analysis identifies
+        the clay soil. Four hydrologically separated 0.5 ha plots formed two fixed treatment groups
+        with two plots each. The first treatment period followed a two-year calibration under common
+        management. Random allocation is unspecified.
+  - edge_id: kotkanoja_clay_surface_flow_contrast
+    subject: kotkanoja_autumn_compared_management
+    predicate: had_higher_measured_value_of
+    object: kotkanoja_cumulative_surface_runoff
+    evidence:
+    - reference: DOI:10.2137/145960607784125429
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Table 6, p. 340, first period (September 1993–August 1996). Surface runoff depths for
+        B+D and A+C were 382 and 192 mm. Their preceding two-year calibration values were 166 and
+        124 mm. Figure 1 reports p = 0.04 for the tillage effect in the repeated-measures analysis
+        of monthly surface runoff over the first period.
+  - edge_id: kotkanoja_clay_drain_flow_contrast
+    subject: kotkanoja_autumn_compared_management
+    predicate: had_lower_measured_value_of
+    object: kotkanoja_cumulative_subsurface_drainflow
+    evidence:
+    - reference: DOI:10.2137/145960607784125429
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods, p. 337, and Table 6, p. 340. Separately collected subsurface drainflow depths
+        were 377 mm for B+D and 506 mm for A+C over the first treatment period. The corresponding
+        calibration depths were 490 and 508 mm. The tipping-bucket measurements quantify water recovered
+        in the drains. They do not provide an infiltration or groundwater recharge estimate.
