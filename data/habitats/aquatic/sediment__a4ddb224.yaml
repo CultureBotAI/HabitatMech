@@ -14,8 +14,65 @@ source_attestations:
   mapping_predicate: skos:narrowMatch
   assertion_count: 13
   assertion_unit: ORGANISM
+causal_graphs:
+- graph_id: elwha_reservoir_sediment_erosion
+  title: Sediment erosion during drawdown of two Elwha River reservoirs
+  description: Field surveys followed the sediment stored in Lake Aldwell and Lake
+    Mills, Washington, during the phased removal of the dams that impounded them.
+  nodes:
+  - node_id: elwha_reservoir_deposits
+    label: Sediment
+    grounding: habitatmech:GOLD.d0138ba7be
+    node_type: HABITAT
+    description: Delta and lakebed deposits in the two freshwater reservoirs.
+  - node_id: elwha_reservoir_drawdown
+    label: Phased lowering of reservoir water levels
+    node_type: EXPERIMENTAL_FACTOR
+    description: Water levels fell at both reservoirs during the Elwha River restoration.
+  - node_id: elwha_net_sediment_erosion
+    label: Net loss of stored reservoir sediment
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Volume of sediment removed from each reservoir relative to its pre-removal
+      sediment inventory.
+  edges:
+  - edge_id: elwha_reservoir_sediment_volume
+    subject: elwha_reservoir_deposits
+    predicate: has_measured_parameter
+    object: elwha_net_sediment_erosion
+    evidence:
+    - reference: DOI:10.1016/j.geomorph.2014.12.045
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Repeated surveys of reservoir topography and channel morphology documented
+        erosion and redistribution of previously impounded sediment.
+    - reference: DOI:10.1038/s41598-018-30817-8
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 2a–b maps annual topographic change within each reservoir. The
+        maps distinguish local erosion from deposition at other points on the former
+        lakebeds.
+  - edge_id: elwha_reservoir_drawdown_erosion
+    subject: elwha_reservoir_drawdown
+    predicate: contributes to
+    object: elwha_net_sediment_erosion
+    evidence:
+    - reference: DOI:10.1016/j.geomorph.2014.12.045
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the first two years of removal, net sediment loss was 1.12 ± 0.07
+        million m³ at Lake Aldwell (23% of its original sediment inventory) and 5.95
+        ± 0.12 million m³ at Lake Mills (37%). Both reservoirs underwent drawdown.
+        River discharge and sediment cohesion also influenced erosion.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
   action: SEEDED_FROM_SOURCES
   changes: 'Seeded from data/raw/ inventories; attested by GOLD. Grounding: NARROW.'
+- timestamp: '2026-12-15T17:48:38Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Record topographic survey estimates of net reservoir sediment loss from
+    Lake Aldwell and Lake Mills during two years of phased drawdown. Randle et al.
+    (2015), DOI 10.1016/j.geomorph.2014.12.045; Ritchie et al. (2018), Figure 2. Scientific
+    review reviews/structured/20261215T174757Z-elwha-freshwater-reservoir-sediment/review.yaml.
+  llm_assisted: true
