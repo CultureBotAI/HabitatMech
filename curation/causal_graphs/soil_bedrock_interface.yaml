@@ -53,6 +53,63 @@ causal_graphs:
         conflicting labels for other isolates, but its B_32 identity and selected table row
         are consistent. No acidification, oxalate or siderophore mediator is isolated by this
         comparison.
+- graph_id: panola2002_contact_water_table
+  title: Water rose above the soil–bedrock contact during the March 2002 storm at Panola Mountain
+  description: On a forested hillslope in Georgia, instruments at grid position 14.4 recorded a transient
+    water table above the contact. The 30 March rainstorm was part of a longer crest-gauge reading
+    interval. A separate recording well at the same grid position resolves the rise and recession
+    in time.
+  nodes:
+  - node_id: panola2002_contact
+    label: soil-bedrock interface
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.1d9982b7bf
+    description: The base of the soil at the surveyed bedrock surface, 4 m upslope from the Panola
+      research trench and 14 m across the grid. Instrument installations located saprolite in a separate
+      deep-soil section 20–22 m upslope.
+  - node_id: panola2002_march_storm
+    label: Natural rainstorm of 30 March 2002 at Panola Mountain
+    node_type: ENVIRONMENTAL_FACTOR
+    description: Two earlier periods of lighter rain preceded an intense evening thunderstorm on the
+      same hillslope. Rainfall and the water table were monitored during this natural event.
+  - node_id: panola2002_contact_water_level
+    label: Transient water-table height above the contact at grid position 14.4
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The crest-stage gauge retained the maximum water height since the previous reading.
+      The separate capacitance well recorded whether water reached above its 7.5 cm blind zone at
+      each timestamp.
+  edges:
+  - edge_id: panola2002_rain_at_contact
+    subject: panola2002_contact
+    predicate: was_monitored_during
+    object: panola2002_march_storm
+    evidence:
+    - reference: DOI:10.1029/2004WR003800
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods paragraphs 8–9 and Figure 2 locate the crest-stage gauges at auger refusal on
+        the soil–bedrock contact. Paragraph 9 and Figure 6b describe the 30 March rainfall. This example
+        uses the near-trench point 14.4.
+    - reference: DOI:10.1002/hyp.6265
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: The study area description on p. 752 reports competent rock at the trench base. During
+        installation on this hillslope, saprolite was found only in the deepest soil section 20–22
+        m upslope. The selected point is 4 m upslope.
+  - edge_id: panola2002_storm_water_level
+    subject: panola2002_march_storm
+    predicate: was_followed_by_a_transient_rise_in
+    object: panola2002_contact_water_level
+    evidence:
+    - reference: DOI:10.1029/2007WR006299
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Section 3.3 and the published recording-well data at point 14.4 show a level below the
+        7.5 cm recording threshold at 22:03 on 30 March, detectable at 00:03 on 31 March and below
+        threshold again at 02:03 on 1 April. The crest gauge at the same coordinates recorded a maximum
+        above 20 and at most 40 cm for 27 March–8 April, compared with no rise for 17–21 March. The
+        crest bracket applies to the full interval. The time series establishes detection and recession
+        at this location.
 curation_history:
 - timestamp: '2026-12-12T13:23:25Z'
   curator: codex-gpt-6
@@ -80,4 +137,10 @@ curation_history:
     and measure dissolved silicon from milled basalt. Classify both the isolate-experiment link and its
     measured response as IN_VITRO, and identify the reported pH adjustment in the abiotic comparison.
     Scientific review 20261215T113647Z-basalt-interface-silicon-assay.
+  llm_assisted: true
+- timestamp: '2026-12-15T21:41:09Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add field observations of the transient water table at Panola soil–bedrock contact point
+    14.4. Scientific review 20261215T214023Z-panola-water-table-at-soil-bedrock-contact.
   llm_assisted: true
