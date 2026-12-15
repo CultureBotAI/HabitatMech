@@ -1,0 +1,86 @@
+identifier: ENVO:00000533
+causal_graphs:
+- graph_id: fleming_keele_valley_landfill_drainage_stone
+  title: Pore filling and hydraulic conductivity of drainage stone at Keele Valley Landfill
+  description: Fleming et al. inspected drainage stone beside a temporary collection pipe beneath
+    the Keele Valley municipal solid-waste landfill in Ontario. They estimated the fraction of pore
+    space filled in the exposed drainage layer and tested a nearby field specimen for hydraulic conductivity
+    in the laboratory.
+  nodes:
+  - node_id: fleming_keele_valley_landfill
+    label: landfill
+    node_type: HABITAT
+    grounding: ENVO:00000533
+    description: Keele Valley Landfill in Vaughan, Ontario, received municipal solid waste at a former
+      gravel-pit site.
+  - node_id: fleming_landfill_drainage_zones
+    label: lower saturated and upper unsaturated portions of the exposed gravel drainage layer
+    node_type: ENVIRONMENTAL_FACTOR
+    description: The authors inspected stone beside the temporary toe header after four years of exposure
+      to leachate.
+  - node_id: fleming_landfill_field_pore_filling
+    label: visually estimated fraction of between-stone void space occupied by clog material
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The reported field ranges refer to the filling of the original intergranular voids.
+  - node_id: fleming_landfill_conductivity_specimens
+    label: recovered stone with clog material and comparable unexposed stone
+    node_type: ENVIRONMENTAL_FACTOR
+    description: The stone with clog material was recovered near the photographed exposure and its
+      structure was disturbed during sampling. The comparison material was similar stone that had
+      never been exposed to leachate.
+  - node_id: fleming_landfill_assayed_conductivity
+    label: laboratory hydraulic conductivity of the drainage stone
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Hydraulic conductivity is expressed in metres per second.
+  edges:
+  - edge_id: fleming_landfill_had_exposed_drainage_zones
+    subject: fleming_keele_valley_landfill
+    predicate: was_examined_at
+    object: fleming_landfill_drainage_zones
+    evidence:
+    - reference: DOI:10.1139/t99-036
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The site description and Figures 7–10 identify the exposed clear-stone layer beside the
+        temporary toe header in the landfill's basal leachate collection system.
+  - edge_id: fleming_landfill_zones_differed_in_pore_filling
+    subject: fleming_landfill_drainage_zones
+    predicate: had_observed_values_of
+    object: fleming_landfill_field_pore_filling
+    evidence:
+    - reference: DOI:10.1139/t99-036
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Field observations alongside Figures 9 and 10 give 50–100% void occupancy in the lower
+        saturated portion and 30–60% in the upper unsaturated portion. The ranges overlap. The authors
+        estimated occupancy visually after four years of exposure. Each estimate describes the inspected
+        portion of the drainage layer.
+  - edge_id: fleming_landfill_provided_drainage_stone
+    subject: fleming_keele_valley_landfill
+    predicate: provided_the_recovered_specimen_for
+    object: fleming_landfill_conductivity_specimens
+    evidence:
+    - reference: DOI:10.1139/t99-036
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors collected a specimen near the Figure 9 exposure and retained the stone together
+        with its clog material for the Figure 11 permeameter assay.
+  - edge_id: fleming_landfill_specimens_differed_in_conductivity
+    subject: fleming_landfill_conductivity_specimens
+    predicate: differed_in
+    object: fleming_landfill_assayed_conductivity
+    evidence:
+    - reference: DOI:10.1139/t99-036
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The permeameter estimate for the recovered stone with clog material was approximately
+        0.0001 m/s. Separately tested similar unexposed stone gave 0.03–0.3 m/s. The recovered specimen
+        was disturbed. The authors caution that its laboratory result may overestimate its hydraulic
+        conductivity in situ.
+curation_history:
+- timestamp: '2026-12-15T17:36:59Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add visual pore-filling observations and measured laboratory conductivity of Keele Valley
+    landfill drainage stone. Scientific review 20261215T173540Z-keele-valley-landfill-drainage-stone.
+  llm_assisted: true
