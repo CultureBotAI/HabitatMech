@@ -1,0 +1,104 @@
+identifier: ENVO:00000192
+causal_graphs:
+- graph_id: mudflat_jones1977_recovered_isolate_trace_elements
+  title: Selenite and tungstate responses of a recovered mudflat isolate
+  description: Controlled culture comparisons in the recovered original Methanococcus vannielii
+    isolate. Habitat and assay edges encode provenance. The response edges concern culture turbidity,
+    without asserting a field response, strain prevalence, or an enzyme-mediated mechanism.
+  nodes:
+  - node_id: mudflat_jones1977_owner
+    label: mudflat
+    node_type: HABITAT
+    grounding: ENVO:00000192
+  - node_id: mudflat_jones1977_isolate
+    label: Methanococcus vannielii recovered original isolate
+    node_type: TAXON
+    description: The 1977 paper describes recovery from an original frozen cell-paste stock.
+      The 1951 isolation paper records San Francisco Bay black mud, and Stadtman's 2002 first-person
+      account specifies sampling the bay mudflats. The experimental paper does not label its
+      culture SB; no exact genome accession is assigned here.
+  - node_id: mudflat_jones1977_selenite
+    label: Addition of 1 micromolar selenite versus no added selenite
+    node_type: EXPERIMENTAL_FACTOR
+    description: Figure 1 formate-mineral-salts cultures with 10 micromolar molybdate in both
+      conditions, in a 400-liter fermentor at 37 C. Medium was sterilized, cooled under argon
+      and inoculated with 10 percent active culture. Formic acid additions maintained pH 8 to
+      8.5; stirring occurred only during those additions. No tungstate is added in this selected
+      pair.
+  - node_id: mudflat_jones1977_tungstate
+    label: Addition of 100 micromolar tungstate at fixed 1 micromolar selenite
+    node_type: EXPERIMENTAL_FACTOR
+    description: Figure 1 comparison with and without added tungstate, retaining 1 micromolar
+      selenite, 10 micromolar molybdate and the same reported fermentor protocol. This is a
+      conditional tungstate contrast, not a test of tungstate without selenium.
+  - node_id: mudflat_jones1977_turbidity
+    label: Culture turbidity measured at 540 nanometers
+    node_type: QUALITY
+    description: Optical-density trajectory measured with a 1-centimeter light path, as a culture-growth
+      proxy. This is not a direct cell count, dry biomass, methane-production rate, or field
+      measurement.
+  edges:
+  - edge_id: mudflat_jones1977_origin
+    subject: mudflat_jones1977_owner
+    predicate: provided_studied_isolate
+    object: mudflat_jones1977_isolate
+    description: Isolation and recovered-stock provenance, not a causal effect.
+    evidence:
+    - reference: DOI:10.1128/jb.62.3.269-280.1951
+      notes: Original isolation from San Francisco Bay black mud, page 270.
+    - reference: DOI:10.1074/jbc.X200005200
+      notes: Stadtman's first-person account, page 49091, identifies the collected material
+        as San Francisco Bay mudflat soil and links the isolation to the 1951 study.
+    - reference: DOI:10.1128/jb.130.3.1404-1406.1977
+      notes: Page 1404 describes recovery of the original isolate from a frozen cell-paste stock
+        after loss of viable cultures.
+  - edge_id: mudflat_jones1977_selenite_assay
+    subject: mudflat_jones1977_isolate
+    predicate: is_tested_in_experimental_comparison
+    object: mudflat_jones1977_selenite
+    description: Culture-assay provenance, not an environmental perturbation.
+    evidence:
+    - reference: DOI:10.1128/jb.130.3.1404-1406.1977
+      notes: Figure 1 and its caption, circles versus triangles; culture description on pages
+        1404 to 1405.
+  - edge_id: mudflat_jones1977_tungstate_assay
+    subject: mudflat_jones1977_isolate
+    predicate: is_tested_in_experimental_comparison
+    object: mudflat_jones1977_tungstate
+    description: Culture-assay provenance, not an environmental perturbation.
+    evidence:
+    - reference: DOI:10.1128/jb.130.3.1404-1406.1977
+      notes: Figure 1 and its caption, triangles versus squares; selenite is present in both
+        conditions.
+  - edge_id: mudflat_jones1977_selenite_response
+    subject: mudflat_jones1977_selenite
+    predicate: increases
+    object: mudflat_jones1977_turbidity
+    evidence:
+    - reference: DOI:10.1128/jb.130.3.1404-1406.1977
+      evidence_source: IN_VITRO
+      notes: Figure 1 shows faster turbidity accumulation with 1 micromolar selenite than without
+        added selenite. Reported harvest cell wet weights are 1.0 versus 0.76 grams per liter,
+        but harvest timing is not established as a matched endpoint. The paper presents typical
+        experiments without a replicate count, error bars or statistical test. Formate-dehydrogenase
+        mediation is suggested, not demonstrated by this comparison.
+  - edge_id: mudflat_jones1977_tungstate_response
+    subject: mudflat_jones1977_tungstate
+    predicate: increases
+    object: mudflat_jones1977_turbidity
+    evidence:
+    - reference: DOI:10.1128/jb.130.3.1404-1406.1977
+      evidence_source: IN_VITRO
+      notes: Figure 1 shows faster turbidity accumulation and a higher last observed turbidity
+        with added tungstate on the selenite-supplemented background. Reported harvest cell
+        wet weights are 1.1 versus 1.0 grams per liter, without a specified matched harvest
+        time. Repeated observations are mentioned without a replicate count or statistical test.
+        Tungsten replacement of molybdenum in this isolate's enzyme is not established by the
+        culture comparison.
+curation_history:
+- timestamp: '2026-12-15T10:56:53Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the two conditional trace-element effects on culture turbidity for a recovered
+    mudflat isolate. Scientific review reviews/structured/20261215T105453Z-mudflat-isolate-growth-and-synonym/review.yaml.
+  llm_assisted: true
