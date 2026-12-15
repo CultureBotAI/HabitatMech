@@ -25,6 +25,12 @@ curation_history:
     intervention, measured endpoint and inference limits; this example does not establish comprehensive
     mechanism coverage for the habitat.
   llm_assisted: true
+- timestamp: '2026-12-15T19:44:18Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add four responses to randomized seasonal snow fencing on Storflaket mire peat. Scientific
+    review 20261215T194343Z-storflaket-mire-peat-snow.
+  llm_assisted: true
 causal_graphs:
 - graph_id: mire_peat_preston2012_surface_co2_response
   title: 'Mire peat soil: surface-peat CO2 responses to temperature and headspace treatment'
@@ -120,3 +126,99 @@ causal_graphs:
         a controlled headspace contrast, not evidence that field drainage caused an ecosystem
         carbon loss. Enzyme activities did not explain the gas response; no enzyme-mediated
         edge is added.
+- graph_id: mire_peat_storflaket_snow_fence_field_response
+  title: Snow accumulation warmed shallow peat and deepened seasonal thaw at the Storflaket mire
+  description: Johansson et al. (2013) compared six randomly assigned snow-fenced plots with six open
+    controls on a permafrost peat plateau near Abisko, Sweden. Four responses were measured in the
+    same field experiment.
+  nodes:
+  - node_id: storflaket_mire_peat
+    label: mire peat soil
+    grounding: habitatmech:GOLD.3839b46c20
+    node_type: HABITAT
+    description: Peat on the western Storflaket plateau. Site information reports a 60–90 cm organic
+      layer above mineral soil.
+  - node_id: storflaket_seasonal_snow_fence
+    label: seasonal snow fencing
+    node_type: EXPERIMENTAL_FACTOR
+    description: Each autumn from 2005, fences were installed at six plots to accumulate windblown
+      snow. They were removed after melt. Six control plots remained open. The authors report mean
+      November–April snow depths of 21 cm under fencing and 8 cm in controls.
+  - node_id: storflaket_winter_peat_temperature
+    label: mean winter soil temperature at 15 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Hourly logger measurements at all 12 plots, summarized for November through April
+      over seven winters.
+  - node_id: storflaket_september_thaw_depth
+    label: September thaw depth from the ground surface
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: A steel probe was inserted to resistance in the second week of September. The active
+      layer can extend below the peat into underlying material.
+  - node_id: storflaket_plot_centre_depression
+    label: depth of plot centre below surrounding ground
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: In summer 2012 a horizontal tape spanning undisturbed ground outside each plot provided
+      the reference for the vertical distance to its centre.
+  - node_id: storflaket_shallow_water_content
+    label: September volumetric water content of shallow peat
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Handheld probe rods inserted vertically to 6 cm measured shallow volumetric water
+      content.
+  edges:
+  - edge_id: storflaket_peat_received_snow_fencing
+    subject: storflaket_mire_peat
+    predicate: has_studied_perturbation
+    object: storflaket_seasonal_snow_fence
+    evidence:
+    - reference: DOI:10.1088/1748-9326/8/3/035025
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Sections 2.1–2.3, Table 1 and Figure 1 locate and describe the 12 field plots on one
+        peat plateau. The plot was the unit assigned to fencing. Control plots experienced ambient
+        snow. Monthly manual snow monitoring omitted the 2007–08 and 2010–11 winters.
+  - edge_id: storflaket_fencing_warmed_shallow_peat
+    subject: storflaket_seasonal_snow_fence
+    predicate: increases
+    object: storflaket_winter_peat_temperature
+    evidence:
+    - reference: DOI:10.1088/1748-9326/8/3/035025
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Sections 2.3–3.1 and Figure 3. For winters 2005–06 through 2011–12, mean soil temperature
+        at 15 cm was −1.6 °C in the fenced plots and −3.1 °C in controls (P < 0.001). The six plots
+        per group contributed repeated hourly measurements. Summer temperatures at this depth showed
+        no significant treatment difference.
+  - edge_id: storflaket_fencing_deepened_thaw
+    subject: storflaket_seasonal_snow_fence
+    predicate: increases
+    object: storflaket_september_thaw_depth
+    evidence:
+    - reference: DOI:10.1088/1748-9326/8/3/035025
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Section 3.2 and Figure 4. The text reports mean depths of 65 cm in future fenced plots
+        and 67 cm in controls at the 2005 baseline. In 2012 means were 77 and 61 cm, respectively.
+        Each plot had 66 probe positions through 2008 and 55 thereafter. Several treated points exceeded
+        the 1 m probe in 2012.
+  - edge_id: storflaket_fencing_deepened_surface_depression
+    subject: storflaket_seasonal_snow_fence
+    predicate: had_higher_measured_value_of
+    object: storflaket_plot_centre_depression
+    evidence:
+    - reference: DOI:10.1088/1748-9326/8/3/035025
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Sections 2.3 and 3.2. In summer 2012 the plot centres lay 24 ± 2.8 cm below surrounding
+        ground under fencing and 5 ± 2.6 cm in controls (means ± SE, six plots per group). The tape
+        supplied a local reference at measurement time. No repeat elevation survey from 2005 is reported.
+  - edge_id: storflaket_fencing_had_wetter_shallow_peat
+    subject: storflaket_seasonal_snow_fence
+    predicate: had_higher_measured_value_of
+    object: storflaket_shallow_water_content
+    evidence:
+    - reference: DOI:10.1088/1748-9326/8/3/035025
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Sections 2.3 and 3.3. In September 2012 mean volumetric water content was 65 ± 9.6% in
+        the fenced plots and 36 ± 3.9% in controls (means ± SE). The authors do not specify the number
+        of probe insertions for this comparison or a test specific to these water-content means.
