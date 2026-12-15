@@ -142,6 +142,64 @@ causal_graphs:
         gauge logged 0 inches of precipitation throughout these readings. The comparison follows one
         field pulse over time. The depth readings are from one probe, and the study did not report a
         parallel untreated lawn for this comparison.
+- graph_id: upland_zone_patel2024_surface_soil_oxygen_drawdown
+  title: Dissolved oxygen declined during sealed inundation of Old Woman Creek upland forest soil
+  description: Patel et al. sampled the surface soil of the upland forest on a Lake Erie shore transect.
+    They measured dissolved oxygen in three laboratory tubes containing the pooled soil and initially
+    oxygenated water. Each tube showed a decline over the recorded interval.
+  nodes:
+  - node_id: erie_upland_soil
+    label: lakeshore upland zone soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.16ef0500e1
+    description: The study sampled the 0–10 cm A horizon of the forested upland at Old Woman Creek,
+      Ohio, on the southern shore of Lake Erie.
+  - node_id: erie_upland_inundation
+    label: Sealed inundation of pooled upland A-horizon soil
+    node_type: EXPERIMENTAL_FACTOR
+    description: The authors submerged the soil in initially oxygenated deionized water and incubated
+      it in sealed tubes without headspace. Three tubes represented subsamples of pooled field material.
+  - node_id: erie_upland_oxygen
+    label: Dissolved oxygen concentration in the incubation water
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Tube-cap optodes recorded dissolved oxygen. The reported changes here compare the first
+      and final archived readings for each of three tubes.
+  edges:
+  - edge_id: erie_upland_incubation_provenance
+    subject: erie_upland_soil
+    predicate: provided_soil_for
+    object: erie_upland_inundation
+    description: The authors explicitly designated the terrestrial forest sampling position as upland
+      on their lake-margin transect.
+    evidence:
+    - reference: DOI:10.1016/j.geoderma.2024.116854
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Methods §§2.1–2.2, Figure 1B and Table 1. In December 2021 the authors sampled the surface
+        A horizon at 0–10 cm in the upland forest, a distinct position from the transitional forest
+        and wetland. They pooled field grabs before incubation. The study does not identify its material
+        with a GOLD specimen.
+  - edge_id: erie_upland_oxygen_decline
+    subject: erie_upland_inundation
+    predicate: was_accompanied_by_decrease_in
+    object: erie_upland_oxygen
+    description: Dissolved oxygen declined within each of the three upland A-horizon tubes during the
+      combined inundation and sealed incubation.
+    evidence:
+    - reference: DOI:10.1016/j.geoderma.2024.116854
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: Methods §2.2, Results §3.2 and Figure 4A describe the pooled upland surface soil and the
+        measured oxygen decline. This within-tube response does not isolate inundation from sealing,
+        distinguish biological from chemical consumption, or describe an upland field flood.
+    - reference: DOI:10.5281/zenodo.10815374
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: Archived optode data for the 7 July 2022 run, 1-data/processed/optode_data_processed.csv
+        and 1-data/optodes/results_2022-07-07_24hr.csv. From 5 to 1,360 minutes, the concentrations
+        in tubes anoxia_045, anoxia_046 and anoxia_047 declined by 8.39, 8.04 and 8.27 mg/L, respectively.
+        Changes were calculated from the same optode channel at both times. Subtracting each trace minimum
+        changes its zero point but leaves the within-tube difference intact.
 curation_history:
 - timestamp: '2026-12-15T10:29:02Z'
   curator: codex-gpt-6
@@ -163,4 +221,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the first Site B water application on 16 September 2003 and measured soil wetting at
     the upslope lawn probe near Geneva Lake, Wisconsin. Scientific review 20261215T130702Z-lakeshore-upland-geneva-soil-wetting.
+  llm_assisted: true
+- timestamp: '2026-12-15T13:23:08Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured within-tube dissolved-oxygen decline during sealed inundation of pooled
+    upland forest A-horizon soil from Old Woman Creek, Ohio. Scientific review 20261215T132158Z-lakeshore-upland-old-woman-creek-optodes.
   llm_assisted: true
