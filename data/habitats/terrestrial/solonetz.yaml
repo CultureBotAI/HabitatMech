@@ -85,6 +85,58 @@ causal_graphs:
         activity is inferred. Figure 2b labels N2O emission flux, but supplemental
         analytical and aggregation details were unavailable, so it is not a separate
         edge.
+- graph_id: kumane_solonetz_field_reclamation_esp
+  title: Exchangeable sodium after 15 years of field reclamation at Kumane
+  description: Belić and colleagues compared the exchangeable sodium percentage of
+    soil under two reclamation treatments with soil under natural pasture at the Kumane
+    experimental field in Vojvodina, Serbia.
+  nodes:
+  - node_id: kumane_solonetz_field_soil
+    label: solonetz
+    node_type: HABITAT
+    grounding: ENVO:00002255
+    description: The authors classified the rainfed soil at this 2 ha site as typical,
+      non-saline, medium-deep solonetz. They described an Aoh/E–Bt,na–C profile and
+      reported samples by depth interval.
+  - node_id: kumane_solonetz_reclamation
+    label: field reclamation with phosphogypsum, drainage and soil loosening
+    node_type: EXPERIMENTAL_FACTOR
+    description: The two managed variants received 25 or 50 t/ha of phosphogypsum,
+      with drains 20 m apart and soil loosened to 50 cm. Natural pasture served as
+      the control.
+  - node_id: kumane_solonetz_exchangeable_sodium
+    label: exchangeable sodium percentage
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Exchangeable sodium expressed as a percentage of the soil cation
+      exchange capacity, calculated from chemical measurements on soil sampled after
+      15 years.
+  edges:
+  - edge_id: kumane_solonetz_field_context
+    subject: kumane_solonetz_field_soil
+    predicate: was_studied_under
+    object: kumane_solonetz_reclamation
+    evidence:
+    - reference: https://www.cropj.com/belic_6_10_2012_1471_1480.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Site location and sampling and Soil treatment on p. 1477 place the comparison
+        in the Kumane field under natural rainfall. The authors describe 75 soil samples
+        across variants and five depth intervals. The allocation of independent field
+        plots is unspecified.
+  - edge_id: kumane_reclamation_had_lower_exchangeable_sodium
+    subject: kumane_solonetz_reclamation
+    predicate: was_associated_with_lower
+    object: kumane_solonetz_exchangeable_sodium
+    evidence:
+    - reference: https://www.cropj.com/belic_6_10_2012_1471_1480.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 7 on p. 1478 reports means of 17.56%, 9.53% and 6.22% at 0–10 cm
+        in the pasture, 25 t/ha and 50 t/ha variants, respectively. At 20–30 cm the
+        values were 22.75%, 10.64% and 7.20%. Row letters distinguish the control
+        from both managed variants at these depths (Fisher’s LSD, P ≤ 0.05). At 40–50
+        cm all three means share one significance group. The comparison estimates
+        differences among management packages at the sampling date.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -124,4 +176,11 @@ curation_history:
     experimental scope and stable graph/node/edge identifier. These items are NO_QUOTE,
     not validated abstract quotations. No evidence exception is added; strict evidence
     revalidation is pending.'
+  llm_assisted: true
+- timestamp: '2026-12-15T19:05:50Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the exchangeable sodium percentage comparison in natural pasture and
+    two reclaimed solonetz variants at Kumane, Serbia. Belić et al. (2012), Table
+    7. Scientific review reviews/structured/20261215T190503Z-kumane-solonetz-field-reclamation/review.yaml.
   llm_assisted: true
