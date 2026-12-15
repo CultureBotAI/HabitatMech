@@ -1,0 +1,78 @@
+identifier: habitatmech:GOLD.b076c78736
+causal_graphs:
+- graph_id: woodchip_martin2019_residence_time_nitrate
+  title: Water residence time and nitrate removal in Iowa woodchip bioreactors
+  description: Nine pilot-scale woodchip reactors received agricultural drainage water at the Iowa
+    State University research farm. Adjusting flow produced three hydraulic residence times. Longer
+    residence increased the nitrate-nitrogen concentration difference between inlet and outlet, while
+    shorter residence delivered more water and removed more nitrogen per unit reactor volume and time.
+  nodes:
+  - node_id: martin_woodchip_reactor
+    label: woodchip denitrifying bioreactor
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.b076c78736
+    description: Woodchip-packed pilot units at the Iowa State University Agronomy and Agricultural
+      Engineering Research Farm.
+  - node_id: martin_residence_time
+    label: longer hydraulic residence time imposed by flow control
+    node_type: EXPERIMENTAL_FACTOR
+    description: The study compared nominal water residence times of 2, 8 and 16 hours across nine
+      reactors. The treatment changed both residence time and flow.
+  - node_id: martin_concentration_drop
+    label: inlet-to-outlet nitrate-nitrogen concentration decrease
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: A concentration difference expressed as milligrams of nitrogen per litre.
+  - node_id: martin_mass_rate
+    label: nitrate-nitrogen mass removal rate per unit reactor volume
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Grams of nitrogen removed per cubic metre of bioreactor per day.
+  edges:
+  - edge_id: martin_pilot_treatments
+    subject: martin_woodchip_reactor
+    predicate: was_studied_under
+    object: martin_residence_time
+    evidence:
+    - reference: PMID:30822646
+      evidence_source: OTHER
+      supports: SUPPORT
+      notes: Martin et al. studied flow-controlled pilot-scale engineered reactors at a research farm.
+        The three residence-time treatments each had three reactors.
+  - edge_id: martin_concentration_response
+    subject: martin_residence_time
+    predicate: increased
+    object: martin_concentration_drop
+    evidence:
+    - reference: PMID:30822646
+      evidence_source: OTHER
+      supports: SUPPORT
+      notes: The journal abstract reports average inlet-to-outlet nitrate-nitrogen decreases of 1.3,
+        5.5 and 7.5 mg N per litre at nominal residence times of 2, 8 and 16 hours, respectively.
+    - reference: DOI:10.17632/r6twfbydk3.1
+      evidence_source: DATABASE
+      supports: SUPPORT
+      notes: In the authors’ version 1 workbook, Summary Data cells G4 through G6 give 1.25, 4.53
+        and 8.07 mg N per litre for the same nominal residence times. Both sources show the same direction.
+        The latter two workbook means differ from the published abstract.
+  - edge_id: martin_rate_response
+    subject: martin_residence_time
+    predicate: decreased
+    object: martin_mass_rate
+    evidence:
+    - reference: PMID:30822646
+      evidence_source: OTHER
+      supports: SUPPORT
+      notes: Whole-reactor mass balances gave 9.0, 8.5 and 7.4 g N per cubic metre per day at 2, 8
+        and 16 hours, respectively. Faster throughflow increased the incoming nitrate load. The gas
+        or biomass fate of the removed nitrogen was not measured by this mass balance.
+    - reference: DOI:10.17632/r6twfbydk3.1
+      evidence_source: DATABASE
+      supports: SUPPORT
+      notes: Summary Data cells L4 through L6 give mass removal rates of 9.01, 8.52 and 7.40 g N per
+        cubic metre per day for the same three groups.
+curation_history:
+- timestamp: '2026-12-15T13:38:57Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add pilot-scale flow and nitrate removal in Martin et al. (2019) and the version 1 Soupir
+    workbook. Scientific review 20261215T133812Z-woodchip-reactor-residence-time-and-source-citations.
+  llm_assisted: true
