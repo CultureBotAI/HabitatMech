@@ -82,6 +82,74 @@ causal_graphs:
         2-10, a separately reported pairwise significance test, direct N2 measurement
         or a field-emission response. Strong acid/base effects and substrate-amended
         assay conditions remain part of the treatment.
+- graph_id: cedar_creek_sandy_grassland_species_richness_soil_carbon
+  title: Planted grassland diversity and soil carbon at Cedar Creek
+  description: Researchers followed soil carbon for 22 growing seasons in a restored
+    agricultural field in Minnesota. The soil contained more than 90% sand. Plots
+    were randomly assigned to five levels of planted perennial species richness.
+  nodes:
+  - node_id: cedar_creek_sandy_grassland_soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.71d0a34937
+    label: sandy grassland soil
+    description: The experimental field at Cedar Creek Ecosystem Science Reserve had
+      sandy soil with low organic matter. Researchers removed the upper 6–8 cm of
+      soil during field preparation in 1993.
+  - node_id: cedar_creek_planted_species_richness
+    node_type: EXPERIMENTAL_FACTOR
+    label: Planted grassland species richness
+    description: Plots received one, two, four, eight or sixteen perennial grassland
+      or savanna species beginning in 1994. Researchers weeded plots to maintain the
+      treatments and burned them annually in spring.
+  - node_id: cedar_creek_surface_carbon_concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Soil carbon concentration in the upper 20 cm
+    description: From 1994 to 2015, mean carbon concentration rose from 0.49% to 0.57%
+      in monocultures and from 0.52% to 0.76% in sixteen-species plots.
+  - node_id: cedar_creek_soil_carbon_stock_gain
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Estimated soil carbon stock gain to 60 cm
+    description: Mean estimated stocks increased from 31.5 to 36.3 Mg C per hectare
+      in monocultures and from 31.8 to 45.2 Mg C per hectare in sixteen-species plots
+      between 1994 and 2015.
+  edges:
+  - edge_id: cedar_creek_soil_planting_experiment
+    subject: cedar_creek_sandy_grassland_soil
+    predicate: has_studied_condition
+    object: cedar_creek_planted_species_richness
+    evidence:
+    - reference: https://doi.org/10.1038/s41467-019-08636-w
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Yang and colleagues describe the sandy field, random assignment to planted
+        richness levels and spring burns in the Discussion and Experimental design.
+        Supplementary Tables 1–3 report soil carbon for 152 plots, including 30 monocultures
+        and 35 sixteen-species plots.
+  - edge_id: cedar_creek_richness_surface_carbon
+    subject: cedar_creek_planted_species_richness
+    predicate: increased
+    object: cedar_creek_surface_carbon_concentration
+    evidence:
+    - reference: https://doi.org/10.1038/s41467-019-08636-w
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Supplementary Table 2 reports carbon concentrations by depth and planted
+        richness. The repeated-measures model in Supplementary Table 5 found a positive
+        richness-by-time interaction for log carbon concentration in the upper 20
+        cm (P < 0.0001).
+  - edge_id: cedar_creek_richness_profile_carbon_gain
+    subject: cedar_creek_planted_species_richness
+    predicate: increased
+    object: cedar_creek_soil_carbon_stock_gain
+    evidence:
+    - reference: https://doi.org/10.1038/s41467-019-08636-w
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Supplementary Tables 3 and 4 give stocks and their rates of change. The
+        authors estimated stocks from measured carbon concentrations and bulk density,
+        accounting for equivalent soil mass in the upper 20 cm and using fixed depths
+        below. Table 6 reports higher storage rates with greater planted richness
+        (P = 0.0002).
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -128,4 +196,11 @@ curation_history:
     factor or a test of a specific enzyme. Acid/base addition may affect properties
     besides pH. Preserve the cited intervention, measured endpoint and inference limits;
     this example does not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-15T19:09:26Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Cedar Creek planting treatment, measured carbon concentrations
+    in the upper 20 cm and estimated stocks in the upper 60 cm. Scientific review
+    20261215T190632Z-cedar-creek-sandy-grassland.
   llm_assisted: true
