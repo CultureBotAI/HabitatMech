@@ -255,6 +255,56 @@ causal_graphs:
         emission than Kitaake, reported as approximately 58% reduction over 70 days.
         The figure's significant group differences support this comparison; they do
         not establish identical responses across field soils or growth conditions.
+- graph_id: prachin_buri_paddy_soil_dry_season_water_levels
+  title: Days with water below the paddy soil surface under two reflooding regimes
+    at Prachin Buri
+  description: A field trial in acid sulfate paddy soil in Thailand recorded more
+    days with water below the soil surface under standard alternate wetting and drying
+    than under the local variant in each of three dry-season rice crops.
+  nodes:
+  - node_id: prachin_buri_acid_sulfate_paddy_soil
+    label: paddy field soil
+    grounding: ENVO:00005740
+    node_type: HABITAT
+    description: Acid sulfate soil under irrigated rice at Prachin Buri Rice Research
+      Center in Thailand.
+  - node_id: prachin_buri_reflooding_regimes
+    label: Standard and site-specific alternate wetting and drying
+    node_type: EXPERIMENTAL_FACTOR
+    description: The standard treatment reflooded plots to 5 cm of standing water
+      when the water level reached 15 cm below the soil surface. The site-specific
+      regime reflooded to 10 cm.
+  - node_id: prachin_buri_below_surface_water_days
+    label: Days with measured water level below the paddy soil surface
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Number of days per dry-season rice crop when daily sensor measurements
+      placed the water level below the soil surface.
+  edges:
+  - edge_id: prachin_buri_paddy_soil_under_reflooding_regimes
+    subject: prachin_buri_acid_sulfate_paddy_soil
+    predicate: was_managed_under
+    object: prachin_buri_reflooding_regimes
+    evidence:
+    - reference: DOI:10.1080/00380768.2017.1399044
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Chidthaisong et al., Sections 2.1–2.3, describe one experimental paddy
+        field with a randomized complete-block layout and three 5 × 7 m plots per
+        water-management treatment. The authors report daily water-level monitoring
+        and describe the two reflooding regimes.
+  - edge_id: prachin_buri_reflooding_regimes_differed_in_below_surface_days
+    subject: prachin_buri_reflooding_regimes
+    predicate: yielded_different_counts_of
+    object: prachin_buri_below_surface_water_days
+    evidence:
+    - reference: DOI:10.1080/00380768.2017.1399044
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Section 3.1 and Figure 1g–i report 20, 28 and 28 days with water below
+        the soil surface under standard alternate wetting and drying in dry seasons
+        1–3, respectively, versus 8, 16 and 18 days under the site-specific regime.
+        The paper reports the counts without a treatment-specific significance test
+        for this endpoint.
 curation_history:
 - timestamp: '2026-08-13T00:00:00Z'
   curator: claude-opus-5
@@ -308,4 +358,11 @@ curation_history:
     paddy-soil audit. Added paddy_soil_has_measured_methane_emission as an explicitly
     observational context edge connecting the retained habitat node to the measured
     system outcome.'
+  llm_assisted: true
+- timestamp: '2026-12-15T22:48:08Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the observed dry-season counts of days with water below the soil surface
+    under two irrigation regimes at Prachin Buri from Chidthaisong et al., Section
+    3.1 and Figure 1g–i. Scientific review reviews/structured/20261215T224706Z-prachin-buri-paddy-soil-water-levels/review.yaml.
   llm_assisted: true
