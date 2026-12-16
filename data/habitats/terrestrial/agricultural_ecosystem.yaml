@@ -456,6 +456,69 @@ causal_graphs:
         endpoint and is not generalized from the aboveground result. No arrow links
         plant production to the CO2 response, and no net ecosystem carbon-storage
         claim is assigned.
+- graph_id: kingdom_city_corn_tillage_seedbed_erosion
+  title: Tillage, soil loss and runoff in continuous-corn seedbeds near Kingdom City,
+    Missouri
+  description: In a four-block field trial, no-till management reduced the soil carried
+    off corn plots during the first 30 days after planting. Researchers also measured
+    runoff from the same plots during that period.
+  nodes:
+  - node_id: kingdom_city_agricultural_ecosystem
+    label: agricultural ecosystem
+    node_type: HABITAT
+    grounding: ENVO:00000077
+  - node_id: kingdom_city_corn_tillage_contrast
+    label: no-till versus conventional management of continuous corn
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: kingdom_city_seedbed_soil_loss
+    label: mean plot soil loss during the seedbed period
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: kingdom_city_seedbed_runoff
+    label: mean plot runoff depth during the seedbed period
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: kingdom_city_corn_plots_host_tillage_trial
+    subject: kingdom_city_agricultural_ecosystem
+    predicate: was studied under
+    object: kingdom_city_corn_tillage_contrast
+    description: Four randomized blocks at the Claypan Experimental Farm included
+      one continuous-corn plot for each management system per block. The field soil
+      was Mexico silt loam.
+    evidence:
+    - reference: https://doi.org/10.1080/00224561.1998.12457201
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods, pp. 65–66. The no-till plots had a narrow opened planting strip.
+        The conventional plots received spring moldboard plowing, disking and cultivation.
+        Results covered 1983–1994.
+  - edge_id: kingdom_city_no_till_reduces_seedbed_erosion
+    subject: kingdom_city_corn_tillage_contrast
+    predicate: reduced
+    object: kingdom_city_seedbed_soil_loss
+    description: During the first 30 days after corn planting, no-till plots lost
+      about 89% less soil on average than conventionally managed plots.
+    evidence:
+    - reference: https://doi.org/10.1080/00224561.1998.12457201
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Table 2, continuous corn, seedbed column. The table gives 0.80 for no-till
+        and 7.12 for conventional tillage, with different letters at the 5% level.
+        The percentage is calculated from the two means. Plot losses were derived
+        from runoff volume and gravimetric sediment concentration.
+  - edge_id: kingdom_city_tillage_seedbed_runoff_comparison
+    subject: kingdom_city_corn_tillage_contrast
+    predicate: was compared for
+    object: kingdom_city_seedbed_runoff
+    description: During the same seedbed period, mean runoff was 23.9 mm under no-till
+      and 22.1 mm under conventional management. The two means shared a significance
+      group.
+    evidence:
+    - reference: https://doi.org/10.1080/00224561.1998.12457201
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Table 1, continuous corn, seedbed column, groups a and ab at the 5% level.
+        These are average 30-day totals from repeated seasons in the same four plots
+        per treatment.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -482,4 +545,10 @@ curation_history:
     this same study and do not constitute three independent experiments. Preserve
     the cited intervention, measured endpoint and inference limits; this example does
     not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-16T17:04:12Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the separate measured soil-loss and runoff comparisons in continuous
+    corn under no-till and conventional management. Scientific review 20261216T170356Z-kingdom-city-corn-tillage.
   llm_assisted: true
