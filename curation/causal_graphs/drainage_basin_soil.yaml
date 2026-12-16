@@ -72,6 +72,70 @@ causal_graphs:
         amendments did not further increase rates at these base-flow dates. The stream-water
         contrast does not isolate nutrient supply, water content, inoculation or field redox
         change.
+- graph_id: bear_brook_watershed_soil_exchangeable_base_cations
+  title: Exchangeable calcium and magnesium in softwood soils after the Bear Brook watershed treatment
+  description: Nine years after ammonium sulfate additions began, the treated watershed had lower
+    exchangeable calcium and magnesium in its softwood O horizon than the adjacent reference watershed.
+    The 1998 values compare two catchments and their spatial soil samples.
+  nodes:
+  - node_id: bear_brook_catchment_soil
+    label: drainage basin soil
+    grounding: habitatmech:GOLD.f3498a50c0
+    node_type: HABITAT
+    description: Organic-horizon soil beneath softwoods in the paired Bear Brook watersheds in Maine.
+  - node_id: bear_brook_watershed_ammonium_sulfate
+    label: Whole-watershed ammonium sulfate addition at West Bear
+    node_type: EXPERIMENTAL_FACTOR
+    description: West Bear received the field treatment and East Bear served as the reference. The
+      soil comparison was made nine years after additions began.
+  - node_id: bear_brook_exchangeable_soil_calcium
+    label: Exchangeable calcium concentration in softwood O-horizon soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Ammonium-chloride-extractable calcium concentration expressed as centimoles of charge
+      per kilogram of oven-dry fine earth.
+  - node_id: bear_brook_exchangeable_soil_magnesium
+    label: Exchangeable magnesium concentration in softwood O-horizon soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Ammonium-chloride-extractable magnesium concentration expressed as centimoles of
+      charge per kilogram of oven-dry fine earth.
+  edges:
+  - edge_id: bear_brook_field_treatment
+    subject: bear_brook_catchment_soil
+    predicate: was sampled after
+    object: bear_brook_watershed_ammonium_sulfate
+    description: Ammonium sulfate additions to the 10.3-ha West Bear watershed began in November
+      1989. The adjacent 11.0-ha East Bear watershed served as the untreated reference. In 1998,
+      the authors excavated soil beneath softwoods dominated by red spruce.
+    evidence:
+    - reference: DOI:10.2136/sssaj2003.1909
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The 1998 soil survey sampled both catchments by forest type and soil series. There was
+        one watershed per condition.
+  - edge_id: bear_brook_soil_exchangeable_ca
+    subject: bear_brook_watershed_ammonium_sulfate
+    predicate: was associated with lower
+    object: bear_brook_exchangeable_soil_calcium
+    description: Mean exchangeable calcium in softwood O-horizon soil was 3.4 cmol of charge/kg in
+      treated West Bear and 5.8 cmol of charge/kg in reference East Bear.
+    evidence:
+    - reference: DOI:10.2136/sssaj2003.1909
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 2, O horizon under softwoods. The between-watershed calcium contrast is marked
+        significant at α = 0.05.
+  - edge_id: bear_brook_soil_exchangeable_mg
+    subject: bear_brook_watershed_ammonium_sulfate
+    predicate: was associated with lower
+    object: bear_brook_exchangeable_soil_magnesium
+    description: Mean exchangeable magnesium in softwood O-horizon soil was 1.3 cmol of charge/kg
+      in West Bear and 2.9 cmol of charge/kg in East Bear.
+    evidence:
+    - reference: DOI:10.2136/sssaj2003.1909
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 2, O horizon under softwoods. The between-watershed magnesium contrast is marked
+        significant at α = 0.05.
 curation_history:
 - timestamp: '2026-12-11T23:53:41Z'
   curator: codex-gpt-6
@@ -104,4 +168,10 @@ curation_history:
     Preserve all graph, node and edge IDs, the stream-water versus Dry treatment response, assay
     conditions, context limitations and earlier history. This remains one shared experiment
     across habitat placements, not independent replication. The selected PDF remains local.
+  llm_assisted: true
+- timestamp: '2026-12-16T06:06:11Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Bear Brook 1998 softwood O-horizon calcium and magnesium comparisons after the
+    West Bear watershed treatment. Scientific review 20261216T060555Z-bear-brook-drainage-basin-soil.
   llm_assisted: true
