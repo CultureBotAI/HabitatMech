@@ -21,6 +21,12 @@ curation_history:
     graph/node/edge identifier. These items are NO_QUOTE, not validated abstract quotations.
     No evidence exception is added; strict evidence revalidation is pending.'
   llm_assisted: true
+- timestamp: '2026-12-16T03:07:06Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add measured plot-scale runoff and sediment export during rainfall on vineyard Eutric
+    Leptosol. Scientific review 20261216T030623Z-malaga-eutric-leptosol-rainfall.
+  llm_assisted: true
 causal_graphs:
 - graph_id: eutric_henault2001_acetylene_assays
   title: Acetylene responses in anaerobic Eutric Leptosol slurries
@@ -119,3 +125,54 @@ causal_graphs:
         through the measured period. Results 3.2 corroborates the efficient N2O-reduction capacity
         in this soil. The edge describes the observed gas response; field sink behavior and
         a molecular inhibition mechanism are not directly established.'
+- graph_id: malaga_eutric_leptosol_simulated_rainfall_and_sediment
+  title: Simulated rainfall, runoff and soil loss on vineyard Eutric Leptosol in Málaga
+  description: Rainfall simulations on fourteen vineyard plots produced mean runoff of 1.6 L/m² and
+    mean suspended sediment export of 9.4 g/m² over thirty minutes. Three plots yielded no measurable
+    runoff or sediment.
+  nodes:
+  - node_id: malaga_eutric_owner
+    label: eutric leptosol
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.bfd28de801
+  - node_id: malaga_eutric_rain
+    label: Thirty minutes of simulated rain on vineyard plots
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: malaga_eutric_runoff
+    label: Surface runoff collected per unit plot area
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: malaga_eutric_sediment
+    label: Suspended sediment exported per unit plot area
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: malaga_eutric_exposure_edge
+    subject: malaga_eutric_owner
+    predicate: was_subject_to
+    object: malaga_eutric_rain
+    evidence:
+    - reference: DOI:10.1016/j.catena.2016.06.012
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The rainfall simulator was calibrated at 40 mm/h over plots of about 0.28 m². Table
+        5 lists five upper-slope, four middle-slope and five foot-slope runs.
+  - edge_id: malaga_eutric_runoff_edge
+    subject: malaga_eutric_rain
+    predicate: generated
+    object: malaga_eutric_runoff
+    evidence:
+    - reference: DOI:10.1016/j.catena.2016.06.012
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Water collected during the simulations averaged 1.6 L/m² across the fourteen plots.
+        One upper-slope and two middle-slope plots generated no measured runoff.
+  - edge_id: malaga_eutric_sediment_edge
+    subject: malaga_eutric_rain
+    predicate: transported
+    object: malaga_eutric_sediment
+    evidence:
+    - reference: DOI:10.1016/j.catena.2016.06.012
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The investigators collected runoff at five-minute intervals and dried the retained sediment.
+        Table 5 gives a mean suspended load of 9.4 g/m² across all plots, including the three zero-load
+        runs.
