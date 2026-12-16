@@ -97,6 +97,55 @@ causal_graphs:
         is F(1,16)=45.26, P<0.001; the N interactions with oxygen and PK are not significant.
         Sequence-based diversity does not establish absolute bacterial abundance or causal mediation
         of biomass changes.
+- graph_id: shark_river_mangrove_soil_hurricane_wilma
+  title: Sediment deposition and soil elevation after Hurricane Wilma at Shark River
+  description: Before and after Hurricane Wilma, Whelan et al. monitored three groups of benchmarks and marker plots within one mangrove forest in Everglades National Park, Florida. They measured the deposited layer and the change in elevation of the soil surface separately.
+  nodes:
+  - node_id: shark_river_mangrove_peat_soil
+    label: mangrove biome soil
+    node_type: HABITAT
+    grounding: ENVO:02000138
+    description: Mangrove peat over limestone at the Shark River field site, approximately 45 m from the river.
+  - node_id: shark_river_wilma_storm
+    label: Hurricane Wilma
+    node_type: ENVIRONMENTAL_FACTOR
+    description: The October 2005 storm left a distinct layer of grey carbonate sediment above the dark mangrove peat at this site.
+  - node_id: shark_river_wilma_surface_deposit
+    label: Thickness of the storm deposit
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Sediment thickness above the marker horizon in the monitored forest plots.
+  - node_id: shark_river_wilma_soil_elevation
+    label: Change in soil surface elevation
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Vertical displacement of the soil surface measured relative to deep rod benchmarks anchored at limestone.
+  edges:
+  - edge_id: shark_river_soil_experienced_wilma
+    subject: shark_river_mangrove_peat_soil
+    predicate: experienced
+    object: shark_river_wilma_storm
+    evidence:
+    - reference: DOI:10.1672/08-125.1
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The Methods and storm-deposition Results locate three benchmark groups within 18 m of one another in the same forest. Each group had four marker plots and one deep rod surface elevation table. The investigators identified new carbonate sediment above the pre-existing peat.
+  - edge_id: shark_river_wilma_left_surface_deposit
+    subject: shark_river_wilma_storm
+    predicate: deposited
+    object: shark_river_wilma_surface_deposit
+    evidence:
+    - reference: DOI:10.1672/08-125.1
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The November 9, 2005 marker-horizon measurements in Table 2 give a mean of 37.0 mm of accretion at the monitoring site. The Results and Table 2 give its SE as 0.5 mm, while the abstract reports 3.0 mm for the same mean.
+  - edge_id: shark_river_wilma_associated_with_soil_elevation_gain
+    subject: shark_river_wilma_storm
+    predicate: associated_with
+    object: shark_river_wilma_soil_elevation
+    evidence:
+    - reference: DOI:10.1672/08-125.1
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Across the interval from June 13 to November 9, 2005, the deep rod measurements gave a mean elevation gain of 42.8 mm with an SE of 3.3 mm in Table 2. The interval brackets the storm at one site and includes surface deposition and changes within the underlying soil.
 curation_history:
 - timestamp: '2026-12-10T18:28:31Z'
   curator: codex-gpt-6
@@ -111,4 +160,11 @@ curation_history:
   changes: Correct the Craig diversity representation to a sampled COMMUNITY with separate Shannon-
     and Simpson-specific response predicates. Preserve every graph/edge ID, evidence, experimental
     scope, prior events and current material identity.
+  llm_assisted: true
+- timestamp: '2026-12-16T01:56:59Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Shark River field measurements of storm sediment accretion and bedrock-referenced
+    soil surface elevation across Hurricane Wilma. Whelan et al. (2009), Table 2, DOI 10.1672/08-125.1.
+    Scientific review reviews/structured/20261216T015545Z-shark-river-mangrove-soil-wilma/review.yaml.
   llm_assisted: true
