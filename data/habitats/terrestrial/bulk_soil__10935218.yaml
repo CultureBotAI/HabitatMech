@@ -78,6 +78,58 @@ causal_graphs:
         supply a randomized, time-matched control comparison. No temperature contrast,
         dormancy mediation, microbial biomass causality, taxon, enzyme or five-year
         model outcome is encoded.
+- graph_id: barton_road_shrub_removal_interspace_soil_carbon
+  title: Interspace soil carbon six years after shrub removal in Idaho sagebrush steppe
+  description: A randomized field experiment compared total carbon concentrations
+    at two soil depths between shrubs in removal and undisturbed plots.
+  nodes:
+  - node_id: barton_road_bulk_soil
+    label: shrubland bulk soil
+    node_type: HABITAT
+    description: The Barton Road Ecological Research Area in southeastern Idaho supported
+      a big sagebrush stand on calcareous silt loam. The field team sampled open interspaces
+      between shrubs separately from soil beneath shrub canopies.
+    grounding: habitatmech:GOLD.e7de4a8838
+  - node_id: barton_road_shrub_removal
+    label: Sustained removal of sagebrush
+    node_type: EXPERIMENTAL_FACTOR
+    description: Shrubs were cut and removed in 1997, and subsequent regrowth and
+      seedlings were removed. The reference plots retained their shrubs.
+  - node_id: barton_road_interspace_total_carbon
+    label: Total carbon concentration in interspace soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Carbon per unit dry soil mass determined by combustion, including
+      carbon in native carbonates.
+  edges:
+  - edge_id: barton_road_interspace_soil_sampled_under_treatments
+    subject: barton_road_bulk_soil
+    predicate: was_studied_under
+    object: barton_road_shrub_removal
+    evidence:
+    - reference: DOI:10.1016/j.jaridenv.2007.02.004
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Methods §2.1. In 1997 the researchers randomly assigned treatments to
+        20 × 20 m plots. Three plots had shrubs cut at ground level, with subsequent
+        regrowth and new shrubs removed; four control plots were undisturbed. In September
+        2003 the team took five paired canopy and interspace cores per plot, excluded
+        surface litter and divided each core at 5 and 10 cm. They measured total carbon
+        in dried soil passed through a 2 mm sieve. Interspace samples were collected
+        1 m from current canopies or at least 1 m from stumps.
+  - edge_id: barton_road_removal_had_higher_interspace_carbon
+    subject: barton_road_shrub_removal
+    predicate: resulted_in_higher
+    object: barton_road_interspace_total_carbon
+    evidence:
+    - reference: DOI:10.1016/j.jaridenv.2007.02.004
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 2, interspace rows in September 2003. At 0–5 cm, mean total soil
+        carbon in the open interspaces was 29.7 ± 3.9 g/kg after shrub removal and
+        19.2 ± 0.9 g/kg in controls. At 5–10 cm the corresponding means were 20.1
+        ± 1.9 and 14.9 ± 1.2 g/kg (mean ± SE). The combustion analysis included native
+        carbonates. The reported treatment test covered both depths and positions
+        within plots.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -131,4 +183,11 @@ curation_history:
     experimental scope and stable graph/node/edge identifier. These items are NO_QUOTE,
     not validated abstract quotations. No evidence exception is added; strict evidence
     revalidation is pending.'
+  llm_assisted: true
+- timestamp: '2026-12-16T09:26:51Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add total soil carbon in the open interspaces of sagebrush-removal and
+    control plots. Bechtold and Inouye (2007), Table 2, DOI:10.1016/j.jaridenv.2007.02.004.
+    Scientific review reviews/structured/20261216T092518Z-barton-road-shrubland-bulk-carbon/review.yaml.
   llm_assisted: true
