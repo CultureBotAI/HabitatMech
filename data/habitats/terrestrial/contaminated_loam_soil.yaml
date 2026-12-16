@@ -110,6 +110,70 @@ causal_graphs:
         The day-60 NBC and control groups share a letter and do not support a significant
         day-60 contrast. This operational assay effect is separate from phenanthrene
         disappearance; gene copy numbers and community associations do not prove mediation.
+- graph_id: purdue_motor_oil_loam_wettability
+  title: Motor oil delayed wetting of Purdue loam in laboratory drop tests
+  description: Cofield et al. measured two aspects of wetting in freshly contaminated,
+    air-dried loam. Soil treated with solvent alone supplied the matched comparison
+    for motor oil applied in the same solvent.
+  nodes:
+  - node_id: purdue_motor_oil_loam
+    label: contaminated loam soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.6df8395f3e
+  - node_id: purdue_loam_motor_oil_treatment
+    label: motor oil added to Purdue loam in dichloromethane
+    node_type: EXPERIMENTAL_FACTOR
+    description: The matched comparator received the solvent alone.
+  - node_id: purdue_loam_water_drop_penetration_time
+    label: time for water drops to penetrate the soil surface
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The median of five drop times was recorded for each sample.
+  - node_id: purdue_loam_rapid_wetting_ethanol_percentage
+    label: ethanol volume percentage required for penetration within three seconds
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: An operational measure of how readily an ethanol–water drop wets
+      the soil.
+  edges:
+  - edge_id: purdue_loam_tested_with_motor_oil
+    subject: purdue_motor_oil_loam
+    predicate: was studied under
+    object: purdue_loam_motor_oil_treatment
+    description: The authors created fresh oil contamination in loam before measuring
+      wetting.
+    evidence:
+    - reference: PMID:16806619
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The authors tested air-dried, sieved loam obtained from Purdue Agronomy
+        within 24 hours of adding 1% motor oil in dichloromethane. The matched comparison
+        used the same soil with dichloromethane alone. The study also included untreated
+        loam. Table 1 identifies the texture as 50% sand, 36% silt and 14% clay.
+  - edge_id: purdue_motor_oil_increased_water_penetration_time
+    subject: purdue_loam_motor_oil_treatment
+    predicate: increased
+    object: purdue_loam_water_drop_penetration_time
+    description: The mean of sample penetration times was 3,179 seconds with motor
+      oil and 22 seconds with solvent alone.
+    evidence:
+    - reference: PMID:16806619
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Table 3, p. 63, motor-oil and solvent-only rows, different significance
+        groups at α = 0.05. Five drops contributed the sample median. Table 3 gives
+        n = 2 and Methods §2.1 says analyses were performed in triplicate.
+  - edge_id: purdue_motor_oil_increased_rapid_wetting_ethanol_percentage
+    subject: purdue_loam_motor_oil_treatment
+    predicate: increased
+    object: purdue_loam_rapid_wetting_ethanol_percentage
+    description: The rapid-penetration threshold was 36% ethanol by volume with motor
+      oil and 24% with solvent alone.
+    evidence:
+    - reference: PMID:16806619
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Table 3, p. 63, motor-oil and solvent-only rows, different significance
+        groups at α = 0.05. Methods §2.4 defines the three-second threshold. Both
+        arms had mean water-drop penetration times above ten seconds.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -166,4 +230,11 @@ curation_history:
     remediation performance. Preserve the cited intervention, measured endpoint and
     inference limits; this example does not establish comprehensive mechanism coverage
     for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-16T14:09:45Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the solvent-controlled measurements of water-drop penetration time
+    and ethanol wetting threshold in freshly oil-contaminated Purdue loam. Scientific
+    review 20261216T140930Z-purdue-oil-loam-wettability.
   llm_assisted: true
