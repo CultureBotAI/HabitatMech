@@ -100,6 +100,59 @@ causal_graphs:
         did not show significant treatment effects. The Discussion proposes enhanced mineralization
         but acknowledges that its rate was not measured; no mineralization or nutrient-availability
         edge is added.
+- graph_id: queseras_paramo_soil_land_use_and_water_retention
+  title: Water retention in cultivated and grassland páramo soils at Queseras
+  description: At Queseras, cultivated páramo soil held less water at the permanent wilting point
+    and had a larger calculated available-water interval than soil under grassland. The comparison
+    concerns existing land uses within one catchment.
+  nodes:
+  - node_id: queseras_paramo_owner
+    label: paramo soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.f792fe3780
+  - node_id: queseras_paramo_use
+    label: Cultivated fields and grassland at the sampled Queseras sites
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: queseras_paramo_wilting
+    label: Volumetric soil water content at the permanent wilting point
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: queseras_paramo_available
+    label: Calculated total available soil water across the specified suction interval
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: queseras_paramo_context_edge
+    subject: queseras_paramo_owner
+    predicate: was sampled under
+    object: queseras_paramo_use
+    evidence:
+    - reference: DOI:10.1002/hyp.5867
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Buytaert and colleagues sampled soil at 15 cm in Queseras in the Ecuadorian Andes. They
+        selected five cultivated sites and five grassland sites across the catchment and collected
+        forty undisturbed ring samples plus bulk soil.
+  - edge_id: queseras_paramo_retention_edge
+    subject: queseras_paramo_use
+    predicate: was associated with lower wilting-point water content under cultivation
+    object: queseras_paramo_wilting
+    evidence:
+    - reference: DOI:10.1002/hyp.5867
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table II, p. 3994. At pF 4.2, cultivated-site soil retained 0.34 cm³ water/cm³ soil
+        and grassland-site soil retained 0.42 (reported P = 0.01). The methods used separate collected
+        soil for pressure-cell measurements at −1500 kPa.
+  - edge_id: queseras_paramo_available_water_edge
+    subject: queseras_paramo_use
+    predicate: was associated with a larger available-water interval under cultivation
+    object: queseras_paramo_available
+    evidence:
+    - reference: DOI:10.1002/hyp.5867
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table II, p. 3994. The reported mean total available water was 0.31 cm³/cm³ in cultivated-site
+        soil and 0.21 in grassland-site soil (reported P = 0.02). The article calculates this storage
+        interval between pF 2.4 and 4.2.
 curation_history:
 - timestamp: '2026-12-11T21:41:23Z'
   curator: codex-gpt-6
@@ -129,4 +182,10 @@ curation_history:
     and retain its fitted annual decay constant in decreases_fitted_annual_decay_constant_measured_by.
     Preserve paired-block, open-top-chamber and litterbag scope; do not isolate microbial decomposition
     from other mass-loss processes. Scientific proposal: reviews/structured/20261212T221647Z-assay-node-types-nine-scoped-proposals/review.yaml.'
+  llm_assisted: true
+- timestamp: '2026-12-16T08:49:29Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Queseras site comparison for soil water at the permanent wilting point and calculated
+    available water. Scientific review 20261216T084839Z-queseras-paramo-soil-water-retention.
   llm_assisted: true
