@@ -155,6 +155,83 @@ causal_graphs:
       notes: Figure 2, right panel, final observations. Dry sediment carried in plot
         runoff gave an erosion rate of approximately 0.04 kg m⁻² min⁻¹ with the antecedent
         crust and 0.12 kg m⁻² min⁻¹ for the reference.
+- graph_id: marsala_vineyard_surface_crusting_and_field_infiltration
+  title: Rainfall-associated surface crusting and soil water entry in a Marsala vineyard
+  description: A physical crust developed between vine rows after September rainfall.
+    Field ring tests showed that fitted saturated hydraulic conductivity fell between
+    the rows on the crusted visit and increased by the next summer survey after tillage.
+    Conductivity along the vine rows varied less across the three visits.
+  nodes:
+  - node_id: marsala_owner
+    label: physical soil crust
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.e7812ea290
+  - node_id: marsala_campaigns
+    label: Vine rows and inter-rows surveyed before and after September rainfall at
+      Marsala
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: marsala_rings
+    label: Timed soil water entry in field rings at the three vineyard surveys
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: marsala_ks
+    label: Saturated hydraulic conductivity estimated for the field soil profile
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: marsala_s
+    label: Sorptivity estimated for the field soil profile
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: marsala_field_edge
+    subject: marsala_owner
+    predicate: was observed between vine rows in
+    object: marsala_campaigns
+    evidence:
+    - reference: DOI:10.2478/johh-2018-0023
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At one Marsala vineyard in western Sicily, 55 mm of rain fell between
+        the 3 and 25 September 2015 surveys while the soil remained untilled. On 25
+        September a weak surface crust about 4 mm thick was visible between the vine
+        rows. Along the rows the investigators observed no such crust. The intervening
+        total included 44.6 mm on 9 September.
+  - edge_id: marsala_rings_edge
+    subject: marsala_campaigns
+    predicate: were compared using
+    object: marsala_rings
+    evidence:
+    - reference: DOI:10.2478/johh-2018-0023
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Seven single-ring infiltration tests were performed along rows and seven
+        between rows on each visit to the same 100 m² vineyard area. For each test
+        the investigators timed the entry of successive known water volumes into the
+        soil. They fitted the BEST-slope model to field infiltration data to estimate
+        hydraulic properties of each soil profile, including the surface layer.
+  - edge_id: marsala_conductivity_edge
+    subject: marsala_rings
+    predicate: provided field observations for estimating
+    object: marsala_ks
+    evidence:
+    - reference: DOI:10.2478/johh-2018-0023
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Between rows, geometric mean fitted saturated hydraulic conductivity
+        was 229.5, 129.3 and 192.5 mm/h on 3 and 25 September 2015 and 7 July 2016,
+        respectively. The middle value, when crust was present, differed from both
+        others (Tukey P < 0.05). Along-row means were 223.6, 212.4 and 199.2 mm/h
+        and shared one Tukey group. The July measurements followed ordinary tillage.
+  - edge_id: marsala_sorptivity_edge
+    subject: marsala_rings
+    predicate: provided field observations for estimating
+    object: marsala_s
+    evidence:
+    - reference: DOI:10.2478/johh-2018-0023
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Mean fitted sorptivity between rows was 113.5, 84.3 and 91.2 mm h⁻¹ᐟ²
+        across the same three visits. Along rows it was 114.3, 94.4 and 99.3 mm h⁻¹ᐟ².
+        Both positions had lower values on the two later dates than on 3 September
+        (Tukey P < 0.05 within position). The between-row decline therefore does not
+        isolate a crust effect.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -208,4 +285,10 @@ curation_history:
   changes: Add the measured runoff-derived infiltration and sheet erosion contrast
     on antecedently crusted silt loam from Ansai, China. Liu et al. (2022), DOI 10.3389/fenvs.2022.905045,
     Methods, Table 1 and Figure 2. Scientific review reviews/structured/20261216T050457Z-ansai-physical-soil-crust-rainfall/review.yaml.
+  llm_assisted: true
+- timestamp: '2026-12-16T19:58:13Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the natural Marsala vineyard crust observations and hydraulic estimates
+    from in situ ring tests. Scientific review 20261216T195742Z-marsala-physical-soil-crust.
   llm_assisted: true
