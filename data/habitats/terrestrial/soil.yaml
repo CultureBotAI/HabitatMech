@@ -744,6 +744,59 @@ causal_graphs:
         the return to 0 kPa did not restore every metric fully. Film thickness, pinning
         forces, connectedness and community diversity are not encoded as separately
         isolated mediators.
+- graph_id: harvard_forest_soil_warming_horizon_carbon_stock
+  title: Long-term warming and carbon stocks in Harvard Forest soil
+  description: The authors attributed a 31% decrease in forest-floor carbon stock
+    to warming over 26 years. Direct measurements detected no statistically significant
+    stock change across the upper 30 cm of mineral soil.
+  nodes:
+  - node_id: hf26_soil_owner
+    label: soil
+    node_type: HABITAT
+    grounding: ENVO:00001998
+  - node_id: hf26_soil_heat
+    label: Plot soil warmed by buried cables relative to matched unpowered controls
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: hf26_soil_organic
+    label: Carbon stock of the organic forest floor
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: hf26_soil_profile
+    label: Contrast between measured forest-floor and upper mineral-soil carbon responses
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: hf26_soil_heat_edge
+    subject: hf26_soil_owner
+    predicate: has_studied_treatment
+    object: hf26_soil_heat
+    evidence:
+    - reference: DOI:10.1126/science.aan2874
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Six blocks each contained three randomly assigned 6 × 6 m plots. The
+        heated plots targeted 5 °C above ambient. The analysis compared them with
+        unheated plots containing the same buried cables.
+  - edge_id: hf26_soil_organic_edge
+    subject: hf26_soil_heat
+    predicate: decreases
+    object: hf26_soil_organic
+    evidence:
+    - reference: DOI:10.1126/science.aan2874
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Melillo et al. report a forest-floor stock loss of 800 ± 300 g C/m²,
+        or 31%, over the 26-year study. This value comes from direct stock measurements
+        in the surface organic horizon.
+  - edge_id: hf26_soil_profile_edge
+    subject: hf26_soil_heat
+    predicate: has_horizon_specific_effect_on
+    object: hf26_soil_profile
+    evidence:
+    - reference: DOI:10.1126/science.aan2874
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Direct measurements detected forest-floor carbon loss. The authors found
+        no statistically significant stock difference in the top 30 cm of underlying
+        mineral soil.
 curation_history:
 - timestamp: '2026-08-13T00:00:00Z'
   curator: claude-opus-5
@@ -834,4 +887,10 @@ curation_history:
   action: REVISE_CAUSAL_GRAPH
   changes: Assess six soil synthesis evidence items against the full reviews of pore-water
     organization, dispersal and organic matter processing. Scientific review reviews/structured/20261215T110601Z-soil-synthesis-six-evidence-proposal/review.yaml.
+  llm_assisted: true
+- timestamp: '2026-12-16T01:48:11Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the 26-year field comparison of forest-floor and mineral-soil carbon
+    stocks to the soil record. Scientific review 20261216T014637Z-harvard-forest-soil-warming.
   llm_assisted: true
