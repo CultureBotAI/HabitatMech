@@ -96,6 +96,73 @@ causal_graphs:
         report a formal significance test or quantitative fixation rate for this comparison.
         Broader heavy-fraction community composition may include other autotrophs
         or cross-feeding and is not used to assign the mechanism to a species or protein.
+- graph_id: kamchatka_geothermal_soil_heating_minerals_and_surface_crust
+  title: Soil heating, mineral replacement and algal crusts in the Valley of Geysers
+  description: Across a Kamchatka geothermal slope, soil at 15 cm reached 80–100 °C
+    in the hot zone. Kaolinite replaced rock-forming minerals there, and an algal
+    crust covered the clay-rich soil surface.
+  nodes:
+  - node_id: geysers_soil_owner
+    label: geothermal field soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.df411b28d5
+  - node_id: geysers_soil_zones
+    label: Natural gradient in steam-heated acid-sulfate fluid influence
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: geysers_soil_profile
+    label: Soil temperatures at 15 and 50 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: geysers_soil_minerals
+    label: Hot-zone soil mineralogy dominated by kaolinite
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: geysers_soil_crust
+    label: Surface crust of thermophilic algae on hot clay-rich soil
+    node_type: COMMUNITY
+  edges:
+  - edge_id: geysers_soil_site_edge
+    subject: geysers_soil_owner
+    predicate: was sampled across
+    object: geysers_soil_zones
+    evidence:
+    - reference: DOI:10.1038/s41598-021-90712-7
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Semenkov and colleagues sampled 18 soil pits along a 30 m slope in the
+        Valley of Geysers, Kamchatka. They divided the slope from its unheated margin
+        to its steam-heated, acid-sulfate center into four zones. They collected 65
+        soil samples.
+  - edge_id: geysers_soil_heat_edge
+    subject: geysers_soil_zones
+    predicate: corresponded to increasing
+    object: geysers_soil_profile
+    evidence:
+    - reference: DOI:10.1038/s41598-021-90712-7
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At a depth of 15 cm, the non-heated zone was below 25 °C and the hot
+        central zone was 80–100 °C. Temperatures at 50 cm were below 30 °C and above
+        98 °C in the respective zones (Table 1).
+  - edge_id: geysers_soil_mineral_edge
+    subject: geysers_soil_zones
+    predicate: was associated with
+    object: geysers_soil_minerals
+    evidence:
+    - reference: DOI:10.1038/s41598-021-90712-7
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Kaolinite was the principal mineral in the 0–8 cm samples listed for
+        the 80–100 °C zone (Table 2). Microscopy showed kaolinite aggregates preserving
+        the shapes of rock-forming minerals they had replaced (Figure 2).
+  - edge_id: geysers_soil_crust_edge
+    subject: geysers_soil_zones
+    predicate: had at its hot center
+    object: geysers_soil_crust
+    evidence:
+    - reference: DOI:10.1038/s41598-021-90712-7
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The hot soil had a mottled crust of thermophilic algae on the surface
+        of a clay-rich horizon (Zone IV description, Figure 1i).
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -137,3 +204,9 @@ curation_history:
     soil with labeled carbon dioxide. Preserve soil-depth, gas, temperature, duplicate-incubation
     and normalized DNA-profile scope. Infer carbon incorporation under these conditions,
     not fixation rate, field warming, gene expression or a protein-instance mechanism.
+- timestamp: '2026-12-16T11:46:53Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured thermal gradient, mineral replacement and surface algal
+    crust from the Kamchatka geothermal soil sequence. Scientific review 20261216T114317Z-kamchatka-geothermal-field-soil.
+  llm_assisted: true
