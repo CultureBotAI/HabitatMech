@@ -133,6 +133,86 @@ causal_graphs:
         The community-relative-abundance measurements elsewhere in the paper do not
         establish a microbial mediator. No exact pairwise p-value, independent farm
         replication or field mitigation effect is inferred.
+- graph_id: nebraska_corn_residue_retention_runoff_and_soil_loss
+  title: Corn residue retention delayed runoff and reduced soil loss during simulated
+    rain
+  description: Partial removal of corn harvest residue reduced field cover. Under
+    simulated rainfall, runoff began earlier and more sediment left the plots.
+  nodes:
+  - node_id: nebraska_stover_owner
+    label: agricultural waste material
+    node_type: HABITAT
+    grounding: ENVO:01000371
+  - node_id: nebraska_stover_material
+    label: Postharvest corn residue in the Nebraska study field
+    node_type: HABITAT
+  - node_id: nebraska_stover_removal
+    label: Partial residue removal compared with retention
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: nebraska_stover_cover
+    label: Lower mass of residue remaining and lower soil cover
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: nebraska_stover_runoff
+    label: Earlier onset of runoff under simulated rain
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: nebraska_stover_sediment
+    label: Greater plot sediment export under simulated rain
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: nebraska_stover_material_edge
+    subject: nebraska_stover_owner
+    predicate: was represented in this field by
+    object: nebraska_stover_material
+    evidence:
+    - reference: DOI:10.2134/agronj2010.0202
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Wienhold and Gilley compared retained and partially removed corn harvest
+        residue in replicated strips of an irrigated Nebraska field. Rainfall simulations
+        lasted 30 minutes at a mean 83 mm/h. Each plot received rain at antecedent
+        moisture and again 24 hours later.
+  - edge_id: nebraska_stover_treatment_edge
+    subject: nebraska_stover_material
+    predicate: was subjected to
+    object: nebraska_stover_removal
+    evidence:
+    - reference: DOI:10.2134/agronj2010.0202
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Wienhold and Gilley compared retained and partially removed corn harvest
+        residue in replicated strips of an irrigated Nebraska field. Rainfall simulations
+        lasted 30 minutes at a mean 83 mm/h. Each plot received rain at antecedent
+        moisture and again 24 hours later.
+  - edge_id: nebraska_stover_cover_edge
+    subject: nebraska_stover_removal
+    predicate: reduced remaining residue mass and soil cover as observed in
+    object: nebraska_stover_cover
+    evidence:
+    - reference: DOI:10.2134/agronj2010.0202
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Partial removal left 6.0 Mg/ha of residue and 49.5% cover. The retained
+        strips had 12.9 Mg/ha and 77% cover.
+  - edge_id: nebraska_stover_runoff_edge
+    subject: nebraska_stover_removal
+    predicate: led to
+    object: nebraska_stover_runoff
+    evidence:
+    - reference: DOI:10.2134/agronj2010.0202
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Runoff began after 195.9 seconds with partial residue removal and after
+        239.5 seconds with retention.
+  - edge_id: nebraska_stover_sediment_edge
+    subject: nebraska_stover_removal
+    predicate: led to
+    object: nebraska_stover_sediment
+    evidence:
+    - reference: DOI:10.2134/agronj2010.0202
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Sediment loss was 0.36 Mg/ha in the partial-removal treatment and 0.27
+        Mg/ha in the retained treatment.
 curation_history:
 - timestamp: '2026-08-16T00:00:00Z'
   curator: claude-opus-5
@@ -192,4 +272,10 @@ curation_history:
     or establish a response for all agricultural wastes. Retain the intervention,
     measurement and inference limits in the reviewed overlay. This example does not
     establish comprehensive habitat mechanism coverage.
+  llm_assisted: true
+- timestamp: '2026-12-16T21:21:34Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the field comparison of corn harvest residue retention, plot cover,
+    runoff onset and sediment export. Scientific review 20261216T211953Z-nebraska-corn-residue-soil-erosion.
   llm_assisted: true
