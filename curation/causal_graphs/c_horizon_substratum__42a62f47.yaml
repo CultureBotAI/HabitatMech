@@ -72,6 +72,92 @@ causal_graphs:
         mediation by this acid. Gross phosphorus release was estimated from calcium release
         and rock stoichiometry, whereas solution phosphate declined; neither phosphorus availability
         nor a gluconic-acid-to-weathering causal edge is asserted.
+- graph_id: achenkirch_forest_c_horizon_soil_air_and_core_water
+  title: Soil-air carbon dioxide across four field visits and water content after watering forest
+    C-horizon profiles at Achenkirch
+  description: At Achenkirch, CO₂ concentration in C-horizon soil air was highest on the July visit
+    and lowest on the February visit. In a separate 166-day laboratory comparison, watered whole-profile
+    columns had higher mean C-horizon water content at harvest than columns allowed to dry.
+  nodes:
+  - node_id: achenkirch_c_owner
+    label: temperate forest soil C horizon
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.a84290851a
+  - node_id: achenkirch_c_pits
+    label: Four field visits to three forest C-horizon soil-air sampling points at Achenkirch
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: achenkirch_c_concentration
+    label: Measured CO₂ concentration in C-horizon soil air
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: achenkirch_c_isotope
+    label: Measured δ¹³C of CO₂ in C-horizon soil air
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: achenkirch_c_columns
+    label: Watered and drying whole-profile columns with C-horizon soil from Achenkirch
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: achenkirch_c_moisture
+    label: Endpoint gravimetric water content in C-horizon soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: achenkirch_c_field_edge
+    subject: achenkirch_c_owner
+    predicate: was sampled during
+    object: achenkirch_c_pits
+    evidence:
+    - reference: DOI:10.1007/s10533-015-0097-0
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At Achenkirch in the Austrian Northern Limestone Alps, three pits at one spruce-dominated
+        temperate forest were instrumented and backfilled by soil horizon. Field soil air was sampled
+        in the C horizon at a reported depth of 38 ± 4 cm, on 16 May, 9 July and 8 October 2012 and
+        26 February 2013. Each visit represented a single date in that season.
+  - edge_id: achenkirch_c_co2_edge
+    subject: achenkirch_c_pits
+    predicate: recorded date-specific values of
+    object: achenkirch_c_concentration
+    evidence:
+    - reference: DOI:10.1007/s10533-015-0097-0
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: C-horizon soil-air CO₂ measured with an infrared gas analyzer was 3,909 ± 581, 8,800
+        ± 1,439, 7,055 ± 778 and 2,143 ± 576 ppm on the May, July, October and February visits, respectively.
+        Table 3 reports means ± SE for the three pits. These are concentrations in soil air.
+  - edge_id: achenkirch_c_isotope_edge
+    subject: achenkirch_c_pits
+    predicate: recorded date-specific values of
+    object: achenkirch_c_isotope
+    evidence:
+    - reference: DOI:10.1007/s10533-015-0097-0
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: On the same four dates the carbon isotope composition (δ¹³C) of CO₂ sampled from the
+        C-horizon soil air was −19.30 ± 0.37, −23.72 ± 0.31, −23.16 ± 0.29 and −20.59 ± 0.84‰, respectively
+        (Table 3, mean ± SE across three soil pits). The values describe collected gas samples.
+  - edge_id: achenkirch_c_columns_edge
+    subject: achenkirch_c_owner
+    predicate: supplied material to
+    object: achenkirch_c_columns
+    evidence:
+    - reference: DOI:10.1007/s10533-015-0097-0
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: At five randomly distributed locations at the Achenkirch site in November 2011, the
+        researchers collected paired whole-profile cores including the C horizon. The deepest portion
+        of the C horizon was added from below where stones stopped insertion of the corer. Five whole-profile
+        columns received water to maintain near-field capacity and five were allowed to dry. These
+        dolomite cores were incubated for 166 days.
+  - edge_id: achenkirch_c_water_edge
+    subject: achenkirch_c_columns
+    predicate: had different endpoint means for
+    object: achenkirch_c_moisture
+    evidence:
+    - reference: DOI:10.1007/s10533-015-0097-0
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: After the columns were disassembled, gravimetric water content in sieved C-horizon soil
+        averaged 21.5 ± 3.6 mass% in the watered whole-profile columns and 15.0 ± 3.0 mass% in columns
+        allowed to dry (Table 1, mean ± SE, five columns per group). These endpoint means describe
+        the sampled material. The authors supply no C-horizon-specific significance test.
 curation_history:
 - timestamp: '2026-12-11T03:34:57Z'
   curator: codex-gpt-6
@@ -80,4 +166,10 @@ curation_history:
     and D-gluconic-acid endpoints from DOI:10.1016/j.geoderma.2021.115408. Preserve one-profile
     laboratory replication, sterile-control subtraction and analytical scope. No acid-mediation
     or phosphorus-availability mechanism is inferred.
+  llm_assisted: true
+- timestamp: '2026-12-16T15:15:04Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the four field soil-air observations and the separate laboratory wet/dry moisture
+    comparison at Achenkirch. Scientific review 20261216T151439Z-achenkirch-forest-c-horizon-water-and-co2.
   llm_assisted: true
