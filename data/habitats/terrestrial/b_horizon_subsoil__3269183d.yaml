@@ -164,6 +164,59 @@ causal_graphs:
       evidence_source: FIELD_STUDY
       notes: Table 3, p. 4965, P3 Bw1 and Bw2, clay column. The two determinations
         refer to successive horizons of the same selected profile.
+- graph_id: kohala_rainforest_b_horizon_respired_and_bulk_radiocarbon
+  title: Radiocarbon distinguishes respired carbon from bulk soil carbon in Kohala
+    B horizons
+  description: Root-removed soils from all three B horizons released CO₂ with modern
+    radiocarbon in laboratory incubations. Bulk soil from Bhsg and Bw/Bs had conventional
+    radiocarbon ages of 1,200 and 7,025 years before present, respectively.
+  nodes:
+  - node_id: kohala_b_owner
+    label: tropical forest soil B horizon
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.8f75400740
+  - node_id: kohala_b_bulk
+    label: Bulk soil carbon in the Bhsg and Bw/Bs horizons
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: kohala_b_assay
+    label: Incubation of root-removed B-horizon material
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: kohala_b_gas
+    label: Radiocarbon signature of carbon dioxide released during incubation
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: kohala_b_bulk_edge
+    subject: kohala_b_owner
+    predicate: has_measured_carbon_pool
+    object: kohala_b_bulk
+    evidence:
+    - reference: DOI:10.1029/2010JG001587
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 3 reports conventional bulk carbon ages of 1,200 ± 20 years BP
+        in Bhsg and 7,025 ± 28 years BP in Bw/Bs. The listed errors reflect the radiocarbon
+        determinations.
+  - edge_id: kohala_b_assay_edge
+    subject: kohala_b_owner
+    predicate: provides_material_for
+    object: kohala_b_assay
+    evidence:
+    - reference: DOI:10.1029/2010JG001587
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The authors prepared triplicate incubations of field-moist material from
+        each named B horizon and collected accumulated CO₂ for radiocarbon measurement.
+  - edge_id: kohala_b_gas_edge
+    subject: kohala_b_assay
+    predicate: yields
+    object: kohala_b_gas
+    evidence:
+    - reference: DOI:10.1029/2010JG001587
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Table 3 classifies the CO₂ from Bh, Bhsg and Bw/Bs incubations as modern.
+        This directly distinguishes the emitted carbon from the older bulk carbon
+        in the two deeper horizons.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -244,4 +297,10 @@ curation_history:
   changes: Add field comparisons of total and water-dispersible clay in adjacent Bw
     horizons of one Rondônia forest profile. Lima et al. (2023), DOI:10.15666/aeer/2105_49574976.
     Scientific review 20261216T002502Z-uniao-bandeirantes-tropical-forest-soil-horizons.
+  llm_assisted: true
+- timestamp: '2026-12-16T02:18:22Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the horizon-specific comparison of bulk soil and respired carbon to
+    the tropical forest B-horizon record. Scientific review 20261216T021713Z-hawaiian-tropical-b-horizon-carbon.
   llm_assisted: true
