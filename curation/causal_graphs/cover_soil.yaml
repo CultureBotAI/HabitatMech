@@ -124,6 +124,59 @@ causal_graphs:
       supports: SUPPORT
       notes: Surface-emitted methane δ¹³C ranged from approximately −54‰ in winter to −40‰ in summer.
         Figure 3 distinguishes these observations from the anoxic reference gas.
+- graph_id: cedar_rapids_landfill_soil_cover_percolation
+  title: Water percolation through two landfill soil covers in Iowa
+  description: At the Cedar Rapids landfill test site, a monolithic soil cover transmitted more water
+    on average than the conventional compacted-clay cover. In the clay-cover section, three heavy
+    rains were followed by rapid increases in percolation.
+  nodes:
+  - node_id: iowa_landfill_cover_owner
+    label: landfill cover soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.9585ae445d
+  - node_id: iowa_landfill_cover_design
+    label: Monolithic soil cover compared with the conventional compacted-clay cover
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: iowa_landfill_cover_flux
+    label: Percolation through the landfill soil cover
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: iowa_landfill_cover_rain
+    label: Heavy precipitation on the conventional compacted-soil cover
+    node_type: ENVIRONMENTAL_FACTOR
+  edges:
+  - edge_id: iowa_landfill_cover_sections_edge
+    subject: iowa_landfill_cover_owner
+    predicate: was studied in
+    object: iowa_landfill_cover_design
+    evidence:
+    - reference: DOI:10.2134/jeq2004.2317
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Albright and colleagues used 10 × 20 m field lysimeters to measure water passing through
+        full-depth landfill covers. At the Cedar Rapids site in Marion, Iowa, test sections included
+        topsoil over compacted clay and a separate monolithic soil cover.
+  - edge_id: iowa_landfill_cover_designflux_edge
+    subject: iowa_landfill_cover_design
+    predicate: was associated with higher mean
+    object: iowa_landfill_cover_flux
+    evidence:
+    - reference: DOI:10.2134/jeq2004.2317
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At the Iowa site the monolithic cover transmitted an average of 159.6 mm of water per
+        year (18.4% of precipitation). For the conventional compacted-soil cover, the corresponding
+        average was 52 mm per year (6.0%). These are section-specific averages over the reported
+        monitoring periods.
+  - edge_id: iowa_landfill_cover_events_edge
+    subject: iowa_landfill_cover_rain
+    predicate: was followed by rapid increases in
+    object: iowa_landfill_cover_flux
+    evidence:
+    - reference: DOI:10.2134/jeq2004.2317
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Three heavy precipitation periods in the conventional compacted-soil section were each
+        followed promptly by a peak in percolation, while measured soil water storage changed little.
 curation_history:
 - timestamp: '2026-12-10T19:24:07Z'
   curator: codex-gpt-6
@@ -137,4 +190,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the field isotope observations and separately identify the isotope-based estimates
     of methane oxidation. Scientific review 20261215T221853Z-leon-county-landfill-cover-soil.
+  llm_assisted: true
+- timestamp: '2026-12-16T14:18:24Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Iowa cover comparison and the timing of percolation after three precipitation
+    events. Scientific review 20261216T141722Z-cedar-rapids-landfill-soil-cover-percolation.
   llm_assisted: true
