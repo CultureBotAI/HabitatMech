@@ -14,6 +14,69 @@ source_attestations:
   mapping_predicate: skos:narrowMatch
   assertion_count: 91
   assertion_unit: ORGANISM
+causal_graphs:
+- graph_id: tatvan_basin_sediment_lamination
+  title: Annual sediment layers in the Tatvan Basin of Lake Van
+  description: Stockhecke et al. examined a short sediment core from the Tatvan Basin
+    in Lake Van, a soda lake in eastern Turkey. The layer count describes a single
+    8 mm section. Separate seasonal particle-trap measurements at the mooring site
+    helped the authors interpret the light and dark layers.
+  nodes:
+  - node_id: tatvan_soda_lake_sediment
+    label: Sediment
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.faaf9502b6
+    description: Lake-floor material sampled in core Van07-05 at the Tatvan Basin
+      mooring site in Lake Van.
+  - node_id: tatvan_light_dark_couplets
+    label: Light and dark sediment couplets
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Alternating light and dark laminae visible between 17.5 and 18.3
+      cm depth in the core.
+  - node_id: tatvan_varve_accumulation
+    label: Mean annual sediment thickness
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The average thickness of a light–dark pair in the illustrated core
+      section, expressed as an accumulation rate under the annual-varve interpretation.
+  - node_id: tatvan_seasonal_particle_deposition
+    label: Seasonal particle deposition
+    node_type: ENVIRONMENTAL_FACTOR
+    description: The seasonal cycle of particle deposition inferred from sequential
+      sediment traps in the Tatvan Basin during 2006–2009.
+  edges:
+  - edge_id: tatvan_sediment_contains_laminae
+    subject: tatvan_soda_lake_sediment
+    predicate: contains
+    object: tatvan_light_dark_couplets
+    evidence:
+    - reference: DOI:10.1016/j.palaeo.2012.03.022
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 1A–C shows 18 light–dark pairs in the 17.5–18.3 cm section of
+        core Van07-05. Individual layers differ in thickness.
+  - edge_id: tatvan_couplets_record_accumulation
+    subject: tatvan_light_dark_couplets
+    predicate: record
+    object: tatvan_varve_accumulation
+    evidence:
+    - reference: DOI:10.1016/j.palaeo.2012.03.022
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 1B gives a mean thickness of about 0.44 mm per couplet across
+        the 8 mm section. If one couplet represents one year, the implied sediment
+        accumulation rate is 0.44 mm/year.
+  - edge_id: tatvan_seasonal_deposition_associated_with_lamination
+    subject: tatvan_seasonal_particle_deposition
+    predicate: associated_with
+    object: tatvan_light_dark_couplets
+    evidence:
+    - reference: DOI:10.1016/j.palaeo.2012.03.022
+      evidence_source: FIELD_STUDY
+      supports: PARTIAL
+      notes: Figure 9 and section 5.4 report a seasonal particle-flux cycle and interpret
+        the light sediment as accumulating from spring through fall and the dark sediment
+        in winter. The trap series supplies the seasonal interpretation of the core
+        pattern without dating the individual laminae in Figure 1.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -48,3 +111,11 @@ curation_history:
     material/feature definitions and immutable review 20261012T125039Z-sediment__e51105ff
     support the role distinction; no universal lake-bottom deposition, salinity measurement
     or exact ontology identity is inferred. Mapping endpoints remain #1398.'
+- timestamp: '2026-12-16T01:47:10Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Document the 18 sediment couplets observed in the 17.5–18.3 cm interval
+    of Lake Van core Van07-05, the corresponding 0.44 mm/year accumulation estimate
+    and the qualified seasonal interpretation. Stockhecke et al. (2012), Figure 1
+    and section 5.4. Scientific review reviews/structured/20261216T014553Z-tatvan-basin-soda-lake-sediment-varves/review.yaml.
+  llm_assisted: true
