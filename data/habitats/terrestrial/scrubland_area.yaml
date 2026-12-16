@@ -275,6 +275,78 @@ causal_graphs:
         the paired time-course panel C supply the endpoint identity. Figure 3F and
         3H are nonsignificant, so no autotrophic-rate or Rh/Rs-ratio effect is encoded.
         The Discussion acknowledges substrate-supply bias from root exclusion.
+- graph_id: barton_sagebrush_removal_and_soil_nutrient_patches
+  title: Soil carbon and nitrogen six years after shrub removal in Idaho sagebrush
+    steppe
+  description: A six-year sagebrush-removal experiment in Idaho increased total carbon
+    concentration in surface soil. A spatial contrast in soil carbon and nitrogen
+    persisted around former shrub locations.
+  nodes:
+  - node_id: barton_sagebrush_owner
+    label: scrubland area
+    node_type: HABITAT
+    grounding: ENVO:00000300
+  - node_id: barton_sagebrush_removal
+    label: Whole-plot shrub removal maintained for six years
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: barton_sagebrush_carbon
+    label: Total carbon concentration in the upper 10 cm of soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: barton_sagebrush_location
+    label: Former shrub canopy or open interspace in treated plots
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: barton_sagebrush_nutrients
+    label: Total carbon and nitrogen concentrations at the sampled positions
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: barton_sagebrush_experiment_edge
+    subject: barton_sagebrush_owner
+    predicate: contained the plots used for
+    object: barton_sagebrush_removal
+    evidence:
+    - reference: DOI:10.1016/j.jaridenv.2007.02.004
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At Barton Road in southeastern Idaho, Bechtold and Inouye assigned treatments
+        to sagebrush-steppe plots. They removed shrubs from three plots and retained
+        four undisturbed controls. Six years later, they collected five pairs of cores
+        per plot and divided them at 5 and 10 cm.
+  - edge_id: barton_sagebrush_contrast_edge
+    subject: barton_sagebrush_removal
+    predicate: increased
+    object: barton_sagebrush_carbon
+    evidence:
+    - reference: DOI:10.1016/j.jaridenv.2007.02.004
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Six years after shrub removal, total carbon concentration in the upper
+        10 cm of soil was 25% higher on removal plots than on controls (P = 0.003).
+        The combustion assay included native carbonates and measured the sampled soil
+        on a mass basis.
+  - edge_id: barton_sagebrush_positions_edge
+    subject: barton_sagebrush_removal
+    predicate: left stumps used to identify
+    object: barton_sagebrush_location
+    evidence:
+    - reference: DOI:10.1016/j.jaridenv.2007.02.004
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Former canopy positions remained enriched in total carbon and nitrogen
+        relative to open spaces six years after removal. The authors sampled the former
+        canopy beside stumps. On plots with standing shrubs they sampled beneath the
+        canopy and in the adjacent open space.
+  - edge_id: barton_sagebrush_patches_edge
+    subject: barton_sagebrush_location
+    predicate: was associated with differences in
+    object: barton_sagebrush_nutrients
+    evidence:
+    - reference: DOI:10.1016/j.jaridenv.2007.02.004
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Former canopy positions remained enriched in total carbon and nitrogen
+        relative to open spaces six years after removal. The authors sampled the former
+        canopy beside stumps. On plots with standing shrubs they sampled beneath the
+        canopy and in the adjacent open space.
 curation_history:
 - timestamp: '2026-08-13T00:00:00Z'
   curator: claude-opus-5
@@ -310,4 +382,10 @@ curation_history:
     as direct continuous measurements. Preserve the cited intervention, measured endpoint
     and inference limits; this example does not establish comprehensive mechanism
     coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-16T16:41:45Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the removal effect on total soil carbon concentration and the paired
+    nutrient comparison within the plots. Scientific review 20261216T164023Z-idaho-sagebrush-soil-resource-islands.
   llm_assisted: true
