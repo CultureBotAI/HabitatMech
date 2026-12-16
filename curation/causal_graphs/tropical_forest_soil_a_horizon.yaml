@@ -24,6 +24,12 @@ curation_history:
     measured endpoint and inference limits; this example does not establish comprehensive mechanism
     coverage for the habitat.
   llm_assisted: true
+- timestamp: '2026-12-16T00:25:58Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add field measurements of bulk density and organic carbon in two Rondônia forest A horizons.
+    Lima et al. (2023), DOI:10.15666/aeer/2105_49574976. Scientific review 20261216T002502Z-uniao-bandeirantes-tropical-forest-soil-horizons.
+  llm_assisted: true
 causal_graphs:
 - graph_id: tropical_forest_a_pendall2008_incubation_carbon_mineralization
   title: 'Tropical forest A horizon: carbon mineralization inferred from root-removed incubations'
@@ -91,3 +97,64 @@ causal_graphs:
         a significant causal depth contrast. The authors interpret them as mineralization; no
         sterilized-soil partition or exact microbial pathway is established. The inspected erratum
         corrects a model equation, not these measured endpoints.
+- graph_id: uniao_a_lima2023_forest_horizons
+  title: Organic carbon and bulk density of two forest A horizons in Rondônia
+  description: A forest Plinthosol on the middle slope had a less dense A horizon with more organic
+    carbon than the A horizon of a forest Ferralsol at the top of the slope. The horizon depths,
+    soils and landscape positions differed.
+  nodes:
+  - node_id: uniao_a_soil
+    label: tropical forest soil A horizon
+    node_type: HABITAT
+    description: The authors identified genetic soil horizons in forest profiles at União Bandeirantes,
+      Porto Velho, Rondônia, Brazil.
+    grounding: habitatmech:GOLD.160a1f9808
+  - node_id: uniao_a_profiles
+    label: Forest A horizons at the upper and middle slope positions
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: P3 was a Haplic Ferralsol on a flat, well-drained top at 137 m. P4 was a Pisoplinthic
+      Plinthosol on the moderately drained middle slope at 128 m.
+  - node_id: uniao_a_bulk_density
+    label: Soil bulk density
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Mass per unit soil volume measured with volumetric rings.
+  - node_id: uniao_a_carbon
+    label: Soil organic carbon concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Total organic carbon reported for the fine-earth samples by the Walkley–Black method.
+  edges:
+  - edge_id: uniao_a_profile_sampling
+    subject: uniao_a_soil
+    predicate: was sampled in
+    object: uniao_a_profiles
+    description: P3 had an A horizon from 0 to 10 cm. The A horizon at P4 extended from 0 to 5 cm.
+      Each profile was a single selected field site.
+    evidence:
+    - reference: DOI:10.15666/aeer/2105_49574976
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Lima et al., Tables 1 and 2, field profile selection and horizon identification. Both
+        sites were under forest.
+  - edge_id: uniao_a_bulk_density_comparison
+    subject: uniao_a_profiles
+    predicate: had lower values at P4 than at P3 for
+    object: uniao_a_bulk_density
+    description: Measured bulk density in the A horizon was 0.90 Mg/m³ at P4 and 1.16 Mg/m³ at P3.
+    evidence:
+    - reference: DOI:10.15666/aeer/2105_49574976
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Table 3, p. 4965, A rows in profiles 3 and 4, soil density (Sd). The two sites differ
+        in landscape position, drainage and soil type.
+  - edge_id: uniao_a_carbon_comparison
+    subject: uniao_a_profiles
+    predicate: had higher values at P4 than at P3 for
+    object: uniao_a_carbon
+    description: The A horizon at P4 contained 33.09 g organic C/kg of soil, compared with 16.67
+      g/kg at P3.
+    evidence:
+    - reference: DOI:10.15666/aeer/2105_49574976
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Table 4, profile 3 and profile 4 A rows, TOC column. These concentrations characterize
+        the sampled horizons. Carbon stocks and rates of carbon turnover were outside this comparison.

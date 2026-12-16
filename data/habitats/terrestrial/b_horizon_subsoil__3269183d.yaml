@@ -101,6 +101,69 @@ causal_graphs:
         substrate identification or extrapolation to a field carbon-loss rate. The
         separately read erratum corrects the model equation, not this reported cumulative
         measurement.
+- graph_id: uniao_b_lima2023_forest_horizons
+  title: Water-dispersible and total clay in two Bw horizons of a forest Ferralsol
+    in Rondônia
+  description: In the forest Ferralsol at profile P3, two adjacent Bw horizons had
+    similar total clay contents but differed in the amount of clay that dispersed
+    in water.
+  nodes:
+  - node_id: uniao_b_soil
+    label: tropical forest soil B horizon
+    node_type: HABITAT
+    description: The authors identified genetic soil horizons in forest profiles at
+      União Bandeirantes, Porto Velho, Rondônia, Brazil.
+    grounding: habitatmech:GOLD.8f75400740
+  - node_id: uniao_b_profile_layers
+    label: Bw1 and Bw2 horizons in profile P3
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Morphologically identified subhorizons of a Haplic Ferralsol under
+      forest at the top of the slope. Bw1 was at 25–45 cm and Bw2 at 45–71 cm.
+  - node_id: uniao_b_water_clay
+    label: Water-dispersible clay concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Mass of clay dispersed in water per kilogram of the fine-earth fraction.
+  - node_id: uniao_b_total_clay
+    label: Total clay concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Pipette determination after chemical dispersion and mechanical agitation,
+      reported per kilogram of fine earth.
+  edges:
+  - edge_id: uniao_b_profile_sampling
+    subject: uniao_b_soil
+    predicate: included the sampled
+    object: uniao_b_profile_layers
+    description: The authors sampled both adjacent Bw horizons in one forest soil
+      profile at União Bandeirantes.
+    evidence:
+    - reference: DOI:10.15666/aeer/2105_49574976
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Lima et al., Tables 1–3 and horizon-identification methods. Field depth
+        identifies the position of each sample in P3.
+  - edge_id: uniao_b_water_clay_comparison
+    subject: uniao_b_profile_layers
+    predicate: had less clay in Bw2 than in Bw1 when measured as
+    object: uniao_b_water_clay
+    description: Water-dispersible clay was 391 g/kg in Bw1 and was reported as 0
+      g/kg in Bw2.
+    evidence:
+    - reference: DOI:10.15666/aeer/2105_49574976
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Table 3, p. 4965, P3 Bw1 and Bw2, CDW column. This measure concerns dispersion
+        of sampled soil in water. No field clay transport was measured.
+  - edge_id: uniao_b_total_clay_comparison
+    subject: uniao_b_profile_layers
+    predicate: had slightly more clay in Bw2 than in Bw1 when measured as
+    object: uniao_b_total_clay
+    description: Total clay was 447 g/kg in Bw1 and 457 g/kg in Bw2.
+    evidence:
+    - reference: DOI:10.15666/aeer/2105_49574976
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Table 3, p. 4965, P3 Bw1 and Bw2, clay column. The two determinations
+        refer to successive horizons of the same selected profile.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -175,3 +238,10 @@ curation_history:
     and inspected horizon criteria. Exact source path retained. Reconciled upstream
     PR #2421 with the branch item review; no graph or source observation is transferred.
     https://github.com/CultureBotAI/HabitatMech/issues/2460'
+- timestamp: '2026-12-16T00:25:58Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add field comparisons of total and water-dispersible clay in adjacent Bw
+    horizons of one Rondônia forest profile. Lima et al. (2023), DOI:10.15666/aeer/2105_49574976.
+    Scientific review 20261216T002502Z-uniao-bandeirantes-tropical-forest-soil-horizons.
+  llm_assisted: true
