@@ -84,6 +84,96 @@ causal_graphs:
         as the wetting-effect significance. Five jars derived from treatment-composited
         soil. No nitrogen-pathway, microbial-only respiration, priming or field-wide
         flux claim is assigned.
+- graph_id: san_joaquin_beef_range_grazing_history_and_surface_soil_density
+  title: Surface soil bulk density varied with cattle use at the San Joaquin Experimental
+    Range
+  description: Mean surface bulk density was lower in long-standing exclosures than
+    on grazed ground. The highest means occurred where cattle congregated. Soils excluded
+    from grazing for six years and for more than 26 years had similar mean densities.
+  nodes:
+  - node_id: tate_range_owner
+    label: ranch agricultural soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.84791b320c
+  - node_id: tate_range_site
+    label: Surface soil in the San Joaquin beef cattle rangeland survey
+    node_type: HABITAT
+  - node_id: tate_range_grazing
+    label: Long-term grazing classified by remaining dry vegetation
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: tate_range_concentration
+    label: Repeated cattle use of corrals and feed or water stations
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: tate_range_exclosures
+    label: Six-year versus more than 26-year livestock exclosures
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: tate_range_density
+    label: Mean dry bulk density of the upper 7.6 cm of soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: tate_range_site_edge
+    subject: tate_range_owner
+    predicate: has_studied_example
+    object: tate_range_site
+    evidence:
+    - reference: DOI:10.2111/1551-5028(2004)057[0411:EOCAGO]2.0.CO;2
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Tate et al. sampled 1,489 soil cores at the San Joaquin Experimental
+        Range across areas with different cattle-use histories, canopy cover and topographic
+        position.
+  - edge_id: tate_range_grazing_edge
+    subject: tate_range_site
+    predicate: was_compared_across
+    object: tate_range_grazing
+    evidence:
+    - reference: DOI:10.2111/1551-5028(2004)057[0411:EOCAGO]2.0.CO;2
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors grouped grazed sites by their 15-year average October residual
+        dry matter. This is a measure of the plant material left on the land.
+  - edge_id: tate_range_density_edge
+    subject: tate_range_grazing
+    predicate: was_associated_with_higher
+    object: tate_range_density
+    evidence:
+    - reference: DOI:10.2111/1551-5028(2004)057[0411:EOCAGO]2.0.CO;2
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Bulk densities from light to heavy grazing categories averaged 1.29,
+        1.39 and 1.42 g/cm³. The long-standing exclosures averaged 1.21 g/cm³. The
+        middle and heavy grazing categories shared a significance group.
+  - edge_id: tate_range_concentration_edge
+    subject: tate_range_site
+    predicate: included_areas_of
+    object: tate_range_concentration
+    evidence:
+    - reference: DOI:10.2111/1551-5028(2004)057[0411:EOCAGO]2.0.CO;2
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The survey distinguished livestock congregation points that had been
+        in use for at least 15 years from the regularly grazed sites.
+  - edge_id: tate_range_congregation_edge
+    subject: tate_range_concentration
+    predicate: was_associated_with_higher
+    object: tate_range_density
+    evidence:
+    - reference: DOI:10.2111/1551-5028(2004)057[0411:EOCAGO]2.0.CO;2
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Corral and feed-water station soils averaged 1.58 and 1.68 g/cm³ respectively.
+        Both were in a higher statistical group than regularly grazed sites in Table
+        1.
+  - edge_id: tate_range_exclosures_edge
+    subject: tate_range_exclosures
+    predicate: showed_no_detectable_difference_in
+    object: tate_range_density
+    evidence:
+    - reference: DOI:10.2111/1551-5028(2004)057[0411:EOCAGO]2.0.CO;2
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Six-year exclosures averaged 1.22 g/cm³ and those longer than 26 years
+        averaged 1.21 g/cm³. The difference was not significant (P = 0.22).
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -133,4 +223,10 @@ curation_history:
     native-soil carbon priming, a named pathway or taxon, or an annual field emission
     effect. Preserve the cited intervention, measured endpoint and inference limits;
     this example does not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-16T07:54:14Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the exclosure, residual dry matter and cattle concentration comparisons
+    to the ranch soil record. Scientific review 20261216T075250Z-san-joaquin-ranch-soil-bulk-density.
   llm_assisted: true
