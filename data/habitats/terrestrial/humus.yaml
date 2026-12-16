@@ -120,6 +120,101 @@ causal_graphs:
         porewater DOC mass in regime 2. Discussion 4.1 treats CO2 loss through mineralization
         as a hypothesis. The graph retains the concentration response without adding
         an unmeasured respiration or aggregate-disruption mediator.
+- graph_id: rajec_forest_humus_liming_ph_and_basal_respiration
+  title: Humus-horizon pH and basal respiration one year after field liming at Rájec-Němčice
+  description: At Rájec-Němčice, forest H-horizon samples from a subplot limed at
+    9 t/ha had higher mean water and KCl pH than the unlimed subplot. Laboratory basal
+    respiration of the recovered humus was higher at 9 t/ha and lower at 26 t/ha than
+    in the unlimed subplot. Each dose occupied a single subplot.
+  nodes:
+  - node_id: rajec_humus_owner
+    label: temperate forest humus
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.415be372cd
+  - node_id: rajec_humus_plots
+    label: Seven limestone doses applied to separate subplots in a spruce stand at
+      Rájec-Němčice
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: rajec_humus_water_ph
+    label: Water pH of H-horizon soil one year after field treatment
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: rajec_humus_kcl_ph
+    label: KCl pH of H-horizon soil one year after field treatment
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: rajec_humus_assay
+    label: Basal respiration assay of recovered H-horizon samples from the field subplots
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: rajec_humus_respiration
+    label: Mean rate of CO₂-C release per unit dry humus mass in the laboratory assay
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: rajec_humus_site_edge
+    subject: rajec_humus_owner
+    predicate: was sampled after application of
+    object: rajec_humus_plots
+    evidence:
+    - reference: DOI:10.3832/ifor2894-012
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At Rájec-Němčice in the Czech Republic, one spruce stand on a Haplic
+        Cambisol had a 3.0–4.5 cm thick H humus horizon. In November 2015 a single
+        field plot was divided into seven subplots, each receiving a different dose
+        of dolomitic limestone, including an unlimed comparison. Three H-horizon samples
+        per subplot were collected in November 2016. The sampled subplots supplied
+        one field unit per dose.
+  - edge_id: rajec_humus_water_ph_edge
+    subject: rajec_humus_plots
+    predicate: differed in measured
+    object: rajec_humus_water_ph
+    evidence:
+    - reference: DOI:10.3832/ifor2894-012
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: One year after lime application, the mean pH of H-horizon material measured
+        in water was 0.46 pH units higher in the 9 t/ha subplot than in the unlimed
+        subplot. Figure 1a shows means of approximately 4.1 and 3.65, respectively,
+        with standard deviations. The paper reports P = 0.0004 for this sampled contrast.
+        One subplot received each dose.
+  - edge_id: rajec_humus_kcl_ph_edge
+    subject: rajec_humus_plots
+    predicate: differed in measured
+    object: rajec_humus_kcl_ph
+    evidence:
+    - reference: DOI:10.3832/ifor2894-012
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The corresponding H-horizon pH measured in KCl was 0.29 units higher
+        in the 9 t/ha subplot than in the unlimed subplot, approximately 3.2 versus
+        2.9 in Fig. 1a. The investigators used air-dried soil and a 1:5 soil-to-liquid
+        ratio for both pH measurements. The Results give inconsistent significance
+        statements for the KCl measurement, so this edge records the measured difference
+        only.
+  - edge_id: rajec_humus_assay_edge
+    subject: rajec_humus_plots
+    predicate: supplied soil to
+    object: rajec_humus_assay
+    evidence:
+    - reference: DOI:10.3832/ifor2894-012
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: Rosíková et al. measured basal respiration on recovered H-horizon samples
+        from the limed and unlimed subplots. A laboratory incubation measured CO₂
+        released from sieved humus, expressed as carbon per unit dry soil mass and
+        time. The study also measured soil-surface efflux in the field, which integrated
+        across components of the soil profile.
+  - edge_id: rajec_humus_respiration_edge
+    subject: rajec_humus_assay
+    predicate: measured
+    object: rajec_humus_respiration
+    evidence:
+    - reference: DOI:10.3832/ifor2894-012
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: In Fig. 4a, the mean basal respiration of H-horizon samples from the
+        0, 9 and 26 t/ha subplots was approximately 2.55, 3.7 and 1.7 µg CO₂-C g⁻¹
+        dry soil h⁻¹, respectively. The 9 t/ha subplot had the highest plotted response
+        and the 26 t/ha subplot the lowest. Figure 4 gives 95% confidence intervals
+        for the sample means. There was one field subplot per dose.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -165,4 +260,10 @@ curation_history:
     the mediator, and does not transfer these results to tropical or boreal humus.
     Preserve the cited intervention, measured endpoint and inference limits; this
     example does not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-16T15:26:42Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the one-year humus pH and basal respiration comparisons at Rájec-Němčice.
+    Scientific review 20261216T152604Z-rajec-forest-humus-liming.
   llm_assisted: true
