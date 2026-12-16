@@ -17,6 +17,49 @@ source_attestations:
   assertion_count: 63
   assertion_unit: ORGANISM
   notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: teruel_black_truffle_glebal_spore_maturation
+  title: Seasonal spore maturity in the gleba of Teruel black truffles
+  description: Black truffles harvested later in the season had a higher fraction
+    of asci with mature spores in the outer gleba at one Spanish orchard. The fastest
+    rise occurred from early November to mid-December.
+  nodes:
+  - node_id: teruel_gleba_owner
+    label: fungal fruiting body inner tissue
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.0353227a54
+  - node_id: teruel_gleba_maturity
+    label: Proportion of sampled glebal asci containing mature spores in Teruel black
+      truffles
+    node_type: TRAIT
+  - node_id: teruel_gleba_date
+    label: Later harvest date within the Teruel truffle fruiting season
+    node_type: ENVIRONMENTAL_FACTOR
+  edges:
+  - edge_id: teruel_gleba_tissue_edge
+    subject: teruel_gleba_owner
+    predicate: had measurements of
+    object: teruel_gleba_maturity
+    evidence:
+    - reference: DOI:10.1038/s41598-020-61274-x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At an orchard in Teruel, Spain, the researchers sampled gleba 5–10 mm
+        below the peridium in harvested Tuber melanosporum. They scored at least 50
+        asci per sample for mature, dark, spiny spores. The maturity analysis comprised
+        576 fruitbodies from digs containing a single truffle.
+  - edge_id: teruel_gleba_time_edge
+    subject: teruel_gleba_date
+    predicate: was associated with an increase in
+    object: teruel_gleba_maturity
+    evidence:
+    - reference: DOI:10.1038/s41598-020-61274-x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Across the 2016–17 and 2017–18 harvests, the fraction of asci containing
+        mature spores rose fastest from early November to mid-December and continued
+        to rise more slowly thereafter (Holm-adjusted P < 0.001). The fitted trend
+        approached 80% late in the harvest season.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -51,3 +94,9 @@ curation_history:
     ambiguous, or names a host/disease/process rather than the defined habitat 'fungal
     fruiting body inner tissue'; suppress automatic exact-synonym retention while
     preserving verbatim source provenance.
+- timestamp: '2026-12-16T18:43:50Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the two-season association between harvest date and asci with mature
+    spores in sampled outer gleba. Scientific review 20261216T184211Z-teruel-truffle-gleba-maturation.
+  llm_assisted: true
