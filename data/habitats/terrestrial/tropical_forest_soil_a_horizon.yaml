@@ -153,6 +153,59 @@ causal_graphs:
       notes: Table 4, profile 3 and profile 4 A rows, TOC column. These concentrations
         characterize the sampled horizons. Carbon stocks and rates of carbon turnover
         were outside this comparison.
+- graph_id: thurston_tropical_a_fertilization_active_carbon
+  title: Estimated active carbon in phosphorus-fertilized and unfertilized forest
+    A horizons at Thurston
+  description: At a Hawaiian rain forest site, the mineral A horizon from long-term
+    phosphorus plots had a smaller incubation-estimated active fraction of total soil
+    carbon than the same horizon from unfertilized plots.
+  nodes:
+  - node_id: thurston_tropical_forest_a
+    label: tropical forest soil A horizon
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.160a1f9808
+    description: The first mineral horizon beneath the organic surface horizon in
+      the Thurston forest on the island of Hawai‘i.
+  - node_id: thurston_long_term_phosphorus
+    label: Long-term phosphorus addition and unfertilized plots
+    node_type: EXPERIMENTAL_FACTOR
+    description: Thurston plots received phosphorus alone twice yearly from 1985,
+      at an annual rate of 100 kg P/ha. Unfertilized plots provided the comparison.
+  - node_id: thurston_a_estimated_active_fraction
+    label: Incubation-estimated active carbon as a fraction of total A-horizon carbon
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The authors estimated the active fraction from the first 60 days
+      of carbon dioxide production above a later respiration baseline, divided by
+      total soil carbon.
+  edges:
+  - edge_id: thurston_a_received_field_fertilization
+    subject: thurston_tropical_forest_a
+    predicate: had_studied_perturbation
+    object: thurston_long_term_phosphorus
+    evidence:
+    - reference: DOI:10.1007/s10021-004-0259-8
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Torn et al. (2005), Site Description and Methods, pp. 354–356. The authors
+        separated the A horizon from the overlying O horizon when coring their long-term
+        forest plots on approximately 300-year-old substrate. They sampled in July
+        1996, 5.5–6 months after the preceding application, and composited three cores
+        from each of four replicate plots per treatment.
+  - edge_id: thurston_p_amendment_lower_active_c
+    subject: thurston_long_term_phosphorus
+    predicate: had_lower_estimated_fraction_of
+    object: thurston_a_estimated_active_fraction
+    evidence:
+    - reference: DOI:10.1007/s10021-004-0259-8
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Torn et al. (2005), Equation 2, Results on p. 365 and Figure 5b. At Thurston,
+        the light A-horizon bars are approximately 15% of total soil carbon in unfertilized
+        plots and 5–6% in phosphorus-only plots. Estimates use respiration from collected
+        soil during incubation. The authors report P < 0.01 for the A-horizon fertilization
+        result across treatments. They give no P value for the phosphorus-only versus
+        control pair. The figure caption gives errors as one standard error and lists
+        n = 10, distinct from the four field plots per treatment described in Methods.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -222,4 +275,11 @@ curation_history:
   changes: Add field measurements of bulk density and organic carbon in two Rondônia
     forest A horizons. Lima et al. (2023), DOI:10.15666/aeer/2105_49574976. Scientific
     review 20261216T002502Z-uniao-bandeirantes-tropical-forest-soil-horizons.
+  llm_assisted: true
+- timestamp: '2026-12-16T02:17:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Thurston phosphorus fertilization contrast and incubation-estimated
+    active carbon fraction in a tropical forest mineral A horizon. Scientific review
+    20261216T021639Z-thurston-a-horizon-fertilization.
   llm_assisted: true
