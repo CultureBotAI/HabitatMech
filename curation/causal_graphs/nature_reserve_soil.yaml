@@ -25,6 +25,12 @@ curation_history:
     the cited intervention, measured endpoint and inference limits; this example does not establish
     comprehensive mechanism coverage for the habitat.
   llm_assisted: true
+- timestamp: '2026-12-16T07:40:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Jasper Ridge field warming and atmospheric CO₂ comparisons with measured 0–15
+    cm soil water content. Scientific review 20261216T074003Z-jasper-ridge-reserve-soil-warming.
+  llm_assisted: true
 causal_graphs:
 - description: Qiao et al. 2014 compared equal total glucose-carbon inputs delivered once, in
     six monthly portions, or in 24 weekly portions during a 170-day laboratory incubation. This
@@ -99,3 +105,72 @@ causal_graphs:
     node_id: nature_reserve_soil_qiao2014_cumulative_priming
     node_type: ENVIRONMENTAL_PARAMETER
   title: 'Nature reserve soil: glucose delivery schedule changes cumulative priming'
+- graph_id: jasper_ridge_warming_and_carbon_dioxide_soil_moisture
+  title: Warming and elevated CO₂ increased mean spring soil moisture at Jasper Ridge
+  description: A two-year field comparison in annual grassland within Jasper Ridge Biological Preserve
+    measured volumetric soil water content under two crossed climate treatments.
+  nodes:
+  - node_id: zavaleta_preserve_soil
+    label: nature reserve soil
+    node_type: HABITAT
+    description: Annual grassland soil in experimental plots at Jasper Ridge Biological Preserve,
+      California.
+    grounding: habitatmech:GOLD.576e16fca0
+  - node_id: zavaleta_infrared_warming
+    label: Infrared warming of field plots
+    node_type: EXPERIMENTAL_FACTOR
+    description: Infrared lamps warmed the soil surface by approximately 0.8–1 °C relative to unwarmed
+      conditions.
+  - node_id: zavaleta_elevated_carbon_dioxide
+    label: Elevated atmospheric CO₂ in field plots
+    node_type: EXPERIMENTAL_FACTOR
+    description: Free-air enrichment increased canopy-level CO₂ by 300 ppm above ambient.
+  - node_id: zavaleta_shallow_soil_moisture
+    label: Spring volumetric soil water content in the upper 15 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Soil moisture as a volume percentage, measured with time-domain reflectometry.
+  edges:
+  - edge_id: jasper_ridge_soil_warming_treatment
+    subject: zavaleta_preserve_soil
+    predicate: was_exposed_to
+    object: zavaleta_infrared_warming
+    evidence:
+    - reference: DOI:10.1073/pnas.1732012100
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Zavaleta et al. (2003), Methods. The warming comparison included eight plots in each
+        of the four crossed warming and CO₂ conditions, all in annual grassland within the preserve.
+  - edge_id: jasper_ridge_soil_carbon_dioxide_treatment
+    subject: zavaleta_preserve_soil
+    predicate: was_exposed_to
+    object: zavaleta_elevated_carbon_dioxide
+    evidence:
+    - reference: DOI:10.1073/pnas.1732012100
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Zavaleta et al. (2003), Methods. Atmospheric enrichment began in November 1998. Ambient
+        and elevated CO₂ treatments were crossed with infrared warming at the same preserve site.
+  - edge_id: jasper_ridge_warming_soil_moisture
+    subject: zavaleta_infrared_warming
+    predicate: increased_on_average
+    object: zavaleta_shallow_soil_moisture
+    evidence:
+    - reference: DOI:10.1073/pnas.1732012100
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Zavaleta et al. (2003), Results and Fig. 1. Across the two years, warming increased
+        mean spring volumetric soil moisture by 1.1 percentage points. The annual warming tests gave
+        P = 0.016 in 1999 and P = 0.065 in 2000. Figure 1 summarizes January–July observations and
+        reports the repeated-measures tests.
+  - edge_id: jasper_ridge_carbon_dioxide_soil_moisture
+    subject: zavaleta_elevated_carbon_dioxide
+    predicate: increased_on_average
+    object: zavaleta_shallow_soil_moisture
+    evidence:
+    - reference: DOI:10.1073/pnas.1732012100
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Zavaleta et al. (2003), Results and Fig. 1. Across the two years, elevated atmospheric
+        CO₂ increased mean spring volumetric soil moisture by 1.6 percentage points. The annual CO₂
+        tests gave P = 0.011 in 1999 and P = 0.004 in 2000. The plotted annual means summarize repeated
+        dates in the same field plots.
