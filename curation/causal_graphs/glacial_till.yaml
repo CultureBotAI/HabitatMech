@@ -60,6 +60,42 @@ causal_graphs:
         microbial mediation, isolated N/P effect, absolute taxon growth, or biochemical pathway
         is inferred. Older-reference comparisons used only 71 sequences and are not the selected
         endpoint.'
+- graph_id: chelmza_till_soil_horizon_carbonate
+  title: Carbonate across plow horizons and underlying till in the Chełmża fields
+  description: On the Chełmno moraine plateau in Poland, a field survey sampled cultivated soils at sites selected for pale surface soil on hills and convex slopes. Fourteen profiles with comparable glacial-till parent material supplied paired horizon measurements.
+  nodes:
+  - node_id: chelmza_glacial_till_soil
+    label: glacial till soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.2629126433
+    description: Cultivated profiles 1–12, 14 and 15 in the Chełmża survey of the Weichselian moraine landscape. The regional glacial age provides the depositional setting.
+  - node_id: chelmza_plow_and_parent_material_horizons
+    label: Plow horizon over calcareous till
+    node_type: HABITAT
+    description: In each selected profile the 0–30 cm Apk horizon directly overlay a Ck horizon sampled down to 60 cm. Profile 1 had a gleyed Ckg horizon.
+  - node_id: chelmza_paired_horizon_carbonate
+    label: Calcium carbonate content by soil horizon
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Volumetrically determined calcium carbonate content, expressed as a percentage in each sampled horizon.
+  edges:
+  - edge_id: chelmza_till_soil_exhibited_profile
+    subject: chelmza_glacial_till_soil
+    predicate: exhibited
+    object: chelmza_plow_and_parent_material_horizons
+    evidence:
+    - reference: DOI:10.37501/soilsa/121489
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Matecka and Świtoniak, Methods, Results, Discussion and Tables 1–2. Of 50 field validation sites selected from photo-identified contours, 16 supplied laboratory profile samples. Profiles 1–12, 14 and 15 had till-consistent texture and paired horizons. The authors identified probable fluvioglacial material in profile 13 and a lithologic discontinuity in profile 16.
+  - edge_id: chelmza_profile_exhibited_carbonate_contrast
+    subject: chelmza_plow_and_parent_material_horizons
+    predicate: has_measured_parameter
+    object: chelmza_paired_horizon_carbonate
+    evidence:
+    - reference: DOI:10.37501/soilsa/121489
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 2, p. 30. Counting the 14 paired profiles, carbonate was higher in the underlying horizon in 12, including profile 2 (5.1% in Apk and 12.7% in Ck). Profile 9 had 9.7% in Apk and 6.8% in Ck. Profile 4 had 0.4% in each at the printed precision. These are spatial measurements in selected profiles. Rates of erosion, leaching and soil development were unmeasured.
 curation_history:
 - timestamp: '2026-12-10T23:23:32Z'
   curator: codex-gpt-6
@@ -68,3 +104,10 @@ curation_history:
   changes: Add two scoped field-experiment edges for combined fertilization and one-year bacterial
     compositional change in young till-derived soils. Preserve source-site scope and mixture,
     sequencing and mediation limitations.
+- timestamp: '2026-12-16T01:24:42Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add paired field horizon observations and carbonate measurements from 14 glacial-till
+    soil profiles in the Chełmża survey. Matecka and Świtoniak (2020), Table 2, DOI 10.37501/soilsa/121489.
+    Scientific review reviews/structured/20261216T012356Z-chelmza-till-soil-carbonate/review.yaml.
+  llm_assisted: true
