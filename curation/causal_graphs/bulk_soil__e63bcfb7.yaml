@@ -69,6 +69,52 @@ causal_graphs:
         component; raw core flux, model coefficients and annual flux magnitudes are not interchangeable.
         Root-derived response was not significant, which does not prove an exactly zero root
         response.
+- graph_id: panama_tropical_forest_bulk_soil_throughfall_and_community_composition
+  title: Bacterial and archaeal community shifts under prolonged throughfall exclusion in Panamanian
+    tropical forest bulk soil
+  description: Prolonged exclusion of about half the throughfall shifted bacterial and archaeal community
+    profiles in nutrient-poor forest bulk soil, most clearly at Buena Vista P12 and Gigante. The
+    nearby nutrient-rich site showed no comparable separation.
+  nodes:
+  - node_id: parched_bulk_owner
+    label: tropical forest bulk soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.e2ed60169c
+  - node_id: parched_bulk_exclusion
+    label: Prolonged partial throughfall exclusion in Panama
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: parched_bulk_composition
+    label: Bacterial and archaeal community composition at the nutrient-poor sites
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: parched_bulk_exposure_edge
+    subject: parched_bulk_owner
+    predicate: was sampled under
+    object: parched_bulk_exclusion
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2022.108924
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Chacon et al. installed slatted roofs that diverted about half of the throughfall in
+        four lowland tropical forests in Panama. Each site had four paired blocks, each containing
+        a 10 × 10 m treatment plot and a control plot of the same size. They sampled bulk soil at
+        0–10 and 10–20 cm, pooling six cores per plot and depth into two composite samples.
+  - edge_id: parched_bulk_profile_edge
+    subject: parched_bulk_exclusion
+    predicate: shifted
+    object: parched_bulk_composition
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2022.108924
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: After 18 months at Buena Vista P12 and 12 months at Gigante, bacterial and archaeal
+        communities in exclusion plots separated from controls in the 16S ordination. The greatest
+        separation occurred at P12. At Sherman Crane after 18 months, treated samples shifted toward
+        the other two nutrient-poor sites. At nutrient-rich P13 the treated samples showed no comparable
+        divergence. The short-term comparison in May 2019 showed no detectable treatment difference
+        in community composition at any site. It followed three months of exclusion at Gigante and
+        nine months at the other sites. Prolonged treatment was sampled in January 2020, so duration
+        and sampling season differed together.
 curation_history:
 - timestamp: '2026-12-10T17:16:27Z'
   curator: codex-gpt-6
@@ -77,3 +123,9 @@ curation_history:
   changes: Add a scoped whole-profile warming experiment from PMID:32788738, preserving the
     root-exclusion/ingrowth partition estimator, paired field design and uncertainty about specific
     microbial mediators.
+- timestamp: '2026-12-16T12:51:46Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the site-specific comparison of prokaryotic composition under partial throughfall
+    exclusion. Scientific review 20261216T125026Z-panama-tropical-bulk-soil-throughfall.
+  llm_assisted: true
