@@ -61,6 +61,84 @@ causal_graphs:
         anaerobic vessels ended above aerobic vessels. Net accumulation does not separate
         methane production from consumption. No specific organism, enzyme, competing
         electron acceptor or general field response is assigned.'
+- graph_id: old_woman_creek_transition_surface_soil_water_carbon
+  title: Soil water and extractable organic carbon across the Old Woman Creek freshwater
+    marsh boundary
+  description: Field samples from three positions at the freshwater marsh–forest boundary
+    document spatial variation in soil water and extractable organic carbon in December
+    2021. The spatial comparison covers one sampling campaign along one natural gradient.
+    Elevation, vegetation, drainage and soil properties covary. The measurements do
+    not establish a flooding effect on organic carbon, redox state at collection,
+    carbon release rate or carbon stock.
+  nodes:
+  - node_id: patel_owc_transition_soil
+    label: wetland-upland transition freshwater marsh soil
+    node_type: HABITAT
+    description: Surface mineral soil in the transitional forest adjoining the Old
+      Woman Creek freshwater marsh.
+    grounding: habitatmech:GOLD.04d1069c2d
+  - node_id: patel_owc_marsh_transect
+    label: Old Woman Creek upland forest, transition and marsh transect
+    node_type: HABITAT
+    description: In December 2021 Patel and colleagues collected surface A-horizon
+      soil from the upland forest, transitional forest and adjacent emergent freshwater
+      marsh at Old Woman Creek on Lake Erie, Ohio. Their reported elevations were
+      179.7, 175.2 and 174.8 m, respectively.
+  - node_id: patel_owc_water_extractable_carbon
+    label: Water-extractable organic carbon in surface A-horizon soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Organic carbon in a filtered water extract, expressed per gram of
+      soil.
+  - node_id: patel_owc_gravimetric_water
+    label: Gravimetric water content of surface A-horizon soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Water mass in the field sample per 100 g oven-dry soil. A value above
+      100 means the mass of water exceeded the mass of dry soil.
+  edges:
+  - edge_id: patel_owc_transition_sampling
+    subject: patel_owc_transition_soil
+    predicate: was sampled on
+    object: patel_owc_marsh_transect
+    description: In December 2021 Patel and colleagues collected surface A-horizon
+      soil from the upland forest, transitional forest and adjacent emergent freshwater
+      marsh at Old Woman Creek on Lake Erie, Ohio. Their reported elevations were
+      179.7, 175.2 and 174.8 m, respectively.
+    evidence:
+    - reference: DOI:10.1029/2025JG008978
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Patel et al., Table 1, Figure 1 and Section 2.2. The transitional forest
+        provided the target soil and the two other zones supplied local comparisons.
+  - edge_id: patel_owc_carbon_by_position
+    subject: patel_owc_marsh_transect
+    predicate: differed among positions in
+    object: patel_owc_water_extractable_carbon
+    description: Mean water-extractable organic carbon was 69.42 ± 4.88 µg C/g soil
+      in upland, 78.73 ± 7.29 in transition and 49.48 ± 2.69 in marsh (mean ± SE).
+      The authors grouped transition and upland together and distinguished both from
+      the marsh in their within-site comparison.
+    evidence:
+    - reference: DOI:10.1029/2025JG008978
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Appendix A7, water-extractable forms of carbon table, Old Woman Creek
+        row for WEOC; Section 2.3. Greek letters distinguish positions within this
+        site. No treatment was assigned.
+  - edge_id: patel_owc_water_by_position
+    subject: patel_owc_marsh_transect
+    predicate: showed increasing wetness toward the marsh in
+    object: patel_owc_gravimetric_water
+    description: The same surface soils contained 51.20 ± 2.73, 83.33 ± 4.90 and 146.19
+      ± 9.04 g water per 100 g oven-dry soil in upland, transition and marsh, respectively
+      (mean ± SE calculated from the authors’ field-sample data).
+    evidence:
+    - reference: DOI:10.15485/2583150
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Patel et al. COMPASS-FME data release. Source fields site=OWC, horizon=A,
+        transect=upland/transition/wetland and gwc_perc; n=9/9/8. No pairwise test
+        was calculated. The sampling-day percentages use dry mass; the 2023 sensors
+        report volumes.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -107,4 +185,11 @@ curation_history:
   changes: 'Add the bounded mechanism graph assessed in immutable review 20261212T194040Z-freshwater-transition-current-proposal.
     Preserve the reviewed experimental, material and measurement scope; shared evidence
     is not independent replication. Sources: DOI:10.1371/journal.pone.0316341.'
+  llm_assisted: true
+- timestamp: '2026-12-16T09:42:42Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the December 2021 Old Woman Creek surface-soil comparison of water-extractable
+    organic carbon and water content, using the adjacent upland and marsh as local
+    references. Scientific review 20261216T094212Z-old-woman-creek-transition-carbon.
   llm_assisted: true
