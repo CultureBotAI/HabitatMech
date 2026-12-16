@@ -108,6 +108,96 @@ causal_graphs:
         the relative DNA-marker response only, not reduced transcription, nitrite-reductase
         activity, denitrification flux, absolute cell number or exclusion of a named
         taxon.
+- graph_id: highfield_grass_arable_conversion_and_clay_dispersion
+  title: Six years of grass–arable conversion changed aggregate stability in Highfield
+    bulk soil
+  description: Replacing long-term arable management with grass reduced the amount
+    of clay released from both aggregate sizes. Converting long-term grass to arable
+    management increased clay release from the larger aggregates. The smaller aggregates
+    showed no statistically significant response to that conversion.
+  nodes:
+  - node_id: highfield_aggregate_owner
+    label: agricultural bulk soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.041f853bab
+  - node_id: highfield_aggregate_grass
+    label: Long-term arable plots converted to grass at Highfield
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: highfield_aggregate_arable
+    label: Long-term grass plots converted to arable management at Highfield
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: highfield_aggregate_small
+    label: Clay dispersed from 1–2 mm bulk-soil aggregates
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: highfield_aggregate_large
+    label: Clay dispersed from 8–16 mm bulk-soil aggregates
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: highfield_aggregate_ag_edge
+    subject: highfield_aggregate_owner
+    predicate: was_sampled_after
+    object: highfield_aggregate_grass
+    evidence:
+    - reference: DOI:10.1016/j.geoderma.2020.114181
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The investigators sampled 6–15 cm soil blocks in March 2015 from arable
+        plots partly converted to grass in 2008. Plots retained under their original
+        management provided the comparison.
+  - edge_id: highfield_aggregate_ga_edge
+    subject: highfield_aggregate_owner
+    predicate: was_sampled_after
+    object: highfield_aggregate_arable
+    evidence:
+    - reference: DOI:10.1016/j.geoderma.2020.114181
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At the same site the investigators sampled formerly long-term grass plots
+        converted to arable management and compared them with retained grass plots
+        in the randomized blocks.
+  - edge_id: highfield_aggregate_ag_small_edge
+    subject: highfield_aggregate_grass
+    predicate: decreased
+    object: highfield_aggregate_small
+    evidence:
+    - reference: DOI:10.1016/j.geoderma.2020.114181
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 5d shows 32% less dispersible clay in 1–2 mm aggregates after
+        conversion from arable to grass than under continued arable management. The
+        two groups differ at P < 0.05.
+  - edge_id: highfield_aggregate_ag_large_edge
+    subject: highfield_aggregate_grass
+    predicate: decreased
+    object: highfield_aggregate_large
+    evidence:
+    - reference: DOI:10.1016/j.geoderma.2020.114181
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 5e shows 30% less dispersible clay in 8–16 mm aggregates from
+        the arable-to-grass plots than from the retained arable plots (P < 0.05).
+  - edge_id: highfield_aggregate_ga_large_edge
+    subject: highfield_aggregate_arable
+    predicate: increased
+    object: highfield_aggregate_large
+    evidence:
+    - reference: DOI:10.1016/j.geoderma.2020.114181
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 4b shows 38% more dispersible clay in the larger aggregates after
+        grass was converted to arable management than under retained grass (P < 0.05).
+        This comparison uses the long-term grass plots as its reference.
+  - edge_id: highfield_aggregate_ga_small_edge
+    subject: highfield_aggregate_arable
+    predicate: had_no_statistically_detectable_effect_on
+    object: highfield_aggregate_small
+    evidence:
+    - reference: DOI:10.1016/j.geoderma.2020.114181
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In Figure 4a the 1–2 mm aggregates from retained grass and grass-to-arable
+        plots share a significance group. Both size classes were rewetted to −100
+        hPa before the dispersion assay.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -159,3 +249,9 @@ curation_history:
     Evidence: https://github.com/CultureBotAI/HabitatMech/pull/2421. Agricultural
     bulk soil is both bulk soil and agricultural soil material; the former agricultural-ecosystem
     setting parent no longer applies.'
+- timestamp: '2026-12-16T07:05:15Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured six-year responses of the two aggregate-size classes to
+    the agricultural bulk-soil record. Scientific review 20261216T070408Z-highfield-agricultural-aggregate-stability.
+  llm_assisted: true
