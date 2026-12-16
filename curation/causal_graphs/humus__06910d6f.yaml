@@ -108,6 +108,59 @@ causal_graphs:
       notes: Table 1 (p. 16), FF-O temperature row. The dry-season mean was 15.5 ± 1.3 °C versus
         17.0 ± 0.8 °C in the wet season (mean ± SD). This is a seasonal comparison of daytime field
         readings.
+- graph_id: monteverde_ffh_glucose_respiration_and_biomass
+  title: Glucose addition increased respiration and microbial biomass carbon in Monteverde forest-floor
+    humus
+  description: Glucose addition increased CO₂ evolution and microbial biomass carbon in incubated
+    humus from four plots. After five days, the authors attributed 42.2% of the utilized glucose
+    carbon to additional CO₂ and 12.4% to additional microbial biomass, using differences from the
+    untreated controls.
+  nodes:
+  - node_id: monte_h_owner
+    label: tropical forest humus
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.e2eda4df10
+  - node_id: monte_h_glucose
+    label: Glucose addition to sampled forest-floor humus
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: monte_h_co2
+    label: Additional carbon dioxide evolved during five days
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: monte_h_biomass
+    label: Increase in microbial biomass carbon after five days
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: monte_h_sampling_edge
+    subject: monte_h_owner
+    predicate: provided_material_for
+    object: monte_h_glucose
+    evidence:
+    - reference: DOI:10.1016/0038-0717(90)90015-R
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The researchers collected the forest-floor H horizon from four plots, composited the
+        cores within each plot and compared glucose-treated and control material in the laboratory.
+  - edge_id: monte_h_respiration_edge
+    subject: monte_h_glucose
+    predicate: increased
+    object: monte_h_co2
+    evidence:
+    - reference: DOI:10.1016/0038-0717(90)90015-R
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Figure 4 shows the respiratory response. In Table 6 the excess CO₂ from FF-H during
+        five days accounts for 42.2% of the glucose carbon utilized, based on comparison with controls.
+  - edge_id: monte_h_biomass_edge
+    subject: monte_h_glucose
+    predicate: increased
+    object: monte_h_biomass
+    evidence:
+    - reference: DOI:10.1016/0038-0717(90)90015-R
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Figure 5 shows greater microbial biomass C after five days in glucose-treated FF-H.
+        The treatment–control increment corresponds to 12.4% of the utilized glucose carbon in Table
+        6.
 curation_history:
 - timestamp: '2026-12-11T23:53:41Z'
   curator: codex-gpt-6
@@ -123,4 +176,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the Monteverde seasonal moisture and temperature observations in the terrestrial humus
     horizon while preserving the prior recombinant-protein graph. Scientific review 20261215T213151Z-monteverde-forest-floor-humus.
+  llm_assisted: true
+- timestamp: '2026-12-16T02:28:56Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the paired laboratory treatment and response measurements from the Monteverde forest-floor
+    H horizon. Scientific review 20261216T022755Z-monteverde-humus-glucose-incubation.
   llm_assisted: true
