@@ -116,6 +116,73 @@ causal_graphs:
       notes: Yli-Halla et al. (2020), Water management and groundwater level, Figure 4 and soil profile
         in Figure 1. The counts compare monitored groundwater with horizon depth. They give no direct
         measurement of sulfide oxidation or acid production.
+- graph_id: east_trinity_tidal_restoration_coastal_soil_acidity
+  title: Soil acidity and reduced sulfur after tidal restoration at East Trinity
+  description: Former sulfuric horizons at East Trinity became less acidic and accumulated reduced
+    inorganic sulfur during five years of tidal restoration. The deeper sulfidic material retained
+    some acidity.
+  nodes:
+  - node_id: east_trinity_owner
+    label: coastal acid sulfate soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.6d518b2c16
+  - node_id: east_trinity_setting
+    label: Restored tidal flooding of acid sulfate soils at East Trinity
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: east_trinity_ph
+    label: pH in former sulfuric soil horizons
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: east_trinity_taa
+    label: Titratable actual acidity in former sulfuric horizons
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: east_trinity_sulfur
+    label: Reduced inorganic sulfur in former sulfuric horizons
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: east_trinity_setting_edge
+    subject: east_trinity_owner
+    predicate: was sampled during
+    object: east_trinity_setting
+    evidence:
+    - reference: https://www.coastalconference.com/2009/papers2009/Scott%20Johnston%20Full%20paper.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Johnston and colleagues compared soil profiles in the Firewood Creek catchment of East
+        Trinity, Queensland, before and after about five years of restored tidal exchange. Partial
+        reopening of floodgates admitted seawater. The restoration program also treated residual
+        acidic drainage with hydrated lime.
+  - edge_id: east_trinity_ph_edge
+    subject: east_trinity_setting
+    predicate: was followed by higher
+    object: east_trinity_ph
+    evidence:
+    - reference: DOI:10.1016/j.geoderma.2008.12.013
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Former sulfuric horizons in the tidally flooded area showed a pH increase of about 2–3
+        units. In the study's example profile, residual acidity persisted below 1 m in underlying
+        sulfidic soil.
+  - edge_id: east_trinity_taa_edge
+    subject: east_trinity_setting
+    predicate: was followed by lower
+    object: east_trinity_taa
+    evidence:
+    - reference: DOI:10.1016/j.geoderma.2008.12.013
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The investigators reported that titratable actual acidity in the former sulfuric horizons
+        fell by about 40–50 µmol H⁺ per gram of soil after approximately five years of tidal flooding.
+  - edge_id: east_trinity_sulfur_edge
+    subject: east_trinity_setting
+    predicate: was followed by higher
+    object: east_trinity_sulfur
+    evidence:
+    - reference: https://www.coastalconference.com/2009/papers2009/Scott%20Johnston%20Full%20paper.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Reduced inorganic sulfur in the former sulfuric horizons increased by about 60 µmol
+        per gram of soil. Electron microscopy and elemental analysis of soil from these horizons
+        corroborated formation of new pyrite.
 curation_history:
 - timestamp: '2026-12-10T08:28:22Z'
   curator: codex-gpt-6
@@ -137,4 +204,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the Söderfjärden field comparison of median groundwater depths and days reaching the
     sulfidic soil horizon. Scientific review 20261215T181328Z-coastal-acid-sulfate-soil-groundwater.
+  llm_assisted: true
+- timestamp: '2026-12-16T17:34:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured pH, titratable acidity and reduced inorganic sulfur responses from East
+    Trinity. Scientific review 20261216T173302Z-east-trinity-coastal-soil-acidity.
   llm_assisted: true
