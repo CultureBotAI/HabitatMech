@@ -59,6 +59,68 @@ causal_graphs:
         overall treatment and treatment-by-stage tests (p=0.336 and 0.343), so no overall seasonal
         effect or statistically established change in treatment effect between stages is inferred.
         No pathway-specific manipulation or process-rate assay identifies the source of N2O.
+- graph_id: wisconsin_lakeshore_soil_lawn_woods_moisture
+  title: Opposite lawn–woods soil moisture contrasts at two Wisconsin lakeshores
+  description: Hourly measurements in shoreline soil profiles tracked different moisture patterns
+    in two lawn–woods comparisons during 2000–2001.
+  nodes:
+  - node_id: wisconsin_lakeshore_soil
+    label: lakeshore soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.64aa5bc441
+    description: Shoreline soils at Lower Ninemile and Butternut lakes in northern Wisconsin.
+  - node_id: wisconsin_lakeshore_soil_catchments
+    label: Lawn and wooded shoreline catchments
+    node_type: HABITAT
+    description: Existing cover and terrain at one pair of instrumented profiles per lake. Lower
+      Ninemile had two sloping positions. At Butternut the lawn was at the base of the wooded slope.
+  - node_id: wisconsin_lakeshore_soil_ninemile_moisture
+    label: Soil water percentage at Lower Ninemile Lake
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Hourly probe readings at depths of 2 and 12 inches in the lawn and woods.
+  - node_id: wisconsin_lakeshore_soil_butternut_moisture
+    label: Soil water percentage at Butternut Lake
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Hourly probe readings at the same two depths in the slope-foot lawn and sloping
+      woods.
+  edges:
+  - edge_id: wisconsin_lakeshore_soil_shore_profiles
+    subject: wisconsin_lakeshore_soil
+    predicate: was_monitored_in
+    object: wisconsin_lakeshore_soil_catchments
+    evidence:
+    - reference: DOI:10.3133/wri034144
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods, p. 12, and site maps, Figures 2 and 3. Graczyk et al. instrumented lawn and
+        wooded catchments along two northern Wisconsin lakes. Stationary time-domain reflectometers
+        recorded soil moisture hourly at 2 and 12 inches below ground in the unsaturated zone. Both
+        Lower Ninemile profiles lay on slopes. At Butternut the woods profile lay on a slope and
+        the lawn profile on the flat area at its foot.
+  - edge_id: wisconsin_lakeshore_soil_ninemile_cover_moisture
+    subject: wisconsin_lakeshore_soil_catchments
+    predicate: generally_had_lower_values_in_lawn_for
+    object: wisconsin_lakeshore_soil_ninemile_moisture
+    evidence:
+    - reference: DOI:10.3133/wri034144
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Results, p. 18, and Figure 11, p. 21. At Lower Ninemile Lake, lawn soil was generally
+        drier than wooded soil. Around mid-May 2001 the 2-inch time series reads approximately 10%
+        in the lawn and 16% in the woods. Some readings converged or reversed, especially at 12 inches.
+        The displayed values are graphical estimates from repeatedly observed spatial positions.
+  - edge_id: wisconsin_lakeshore_soil_butternut_cover_moisture
+    subject: wisconsin_lakeshore_soil_catchments
+    predicate: generally_had_higher_values_in_lawn_for
+    object: wisconsin_lakeshore_soil_butternut_moisture
+    evidence:
+    - reference: DOI:10.3133/wri034144
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Results, p. 18, and Figure 12, p. 22. At Butternut Lake, lawn soil was generally wetter
+        than wooded soil. Around the early-May 2001 tick the 2-inch traces read approximately 33%
+        in the lawn and 16% in the woods. Lawn position at the foot of the slope covaried with land
+        cover. The comparison describes the monitored profiles through time.
 curation_history:
 - timestamp: '2026-12-11T23:53:41Z'
   curator: codex-gpt-6
@@ -70,4 +132,10 @@ curation_history:
     it does not establish a treatment effect across all seasons or identify the microbial pathway
     producing the gas. Preserve the cited intervention, measured endpoint and inference limits;
     this example does not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-16T10:05:30Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the two Wisconsin lakeshore soil-moisture observations with their site-specific cover
+    and topographic comparisons. Scientific review 20261216T100424Z-wisconsin-lakeshore-soil-moisture.
   llm_assisted: true
