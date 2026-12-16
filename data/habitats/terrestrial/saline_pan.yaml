@@ -124,6 +124,70 @@ causal_graphs:
         mechanism is established. Main-text Methods do not describe a killed or sterile
         sediment control; the graph therefore retains the measured conversion and
         does not quantify the biological share or infer a relative stimulation effect.
+- graph_id: owens_saline_pan_ridge_regrowth_after_flooding
+  title: Salt ridge regrowth after shallow flooding at Owens Lake
+  description: Two camera records from Owens Lake show when exposed salt crust began
+    to regrow after shallow flooding. One sequence also allowed the researchers to
+    estimate ridge growth over 20 days.
+  nodes:
+  - node_id: owens_crust_owner
+    label: saline pan
+    node_type: HABITAT
+    grounding: ENVO:00000279
+  - node_id: owens_crust_sites
+    label: Two shallowly flooded salt pan sites at Owens Lake
+    node_type: HABITAT
+  - node_id: owens_crust_exposure
+    label: Recession of water below the crust at the camera sites
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: owens_crust_regrowth
+    label: Observed onset of salt crust regrowth in spring
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: owens_crust_height
+    label: Estimated ridge growth over 20 days at T16 P1
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: owens_crust_sites_edge
+    subject: owens_crust_owner
+    predicate: was monitored at
+    object: owens_crust_sites
+    evidence:
+    - reference: DOI:10.5194/essd-12-2881-2020
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Two sites on the Owens Lake salt pan were shallowly flooded for dust
+        control. The investigators assembled morning photographs into time series
+        at T16 P1 and T2-5 P3 in spring 2018.
+  - edge_id: owens_crust_exposure_edge
+    subject: owens_crust_sites
+    predicate: underwent
+    object: owens_crust_exposure
+    evidence:
+    - reference: DOI:10.5194/essd-12-2881-2020
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At the two monitored sites, visible crust growth began in late March
+        or early April as the water table fell below the crust surface.
+  - edge_id: owens_crust_onset_edge
+    subject: owens_crust_exposure
+    predicate: coincided with
+    object: owens_crust_regrowth
+    evidence:
+    - reference: DOI:10.5194/essd-12-2881-2020
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At the two monitored sites, visible crust growth began in late March
+        or early April as the water table fell below the crust surface.
+  - edge_id: owens_crust_height_edge
+    subject: owens_crust_regrowth
+    predicate: included
+    object: owens_crust_height
+    evidence:
+    - reference: DOI:10.5194/essd-12-2881-2020
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At T16 P1 the authors estimated 30–50 mm of ridge growth over 20 days
+        from the image scale, about 2 mm per day.
 curation_history:
 - timestamp: '2026-08-12T00:00:00Z'
   curator: claude-opus-5
@@ -206,4 +270,10 @@ curation_history:
     or statistical treatment effects are not inferred. Preserve the cited intervention,
     measured endpoint and inference limits; this example does not establish comprehensive
     mechanism coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-16T15:59:06Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the timing and scale of salt ridge regrowth to the saline pan graph
+    collection. Scientific review 20261216T155801Z-owens-lake-salt-pan-crust.
   llm_assisted: true
