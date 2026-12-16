@@ -20,6 +20,13 @@ curation_history:
     graph/node/edge identifier. These items are NO_QUOTE, not validated abstract quotations.
     No evidence exception is added; strict evidence revalidation is pending.'
   llm_assisted: true
+- timestamp: '2026-12-16T08:50:50Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the May 2019 plot-level Olsen phosphorus comparison from three Winchmore pasture
+    regimes. McDowell et al. PMID:33568642, original Figshare v1 DOI:10.6084/m9.figshare.13530209.v1.
+    Scientific review reviews/structured/20261216T084943Z-winchmore-pasture-bulk-soil-olsen-p/review.yaml.
+  llm_assisted: true
 causal_graphs:
 - graph_id: pasture_bulk_soil_buckeridge2022_carbon_tracer_fate
   title: Added bacterial necromass carbon reaches carbon dioxide in plant-free pasture soil
@@ -87,3 +94,52 @@ causal_graphs:
         biological versus abiotic intermediate steps, decomposer taxa, enzyme activity or persistence
         of mineral-associated carbon. The Figure 2b nitrogen-axis/caption unit discrepancy is
         outside this carbon-only graph.
+- graph_id: winchmore_pasture_topsoil_olsen_phosphorus
+  title: Long-term pasture management and topsoil Olsen phosphorus at Winchmore
+  description: A randomized long-term pasture-management trial compared extractable phosphorus in
+    topsoil from four field plots per regime on one sampling date.
+  nodes:
+  - node_id: winchmore_pasture_bulk_soil
+    label: pasture bulk soil
+    node_type: HABITAT
+    description: The Winchmore fertiliser trial in Canterbury, New Zealand, sampled bulk topsoil
+      from grazed, irrigated ryegrass and white-clover pasture on a Lismore stony silt loam (Orthic
+      Brown soil).
+    grounding: habitatmech:GOLD.3f7014837a
+  - node_id: winchmore_grazing_and_phosphorus_regimes
+    label: Single superphosphate and grazing regimes
+    node_type: EXPERIMENTAL_FACTOR
+    description: The comparison includes the nil, 188 and 376 kg single superphosphate ha⁻¹ yr⁻¹
+      arms under common irrigation. Stocking intensity varied with regime.
+  - node_id: winchmore_olsen_extractable_phosphorus
+    label: Olsen-extractable phosphorus concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Phosphorus concentration in the 0–75 mm bulk topsoil measured by the Olsen extraction.
+  edges:
+  - edge_id: winchmore_topsoil_sampled_under_management
+    subject: winchmore_pasture_bulk_soil
+    predicate: was_studied_under
+    object: winchmore_grazing_and_phosphorus_regimes
+    evidence:
+    - reference: PMID:33568642
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Experimental design, Figure 1 and Step 1 (soil sampling). The trial used randomized
+        blocks with four fenced 0.09-ha irrigation bays per treatment. The study describes separate
+        sheep mobs at 6, 11 and 17 stock units per replicate for the nil, 188 and 376 kg single
+        superphosphate ha⁻¹ yr⁻¹ regimes. The standard soil sample composited ten cores per plot
+        to 75 mm.
+  - edge_id: winchmore_regimes_differed_in_topsoil_olsen_p
+    subject: winchmore_grazing_and_phosphorus_regimes
+    predicate: resulted_in_different
+    object: winchmore_olsen_extractable_phosphorus
+    evidence:
+    - reference: DOI:10.6084/m9.figshare.13530209.v1
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Fertiliser trial soil chemistry data.xlsx, Soil chemistry data, rows 4337–4356. On
+        28 May 2019, mean Olsen-extractable P in the 0–75 mm bulk soil was 4.75, 21.0 and 70.25
+        mg/kg in the nil, 188 and 376 kg single superphosphate ha⁻¹ yr⁻¹ regimes, respectively.
+        These are arithmetic means of four plot composites per regime, calculated from the authors’
+        archived measurements. Metadata B15 and A26 document that the archived mg/kg values retain
+        the original mg/L numbers using a measured mean bulk density of 0.995 g/cm³.
