@@ -68,6 +68,62 @@ causal_graphs:
         detritus addition. Figure 2b does not establish a significant functional-diversity increase
         for this same rhizosphere comparison; neither decomposition rates, niche mediation,
         cross-feeding nor a general field-soil response is inferred.
+- graph_id: fraser_microcosm_soil_rewetting_early_carbon_dioxide_pulse
+  title: Rapid carbon dioxide release when dried grassland soil was rewetted in laboratory microcosms
+  description: Rewetting dried grassland soil produced a carbon dioxide pulse whose highest measured
+    rate was already present at the six-minute reading. On average, the soil released 41% of its
+    four-day total during the first day.
+  nodes:
+  - node_id: fraser_microcosm_owner
+    label: microcosm soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.b1d707114a
+  - node_id: fraser_microcosm_rewet
+    label: Rewetting laboratory grassland soil after a drying interval
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: fraser_microcosm_early
+    label: Maximum observed carbon dioxide release rate at the first six-minute reading
+    node_type: STATE
+  - node_id: fraser_microcosm_day
+    label: Concentration of cumulative carbon dioxide release in the first day
+    node_type: STATE
+  edges:
+  - edge_id: fraser_microcosm_setting_edge
+    subject: fraser_microcosm_owner
+    predicate: underwent
+    object: fraser_microcosm_rewet
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2016.06.032
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Fraser and colleagues maintained small samples of surface soil from four permanent grassland
+        sites through four drying and rewetting cycles over 28 days. In each cycle they dried the
+        soil for three days, restored it to 45% of water-holding capacity and monitored carbon dioxide
+        release from the individual experimental units. The untreated soil series had three replicates
+        per soil.
+  - edge_id: fraser_microcosm_pulse_edge
+    subject: fraser_microcosm_rewet
+    predicate: was followed by
+    object: fraser_microcosm_early
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2016.06.032
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The highest measured carbon dioxide release rate after rewetting was already present
+        at the first six-minute observation. Subsequent readings decreased. The measurement interval
+        therefore bounds the timing of the maximum but does not identify its exact time (Figure 2
+        and Results).
+  - edge_id: fraser_microcosm_share_edge
+    subject: fraser_microcosm_rewet
+    predicate: was followed by
+    object: fraser_microcosm_day
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2016.06.032
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: On average, 41% of the carbon dioxide measured in the 96 hours after rewetting was released
+        in the first 24 hours, according to the numerical comparison in the Results. This describes
+        the timing of cumulative gas release in the laboratory soil series.
 curation_history:
 - timestamp: '2026-12-11T21:41:23Z'
   curator: codex-gpt-6
@@ -93,4 +149,10 @@ curation_history:
     detailed source locator and explanation, scientific claim, experimental scope and stable
     graph/node/edge identifier. These items are NO_QUOTE, not validated abstract quotations.
     No evidence exception is added; strict evidence revalidation is pending.'
+  llm_assisted: true
+- timestamp: '2026-12-16T10:59:26Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the observed early rate and first-day share of cumulative carbon dioxide release from
+    the unamended grassland soils. Scientific review 20261216T105837Z-grassland-microcosm-rewetting.
   llm_assisted: true
