@@ -166,6 +166,81 @@ causal_graphs:
         shows the pre-drainage surface on the experimental transect pipes. These are
         changes at the monitored lawns in one pool per condition. Repeated readings
         and positions along the transects do not replicate drainage.
+- graph_id: kiersche_wiede_rich_fen_peat_summer_inundation
+  title: Summer inundation and rich-fen peat porewater chemistry at Kiersche Wiede
+  description: Summer inundation at Kiersche Wiede was followed by higher calcium
+    and alkalinity in shallow rich-fen peat porewater in both monitored summers.
+  nodes:
+  - node_id: kiersche_wiede_rich_fen_peat
+    label: fen peat soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.7aa9e7da9a
+    description: Shallow peat beneath the Scor rich-fen vegetation in the Kiersche
+      Wiede field experiment.
+  - node_id: kiersche_wiede_summer_flooding
+    label: Fourteen-day summer inundation at Kiersche Wiede
+    node_type: EXPERIMENTAL_FACTOR
+    description: Surface water levels were raised by 15 cm in the experimental fen
+      area in summer 2013 and again in 2014.
+  - node_id: kiersche_wiede_peat_calcium
+    label: Dissolved calcium concentration in shallow peat porewater
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Calcium measured in porewater from the upper 10 cm of peat, expressed
+      in micromoles per liter.
+  - node_id: kiersche_wiede_peat_alkalinity
+    label: Alkalinity of shallow peat porewater
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Acid-neutralizing capacity measured by titrating porewater from the
+      upper 10 cm of peat to pH 4.2.
+  edges:
+  - edge_id: kiersche_wiede_fen_peat_inundation
+    subject: kiersche_wiede_rich_fen_peat
+    predicate: was_studied_under
+    object: kiersche_wiede_summer_flooding
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0144006
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The GOLD habitat is peat soil in a minerotrophic fen. Mettrop and colleagues
+        sampled porewater from the upper 10 cm of peat soil in non-floating fens in
+        Weerribben-Wieden, the Netherlands. The selected rich-fen plots at Kiersche
+        Wiede supported Hamatocaulis vernicosus and are called Scor in the paper.
+        The experiment supplies an independent example of fen peat soil. At Kiersche
+        Wiede the researchers raised surface water levels by 15 cm for 14 days in
+        July–August in 2013 and again in 2014. Five recurring Scor plots within this
+        single treatment area contributed porewater measurements two days before and
+        two days after each intervention. Five corresponding rich-fen plots at Veldweg
+        were monitored without a water-level intervention. The experiment also included
+        different vegetation zones and winter treatments.
+  - edge_id: kiersche_wiede_inundation_porewater_calcium
+    subject: kiersche_wiede_summer_flooding
+    predicate: was_followed_by_higher
+    object: kiersche_wiede_peat_calcium
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0144006
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the Kiersche Wiede Scor peat, mean dissolved calcium in the upper
+        10 cm rose from about 360 to 460 µmol/L in summer 2013 and from about 400
+        to 550 µmol/L in summer 2014 (Figure 2A, before and after, respectively).
+        The authors measured calcium by ICP on acidified porewater samples. These
+        rounded values are read from the plotted means. Five recurring plots in one
+        inundated fen area contributed to these means. The reference fen showed no
+        corresponding increase.
+  - edge_id: kiersche_wiede_inundation_porewater_alkalinity
+    subject: kiersche_wiede_summer_flooding
+    predicate: was_followed_by_higher
+    object: kiersche_wiede_peat_alkalinity
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0144006
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the same Scor peat, mean titrated porewater alkalinity rose from about
+        0.6 to 1.2 mmol/L in summer 2013 and from about 0.3 to 1.0 mmol/L in summer
+        2014 (Figure 2B). Table 4 reports a summer mean alkalinity-to-chloride ratio
+        of 0.8 before and 1.8 after inundation. The figure and ratio describe different
+        quantities. The study did not partition the observed increase between imported
+        and internally generated alkalinity.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -240,4 +315,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add peat lawn surface subsidence observed after experimental drawdown at
     the Saint-Charles-de-Bellechasse fen. Scientific review 20261215T230320Z-quebec-fen-peat-lawn-subsidence.
+  llm_assisted: true
+- timestamp: '2026-12-16T13:35:16Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add observed changes in shallow fen peat porewater calcium and alkalinity
+    after summer inundation at Kiersche Wiede. Scientific review 20261216T133413Z-kiersche-wiede-fen-peat-inundation.
   llm_assisted: true
