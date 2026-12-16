@@ -112,6 +112,78 @@ causal_graphs:
         in TS than SS, but the graph does not turn that observational cross-material
         comparison into a causal vegetation effect. No sulfate-specific numeric value
         or uniquely resolved intermediate pathway is assigned.
+- graph_id: virginia_intertidal_soil_burrow_margin_oxygen_penetration
+  title: Oxygen penetration beside natural and artificial burrows in Virginia intertidal
+    marsh soil
+  description: In two poorly drained Virginia salt marshes at low tide, oxygen penetrated
+    deepest at the sampled position closest to burrows. At 2 mm horizontally, mean
+    penetration was 2.5 mm beside natural burrows, 3.3 mm beside artificial burrows
+    and 2.0 mm at reference positions.
+  nodes:
+  - node_id: virginia_intertidal_soil_owner
+    label: intertidal zone soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.38f7a3c934
+  - node_id: virginia_intertidal_soil_natural
+    label: Natural fiddler crab burrow margins at low tide
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: virginia_intertidal_soil_artificial
+    label: Hand-made burrows at low tide
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: virginia_intertidal_soil_depth
+    label: Maximum vertical oxygen penetration 2 mm from the wall
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: virginia_intertidal_soil_field_edge
+    subject: virginia_intertidal_soil_owner
+    predicate: had measurements beside
+    object: virginia_intertidal_soil_natural
+    evidence:
+    - reference: DOI:10.1016/j.jembe.2013.06.020
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Michaels and Zieman measured oxygen profiles at low tide in cordgrass
+        marsh soil at Lower Phillips Creek and the Machipongo River, Virginia. Each
+        location experienced two tides per day. The combined comparison covered 13
+        natural fiddler crab burrows, six artificial burrows and six undisturbed reference
+        locations at the two mainland sites. The authors measured vertical oxygen
+        profiles 2, 4, 6, 8 and 10 mm horizontally from the burrow wall or an equivalent
+        point in the controls. Maximum penetration depth was the vertical distance
+        below the surface at which oxygen first reached zero.
+  - edge_id: virginia_intertidal_soil_artificial_profiles_edge
+    subject: virginia_intertidal_soil_owner
+    predicate: was also profiled beside
+    object: virginia_intertidal_soil_artificial
+    evidence:
+    - reference: DOI:10.1016/j.jembe.2013.06.020
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The researchers made artificial burrows one day before measurement. Six
+        artificial burrows and six unburrowed reference positions contributed to the
+        combined comparison at the two mainland sites.
+  - edge_id: virginia_intertidal_soil_natural_depth_edge
+    subject: virginia_intertidal_soil_natural
+    predicate: were associated with a greater mean
+    object: virginia_intertidal_soil_depth
+    evidence:
+    - reference: DOI:10.1016/j.jembe.2013.06.020
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At 2 mm from natural burrow walls, oxygen reached a mean depth of 2.5
+        mm, compared with 2.0 mm at equivalent positions without burrows (SE 0.2 mm
+        for each). Within the natural-burrow profiles oxygen penetrated deeper at
+        2 mm than at the four greater distances (P < 0.0001).
+  - edge_id: virginia_intertidal_soil_artificial_depth_edge
+    subject: virginia_intertidal_soil_artificial
+    predicate: increased the measured
+    object: virginia_intertidal_soil_depth
+    evidence:
+    - reference: DOI:10.1016/j.jembe.2013.06.020
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At a horizontal distance of 2 mm, mean oxygen penetration was 3.3 mm
+        beside artificial burrows and 2.0 mm at the unburrowed reference positions
+        (SE 0.2 mm for each, pairwise P = 0.0005).
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -177,4 +249,10 @@ curation_history:
     TS experiment and are not independent experimental evidence. Preserve the cited
     intervention, measured endpoint and inference limits; this example does not establish
     comprehensive mechanism coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-16T13:08:36Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the low-tide oxygen measurements with separate natural and artificial
+    burrow comparisons. Scientific review 20261216T130738Z-phillips-creek-intertidal-soil-oxygen.
   llm_assisted: true
