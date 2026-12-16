@@ -101,6 +101,70 @@ causal_graphs:
         not further increase rates at these base-flow dates. The stream-water contrast
         does not isolate nutrient supply, water content, inoculation or field redox
         change.
+- graph_id: andrews_ws10_hillslope_soil_wetting_and_drainage
+  title: Soil wetting and drainage on an irrigated hillslope in Watershed 10
+  description: After sprinkling began, the upper 0.6 m wetted within 30 minutes and
+    sensors below 0.9 m responded after 150 minutes. Profile-average volumetric water
+    content declined from 21.5% at shutoff to 14.4% ten days later.
+  nodes:
+  - node_id: ws10_soil_owner
+    label: watershed soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.2b005cd432
+  - node_id: ws10_soil_water
+    label: Sprinkler irrigation applied to the instrumented hillslope
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: ws10_soil_wet
+    label: Timing of soil wetting at progressively greater depth
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: ws10_soil_off
+    label: Cessation of hillslope irrigation
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: ws10_soil_drain
+    label: Profile-average volumetric soil water content during drainage
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: ws10_soil_water_edge
+    subject: ws10_soil_owner
+    predicate: has_studied_treatment
+    object: ws10_soil_water
+    evidence:
+    - reference: DOI:10.1002/hyp.7788
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Graham et al. irrigated 172 m² of a forested hillslope in Watershed 10
+        for 24.4 days. Time domain reflectometry sampled five depth intervals down
+        to 1.2 m.
+  - edge_id: ws10_soil_wet_edge
+    subject: ws10_soil_water
+    predicate: initiates
+    object: ws10_soil_wet
+    evidence:
+    - reference: DOI:10.1002/hyp.7788
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Water content first rose in the upper 0.6 m within 30 minutes. Increases
+        at 0.6–0.9 m and below 0.9 m followed after 90 and 150 minutes, respectively.
+  - edge_id: ws10_soil_off_edge
+    subject: ws10_soil_water
+    predicate: ends_with
+    object: ws10_soil_off
+    evidence:
+    - reference: DOI:10.1002/hyp.7788
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors recorded final sprinkler shutoff on 20 August 2005, after
+        interruptions earlier in the irrigation period.
+  - edge_id: ws10_soil_drain_edge
+    subject: ws10_soil_off
+    predicate: is_followed_by_decrease_in
+    object: ws10_soil_drain
+    evidence:
+    - reference: DOI:10.1002/hyp.7788
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Average volumetric water content was 21.5 ± 0.6% at shutoff, 16.6 ± 0.5%
+        after five days and 14.4 ± 0.4% after ten days. The upper layers drained fastest.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -178,4 +242,10 @@ curation_history:
     the stream-water versus Dry treatment response, assay conditions, context limitations
     and earlier history. This remains one shared experiment across habitat placements,
     not independent replication. The selected PDF remains local.
+  llm_assisted: true
+- timestamp: '2026-12-16T01:56:29Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add measured soil wetting by depth and the post-irrigation soil-moisture
+    recession to watershed soil. Scientific review 20261216T015520Z-andrews-watershed-soil-irrigation.
   llm_assisted: true
