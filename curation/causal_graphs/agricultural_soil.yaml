@@ -252,6 +252,57 @@ causal_graphs:
         treatment/time; error bars are SEM. This is an accumulation response under
         inhibited ammonia oxidation, not evidence that acetylene directly stimulates
         gross organic-nitrogen mineralization.'
+- graph_id: reckenholz_agricultural_soil_compaction_and_porosity
+  title: Agricultural soil bulk density and porosity after wheel compaction
+  description: Wheel compaction raised bulk density at both 0.1 and 0.3 m depth and reduced total
+    pore space. The total porosity decrease was about 15%, with little subsequent change during the
+    two-year observation period.
+  nodes:
+  - node_id: reckenholz_ag_owner
+    label: agricultural soil
+    node_type: HABITAT
+    grounding: ENVO:00002259
+  - node_id: reckenholz_ag_traffic
+    label: Experimental wheel compaction on the Reckenholz arable field
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: reckenholz_ag_density
+    label: Soil bulk density at 0.1 and 0.3 m depth
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: reckenholz_ag_pore
+    label: Total soil porosity in the first two years after traffic
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: reckenholz_ag_traffic_edge
+    subject: reckenholz_ag_owner
+    predicate: has_studied_treatment
+    object: reckenholz_ag_traffic
+    evidence:
+    - reference: DOI:10.1002/saj2.20240
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Keller et al. applied machine traffic at a replicated field site in March 2014. The
+        study compares compacted and control plots maintained under a grass–legume ley or as bare
+        soil.
+  - edge_id: reckenholz_ag_density_edge
+    subject: reckenholz_ag_traffic
+    predicate: increases
+    object: reckenholz_ag_density
+    evidence:
+    - reference: DOI:10.1002/saj2.20240
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Compaction increased measured bulk density at 0.1 and 0.3 m (p < 0.05). Figure 3 shows
+        three replicate plots per treatment and the subsequent time series.
+  - edge_id: reckenholz_ag_pore_edge
+    subject: reckenholz_ag_traffic
+    predicate: decreases
+    object: reckenholz_ag_pore
+    evidence:
+    - reference: DOI:10.1002/saj2.20240
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors report about a 15% reduction in total porosity as a result of compaction.
+        Porosity in compacted treatments changed little in the next two years (Figure 5).
 curation_history:
 - timestamp: '2026-09-04T00:00:00Z'
   curator: codex
@@ -282,3 +333,9 @@ curation_history:
     endpoint and ammonium-pool interpretation. Added Jia/Conrad 2009 as an independent
     conditional inhibitor example, explicitly distinguishing replicated chemical assays
     from molecular measurements on pooled soil.
+- timestamp: '2026-12-16T01:48:14Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured bulk density and total porosity responses to wheel compaction in agricultural
+    soil. Scientific review 20261216T014636Z-reckenholz-agricultural-soil-compaction.
+  llm_assisted: true
