@@ -89,6 +89,75 @@ causal_graphs:
     node_id: temperate_forest_august_microbial_biomass_carbon
     node_type: CHEMICAL
   title: 'Temperate forest soil: summer microbial biomass after large-gap creation'
+- graph_id: hubbard_brook_temperate_forest_soil_wollastonite_response
+  title: Forest-floor and mineral-soil chemistry after calcium silicate addition at
+    Hubbard Brook
+  description: Repeated soil surveys in a treated northern hardwood watershed tracked
+    pH and exchangeable calcium. Surface organic horizons and the upper mineral soil
+    had different pH trajectories over eleven years.
+  nodes:
+  - node_id: hubbard_brook_temperate_soil
+    label: temperate forest soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.fa541933af
+  - node_id: hubbard_brook_calcium_silicate
+    label: 1999 watershed-scale wollastonite addition
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: hubbard_brook_forest_floor_ph
+    label: Soil pH measured in water for the combined Oi and Oe horizons
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: hubbard_brook_forest_floor_calcium
+    label: Exchangeable calcium pool in the combined Oi and Oe horizons
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: hubbard_brook_mineral_soil_ph
+    label: Time course of pH in the top 10 cm of mineral soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: hubbard_brook_calcium_silicate_field_treatment
+    subject: hubbard_brook_temperate_soil
+    predicate: has_studied_treatment
+    object: hubbard_brook_calcium_silicate
+    evidence:
+    - reference: DOI:10.2136/sssaj2014.03.0114
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Wollastonite was applied to Watershed 1 in October 1999 at the Hubbard
+        Brook Experimental Forest in New Hampshire. Investigators sampled 96 randomly
+        located soil sites before treatment in July 1998 and 100 sites in each later
+        campaign. Individual horizons were absent at some sites.
+  - edge_id: hubbard_brook_forest_floor_ph
+    subject: hubbard_brook_calcium_silicate
+    predicate: associated_with_higher
+    object: hubbard_brook_forest_floor_ph
+    evidence:
+    - reference: DOI:10.2136/sssaj2014.03.0114
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Mean pH measured in water in the combined Oi and Oe horizons rose from
+        3.88 in 1998 to 4.39 in 2000 and 4.71 in 2010. These are watershed sampling
+        means in Table 2.
+  - edge_id: hubbard_brook_forest_floor_calcium
+    subject: hubbard_brook_calcium_silicate
+    predicate: associated_with_higher
+    object: hubbard_brook_forest_floor_calcium
+    evidence:
+    - reference: DOI:10.2136/sssaj2014.03.0114
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The exchangeable calcium pool in the combined Oi and Oe horizons averaged
+        2.1 kmol of charge per hectare in 1998, 10.0 in 2000, 13.8 in 2002 and 9.8
+        in 2010 (Table 2).
+  - edge_id: hubbard_brook_mineral_soil_ph_trajectory
+    subject: hubbard_brook_calcium_silicate
+    predicate: followed_by
+    object: hubbard_brook_mineral_soil_ph
+    evidence:
+    - reference: DOI:10.2136/sssaj2014.03.0114
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the 0–10 cm mineral soil, mean pH measured in water fell from 3.96
+        in 1998 to 3.79 in 2000 and 3.73 in 2002, then reached 4.04 in 2006 and 4.16
+        in 2010 (Table 2).
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -154,4 +223,10 @@ curation_history:
     substitutions for temperate_forest_august_microbial_biomass_carbon; preserve stable
     identities, treatment directions, assay scope, source evidence and earlier history.
     No new graph or independent experiment is added.
+  llm_assisted: true
+- timestamp: '2026-12-16T00:03:40Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the Hubbard Brook soil pH and exchangeable calcium comparisons by
+    horizon. Scientific review 20261216T000248Z-hubbard-brook-forest-soil-calcium.
   llm_assisted: true
