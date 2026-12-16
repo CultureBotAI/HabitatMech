@@ -201,6 +201,86 @@ causal_graphs:
       supports: SUPPORT
       notes: Silt content was inversely related to observed fungal richness in the
         reported field analysis (standardized slope −0.34, F = 7.29, P < 0.01).
+- graph_id: niwot_alpine_talus_soil_cover_and_net_n_mineralization
+  title: Soil inorganic nitrogen and net mineralization across plant cover on an alpine
+    talus slope
+  description: Bieber and colleagues sampled the top 5 cm of fine soil in surface
+    pockets on a south-facing talus slope above Green Lake 4, Colorado. They selected
+    sites at elevations of 3,625, 3,675 and 3,725 m in July 1996. Plant cover and
+    elevation were observed on one slope. The cores are subsamples within the sites.
+    Differences between natural sites may also reflect soil depth, patch geometry
+    or snow history. The rate describes the net inorganic-N budget of the field cores.
+  nodes:
+  - node_id: niwot_alpine_soil
+    node_type: HABITAT
+    label: alpine soil
+    grounding: ENVO:00005741
+    description: Bieber and colleagues sampled the top 5 cm of fine soil in surface
+      pockets on a south-facing talus slope above Green Lake 4, Colorado. They selected
+      sites at elevations of 3,625, 3,675 and 3,725 m in July 1996.
+  - node_id: niwot_talus_cover
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Plant cover on sampled talus soil
+    description: The sparse sites had 5%, 15% and 3% plant cover in order of increasing
+      elevation. The dense sites had 90%, 93% and 80%. Each elevation contributed
+      one site per cover class.
+  - node_id: niwot_inorganic_n_pool
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Extractable inorganic nitrogen in the upper 5 cm of soil
+    description: Sum of ammonium-N and nitrate-N measured in soil samples collected
+      beside the incubation cores.
+  - node_id: niwot_core_net_n_mineralization
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Net nitrogen mineralization rate in field-incubated alpine soil cores
+    description: The rate was calculated from the change in extractable ammonium plus
+      nitrate in soil, adding inorganic N caught by resin below each core and dividing
+      by elapsed days.
+  edges:
+  - edge_id: niwot_soil_cover_sampling
+    subject: niwot_alpine_soil
+    predicate: was sampled across differences in
+    object: niwot_talus_cover
+    description: The sparse sites had 5%, 15% and 3% plant cover in order of increasing
+      elevation. The dense sites had 90%, 93% and 80%. Each elevation contributed
+      one site per cover class.
+    evidence:
+    - reference: DOI:10.1080/00040851.1998.12002900
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Figure 1 and Table 1. The study selected a pair of naturally occurring
+        cover classes at each of three elevations on the same slope. Table 1 gives
+        the observed cover values.
+  - edge_id: niwot_cover_inorganic_n
+    subject: niwot_talus_cover
+    predicate: was positively associated with
+    object: niwot_inorganic_n_pool
+    description: On July 18, initial extractable inorganic N averaged 1.95 ± 0.31
+      mg N/kg in sparsely vegetated soil and 6.56 ± 0.66 mg N/kg in densely vegetated
+      soil (mean ± SE, P < 0.001). The pool is the sum of extracted ammonium-N and
+      nitrate-N.
+    evidence:
+    - reference: DOI:10.1080/00040851.1998.12002900
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Initial field sampling, Inorganic N Pools in Results and Figure 2, pp.
+        268–269. The reported significance is the cover effect across elevations.
+  - edge_id: niwot_cover_net_mineralization
+    subject: niwot_talus_cover
+    predicate: was positively associated with
+    object: niwot_core_net_n_mineralization
+    description: Net mineralization averaged 0.39 ± 0.04 mg N/kg/day in the sparse
+      sites and 2.49 ± 0.28 mg N/kg/day in the dense sites (mean ± SE, P = 0.03).
+    evidence:
+    - reference: DOI:10.1080/00040851.1998.12002900
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods and Figure 3, pp. 268–269. Five intact cores per site were placed
+        in the field on July 18, 1996. Three cores were lost at the lowest sparse
+        site. Incubation lasted 21 days at the lower sites and 22 days at the other
+        elevations. Each starting sample came from immediately beside a core. The
+        rate was calculated from the change in extractable ammonium plus nitrate in
+        soil, adding inorganic N caught by resin below each core and dividing by elapsed
+        days.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -256,4 +336,10 @@ curation_history:
   changes: Add field associations between soil pH and bacterial richness and between
     silt content and fungal richness across ten Swiss summits. Adamczyk et al. (2019),
     PMID:31156590. Scientific review 20261215T141014Z-swiss-alpine-soil-and-summit-field-survey.
+  llm_assisted: true
+- timestamp: '2026-12-16T08:07:39Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured initial inorganic nitrogen pool and estimated net mineralization
+    rate in sparse and dense patches of alpine talus soil. Scientific review 20261216T080711Z-niwot-alpine-talus.
   llm_assisted: true
