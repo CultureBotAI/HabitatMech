@@ -122,6 +122,93 @@ causal_graphs:
         conversion consistent with ammonia oxidation, with possible subsequent chemical
         reactions; it does not isolate a microbial mediator or identify the precise
         reaction sequence. A collection-window detection is not a precise onset time.
+- graph_id: san_dimas_chaparral_soil_repellency_after_fire
+  title: Surface water repellency and mineral-soil bulk density after fire in a chaparral
+    watershed
+  description: The fraction of surface tests showing moderate to extreme water repellency
+    rose from 37% before fire to 63% seven days later and fell to 47% at day 76. Median
+    bulk density in the top 5 cm increased from 0.94 to 1.18 g/cm³ after fire.
+  nodes:
+  - node_id: san_dimas_owner
+    label: chaparral soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.0d8c6b3ef1
+  - node_id: san_dimas_soil
+    label: Soil beneath mixed chaparral in the San Dimas experimental watershed
+    node_type: HABITAT
+  - node_id: san_dimas_fire
+    label: Before-and-after comparison across the spring 2001 prescribed fire
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: san_dimas_repel
+    label: Fraction of surface tests with moderate to extreme water repellency
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: san_dimas_time
+    label: Elapsed time from seven to 76 days after fire
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: san_dimas_density
+    label: Median bulk density of the upper 5 cm of mineral soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: san_dimas_site_edge
+    subject: san_dimas_owner
+    predicate: has_studied_example
+    object: san_dimas_soil
+    evidence:
+    - reference: DOI:10.1016/j.geoderma.2005.02.001
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The investigators studied soil under mixed chaparral within a 1.28 ha
+        watershed at San Dimas.
+  - edge_id: san_dimas_fire_edge
+    subject: san_dimas_soil
+    predicate: was_studied_under
+    object: san_dimas_fire
+    evidence:
+    - reference: DOI:10.1016/j.geoderma.2005.02.001
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The soil survey covered 54 locations along transects and 51 between transects.
+        Water repellency was evaluated before fire and on two subsequent dates.
+  - edge_id: san_dimas_repel_edge
+    subject: san_dimas_fire
+    predicate: was_followed_by_an_increase_in
+    object: san_dimas_repel
+    evidence:
+    - reference: DOI:10.1016/j.geoderma.2005.02.001
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Moderate and extreme categories together accounted for 37% of the surface
+        water-drop tests before fire and 63% at seven days.
+  - edge_id: san_dimas_time_edge
+    subject: san_dimas_soil
+    predicate: was_resampled_over
+    object: san_dimas_time
+    evidence:
+    - reference: DOI:10.1016/j.geoderma.2005.02.001
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors repeated the water-drop survey seven and 76 days after the
+        fire, at the surface and at 2 and 4 cm depth.
+  - edge_id: san_dimas_recovery_edge
+    subject: san_dimas_time
+    predicate: was_associated_with_a_decrease_in
+    object: san_dimas_repel
+    evidence:
+    - reference: DOI:10.1016/j.geoderma.2005.02.001
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: From the seventh to the 76th day the fraction in the two highest surface-repellency
+        classes fell from 63% to 47%. The 4 cm layer followed a different trajectory.
+  - edge_id: san_dimas_density_edge
+    subject: san_dimas_fire
+    predicate: was_followed_by_an_increase_in
+    object: san_dimas_density
+    evidence:
+    - reference: DOI:10.1016/j.geoderma.2005.02.001
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Median core bulk density in the 0–5 cm mineral-soil layer was 0.94 g/cm³
+        before fire and 1.18 g/cm³ after fire.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -161,3 +248,9 @@ curation_history:
     experiment, collection windows and isotope-index limitations. Do not isolate microbial
     from chemical mediation, assign a taxon/protein, or infer a nitrogen budget or
     universal fire/drought mechanism.
+- timestamp: '2026-12-16T06:13:42Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the before-and-after soil measurements and retain the existing tracer
+    study. Scientific review 20261216T061251Z-san-dimas-chaparral-repellency.
+  llm_assisted: true
