@@ -100,6 +100,72 @@ causal_graphs:
         The single sampling period and linked moisture or substrate changes prevent
         isolation of a direct thermal molecular mechanism; metagenomes also include
         inactive or dead-cell DNA.'
+- graph_id: woods_lake_temperate_forest_organic_horizon_response_to_liming
+  title: Limed Woods Lake subcatchments had higher Oe and Oa soil pH and larger exchangeable
+    calcium pools after 19 years
+  description: Melvin et al. sampled the Oe and Oa horizons separately in four temperate
+    forest subcatchments in New York in 2008. Two subcatchments received limestone
+    in 1989 and two served as controls.
+  nodes:
+  - node_id: woods_lake_temperate_forest_organic_soil
+    label: temperate forest soil O horizon
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.7c2bcf233e
+  - node_id: woods_lake_catchment_lime_addition
+    label: one catchment-scale limestone application in 1989
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: woods_lake_organic_horizon_soil_ph
+    label: soil pH measured separately in Oe and Oa
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: woods_lake_organic_horizon_exchangeable_calcium_stock
+    label: exchangeable calcium stock per hectare in Oe and Oa
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: woods_lake_organic_horizons_sampled_after_liming
+    subject: woods_lake_temperate_forest_organic_soil
+    predicate: was studied under
+    object: woods_lake_catchment_lime_addition
+    description: The field comparison sampled two limed and two untreated subcatchments
+      in a mixed hardwood forest.
+    evidence:
+    - reference: PMID:24555321
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: In 1989 two approximately 50-ha Woods Lake subcatchments received one
+        aerial application of limestone pellets and two subcatchments served as untreated
+        controls. In 2008, five 0.04-ha plots per subcatchment each supplied six sampling
+        locations. Investigators chose plots to span the landscape and reduce differences
+        in vegetation, aspect and slope. The intervention was applied to subcatchments.
+  - edge_id: woods_lake_liming_increased_organic_horizon_ph
+    subject: woods_lake_catchment_lime_addition
+    predicate: increased
+    object: woods_lake_organic_horizon_soil_ph
+    description: Both organic horizons in limed plots had higher mean soil pH than
+      the corresponding horizons in controls at the 2008 sampling.
+    evidence:
+    - reference: PMID:24555321
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: In 2008 the mean soil pH in control and limed subcatchments was 4.1 and
+        5.3 in Oe and 3.9 and 4.7 in Oa, respectively (P < 0.001 for each horizon).
+        The authors measured pH in a 1:10 soil-to-water preparation. The Results report
+        treatment-group means and Fig. 1B shows the subcatchments separately.
+  - edge_id: woods_lake_liming_increased_organic_horizon_exchangeable_calcium
+    subject: woods_lake_catchment_lime_addition
+    predicate: increased
+    object: woods_lake_organic_horizon_exchangeable_calcium_stock
+    description: Each limed subcatchment had a larger area-based exchangeable calcium
+      pool than either control in both sampled organic horizons.
+    evidence:
+    - reference: PMID:24555321
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Table 4 reports exchangeable calcium stocks in kmol Ca/ha (mean ± SE).
+        In control subcatchments C1 and C2 and limed subcatchments L1 and L2, respectively,
+        Oe contained 1.4 ± 0.3, 0.9 ± 0.3, 6.1 ± 1.6 and 4.7 ± 1.0. Oa contained 1.1
+        ± 0.5, 1.5 ± 1.0, 19.3 ± 5.2 and 20.0 ± 5.0. The lime term had P < 0.001 in
+        each horizon. The pool estimates used ammonium-chloride-extractable calcium
+        and sampled soil mass per unit area.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -172,4 +238,10 @@ curation_history:
     analysis across three distinct field experiments, annotation denominator, sample
     exclusion and site-specific limitations. No gene expression, enzyme activity,
     direct thermal molecular mechanism or decomposition rate is inferred.
+  llm_assisted: true
+- timestamp: '2026-12-16T13:19:16Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Woods Lake forest-floor pH and exchangeable calcium comparisons
+    after catchment liming. Scientific review 20261216T131858Z-woods-lake-temperate-forest-organic-horizon.
   llm_assisted: true
