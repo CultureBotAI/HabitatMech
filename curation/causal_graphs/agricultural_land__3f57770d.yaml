@@ -24,6 +24,12 @@ curation_history:
     the cited intervention, measured endpoint and inference limits; this example does not establish
     comprehensive mechanism coverage for the habitat.
   llm_assisted: true
+- timestamp: '2026-12-16T08:50:56Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Santa Maria greenhouse soil temperature contrast under transparent and opaque
+    white polyethylene. Scientific review 20261216T084853Z-santa-maria-greenhouse-soil-temperature.
+  llm_assisted: true
 causal_graphs:
 - graph_id: greenhouse_agricultural_soil_yan_treatment_responses
   title: Immediate responses to combined reductive soil disinfestation
@@ -120,3 +126,51 @@ causal_graphs:
         abundance immediately after treatment, P<0.05. The source reports 75.3% reduction, but
         this graph retains direction only. The comparison does not identify a particular fungal
         mediator or establish a lasting response after subsequent crops.
+- graph_id: santa_maria_greenhouse_soil_mulch_and_temperature
+  title: Soil temperature under transparent and white mulch in a Santa Maria greenhouse
+  description: Tomato-row soil in two mulched plots was monitored at matched depths during a 1994
+    growing season.
+  nodes:
+  - node_id: santa_maria_greenhouse_soil
+    label: greenhouse agricultural soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.74d360dcf3
+    description: Cultivated loam under tomato plants in an unheated greenhouse in southern Brazil.
+  - node_id: santa_maria_greenhouse_transparent_versus_white_mulch
+    label: Transparent versus opaque white polyethylene soil mulch
+    node_type: EXPERIMENTAL_FACTOR
+    description: The two coverings had equal thickness. Other plots in the trial received black or
+      white-on-black film.
+  - node_id: santa_maria_soil_daily_maximum_temperature
+    label: Average daily maximum soil temperature at 2 and 5 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Average over the experimental period in degrees Celsius, using the readings from
+      the instrumented plot for each film.
+  edges:
+  - edge_id: santa_maria_soil_film_treatments
+    subject: santa_maria_greenhouse_soil
+    predicate: was_studied_under
+    object: santa_maria_greenhouse_transparent_versus_white_mulch
+    evidence:
+    - reference: DOI:10.1590/S0103-90161995000300028
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods, p. 588. Streck et al. studied tomato beds in an unheated greenhouse at Santa
+        Maria, Brazil, from 21 August to 2 December 1994. The loam contained 36% sand, 38% silt and
+        26% clay. Both the transparent and opaque white polyethylene soil covers were 50 µm thick.
+  - edge_id: santa_maria_transparent_film_soil_temperature
+    subject: santa_maria_greenhouse_transparent_versus_white_mulch
+    predicate: had_higher_observed_values_under_transparent_film_for
+    object: santa_maria_soil_daily_maximum_temperature
+    evidence:
+    - reference: DOI:10.1590/S0103-90161995000300028
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Table 1, p. 589, full experimental-period rows. The period averages of daily maximum
+        soil temperature under transparent and opaque white film were 34.0 and 30.2 °C at 2 cm and
+        31.9 and 29.1 °C at 5 cm, respectively. The thermometers were in the soil within the planted
+        rows. Readings were taken at five fixed times each day. Although four randomized blocks received
+        the mulch treatments, the authors monitored temperature in one plot per treatment. Table
+        1 gives observations from those plots without a between-plot variance or treatment test.
+        Daily maxima were characterized by scheduled readings. Net radiation and heat flux were not
+        measured in this comparison.
