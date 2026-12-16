@@ -84,6 +84,62 @@ causal_graphs:
         The time axis is marked-root age, not assumed time since detritus application.
         Moisture also changes with time; no causal moisture, enzyme activity, decomposition,
         cross-feeding or plant-benefit pathway follows.
+- graph_id: nilgiri_grassland_bulk_soil_warming_and_surface_carbon_dioxide_flux
+  title: Field warming and surface carbon dioxide efflux from root-excluded montane
+    grassland soil
+  description: Surface carbon dioxide efflux was higher in passively warmed grassland
+    plots in both root-exclusion treatments. The mixed-effects estimates compare warmed
+    and adjacent ambient plots within each collar design. The study found a warming
+    effect across the treatments and could not distinguish the three partitioning
+    treatments statistically.
+  nodes:
+  - node_id: nilgiri_bulk_owner
+    label: grassland bulk soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.af0455b502
+  - node_id: nilgiri_bulk_warming
+    label: Passive warming in montane grassland plots with root-exclusion collars
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: nilgiri_bulk_mesh
+    label: Surface CO₂ efflux from root-excluded soil with lateral hyphal access
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: nilgiri_bulk_solid
+    label: Surface CO₂ efflux from soil with lateral root and hyphal access excluded
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: nilgiri_bulk_exposure_edge
+    subject: nilgiri_bulk_owner
+    predicate: was_subject_to
+    object: nilgiri_bulk_warming
+    evidence:
+    - reference: DOI:10.1016/j.agrformet.2019.107619
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Nine open-top chambers were paired with ambient plots. Locally excavated
+        soil was cleared of severed roots and placed back in collars buried 35 cm.
+        Surface CO₂ efflux was sampled on 48 dates.
+  - edge_id: nilgiri_bulk_mesh_edge
+    subject: nilgiri_bulk_warming
+    predicate: was_associated_with_higher
+    object: nilgiri_bulk_mesh
+    evidence:
+    - reference: DOI:10.1016/j.agrformet.2019.107619
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: For collars with 40 μm side mesh, fitted mean surface efflux was 0.56
+        (95% CI 0.44–0.72) under ambient conditions and 0.94 (0.73–1.20) g CO₂ m⁻²
+        h⁻¹ under warming.
+  - edge_id: nilgiri_bulk_solid_edge
+    subject: nilgiri_bulk_warming
+    predicate: was_associated_with_higher
+    object: nilgiri_bulk_solid
+    evidence:
+    - reference: DOI:10.1016/j.agrformet.2019.107619
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: For collars with solid sides, fitted mean surface efflux was 0.46 (95%
+        CI 0.36–0.59) under ambient conditions and 0.87 (0.68–1.12) g CO₂ m⁻² h⁻¹
+        under warming.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -141,4 +197,10 @@ curation_history:
     experimental scope and stable graph/node/edge identifier. These items are NO_QUOTE,
     not validated abstract quotations. No evidence exception is added; strict evidence
     revalidation is pending.'
+  llm_assisted: true
+- timestamp: '2026-12-16T03:26:26Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the paired field warming comparison for the two root-excluded soil
+    compartments. Scientific review 20261216T032528Z-nilgiri-grassland-bulk-soil-respiration.
   llm_assisted: true
