@@ -34,6 +34,55 @@ characteristic_taxa:
   association_count: 1
   rank: 2
   candidate_pool: 2
+causal_graphs:
+- graph_id: madison_regenerative_air_sweeping_and_pavement_dirt
+  title: Road-surface dirt before and after regenerative-air sweeping in Madison
+  description: Repeated paired measurements on three Wisconsin residential streets
+    tracked dirt remaining on the road surface after sweeps.
+  nodes:
+  - node_id: madison_asphalt_residential_streets
+    label: roadway or transportation corridor
+    node_type: HABITAT
+    description: In Madison, Wisconsin, the investigators sampled the asphalt surfaces
+      of Manor Green, Aspen and Teal in one residential drainage basin. Regenerative-air
+      sweeping ran weekly during sampled periods from April 2003 to May 2004.
+    grounding: habitatmech:BACDIVE.1b4071cb1d
+  - node_id: madison_weekly_regenerative_air_sweeping
+    label: Weekly regenerative-air street sweeping
+    node_type: EXPERIMENTAL_FACTOR
+    description: A street sweeper cleaned the pavement near the curbs during the study.
+  - node_id: madison_dry_pavement_dirt_load
+    label: Dry pavement dirt load per curb-mile
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The field team estimated the dry mass of street dirt per curb-mile
+      from samples across the full width of the pavement.
+  edges:
+  - edge_id: madison_streets_received_regenerative_air_sweeping
+    subject: madison_asphalt_residential_streets
+    predicate: received
+    object: madison_weekly_regenerative_air_sweeping
+    evidence:
+    - reference: DOI:10.3133/sir20075156
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Study design and Tables 1–2. In Madison, Wisconsin, the investigators
+        sampled the asphalt surfaces of Manor Green, Aspen and Teal in one residential
+        drainage basin. Regenerative-air sweeping ran weekly during sampled periods
+        from April 2003 to May 2004.
+  - edge_id: madison_sweeping_reduced_dry_pavement_dirt_load
+    subject: madison_weekly_regenerative_air_sweeping
+    predicate: reduced
+    object: madison_dry_pavement_dirt_load
+    evidence:
+    - reference: DOI:10.3133/sir20075156
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The team collected curb-to-curb strips on three streets, dried and weighed
+        the recovered particles, and estimated a basin-wide pavement dirt load in
+        pounds per curb-mile before and after each sweep. The interval between samples
+        was typically 24–48 hours. Table 7 reports a mean reduction in pavement dirt
+        load of 25% and a median reduction of 29% across 21 paired observations. Individual
+        observations ranged from a 3% increase to a 51% reduction.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -61,3 +110,10 @@ curation_history:
     a host/disease/process rather than the defined habitat 'roadway or transportation
     corridor'; suppress automatic exact-synonym retention while preserving verbatim
     source provenance.
+- timestamp: '2026-12-16T07:17:50Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Road-surface dirt before and after regenerative-air sweeping in Madison.
+    https://doi.org/10.3133/sir20075156. Tables 1, 2 and 7 and Weekly Street-Sweeper
+    Performance. Scientific review reviews/structured/20261216T071701Z-madison-roadway-sweeping/review.yaml.
+  llm_assisted: true
