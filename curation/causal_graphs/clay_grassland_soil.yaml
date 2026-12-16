@@ -11,6 +11,11 @@ curation_history:
     inference limits; this example does not establish comprehensive mechanism coverage for the
     habitat.
   llm_assisted: true
+- timestamp: '2026-12-16T02:08:53Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add field measurements of crack area and geometry in prairie clay. Scientific review 20261216T020740Z-laewest-grassland-clay-cracks.
+  llm_assisted: true
 causal_graphs:
 - graph_id: clay_grassland_soil_jin2013_litter_co2_response
   title: Grass-litter addition increases cumulative CO2 release from incubated Houston Black
@@ -69,3 +74,66 @@ causal_graphs:
         this qualitative edge relies on the explicit Results statement. No pooled effect magnitude
         or universal pairwise significance is assigned. Methods 2.2 and Discussion 4.2 state
         that carbon-source partitioning assumes no priming; those derived fractions are excluded.
+- graph_id: laewest_prairie_clay_crack_area_and_geometry
+  title: Surface cracks across a Texas tallgrass prairie clay plot
+  description: Repeated mapping found the largest crack area per unit ground area on local highs
+    and slopes. Across the plot, crack width explained roughly half the variation in measured crack
+    depth in a linear fit.
+  nodes:
+  - node_id: laewest_clay_owner
+    label: clay grassland soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.2b17b82ecc
+  - node_id: laewest_clay_relief
+    label: Gilgai microrelief in the Laewest clay plot
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: laewest_clay_area
+    label: Observed surface crack area per unit ground area
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: laewest_clay_width
+    label: Surface crack width
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: laewest_clay_depth
+    label: Measured crack depth
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: laewest_clay_site_edge
+    subject: laewest_clay_owner
+    predicate: has_observed_microrelief
+    object: laewest_clay_relief
+    evidence:
+    - reference: DOI:10.2136/sssaj2008.0081
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors mapped cracks on 42 dates from 1989 to 1998 in the same 100 m² plot of smectitic
+        clay under native tallgrass.
+  - edge_id: laewest_clay_area_edge
+    subject: laewest_clay_relief
+    predicate: is_associated_with
+    object: laewest_clay_area
+    evidence:
+    - reference: DOI:10.2136/sssaj2008.0081
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Mapped crack area density was highest on the local highs and intervening slopes. The
+        authors assigned the greatest cracking potential to the lows.
+  - edge_id: laewest_clay_width_edge
+    subject: laewest_clay_owner
+    predicate: has_measured_property
+    object: laewest_clay_width
+    evidence:
+    - reference: DOI:10.2136/sssaj2008.0081
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The field survey compared measured surface crack widths and depths across the small-scale
+        relief.
+  - edge_id: laewest_clay_depth_edge
+    subject: laewest_clay_width
+    predicate: is_associated_with
+    object: laewest_clay_depth
+    evidence:
+    - reference: DOI:10.2136/sssaj2008.0081
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The linear relation between crack depth and width had an R² of 0.50. The authors found
+        no significant change in this relation with relief class or wetting versus drying history.
