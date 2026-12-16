@@ -64,6 +64,55 @@ causal_graphs:
         loads, so the effect belongs to the complete preparations. Main Figure 1 and Table 1
         concern harvest and are not used to infer pre-plant diversity, plant growth or other
         treatment-versus-control effects.
+- graph_id: zhang_xishuangbanna_garden_soil_litter_efflux
+  title: Litter input and CO₂ efflux from root-excluded botanical garden soil
+  description: Zhang et al. studied root-excluded mesocosms buried in the seasonal rainforest and
+    the adjacent rubber plantation at Xishuangbanna Tropical Botanical Garden, China. This comparison
+    uses only rainforest soil incubated at its rainforest site, with local rainforest litter supplied
+    or withheld.
+  nodes:
+  - node_id: zhang_botanical_garden_bulk_soil
+    label: botanical garden bulk soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.4a93adc46e
+    description: Root-excluded mesocosms containing soil from 0–10 cm in the seasonal rainforest
+      at Xishuangbanna Tropical Botanical Garden.
+  - node_id: zhang_rainforest_litter_input
+    label: Local rainforest litter inputs versus litter exclusion
+    node_type: EXPERIMENTAL_FACTOR
+    description: Both arms contained rainforest-derived soil and remained in the same rainforest
+      stand.
+  - node_id: zhang_soil_co2_efflux
+    label: Soil surface CO₂ efflux
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Chamber-based mean CO₂ efflux from root-excluded soil, in µmol CO₂ m⁻² s⁻¹. The
+      researchers lifted the surface litter during each measurement.
+  edges:
+  - edge_id: zhang_garden_field_treatments
+    subject: zhang_botanical_garden_bulk_soil
+    predicate: was_subject_to
+    object: zhang_rainforest_litter_input
+    evidence:
+    - reference: DOI:10.1016/j.agrformet.2021.108623
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: Soil from 0–10 cm was sieved to remove roots before placement in field mesocosms. The
+        researchers isolated the soil from below with two layers of 53 µm mesh. They randomly positioned
+        six mesocosms in each of five plots per stand, one per soil-source and litter combination.
+        Rainforest litter was added every ten days in the selected litter treatment. Methods §§2.1–2.2.
+  - edge_id: zhang_litter_mean_efflux
+    subject: zhang_rainforest_litter_input
+    predicate: had_higher_mean_values_with_litter_input_for
+    object: zhang_soil_co2_efflux
+    evidence:
+    - reference: DOI:10.1016/j.agrformet.2021.108623
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: For rainforest soil incubated at the rainforest site, the mean soil CO₂ efflux was approximately
+        6.0 µmol m⁻² s⁻¹ with rainforest litter inputs and 3.9 µmol m⁻² s⁻¹ with litter withheld
+        (Figure 1, black bars). Four chamber visits contributed to the reported rates. Error bars
+        represent between-plot standard deviations. The full factorial test does not provide a pairwise
+        P value for these bars.
 curation_history:
 - timestamp: '2026-12-11T21:41:23Z'
   curator: codex-gpt-6
@@ -87,4 +136,10 @@ curation_history:
     detailed source locator and explanation, scientific claim, experimental scope and stable
     graph/node/edge identifier. These items are NO_QUOTE, not validated abstract quotations.
     No evidence exception is added; strict evidence revalidation is pending.'
+  llm_assisted: true
+- timestamp: '2026-12-16T11:48:48Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Xishuangbanna rainforest litter-input comparison and the measured CO₂ efflux of
+    root-excluded botanical garden soil. Scientific review 20261216T114757Z-xishuangbanna-botanical-bulk-soil.
   llm_assisted: true
