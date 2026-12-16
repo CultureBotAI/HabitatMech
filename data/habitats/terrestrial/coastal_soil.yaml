@@ -117,18 +117,18 @@ causal_graphs:
   - node_id: tempest2022_june_flood
     label: Freshwater and brackish-water flooding on June 22, 2022
     node_type: EXPERIMENTAL_FACTOR
-    description: The nine-hour event delivered 263 m³ of freshwater to one plot and
-      267 m³ of estuarine water to another. The unflooded control was a separate plot.
-      Distributed sensors at 15 cm sampled the soil before and during the event in
-      each plot.
+    description: The freshwater and brackish-water plots received 263 and 267 m³,
+      respectively. Supplementary Table S1 logs pumping from 06:07 to 16:00 EDT for
+      freshwater and from 06:05 to 15:38 EDT for brackish water. A third plot was
+      the unflooded reference.
   - node_id: tempest2022_soil_conductivity
     label: Increase in bulk soil electrical conductivity at 15 cm during flooding
     node_type: ENVIRONMENTAL_PARAMETER
-    description: The mean over the 48 hours before flooding and the maximum during
-      flooding were 82.24 and 120.31 µS/cm in the freshwater plot, and 49.23 and 1,916.50
-      µS/cm in the brackish-water plot. These values were calculated from the archived
-      plot series. The sensor measures bulk electrical conductivity, which responds
-      to both soil water content and dissolved ions.
+    description: The 48-hour mean before the authors’ analysis window and the maximum
+      within that window were 82.24 and 120.31 µS/cm in the freshwater plot, and 49.23
+      and 1,916.50 µS/cm in the brackish-water plot. The plot series measures bulk
+      soil electrical conductivity, which responds to water content and dissolved
+      ions.
   edges:
   - edge_id: tempest2022_plot_flood_context
     subject: tempest2022_coastal_forest_soil
@@ -149,22 +149,19 @@ causal_graphs:
     - reference: DOI:10.1371/journal.pone.0323584
       supports: SUPPORT
       evidence_source: FIELD_STUDY
-      notes: Ecosystem-level analysis and Hydrologic responses, Figure 2, and Supplemental
-        Figure S2, top panel. The authors compared the maximum during the nine-hour
-        flood with each plot's preceding 48-hour mean. The published time series shows
-        an increase in both flooded plots. Groundwater and incoming water were measured
-        separately. One plot received each treatment. Natural rain began after the
-        selected event.
+      notes: Ecosystem-level analysis, Hydrologic responses, Figures 2 and S2, and
+        Supplementary Table S1. The common analysis window was 05:30–14:30 EST (06:30–15:30
+        EDT) on June 22. Both pumps were already running at the last baseline reading,
+        05:15 EST. Natural rain began after the selected window. Each treatment occupied
+        one plot.
     - reference: DOI:10.15485/2999515
       supports: SUPPORT
       evidence_source: FIELD_STUDY
-      notes: The ESS-DIVE hydrological_teros.csv file gives plot-level soil EC at
-        15 cm. Each preceding 48-hour mean uses 192 successive quarter-hour values,
-        including eight gap-filled entries for freshwater and six for brackish water.
-        The two in-event maxima are unfilled observations at 13:30 and 14:15 EST,
-        respectively. The paper's rounded percent changes differ from percentages
-        reconstructed from these archived series. The values here retain the electrical
-        units of the archive.
+      notes: ESS-DIVE hydrological_teros.csv and its data dictionary. Each 48-hour
+        mean uses 192 quarter-hour plot values, including eight flagged as gap-filled
+        for freshwater and six for brackish water. The maxima at 13:30 and 14:15 EST,
+        respectively, are unfilled. Percentage increases calculated from these series
+        differ from the paper’s rounded estimates.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -232,4 +229,11 @@ curation_history:
   changes: Add measured 15 cm bulk electrical conductivity during the June 2022 freshwater
     and brackish-water flooding of intact coastal forest soil in Maryland. Scientific
     review 20261216T005451Z-tempest-coastal-soil-field-conductivity.
+  llm_assisted: true
+- timestamp: '2026-12-16T01:06:39Z'
+  curator: codex-gpt-6
+  action: CORRECT_CAUSAL_GRAPH
+  changes: Distinguish the TEMPEST June 22, 2022 conductivity analysis window from
+    the two recorded pumping intervals. Preserve both measured maxima and the archived
+    48-hour mean values. Scientific review 20261216T010555Z-tempest-flood-window-independent-readback.
   llm_assisted: true
