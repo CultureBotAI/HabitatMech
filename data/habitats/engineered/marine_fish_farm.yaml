@@ -23,6 +23,107 @@ source_attestations:
   assertion_count: 1
   assertion_unit: ORGANISM
   notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: forsyth_marine_salmon_farm_sediment_removal
+  title: Surface sediment chemistry after bed scraping at a fallowed salmon farm in
+    Forsyth Bay
+  description: At one fallowed marine salmon farm in Forsyth Bay, New Zealand, the
+    investigators scraped the enriched seabed once in two plots. On day 124 they compared
+    surface sediment inside each plot with sediment immediately outside it.
+  nodes:
+  - node_id: forsyth_marine_fish_farm
+    node_type: HABITAT
+    label: marine fish farm
+    description: The monitored farm was a marine salmon net-pen facility in Forsyth
+      Bay, Marlborough Sounds.
+    grounding: habitatmech:GOLD.3e0abbfef7
+  - node_id: forsyth_sediment_removal
+    node_type: EXPERIMENTAL_FACTOR
+    label: Removal of enriched surface sediment in two farm plots
+    description: A single scraping treatment disturbed the enriched sediment surface
+      in two plots within the footprint of the fallowed farm.
+  - node_id: forsyth_surface_sediment_zinc
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Zinc concentration in surface sediment
+    description: Zinc per kilogram of sampled sediment, measured after digestion of
+      the dried sample.
+  - node_id: forsyth_surface_organic_matter
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Total organic matter in surface sediment
+    description: Organic matter in the upper approximately 4 cm of sediment, measured
+      by loss on ignition.
+  - node_id: forsyth_surface_total_free_sulfide
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Total free sulfide concentration in surface sediment
+    description: Total free sulfides in the upper 4.5 cm of sediment sampled in cores.
+  edges:
+  - edge_id: forsyth_farm_contains_removal_plots
+    subject: forsyth_marine_fish_farm
+    predicate: was the setting for
+    object: forsyth_sediment_removal
+    description: At one fallowed marine salmon farm in Forsyth Bay, New Zealand, the
+      investigators scraped the enriched seabed once in two plots. On day 124 they
+      compared surface sediment inside each plot with sediment immediately outside
+      it.
+    evidence:
+    - reference: https://www.marlborough.govt.nz/repository/libraries/id%3A2ifzri1o01cxbymxkvwz/hierarchy/documents/environment/coastal/marine-farming-list/Seabed_remediation_study_Forsyth_Bay_Pelorus_Sound-Cawthron.pdf
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Keeley and Taylor 2015, Methods §§3.1–3.2.1. The two treated plots were
+        within one fallowed farm.
+    - reference: DOI:10.1016/j.aquaculture.2017.07.006
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Keeley et al. 2017, §2.2, study design. Eight plots were placed haphazardly
+        and randomly assigned, two per treatment. On day 124, triplicate cores from
+        each removal plot were compared with three cores at least 2 m outside its
+        boundary.
+  - edge_id: forsyth_removal_zinc_re2
+    subject: forsyth_sediment_removal
+    predicate: was followed by a lower
+    object: forsyth_surface_sediment_zinc
+    description: In removal plot RE2, mean zinc concentration was 160 mg/kg inside
+      the plot and 400 mg/kg immediately outside it. Across the two removal plots,
+      mean sediment zinc on day 124 was 193 mg/kg inside and 395 mg/kg alongside them.
+      The mean before treatment was 453 mg/kg.
+    evidence:
+    - reference: https://www.marlborough.govt.nz/repository/libraries/id%3A2ifzri1o01cxbymxkvwz/hierarchy/documents/environment/coastal/marine-farming-list/Seabed_remediation_study_Forsyth_Bay_Pelorus_Sound-Cawthron.pdf
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Report §5, day-124 results for RE2; Figure 10. Triplicate cores per location.
+        The reported means compare adjacent locations sampled on the same survey.
+    - reference: DOI:10.1016/j.aquaculture.2017.07.006
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Keeley et al. 2017, Discussion of sediment metal concentrations, pp.
+        663–664. These means combine the two removal plots. The original report separately
+        gives means for RE2.
+  - edge_id: forsyth_removal_organic_matter
+    subject: forsyth_sediment_removal
+    predicate: was followed in both treated plots by lower
+    object: forsyth_surface_organic_matter
+    description: On day 124, surface sediment inside each removal plot had lower total
+      organic matter than its adjacent outside sediment (P < 0.01 in each comparison).
+    evidence:
+    - reference: https://www.marlborough.govt.nz/repository/libraries/id%3A2ifzri1o01cxbymxkvwz/hierarchy/documents/environment/coastal/marine-farming-list/Seabed_remediation_study_Forsyth_Bay_Pelorus_Sound-Cawthron.pdf
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Report §4.2.2 and Figure 8. The paired comparisons were made separately
+        for RE1 and RE2. The untreated plots also underwent natural recovery.
+  - edge_id: forsyth_removal_free_sulfide
+    subject: forsyth_sediment_removal
+    predicate: was followed in both treated plots by a lower
+    object: forsyth_surface_total_free_sulfide
+    description: On day 124, total free sulfide concentration in the upper 0–4.5 cm
+      of sediment was lower inside each removal plot than immediately outside it (P
+      < 0.01 in each comparison).
+    evidence:
+    - reference: https://www.marlborough.govt.nz/repository/libraries/id%3A2ifzri1o01cxbymxkvwz/hierarchy/documents/environment/coastal/marine-farming-list/Seabed_remediation_study_Forsyth_Bay_Pelorus_Sound-Cawthron.pdf
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Report §§3.2.1, 4.2.2 and Figure 8. The untreated farm plots and the
+        off-farm reference sites were separate from the immediately adjacent comparison
+        areas.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -45,3 +146,9 @@ curation_history:
     marine fish farm under ENVO:00000294 'fish farm' (parent_mode REPLACE) for GOLD
     path 'Engineered > Artificial ecosystem > Aquaculture > Marine fish farm'; supported
     by microbial ecology literature (PMID 28620364; DOI:10.3389/fmicb.2017.01087).
+- timestamp: '2026-12-16T07:31:24Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add a four-edge field graph comparing removal plots with the immediately
+    adjacent seabed. Scientific review 20261216T073036Z-forsyth-marine-fish-farm.
+  llm_assisted: true
