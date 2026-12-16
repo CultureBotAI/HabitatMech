@@ -175,6 +175,105 @@ characteristic_taxa:
   association_count: 1
   rank: 25
   candidate_pool: 38
+causal_graphs:
+- graph_id: mogao_cave_85_earthen_mural_salt_and_humidity
+  title: Salt distribution and humidity-related deterioration of painted earthen plaster
+    in Mogao Cave 85
+  description: The more damaged western walls had higher salt concentrations in their
+    plaster. A salt mixture from the cave took up water at 67% relative humidity.
+    A prolonged humid spell preceded the loss of an already damaged piece of painted
+    ceiling.
+  nodes:
+  - node_id: mogao_earthen_plaster_owner
+    label: painted artwork surface
+    node_type: HABITAT
+    grounding: habitatmech:BACDIVE.0bfb662164
+  - node_id: mogao_earthen_plaster_plaster
+    label: Earthen plaster supporting the murals of Mogao Cave 85
+    node_type: HABITAT
+  - node_id: mogao_earthen_plaster_loading
+    label: Soluble salt content across the earthen mural substrate
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: mogao_earthen_plaster_depth
+    label: Depth of subsurface sodium and chloride enrichment
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: mogao_earthen_plaster_humidity
+    label: Relative humidity around the salt-bearing material
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: mogao_earthen_plaster_liquid
+    label: Moisture uptake at the deliquescence threshold of Cave 85 salts
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: mogao_earthen_plaster_loss
+    label: Integrity of a previously cracked piece of painted ceiling plaster
+    node_type: QUALITY
+  edges:
+  - edge_id: mogao_earthen_plaster_profile_edge
+    subject: mogao_earthen_plaster_owner
+    predicate: was studied in
+    object: mogao_earthen_plaster_plaster
+    evidence:
+    - reference: https://www.getty.edu/publications/virtuallibrary/pdf/9781606061572.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The Getty and Dunhuang investigators divided 47 plaster microcores from
+        places with prior paint loss in Cave 85 into four depth intervals. The cores
+        sampled the upper 10 mm of the earthen substrate of the murals.
+  - edge_id: mogao_earthen_plaster_distribution_edge
+    subject: mogao_earthen_plaster_plaster
+    predicate: showed
+    object: mogao_earthen_plaster_loading
+    evidence:
+    - reference: https://www.getty.edu/publications/virtuallibrary/pdf/9781606061572.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Soluble salt expressed as sodium chloride equivalent reached 2–3.9% by
+        mass on the west wall and western part of the north wall. Values on the east
+        wall and adjoining eastern sections were below 1%. Higher concentrations coincided
+        with greater mapped deterioration.
+  - edge_id: mogao_earthen_plaster_depth_peak_edge
+    subject: mogao_earthen_plaster_loading
+    predicate: was characterized by
+    object: mogao_earthen_plaster_depth
+    evidence:
+    - reference: https://www.getty.edu/publications/virtuallibrary/pdf/9781606061572.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In microcores from the east and west walls, sodium and chloride generally
+        peaked 2–5 mm beneath the surface. The investigators located enrichment in
+        the fine plaster near its interface with the coarser layer.
+  - edge_id: mogao_earthen_plaster_moisture_record_edge
+    subject: mogao_earthen_plaster_plaster
+    predicate: was exposed to
+    object: mogao_earthen_plaster_humidity
+    evidence:
+    - reference: https://www.getty.edu/publications/virtuallibrary/pdf/9781606061572.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The team monitored the cave air during the July 1996 period of elevated
+        relative humidity at the mural site.
+  - edge_id: mogao_earthen_plaster_isotherm_edge
+    subject: mogao_earthen_plaster_humidity
+    predicate: caused
+    object: mogao_earthen_plaster_liquid
+    evidence:
+    - reference: https://www.getty.edu/publications/virtuallibrary/pdf/9781606061572.pdf
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: A laboratory humidity test on a salt mixture recovered from Cave 85 showed
+        deliquescence at 67% relative humidity. The material contained sodium chloride
+        and sodium sulfate.
+  - edge_id: mogao_earthen_plaster_loss_event_edge
+    subject: mogao_earthen_plaster_humidity
+    predicate: was associated with
+    object: mogao_earthen_plaster_loss
+    evidence:
+    - reference: https://www.getty.edu/publications/virtuallibrary/pdf/9781606061572.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In July 1996, relative humidity in Cave 85 stayed above 65% for nearly
+        11 days, including six consecutive days above 75%. A previously cracked and
+        partly detached piece of painted ceiling plaster fell during this event. The
+        investigators attributed part of the damage to moisture uptake by salts.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -201,3 +300,9 @@ curation_history:
     ambiguous, or names a host/disease/process rather than the defined habitat 'painted
     artwork surface'; suppress automatic exact-synonym retention while preserving
     verbatim source provenance.
+- timestamp: '2026-12-16T23:25:47Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the linked field observations and the salt-mixture test with evidence
+    classes for each. Scientific review 20261216T232508Z-mogao-painted-earthen-plaster.
+  llm_assisted: true
