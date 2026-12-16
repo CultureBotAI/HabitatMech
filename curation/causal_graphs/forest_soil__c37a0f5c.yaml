@@ -69,6 +69,60 @@ causal_graphs:
         soil SIR by 46% relative to the untreated control beneath fine-mesh litterbags. The
         same comparison was not significant when macrofauna could enter the overlying litter.
         No litter respiration or litter decomposition edge is substituted for this soil assay.
+- graph_id: achenkirch_forest_mineral_soil_throughfall_exclusion
+  title: Drying and rewetting of forest mineral soil after throughfall exclusion
+  description: Excluding throughfall for 25 days dried the upper mineral soil in two summers. After
+    the roofs were removed, water content recovered faster in the year with heavy rain.
+  nodes:
+  - node_id: achenkirch_mineral_owner
+    label: forest soil mineral horizon
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.f876b2a17e
+  - node_id: achenkirch_mineral_roof
+    label: Summer throughfall exclusion for 25 days
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: achenkirch_mineral_drying
+    label: Decline of volumetric water content in the upper mineral soil
+    node_type: STATE
+  - node_id: achenkirch_mineral_rewetting
+    label: Quicker recovery at 5 cm after heavy rain in 2008 than after lighter rain in 2009
+    node_type: STATE
+  edges:
+  - edge_id: achenkirch_mineral_treatment_edge
+    subject: achenkirch_mineral_owner
+    predicate: was studied under
+    object: achenkirch_mineral_roof
+    evidence:
+    - reference: DOI:10.1111/j.1365-2486.2012.02696.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In a spruce-dominated forest at Achenkirch in the Austrian Alps, Schindlbacher and colleagues
+        excluded throughfall beneath three roofs for 25 days in each of two summers. The experiment
+        included control, warmed, roofed and combined treatments. Sensors recorded volumetric water
+        content 5 and 15 cm below the top of the mineral soil.
+  - edge_id: achenkirch_mineral_drying_edge
+    subject: achenkirch_mineral_roof
+    predicate: caused
+    object: achenkirch_mineral_drying
+    evidence:
+    - reference: DOI:10.1111/j.1365-2486.2012.02696.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: During roof closure, water content at 5 cm mineral soil depth fell gradually. The authors
+        report minima under the roofs of 33% by volume in 2008 and 27% in 2009. At 15 cm they observed
+        a similar response, generally at higher water contents. The minima describe the roof treatments
+        and are not separately reported means for every treatment combination.
+  - edge_id: achenkirch_mineral_recovery_edge
+    subject: achenkirch_mineral_drying
+    predicate: was followed by
+    object: achenkirch_mineral_rewetting
+    evidence:
+    - reference: DOI:10.1111/j.1365-2486.2012.02696.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In 2008 heavy rain two days after the roof panels came off was followed by rapid moisture
+        recovery at 5 cm mineral soil depth. Rainfall after panel removal was less intense in 2009
+        and moisture returned more slowly to the control levels (Figure 2).
 curation_history:
 - timestamp: '2026-12-10T15:46:11Z'
   curator: codex-gpt-6
@@ -79,4 +133,10 @@ curation_history:
     zero organism count. Distinguish factorial average effects from the specific fine-mesh CP
     contrast, potassium co-addition, field replication and laboratory respiratory capacity.
     No generic carbon-storage, guild-selection or texture-causation claim is added.
+  llm_assisted: true
+- timestamp: '2026-12-16T10:43:48Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the two summer throughfall exclusions and the observed differences in mineral-soil
+    rewetting after removal of the roofs. Scientific review 20261216T104301Z-achenkirch-forest-mineral-soil-drought.
   llm_assisted: true
