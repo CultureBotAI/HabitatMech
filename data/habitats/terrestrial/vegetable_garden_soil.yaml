@@ -95,6 +95,73 @@ causal_graphs:
         of four beds per treatment. The graph retains the observed treatment-response
         direction, not a new significance claim. Neither individual amendment effects
         nor a sole sorption, pH or microbial mediator are established.
+- graph_id: stpaul_small2024_garden_compost_soil_chemistry
+  title: Soil organic matter and extractable phosphorus in composted Saint Paul vegetable
+    beds
+  description: Small et al. compared a high-input municipal compost treatment with
+    beds receiving no compost or fertilizer over seven growing seasons. The measured
+    outcomes were concentrations in the garden topsoil.
+  nodes:
+  - node_id: stpaul_vegetable_garden_soil
+    label: vegetable garden soil
+    grounding: ENVO:00005779
+    node_type: HABITAT
+    description: Outdoor raised vegetable beds at the University of St. Thomas Stewardship
+      Garden in Saint Paul, Minnesota.
+  - node_id: stpaul_high_municipal_compost_comparison
+    label: Annual high-input municipal compost versus no fertilizer or compost
+    node_type: EXPERIMENTAL_FACTOR
+    description: From 2017 to 2023 the garden received annual compost inputs targeted
+      to estimated crop nitrogen demand. The original experiment randomly assigned
+      32 beds to six arms. Five beds received this municipal compost treatment and
+      six received no inputs. The previously used garden soil was mixed and redistributed
+      before treatments began.
+  - node_id: stpaul_soil_organic_matter_loss_on_ignition
+    label: Loss-on-ignition organic matter in the upper 10 cm of vegetable-bed soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: stpaul_soil_bray_p1
+    label: Bray P-1 extractable phosphorus in the upper 10 cm of vegetable-bed soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: stpaul_garden_soil_has_compost_field_comparison
+    subject: stpaul_vegetable_garden_soil
+    predicate: has_experimental_treatment
+    object: stpaul_high_municipal_compost_comparison
+    evidence:
+    - reference: DOI:10.1002/uar2.20055
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Sections 2.1–2.4 and Figure 1. Each 4 m² bed held four vegetable subplots.
+        Municipal compost was mixed into the upper 10 cm each spring in the selected
+        treatment. The no-input plots shared the same initial garden soil. Shrestha
+        et al. (DOI 10.1371/journal.pone.0230996) report the allocation counts for
+        this experiment.
+  - edge_id: stpaul_municipal_compost_had_higher_soil_organic_matter
+    subject: stpaul_high_municipal_compost_comparison
+    predicate: had_higher_measured_value_of
+    object: stpaul_soil_organic_matter_loss_on_ignition
+    evidence:
+    - reference: DOI:10.1002/uar2.20055
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Sections 2.4 and 3.2, Figure 3. From a common initial 9.4% organic matter,
+        the reported year-seven levels were approximately 15% with high municipal
+        compost inputs and 7% with no inputs. Monthly samples in year seven were composites
+        across A subplots within a treatment. This assay gives soil organic matter
+        as a mass fraction.
+  - edge_id: stpaul_municipal_compost_had_higher_soil_bray_p
+    subject: stpaul_high_municipal_compost_comparison
+    predicate: had_higher_measured_value_of
+    object: stpaul_soil_bray_p1
+    evidence:
+    - reference: DOI:10.1002/uar2.20055
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Section 3.3 and Figure 4. Initial Bray P-1 was 75 ppm. High municipal
+        compost had a reported year-seven mean of 120 ppm, while the no-input treatment
+        approached approximately 50 ppm. These are soil-extract measurements from
+        treatment-level composites. The published graph shows individual observations
+        and smoothed trajectories.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -114,3 +181,10 @@ curation_history:
     lead-pool response. Retain the prepared soil, one-source site, four-bed/two-half
     sampling scope and explicit shared-experiment reuse; do not infer component-specific
     or microbial mediation.
+- timestamp: '2026-12-16T00:27:16Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add loss-on-ignition organic matter and Bray P-1 measurements after seven
+    seasons in Saint Paul vegetable beds under high municipal compost or no amendment.
+    Scientific review 20261216T002627Z-st-paul-vegetable-garden-soil-chemistry.
+  llm_assisted: true
