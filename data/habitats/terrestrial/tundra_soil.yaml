@@ -337,6 +337,86 @@ causal_graphs:
       supports: SUPPORT
       notes: On 17 August 1999 the mean soil temperature was 4.8 °C in exclosures
         and 5.7 °C in grazed areas. Thermistors were placed just beneath the moss.
+- graph_id: daring_lake_tundra_soil_mcknight2021_field_nutrients
+  title: Bacterial diversity in Daring Lake tundra soil after long-term nutrient addition
+  description: At Daring Lake, Northwest Territories, Canada, the researchers sampled
+    organic soil in mesic birch hummock tundra. They removed green moss and leaf litter
+    and collected bulk soil, including brown moss, to about 5 cm depth at least 25
+    cm from the shrub bases. In summer 2004, 5 × 7 m plots with similar vegetation,
+    soil and topography were randomly assigned to treatments. The comparison uses
+    five plots receiving combined annual nitrogen and phosphorus additions and five
+    unfertilized control plots. Bulk soil was collected on 30 August 2015 at three
+    locations per plot near different birch shrubs. The three locations were subsamples.
+    Five plots per treatment supplied the independent replication.
+  nodes:
+  - node_id: daring_lake_tundra_soil_soil
+    label: tundra soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.d808a23d62
+    description: At Daring Lake, Northwest Territories, Canada, the researchers sampled
+      organic soil in mesic birch hummock tundra. They removed green moss and leaf
+      litter and collected bulk soil, including brown moss, to about 5 cm depth at
+      least 25 cm from the shrub bases.
+  - node_id: daring_lake_tundra_soil_fertilizer
+    label: Combined nitrogen and phosphorus addition
+    node_type: EXPERIMENTAL_FACTOR
+    description: Field plots received both nutrients annually. Control plots received
+      no nutrient supplementation.
+  - node_id: daring_lake_tundra_soil_phylogenetic_diversity
+    label: Bulk-soil bacterial community with lower phylogenetic diversity
+    node_type: COMMUNITY
+    description: The bacterial assemblage assessed by Faith’s phylogenetic diversity
+      in the collected bulk soil.
+  - node_id: daring_lake_tundra_soil_shannon_diversity
+    label: Bulk-soil bacterial community with lower Shannon diversity
+    node_type: COMMUNITY
+    description: The bacterial assemblage assessed by Shannon diversity in the same
+      bulk-soil samples.
+  edges:
+  - edge_id: daring_lake_tundra_soil_studied_treatment
+    subject: daring_lake_tundra_soil_soil
+    predicate: was studied under
+    object: daring_lake_tundra_soil_fertilizer
+    description: In summer 2004, 5 × 7 m plots with similar vegetation, soil and topography
+      were randomly assigned to treatments. The comparison uses five plots receiving
+      combined annual nitrogen and phosphorus additions and five unfertilized control
+      plots. Bulk soil was collected on 30 August 2015 at three locations per plot
+      near different birch shrubs. The three locations were subsamples. Five plots
+      per treatment supplied the independent replication.
+    evidence:
+    - reference: DOI:10.1080/15230430.2021.1951949
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods, pp. 197–198. The field design included separate single-nutrient
+        and warming treatments. Bulk soil was sampled separately from soil associated
+        with birch roots.
+  - edge_id: daring_lake_tundra_soil_bacterial_pd
+    subject: daring_lake_tundra_soil_fertilizer
+    predicate: resulted in
+    object: daring_lake_tundra_soil_phylogenetic_diversity
+    description: Bacterial communities in the combined nitrogen and phosphorus plots
+      had lower Faith’s phylogenetic diversity than those in the unfertilized plots
+      (P = 0.025).
+    evidence:
+    - reference: DOI:10.1080/15230430.2021.1951949
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Figure 3a, upper left bulk-soil group, and Results, p. 203. P = 0.025
+        compares combined nutrients with the unfertilized control. The omnibus test
+        across treatments gave P = 0.01.
+  - edge_id: daring_lake_tundra_soil_bacterial_shannon
+    subject: daring_lake_tundra_soil_fertilizer
+    predicate: resulted in
+    object: daring_lake_tundra_soil_shannon_diversity
+    description: Bacterial communities in the same fertilized plots had lower Shannon
+      diversity than those in the unfertilized plots (P = 0.046).
+    evidence:
+    - reference: DOI:10.1080/15230430.2021.1951949
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Figure 3a, lower left bulk-soil group, and Results, p. 203. P = 0.046
+        compares combined nutrients with the unfertilized control. The omnibus test
+        across treatments gave P = 0.01.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -395,4 +475,11 @@ curation_history:
   changes: Append the Ny-Ålesund field comparison of moss thickness and August soil
     temperature following seven years of joint grazer exclusion. Scientific review
     20261215T232816Z-ny-alesund-tundra-soil-grazing.
+  llm_assisted: true
+- timestamp: '2026-12-16T02:55:48Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Daring Lake field experiment comparing bacterial phylogenetic and
+    Shannon diversity in tundra bulk soil under combined nutrients and unfertilized
+    conditions. Scientific review 20261216T025449Z-daring-lake-tundra-soil.
   llm_assisted: true
