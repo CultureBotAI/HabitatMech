@@ -86,6 +86,63 @@ causal_graphs:
         P values, numerical effect sizes or mechanisms. The authors use one-way ANOVA
         with LSD comparisons; no separate allocation of the response to canopy removal
         versus debris removal is possible.
+- graph_id: reykir_sitka_spruce_plantation_soil_carbon_and_aggregation
+  title: Mineral soil carbon and aggregation along a geothermal gradient in a planted
+    Sitka spruce stand
+  description: Poeplau and colleagues sampled mineral soil in a planted Icelandic
+    spruce stand ten years after local geothermal warming began. They compared soil
+    organic carbon at two depths and the aggregate fraction across plots.
+  nodes:
+  - node_id: reykir_plantation_soil
+    label: tree plantation soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.ef5c9d42f2
+  - node_id: reykir_plantation_gradient
+    label: Decade of variable geothermal warming under planted Sitka spruce
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: reykir_plantation_carbon
+    label: Depth-specific organic carbon concentration in mineral soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: reykir_plantation_aggregation
+    label: Mass proportion of stable aggregates in upper mineral soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: reykir_plantation_warming_setting
+    subject: reykir_plantation_soil
+    predicate: has_studied_condition
+    object: reykir_plantation_gradient
+    evidence:
+    - reference: DOI:10.5194/soil-6-115-2020
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The Sitka spruce stand at Reykir in Iceland was planted in 1966. In 2008
+        an earthquake changed the geothermal system beneath the stand. In April 2018
+        the authors sampled mineral soil from 30 forest plots along five transects
+        spanning six warming levels (0 to +17.5 °C).
+  - edge_id: reykir_plantation_carbon_gradient
+    subject: reykir_plantation_gradient
+    predicate: inversely_associated_with
+    object: reykir_plantation_carbon
+    evidence:
+    - reference: DOI:10.5194/soil-6-115-2020
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the upper 0–10 cm, bulk soil organic carbon concentration was 75.1
+        g C/kg at the unwarmed reference and 26.5 g C/kg at the warmest level. At
+        20–30 cm the corresponding values were 36.2 and 4.0 g C/kg. Significant contrasts
+        with the reference occurred at +5.8 and +17.5 °C in topsoil and at +17.5 °C
+        in subsoil.
+  - edge_id: reykir_plantation_aggregate_gradient
+    subject: reykir_plantation_gradient
+    predicate: inversely_associated_with
+    object: reykir_plantation_aggregation
+    evidence:
+    - reference: DOI:10.5194/soil-6-115-2020
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The mass proportion of soil in the stable aggregate fraction at 0–10
+        cm decreased from 60.7% at the reference to 28.9% at the warmest level. The
+        paper estimated aggregate mass by fractionating the sampled soil.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -137,4 +194,10 @@ curation_history:
     substitutions for plantation_bulk_august_microbial_biomass_carbon; preserve stable
     identities, treatment directions, assay scope, source evidence and earlier history.
     No new graph or independent experiment is added.
+  llm_assisted: true
+- timestamp: '2026-12-16T00:51:08Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the soil carbon and aggregation contrasts from the Reykir spruce plantation
+    while preserving the earlier canopy-gap graph. Scientific review 20261216T005029Z-hengill-spruce-plantation-soil.
   llm_assisted: true
