@@ -285,6 +285,55 @@ causal_graphs:
         increased the relative proportion of CAZy annotations by 7.9% in the 15-25
         cm layer (reported LME P<0.05). The correlation with ecosystem respiration
         is not represented as proof of gene-level mediation.'
+- graph_id: spitsbergen_moss_depth_and_tundra_soil_thaw
+  title: Moss thickness and thaw of the organic soil layer in mesic tundra
+  description: Deeper moss kept the underlying soil cooler. In plots with 12 cm of
+    moss the organic soil layer thawed four weeks later than in the shallower treatments.
+  nodes:
+  - node_id: gornall_tundra_owner
+    label: area of tundra
+    node_type: HABITAT
+    grounding: ENVO:00000112
+  - node_id: gornall_tundra_cover
+    label: Experimental moss layers 3, 6 or 12 cm thick
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: gornall_tundra_cool
+    label: Temperature of soil beneath the manipulated moss
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: gornall_tundra_thaw
+    label: Date of thaw in the organic soil layer
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: gornall_tundra_cover_edge
+    subject: gornall_tundra_owner
+    predicate: has_studied_condition
+    object: gornall_tundra_cover
+    evidence:
+    - reference: DOI:10.1007/s00442-007-0785-0
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Gornall et al. established 3, 6 and 12 cm moss layers over the soil surface
+        in mesic tundra on Spitsbergen.
+  - edge_id: gornall_tundra_temperature_edge
+    subject: gornall_tundra_cover
+    predicate: reduces_soil_temperature_at_greatest_depth
+    object: gornall_tundra_cool
+    evidence:
+    - reference: DOI:10.1007/s00442-007-0785-0
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The soil beneath the 12 cm moss layer was cooler than the soil beneath
+        the shallower treatments in the field comparison.
+  - edge_id: gornall_tundra_thaw_edge
+    subject: gornall_tundra_cover
+    predicate: delays_thaw_at_greatest_depth
+    object: gornall_tundra_thaw
+    evidence:
+    - reference: DOI:10.1007/s00442-007-0785-0
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Thaw of the organic layer occurred four weeks later under the 12 cm moss
+        layer than in the other treatment plots.
 curation_history:
 - timestamp: '2026-08-13T00:00:00Z'
   curator: claude-opus-5
@@ -307,4 +356,10 @@ curation_history:
     interpretation remain distinct. Habitat/source identity corrections and generated
     projections require their separate maintained-input changes; no generated record
     was hand-edited.
+  llm_assisted: true
+- timestamp: '2026-12-16T01:42:26Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured effect of moss thickness on soil temperature and the timing
+    of thaw in mesic tundra. Scientific review 20261216T014058Z-spitsbergen-tundra-moss-depth.
   llm_assisted: true
