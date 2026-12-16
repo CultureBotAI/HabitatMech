@@ -21,6 +21,64 @@ source_attestations:
   assertion_count: 66
   assertion_unit: ORGANISM
   notes: 3 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: flavoparmelia_thallus_light_and_extracellular_oxygen
+  title: Extracellular oxygen exchange around lichen thallus disks during light and
+    dark periods
+  description: In a laboratory chamber, ten Veldhuis and colleagues followed the oxygen
+    concentration in water around hydrated Flavoparmelia caperata. The study resolves
+    whole-sample oxygen exchange through successive illumination periods.
+  nodes:
+  - node_id: lichen_thallus_associated_environment
+    label: lichen-associated environment
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.5e1a5d695c
+  - node_id: lichen_thallus_light_cycle
+    label: Dark, light and subsequent dark periods for immersed lichen thallus disks
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: lichen_thallus_light_oxygen
+    label: Net oxygen accumulation in the water surrounding illuminated thallus disks
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: lichen_thallus_subsequent_oxygen
+    label: Rate of extracellular oxygen consumption in darkness after light exposure
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: lichen_exchange_experimental_setting
+    subject: lichen_thallus_associated_environment
+    predicate: has_studied_treatment
+    object: lichen_thallus_light_cycle
+    evidence:
+    - reference: PMID:31893333
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The authors measured extracellular dissolved oxygen with electrodes while
+        immersed disks from Flavoparmelia caperata thalli went through dark and illuminated
+        periods. The measurement integrates oxygen exchange by the whole disk sample
+        with the surrounding liquid.
+  - edge_id: lichen_exchange_oxygen_in_light
+    subject: lichen_thallus_light_cycle
+    predicate: increases
+    object: lichen_thallus_light_oxygen
+    evidence:
+    - reference: PMID:31893333
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In the initially air-saturated chamber shown in Figure 1A, dissolved
+        oxygen changed at approximately −215 µM/h during the initial dark period and
+        +275 µM/h in the light. Table 1 reports the same change of sign in all four
+        disk samples tested under initially aerobic conditions.
+  - edge_id: lichen_exchange_post_illumination_oxygen
+    subject: lichen_thallus_light_cycle
+    predicate: followed_by
+    object: lichen_thallus_subsequent_oxygen
+    evidence:
+    - reference: PMID:31893333
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: After illumination, the rate of oxygen consumption in darkness was greater
+        than the initial dark rate in samples 1, 2 and 4 and similar in sample 3.
+        In sample 1 the steady post-illumination rate was −340 µM/h, compared with
+        −215 µM/h initially (Table 1, D3 versus D1).
 curation_history:
 - timestamp: '2026-08-16T00:00:00Z'
   curator: claude-opus-5
@@ -47,3 +105,9 @@ curation_history:
     files the composite lichen thallus under Fungi and the fungal partner supplies
     its nomenclatural identity, making fungi-associated environment the narrowest
     defensible existing genus; the FOODON organism term remains an xref.
+- timestamp: '2026-12-16T00:09:15Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add extracellular oxygen measurements from the initially aerobic light–dark
+    comparisons for Flavoparmelia thalli. Scientific review 20261216T000813Z-lichen-thallus-oxygen-exchange.
+  llm_assisted: true
