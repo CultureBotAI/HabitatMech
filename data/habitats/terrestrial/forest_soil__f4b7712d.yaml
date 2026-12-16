@@ -132,6 +132,84 @@ causal_graphs:
         composition is neither absolute biomass nor enzyme activity, and late cross-feeding
         can label secondary consumers. No inferred nearest-reference protein is used
         as an exact protein example.
+- graph_id: putte_forest_sand_ampoorter2007_traffic
+  title: Dry bulk density in wheel tracks and undisturbed sandy forest soil at Putte
+  description: Site 1 in Putte, the Netherlands, was a 75-year-old Scots pine plantation
+    on sand to loamy sand. The stand occupied former heathland where ploughing had
+    broken the podzol profile. Dry bulk density was measured in intact ring cores
+    from the surface downward. At each depth, seven undisturbed pits supplied four
+    cores each and five tracked pits supplied eight each. Table 2 reports core means
+    and standard deviations. The two depths were sampled in the same pits. Traffic
+    locations were selected and the reference was shared among treatments. The measurements
+    come from one stand and compare sampled positions after traffic. They do not separate
+    the contributions of the two machines or measure a pre-to-post change at the same
+    point.
+  nodes:
+  - node_id: putte_forest_sand_soil
+    label: sandy forest soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.81558d23af
+    description: Site 1 in Putte, the Netherlands, was a 75-year-old Scots pine plantation
+      on sand to loamy sand. The stand occupied former heathland where ploughing had
+      broken the podzol profile.
+  - node_id: putte_forest_sand_traffic
+    label: Harvester and forwarder traffic
+    node_type: EXPERIMENTAL_FACTOR
+    description: During the first mechanized thinning of this stand in 2004, selected
+      locations received one harvester pass and one loaded-forwarder pass. Each pass
+      included a return trip. The authors compared mineral soil within those wheel
+      tracks with nearby soil left undisturbed during thinning.
+  - node_id: putte_forest_sand_density_0_10
+    label: Dry soil bulk density at 0–10 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Dry mass per unit volume of intact mineral soil sampled at 0–10 cm.
+  - node_id: putte_forest_sand_density_10_20
+    label: Dry soil bulk density at 10–20 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Dry mass per unit volume of intact mineral soil sampled at 10–20
+      cm.
+  edges:
+  - edge_id: putte_forest_sand_traffic_comparison
+    subject: putte_forest_sand_soil
+    predicate: was studied under
+    object: putte_forest_sand_traffic
+    description: During the first mechanized thinning of this stand in 2004, selected
+      locations received one harvester pass and one loaded-forwarder pass. Each pass
+      included a return trip. The authors compared mineral soil within those wheel
+      tracks with nearby soil left undisturbed during thinning.
+    evidence:
+    - reference: DOI:10.1016/j.foreco.2007.01.019
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods §§2.1–2.2, Figure 1 and Table 1. Sampling took place in wheel
+        tracks and at a common adjacent reference within Site 1. The field treatment
+        combined both machines.
+  - edge_id: putte_forest_sand_upper_soil
+    subject: putte_forest_sand_traffic
+    predicate: was associated with higher
+    object: putte_forest_sand_density_0_10
+    description: At 0–10 cm, mean dry bulk density was 1,499 ± 102.3 kg/m³ inside
+      the tracks and 1,309 ± 249.9 kg/m³ in the undisturbed reference.
+    evidence:
+    - reference: DOI:10.1016/j.foreco.2007.01.019
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Table 2, Site 1, 0–10 cm. Values are means ± SD. Undisturbed reference
+        group a and tracked H+F group c differ in the authors’ within-depth Tukey
+        comparison.
+  - edge_id: putte_forest_sand_lower_soil
+    subject: putte_forest_sand_traffic
+    predicate: was associated with higher
+    object: putte_forest_sand_density_10_20
+    description: At 10–20 cm, mean dry bulk density was 1,520 ± 124.9 kg/m³ inside
+      the tracks and 1,422 ± 118.1 kg/m³ in the undisturbed reference.
+    evidence:
+    - reference: DOI:10.1016/j.foreco.2007.01.019
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Table 2, Site 1, 10–20 cm. Values are means ± SD. The undisturbed reference
+        and tracked H+F groups carry letters a and bc respectively. Table 1 gives
+        the nested core counts.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -173,3 +251,9 @@ curation_history:
     distinguishing total CO2 stimulation from cellulose-derived DNA labelling. Preserve
     the GOLD sand-context identity and source assertion units; do not assign unmeasured
     CO2 isotope fractions, direct-degrader proteins or causal soil-texture effects.
+- timestamp: '2026-12-16T02:39:21Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Putte Site 1 comparison of mineral-soil dry bulk density in wheel
+    tracks and undisturbed ground at two depths. Scientific review 20261216T023824Z-putte-sandy-forest-soil.
+  llm_assisted: true
