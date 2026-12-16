@@ -48,6 +48,12 @@ curation_history:
     Preserve the cited intervention, measured endpoint and inference limits; this example does
     not establish comprehensive mechanism coverage for the habitat.
   llm_assisted: true
+- timestamp: '2026-12-16T03:16:49Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Record the effect of field liming on maturity-stage soil pH and DTPA-extractable cadmium
+    around rice roots in flooded plots. Scientific review 20261216T031602Z-xiangtan-paddy-soil-liming.
+  llm_assisted: true
 causal_graphs:
 - graph_id: contaminated_paddy_chen2019_molybdate_response
   title: Molybdate changes porewater dimethylarsenate and sulfate in contaminated paddy soil
@@ -210,3 +216,55 @@ causal_graphs:
         DMAs, with SE bars from three replicates. The graph makes no separate significance,
         exact conversion-yield or CO2-mass-balance claim; the article explicitly did not measure
         CO2 concentration.
+- graph_id: xiangtan_liming_flooded_paddy_rhizosphere
+  title: Lime addition, soil pH and extractable cadmium in a flooded Xiangtan rice paddy
+  description: At rice maturity, limed plots had higher rhizosphere soil pH and less DTPA-extractable
+    cadmium than unlimed plots under the same flooding regime. Each treatment had three replicate
+    field plots.
+  nodes:
+  - node_id: xiangtan_flooded_owner
+    label: contaminated paddy field soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.8dbd5ff857
+  - node_id: xiangtan_flooded_lime
+    label: Lime addition at tillering versus no lime under continuous flooding
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: xiangtan_flooded_ph
+    label: Rhizosphere soil pH at rice maturity
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: xiangtan_flooded_cadmium
+    label: DTPA-extractable rhizosphere soil cadmium at rice maturity
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: xiangtan_flooded_exposure_edge
+    subject: xiangtan_flooded_owner
+    predicate: was_subject_to
+    object: xiangtan_flooded_lime
+    evidence:
+    - reference: DOI:10.3390/ijerph16030498
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The investigators applied 1,500 kg lime per hectare at tillering in flooded plots. Both
+        the unlimed and limed treatments had three 35 m² plots with the same 3–5 cm standing-water
+        regime.
+  - edge_id: xiangtan_flooded_ph_edge
+    subject: xiangtan_flooded_lime
+    predicate: increased
+    object: xiangtan_flooded_ph
+    evidence:
+    - reference: DOI:10.3390/ijerph16030498
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: On 10 November the mean pH in soil shaken from rice roots was 6.38 in limed flooded
+        plots and 6.02 in their unlimed flooded controls (Table 3).
+  - edge_id: xiangtan_flooded_cadmium_edge
+    subject: xiangtan_flooded_lime
+    predicate: decreased
+    object: xiangtan_flooded_cadmium
+    evidence:
+    - reference: DOI:10.3390/ijerph16030498
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At maturity, the authors reported 21.6% less DTPA-extractable cadmium in limed flooded
+        soil than its unlimed flooded control. Table 3 distinguishes these treatment means at p <
+        0.05.
