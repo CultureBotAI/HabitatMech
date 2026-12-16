@@ -21,6 +21,12 @@ curation_history:
     graph/node/edge identifier. These items are NO_QUOTE, not validated abstract quotations.
     No evidence exception is added; strict evidence revalidation is pending.'
   llm_assisted: true
+- timestamp: '2026-12-16T01:01:44Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Damxung field comparison and distinguish whole-soil from fine-fraction nutrient
+    measurements. Scientific review 20261216T010109Z-damxung-meadow-bulk-soil-warming.
+  llm_assisted: true
 causal_graphs:
 - graph_id: meadow_bulk_soil_li2020_ammonium_chloride_response
   title: Ammonium chloride increases fourth-week net nitrate accumulation in meadow-soil aggregates
@@ -84,3 +90,54 @@ causal_graphs:
         P value or effect size is assigned. The experiment did not characterize the microbial
         community; porosity correlations, oxygen explanations, nitrifier identity, enzyme mediation,
         nitrate leaching and field flux are not represented.'
+- graph_id: damxung_meadow_bulk_soil_warming_and_nutrient_partitioning
+  title: Five years of field warming and nutrient partitioning in Damxung meadow soil
+  description: Randomized open-top chamber plots were compared with ambient plots. Guan and colleagues
+    separately determined nutrient contents in composite bulk soil and in its isolated size fractions.
+  nodes:
+  - node_id: damxung_meadow_soil
+    label: meadow bulk soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.0ecf3c076e
+  - node_id: damxung_meadow_chambers
+    label: Five years of passive year-round field warming in an alpine meadow
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: damxung_meadow_bulk_nutrients
+    label: Organic carbon, total nitrogen and total phosphorus contents in whole bulk soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: damxung_meadow_fine_nutrients
+    label: Organic carbon, nitrogen and phosphorus associated with the silt and clay fraction
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: damxung_meadow_warming_trial
+    subject: damxung_meadow_soil
+    predicate: has_studied_condition
+    object: damxung_meadow_chambers
+    evidence:
+    - reference: DOI:10.17221/715/2017-PSE
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In July 2010 the authors assigned passive year-round warming and ambient control treatments
+        within five replicate blocks at Damxung alpine meadow. In June 2015 five cores from 0–20
+        cm were composited for each plot.
+  - edge_id: damxung_meadow_bulk_comparison
+    subject: damxung_meadow_chambers
+    predicate: showed_no_significant_difference_in
+    object: damxung_meadow_bulk_nutrients
+    evidence:
+    - reference: DOI:10.17221/715/2017-PSE
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Bulk-soil organic carbon, total nitrogen and total phosphorus content did not differ
+        significantly between warmed and ambient plots at the 0.05 level (Figure 2).
+  - edge_id: damxung_meadow_fine_fraction_response
+    subject: damxung_meadow_chambers
+    predicate: increased
+    object: damxung_meadow_fine_nutrients
+    evidence:
+    - reference: DOI:10.17221/715/2017-PSE
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: For the material passing the 0.053-mm sieve, the carbon, nitrogen and phosphorus contents
+        expressed per unit of soil were 46.8%, 81.9% and 91.0% higher in warmed plots, respectively
+        (all P < 0.05).
