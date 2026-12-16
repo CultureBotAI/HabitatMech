@@ -93,6 +93,88 @@ causal_graphs:
         two hours. Measured reducing-group release establishes extract activity. Results
         report no significant abundance-activity correlation for xylanase; no such
         causal correspondence is inferred.
+- graph_id: changbai_leaf_litterfall_autumn_mass_loss
+  title: Autumn light filters and loss of birch and oak leaf litter mass in a Changbai
+    forest gap
+  description: At the Changbai Mountain Forest Ecosystem Research Station in Jilin,
+    China, litterboxes were pinned to the soil surface in four blocks in each of two
+    plots, one in a forest gap and one in the understorey. The selected comparison
+    is within the gap, in boxes deployed in October 2020 and collected on 6 December
+    after 60 days. Mass loss was calculated from initial and recovered ash-free dry
+    mass. Figure 2A expresses the interval loss as a percentage of starting mass per
+    day. Figure 3A expresses the full-spectrum minus filtered mass loss relative to
+    the filtered value. These ratios refer to the same autumn cohort and collection
+    dates.
+  nodes:
+  - node_id: changbai_leaf_litterfall_material
+    label: leaf litterfall
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.62854e626f
+    description: Detached, senescent birch and oak leaves studied in a temperate mixed
+      forest in northeastern China.
+  - node_id: changbai_leaf_litterfall_filters
+    label: Full-spectrum versus ultraviolet and blue-green attenuating litterbox filters
+    node_type: EXPERIMENTAL_FACTOR
+    description: A transparent filter transmitted approximately 95% of sunlight above
+      280 nm. The comparison filter attenuated wavelengths below 580 nm, including
+      ultraviolet, blue and green light. A third treatment attenuated ultraviolet
+      below 400 nm. All three treatments used litterboxes.
+  - node_id: changbai_leaf_litterfall_birch_loss
+    label: Asian white birch leaf litter mass loss
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Average daily loss of initial ash-free litter mass during autumn
+      exposure.
+  - node_id: changbai_leaf_litterfall_oak_loss
+    label: Mongolian oak leaf litter mass loss
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Average daily loss of initial ash-free litter mass during the same
+      exposure.
+  edges:
+  - edge_id: changbai_litter_field_filters
+    subject: changbai_leaf_litterfall_material
+    predicate: was studied under
+    object: changbai_leaf_litterfall_filters
+    description: At the Changbai Mountain Forest Ecosystem Research Station in Jilin,
+      China, litterboxes were pinned to the soil surface in four blocks in each of
+      two plots, one in a forest gap and one in the understorey. The selected comparison
+      is within the gap, in boxes deployed in October 2020 and collected on 6 December
+      after 60 days.
+    evidence:
+    - reference: DOI:10.1186/s13717-024-00528-2
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods, Litter collection, Experimental design and Litterbox deployment
+        and collection. Leaves collected in 2019 were deployed after drying and storage.
+        Four blocks of boxes were placed at random on the soil surface within the
+        gap plot.
+  - edge_id: changbai_litter_birch_mass_loss
+    subject: changbai_leaf_litterfall_filters
+    predicate: increased
+    object: changbai_leaf_litterfall_birch_loss
+    description: Birch litter lost about 0.40% of its initial mass per day under the
+      full-spectrum filter and about 0.35% per day under the filter attenuating wavelengths
+      below 580 nm. The reported relative increase was 16%.
+    evidence:
+    - reference: DOI:10.1186/s13717-024-00528-2
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Figures 2A and 3A, Asian white birch, gap, autumn canopy opening. The
+        full-spectrum and below-580-nm attenuation treatments have different significance
+        letters. The filter excluding ultraviolet alone was intermediate.
+  - edge_id: changbai_litter_oak_mass_loss
+    subject: changbai_leaf_litterfall_filters
+    predicate: increased
+    object: changbai_leaf_litterfall_oak_loss
+    description: Oak litter lost about 0.33% of its initial mass per day under the
+      full-spectrum filter and about 0.24% per day under the filter attenuating wavelengths
+      below 580 nm. The reported relative increase was 35%.
+    evidence:
+    - reference: DOI:10.1186/s13717-024-00528-2
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Figures 2A and 3A, Mongolian oak, gap, autumn canopy opening. The full-spectrum
+        and below-580-nm attenuation treatments have different significance letters.
+        The no-UV treatment shares the full-spectrum significance group.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -160,4 +242,10 @@ curation_history:
     in the broader plant-litter graph; these attachments are not independent replication.
     Preserve the cited intervention, measured endpoint and inference limits; this
     example does not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-16T01:45:12Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Changbai forest-gap comparison of ash-free leaf litter mass loss
+    under spectral filters. Scientific review 20261216T014427Z-changbai-leaf-litterfall.
   llm_assisted: true
