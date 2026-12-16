@@ -169,6 +169,104 @@ causal_graphs:
       notes: Figure 3B reports an ash effect on estimated aluminum-adsorbed phosphorus
         (P = 0.009). The authors give 4.4 mmol P/kg with ash alone, 1.9 with ash and
         nitrogen, 1.2 in the control and 0.7 with nitrogen alone.
+- graph_id: simoncouche_boreal_fibric_horizon_temperature_respiration
+  title: Temperature and carbon dioxide production by fibric forest-floor soil at
+    Simoncouche
+  description: Marty et al. measured respiration of soil composites from a boreal
+    black spruce stand. The experiment distinguishes an immediate laboratory temperature
+    response from the respiration of soils with different field-warming histories.
+  nodes:
+  - node_id: simoncouche_soil
+    label: boreal forest soil O horizon
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.3d33a253af
+  - node_id: simoncouche_assay
+    label: Laboratory temperature assigned to aliquots of field-control fibric soil
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: simoncouche_warming
+    label: Nine years of spring and early-summer soil warming in field plots
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: simoncouche_resp
+    label: Respiration of root-sieved fibric soil at 16 and 32 °C
+    node_type: BIOLOGICAL_PROCESS
+  - node_id: simoncouche_warm_resp
+    label: Respiration of recovered fibric soil at a common 40 °C
+    node_type: BIOLOGICAL_PROCESS
+  edges:
+  - edge_id: simoncouche_lab_soil
+    subject: simoncouche_soil
+    predicate: was studied under
+    object: simoncouche_assay
+    description: Fibric soil collected from each of three field-control plots was
+      split across laboratory temperatures.
+    evidence:
+    - reference: https://doi.org/10.1371/journal.pone.0226909
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: The frozen GOLD node describes the organic horizon of boreal forest soil.
+        Marty et al. explicitly sampled the fibric F horizon beneath the litter at
+        5–10 cm in a mature black spruce stand at Simoncouche, Québec. This field
+        site is an independent habitat example. Three slope positions each contained
+        a control, soil-warming, canopy-nitrogen and combined treatment plot in the
+        randomized field design. The 2008–2016 warming raised soil temperature by
+        2–4 °C on average at the 15–20 cm reference depth during April–July. Four
+        cores per plot were composited in October 2016. Each root-sieved composite
+        was split among assigned laboratory temperatures. Carbon dioxide production
+        was measured from the change in gas concentration over time, corrected for
+        blanks and normalized to soil carbon.
+  - edge_id: simoncouche_higher_assay_resp
+    subject: simoncouche_assay
+    predicate: increased
+    object: simoncouche_resp
+    description: All three plot composites produced CO₂-C faster at 32 °C than at
+      16 °C.
+    evidence:
+    - reference: https://doi.org/10.1371/journal.pone.0226909
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: S1 Data, Sheet1 rows 2–4, control plots 420, 435 and 449. At 16 and 32
+        °C the paired respiration rates were 21.92 and 83.98, 17.53 and 59.78, and
+        10.12 and 36.62 µg CO₂-C g⁻¹ soil C h⁻¹, respectively. The three-plot means
+        were 16.52 and 60.12. Each pair comes from aliquots of the same plot composite.
+        Figure 2 and the workbook legend report the unit on a carbon basis.
+  - edge_id: simoncouche_field_soil
+    subject: simoncouche_soil
+    predicate: was studied under
+    object: simoncouche_warming
+    description: The factorial field experiment included warmed and unwarmed plots
+      at each of three slope positions.
+    evidence:
+    - reference: https://doi.org/10.1371/journal.pone.0226909
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Three slope positions each contained a control, soil-warming, canopy-nitrogen
+        and combined treatment plot in the randomized field design. The 2008–2016
+        warming raised soil temperature by 2–4 °C on average at the 15–20 cm reference
+        depth during April–July. Four cores per plot were composited in October 2016.
+        Each root-sieved composite was split among assigned laboratory temperatures.
+        Carbon dioxide production was measured from the change in gas concentration
+        over time, corrected for blanks and normalized to soil carbon.
+  - edge_id: simoncouche_field_laboratory_resp
+    subject: simoncouche_warming
+    predicate: was followed by a higher mean rate of
+    object: simoncouche_warm_resp
+    description: Inside-plot soil from the warmed treatments had a higher mean respiration
+      rate at the common laboratory temperature.
+    evidence:
+    - reference: https://doi.org/10.1371/journal.pone.0226909
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: S1 Data, Sheet1 rows 2–13, experimental plots only. At the common 40
+        °C laboratory temperature, the six composites from field-warmed plots averaged
+        156.59 ± 31.92 versus 95.84 ± 35.14 µg CO₂-C g⁻¹ soil C h⁻¹ for six unwarmed
+        plots (recalculated mean ± sample SD). Each group includes three plots at
+        each canopy-nitrogen level. These are sample means at an unusually high assay
+        temperature. The main text reports 125.6 ± 47.6 versus 93.3 ± 28.6 at 40 °C
+        and 14.05 ± 2.79 versus 16.07 ± 3.93 at 16 °C. All four means and SDs reproduce
+        only when rows for untreated soil outside each plot are pooled under the neighboring
+        plot treatment with the experimental samples. The study reports no test specific
+        to the recalculated six-versus-six means. Its P values for the printed pooled
+        comparisons cannot test the inside-only contrast.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -244,4 +342,11 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the two estimated phosphorus responses to wood ash in the sampled boreal
     organic horizon. Scientific review 20261215T213644Z-rodalund-boreal-organic-horizon.
+  llm_assisted: true
+- timestamp: '2026-12-16T20:06:29Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the temperature response of fibric organic-horizon soil and the descriptive
+    inside-plot field-warming contrast at a common laboratory temperature. Scientific
+    review 20261216T200609Z-simoncouche-boreal-fibric-soil.
   llm_assisted: true
