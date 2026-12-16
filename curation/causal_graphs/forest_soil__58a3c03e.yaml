@@ -7,6 +7,12 @@ curation_history:
     litter, isotope, potential-enzyme, biomarker and DNA-composition responses. Preserve identity,
     source assertions, parent semantics and native status.
   llm_assisted: true
+- timestamp: '2026-12-16T15:06:37Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the three Oi-layer responses while retaining the Swedish trenching experiment.
+    Scientific review 20261216T150509Z-southern-appalachian-forest-organic-horizon.
+  llm_assisted: true
 causal_graphs:
 - graph_id: organic_forest_soil_root_disruption_responses
   title: 'Forest soil in the organic layer: measured responses to disruption of tree-root connections'
@@ -150,3 +156,67 @@ causal_graphs:
         compositional endpoint is not an absolute population count. The relative abundance and
         vertical distribution of saprotrophic Agaricomycetes did not significantly change, so
         no compensating saprotroph-proliferation edge is asserted.
+- graph_id: conasauga_forest_organic_horizon_mass_carbon_nitrogen
+  title: Loss of surface organic-horizon mass, carbon and nitrogen following understory burning
+  description: Understory burning in southern Appalachian oak–pine forest reduced dry mass and estimated
+    carbon and nitrogen stocks in the surface Oi horizon. Adjacent subplots were sampled one week
+    before and one week after the burn.
+  nodes:
+  - node_id: conasauga_forest_oi_owner
+    label: forest soil organic horizon
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.037e9fd186
+  - node_id: conasauga_forest_oi_burn
+    label: Field understory burn in mixed oak–pine forest
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: conasauga_forest_oi_mass
+    label: Dry mass per hectare of surface Oi material
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: conasauga_forest_oi_carbon
+    label: Carbon stock per hectare of surface Oi material
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: conasauga_forest_oi_nitrogen
+    label: Nitrogen stock per hectare of surface Oi material
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: conasauga_forest_oi_study_edge
+    subject: conasauga_forest_oi_owner
+    predicate: had its surface Oi layer sampled before and after
+    object: conasauga_forest_oi_burn
+    evidence:
+    - reference: DOI:10.1016/j.foreco.2003.10.021
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Hubbard and colleagues sampled surface Oi litter in adjacent forest-floor subplots one
+        week before and one week after understory burning in mixed oak–pine stands in the Conasauga
+        River watershed.
+  - edge_id: conasauga_forest_oi_mass_edge
+    subject: conasauga_forest_oi_burn
+    predicate: reduced
+    object: conasauga_forest_oi_mass
+    evidence:
+    - reference: DOI:10.1016/j.foreco.2003.10.021
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Mean dry mass of the Oi layer fell from 6,028 to 1,833 kg/ha. Table 1 reports the before–after
+        decrease as significant at the study threshold of P < 0.1.
+  - edge_id: conasauga_forest_oi_carbon_edge
+    subject: conasauga_forest_oi_burn
+    predicate: reduced
+    object: conasauga_forest_oi_carbon
+    evidence:
+    - reference: DOI:10.1016/j.foreco.2003.10.021
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The estimated Oi carbon pool fell from 3,105 to 901 kg C/ha, using the litter mass and
+        measured carbon content. Table 2 marks this decrease significant at P < 0.1.
+  - edge_id: conasauga_forest_oi_nitrogen_edge
+    subject: conasauga_forest_oi_burn
+    predicate: reduced
+    object: conasauga_forest_oi_nitrogen
+    evidence:
+    - reference: DOI:10.1016/j.foreco.2003.10.021
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The estimated Oi nitrogen pool fell from 58.1 to 15.1 kg N/ha, using the litter mass
+        and measured nitrogen content. Table 2 marks this decrease significant at P < 0.1.
