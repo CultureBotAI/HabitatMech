@@ -365,7 +365,8 @@ causal_graphs:
     cover agricultural ammonia oxidizers and the wider microbial nitrogen network.
     The graph does not represent one experiment or imply a universal response size,
     nitrifier composition, net nitrate accumulation or nitrogen loss in every agricultural
-    soil.
+    soil. Di and Cameron measured nitrate export in drainage from intact pasture-soil
+    lysimeters under a simulated urine patch and irrigation regime.
   nodes:
   - node_id: agricultural_soil
     label: agricultural soil
@@ -393,14 +394,22 @@ causal_graphs:
     label: nitrate pool
     node_type: CHEMICAL
   - node_id: nitrogen_loss
-    label: nitrogen loss
-    node_type: BIOLOGICAL_PROCESS
+    label: nitrate nitrogen exported in soil drainage
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Nitrate-N mass transported in percolating water, expressible as a
+      load per unit soil area over time.
   - node_id: nitrous_oxide
     label: nitrous oxide
     node_type: CHEMICAL
   - node_id: nitrification_inhibitors
     label: nitrification inhibitors
     node_type: CHEMICAL
+  - node_id: templeton_pasture_nitrification_inhibitor_treatment
+    label: dicyandiamide treatment of irrigated Templeton pasture soil
+    node_type: EXPERIMENTAL_FACTOR
+    description: The inhibitor was applied once in May or twice in May and August
+      2002. Both treated arms and the inhibitor-free comparison received the same
+      urea fertilizer and dairy-cow urine.
   edges:
   - edge_id: agriculture_controls_fertilizer_inputs
     subject: agricultural_soil
@@ -483,10 +492,11 @@ causal_graphs:
       evidence_source: REVIEW
   - edge_id: nitrification_contributes_to_n_loss
     subject: microbial_nitrification
-    predicate: contributes to
+    predicate: can supply nitrate for
     object: nitrogen_loss
-    description: Nitrification supplies nitrate that can subsequently leave agricultural
-      soil through leaching.
+    description: Nitrate formed by nitrification can enter soil drainage when water
+      percolates through the profile. Actual export depends on nitrate availability
+      and water transport.
     evidence:
     - reference: PMID:22936929
       notes: 'Shen et al. 2012, introduction: nitrification can increase nitrate available
@@ -532,6 +542,36 @@ causal_graphs:
         error bars are not treated as independent biological replication. This supports
         a conditional inhibitor example, not universal bacterial dominance or field
         nitrate loss.'
+  - edge_id: agricultural_soil_has_templeton_lysimeter_treatment
+    subject: agricultural_soil
+    predicate: was studied under
+    object: templeton_pasture_nitrification_inhibitor_treatment
+    description: Irrigated pasture-soil monoliths received matched nitrogen inputs
+      with or without dicyandiamide at a field lysimeter facility near Lincoln, New
+      Zealand.
+    evidence:
+    - reference: DOI:10.1080/00288233.2004.9513604
+      supports: SUPPORT
+      evidence_source: MESOCOSM
+      notes: Methods, pp. 352–354. Nine 1.2-m-deep Templeton fine sandy loam monoliths
+        with pasture were allocated randomly to three treatments, three lysimeters
+        per arm. The experiment simulated dairy urine deposition, grazing and irrigation.
+  - edge_id: templeton_inhibitor_reduced_drainage_nitrate_export
+    subject: templeton_pasture_nitrification_inhibitor_treatment
+    predicate: decreased
+    object: nitrogen_loss
+    description: Annual nitrate-N leaching was lower in both inhibitor arms than in
+      the corresponding inhibitor-free urine-plus-urea treatment.
+    evidence:
+    - reference: DOI:10.1080/00288233.2004.9513604
+      supports: SUPPORT
+      evidence_source: MESOCOSM
+      notes: Results and Figure 3A, pp. 354–356. Annual nitrate-N loads were about
+        85 kg N ha⁻¹ in the matched untreated arm and 20–22 kg N ha⁻¹ across the one-
+        and two-application arms (P < 0.05 versus untreated). The authors calculated
+        annual loads from measured leachate concentrations and corresponding drainage
+        volumes. They found no detectable difference between the treated arms. The
+        experiment did not measure the rate or source fraction of nitrate formation.
 - graph_id: agricultural_soil_acetylene_incubation
   title: Acetylene changes mineral nitrogen pools in an agricultural-soil incubation
   description: A controlled Craibstone soil incubation provides a primary experimental
@@ -747,4 +787,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the measured bulk density and total porosity responses to wheel compaction
     in agricultural soil. Scientific review 20261216T014636Z-reckenholz-agricultural-soil-compaction.
+  llm_assisted: true
+- timestamp: '2026-12-16T11:45:38Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Identify nitrate-N export in soil drainage as the leaching endpoint and
+    add the direct Templeton lysimeter comparison. Scientific review 20261216T114519Z-lincoln-agricultural-soil-nitrate-leaching.
   llm_assisted: true
