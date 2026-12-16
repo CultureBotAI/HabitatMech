@@ -54,6 +54,72 @@ causal_graphs:
       evidence_source: LABORATORY
       notes: Table 2 reports increased rates in both selected ponds. The reported significance
         test covers the full experiment; no separate trough-only test is asserted.
+- graph_id: sas2_palsa_pond_summer_diffusive_gas_exchange
+  title: Summer gas exchange at pond surfaces in the SAS2 palsa peatland
+  description: In August samples from five ponds at SAS2, calculated diffusive exchange indicated
+    CO₂ and CH₄ release to the atmosphere and N₂O uptake by the water. The pond CO₂ flux median exceeded
+    the median from chambers on nearby bare peat.
+  nodes:
+  - node_id: sas2_pond_owner
+    label: thermokarst pond
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.19733b3f98
+  - node_id: sas2_pond_surface
+    label: August surface water at five SAS2 ponds
+    node_type: HABITAT
+  - node_id: sas2_pond_co2
+    label: Carbon dioxide efflux and its comparison with bare peat
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: sas2_pond_ch4
+    label: Positive diffusive methane flux to the atmosphere
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: sas2_pond_n2o
+    label: Net diffusive nitrous oxide uptake by pond water
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: sas2_pond_site_edge
+    subject: sas2_pond_owner
+    predicate: was studied at
+    object: sas2_pond_surface
+    evidence:
+    - reference: DOI:10.1029/2025JG009509
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At SAS2 in Nunavik the investigators sampled five ponds associated with degrading peat
+        palsas in August 2021 and 2022. The archive contains eight site-date rows labeled Surface,
+        spanning two emerging and three mature ponds. The wind-based model estimates diffusive exchange
+        from dissolved gases at the air–water interface.
+  - edge_id: sas2_pond_carbon_edge
+    subject: sas2_pond_surface
+    predicate: had
+    object: sas2_pond_co2
+    evidence:
+    - reference: DOI:10.5683/SP3/RCRCTT
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: All eight surface-water rows had positive estimated CO₂ fluxes, ranging from 55.6 to
+        660.6 mmol C m⁻² d⁻¹. Across the eight site-dates the median was 357.9. The 17 bare-peat
+        chamber observations at 11 sites had a median of 31.5 in the same units.
+  - edge_id: sas2_pond_methane_edge
+    subject: sas2_pond_surface
+    predicate: had
+    object: sas2_pond_ch4
+    evidence:
+    - reference: DOI:10.5683/SP3/RCRCTT
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: All eight surface-water estimates indicated methane release. Values ranged from 0.53
+        to 25.63 mmol C m⁻² d⁻¹. This is the diffusive component during the August sampling.
+  - edge_id: sas2_pond_nitrous_edge
+    subject: sas2_pond_surface
+    predicate: had
+    object: sas2_pond_n2o
+    evidence:
+    - reference: DOI:10.5683/SP3/RCRCTT
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: All eight surface-water estimates indicated uptake of N₂O, ranging from −11.76 to −2.49
+        µmol N m⁻² d⁻¹. The sign describes net diffusive exchange across the surface.
 curation_history:
 - timestamp: '2026-12-11T23:53:41Z'
   curator: codex-gpt-6
@@ -64,4 +130,10 @@ curation_history:
     atmospheric fluxes. Polygonal ponds are outside this graph's selected context. Preserve
     the cited intervention, measured endpoint and inference limits; this example does not establish
     comprehensive mechanism coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-16T20:15:09Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add observed directions of diffusive gas exchange in five SAS2 ponds and the contemporaneous
+    bare-peat comparison. Scientific review 20261216T201426Z-sas2-palsa-ponds-and-peat-gas-exchange.
   llm_assisted: true
