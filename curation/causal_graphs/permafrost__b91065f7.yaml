@@ -68,6 +68,93 @@ causal_graphs:
         pairwise P value is asserted; Table 3 tests temperature across center horizons
         together. Permafrost methane remained only trace, and the observation does
         not establish causal competition by iron reducers.'
+- graph_id: kursflaket_mire_frozen_silt_temperature_thickness
+  title: Ground temperatures and permafrost thickness beneath Kursflaket mire
+  description: Boreholes at one peat mire documented warming in frozen silt at 3 m and thinning of
+    the local permafrost body. At one mire site, an original borehole provided hourly readings during
+    one week in May and one in September in sampled years from 1980 to 2002. Two new boreholes at
+    the site recorded twice daily from April 2008. The year-round record used here runs from 1 May
+    2008 to 30 April 2009.
+  nodes:
+  - node_id: kursflaket_frozen_wetland_soil
+    label: wetland permafrost
+    node_type: HABITAT
+    description: Perennially frozen soil beneath the peat cover of Kursflaket mire.
+    grounding: habitatmech:GOLD.6d092784ef
+  - node_id: kursflaket_mire_boreholes
+    label: Kursflaket mire-edge borehole monitoring site
+    node_type: HABITAT
+    description: Johansson and colleagues monitored perennially frozen mineral silt beneath a peat
+      plateau at the edge of Kursflaket mire near Abisko in subarctic Sweden. The peat cover was
+      0.6–0.9 m thick. The mire’s mean active-layer thickness in 2008 was 0.69 m.
+  - node_id: kursflaket_frozen_silt_september_temperature
+    label: September ground temperature at 3 m in frozen silt
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Weekly September readings from the original borehole in sampled years from 1980
+      to 2002.
+  - node_id: kursflaket_five_metre_annual_temperature
+    label: Annual temperature at 5 m in frozen silt
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Summary of twice-daily readings in each of two new boreholes over one full year.
+  - node_id: kursflaket_permafrost_thickness
+    label: Estimated thickness of the permafrost body
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Thickness inferred from vertical ground-temperature profiles in the original and
+      replacement boreholes.
+  edges:
+  - edge_id: kursflaket_soil_monitored
+    subject: kursflaket_frozen_wetland_soil
+    predicate: was monitored at
+    object: kursflaket_mire_boreholes
+    description: Johansson and colleagues monitored perennially frozen mineral silt beneath a peat
+      plateau at the edge of Kursflaket mire near Abisko in subarctic Sweden. The peat cover was
+      0.6–0.9 m thick. The mire’s mean active-layer thickness in 2008 was 0.69 m.
+    evidence:
+    - reference: DOI:10.1007/s13280-011-0163-3
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Site Description, Table 1 and Figure 2. Depths are below the ground surface. The historical
+        borehole and its two replacements represent one site.
+  - edge_id: kursflaket_september_trend
+    subject: kursflaket_mire_boreholes
+    predicate: recorded a warming trend in
+    object: kursflaket_frozen_silt_september_temperature
+    description: At 3 m depth in the original borehole the fitted third-week-of-September ground-temperature
+      increase over 1980–2002 was 0.4 °C (reported R² = 0.75, p = 0.02). The authors detected no
+      September trend at 5 or 8 m and no May trend at 3 m.
+    evidence:
+    - reference: DOI:10.1007/s13280-011-0163-3
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Methods, Results and Figure 4a. The reported increase is from a robust regression against
+        time. Sampled years have gaps.
+  - edge_id: kursflaket_five_metre_record
+    subject: kursflaket_mire_boreholes
+    predicate: recorded
+    object: kursflaket_five_metre_annual_temperature
+    description: At 5 m both new boreholes recorded a mean annual ground temperature of −0.16 °C,
+      with minimum −0.17 °C and maximum −0.14 °C, from 1 May 2008 to 30 April 2009. The two observations
+      come from the same mire site.
+    evidence:
+    - reference: DOI:10.1594/PANGAEA.811721
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Kursflaket Table 3 archive, KF-1 and KF-2 at 5 m. These are two monitoring holes, each
+        with a minimum, maximum and mean. No independent mire replication or error bars were reported.
+  - edge_id: kursflaket_estimated_thinning
+    subject: kursflaket_mire_boreholes
+    predicate: showed a decrease in
+    object: kursflaket_permafrost_thickness
+    description: From the temperature profiles the authors estimated permafrost thickness of approximately
+      15 m in 1980, 13 m in 2002 and 9 m in 2009. The first two profiles use September readings and
+      the last uses annual means from the replacement boreholes.
+    evidence:
+    - reference: DOI:10.1007/s13280-011-0163-3
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Permafrost Thickness and Figure 5. Table 3 identifies positive temperatures below the
+        remaining frozen body in 2008–2009. The profile comparison gives an estimated thickness,
+        not a measured subsidence rate.
 curation_history:
 - timestamp: '2026-12-10T12:16:24Z'
   curator: codex-gpt-6
@@ -75,4 +162,10 @@ curation_history:
   changes: Added a source-scoped Barrow permafrost incubation example from DOI:10.1111/gcb.12762.
     Preserve minted identity, source paths, assertion units and SEEDED status; no
     original GOLD source membership is inferred.
+  llm_assisted: true
+- timestamp: '2026-12-16T09:58:27Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Kursflaket frozen-silt trend, annual temperature and profile-based thickness comparison.
+    Scientific review 20261216T095753Z-kursflaket-wetland-permafrost.
   llm_assisted: true
