@@ -190,6 +190,90 @@ causal_graphs:
         differ together, so this edge represents the joint comparison. The paper explicitly
         calls for direct enzyme characterization; the RNA result does not prove high-affinity
         uc/ah catalysis or urea transfer between partners.'
+- graph_id: canyonlands_jech2023_biological_soil_crust_field_recovery
+  title: Pigment, polysaccharide and aggregate stability in recovering Canyonlands
+    biological soil crusts
+  description: After experimental removal of biological soil crusts at two field sites
+    in the Needles District, Utah, the authors compared surface-soil chemistry immediately
+    after scraping and 1.5 years later. They assessed aggregate stability at the later
+    visit.
+  nodes:
+  - node_id: canyonlands_soil_crust
+    label: soil crust
+    grounding: habitatmech:GOLD.b1b5044bde
+    node_type: HABITAT
+    description: The field plots sampled a biological subset of this broader soil-crust
+      class on sandy loams in Canyonlands National Park.
+  - node_id: canyonlands_scraped_plot_recovery
+    label: Surface soil 1.5 years after biological crust removal
+    node_type: EXPERIMENTAL_FACTOR
+    description: The researchers removed the upper 2 cm in October 2017. At each of
+      two sites, six plots per size measured 10, 25, 50 or 100 cm on a side. They
+      resampled the plots in May 2019. Intact crusts within 1 m supplied local reference
+      measurements.
+  - node_id: canyonlands_crust_chlorophyll_a
+    label: Extractable chlorophyll a per gram of dry surface soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: canyonlands_crust_total_eps
+    label: Total extractable exopolysaccharide per gram of dry surface soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The study summed three extraction fractions and expressed the total
+      as glucose equivalents.
+  - node_id: canyonlands_recovering_crust_slake_class
+    label: Field aggregate stability class of the recovering soil surface
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Aggregate resistance to slaking was scored on an ordinal scale from
+      1 to 6.
+  edges:
+  - edge_id: canyonlands_biological_crust_has_field_recovery_experiment
+    subject: canyonlands_soil_crust
+    predicate: has_studied_perturbation
+    object: canyonlands_scraped_plot_recovery
+    evidence:
+    - reference: PMID:37601344
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Jech et al., Sections 2.1–2.2 and Table 1. The Greasewood and Sagebrush
+        sites had developed biological crusts on sandy loam. The team removed the
+        crust from 48 field plots and left those areas to recover naturally.
+  - edge_id: canyonlands_recovery_had_higher_chlorophyll_a
+    subject: canyonlands_scraped_plot_recovery
+    predicate: had_higher_concentration_of
+    object: canyonlands_crust_chlorophyll_a
+    evidence:
+    - reference: PMID:37601344
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Section 3 and Figure 1. The article reports approximately 2.7 µg/g dry
+        soil immediately after scraping and 4.3 after 1.5 years, below the nearby
+        intact reference of approximately 12–13. Supplementary Table 4 compares the
+        freshly scraped soils with the recovering plots across the four sizes (P =
+        0.001).
+  - edge_id: canyonlands_recovery_had_higher_total_eps
+    subject: canyonlands_scraped_plot_recovery
+    predicate: had_higher_concentration_of
+    object: canyonlands_crust_total_eps
+    evidence:
+    - reference: PMID:37601344
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Section 3 and Figure 2. Total extractable exopolysaccharide increased
+        from approximately 560 to 1,126 µg glucose equivalents/g dry soil across the
+        recovery interval. Nearby intact reference crusts contained approximately
+        3,000–3,700 in the article's dry-mass units. Supplementary Table 4 reports
+        P = 2.89 × 10⁻¹⁰ for the pooled recovery contrast.
+  - edge_id: canyonlands_recovering_crust_had_field_slake_classes
+    subject: canyonlands_scraped_plot_recovery
+    predicate: had_measured_aggregate_stability
+    object: canyonlands_recovering_crust_slake_class
+    evidence:
+    - reference: PMID:37601344
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Sections 2.2–3.1 and Figure 3. In May 2019 the site medians were class
+        6 at Greasewood and class 5 at Sagebrush (Fisher's exact test, P = 0.035).
+        Measurements within each plot supplied a plot median. The study found no significant
+        size contrast and collected no initial field slake measurement.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -265,3 +349,10 @@ curation_history:
     is therefore not encoded as an established causal effect. Guo 2026 inoculation
     results remain valid source material but do not isolate EPS mediation. See issue
     #2380.'
+- timestamp: '2026-12-16T00:16:37Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add field measurements of chlorophyll a, total extractable exopolysaccharide
+    and aggregate stability in recovering Canyonlands biological soil crust. Scientific
+    review 20261216T001550Z-canyonlands-soil-crust-field-recovery.
+  llm_assisted: true
