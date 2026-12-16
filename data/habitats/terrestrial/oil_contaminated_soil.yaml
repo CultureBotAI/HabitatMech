@@ -188,6 +188,84 @@ causal_graphs:
         two-month cohort has substantially lower recovery. No IBBPo1 oxygenase activity,
         in situ biosurfactant production or petroleum biodegradation follows from
         this washing endpoint.
+- graph_id: fairbanks_landfarm_soil_petroleum_hydrocarbons
+  title: Petroleum hydrocarbon concentrations in nutrient-amended and unamended Fairbanks
+    landfarm soil
+  description: Reynolds, Bhunia and Koenen studied heavy-oil-contaminated soil collected
+    from a gravel pad near Pump Station 10 on the Trans-Alaska Pipeline. They measured
+    petroleum hydrocarbons after transporting the soil to field treatment cells at
+    Farmers Loop, Fairbanks.
+  nodes:
+  - node_id: fairbanks_landfarm_oil_soil
+    label: oil contaminated soil
+    node_type: HABITAT
+    grounding: ENVO:00002875
+    description: Heavy-oil-contaminated terrestrial soil collected near Pump Station
+      10.
+  - node_id: fairbanks_landfarm_field_amendment
+    label: Landfarm soil with and without a nutrient amendment
+    node_type: EXPERIMENTAL_FACTOR
+    description: Soil from the heavy-oil site was pooled and mixed. The researchers
+      buried permeable bags of that material in landfarm cells with or without added
+      fertilizer and used triplicate bags per treatment and sampling time. The report
+      does not identify replicate landfarm cells within either treatment.
+  - node_id: fairbanks_landfarm_initial_followup_tph
+    label: Soil petroleum hydrocarbon concentration at the first follow-up
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: At the first follow-up, 54 days after placement, soil in the nutrient-amended
+      landfarm contained about 4,800 mg total petroleum hydrocarbons per kg soil,
+      compared with about 5,450 mg/kg in the unamended landfarm. These are approximate
+      readings from Figure 3.
+  - node_id: fairbanks_landfarm_final_tph
+    label: Soil petroleum hydrocarbon concentration at the final follow-up
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: At the final visit, labeled day 362, the reported mean concentrations
+      were 4,262 mg/kg in the nutrient-amended landfarm and 4,959 mg/kg in the unamended
+      landfarm. The authors found no statistically significant difference among heavy-oil
+      treatments at that visit.
+  edges:
+  - edge_id: fairbanks_landfarm_study
+    subject: fairbanks_landfarm_oil_soil
+    predicate: was compared in
+    object: fairbanks_landfarm_field_amendment
+    description: Reynolds, Bhunia and Koenen studied heavy-oil-contaminated soil collected
+      from a gravel pad near Pump Station 10 on the Trans-Alaska Pipeline. They measured
+      petroleum hydrocarbons after transporting the soil to field treatment cells
+      at Farmers Loop, Fairbanks.
+    evidence:
+    - reference: https://usace.contentdm.oclc.org/digital/collection/p266001coll1/id/6228
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Project location, Table 1 and field procedures, pp. 2–3. Triplicate bags
+        characterized each treatment at each visit.
+  - edge_id: fairbanks_landfarm_early_tph
+    subject: fairbanks_landfarm_field_amendment
+    predicate: yielded a lower early concentration in the amended soil
+    object: fairbanks_landfarm_initial_followup_tph
+    description: At the first follow-up, 54 days after placement, soil in the nutrient-amended
+      landfarm contained about 4,800 mg total petroleum hydrocarbons per kg soil,
+      compared with about 5,450 mg/kg in the unamended landfarm. These are approximate
+      readings from Figure 3.
+    evidence:
+    - reference: https://usace.contentdm.oclc.org/digital/collection/p266001coll1/id/6228
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 3 and the heavy-oil Results on p. 5. The authors ranked the amended
+        landfarm lowest at this visit. The figure supplies approximate means.
+  - edge_id: fairbanks_landfarm_final_tph
+    subject: fairbanks_landfarm_field_amendment
+    predicate: yielded final means with no significant treatment difference in
+    object: fairbanks_landfarm_final_tph
+    description: At the final visit, labeled day 362, the reported mean concentrations
+      were 4,262 mg/kg in the nutrient-amended landfarm and 4,959 mg/kg in the unamended
+      landfarm. The authors found no statistically significant difference among heavy-oil
+      treatments at that visit.
+    evidence:
+    - reference: https://usace.contentdm.oclc.org/digital/collection/p266001coll1/id/6228
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Executive summary, p. iii, and heavy-oil Results, pp. 6–7. The final
+        date and elapsed-day label are internally inconsistent.
 curation_history:
 - timestamp: '2026-08-12T00:00:00Z'
   curator: claude-opus-5
@@ -247,4 +325,11 @@ curation_history:
   changes: Classify cultured isolate recovery and the genomic-fragment report from
     Poeni soil as in vitro evidence. Scope the paper’s support on the predicted protein
     example to the submitted DNA. Scientific review 20261216T054509Z-oil-soil-isolate-evidence-source.
+  llm_assisted: true
+- timestamp: '2026-12-16T23:30:44Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Fairbanks field comparison of petroleum hydrocarbon concentrations
+    in bagged heavy-oil soil under nutrient-amended and unamended landfarming. Scientific
+    review 20261216T233030Z-fairbanks-field-oil-contaminated-soil.
   llm_assisted: true
