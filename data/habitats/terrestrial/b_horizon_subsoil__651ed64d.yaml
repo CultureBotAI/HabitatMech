@@ -114,6 +114,75 @@ causal_graphs:
         B-horizon soil solution per cm3 in HOM than MOM, P < 0.05, n = 3. Retain the
         complete profile treatment and plant pulse-chase scope; do not turn the cross-response
         correlations into a mycelium-to-exudation or nutrient-weathering causal chain.
+- graph_id: kuorevesi_forest_furrow_b1_phosphorus_and_organic_carbon
+  title: Phosphorus in soil water and organic carbon in two B1 strata at Kuorevesi
+  description: These measurements describe two B1 strata at one previously ploughed
+    site. The sampling design does not isolate a ploughing effect, a phosphorus flux
+    or a sorption mechanism. Table 5 gives descriptive means and SD without a pairwise
+    test of these strata.
+  nodes:
+  - node_id: kuorevesi_b_horizon
+    label: boreal forest soil B horizon
+    grounding: habitatmech:GOLD.fd21f91e1f
+    node_type: HABITAT
+    description: The native GOLD path identifies mineral B subsoil in a boreal forest.
+      The Kuorevesi K2 site in central Finland was a Norway spruce planting on a Haplic
+      Podzol developed in sandy-loam glacial till.
+  - node_id: kuorevesi_furrow_b1_strata
+    label: Upper 3 cm and underlying soil of the furrow B1 horizon
+    node_type: ENVIRONMENTAL_FACTOR
+    description: In 1997, roughly three decades after tilt ploughing, Väänänen and
+      colleagues sampled a Kuorevesi forest furrow. They separated the darker upper
+      3 cm of the B1 horizon immediately beneath the new organic layer from the B1
+      soil below it.
+  - node_id: kuorevesi_soil_water_total_p
+    label: Total phosphorus concentration in extracted soil water
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Total phosphorus measured by ICP-AES in soil water recovered by centrifugation.
+  - node_id: kuorevesi_solid_soil_organic_carbon
+    label: Organic carbon content of solid B1 soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Organic carbon measured by dry combustion and reported as a percentage
+      of the solid soil.
+  edges:
+  - edge_id: kuorevesi_furrow_b1_sampling
+    subject: kuorevesi_b_horizon
+    predicate: was sampled in
+    object: kuorevesi_furrow_b1_strata
+    description: In 1997, roughly three decades after tilt ploughing, Väänänen and
+      colleagues sampled a Kuorevesi forest furrow. They separated the darker upper
+      3 cm of the B1 horizon immediately beneath the new organic layer from the B1
+      soil below it.
+    evidence:
+    - reference: https://www.borenv.net/BER/archive/pdfs/ber13/ber13-553.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Site description and Figure 1, pp. 555–556. These are two parts of the
+        same genetic horizon at K2.
+  - edge_id: kuorevesi_furrow_p_distribution
+    subject: kuorevesi_furrow_b1_strata
+    predicate: differed in
+    object: kuorevesi_soil_water_total_p
+    description: Mean total phosphorus in centrifuged soil water was 148 ± 41 µg/L
+      in the upper 3 cm of the furrow B1 and 66 ± 37 µg/L in the underlying B1 (SD,
+      4 and 8 samples, respectively).
+    evidence:
+    - reference: https://www.borenv.net/BER/archive/pdfs/ber13/ber13-553.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 5, Furrow, total P in soil water. Sample counts vary with recovery.
+  - edge_id: kuorevesi_furrow_c_distribution
+    subject: kuorevesi_furrow_b1_strata
+    predicate: differed in
+    object: kuorevesi_solid_soil_organic_carbon
+    description: Mean organic carbon in solid soil was 2.8 ± 0.5% in the upper 3 cm
+      of the furrow B1 and 1.5 ± 1.2% in the underlying B1 (SD, 3 and 8 samples, respectively).
+    evidence:
+    - reference: https://www.borenv.net/BER/archive/pdfs/ber13/ber13-553.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 5, Furrow, organic carbon in solid samples. These percentages describe
+        concentration.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -231,4 +300,10 @@ curation_history:
     This seventeen-owner composition reproduces the complete reviewed projection and
     preserves 3,201 unrelated concepts. Actual forced canary, generated products and
     acceptance remain required after the authoritative write.'
+  llm_assisted: true
+- timestamp: '2026-12-16T05:05:50Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the field comparison of total phosphorus in soil water and solid organic
+    carbon between two B1 strata in the Kuorevesi furrow. Scientific review 20261216T050536Z-kuorevesi-boreal-b-horizon.
   llm_assisted: true
