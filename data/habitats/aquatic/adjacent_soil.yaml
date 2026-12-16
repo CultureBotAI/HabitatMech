@@ -86,6 +86,51 @@ causal_graphs:
         6 supplies neither replicate counts nor error bars. This result applies to
         tufts in vials. It does not measure carbon fixation by bulk soil or isolate
         an effect of channel proximity.
+- graph_id: dragon_spring_outflow_bank_soil_moisture
+  title: Gravimetric soil moisture along the Dragon Spring outflow bank in Yellowstone
+  description: Soil nearest the Dragon Spring outflow contained more gravimetric water
+    than the two sampled soils farther uphill in 2009.
+  nodes:
+  - node_id: dragon_spring_bank_soil
+    label: thermal spring runoff channel adjacent soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.245555f695
+  - node_id: dragon_spring_distance_uphill
+    label: Uphill distance from the Dragon Spring outflow edge
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Distance from the channel margin to each sampled soil position.
+  - node_id: dragon_spring_soil_water_content
+    label: Gravimetric water content of the sampled soils
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Mass of soil water expressed as a percentage of dry soil mass.
+  edges:
+  - edge_id: dragon_spring_bank_transect
+    subject: dragon_spring_bank_soil
+    predicate: was_sampled_along
+    object: dragon_spring_distance_uphill
+    evidence:
+    - reference: https://scholarworks.montana.edu/handle/1/3485
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Chapter 4, pp. 101–104 and Figure 4.4. During the 2009 field season,
+        Skorupa sampled four soil locations on one natural uphill transect from the
+        outflow of Dragon Spring in the Norris Geyser Basin. Figure 4.4 identifies
+        these four positions as soil and distinguishes two other locations in rock.
+        A and B were separate sites 0.8 m from the edge. Sites E and F were 4.9 and
+        6.4 m from the edge, respectively.
+  - edge_id: dragon_spring_uphill_moisture_gradient
+    subject: dragon_spring_distance_uphill
+    predicate: was_associated_with_lower
+    object: dragon_spring_soil_water_content
+    evidence:
+    - reference: https://scholarworks.montana.edu/handle/1/3485
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Soils A and B at 0.8 m contained 30% and 31% water by dry soil mass.
+        Soil E at 4.9 m contained 18%, and soil F at 6.4 m contained 8%. Table 4.2
+        reports one value per soil site. The gravimetric determination used oven drying
+        and weighing, and Figure 4.5 identifies the denominator as dry weight. The
+        soil locations were compared along a natural gradient at one spring.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -142,4 +187,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: 'thermal_margin_lynn1969_algal_light_response: Record the light response
     of algal tufts from a mapped thermal runoff margin. Scientific proposal: reviews/structured/20261215T103556Z-adjacent-soil-post-seven-proposal/review.yaml.'
+  llm_assisted: true
+- timestamp: '2026-12-16T14:14:00Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the observed gradient in soil water content at the four Dragon Spring
+    bank and uphill sites. Scientific review 20261216T141318Z-dragon-spring-bank-moisture.
   llm_assisted: true
