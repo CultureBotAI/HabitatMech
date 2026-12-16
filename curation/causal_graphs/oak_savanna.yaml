@@ -106,6 +106,56 @@ causal_graphs:
         legend specify eight days; one sentence of the caption says seven. The dry baseline
         was sampled after three weeks of the six-week dry-down, and no time-matched continuously
         dry control was reported.
+- graph_id: cedar_creek_oak_savanna_fire_and_soil_carbon
+  title: Prescribed fire frequency and mineral soil carbon stocks in a Minnesota oak savanna
+  description: After 51 years of contrasting fire frequencies, the more frequently burned savanna
+    plots had lower mineral-soil carbon stocks than the intermediately burned plots. The reported
+    difference was 42.3 Mg C/ha for 0–20 cm and 98.5 Mg C/ha for 0–100 cm.
+  nodes:
+  - node_id: cedar_creek_oak_owner
+    label: oak savanna soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.65d0d2b2f2
+  - node_id: cedar_creek_oak_regime
+    label: Frequent versus intermediate prescribed fire in oak savanna plots
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: cedar_creek_oak_topsoil
+    label: Mineral soil carbon stock to 20 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: cedar_creek_oak_profile
+    label: Mineral soil carbon stock to 100 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: cedar_creek_oak_exposure_edge
+    subject: cedar_creek_oak_owner
+    predicate: was_subject_to
+    object: cedar_creek_oak_regime
+    evidence:
+    - reference: DOI:10.1111/1365-2745.13351
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the 51-year experiment, two savanna plots burned at 0.32–0.34 fires per year and
+        three frequently burned plots at 0.74–0.77. Soil was sampled under tree and grass patches.
+  - edge_id: cedar_creek_oak_topsoil_edge
+    subject: cedar_creek_oak_regime
+    predicate: was_associated_with_lower
+    object: cedar_creek_oak_topsoil
+    evidence:
+    - reference: DOI:10.1111/1365-2745.13351
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 3 and the Results give 42.3 Mg C/ha less carbon in the top 20 cm of mineral soil
+        in frequently burned plots than in the intermediate group.
+  - edge_id: cedar_creek_oak_profile_edge
+    subject: cedar_creek_oak_regime
+    predicate: was_associated_with_lower
+    object: cedar_creek_oak_profile
+    evidence:
+    - reference: DOI:10.1111/1365-2745.13351
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The corresponding stock difference for the cumulative 0–100 cm mineral profile was 98.5
+        Mg C/ha, with the lower stock in frequently burned plots.
 curation_history:
 - timestamp: '2026-12-11T00:53:39Z'
   curator: codex-gpt-6
@@ -114,4 +164,10 @@ curation_history:
     the wetting-associated decline in the trehalose share of chloroform-labile carbon. Retain
     experimental units and operational endpoints; leave temporal controls, direct carbon pathways
     and field generalization unresolved.
+  llm_assisted: true
+- timestamp: '2026-12-16T03:12:46Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the within-savanna prescribed fire comparison for mineral soil carbon at two cumulative
+    depths. Scientific review 20261216T031147Z-cedar-creek-oak-savanna-fire.
   llm_assisted: true
