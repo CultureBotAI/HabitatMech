@@ -322,7 +322,7 @@ def _build(out_dir: Path, text_map: PreparedTextMap | None) -> None:
          "url": f"habitats/{slug_of[doc['identifier']]}.html",
          "relations": [
              {"predicate": "parent_habitats", "target": parent, "label": label_of.get(parent, parent),
-              "url": f"habitats/{slug_of[parent]}.html" if parent in slug_of else term_iri(parent)}
+              "url": None if parent in slug_of else term_iri(parent)}
              for parent in doc.get("parent_habitats") or []
          ]}
         for _, doc in records

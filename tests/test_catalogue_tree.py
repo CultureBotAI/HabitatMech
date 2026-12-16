@@ -18,6 +18,7 @@ def test_tree_agrees_with_the_catalogue():
     rows = json.loads(match[1])
     indexed = {row["id"]: row for row in rows}
     assert len(indexed) == len(rows)
+    assert len({row["url"] for row in rows}) == len(rows)
     with (ROOT / "data/raw/ontology_terms.tsv").open(encoding="utf-8") as labels:
         slice_labels = {row["term_id"]: row["label"] for row in csv.DictReader(labels, delimiter="\t")}
     sources = set()
@@ -29,14 +30,23 @@ def test_tree_agrees_with_the_catalogue():
         row = indexed[identifier]
         assert row["label"] == record["label"]
         assert row["categories"] == [record.get("habitat_category") or "Unassigned category"]
-        assert (site / row["url"]).is_file()
+        page = (site / row["url"]).read_text(encoding="utf-8")
+        assert f'<code class="curie">{identifier}</code>' in page
         assert [(edge["predicate"], edge["target"]) for edge in row["relations"]] == [
             ("parent_habitats", target) for target in (record.get("parent_habitats") or [])
         ]
         for edge in row["relations"]:
             parent = edge["target"]
             if parent in indexed:
-                assert edge["url"] == indexed[parent]["url"]
-            elif parent in slice_labels:
-                assert edge["label"] == slice_labels[parent]
+                assert edge["label"] == indexed[parent]["label"]
+                assert edge["url"] is None
+            else:
+                assert edge["label"] == slice_labels.get(parent, parent)
+                prefix, _, local = parent.partition(":")
+                if prefix.lower() == "mesh":
+                    assert edge["url"] == f"https://id.nlm.nih.gov/mesh/{local}.html"
+                elif prefix == "UniProtKB":
+                    assert edge["url"] == f"https://www.uniprot.org/uniprotkb/{local}/entry"
+                else:
+                    assert edge["url"] == f"http://purl.obolibrary.org/obo/{prefix}_{local}"
     assert sources == indexed.keys()
