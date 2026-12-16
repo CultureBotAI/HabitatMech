@@ -58,6 +58,59 @@ causal_graphs:
         assay replicates are reported. The two temperatures used separate thermostatic mixers,
         so no temperature-only causal edge is added. Total-DNA amoA assays do not establish
         expression or identify the organism responsible for this treatment response.'
+- graph_id: santa_teresa_surface_soil_maize_residue_water_and_temperature
+  title: Maize residue changed water content and temperature at the soil surface in Santa Teresa
+  description: Vieira and colleagues compared residue treatments in irrigated field plots without
+    a growing crop during the Brazilian dry season. This comparison uses the plots without soil disturbance,
+    where maize residues remained on the surface.
+  nodes:
+  - node_id: santa_teresa_surface_soil
+    label: surface soil
+    node_type: HABITAT
+    grounding: ENVO:02000059
+  - node_id: santa_teresa_maize_surface_residue
+    label: Maize residue on the soil surface versus an unamended undisturbed plot
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: santa_teresa_topsoil_water
+    label: Gravimetric water content of the top 5 cm of soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: santa_teresa_surface_temperature
+    label: Weekly daytime temperature readings at the soil surface
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: santa_teresa_surface_residue_field_setting
+    subject: santa_teresa_surface_soil
+    predicate: has_studied_treatment
+    object: santa_teresa_maize_surface_residue
+    evidence:
+    - reference: DOI:10.1590/1983-21252021v34n416rc
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The randomized complete-block field trial had four replicates of each tillage–residue
+        combination. The soil was irrigated and had no growing crop. The maize and no-residue plots
+        compared here both received the no-disturbance treatment during the 19-week 2017 study.
+  - edge_id: santa_teresa_surface_mulch_soil_water
+    subject: santa_teresa_maize_surface_residue
+    predicate: increases
+    object: santa_teresa_topsoil_water
+    evidence:
+    - reference: DOI:10.1590/1983-21252021v34n416rc
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Mean gravimetric soil water at 0–5 cm was 16.07% with maize residue and 11.88% in the
+        unamended control. Soil was sampled about 72 hours after irrigation. The two means had different
+        Tukey group letters at the 0.05 level (Table 2).
+  - edge_id: santa_teresa_surface_mulch_soil_temperature
+    subject: santa_teresa_maize_surface_residue
+    predicate: decreases
+    object: santa_teresa_surface_temperature
+    evidence:
+    - reference: DOI:10.1590/1983-21252021v34n416rc
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Weekly temperature readings started at noon. At the soil surface the means over 19 weeks
+        were 28.37 °C with maize residue and 36.97 °C in unamended plots, in different Tukey groups
+        at the 0.05 level (Table 3).
 curation_history:
 - timestamp: '2026-11-04T00:00:00Z'
   curator: antigravity-claude-opus-4-6
@@ -91,4 +144,10 @@ curation_history:
     detailed source locator and explanation, scientific claim, experimental scope and stable
     graph/node/edge identifier. These items are NO_QUOTE, not validated abstract quotations.
     No evidence exception is added; strict evidence revalidation is pending.'
+  llm_assisted: true
+- timestamp: '2026-12-16T00:30:04Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the within-undisturbed-arm maize comparison while retaining the original Antarctic
+    graph. Scientific review 20261216T002907Z-santa-teresa-surface-soil-residues.
   llm_assisted: true
