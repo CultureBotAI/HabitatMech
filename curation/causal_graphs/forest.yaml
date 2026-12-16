@@ -113,6 +113,58 @@ causal_graphs:
         heterogeneous response. The decreasing later atom-percent signal is not recast as a
         cumulative oxidation rate, and sodium co-addition is retained as an unresolved treatment
         component.
+- graph_id: southern_finland_spruce_swamp_ditch_blocking
+  title: Water table and methane exchange in restored Finnish spruce swamp peatlands
+  description: At three formerly drained spruce swamps, managers blocked ditches with peat 11–17
+    years before sampling. Compared with two sites that remained drained, the restored sites had
+    a shallower mean water table and higher estimated surface methane flux during one growing season.
+  nodes:
+  - node_id: fi_peat_owner
+    label: forested peat soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.35031d7053
+  - node_id: fi_peat_management
+    label: Peat dams in former forestry drainage ditches
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: fi_peat_wt
+    label: Growing-season water-table depth below the surface
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: fi_peat_flux
+    label: Area-weighted surface methane flux during the growing season
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: fi_peat_history_edge
+    subject: fi_peat_owner
+    predicate: was_studied_after
+    object: fi_peat_management
+    evidence:
+    - reference: DOI:10.19189/MaP.2015.OMB.202
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Three southern Finnish spruce swamps had drainage ditches dammed with peat 11, 17 and
+        11 years before sampling. The study also included two drained and two undrained sites.
+  - edge_id: fi_peat_water_edge
+    subject: fi_peat_management
+    predicate: was_associated_with_shallower
+    object: fi_peat_wt
+    evidence:
+    - reference: DOI:10.19189/MaP.2015.OMB.202
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: During the 2012 campaign the mean water table was 12 cm below the surface at restored
+        sites, 37 cm at drained sites and 18 cm at undrained sites. The restored–undrained difference
+        had p = 0.22.
+  - edge_id: fi_peat_methane_edge
+    subject: fi_peat_management
+    predicate: was_associated_with_higher
+    object: fi_peat_flux
+    evidence:
+    - reference: DOI:10.19189/MaP.2015.OMB.202
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 3 estimates 52.84 mg CH₄ m⁻² d⁻¹ for restored sites, 2.09 for drained sites and
+        1.51 for undrained sites. The estimates for managed sites weight chamber measurements by
+        the areas of ditch, beside-ditch and intervening surfaces.
 curation_history:
 - timestamp: '2026-12-10T16:04:50Z'
   curator: codex-gpt-6
@@ -122,3 +174,9 @@ curation_history:
     ferric-ammonium-citrate and sodium-sulfate treatments. Preserve replicate heterogeneity
     and distinguish observed tracer conversion from unisolated electron-transfer mechanisms,
     species, proteins and field fluxes.
+- timestamp: '2026-12-16T02:34:50Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the water-level and methane-flux comparisons from restored forested peatlands. Scientific
+    review 20261216T023402Z-finnish-forested-peat-restoration.
+  llm_assisted: true
