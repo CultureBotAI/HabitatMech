@@ -96,6 +96,51 @@ causal_graphs:
         in scale from Figure 5. The lower cumulative endpoint is distinct from the
         separately reported shorter lag before detectable CH4 production; no specific
         methanogen or electron-acceptor mechanism is inferred.'
+- graph_id: vaisjeaggi_deep_palsa_peat_thermal_conductivity
+  title: Thermal conductivity across thaw in deep palsa peat from Vaisjeäggi
+  description: Deep peat from one Finnish palsa was sampled while frozen. The same two specimens
+    were measured before and after thaw in the laboratory.
+  nodes:
+  - node_id: vaisjeaggi_deep_palsa_peat
+    label: palsa peat permafrost
+    node_type: HABITAT
+    description: Kujala et al. collected naturally frozen peat beneath the active layer of a palsa
+      at Vaisjeäggi mire in Utsjoki, northern Finland. Table 1 identifies sample III at 75–85 cm
+      and sample IV at 85–105 cm below the surface.
+    grounding: habitatmech:GOLD.78b905bd97
+  - node_id: vaisjeaggi_core_thermal_conditions
+    label: Warming across the freezing point
+    node_type: EXPERIMENTAL_FACTOR
+    description: The same two deep specimens were compared at −5 °C while frozen and at +0.5 °C
+      after thawing.
+  - node_id: vaisjeaggi_peat_thermal_conductivity
+    label: Thermal conductivity of deep peat
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Thermal conductivity measured with a needle probe, in watts per metre per kelvin.
+  edges:
+  - edge_id: vaisjeaggi_deep_peat_supplied_thermal_test
+    subject: vaisjeaggi_deep_palsa_peat
+    predicate: was_subject_to
+    object: vaisjeaggi_core_thermal_conditions
+    evidence:
+    - reference: DOI:10.1016/j.coldregions.2007.08.002
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: Methods §2 and Table 1. Kujala et al. collected naturally frozen peat beneath the active
+        layer of a palsa at Vaisjeäggi mire in Utsjoki, northern Finland. Table 1 identifies sample
+        III at 75–85 cm and sample IV at 85–105 cm below the surface. Each interval supplied one
+        of the selected cylindrical specimens.
+  - edge_id: vaisjeaggi_thaw_lowered_thermal_conductivity
+    subject: vaisjeaggi_core_thermal_conditions
+    predicate: decreased
+    object: vaisjeaggi_peat_thermal_conductivity
+    evidence:
+    - reference: DOI:10.1016/j.coldregions.2007.08.002
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: Table 2, samples III and IV. Thermal conductivity fell from 1.05 to 0.52 W m⁻¹ K⁻¹
+        in sample III and from 1.23 to 0.48 W m⁻¹ K⁻¹ in sample IV between the frozen and thawed
+        measurements. Each comparison follows a single specimen at the indicated depth.
 curation_history:
 - timestamp: '2026-12-10T12:16:24Z'
   curator: codex-gpt-6
@@ -103,4 +148,11 @@ curation_history:
   changes: Added controlled Peera palsa permafrost pond-water responses from DOI:10.1029/2025JG008847.
     Separate gas endpoints and preserve the pooled-replicate design and joint chemical/microbial
     treatment scope.
+  llm_assisted: true
+- timestamp: '2026-12-16T07:47:33Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add measured thermal conductivity before and after thawing two deep palsa peat specimens
+    from Vaisjeäggi. Kujala et al. (2008), Tables 1 and 2, DOI:10.1016/j.coldregions.2007.08.002.
+    Scientific review reviews/structured/20261216T074642Z-vaisjeaggi-deep-palsa-peat-conductivity/review.yaml.
   llm_assisted: true
