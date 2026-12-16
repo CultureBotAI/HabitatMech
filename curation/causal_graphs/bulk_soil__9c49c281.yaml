@@ -67,6 +67,84 @@ causal_graphs:
         or asserting an unreported pairwise P value. Regressions linking microbial biomass or
         enzyme pools to carbon loss do not identify a necessary causal mediator and are not
         converted to additional edges.
+- graph_id: north_slope_root_free_tundra_soil_litter_respiration
+  title: Respiration of root-free tundra soil after additions of leaf or root litter
+  description: In prepared tundra soil, leaf litter increased carbon dioxide production from organic
+    soil. Root litter increased carbon dioxide production from mineral soil. Both comparisons used
+    no-litter controls and were assessed separately by horizon.
+  nodes:
+  - node_id: toolik_litter_owner
+    label: tundra bulk soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.660a97fe3c
+  - node_id: toolik_litter_site
+    label: Root-free organic and mineral soil prepared from North Slope tundra
+    node_type: HABITAT
+  - node_id: toolik_litter_leaf
+    label: Addition of dead shrub leaf litter to the organic soil
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: toolik_litter_root
+    label: Addition of dead shrub root litter to the mineral soil
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: toolik_litter_organic
+    label: Heterotrophic carbon dioxide production by the organic soil and litter
+    node_type: STATE
+  - node_id: toolik_litter_mineral
+    label: Heterotrophic carbon dioxide production by the mineral soil and litter
+    node_type: STATE
+  edges:
+  - edge_id: toolik_litter_example_edge
+    subject: toolik_litter_owner
+    predicate: has_studied_example
+    object: toolik_litter_site
+    evidence:
+    - reference: https://openscholar.uga.edu/record/19335
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Phillips removed roots from the sampled soil before incubation. Organic and mineral
+        material from shrub and non-shrub plots in moist acidic Alaskan tundra were kept separate.
+        Three sites per shrub species were pooled within like origin and horizon groups (chapter
+        2, Experiment 1).
+  - edge_id: toolik_litter_leaf_edge
+    subject: toolik_litter_site
+    predicate: was_studied_under
+    object: toolik_litter_leaf
+    evidence:
+    - reference: https://openscholar.uga.edu/record/19335
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In the organic soil the treatment was addition of dried leaf litter from the corresponding
+        shrub species. The study also prepared organic microcosms without the added litter.
+  - edge_id: toolik_litter_root_edge
+    subject: toolik_litter_site
+    predicate: was_studied_under
+    object: toolik_litter_root
+    evidence:
+    - reference: https://openscholar.uga.edu/record/19335
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In the mineral soil the treatment was addition of dried root litter. The study compared
+        these microcosms with mineral soil that received no added litter.
+  - edge_id: toolik_litter_organic_edge
+    subject: toolik_litter_leaf
+    predicate: increased
+    object: toolik_litter_organic
+    evidence:
+    - reference: https://openscholar.uga.edu/record/19335
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: After one month of incubation, leaf addition increased respiration in the organic soil
+        relative to its no-litter control (F₁,₅ = 18.11, p = 0.007, Figure 2.1a and chapter 2 Results).
+  - edge_id: toolik_litter_mineral_edge
+    subject: toolik_litter_root
+    predicate: increased
+    object: toolik_litter_mineral
+    evidence:
+    - reference: https://openscholar.uga.edu/record/19335
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Root litter addition increased respiration in mineral soil relative to its own no-litter
+        control (F₁,₅ = 18.89, p = 0.007, Figure 2.1a and chapter 2 Results).
 curation_history:
 - timestamp: '2026-12-11T23:53:41Z'
   curator: codex-gpt-6
@@ -79,4 +157,10 @@ curation_history:
     warming treatment or a universal response of all tundra soils. Preserve the cited intervention,
     measured endpoint and inference limits; this example does not establish comprehensive mechanism
     coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-16T05:13:13Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the two litter responses to the tundra bulk soil record alongside its bare-peat temperature
+    experiment. Scientific review 20261216T051118Z-brooks-range-tundra-bulk-soil.
   llm_assisted: true
