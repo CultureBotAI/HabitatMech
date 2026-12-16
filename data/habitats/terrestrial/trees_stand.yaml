@@ -74,6 +74,92 @@ causal_graphs:
         different comparisons. A contemporaneous water-only control and pathway-specific
         production measurements would be needed to attribute the excess specifically
         to nitrate-driven microbial production.
+- graph_id: agali_riparian_alder_soil_flood_methane_and_bacterial_response
+  title: Soil moisture, methane exchange and bacterial composition during flooding
+    of a riparian alder stand
+  description: In the flooded alder plot the surface soil became wetter and emitted
+    more methane than the adjacent plot during the flood. Two bacterial genera accounted
+    for larger shares of the sequence reads during flooding than before it. The field
+    experiment had one plot per treatment.
+  nodes:
+  - node_id: agali_owner
+    label: riparian tree stand soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.aa6bf27e0e
+  - node_id: agali_site
+    label: Surface soil beneath grey alder near the Kalli River at Agali
+    node_type: HABITAT
+  - node_id: agali_flood
+    label: Fourteen-day experimental flooding of one forest plot
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: agali_wet
+    label: Higher water content in the flooded surface soil
+    node_type: STATE
+  - node_id: agali_methane
+    label: Higher net methane emission from the soil surface
+    node_type: STATE
+  - node_id: agali_composition
+    label: Higher relative sequence abundance of Geomonas and Pelotalea in flooded-plot
+      surface soil
+    node_type: STATE
+  edges:
+  - edge_id: agali_example_edge
+    subject: agali_owner
+    predicate: has_studied_example
+    object: agali_site
+    evidence:
+    - reference: DOI:10.1093/femsec/fiaf109
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Near the Kalli River, the authors sampled 0–10 cm soil beneath a 40-year-old
+        grey alder stand. The reported 84 composite samples span seven sampling dates
+        across both plots.
+  - edge_id: agali_flood_edge
+    subject: agali_site
+    predicate: was_studied_under
+    object: agali_flood
+    evidence:
+    - reference: DOI:10.1093/femsec/fiaf109
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The experiment flooded one approximately 40 × 40 m forest plot for 14
+        days. An adjacent approximately 20 × 20 m plot lay beyond a natural dyke and
+        served as the comparison.
+  - edge_id: agali_wet_edge
+    subject: agali_flood
+    predicate: increased
+    object: agali_wet
+    evidence:
+    - reference: DOI:10.1038/s41598-020-60058-7
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Soil water content was higher in the flooded plot than in the comparison
+        plot during the flood (p < 0.001). The pretreatment difference was not significant
+        (Figure 1).
+  - edge_id: agali_methane_edge
+    subject: agali_flood
+    predicate: increased
+    object: agali_methane
+    evidence:
+    - reference: DOI:10.1038/s41598-020-60058-7
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The soil chambers measured higher methane emissions in the flooded plot
+        than in the comparison plot during the experiment (p < 0.05). In the flooded
+        plot mean net soil flux went from −0.2 ± 1.7 before the flood to 12.8 ± 2.1
+        µg CH₄ m⁻² h⁻¹ after it (mean ± SE, Figure 4a).
+  - edge_id: agali_composition_edge
+    subject: agali_flood
+    predicate: was_associated_with
+    object: agali_composition
+    evidence:
+    - reference: DOI:10.1093/femsec/fiaf109
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The share of soil sequence reads assigned to Geomonas (p < 0.01) and
+        Pelotalea (p < 0.05) rose from the pre-flood to the flood period in the flooded
+        plot. Neither genus showed a significant corresponding change in the comparison
+        plot (Figure 3B and Results).
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -121,4 +207,10 @@ curation_history:
     Jordan et al. (1998), Tables 1 and 5, calculated cumulative N₂O-N release above
     a projected pretreatment baseline for nine no-acetylene chambers. Record that
     temporal contrast and its gas-flux endpoint. Scientific review reviews/structured/20261215T111814Z-riparian-tree-soil-chamber-baseline/review.yaml.
+  llm_assisted: true
+- timestamp: '2026-12-16T05:04:33Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Extend riparian tree stand soil with the Agali field flooding observations,
+    preserving the Maryland nitrate graph. Scientific review 20261216T050353Z-agali-riparian-forest-flood.
   llm_assisted: true
