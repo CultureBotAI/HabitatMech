@@ -79,6 +79,76 @@ causal_graphs:
         criterion. This direction is not asserted for every experiment. The single sampling
         period and linked moisture or substrate changes prevent isolation of a direct thermal
         molecular mechanism; metagenomes also include inactive or dead-cell DNA.'
+- graph_id: harvard_organic_horizon_carbon_nitrogen_after_doubled_litter
+  title: Organic-horizon carbon and nitrogen after 20 years of doubled litter inputs at Harvard Forest
+  description: After 20 years of doubled aboveground litter inputs, organic-horizon soil at the Tom
+    Swamp tract had higher organic C and total N concentrations and larger estimated areal inventories
+    than soil in plots receiving ordinary litterfall.
+  nodes:
+  - node_id: harvard_dirt_o_owner
+    label: organic horizon
+    node_type: HABITAT
+    grounding: ENVO:03600018
+  - node_id: harvard_dirt_o_treatment
+    label: Doubled aboveground litter inputs versus ordinary litterfall at the Tom Swamp tract
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: harvard_dirt_o_carbon
+    label: Organic carbon concentration in field-sampled O-horizon soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: harvard_dirt_o_nitrogen
+    label: Total nitrogen concentration in field-sampled O-horizon soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: harvard_dirt_o_stock
+    label: Estimated O-horizon carbon and nitrogen contents per unit ground area
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: harvard_dirt_o_site_edge
+    subject: harvard_dirt_o_owner
+    predicate: was sampled under
+    object: harvard_dirt_o_treatment
+    evidence:
+    - reference: DOI:10.2136/sssaj2013.08.0370nafsc
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At the Tom Swamp tract of Harvard Forest in Petersham, Massachusetts, three 3 × 3 m
+        plots received ordinary litterfall and three received approximately twice the annual aboveground
+        input by adding litter transferred from nearby exclusion plots. Treatments began in September
+        1990. In October 2010 the researchers sampled the O horizon at two 20 × 20 cm positions in
+        each plot and removed fine roots by hand.
+  - edge_id: harvard_dirt_o_carbon_edge
+    subject: harvard_dirt_o_treatment
+    predicate: increased
+    object: harvard_dirt_o_carbon
+    evidence:
+    - reference: DOI:10.2136/sssaj2013.08.0370nafsc
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The organic-horizon organic C concentration was 324.6 ± 11.0 g C/kg dry soil in the
+        control plots and 427.3 ± 9.5 g C/kg under doubled litter. Table 2 gives means ± SE and assigns
+        different Tukey groups at α = 0.05. Dried, ground soil was analyzed with an elemental analyzer.
+  - edge_id: harvard_dirt_o_nitrogen_edge
+    subject: harvard_dirt_o_treatment
+    predicate: increased
+    object: harvard_dirt_o_nitrogen
+    evidence:
+    - reference: DOI:10.2136/sssaj2013.08.0370nafsc
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Total N in the sampled O horizon was 14.4 ± 0.4 g N/kg dry soil with ordinary litterfall
+        and 17.1 ± 0.4 g N/kg with doubled aboveground litter input (Table 2, means ± SE, different
+        Tukey groups at α = 0.05).
+  - edge_id: harvard_dirt_o_stock_edge
+    subject: harvard_dirt_o_treatment
+    predicate: increased
+    object: harvard_dirt_o_stock
+    evidence:
+    - reference: DOI:10.2136/sssaj2013.08.0370nafsc
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors also report areal contents of 1,687 ± 237 versus 2,736 ± 608 g C/m² and
+        75 ± 4 versus 110 ± 9 g N/m² in the O horizon, control versus doubled litter (Table 2, means
+        ± SE, each pair in different Tukey groups at α = 0.05). These are estimated inventories at
+        the 2010 sampling.
 curation_history:
 - timestamp: '2026-12-11T04:41:16Z'
   curator: codex-gpt-6
@@ -88,4 +158,10 @@ curation_history:
     responses, variable site-specific significance and compositional DNA limitations. No gene
     expression, enzyme activity, decomposition rate or universal organic-horizon response is
     asserted.
+  llm_assisted: true
+- timestamp: '2026-12-16T13:52:32Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the Harvard Forest doubled-litter comparison for field organic-horizon C and N
+    concentrations and estimated areal contents. Scientific review 20261216T135107Z-harvard-organic-horizon-litter.
   llm_assisted: true
