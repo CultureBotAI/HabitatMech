@@ -281,6 +281,71 @@ causal_graphs:
         rate was calculated from the change in extractable ammonium plus nitrate in
         soil, adding inorganic N caught by resin below each core and dividing by elapsed
         days.
+- graph_id: hohe_mut_alpine_soil_snowmelt_biomass_and_ammonium
+  title: Snow removal and the timing of spring soil changes at Hohe Mut
+  description: Removing snow from alpine grassland plots at Hohe Mut advanced snowmelt
+    and the spring declines in soil microbial biomass and available ammonium.
+  nodes:
+  - node_id: hohe_mut_snow_owner
+    label: alpine soil
+    node_type: HABITAT
+    grounding: ENVO:00005741
+  - node_id: hohe_mut_snow_removal
+    label: Snow removal from alpine grassland plots
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: hohe_mut_snow_melt
+    label: Date of complete plot snowmelt
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: hohe_mut_snow_biomass
+    label: Seasonal decline in alpine soil microbial biomass
+    node_type: BIOLOGICAL_PROCESS
+  - node_id: hohe_mut_snow_ammonium
+    label: Seasonal decline in available soil ammonium
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: hohe_mut_snow_treatment_edge
+    subject: hohe_mut_snow_owner
+    predicate: was studied under
+    object: hohe_mut_snow_removal
+    evidence:
+    - reference: DOI:10.1038/s41396-021-00922-0
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In 2017, Broadbent and colleagues randomly assigned fifteen plots on
+        shallow podzol at Hohe Mut, Austria (2,650 m), to snow removal, snow addition
+        or undisturbed snow. Each treatment had five plots.
+  - edge_id: hohe_mut_snow_melt_edge
+    subject: hohe_mut_snow_removal
+    predicate: advanced
+    object: hohe_mut_snow_melt
+    evidence:
+    - reference: DOI:10.1038/s41396-021-00922-0
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Snow disappeared from removal plots an average of three days before controls
+        and ten days before addition plots. By 1 June, four of five removal plots
+        and none of the addition plots had lost all their snow.
+  - edge_id: hohe_mut_snow_biomass_edge
+    subject: hohe_mut_snow_removal
+    predicate: advanced
+    object: hohe_mut_snow_biomass
+    evidence:
+    - reference: DOI:10.1038/s41396-021-00922-0
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The seasonal decline in soil microbial biomass occurred earlier on snow-removal
+        plots than on controls. The authors estimated biomass from phospholipid fatty
+        acids in soil samples.
+  - edge_id: hohe_mut_snow_ammonium_edge
+    subject: hohe_mut_snow_removal
+    predicate: advanced
+    object: hohe_mut_snow_ammonium
+    evidence:
+    - reference: DOI:10.1038/s41396-021-00922-0
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Available ammonium in soil declined earlier in the snow-removal plots
+        than in the controls during the transition from winter to summer.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -342,4 +407,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the measured initial inorganic nitrogen pool and estimated net mineralization
     rate in sparse and dense patches of alpine talus soil. Scientific review 20261216T080711Z-niwot-alpine-talus.
+  llm_assisted: true
+- timestamp: '2026-12-16T18:00:07Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the differences in melt dates and timing of changes in soil microbial
+    biomass and available ammonium measured at Hohe Mut. Scientific review 20261216T175923Z-hohe-mut-alpine-soil-snowmelt.
   llm_assisted: true
