@@ -170,6 +170,73 @@ causal_graphs:
         amount). The predominant labeled markers were bacterial-associated, but biomarker
         specificity and label recycling prevent a species-level or exclusive primary-degrader
         claim. No selective extracellular-enzyme perturbation was performed.
+- graph_id: toolik_tundra_deep_organic_soil_fertilization_and_carbon_stock
+  title: Twenty years of nitrogen and phosphorus addition reduced deep organic layer thickness and
+    carbon stock near Toolik Lake
+  description: Mack et al. compared organic soil beneath the upper 5 cm in fertilized and unmanipulated
+    field plots in moist acidic tundra, Alaska. The July 2000 harvest measured the layer thickness
+    and supplied soil mass and carbon concentrations for estimating the stock.
+  nodes:
+  - node_id: toolik_tundra_organic_soil
+    label: tundra soil organic horizon
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.9c5489a2c7
+  - node_id: toolik_annual_nitrogen_phosphorus_addition
+    label: annual combined nitrogen and phosphorus addition
+    node_type: EXPERIMENTAL_FACTOR
+    description: Fertilized plots received 10 g N/m² and 5 g P/m² each spring beginning in 1981.
+      Untreated plots provided the comparator.
+  - node_id: toolik_deep_organic_layer_thickness
+    label: thickness of organic soil below the upper 5 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Thickness in centimeters from the bottom of the shallow organic layer to the top
+      of mineral soil.
+  - node_id: toolik_deep_organic_layer_carbon_stock
+    label: carbon stock in organic soil below the upper 5 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Carbon amount per unit ground area estimated from sampled soil mass and bulk soil
+      carbon concentration.
+  edges:
+  - edge_id: toolik_organic_horizon_was_sampled_in_nutrient_trial
+    subject: toolik_tundra_organic_soil
+    predicate: was sampled under
+    object: toolik_annual_nitrogen_phosphorus_addition
+    description: The field trial followed randomized treatment assignment within each of four blocks.
+    evidence:
+    - reference: DOI:10.1038/nature02887
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Mack et al. established four replicate field blocks in moist acidic tundra near Toolik
+        Lake, Alaska. Each block contained four 5 × 20 m plots with randomly assigned treatments.
+        The study compared a control plot and a plot receiving annual N and P in each block, beginning
+        in spring 1981. In late July 2000 five destructive quadrats per plot supplied separate organic
+        soil monoliths. The authors combined quadrat subsamples by plot for elemental analysis.
+  - edge_id: toolik_fertilization_reduced_deep_organic_layer_thickness
+    subject: toolik_annual_nitrogen_phosphorus_addition
+    predicate: reduced
+    object: toolik_deep_organic_layer_thickness
+    description: The deep organic layer was thinner in the fertilized plots at harvest.
+    evidence:
+    - reference: DOI:10.1038/nature02887
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Supplementary Table 1 gives mean thickness of the deep organic layer as 11.6 ± 1.7 cm
+        in controls and 6.8 ± 1.1 cm after fertilization (mean ± SE, n = 4 plots per treatment, nested
+        ANOVA P < 0.01). Thickness is the extent of organic soil below the upper 5 cm.
+  - edge_id: toolik_fertilization_reduced_deep_organic_layer_stock
+    subject: toolik_annual_nitrogen_phosphorus_addition
+    predicate: reduced
+    object: toolik_deep_organic_layer_carbon_stock
+    description: The estimated carbon inventory per square meter in deep organic soil was lower in
+      fertilized plots.
+    evidence:
+    - reference: DOI:10.1038/nature02887
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 2b shows approximately 3,100 g C/m² in the deep organic soil of control plots
+        and 1,900 g C/m² in fertilized plots (graphical estimates of means, bars ± 1 SE, n = 4 plots
+        per treatment, P < 0.05). The investigators estimated stock per quadrat from soil mass and
+        the plot-level carbon concentration.
 curation_history:
 - timestamp: '2026-12-10T12:32:43Z'
   curator: codex-gpt-6
@@ -178,4 +245,10 @@ curation_history:
     owner. Carbon-isotope recovery, gene-relative abundance and inferred biological interpretation
     remain distinct. Habitat/source identity corrections and generated projections require
     their separate maintained-input changes; no generated record was hand-edited.
+  llm_assisted: true
+- timestamp: '2026-12-16T13:01:15Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Toolik field comparison of deep organic soil thickness and estimated carbon stock
+    after long-term combined N and P addition. Scientific review 20261216T130101Z-toolik-tundra-organic-horizon.
   llm_assisted: true
