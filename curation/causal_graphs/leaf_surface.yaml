@@ -144,6 +144,73 @@ causal_graphs:
         in the first minutes after methanol addition.
       notes: Loss of xoxF reduces methanol uptake rate and exponential growth rate by ~30% and slows methanol/formaldehyde
         oxidation in M. extorquens AM1 (PMID:20447995).
+- graph_id: maize_leaf_surface_microbiome_amino_acid_transport_annotation_and_irrigation
+  title: Opposite irrigation associations for a microbial DNA annotation on maize leaf surfaces in
+    California and Texas
+  description: Within each maize field, irrigation treatment was associated with the abundance of
+    DNA reads annotated to microbial amino acid transport on the leaf surface. The direction differed
+    between Albany and Halfway.
+  nodes:
+  - node_id: maize_leaf_water_owner
+    label: leaf surface environment
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.82f62476b8
+  - node_id: maize_leaf_water_ca
+    label: Two-week suspension of subsurface irrigation in Albany
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: maize_leaf_water_tx
+    label: Half-rate irrigation in Halfway
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: maize_leaf_water_reads
+    label: Relative abundance of epiphytic microbial DNA reads annotated to amino acid transport
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: maize_leaf_water_ca_exposure_edge
+    subject: maize_leaf_water_owner
+    predicate: was sampled under
+    object: maize_leaf_water_ca
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0237493
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Methe et al. sampled microorganisms washed from the exterior of six fully expanded leaves
+        per maize plot at growth stage V8. In Albany, California, one section received normal subsurface
+        irrigation and another had watering suspended for two weeks beginning at V5. At Halfway,
+        Texas, the reduced-water plots received half the normal irrigation rate.
+  - edge_id: maize_leaf_water_ca_reads_edge
+    subject: maize_leaf_water_ca
+    predicate: was associated with higher
+    object: maize_leaf_water_reads
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0237493
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At Albany, normalized microbial DNA read counts assigned to the amino acid transport
+        process were higher in leaf washes from the reduced-water plots than in those from normally
+        irrigated plots.
+  - edge_id: maize_leaf_water_tx_exposure_edge
+    subject: maize_leaf_water_owner
+    predicate: was sampled under
+    object: maize_leaf_water_tx
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0237493
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Methe et al. sampled microorganisms washed from the exterior of six fully expanded leaves
+        per maize plot at growth stage V8. In Albany, California, one section received normal subsurface
+        irrigation and another had watering suspended for two weeks beginning at V5. At Halfway,
+        Texas, the reduced-water plots received half the normal irrigation rate.
+  - edge_id: maize_leaf_water_tx_reads_edge
+    subject: maize_leaf_water_tx
+    predicate: was associated with lower
+    object: maize_leaf_water_reads
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0237493
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At Halfway, the same annotation had higher read counts on leaves from fully watered
+        plots than from the half-irrigated plots. The authors compared treatments within sites and
+        did not test a pooled response across sites.
 curation_history:
 - timestamp: '2026-11-04T00:00:00Z'
   curator: antigravity-claude-opus-4-6
@@ -158,4 +225,10 @@ curation_history:
     (UniProtKB:C5B120 xoxF1 MexAM1_META1p1740 and UniProtKB:C5ATJ3 xoxF MexAM1_META1p2757) backed by PMID:20447995,
     and documented that M. extorquens PA1 proteins in PMID:30653750 are UniParc-only without active UniProtKB
     accessions.'
+  llm_assisted: true
+- timestamp: '2026-12-16T12:58:38Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the within-site irrigation contrasts for the specified leaf-surface microbial DNA
+    annotation. Scientific review 20261216T125616Z-maize-leaf-surface-water-contrast.
   llm_assisted: true
