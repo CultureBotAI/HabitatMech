@@ -44,6 +44,59 @@ causal_graphs:
         visually inspected Figure 5, page 8, shows positive production-rate curves during incubation.
         This process-product edge does not identify a necessary gene or microbial taxon from
         marker detection, or claim an experimental effect of oxygen removal.
+- graph_id: pill_millipede_pellets_carbon_and_nitrogen_balance
+  title: Carbon and nitrogen loss from pill millipede pellets during litter decomposition
+  description: In a controlled decomposition experiment, pill millipede pellets lost more carbon
+    on average than the corresponding leaf litter. Pellets also released nitrogen on average while
+    the litter gained nitrogen.
+  nodes:
+  - node_id: joly_pellets_owner
+    label: myriapod feces
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.d43c16754a
+  - node_id: joly_pellets_material
+    label: Pellets and matching uningested tree litter from the feeding experiment
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: joly_pellets_carbon
+    label: Loss of carbon from recovered substrate over 100 days
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: joly_pellets_nitrogen
+    label: Net change in substrate nitrogen over 100 days
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: joly_pellets_study_edge
+    subject: joly_pellets_owner
+    predicate: included pill millipede pellets in the comparison of
+    object: joly_pellets_material
+    evidence:
+    - reference: DOI:10.1111/1365-2435.13178
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Joly and colleagues compared pellets produced by Glomeris marginata feeding on each
+        of seven tree litters with matching uningested litter. Five replicates per material and litter
+        type yielded 70 soil microcosms.
+  - edge_id: joly_pellets_carbon_edge
+    subject: joly_pellets_material
+    predicate: affected
+    object: joly_pellets_carbon
+    evidence:
+    - reference: DOI:10.1111/1365-2435.13178
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: After 100 days, pellets had lost an average of 40.0% of their initial carbon, compared
+        with 26.6% in the litter controls. The difference was significant for six of the seven litter
+        types. Carbon loss here measures carbon missing from the recovered substrate.
+  - edge_id: joly_pellets_nitrogen_edge
+    subject: joly_pellets_material
+    predicate: affected
+    object: joly_pellets_nitrogen
+    evidence:
+    - reference: DOI:10.1111/1365-2435.13178
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Over the same period, pellets lost an average of 14.6% of their starting nitrogen. Uningested
+        litter gained 7.7% on average. The pellet–litter difference in nitrogen loss was significant
+        for five of the seven litter types.
 curation_history:
 - timestamp: '2026-12-11T23:53:41Z'
   curator: codex-gpt-6
@@ -54,4 +107,10 @@ curation_history:
     or establish a specific microbial mediator, and it does not test centipede feces. Preserve
     the cited intervention, measured endpoint and inference limits; this example does not establish
     comprehensive mechanism coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-16T16:28:17Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Record the matched comparison and the two measured changes in substrate carbon and nitrogen.
+    Scientific review 20261216T162716Z-millipede-pellet-litter-carbon.
   llm_assisted: true
