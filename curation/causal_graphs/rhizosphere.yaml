@@ -87,6 +87,68 @@ causal_graphs:
         or define the error bars, so no precise effect size or additional replication claim
         is supplied. PR1 staining, malate assays and a second Bacillus reporter strain are not
         used to infer the molecular route of this measured protection.
+- graph_id: lupin_rhizosphere_drying_and_rewetting
+  title: Water content near white lupin roots during drying and rewetting
+  description: In containers planted with white lupin, the soil next to roots was wetter than the
+    bulk soil during drying. The ordering reversed just after watering. By 60 hours the soil next
+    to roots was wetter again.
+  nodes:
+  - node_id: lupin_root_water_owner
+    label: rhizosphere
+    node_type: HABITAT
+    grounding: ENVO:00005801
+  - node_id: lupin_root_water_phase
+    label: Stage of the laboratory drying and rewetting sequence
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: lupin_root_water_dry
+    label: Higher rhizosphere water content during drying than in bulk soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: lupin_root_water_early
+    label: Lower rhizosphere water content immediately after rewetting than in bulk soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: lupin_root_water_late
+    label: Higher rhizosphere water content 60 hours after rewetting than in bulk soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: lupin_root_water_study_edge
+    subject: lupin_root_water_owner
+    predicate: was examined across
+    object: lupin_root_water_phase
+    evidence:
+    - reference: DOI:10.1007/s11104-010-0283-8
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The authors used neutron radiography to follow the moisture distribution around white
+        lupin roots in planted containers through drying and rewetting.
+  - edge_id: lupin_root_water_dry_edge
+    subject: lupin_root_water_phase
+    predicate: was associated during drying with
+    object: lupin_root_water_dry
+    evidence:
+    - reference: DOI:10.1007/s11104-010-0283-8
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: During drying, volumetric water content in root-adjacent soil exceeded bulk-soil water
+        content by about 0.05.
+  - edge_id: lupin_root_water_early_edge
+    subject: lupin_root_water_phase
+    predicate: was associated immediately after rewetting with
+    object: lupin_root_water_early
+    evidence:
+    - reference: DOI:10.1007/s11104-010-0283-8
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Watering initially left the soil next to roots drier than the rewetted bulk soil.
+  - edge_id: lupin_root_water_late_edge
+    subject: lupin_root_water_phase
+    predicate: was associated 60 hours after rewetting with
+    object: lupin_root_water_late
+    evidence:
+    - reference: DOI:10.1007/s11104-010-0283-8
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Water content around roots rose over the following days and exceeded the bulk-soil value
+        at 60 hours.
 curation_history:
 - timestamp: '2026-10-22T00:00:00Z'
   curator: antigravity-claude-opus-4-6
@@ -109,4 +171,10 @@ curation_history:
     detailed source locator and explanation, scientific claim, experimental scope and stable
     graph/node/edge identifier. These items are NO_QUOTE, not validated abstract quotations.
     No evidence exception is added; strict evidence revalidation is pending.'
+  llm_assisted: true
+- timestamp: '2026-12-16T15:29:28Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the measured water-content response to the rhizosphere record. Scientific review
+    20261216T152756Z-lupin-rhizosphere-water.
   llm_assisted: true
