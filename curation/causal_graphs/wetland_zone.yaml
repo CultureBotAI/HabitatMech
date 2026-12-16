@@ -85,6 +85,70 @@ causal_graphs:
         community data using KEGG mappings; they do not demonstrate measured gene expression,
         denitrification, nitrification or DNRA rates, nor any identified causal organism or
         protein.'
+- graph_id: upper_klamath_undrained_shore_marsh_soil_drying_and_phosphorus_flux
+  title: Drying before reflooding increased phosphorus release from Upper Klamath lakeshore marsh
+    soils
+  description: Soil cores from three undrained Upper Klamath lakeshore marshes released more soluble
+    reactive phosphorus after drying and reflooding than after remaining moist or flooded. Measurements
+    covered an initial day and a subsequent four-day interval.
+  nodes:
+  - node_id: klamath_marsh_owner
+    label: lakeshore wetland zone soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.b449dc6329
+  - node_id: klamath_marsh_regime
+    label: Prior drying, compared with continued saturation or flooding of intact marsh soil cores
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: klamath_marsh_day
+    label: Net soluble reactive phosphorus flux to overlying lake water over the first 24 hours
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: klamath_marsh_four_days
+    label: Net soluble reactive phosphorus flux during the subsequent four days after water replacement
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: klamath_marsh_regimes_edge
+    subject: klamath_marsh_owner
+    predicate: was studied under
+    object: klamath_marsh_regime
+    evidence:
+    - reference: DOI:10.1111/j.1526-100X.2005.00043.x
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: 'Aldous et al. collected 20 cm soil cores at three randomly selected locations in each
+        of six marshes around Upper Klamath Lake, Oregon. This comparison uses the three never-drained
+        marshes: Hank’s Marsh, Squaw Point and Upper Klamath Lake National Wildlife Refuge. The authors
+        report that lake levels there were managed. Within each site, nine cores were randomly allocated
+        to three 53-day water regimes in shaded outdoor enclosures. Cores dried completely, remained
+        saturated without standing water, or stood under 5 cm of water. The dry cores were saturated
+        on day 54 before lake water was added on day 55.'
+  - edge_id: klamath_marsh_first_edge
+    subject: klamath_marsh_regime
+    predicate: yielded a positive mean flux after drying over 24 hours
+    object: klamath_marsh_day
+    evidence:
+    - reference: DOI:10.1111/j.1526-100X.2005.00043.x
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: Figure 1b and the soil phosphorus flux results on page 344. At 24 hours the previously
+        dried group had a mean net flux into the overlying water of 18.10 ± 7.61 mg soluble reactive
+        phosphorus per square metre per day (mean ± SE). Flux in the moist and continuously flooded
+        groups did not differ significantly from zero. The authors report greater release after drying
+        across the two measurement intervals.
+  - edge_id: klamath_marsh_second_edge
+    subject: klamath_marsh_regime
+    predicate: yielded a positive mean flux after drying over the next four days
+    object: klamath_marsh_four_days
+    evidence:
+    - reference: DOI:10.1111/j.1526-100X.2005.00043.x
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: After replacing the water used for the first measurement, the authors measured a separate
+        four-day interval. Previously dried cores averaged 10.30 ± 3.55 mg soluble reactive phosphorus
+        per square metre per day (mean ± SE). Again, flux in the moist and continuously flooded groups
+        did not differ significantly from zero. The two intervals used the same cores and differed
+        in length. The authors did not test a time contrast. The fluxes were estimated from changes
+        in the overlying water after reflooding. The experiment did not identify a particular microbial
+        or mineral mechanism or estimate whole-lake phosphorus loading.
 curation_history:
 - timestamp: '2026-12-10T21:59:43Z'
   curator: codex-gpt-6
@@ -94,3 +158,9 @@ curation_history:
     responses to 12 cm submergence versus wet-soil controls. Preserve three-bucket replication,
     extraction methods and time specificity; do not infer measured functional genes, pathway
     rates, exclusive microbial mediation or upland applicability.
+- timestamp: '2026-12-16T09:25:31Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the randomized Upper Klamath marsh-soil drying experiment and its two measured phosphorus
+    flux intervals. Scientific review 20261216T092427Z-upper-klamath-lakeshore-soil-phosphorus.
+  llm_assisted: true
