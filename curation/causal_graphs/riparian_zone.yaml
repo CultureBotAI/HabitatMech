@@ -67,6 +67,56 @@ causal_graphs:
         amendments did not further increase rates at these base-flow dates. The stream-water
         contrast does not isolate nutrient supply, water content, inoculation or field redox
         change.
+- graph_id: middle_fork_john_day_riparian_soil_livestock_exclusion
+  title: Riparian meadow soil density and infiltration under contrasting grazing histories in Oregon
+  description: Dry and wet riparian meadows at the three cattle-exclusion sites had lower surface
+    soil bulk density and faster infiltration than their grazed counterparts. Soil samples and field
+    infiltration measurements came from six meadow complexes along the river.
+  nodes:
+  - node_id: john_day_soil_owner
+    label: riparian zone soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.e87336ed95
+  - node_id: john_day_soil_exclosure
+    label: Sites with 9–18 years of cattle exclusion
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: john_day_soil_density
+    label: Bulk density of the upper 10 cm of meadow soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: john_day_soil_infiltration
+    label: Mean field infiltration rate in riparian meadow soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: john_day_soil_context_edge
+    subject: john_day_soil_owner
+    predicate: was_studied_under
+    object: john_day_soil_exclosure
+    evidence:
+    - reference: DOI:10.1890/03-5083
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The field comparison included three sites managed for cattle exclusion and three grazed
+        sites along the river. Each contained both a wet and a dry meadow community.
+  - edge_id: john_day_soil_density_edge
+    subject: john_day_soil_exclosure
+    predicate: was_associated_with_lower
+    object: john_day_soil_density
+    evidence:
+    - reference: DOI:10.1890/03-5083
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Mean soil bulk density in dry meadows was 0.84 g/cm³ at excluded sites and 1.00 at grazed
+        sites. In wet meadows the corresponding means were 0.67 and 0.99 g/cm³ (Table 2).
+  - edge_id: john_day_soil_infiltration_edge
+    subject: john_day_soil_exclosure
+    predicate: was_associated_with_higher
+    object: john_day_soil_infiltration
+    evidence:
+    - reference: DOI:10.1890/03-5083
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In dry meadows the mean infiltration rates were 142 cm/h at excluded sites and 11 at
+        grazed sites. In wet meadows the Results report 81 and 24 cm/h, respectively (Figure 2).
 curation_history:
 - timestamp: '2026-12-10T20:28:52Z'
   curator: codex-gpt-6
@@ -87,4 +137,10 @@ curation_history:
     Preserve all graph, node and edge IDs, the stream-water versus Dry treatment response, assay
     conditions, context limitations and earlier history. This remains one shared experiment
     across habitat placements, not independent replication. The selected PDF remains local.
+  llm_assisted: true
+- timestamp: '2026-12-16T03:00:54Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the John Day River site comparisons for surface bulk density and infiltration. Scientific
+    review 20261216T030001Z-john-day-riparian-soil-exclosures.
   llm_assisted: true
