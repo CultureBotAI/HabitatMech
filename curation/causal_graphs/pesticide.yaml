@@ -58,6 +58,57 @@ causal_graphs:
         soil. The separately plotted trzN DNA-copy proxy does not establish an isolated enzyme
         mechanism. No complete mineralization, toxicity endpoint, microbial interaction network
         or universal pesticide response is asserted.'
+- graph_id: martinique_nitisol_field_chlordecone_change
+  title: Chlordecone concentrations declined during a field remediation trial in Martinique
+  description: During iron-based field remediation, parent chlordecone in plot PA declined from 1.50
+    mg/kg at treatment start to 0.39 mg/kg on day 37 in the Table 7 time series. An assayed transformation
+    product rose above its reporting limit during the same period.
+  nodes:
+  - node_id: mtq_cld_owner
+    label: pesticide-contaminated soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.8ebd2ee3c5
+  - node_id: mtq_cld_trial
+    label: Iron-based remediation of the PA field plot
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: mtq_cld_parent
+    label: Concentration of parent chlordecone in the treated soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: mtq_cld_product
+    label: Detection of a monitored hydrochlordecone product in the treated soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: mtq_cld_material_edge
+    subject: mtq_cld_owner
+    predicate: was_subject_to
+    object: mtq_cld_trial
+    evidence:
+    - reference: DOI:10.1007/s11356-020-07603-z
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors sampled the upper 40 cm of contaminated Nitisol on a banana plantation near
+        Fort-de-France. They followed one additional field plot, PA, in the second phase.
+  - edge_id: mtq_cld_decline_edge
+    subject: mtq_cld_trial
+    predicate: was_followed_by_a_decrease_in
+    object: mtq_cld_parent
+    evidence:
+    - reference: DOI:10.1007/s11356-020-07603-z
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the PA soil series, Table 7 reports 1.50, 0.91, 0.71 and 0.39 mg/kg of chlordecone
+        on days 0, 9, 21 and 37, respectively.
+  - edge_id: mtq_cld_appearance_edge
+    subject: mtq_cld_trial
+    predicate: was_followed_by
+    object: mtq_cld_product
+    evidence:
+    - reference: DOI:10.1007/s11356-020-07603-z
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The product that Table 7 labels ‘5- or 5a-hydroCLD’ was below 0.03 mg/kg at day zero
+        and measured at 0.11 mg/kg on day nine. This observation supports partial transformation
+        of the parent pesticide.
 curation_history:
 - timestamp: '2026-12-11T23:53:41Z'
   curator: codex-gpt-6
@@ -69,4 +120,10 @@ curation_history:
     and field remediation. Community co-occurrence and DNA abundance are not used as causal
     mediators. Preserve the cited intervention, measured endpoint and inference limits; this
     example does not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-16T02:46:01Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the plot-specific pesticide concentration and transformation evidence from Martinique.
+    Scientific review 20261216T024448Z-martinique-pesticide-soil-field-trial.
   llm_assisted: true
