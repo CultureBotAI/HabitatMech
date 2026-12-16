@@ -94,6 +94,61 @@ causal_graphs:
         Extraction/FTIR does not partition destruction, transformation, redistribution
         or microbial versus abiotic contributions. Figure 4b cell counts are not inserted
         as a causal mediator.
+- graph_id: tabasco_marsh_clay_crude_oil_grade_and_dry_sample_wettability
+  title: Water repellency of oil-contaminated Tabasco marsh clay after outdoor weathering
+  description: After 18 months in outdoor cells, unfertilized marsh clay initially
+    dosed with heavy crude had longer water-drop penetration times and higher ethanol-drop
+    molarity than clay dosed with the same mass of medium crude. Both outcomes were
+    measured on dry soil.
+  nodes:
+  - node_id: tabasco_gleysol_oil_owner
+    label: oil-contaminated clay soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.1987807a0b
+  - node_id: tabasco_gleysol_oil_grade
+    label: Heavy versus medium crude oil at equal starting mass in unfertilized outdoor
+      Gleysol cells
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: tabasco_gleysol_oil_time
+    label: Water-drop penetration time in dry clay soil at 18 months
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: tabasco_gleysol_oil_ethanol
+    label: Ethanol molarity in the dry-soil repellency test at 18 months
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: tabasco_gleysol_oil_context_edge
+    subject: tabasco_gleysol_oil_owner
+    predicate: was studied under
+    object: tabasco_gleysol_oil_grade
+    evidence:
+    - reference: DOI:10.3390/ijerph17093213
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: The investigators collected a Tabasco marsh Gleysol (52.8% clay, 25.8%
+        sand and 21.3% silt), added either medium or heavy crude at 20,000 mg/kg and
+        maintained the soils in outdoor cells for 18 months. This comparison uses
+        the unfertilized cells.
+  - edge_id: tabasco_gleysol_oil_penetration_edge
+    subject: tabasco_gleysol_oil_grade
+    predicate: yielded a longer
+    object: tabasco_gleysol_oil_time
+    evidence:
+    - reference: DOI:10.3390/ijerph17093213
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: In the final dry-sample tests, the water-drop penetration time was 89.04
+        s for heavy crude and 12.83 s for medium crude. The clean Gleysol at baseline
+        had admitted a drop in under 5 s.
+  - edge_id: tabasco_gleysol_oil_severity_edge
+    subject: tabasco_gleysol_oil_grade
+    predicate: yielded a higher
+    object: tabasco_gleysol_oil_ethanol
+    evidence:
+    - reference: DOI:10.3390/ijerph17093213
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: After 18 months without added fertilizer, the ethanol molarity required
+        in the drop test was 0.62 M for heavy crude and 0.00 M for medium crude.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -168,4 +223,10 @@ curation_history:
     pair both explicitly receive the same inoculum. Preserve the cited intervention,
     measured endpoint and inference limits; this example does not establish comprehensive
     mechanism coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-16T13:57:46Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the treatment comparison and the two final dry-soil wettability measurements
+    to the oil-contaminated clay soil record. Scientific review 20261216T135623Z-tabasco-crude-oil-clay-soil.
   llm_assisted: true
