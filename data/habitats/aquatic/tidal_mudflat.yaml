@@ -501,6 +501,54 @@ causal_graphs:
         tide are plotted separately. Dissolved oxygen was below the approximately
         4 µM detection limit in the sampled porewater. The study measured concentrations,
         without partitioning the contributions of transport and reaction.
+- graph_id: geedon_tidal_mudflat_shorebird_exclosure_erosion_threshold
+  title: Surface erosion thresholds in open plots and shorebird exclosures on the
+    Geedon mudflat
+  description: On 6 March 2017 the mean critical erosion threshold at the surface
+    of this Colne Estuary mudflat was higher in shorebird exclosures than in open
+    plots after 45 days.
+  nodes:
+  - node_id: geedon_tidal_mudflat
+    label: tidal mudflat
+    grounding: ENVO:00000241
+    node_type: HABITAT
+    description: The upper intertidal mudflat alongside Geedon Saltings at Fingringhoe
+      Wick, Essex, UK.
+  - node_id: geedon_bird_exclosures_and_open_plots
+    label: Shorebird exclosures and open mudflat plots
+    node_type: ENVIRONMENTAL_FACTOR
+    description: Twenty one-square-metre plots were allocated to bird exclusion or
+      open access, ten in each group. Six plots per group were sampled for erosion
+      threshold.
+  - node_id: geedon_surface_erosion_threshold
+    label: Critical erosion threshold at the mudflat surface
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The applied stress threshold estimated with an in situ cohesive strength
+      meter, expressed in newtons per square metre.
+  edges:
+  - edge_id: geedon_mudflat_received_shorebird_exclosures
+    subject: geedon_tidal_mudflat
+    predicate: contained
+    object: geedon_bird_exclosures_and_open_plots
+    evidence:
+    - reference: DOI:10.3389/fmars.2020.00685
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Booty et al. (2020), Figure 1 and Experimental Design, locate the open
+        plots and netted exclosures on one intertidal mudflat. The plots were established
+        on 20 January 2017.
+  - edge_id: geedon_exclosures_had_higher_mean_surface_erosion_threshold
+    subject: geedon_bird_exclosures_and_open_plots
+    predicate: had_different_observed_means_for
+    object: geedon_surface_erosion_threshold
+    evidence:
+    - reference: DOI:10.3389/fmars.2020.00685
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 3C shows day-45 means of approximately 3.0 N/m² in exclosures
+        and 0.65 N/m² in open plots. Three readings were taken per plot. The treatment
+        comparison in Table 3 gave P = 0.016, above the 0.01 corrected criterion stated
+        in the Methods. The study compared access and exclosure conditions together.
 curation_history:
 - timestamp: '2026-08-12T00:00:00Z'
   curator: claude-opus-5
@@ -566,4 +614,11 @@ curation_history:
   changes: Qualify the physical riverbank-sediment comparison as a laboratory analogue
     and document the fixed-depth sulfide series measured in the Skidaway Island mud
     flat. Scientific review 20261215T180522Z-tidal-mudflat-porewater-evidence.
+  llm_assisted: true
+- timestamp: '2026-12-16T00:14:36Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Geedon Saltings day-45 field comparison of sediment erosion threshold
+    in open plots and shorebird exclosures from Booty et al. (2020), Figure 3C and
+    Table 3. Scientific review reviews/structured/20261216T001349Z-geedon-mudflat-erosion-threshold/review.yaml.
   llm_assisted: true
