@@ -124,6 +124,56 @@ causal_graphs:
       evidence_source: LABORATORY
       notes: Fig. 2b. Combined addition also stimulated late-stage mineral-soil respiration.
         Nitrogen alone did not; the graph does not assert universal nitrogen limitation.
+- graph_id: stein_glacier_forefield_soil_water_stable_aggregates
+  title: Water stability of surface soil aggregates on two Stein Glacier moraines
+  description: Greinwald et al. compared the water stability of soil collected in July 2018 on two
+    siliceous moraines in the Stein Glacier forefield, Switzerland. Each terrain age represents one
+    moraine.
+  nodes:
+  - node_id: stein_glacier_forefield_soil
+    label: glacier forefield soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.fa0932d6fe
+  - node_id: stein_moraine_age_class
+    label: age of the moraine supporting the sampled soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The field comparison pairs a 30-year moraine with a separate 160-year moraine.
+  - node_id: stein_wet_aggregate_stability
+    label: water stability of aggregates in recovered surface soil cores
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Dry-mass fraction of soil remaining on a 20 mm sieve after immersion, corrected
+      for large stones. Values range from zero to one.
+  edges:
+  - edge_id: stein_forefield_soils_sampled_on_dated_moraines
+    subject: stein_glacier_forefield_soil
+    predicate: was sampled across
+    object: stein_moraine_age_class
+    description: The authors collected soil from below the organic horizon on moraines of different
+      terrain ages.
+    evidence:
+    - reference: DOI:10.1007/s11104-021-05111-8
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In July 2018, Greinwald et al. sampled the top 10 cm of soil below the humus layer during
+        three rain-free days at the Stein Glacier forefield, Susten Pass, Switzerland. On each moraine
+        they selected three 4 × 6 m plots spanning low, intermediate and high vegetation complexity.
+        For each plot they collected six cores nearby at randomly selected points within its two
+        dominant vegetation strata. Methods, pp. 442–445 and Figure 3.
+  - edge_id: stein_older_moraine_associated_with_higher_aggregate_stability
+    subject: stein_moraine_age_class
+    predicate: was associated at the older site with higher
+    object: stein_wet_aggregate_stability
+    description: Recovered soil cores from the older moraine retained a larger dry-mass fraction
+      when wetted.
+    evidence:
+    - reference: DOI:10.1007/s11104-021-05111-8
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: On the 30-year and 160-year moraines the mean aggregate stability coefficient was 0.33
+        ± 0.04 and 0.63 ± 0.04, respectively (mean ± SE, Table 3). Different Tukey groups (a and
+        b) indicate a within-site difference at P < 0.05. Each age corresponds to one moraine. Table
+        3 reports n = 6 per moraine. Methods, p. 445, define the zero-to-one scale. Vegetation and
+        soil properties also vary between the two sites.
 curation_history:
 - timestamp: '2026-11-06T06:30:00Z'
   curator: antigravity-claude-opus-4-6
@@ -160,3 +210,9 @@ curation_history:
     UniProt coverage assertion. The limited full-text access for Duc 2011 and Huang
     2023 does not establish that those papers lack all experimental evidence. See
     issue #2379.'
+- timestamp: '2026-12-16T12:24:18Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Stein Glacier comparison of water-stable soil aggregates between the 30-year and
+    160-year moraines. Scientific review 20261216T122349Z-stein-forefield-aggregate-stability.
+  llm_assisted: true
