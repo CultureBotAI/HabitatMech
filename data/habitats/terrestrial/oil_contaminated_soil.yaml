@@ -30,16 +30,13 @@ source_attestations:
 causal_graphs:
 - graph_id: oil_contaminated_soil_rhodococcus_biosurfactant_and_alkb_hydrocarbon_catabolism
   title: Oil-soil isolate IBBPo1 and an annotated otsA1 genomic fragment
-  description: Stancu 2014 reports isolation of Rhodococcus erythropolis IBBPo1 from
-    crude-oil-contaminated soil by enrichment culture. Its abstract describes genomic
-    gene presence and cultured-cell solvent responses. The retained exact example
-    is the predicted 151-residue otsA1 translation fragment S5Z076, linked to genomic
-    DNA KF059973 / AGT29728.1. This graph records isolation context and sequence annotation
-    only. It does not establish field community selection or dominance, expression
-    of the encoded protein, a complete OtsA1 enzyme, or causal mediation of solvent
-    tolerance or hydrocarbon degradation. The original stable graph identifier is
-    retained, but the former mixed expression/catalysis chain is replaced. The full
-    Stancu Methods were unavailable; no new detailed culture assay claim is added.
+  description: Stancu (2014) recovered strain IBBPo1 in culture from a crude-oil-contaminated
+    soil sample collected at Poeni, Romania. The paper reports an isolate genomic
+    sequence. Its submitted accession KF059973.1 contains a partial coding sequence,
+    and UniProtKB records S5Z076 as its predicted translation. The habitat relationship
+    describes the sampled material. The genomic relationship describes the cultured
+    isolate. Neither establishes field abundance, protein expression or a causal role
+    in hydrocarbon degradation.
   nodes:
   - node_id: oil_contaminated_soil
     label: oil contaminated soil
@@ -83,12 +80,12 @@ causal_graphs:
           trehalose-6-phosphate synthase annotation is not proof of a complete protein,
           expression, purified activity or hydrocarbon-degrading function.'
       - reference: PMID:25288551
-        supports: SUPPORT
-        notes: The inspected Stancu 2014 abstract reports genomic otsA1 sequence KF059973.1
-          from IBBPo1; the live UniProt reference explicitly records nucleotide sequence
-          and links that strain and publication. Detailed paper Methods were unavailable
-          in this pass. Retained as a genomic sequence example, not as evidence of
-          enzyme activity or causal solvent tolerance.
+        supports: PARTIAL
+        evidence_source: IN_VITRO
+        notes: Stancu reports the underlying isolate DNA sequence KF059973.1. The
+          151-residue predicted translation, S5Z076, is documented by the separately
+          cited database record. The article does not provide a protein measurement
+          for this example.
   edges:
   - edge_id: oil_soil_has_reported_ibbpo1_isolate
     subject: oil_contaminated_soil
@@ -97,10 +94,11 @@ causal_graphs:
     evidence:
     - reference: PMID:25288551
       supports: SUPPORT
-      notes: The inspected original publication abstract reports enrichment-culture
-        isolation of R. erythropolis IBBPo1 from a crude-oil-contaminated soil sample.
-        This is an isolation observation, not a field-selection experiment or evidence
-        that the organism dominates oil-soil communities.
+      evidence_source: IN_VITRO
+      notes: In the paper’s sampling and isolation sections, the source is a crude-oil-contaminated
+        soil sample collected at Poeni, Teleorman County, Romania. The reported observation
+        is recovery of IBBPo1 in laboratory culture. The study did not enumerate the
+        strain in untreated field soil.
   - edge_id: oil_soil_ibbpo1_has_otsa1_genomic_fragment
     subject: oil_soil_ibbpo1_isolate
     predicate: has_annotated_genomic_sequence
@@ -117,11 +115,11 @@ causal_graphs:
         expression, purified activity or hydrocarbon-degrading function.'
     - reference: PMID:25288551
       supports: SUPPORT
-      notes: The inspected Stancu 2014 abstract reports genomic otsA1 sequence KF059973.1
-        from IBBPo1; the live UniProt reference explicitly records nucleotide sequence
-        and links that strain and publication. Detailed paper Methods were unavailable
-        in this pass. Retained as a genomic sequence example, not as evidence of enzyme
-        activity or causal solvent tolerance.
+      evidence_source: IN_VITRO
+      notes: The primary study reports genomic otsA1 accession KF059973.1 from IBBPo1.
+        Stancu’s sequence submission independently documents the material as genomic
+        DNA from this isolate and identifies a partial coding sequence on both ends.
+        These are two records of the same observation.
 - graph_id: oil_soil_atcc4277_product_washing
   title: 'Oil-contaminated soil: washing with an ATCC 4277 extracellular product'
   description: Pacheco et al. 2010 produced a biosurfactant preparation with Rhodococcus
@@ -243,3 +241,10 @@ curation_history:
     to that species class; the protein example retains its verified species taxon_id.
     The current correspondence target does not support NCBITaxon as a primary node
     grounding.'
+- timestamp: '2026-12-16T05:46:00Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Classify cultured isolate recovery and the genomic-fragment report from
+    Poeni soil as in vitro evidence. Scope the paper’s support on the predicted protein
+    example to the submitted DNA. Scientific review 20261216T054509Z-oil-soil-isolate-evidence-source.
+  llm_assisted: true
