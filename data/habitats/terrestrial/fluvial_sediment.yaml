@@ -93,6 +93,58 @@ causal_graphs:
         endpoint and the complete watering schedule. The proposed nitrification mechanism
         is not established by a mediator-specific intervention or direct process-rate
         assay.
+- graph_id: river_culm_floodplain_sediment_deposition_distance_gradient
+  title: Floodplain sediment deposition and particle size across the River Culm floodplain
+  description: At Rewe in Devon, deposits left by River Culm floods generally showed
+    lower mass per unit area and finer particle size with distance from the channel.
+    Local relief and drainage ditches produced departures from those trends.
+  nodes:
+  - node_id: culm_overbank_owner
+    label: floodplain fluvial sediment
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.49273d9a48
+  - node_id: culm_overbank_distance
+    label: Distance from the river channel on the Rewe floodplain transect
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: culm_overbank_mass
+    label: Annual dry sediment mass deposited per unit area
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: culm_overbank_size
+    label: Grain size in the overbank sediment deposits
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: culm_overbank_setting_edge
+    subject: culm_overbank_owner
+    predicate: was sampled along
+    object: culm_overbank_distance
+    evidence:
+    - reference: DOI:10.1080/02626669809492168
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Simm and Walling monitored overbank river deposits with sediment traps
+        for twelve months across the Culm floodplain at Rewe, Devon.
+  - edge_id: culm_overbank_mass_edge
+    subject: culm_overbank_distance
+    predicate: was generally associated with lower
+    object: culm_overbank_mass
+    evidence:
+    - reference: DOI:10.1080/02626669809492168
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Annual deposition was 790.50, 151.57 and 86.36 g/m² at stations 15, 80
+        and 150 m from the channel, respectively. Local topography produced departures
+        at other stations.
+  - edge_id: culm_overbank_size_edge
+    subject: culm_overbank_distance
+    predicate: was generally associated with smaller
+    object: culm_overbank_size
+    evidence:
+    - reference: DOI:10.1080/02626669809492168
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The coarsest deposits occurred within a few metres of the channel. Deposited
+        sediment generally became finer farther across the floodplain, with departures
+        around secondary flow paths.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -165,4 +217,10 @@ curation_history:
     with a stable reference to the shared experimental example. Preserve the non-independence
     qualification, graph/node/edge identifiers, all scientific claims, evidence and
     prior events.'
+  llm_assisted: true
+- timestamp: '2026-12-16T15:20:03Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the independently observed spatial gradients in the flood-deposited
+    material. Scientific review 20261216T151850Z-river-culm-floodplain-deposition.
   llm_assisted: true
