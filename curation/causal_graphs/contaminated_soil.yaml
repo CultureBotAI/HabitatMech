@@ -156,6 +156,72 @@ causal_graphs:
       notes: The control specimen’s unconfined compressive strength was about 400 kPa. The authors
         classified the 16% specimen as soft, compared with hard consistency in the control. The 4%
         treatment showed a small increase in strength, so the response was not monotonic.
+- graph_id: joplin_field_soil_phosphate_amendment_and_extractable_lead
+  title: Phosphate-amended Joplin field soil released a smaller fraction of its lead at two extraction
+    pH values
+  description: Brown et al. compared smelter-contaminated soil from field plots with and without
+    a phosphoric-acid amendment. The soil was collected in the fall of 1997 and 1998 and tested at
+    two extractant pH values.
+  nodes:
+  - node_id: joplin_smelter_contaminated_soil
+    label: contaminated soil
+    node_type: HABITAT
+    grounding: ENVO:00002116
+  - node_id: joplin_field_phosphate_and_ph_adjustment
+    label: field phosphate amendment followed by treatment-specific pH adjustment
+    node_type: EXPERIMENTAL_FACTOR
+    description: The selected arm received 1% P as phosphoric acid. Control plots lacked the phosphate
+      amendment.
+  - node_id: joplin_soil_lead_extracted_at_ph_1_5
+    label: percentage of total soil lead extracted at pH 1.5
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: joplin_soil_lead_extracted_at_ph_2_2
+    label: percentage of total soil lead extracted at pH 2.2
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: joplin_soil_sampled_in_field_amendment_trial
+    subject: joplin_smelter_contaminated_soil
+    predicate: was studied under
+    object: joplin_field_phosphate_and_ph_adjustment
+    description: Field plots within one contaminated urban lot supplied the amended and control soil
+      samples.
+    evidence:
+    - reference: PMID:15074803
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Brown et al. assigned field treatments in four randomized blocks at one former smelter
+        site in March 1997. The selected comparison uses plots receiving 1% phosphorus by dry soil
+        mass as phosphoric acid and plots without a phosphate amendment. Plots measured 2 × 4 m.
+        Treatment-specific lime additions eight weeks later targeted a common field soil pH of 7.
+        The authors collected soil from field plots and measured the percentage of total lead released
+        by a buffered glycine extraction. The total soil Pb denominator was measured by aqua regia
+        digestion. Figure 1 gives means ± SE across the fall 1997 and 1998 collections, 0.5 and 1.5
+        years after treatment.
+  - edge_id: joplin_amendment_reduced_lead_extracted_at_ph_1_5
+    subject: joplin_field_phosphate_and_ph_adjustment
+    predicate: reduced
+    object: joplin_soil_lead_extracted_at_ph_1_5
+    description: At extractant pH 1.5, the field-amended soil released a smaller fraction of its
+      total lead than the controls.
+    evidence:
+    - reference: PMID:15074803
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At extractant pH 1.5, 73% of the total soil lead was extracted from control samples
+        and 55% from the phosphoric-acid amendment samples. The reported fractions are means for
+        the two fall collections in Fig. 1.
+  - edge_id: joplin_amendment_reduced_lead_extracted_at_ph_2_2
+    subject: joplin_field_phosphate_and_ph_adjustment
+    predicate: reduced
+    object: joplin_soil_lead_extracted_at_ph_2_2
+    description: At extractant pH 2.2, the difference between amended and control soil was larger.
+    evidence:
+    - reference: PMID:15074803
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At extractant pH 2.2, 77% of total soil lead was extracted from control samples and
+        26% from the phosphoric-acid amendment samples. These are the two-year pooled means in Fig.
+        1; the selected fields and dates match the pH 1.5 comparison.
 curation_history:
 - timestamp: '2026-12-10T18:14:44Z'
   curator: codex-gpt-6
@@ -169,4 +235,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the laboratory measurements on oil-amended coastal soil, retaining the low-dose strength
     exception and the engineering texture classification. Scientific review 20261216T132108Z-bushehr-coastal-contaminated-soil.
+  llm_assisted: true
+- timestamp: '2026-12-16T13:31:31Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the matched field comparison of lead fractions released from phosphate-amended and
+    control soil at the two reported extraction pH values. Scientific review 20261216T133112Z-joplin-field-soil-phosphate.
   llm_assisted: true
