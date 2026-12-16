@@ -137,6 +137,85 @@ causal_graphs:
         allows surviving denitrifiers and chemical processes. No complete denitrification
         pathway, nitrogen-gas production, gene necessity or protein identity is established
         by this edge.
+- graph_id: gansu_desert_soil_song2012_may_rainfall
+  title: Surface soil moisture and carbon dioxide efflux after a May rainfall pulse
+    in Minqin County
+  description: Song et al. studied aeolian sandy soil between the Badain Jaran and
+    Tengger deserts in Gansu, China. The selected field measurements come from bare
+    southeast-facing dune slopes. Vegetated northwest-facing slopes were sampled separately.
+    In 2009 the authors randomly assigned five levels of added rainfall to twenty
+    113 m² plots, four plots per level. This comparison uses the first monthly pulse,
+    applied on May 10. One group received 5.8 mm in addition to ambient rainfall and
+    the concurrent control received ambient rainfall alone.
+  nodes:
+  - node_id: gansu_desert_soil_material
+    label: desert soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.e2cd238930
+    description: Song et al. studied aeolian sandy soil between the Badain Jaran and
+      Tengger deserts in Gansu, China. The selected field measurements come from bare
+      southeast-facing dune slopes. Vegetated northwest-facing slopes were sampled
+      separately.
+  - node_id: gansu_desert_soil_rainfall
+    label: 5.8 mm rainfall addition versus ambient rainfall
+    node_type: EXPERIMENTAL_FACTOR
+    description: In 2009 the authors randomly assigned five levels of added rainfall
+      to twenty 113 m² plots, four plots per level. This comparison uses the first
+      monthly pulse, applied on May 10. One group received 5.8 mm in addition to ambient
+      rainfall and the concurrent control received ambient rainfall alone.
+  - node_id: gansu_desert_soil_water_content
+    label: Gravimetric water content of the upper 10 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Water content of the 0–10 cm soil layer on the bare slope, measured
+      by weighing collected soil before and after drying.
+  - node_id: gansu_desert_soil_co2_efflux
+    label: Total soil-surface carbon dioxide efflux
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Carbon dioxide flux per unit ground area, measured in place at the
+      bare dune surface. The chamber measured total efflux from the soil.
+  edges:
+  - edge_id: gansu_desert_soil_studied_rainfall
+    subject: gansu_desert_soil_material
+    predicate: was studied under
+    object: gansu_desert_soil_rainfall
+    description: In 2009 the authors randomly assigned five levels of added rainfall
+      to twenty 113 m² plots, four plots per level. This comparison uses the first
+      monthly pulse, applied on May 10. One group received 5.8 mm in addition to ambient
+      rainfall and the concurrent control received ambient rainfall alone.
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2012.01.028
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods §§2.1–2.3 and Figure 1 locate the field plots and identify the
+        water-addition design. The long-term annual precipitation normal set the dose
+        schedule; 5.8 mm was the amount applied in this pulse.
+  - edge_id: gansu_desert_soil_rainfall_moisture
+    subject: gansu_desert_soil_rainfall
+    predicate: increased
+    object: gansu_desert_soil_water_content
+    description: On May 11, bare soil at 0–10 cm had about 3.7% gravimetric water
+      content with 5.8 mm added rain and about 0.3% in the ambient control.
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2012.01.028
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods §2.5 and Figure 3a. May 11 is the first plotted observation after
+        the addition. Approximate readings compare the downward triangles and the
+        ambient-control circles in the bare-soil panel.
+  - edge_id: gansu_desert_soil_rainfall_efflux
+    subject: gansu_desert_soil_rainfall
+    predicate: increased
+    object: gansu_desert_soil_co2_efflux
+    description: On May 11, total CO₂ efflux from the bare soil surface was approximately
+      0.97 µmol CO₂ m⁻² s⁻¹ with 5.8 mm added rain and 0.16 µmol CO₂ m⁻² s⁻¹ in the
+      ambient control.
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2012.01.028
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods §2.3 and Figure 3e. The plotted means and standard errors describe
+        four field plots per water level. Natural rain marked on May 13 came later.
+        The measurement does not partition the sources of soil CO₂.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -203,4 +282,10 @@ curation_history:
     type/wording substitutions for desert_soil_krichels2023_emission; preserve stable
     identities, treatment directions, assay scope, source evidence and earlier history.
     No new graph or independent experiment is added.
+  llm_assisted: true
+- timestamp: '2026-12-16T01:54:35Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the randomized Gansu field comparison of bare-soil moisture and surface
+    CO₂ efflux after 5.8 mm added rainfall. Scientific review 20261216T015400Z-gansu-desert-soil-rain.
   llm_assisted: true
