@@ -154,6 +154,68 @@ causal_graphs:
         repeated-time ANOVA with daily Tukey-Kramer comparisons. The measured CO2
         response does not partition added glucose carbon from native soil carbon;
         no biochemical mediation is assigned.
+- graph_id: damma_glacial_soil_litter_carbon_recovery
+  title: Recovery of labelled litter carbon in young Damma Glacier forefield soil
+  description: A field tracer experiment quantified the litter contribution to surface
+    soil organic carbon 83 days after application at the youngest of three glacier
+    forefield sites.
+  nodes:
+  - node_id: guelland_glacial_soil
+    label: glacial soil
+    node_type: HABITAT
+    description: Guelland et al. studied Hyperskeletic Leptosols on the Damma Glacier
+      forefield in the Swiss Alps. Mapped moraines and records of glacier retreat
+      identify the youngest group as less than 10 years since deglaciation; the authors
+      report it as their 10-year site.
+    grounding: habitatmech:GOLD.72c624d166
+  - node_id: guelland_labelled_litter
+    label: Labelled alpine plant litter added to young forefield soil
+    node_type: EXPERIMENTAL_FACTOR
+    description: In late June 2009 each of five plots at the youngest site received
+      three field columns, one with ¹³C-labelled Leucanthemopsis alpina leaf and stem
+      litter, one with equal unlabelled litter and one without litter. The litter
+      was incorporated into the upper 0.5 cm at 31.5 g C/m². The tubes were installed
+      directly in the soil.
+  - node_id: guelland_young_soil_litter_carbon
+    label: Litter-derived carbon in the upper centimetre of soil at day 83
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The carbon isotope ratio was measured in sieved soil. The litter
+      fraction of soil organic carbon and recovery of the initial litter carbon were
+      calculated separately.
+  edges:
+  - edge_id: damma_field_litter_application
+    subject: guelland_glacial_soil
+    predicate: was_exposed_to
+    object: guelland_labelled_litter
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2012.07.002
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Guelland et al., study site and field design. Guelland et al. studied
+        Hyperskeletic Leptosols on the Damma Glacier forefield in the Swiss Alps.
+        Mapped moraines and records of glacier retreat identify the youngest group
+        as less than 10 years since deglaciation; the authors report it as their 10-year
+        site. In late June 2009 each of five plots at the youngest site received three
+        field columns, one with ¹³C-labelled Leucanthemopsis alpina leaf and stem
+        litter, one with equal unlabelled litter and one without litter. The litter
+        was incorporated into the upper 0.5 cm at 31.5 g C/m². The tubes were installed
+        directly in the soil.
+  - edge_id: damma_litter_recovered_in_topsoil
+    subject: guelland_labelled_litter
+    predicate: was_traced_into
+    object: guelland_young_soil_litter_carbon
+    evidence:
+    - reference: DOI:10.3929/ethz-a-007575005
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Guelland, chapter 3, §§3.2.3, 3.2.5 and 3.3.4, Table 2, accepted paper
+        corresponding to DOI 10.1016/j.soilbio.2012.07.002. At harvest on day 83,
+        plant material was removed by hand and soil was sieved at 2 mm. Isotope-ratio
+        mass spectrometry measured organic carbon δ¹³C in the 0–1 cm soil of the labelled
+        columns at −5.55 ± 5.0‰ relative to V-PDB (mean ± SE, five plots). The isotope
+        mixing calculation attributed 23 ± 4.6% of organic carbon in this soil layer
+        to the added litter. The same layer accounted for 3.0 ± 1.0% of the applied
+        litter carbon (mean ± SE, n = 5).
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -210,4 +272,10 @@ curation_history:
     no biomass increase, measured enzyme mediator or taxon-specific mechanism is asserted.
     Preserve the cited intervention, measured endpoint and inference limits; this
     example does not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-16T08:03:04Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Damma field litter application and its measured tracer recovery
+    in the upper centimetre of young forefield soil. Scientific review 20261216T080207Z-damma-glacial-soil-litter-carbon.
   llm_assisted: true
