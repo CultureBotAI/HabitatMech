@@ -104,6 +104,63 @@ causal_graphs:
       evidence_source: FIELD_STUDY
       supports: SUPPORT
       notes: Section 5 and Figure 8 report 0.10 m³/m³ before wetting and 0.19, 0.24 and 0.33 m³/m³ during wetting at sensor 1. The authors describe the final value as near saturation. These are successive measurements in one roof, with its initial state as the comparison.
+- graph_id: corvallis_roof_medium_shade_temperature_extremes
+  title: Daytime and nighttime temperature extremes in shaded and exposed green-roof media at Corvallis
+  description: During a 35-day rooftop experiment in Corvallis, the green-roof growing media beneath
+    reflective covers had lower mean daytime maxima and higher mean nighttime minima than the exposed
+    media. Both measurements came from probes in unplanted trays on one roof.
+  nodes:
+  - node_id: corvallis_roof_owner
+    label: green roof soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.5d6193a7b8
+  - node_id: corvallis_roof_shade
+    label: Reflective shade panels over rooftop tubs versus open rooftop tubs
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: corvallis_roof_day
+    label: Mean daily daytime maximum temperature inside rooftop growing media
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: corvallis_roof_night
+    label: Mean daily nighttime minimum temperature inside rooftop growing media
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: corvallis_roof_comparison_edge
+    subject: corvallis_roof_owner
+    predicate: was tested under
+    object: corvallis_roof_shade
+    evidence:
+    - reference: DOI:10.1016/j.jenvman.2020.111882
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Bollman et al. compared white reflective acrylic covers with open tubs on the roof of
+        the US EPA laboratory in Corvallis, Oregon, from August 10 to September 15, 2016. Three tubs
+        per exposure each held three unplanted trays of extensive green-roof growing medium, approximately
+        9 cm deep. One tray of each peat/perlite/pumice formulation was placed in each tub. The three
+        open tubs and three covered tubs occupied successive parts of one west-to-east row.
+  - edge_id: corvallis_roof_daytime_edge
+    subject: corvallis_roof_shade
+    predicate: was associated with a lower
+    object: corvallis_roof_day
+    evidence:
+    - reference: DOI:10.1016/j.jenvman.2020.111882
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Across 35 days the mean daily daytime maximum temperature inside the growing medium
+        was 35.1 ± 0.34 °C in exposed trays and 29.5 ± 0.91 °C beneath the covers (Table 1, mean
+        ± SE, reported P = 0.0005). The nine tray summaries per exposure came from three tubs. West-facing
+        shaded tray positions received some afternoon sun; Table 1 pools all positions.
+  - edge_id: corvallis_roof_nighttime_edge
+    subject: corvallis_roof_shade
+    predicate: was associated with a higher
+    object: corvallis_roof_night
+    evidence:
+    - reference: DOI:10.1016/j.jenvman.2020.111882
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Mean daily nighttime minimum temperature inside the growing medium was 13.0 ± 0.07 °C
+        in exposed trays and 14.4 ± 0.12 °C beneath the covers (Table 1, mean ± SE, reported P =
+        0.0005). These are pooled summaries of repeated readings in the same trays. One probe in
+        the center of each tray measured temperature within the medium.
 curation_history:
 - timestamp: '2026-12-10T20:55:29Z'
   curator: codex-gpt-6
@@ -119,4 +176,10 @@ curation_history:
   changes: Add directly measured green roof substrate water content during field wetting in Kontich.
     Van Renterghem and Botteldooren (2014), section 5 and Figure 8, DOI 10.1016/j.buildenv.2014.07.025.
     Scientific review reviews/structured/20261215T193412Z-kontich-green-roof-soil-water/review.yaml.
+  llm_assisted: true
+- timestamp: '2026-12-16T23:14:42Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the Corvallis comparison of summertime daytime maximum and nighttime minimum temperatures
+    inside unplanted green-roof media. Scientific review 20261216T231334Z-corvallis-green-roof-shade.
   llm_assisted: true
