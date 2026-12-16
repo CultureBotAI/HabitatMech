@@ -53,6 +53,71 @@ causal_graphs:
         date and depth. Field manipulation supports the direction, while the endpoint was measured
         in a laboratory potential assay. No analogous whole-profile, field-flux or taxon-mediated
         effect is asserted.
+- graph_id: highfield_arable_and_grass_topsoil_carbon_and_nitrogen
+  title: Topsoil carbon and nitrogen under long-term arable cropping at Highfield
+  description: In three blocks of the Highfield experiment in 2008, topsoil from long-term arable
+    plots had lower organic carbon and total nitrogen concentrations than topsoil from permanent
+    grass in the same blocks. Grass was sampled in April and arable land in September.
+  nodes:
+  - node_id: highfield_arable_owner
+    label: arable land
+    node_type: HABITAT
+    grounding: ENVO:01001177
+  - node_id: highfield_arable_plots
+    label: Continuous-arable plots on former permanent grass at Highfield
+    node_type: HABITAT
+  - node_id: highfield_arable_comparison
+    label: 2008 comparison with permanent grass in blocks 1, 2 and 4
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: highfield_arable_soc
+    label: Lower topsoil organic carbon concentration on the arable plots
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: highfield_arable_nitrogen
+    label: Lower topsoil total nitrogen concentration on the arable plots
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: highfield_arable_setting_edge
+    subject: highfield_arable_owner
+    predicate: has_studied_example
+    object: highfield_arable_plots
+    evidence:
+    - reference: DOI:10.23637/rrn1-HLAsoc4814-01
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The Highfield trial began on long-established grassland in 1948. The A plots in this
+        comparison received the continuous arable rotation through 2008.
+  - edge_id: highfield_arable_pairs_edge
+    subject: highfield_arable_plots
+    predicate: were_compared_in
+    object: highfield_arable_comparison
+    evidence:
+    - reference: DOI:10.23637/rrn1-HLAsoc4814-01
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In blocks 1, 2 and 4 the study sampled 0–23 cm soil under permanent grass/clover (Gc)
+        on 2 April and the arable rotation (A) on 4 September 2008. The block 3 comparison was excluded
+        because its grass plot had previously been ploughed.
+  - edge_id: highfield_arable_soc_edge
+    subject: highfield_arable_comparison
+    predicate: recorded
+    object: highfield_arable_soc
+    evidence:
+    - reference: DOI:10.23637/rrn1-HLAsoc4814-01
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In block order 1, 2 and 4, soil organic carbon was 1.56%, 1.50% and 1.51% under arable
+        cropping and 3.35%, 3.92% and 3.38% under grass. The archive determined organic carbon by
+        subtracting carbonate carbon from total carbon.
+  - edge_id: highfield_arable_nitrogen_edge
+    subject: highfield_arable_comparison
+    predicate: recorded
+    object: highfield_arable_nitrogen
+    evidence:
+    - reference: DOI:10.23637/rrn1-HLAsoc4814-01
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the same block order, total nitrogen was 0.159%, 0.159% and 0.153% on the arable
+        plots and 0.313%, 0.350% and 0.312% on the grass plots, measured by combustion analysis.
 curation_history:
 - timestamp: '2026-12-11T21:41:23Z'
   curator: codex-gpt-6
@@ -72,4 +137,10 @@ curation_history:
     detailed source locator and explanation, scientific claim, experimental scope and stable
     graph/node/edge identifier. These items are NO_QUOTE, not validated abstract quotations.
     No evidence exception is added; strict evidence revalidation is pending.'
+  llm_assisted: true
+- timestamp: '2026-12-16T06:35:04Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the block-matched 2008 Highfield concentrations and the two sampling dates to the
+    arable-land record. Scientific review 20261216T063358Z-highfield-arable-land-carbon.
   llm_assisted: true
