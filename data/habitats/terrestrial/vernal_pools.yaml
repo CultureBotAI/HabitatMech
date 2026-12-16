@@ -84,6 +84,60 @@ causal_graphs:
         effect size is claimed. No sterilization control or isotope tracer establishes
         an exclusive biological pathway or the origin of each N atom. Community profiles
         and the later pooled metagenomes are not causal microbial mediators.'
+- graph_id: oregon_vernal_pool_soil_perching_and_redox
+  title: Perched water and shallow soil redox in a southeastern Oregon vernal pool
+  description: Clausnitzer and colleagues monitored one seasonal pool on the northern
+    Great Basin’s High Lava Plain for three years. They related the depth of soil
+    saturation to the underlying clay horizon and measured redox potential in the
+    surface layer.
+  nodes:
+  - node_id: oregon_pool_soil
+    label: vernal pool wetland soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.30027d024a
+  - node_id: oregon_pool_clayey_horizon
+    label: Clay-rich Bt horizon under the seasonally ponded Oregon pool
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: oregon_pool_shallow_saturation
+    label: Perched water and saturation in the upper 10 cm of pool soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: oregon_pool_redox
+    label: Soil redox potential measured at 5 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: oregon_pool_field_horizon
+    subject: oregon_pool_soil
+    predicate: has_studied_condition
+    object: oregon_pool_clayey_horizon
+    evidence:
+    - reference: DOI:10.2136/sssaj2003.9510
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Researchers monitored a seasonal pool in southeastern Oregon for three
+        years using piezometers, platinum electrodes and temperature sensors. Standing
+        water typically extended from January into April or May. The monitored pool
+        had a clayey subsurface horizon.
+  - edge_id: oregon_pool_perched_layer
+    subject: oregon_pool_clayey_horizon
+    predicate: restricts_saturation_to
+    object: oregon_pool_shallow_saturation
+    evidence:
+    - reference: DOI:10.2136/sssaj2003.9510
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors attributed near-surface perching to a clay-rich Bt horizon.
+        Saturation was confined to the upper 10 cm in this pool.
+  - edge_id: oregon_pool_field_electrode
+    subject: oregon_pool_shallow_saturation
+    predicate: associated_with
+    object: oregon_pool_redox
+    evidence:
+    - reference: DOI:10.2136/sssaj2003.9510
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Electrodes at 5 cm often recorded redox potentials in the 200–300 mV
+        range. The published abstract does not provide a flooded-versus-dry effect
+        estimate.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -123,3 +177,9 @@ curation_history:
     addition and detectable acetylene-block N2O at pH 6. Preserve six-jar treatment
     replication, premixed field soils, assay limitations and below-detection controls;
     do not infer field fluxes, microbial mediators or an unreported significance test.
+- timestamp: '2026-12-16T00:56:03Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the observed Oregon hydrology and shallow redox measurements while
+    preserving the earlier nitrate assay. Scientific review 20261216T005504Z-oregon-vernal-pool-soil-hydrology.
+  llm_assisted: true
