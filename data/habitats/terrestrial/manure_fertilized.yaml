@@ -101,6 +101,60 @@ causal_graphs:
         supports a structural response under the stated management conditions. It
         does not isolate an enzyme, microbial interaction, plant-protection effect
         or nutrient-specific mediator.'
+- graph_id: broadbalk_manure_soil_carbon_and_fine_soil_mass
+  title: Farmyard manure and topsoil carbon at Broadbalk
+  description: The long-running manured strip had more organic carbon in its surface
+    soil than the unfertilized strip in 2015. The archive also records a decline in
+    the mass of fine soil per unit area and fixed depth in the manured strip.
+  nodes:
+  - node_id: bb_owner
+    label: manure-fertilized soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.f4b3e65e7c
+  - node_id: bb_manure
+    label: Broadbalk strip 2.2 under the long-term farmyard manure regime
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: bb_stock
+    label: Adjusted 2015 soil organic carbon stock in the 0–23 cm plough layer
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: bb_mass
+    label: Mass of oven-dry fine soil per hectare in the upper 23 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: bb_regime_edge
+    subject: bb_owner
+    predicate: has_studied_condition
+    object: bb_manure
+    evidence:
+    - reference: DOI:10.23637/KeyRefOABKsoc-02
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Rothamsted Research (2021), Broadbalk soil organic carbon content 1843–2015,
+        Electronic Rothamsted Archive, Harpenden, UK. Strip 2.2 received farmyard
+        manure at 35 t/ha in the long-term wheat experiment, except in fallow years.
+  - edge_id: bb_carbon_edge
+    subject: bb_manure
+    predicate: associated_with
+    object: bb_stock
+    evidence:
+    - reference: DOI:10.23637/KeyRefOABKsoc-02
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In 2015 the plotted mean for strip 2.2 exceeded 80 t C/ha. Strip 3, without
+        manure or fertilizer since 1852, was below 30 t C/ha. These are bounds from
+        the published figure for continuous-wheat sections 1, 6 and 9, with the archive's
+        soil-mass adjustment.
+  - edge_id: bb_mass_edge
+    subject: bb_manure
+    predicate: associated_with
+    object: bb_mass
+    evidence:
+    - reference: https://www.era.rothamsted.ac.uk/info/rbk1/soilphys
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Macdonald and Poulton, Broadbalk standard soil weights. The 0–23 cm layer
+        in plot 2.2 contained 2.78 million kg/ha oven-dry fine soil in 1865, 2.60
+        in 1914 and 2.52 in 2000. These three years are listed as measurements.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -142,3 +196,9 @@ curation_history:
     and bacterial/fungal community-structure responses. Preserve unequal nutrient
     inputs, repeated plots, operational marker endpoints and possible dispersion effects;
     do not infer isolated manure, taxon or nutrient mediation.
+- timestamp: '2026-12-16T01:19:32Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Broadbalk carbon-stock comparison and measured topsoil weights
+    to the manure-fertilized soil record. Scientific review 20261216T011819Z-broadbalk-manure-soil-carbon.
+  llm_assisted: true
