@@ -150,6 +150,77 @@ causal_graphs:
         accounting for equivalent soil mass in the upper 20 cm and using fixed depths
         below. Table 6 reports higher storage rates with greater planted richness
         (P = 0.0002).
+- graph_id: horqin_sandy_grassland_soil_nitrogen_and_hydrolytic_activity
+  title: Field nitrogen addition and hydrolytic enzyme activity in Horqin sandy grassland
+    soil
+  description: The August topsoil assays measured two activities after a single May
+    nitrogen addition. The direction of the glucosidase response depended on the dose.
+  nodes:
+  - node_id: horqin_sandy_soil
+    label: sandy grassland soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.71d0a34937
+  - node_id: horqin_sandy_n
+    label: One field nitrogen addition across four dose groups
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: horqin_sandy_bg
+    label: Potential soil β-1,4-glucosidase activity
+    node_type: BIOLOGICAL_PROCESS
+  - node_id: horqin_sandy_nag
+    label: Potential soil N-acetyl-β-D-glucosaminidase activity
+    node_type: BIOLOGICAL_PROCESS
+  edges:
+  - edge_id: horqin_sandy_treatment
+    subject: horqin_sandy_soil
+    predicate: was studied under
+    object: horqin_sandy_n
+    description: The researchers applied nitrogen to field plots in the sandy grassland
+      and collected soil in August.
+    evidence:
+    - reference: https://doi.org/10.1371/journal.pone.0242643
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: The GOLD node denotes grassland soil with sandy texture. The field study
+        describes the sandy substrate beneath Horqin grassland and samples a vegetated
+        sandy grassland near Naiman. It classifies the sampled soil as chestnut soil
+        under the Chinese classification. Particle-size fractions were not assayed
+        in Table 1. The site is an independent example of this material. The team
+        established 24 one-square-metre plots across the sandy grassland and a separate
+        semi-fixed sandy site. In mid-May 2019, plots received one ammonium-nitrate
+        application at the nominal annual rates 0, 5, 10 or 15 g N m⁻² yr⁻¹. On 15
+        August, five randomly located 0–20 cm soil cores were pooled for each plot.
+        The May background samples are separate. Field Methods describe block spacing
+        and do not explicitly enumerate enzyme-assay plots per arm or the treatment
+        allocation procedure.
+  - edge_id: horqin_sandy_glucosidase
+    subject: horqin_sandy_n
+    predicate: produced dose-dependent changes in
+    object: horqin_sandy_bg
+    description: Both intermediate doses increased the activity relative to the concurrent
+      untreated plots. The highest dose decreased it.
+    evidence:
+    - reference: https://doi.org/10.1371/journal.pone.0242643
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: Table 2, August sandy grassland. At 0, 5, 10 and 15 g N m⁻² yr⁻¹, β-1,4-glucosidase
+        activity was 11.98 ± 0.36, 14.26 ± 0.60, 19.49 ± 0.60 and 6.99 ± 0.43 U g⁻¹,
+        respectively. The within-site letter groups are c, d, e and b (one-way ANOVA
+        followed by LSD, P < 0.05). Relative to the concurrent control the two intermediate
+        additions increased activity, while the highest addition decreased it.
+  - edge_id: horqin_sandy_acetylglucosaminidase
+    subject: horqin_sandy_n
+    predicate: produced two higher-dose increases in
+    object: horqin_sandy_nag
+    description: The two higher doses yielded greater activity than the untreated
+      control. The lowest addition and control shared a significance group.
+    evidence:
+    - reference: https://doi.org/10.1371/journal.pone.0242643
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: Table 2, August sandy grassland. At the same four rates, N-acetyl-β-D-glucosaminidase
+        activity was 1.48 ± 0.14, 1.21 ± 0.22, 2.64 ± 0.16 and 2.79 ± 0.27 U g⁻¹.
+        The respective within-site letter groups are a, a, b and b (LSD, P < 0.05).
+        Only the two higher additions increased activity relative to the control.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -203,4 +274,10 @@ curation_history:
   changes: Add the Cedar Creek planting treatment, measured carbon concentrations
     in the upper 20 cm and estimated stocks in the upper 60 cm. Scientific review
     20261215T190632Z-cedar-creek-sandy-grassland.
+  llm_assisted: true
+- timestamp: '2026-12-16T20:16:39Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the grassland treatment and both measured enzyme-activity responses
+    with their specific dose dependence. Scientific review 20261216T201423Z-horqin-sandy-grassland-soil-enzymes.
   llm_assisted: true
