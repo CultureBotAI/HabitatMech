@@ -20,6 +20,12 @@ curation_history:
     graph/node/edge identifier. These items are NO_QUOTE, not validated abstract quotations.
     No evidence exception is added; strict evidence revalidation is pending.'
   llm_assisted: true
+- timestamp: '2026-12-16T07:52:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Record the measured bulk-soil aluminum comparison and the mineral-horizon pH and organic-matter
+    contrasts with adjacent root-adhering soil. Scientific review 20261216T074913Z-falls-brook-drainage-bulk-soil.
+  llm_assisted: true
 causal_graphs:
 - graph_id: drainage_basin_bulk_soil_sierra2017_oxygen_response
   title: Oxygen supply increases cumulative carbon dioxide release in prepared watershed soil
@@ -79,3 +85,94 @@ causal_graphs:
         a pair-specific P value. The paper calls a three-way P=0.0505 interaction significant;
         that characterization is not adopted. No taxon, enzyme, model-pool rate, field flux
         or temperature effect is assigned.
+- graph_id: falls_brook_drainage_bulk_soil_field_chemistry
+  title: Exchangeable aluminum and mineral-soil chemistry in Falls Brook drainage bulk soil
+  description: Phillips and Yanai studied northern hardwood forest plots in the upper Falls Brook
+    drainage at Hubbard Brook Experimental Forest, New Hampshire. In October 1997 they separated
+    loose, root-free soil from soil adhering to sugar-maple fine roots after gentle shaking. Four
+    45 × 45 m plots received aluminum chloride between spring 1996 and spring 1997; four plots served
+    as controls. At each plot the authors selected four sugar maples and sampled two pits per tree.
+    Plots were the treatment replicates.
+  nodes:
+  - node_id: falls_brook_drainage_bulk_soil
+    node_type: HABITAT
+    label: drainage basin bulk soil
+    description: Phillips and Yanai studied northern hardwood forest plots in the upper Falls Brook
+      drainage at Hubbard Brook Experimental Forest, New Hampshire. In October 1997 they separated
+      loose, root-free soil from soil adhering to sugar-maple fine roots after gentle shaking.
+    grounding: habitatmech:GOLD.48845e371f
+  - node_id: falls_brook_field_al_addition
+    node_type: EXPERIMENTAL_FACTOR
+    label: Aluminum chloride added to Falls Brook forest plots
+    description: Four 45 × 45 m plots received aluminum chloride between spring 1996 and spring 1997;
+      four plots served as controls. At each plot the authors selected four sugar maples and sampled
+      two pits per tree. Plots were the treatment replicates.
+  - node_id: falls_brook_bulk_exchangeable_al
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Exchangeable aluminum in loose O and A horizon soil
+    description: Exchangeable aluminum extracted from bulk soil in the pooled O and A horizons, normalized
+      to the organic matter mass.
+  - node_id: falls_brook_mineral_soil_ph
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Mineral-soil pH measured in KCl extract
+    description: Soil pH measured in the same 10:1 KCl extract in loose soil and in soil adhering
+      to roots.
+  - node_id: falls_brook_mineral_soil_om
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Mineral-soil organic matter by mass
+    description: Organic matter estimated from mass loss on ashing the dried soil. The upper 10 cm
+      of mineral soil was sampled, mostly in the B horizon.
+  edges:
+  - edge_id: falls_brook_bulk_treatment
+    subject: falls_brook_drainage_bulk_soil
+    predicate: was sampled after
+    object: falls_brook_field_al_addition
+    description: Four 45 × 45 m plots received aluminum chloride between spring 1996 and spring 1997;
+      four plots served as controls. At each plot the authors selected four sugar maples and sampled
+      two pits per tree. Plots were the treatment replicates.
+    evidence:
+    - reference: DOI:10.1023/B:WATE.0000049187.35869.7d
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods §§2.1–2.2, pp. 342–343. One year after the experiment began, additions ended
+        in late spring 1997. The October sampling distinguished two soil fractions collected from
+        the same pits.
+  - edge_id: falls_brook_al_treatment_comparison
+    subject: falls_brook_field_al_addition
+    predicate: was compared with untreated plots for
+    object: falls_brook_bulk_exchangeable_al
+    description: In the combined O and A horizons, mean exchangeable Al in bulk soil was 18.7 ± 1.0
+      after Al addition and 13.9 ± 1.3 in controls (cmol of charge per kg of organic matter, mean
+      ± SE). The treatment means shared the same significance group.
+    evidence:
+    - reference: DOI:10.1023/B:WATE.0000049187.35869.7d
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Table III, organic horizon, bulk soil Al column. Both means carry the letter a in the
+        four-plot-per-treatment test at α = 0.05. The reported rhizosphere response belongs to a
+        different fraction.
+  - edge_id: falls_brook_bulk_soil_ph
+    subject: falls_brook_drainage_bulk_soil
+    predicate: had a higher mean than root-adhering soil for
+    object: falls_brook_mineral_soil_ph
+    description: In the upper 10 cm of mineral soil, mean pH was 3.83 ± 0.03 in bulk soil and 3.72
+      ± 0.04 in soil adhering to roots. The difference was significant at P < 0.05.
+    evidence:
+    - reference: DOI:10.1023/B:WATE.0000049187.35869.7d
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Table IV, mineral horizon, pH column. Plot means ± SE across treatment groups. The two
+        fractions have different significance letters. This is a compartment comparison, independent
+        of the Al treatment contrast in Table III.
+  - edge_id: falls_brook_bulk_soil_om
+    subject: falls_brook_drainage_bulk_soil
+    predicate: had a lower mean than root-adhering soil for
+    object: falls_brook_mineral_soil_om
+    description: In the upper mineral horizon, organic matter averaged 12.0 ± 0.8% in bulk soil and
+      14.7 ± 0.9% in soil adhering to roots. The difference was significant at P < 0.05.
+    evidence:
+    - reference: DOI:10.1023/B:WATE.0000049187.35869.7d
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Table IV, mineral horizon, %OM column. Plot means ± SE. The table groups bulk and rhizosphere
+        soil separately at P < 0.05. This comparison pools the field arms.
