@@ -103,6 +103,60 @@ causal_graphs:
         Results agree with this endpoint contrast. Three incubation replicates per treatment
         derive from one composite soil. This parallel response does not establish salinity,
         taxon turnover, bioavailability or enzyme activity as the causal mediator.
+- graph_id: somerharju_creosote_soil_hydrocarbon_changes_by_depth
+  title: Changes in hydrocarbon concentrations at two depths in a former creosote-treatment yard
+  description: In heavily contaminated blocks at Somerharju, Finland, the average percentage change
+    in polycyclic aromatic hydrocarbon concentration reversed direction with depth between 2011 and
+    2017. Total petroleum hydrocarbons declined at both sampled depths. The field trial had limited
+    controls for attribution.
+  nodes:
+  - node_id: somerharju_soil_owner
+    label: creosote contaminated soil
+    node_type: HABITAT
+    grounding: ENVO:00002117
+  - node_id: somerharju_soil_resampling
+    label: 2011 and 2017 samples from the same contaminated field plots
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: somerharju_soil_pah
+    label: Depth-specific change in the sum of 16 priority polycyclic aromatic hydrocarbons
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: somerharju_soil_tph
+    label: Depth-specific decrease in C10–C40 petroleum hydrocarbon concentrations
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: somerharju_soil_design_edge
+    subject: somerharju_soil_owner
+    predicate: was resampled in
+    object: somerharju_soil_resampling
+    evidence:
+    - reference: DOI:10.1007/s11356-020-10453-4
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Salam et al. compared soil hydrocarbon concentrations in 2011 and 2017 at Somerharju
+        in southeastern Finland. Creosote had been used there to preserve railway sleepers from 1947
+        to 1958. The trial planted aspen in 2013. Figure 3 summarizes the three heavily contaminated
+        blocks at two sampling depths.
+  - edge_id: somerharju_soil_pah_change_edge
+    subject: somerharju_soil_resampling
+    predicate: documented
+    object: somerharju_soil_pah
+    evidence:
+    - reference: DOI:10.1007/s11356-020-10453-4
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Mean plot-level changes in the sum of 16 priority polycyclic aromatic hydrocarbons went
+        in opposite directions across depths. Concentrations decreased by 18% at 5–10 cm and increased
+        by approximately 13% at 10–50 cm between the 2011 and 2017 samples.
+  - edge_id: somerharju_soil_tph_change_edge
+    subject: somerharju_soil_resampling
+    predicate: documented
+    object: somerharju_soil_tph
+    evidence:
+    - reference: DOI:10.1007/s11356-020-10453-4
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The C10–C40 fraction of total petroleum hydrocarbons declined at both depths. Mean plot-level
+        concentration decreases were 50% at 5–10 cm and 37% at 10–50 cm in blocks I–III.
 curation_history:
 - timestamp: '2026-12-10T18:14:44Z'
   curator: codex-gpt-6
@@ -111,3 +165,9 @@ curation_history:
   changes: Add a scoped nutrient-intervention graph from inspected original Vinas 2005 Methods,
     Tables 1-3 and Results; retain final extractable-pool removal endpoints, single-site jar
     replication and source limitations. No taxon or molecular mediator is inferred.
+- timestamp: '2026-12-16T13:08:05Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the field comparison by sampling depth, with separate endpoints for polycyclic aromatic
+    hydrocarbons and the C10–C40 petroleum fraction. Scientific review 20261216T130659Z-creosote-soil-field-remediation.
+  llm_assisted: true
