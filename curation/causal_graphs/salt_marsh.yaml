@@ -97,6 +97,77 @@ causal_graphs:
         step is an analytical conversion of extracted ammonium. Zone comparisons were not significant
         for DNRA and are not represented as a causal increase. No exclusive enzyme sequence,
         organism identity or gene requirement is assigned.'
+- graph_id: chesapeake_marsh_forest_transition_soil_carbon_stocks
+  title: Soil organic carbon stocks at Chesapeake Bay salt-marsh and forest boundaries
+  description: Across four Chesapeake Bay sites, transition-zone soils held more organic carbon per
+    square metre than soils in the three forest zones. Within the transition-zone profile, the interval
+    from 10 cm to parent material held more carbon per square metre than the upper 10 cm.
+  nodes:
+  - node_id: chesapeake_owner
+    label: wetland-upland transition salt marsh soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.0bf8cdd127
+  - node_id: chesapeake_site
+    label: Soil in the marsh–forest transition zone at four Chesapeake Bay sites
+    node_type: HABITAT
+  - node_id: chesapeake_profiles
+    label: Soil profiles sampled across five vegetation zones
+    node_type: STATE
+  - node_id: chesapeake_total
+    label: Higher mean whole-profile organic carbon stock in transition-zone soils than in forest-zone
+      soils
+    node_type: STATE
+  - node_id: chesapeake_depth
+    label: Larger mean organic carbon stock below 10 cm than in the upper 10 cm of the transition-zone
+      profile
+    node_type: STATE
+  edges:
+  - edge_id: chesapeake_example_edge
+    subject: chesapeake_owner
+    predicate: has_studied_example
+    object: chesapeake_site
+    evidence:
+    - reference: DOI:10.1029/2021GL092420
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At four coastal sites the authors delineated a separate transition zone between salt
+        marsh and upland forest. The transition zone retained standing trees and had an understory
+        dominated by marsh vegetation (Section 2.1).
+  - edge_id: chesapeake_profiles_edge
+    subject: chesapeake_site
+    predicate: was_studied_under
+    object: chesapeake_profiles
+    evidence:
+    - reference: DOI:10.1029/2021GL092420
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Four transects per site crossed five vegetation zones. Three soil samples per plot were
+        divided into 0–10 cm and 10 cm to parent material. The researchers used a peat corer in the
+        transition and high-marsh zones and a mud auger in forest zones (Section 2.2).
+  - edge_id: chesapeake_total_edge
+    subject: chesapeake_profiles
+    predicate: was_associated_with
+    object: chesapeake_total
+    evidence:
+    - reference: DOI:10.1029/2021GL092420
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In Figure 2d the mean whole-profile soil carbon stock in the transition zone exceeds
+        each forest-zone mean. The transition zone and high marsh share statistical group I, and
+        low, mid and high forest share group II. The panel reports soil stock in kg C per square
+        metre.
+  - edge_id: chesapeake_depth_edge
+    subject: chesapeake_profiles
+    predicate: was_associated_with
+    object: chesapeake_depth
+    evidence:
+    - reference: DOI:10.1029/2021GL092420
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the transition-zone bar of Figure 2d the stock from 10 cm to parent material exceeds
+        that in the top 10 cm. Segment heights describe mean stocks across four sites. Sampling depth
+        to inorganic clay or sand varied, and the panel does not test significance between depth
+        intervals.
 curation_history:
 - timestamp: '2026-12-12T13:17:53Z'
   curator: codex-gpt-6
@@ -125,4 +196,10 @@ curation_history:
   action: REVISE_CAUSAL_GRAPH
   changes: Classified the Wilson and Megonigal soil-slurry preparation and both measured nitrogen isotope
     products as IN_VITRO. Scientific review 20261215T121841Z-wilson-transition-soil-assay-design.
+  llm_assisted: true
+- timestamp: '2026-12-16T05:16:15Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the four-site field measurements of transition-zone soil carbon stock alongside the
+    Goodwin Islands laboratory isotope study. Scientific review 20261216T051524Z-chesapeake-marsh-forest-soil.
   llm_assisted: true
