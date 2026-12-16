@@ -84,6 +84,79 @@ causal_graphs:
         average contrast with the water blank, not a reported significance test against
         zero. Relative substrate-use percentages and between-forest differences are
         not causal effects.
+- graph_id: maljanen_boreal_forest_a_horizon_field_fertilization
+  title: Extractable nitrogen in a boreal spruce forest A horizon after field fertilization
+  description: Extractable inorganic nitrogen in the sampled A horizon after field
+    application of ammonium nitrate in southern Finland.
+  nodes:
+  - node_id: maljanen_boreal_mineral_a_horizon
+    label: boreal forest soil A horizon
+    node_type: HABITAT
+    description: Uppermost mineral A horizon of the sampled southern Finnish boreal
+      forest soil.
+    grounding: habitatmech:GOLD.43959eab56
+  - node_id: maljanen_boreal_field_n_fertilization
+    label: Field nitrogen fertilizer application
+    node_type: EXPERIMENTAL_FACTOR
+    description: Nitrogen alone at 200 kg N/ha versus an unfertilized control in the
+      same randomized-block experiment.
+  - node_id: maljanen_a_horizon_ammonium_n
+    label: A-horizon extractable ammonium nitrogen
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Concentration of ammonium as nitrogen in a potassium chloride extract,
+      expressed per gram of dry soil.
+  - node_id: maljanen_a_horizon_nitrate_n
+    label: A-horizon extractable nitrate nitrogen
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Concentration of nitrate as nitrogen in a potassium chloride extract,
+      expressed per gram of dry soil.
+  edges:
+  - edge_id: maljanen_a_horizon_sampled_after_field_fertilization
+    subject: maljanen_boreal_mineral_a_horizon
+    predicate: was_studied_under
+    object: maljanen_boreal_field_n_fertilization
+    description: Maljanen and colleagues distinguished the upper mineral A horizon
+      from the partly mixed organic surface horizon of a Norway spruce-dominated Haplic
+      Podzol in southern Finland. A randomized factorial experiment had three blocks,
+      each containing four 30 × 30 m plots. The comparison uses the unfertilized control
+      and nitrogen alone (200 kg N/ha as ammonium nitrate, equal amounts of N in the
+      two forms). Neither arm received wood ash.
+    evidence:
+    - reference: DOI:10.1111/j.1475-2743.2006.00029.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Methods and Table 2, p. 152. The Methods place fertilizer application
+        in early June 2000. The Table 2 caption gives autumn 2001 for sampling and
+        also describes it as three months after application. The elapsed interval
+        is unresolved.
+  - edge_id: maljanen_a_horizon_n_addition_increased_extractable_ammonium
+    subject: maljanen_boreal_field_n_fertilization
+    predicate: had_higher_measured_mean_for
+    object: maljanen_a_horizon_ammonium_n
+    description: KCl-extractable ammonium-N in the A horizon averaged 2.3 µg N/g dry
+      soil in the unfertilized controls and 25.0 µg N/g dry soil after nitrogen addition.
+    evidence:
+    - reference: DOI:10.1111/j.1475-2743.2006.00029.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 2, A-horizon ammonium-N column, N alone and C. The caption reports
+        pooling ten random subsamples and gives treatment means. Block-specific values,
+        errors and a treatment significance test for these A-horizon concentrations
+        are unreported.
+  - edge_id: maljanen_a_horizon_n_addition_increased_extractable_nitrate
+    subject: maljanen_boreal_field_n_fertilization
+    predicate: had_higher_measured_mean_for
+    object: maljanen_a_horizon_nitrate_n
+    description: KCl-extractable nitrate-N in the A horizon averaged 0.3 µg N/g dry
+      soil in the unfertilized controls and 14.0 µg N/g dry soil after nitrogen addition.
+    evidence:
+    - reference: DOI:10.1111/j.1475-2743.2006.00029.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 2, A-horizon nitrate-N column, N alone and C. The caption reports
+        pooling ten random subsamples and gives treatment means. Block-specific values,
+        errors and a treatment significance test for these A-horizon concentrations
+        are unreported.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -145,4 +218,10 @@ curation_history:
     or causal effect of climate, nutrient status or forest type is asserted. Preserve
     the cited intervention, measured endpoint and inference limits; this example does
     not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-16T09:15:17Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the field comparison of extractable ammonium-N and nitrate-N in a boreal
+    spruce forest A horizon after nitrogen fertilization. Scientific review 20261216T091453Z-finnish-boreal-a-horizon-nitrogen.
   llm_assisted: true
