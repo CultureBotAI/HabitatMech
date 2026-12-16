@@ -98,6 +98,79 @@ causal_graphs:
     node_id: temperate_a_chloromethane_consumption
     node_type: COMMUNITY_PROCESS
   title: 'Temperate forest A horizon: inhibitor-sensitive chloromethane consumption'
+- graph_id: allegheny_hardwoods_a_horizon_long_term_liming
+  title: A single limestone application increased A-horizon thickness, pH and exchangeable
+    calcium in northern hardwood stands
+  description: In 2016, approximately three decades after plots received dolomitic
+    limestone, their A horizons were thicker and had higher pH and exchangeable calcium
+    than unlimed plots in the same northern hardwood stands.
+  nodes:
+  - node_id: allegheny_ah_owner
+    label: temperate forest soil A horizon
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.673a4b9b7b
+  - node_id: allegheny_ah_lime
+    label: Single application of dolomitic limestone in four northern hardwood stands
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: allegheny_ah_thick
+    label: Thickness of the mineral A horizon measured in 2016
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: allegheny_ah_ph
+    label: pH of the mineral A horizon sampled in 2016
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: allegheny_ah_ca
+    label: Exchangeable calcium concentration in the mineral A horizon in 2016
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: allegheny_ah_study_edge
+    subject: allegheny_ah_owner
+    predicate: was studied under
+    object: allegheny_ah_lime
+    evidence:
+    - reference: DOI:10.1139/cjfr-2021-0246
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Long and colleagues studied four northern hardwood stands on the Allegheny
+        Plateau in Pennsylvania. Each stand contained eight plots. Four received dolomitic
+        limestone in autumn 1985 and four received no lime. All stands were thinned
+        in winter 1985–1986. In 2016 the researchers separated the mineral A horizon
+        from the overlying organic horizons for sampling.
+  - edge_id: allegheny_ah_thickness_edge
+    subject: allegheny_ah_lime
+    predicate: increased
+    object: allegheny_ah_thick
+    evidence:
+    - reference: DOI:10.1139/cjfr-2021-0246
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 1, A columns. The least-squares mean A-horizon thickness in 2016
+        was 3.13 cm in limed plots and 1.75 cm in unlimed plots (P = 0.005). Genetic
+        horizons were first sampled quantitatively in 2016, so the treatment contrast
+        is between plots at that time.
+  - edge_id: allegheny_ah_ph_edge
+    subject: allegheny_ah_lime
+    predicate: increased
+    object: allegheny_ah_ph
+    evidence:
+    - reference: DOI:10.1139/cjfr-2021-0246
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 1, A columns. The mean pH was 5.99 on plots that received lime
+        and 3.63 on unlimed plots (P < 0.001). These measurements were taken from
+        separated A horizons. The authors also measured soil by fixed depth, which
+        is a different sample series.
+  - edge_id: allegheny_ah_calcium_edge
+    subject: allegheny_ah_lime
+    predicate: increased
+    object: allegheny_ah_ca
+    evidence:
+    - reference: DOI:10.1139/cjfr-2021-0246
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 1 and its unit footnote. Least-squares mean exchangeable calcium
+        in the A horizon was 18.3 cmol of charge per kg in limed plots and 1.9 in
+        unlimed plots (P < 0.001). These values are concentrations, distinct from
+        the calcium mass per area in Table 2.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -162,4 +235,10 @@ curation_history:
     mixed topsoil SIP results are not attributed specifically to this Ah compartment.
     Preserve the cited intervention, measured endpoint and inference limits; this
     example does not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-16T09:52:56Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the long-term A-horizon plot contrasts in thickness, pH and exchangeable
+    calcium at the four Pennsylvania stands. Scientific review 20261216T094812Z-allegheny-temperate-a-horizon-liming.
   llm_assisted: true
