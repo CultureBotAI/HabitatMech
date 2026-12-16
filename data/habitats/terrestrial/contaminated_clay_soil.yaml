@@ -101,6 +101,84 @@ causal_graphs:
         Extraction/FTIR does not partition destruction, transformation, redistribution
         or microbial versus abiotic contributions. Figure 4b cell counts are not inserted
         as a causal mediator.
+- graph_id: beneku_spill_field_clay_conductivity_and_pressure_plate_water_release
+  title: Water transmission and release in clay cores from spill-affected and reference
+    fields at Beneku
+  description: Cores from the spill-affected Okpai 7 clay had lower saturated hydraulic
+    conductivity than cores from the Okpai 4 reference field at 15–30 cm. Laboratory
+    pressure-plate measurements gave similar water release from saturation to −33
+    kPa at the two sites.
+  nodes:
+  - node_id: beneku_clay_owner
+    label: contaminated clay soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.7f389946d7
+  - node_id: beneku_clay_site
+    label: 15–30 cm clay at the Okpai 7 spill field and Okpai 4 reference field in
+      Beneku
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: beneku_clay_ks
+    label: Saturated hydraulic conductivity of the recovered intact clay cores
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: beneku_clay_pressure
+    label: Equilibration of saturated core samples at a matric potential of −33 kPa
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: beneku_clay_release
+    label: Decrease in volumetric water content from saturation to −33 kPa
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: beneku_clay_site_edge
+    subject: beneku_clay_owner
+    predicate: was studied in this field comparison of
+    object: beneku_clay_site
+    evidence:
+    - reference: DOI:10.1007/s44378-026-00402-x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At Beneku in the Niger Delta, Okpai 7 had a documented crude-oil spill
+        history and Okpai 4 had no recorded spill. Both fields were on meander-belt
+        deposits. At 15–30 cm the paper classifies both soils as clay, with 474 and
+        471 g clay/kg respectively (Table 1). The investigators sampled intact cores
+        and adjacent disturbed soil at the two surveyed depths during one dry-season
+        campaign.
+  - edge_id: beneku_clay_conductivity_edge
+    subject: beneku_clay_site
+    predicate: differed in
+    object: beneku_clay_ks
+    evidence:
+    - reference: DOI:10.1007/s44378-026-00402-x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Constant-head tests of the intact 15–30 cm cores gave saturated hydraulic
+        conductivities of about 3.0 × 10⁻³ cm/min at Okpai 7 and 4.6 × 10⁻³ cm/min
+        at Okpai 4 (Fig. 5b, approximate bar heights). The authors report a 35.5%
+        lower value at Okpai 7. The field means have different Fisher LSD letters
+        at the 0.05 level. This contrast describes the two sampled fields.
+  - edge_id: beneku_clay_assay_edge
+    subject: beneku_clay_site
+    predicate: supplied intact clay cores for
+    object: beneku_clay_pressure
+    evidence:
+    - reference: DOI:10.1007/s44378-026-00402-x
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: From the same surveyed depth, the researchers first saturated intact
+        cores, then measured equilibrium water content at controlled matric potentials,
+        including −33 kPa. They calculated air capacity from the decrease in volumetric
+        water content between saturation and −33 kPa.
+  - edge_id: beneku_clay_release_edge
+    subject: beneku_clay_pressure
+    predicate: produced
+    object: beneku_clay_release
+    evidence:
+    - reference: DOI:10.1007/s44378-026-00402-x
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: For the 15–30 cm cores, the water-content decrease between saturation
+        and −33 kPa was about 2.7 volume percentage points in Okpai 7 clay and 2.9
+        in the Okpai 4 reference (Fig. 6b, approximate bar heights). Both means carry
+        the same Fisher LSD group letter. The imposed pressure comparison describes
+        water release from collected cores.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -177,4 +255,10 @@ curation_history:
     the selected M4/M5 pair both explicitly receive the same inoculum. Preserve the
     cited intervention, measured endpoint and inference limits; this example does
     not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-16T14:11:28Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the Beneku intact-core conductivity and water-release comparisons
+    for the 15–30 cm clay layer. Scientific review 20261216T141110Z-beneku-contaminated-clay-physics.
   llm_assisted: true
