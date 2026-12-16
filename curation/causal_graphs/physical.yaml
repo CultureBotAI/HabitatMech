@@ -64,6 +64,69 @@ causal_graphs:
         crust removal, marked significant in the within-type comparison. Total-carbon export
         is not marked significant for this crust type. Scraping changes several surface properties,
         so no isolated mediator is assigned.
+- graph_id: ansai_physical_crust_rainfall_simulation
+  title: Infiltration and sheet erosion after physical crust formation on Ansai silt loam
+  description: Silt loam from the cultivated 0–25 cm layer in Ansai County on the Loess Plateau
+    was repacked in laboratory plots. Antecedent rain at 0.5 mm/min struck one surface directly
+    and reached the reference through a 3-mm mesh. Both antecedent runs stopped at runoff onset.
+    About 20 h later the authors applied a common 45-minute, 1.5 mm/min storm at 15°.
+  nodes:
+  - node_id: ansai_rainfall_physical_crust
+    label: physical soil crust
+    node_type: HABITAT
+    description: Rain-induced surface seal on packed silt loam collected from tilled soil in Ansai
+      County, China.
+    grounding: habitatmech:GOLD.e7812ea290
+  - node_id: ansai_antecedent_crust_comparison
+    label: Antecedent physical crust and screen-protected reference
+    node_type: EXPERIMENTAL_FACTOR
+    description: Both preparations received antecedent rain at the same intensity. A mesh protected
+      the reference surface against raindrop impact. The authors then compared the two preparations
+      under a common simulated storm.
+  - node_id: ansai_plot_infiltration
+    label: Infiltration estimated from collected runoff
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Rainfall rate minus the measured plot runoff rate, expressed in mm/min.
+  - node_id: ansai_plot_erosion
+    label: Sheet erosion rate from sediment in runoff
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Dried sediment mass in sampled plot runoff per unit area and time.
+  edges:
+  - edge_id: ansai_crust_tested_against_screened_reference
+    subject: ansai_rainfall_physical_crust
+    predicate: was_tested_in
+    object: ansai_antecedent_crust_comparison
+    evidence:
+    - reference: DOI:10.3389/fenvs.2022.905045
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Methods, Figure 1 and Table 1. Liu et al. produced physical surface crusts by rainfall
+        on repacked cropland soil. Table 1 reports 2.640 mm crust thickness and 1.522 g/cm³ bulk
+        density after direct antecedent rain at 0.5 mm/min. The screen-protected reference was tabulated
+        at 0.000 mm and 1.200 g/cm³. Crust properties were sampled on separate plots from the erosion
+        measurements.
+  - edge_id: ansai_crust_lower_infiltration
+    subject: ansai_antecedent_crust_comparison
+    predicate: yielded_lower_estimated
+    object: ansai_plot_infiltration
+    evidence:
+    - reference: DOI:10.3389/fenvs.2022.905045
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Figure 2, left panel, final observations. Infiltration was approximately 0.81 mm/min
+        with the antecedent crust and 0.97 mm/min for the reference. The authors calculated infiltration
+        as applied rainfall minus the rate of collected runoff.
+  - edge_id: ansai_crust_lower_sheet_erosion
+    subject: ansai_antecedent_crust_comparison
+    predicate: yielded_lower
+    object: ansai_plot_erosion
+    evidence:
+    - reference: DOI:10.3389/fenvs.2022.905045
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Figure 2, right panel, final observations. Dry sediment carried in plot runoff gave
+        an erosion rate of approximately 0.04 kg m⁻² min⁻¹ with the antecedent crust and 0.12 kg
+        m⁻² min⁻¹ for the reference.
 curation_history:
 - timestamp: '2026-12-11T01:58:51Z'
   curator: codex-gpt-6
@@ -81,4 +144,11 @@ curation_history:
     process causing either flux. Preserve all node/edge IDs, labels, evidence, treatment scope
     and directions. See issue #2451. This corrects the unpublished draft after separate same-agent
     adversarial review.'
+  llm_assisted: true
+- timestamp: '2026-12-16T05:05:48Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured runoff-derived infiltration and sheet erosion contrast on antecedently
+    crusted silt loam from Ansai, China. Liu et al. (2022), DOI 10.3389/fenvs.2022.905045, Methods,
+    Table 1 and Figure 2. Scientific review reviews/structured/20261216T050457Z-ansai-physical-soil-crust-rainfall/review.yaml.
   llm_assisted: true
