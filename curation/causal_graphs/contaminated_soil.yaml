@@ -103,6 +103,59 @@ causal_graphs:
         Results agree with this endpoint contrast. Three incubation replicates per treatment
         derive from one composite soil. This parallel response does not establish salinity,
         taxon turnover, bioavailability or enzyme activity as the causal mediator.
+- graph_id: bushehr_coastal_soil_crude_oil_consistency_and_strength
+  title: Effects of added crude oil on consistency and strength of a fine-grained Bushehr soil
+  description: In a soil from the Bushehr coast, crude-oil additions lowered the liquid and plastic
+    limits. Unconfined compressive strength was lower at 16% oil than in the untreated control, although
+    the 4% specimen was slightly stronger than the control.
+  nodes:
+  - node_id: bushehr_contaminated_soil_owner
+    label: contaminated soil
+    node_type: HABITAT
+    grounding: ENVO:00002116
+  - node_id: bushehr_contaminated_soil_oil
+    label: Crude oil added to the fine-grained coastal soil
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: bushehr_contaminated_soil_consistency
+    label: Liquid and plastic limits of the treated soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: bushehr_contaminated_soil_strength
+    label: Unconfined compressive strength at the highest oil addition
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: bushehr_contaminated_soil_exposure_edge
+    subject: bushehr_contaminated_soil_owner
+    predicate: was represented by specimens receiving
+    object: bushehr_contaminated_soil_oil
+    evidence:
+    - reference: DOI:10.1016/j.enggeo.2006.10.009
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Khamehchiyan et al. collected coastal soil from Bushehr, Iran. Their laboratory comparison
+        included a fine-grained soil classified as lean clay (CL) in the Unified Soil Classification
+        System. After drying, portions received crude oil at 0, 4, 8, 12 or 16% of dry soil mass
+        and aged in closed containers for one month.
+  - edge_id: bushehr_contaminated_soil_limits_edge
+    subject: bushehr_contaminated_soil_oil
+    predicate: lowered the measured
+    object: bushehr_contaminated_soil_consistency
+    evidence:
+    - reference: DOI:10.1016/j.enggeo.2006.10.009
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Increasing oil content lowered the measured liquid and plastic limits of the selected
+        CL soil. These limits describe the water contents at which the prepared soil changes consistency.
+  - edge_id: bushehr_contaminated_soil_strength_edge
+    subject: bushehr_contaminated_soil_oil
+    predicate: reduced the
+    object: bushehr_contaminated_soil_strength
+    evidence:
+    - reference: DOI:10.1016/j.enggeo.2006.10.009
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The control specimen’s unconfined compressive strength was about 400 kPa. The authors
+        classified the 16% specimen as soft, compared with hard consistency in the control. The 4%
+        treatment showed a small increase in strength, so the response was not monotonic.
 curation_history:
 - timestamp: '2026-12-10T18:14:44Z'
   curator: codex-gpt-6
@@ -111,3 +164,9 @@ curation_history:
   changes: Add a scoped nutrient-intervention graph from inspected original Vinas 2005 Methods,
     Tables 1-3 and Results; retain final extractable-pool removal endpoints, single-site jar
     replication and source limitations. No taxon or molecular mediator is inferred.
+- timestamp: '2026-12-16T13:22:48Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the laboratory measurements on oil-amended coastal soil, retaining the low-dose strength
+    exception and the engineering texture classification. Scientific review 20261216T132108Z-bushehr-coastal-contaminated-soil.
+  llm_assisted: true
