@@ -294,6 +294,70 @@ causal_graphs:
         allows surviving denitrifiers and chemical processes. No complete denitrification
         pathway, nitrogen-gas production, gene necessity or protein identity is established
         by this edge.
+- graph_id: tazhong_desert_sand_wind_transport
+  title: Wind-driven sand transport at Tazhong in the central Taklimakan Desert
+  description: The critical friction velocity reported for a July 2008 sandstorm was
+    0.24 m/s. In a separate survey across 16 events in 2009, horizontal sand-and-dust
+    transport was strongest near the surface and diminished with height.
+  nodes:
+  - node_id: tazhong_sand_owner
+    label: desert sand
+    node_type: HABITAT
+    grounding: ENVO:00005800
+  - node_id: tazhong_sand_storm
+    label: Wind stress during the 19 July 2008 sandstorm at Tazhong
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: tazhong_sand_threshold
+    label: Reported critical friction velocity for sand transport in that storm
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: tazhong_sand_height
+    label: Collection height within two metres of the desert surface in 2009
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: tazhong_sand_flux
+    label: Horizontal sand-and-dust transport intensity in the near-surface layer
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: tazhong_sand_storm_edge
+    subject: tazhong_sand_owner
+    predicate: was transported during
+    object: tazhong_sand_storm
+    evidence:
+    - reference: DOI:10.3724/SP.J.1227.2011.00199
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The investigators monitored wind and sand transport in the central Taklimakan
+        Desert during the storm of 19 July 2008.
+  - edge_id: tazhong_sand_critical_edge
+    subject: tazhong_sand_storm
+    predicate: had an estimated transport threshold of
+    object: tazhong_sand_threshold
+    evidence:
+    - reference: DOI:10.3724/SP.J.1227.2011.00199
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: For this event Yang and colleagues report 0.24 m/s as the critical friction
+        velocity. This is a shear-velocity estimate rather than wind speed measured
+        two metres above the surface.
+  - edge_id: tazhong_sand_height_edge
+    subject: tazhong_sand_owner
+    predicate: was sampled in transport across
+    object: tazhong_sand_height
+    evidence:
+    - reference: DOI:10.1007/s40333-013-0159-x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: During 16 events in 2009, investigators collected moving sand and dust
+        at multiple heights on a two-metre sampler tower.
+  - edge_id: tazhong_sand_gradient_edge
+    subject: tazhong_sand_height
+    predicate: was inversely related to
+    object: tazhong_sand_flux
+    evidence:
+    - reference: DOI:10.1007/s40333-013-0159-x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The strength of horizontal transport declined with sampling height across
+        the 0–2 m layer. The authors report a power-law fit to this profile.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -376,4 +440,10 @@ curation_history:
     type/wording substitutions for desert_sand_krichels2023_emission; preserve stable
     identities, treatment directions, assay scope, source evidence and earlier history.
     No new graph or independent experiment is added.
+  llm_assisted: true
+- timestamp: '2026-12-16T15:42:31Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the Tazhong field graph and preserve the existing desert-sand study.
+    Scientific review 20261216T154124Z-tazhong-desert-sand-field-campaigns.
   llm_assisted: true
