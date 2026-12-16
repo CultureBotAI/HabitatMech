@@ -97,6 +97,62 @@ causal_graphs:
         not further increase rates at these base-flow dates. The stream-water contrast
         does not isolate nutrient supply, water content, inoculation or field redox
         change.
+- graph_id: loddon_meadow_floodplain_soil_porewater_during_and_after_flooding
+  title: Soil porewater chemistry during and after inundation at Loddon Meadow
+  description: Ponting and colleagues sampled floodplain soil through a natural flood
+    on the River Loddon in England. They compared concentrations in porewater recovered
+    from the field samples before inundation, late in the flood and after the water
+    receded.
+  nodes:
+  - node_id: loddon_floodplain_soil
+    label: floodplain soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.07fe1c5b62
+  - node_id: loddon_meadow_natural_flood
+    label: Flood stages at Loddon Meadow during the winter of 2018–2019
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: loddon_soil_porewater_carbon_phosphorus
+    label: Dissolved organic carbon and phosphorus in soil porewater during inundation
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: loddon_soil_porewater_trace_metals
+    label: Cadmium, copper and chromium in soil porewater after flood recession
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: loddon_floodplain_field_context
+    subject: loddon_floodplain_soil
+    predicate: has_studied_condition
+    object: loddon_meadow_natural_flood
+    evidence:
+    - reference: PMID:34728197
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At each of 12 locations, the authors pooled five subsamples from the
+        top 30 cm of soil. They visited five times before flooding, once near the
+        end of the roughly week-long inundation and five times after recession. The
+        porewater was extracted from the collected soil.
+  - edge_id: loddon_inundation_porewater_carbon_phosphorus
+    subject: loddon_meadow_natural_flood
+    predicate: associated_with
+    object: loddon_soil_porewater_carbon_phosphorus
+    evidence:
+    - reference: PMID:34728197
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The inundated visit had lower soil porewater concentrations of dissolved
+        organic carbon and phosphorus than the pre-flood measurements (p < 0.01 for
+        both, Figure 3B). The trace elements tested showed no statistically significant
+        during-flood difference from pre-flood concentrations.
+  - edge_id: loddon_recession_porewater_trace_metals
+    subject: loddon_meadow_natural_flood
+    predicate: associated_with
+    object: loddon_soil_porewater_trace_metals
+    evidence:
+    - reference: PMID:34728197
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: After floodwaters receded, the authors found lower mean cadmium and chromium
+        concentrations (p < 0.01) and lower mean copper concentration (p < 0.05) in
+        extracted soil porewater compared with the pre-flood period (Figure 4A).
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -186,4 +242,10 @@ curation_history:
     the stream-water versus Dry treatment response, assay conditions, context limitations
     and earlier history. This remains one shared experiment across habitat placements,
     not independent replication. The selected PDF remains local.
+  llm_assisted: true
+- timestamp: '2026-12-16T00:28:51Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append a field graph for the Loddon Meadow flood and preserve the existing
+    denitrification study. Scientific review 20261216T002802Z-loddon-floodplain-soil-porewater.
   llm_assisted: true
