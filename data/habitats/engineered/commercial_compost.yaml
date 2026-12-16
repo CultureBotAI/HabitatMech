@@ -91,6 +91,85 @@ causal_graphs:
         tested composts differed in response, and four were ineffective in every tested
         plant-pathogen system. Taxon associations, compost age and producer differences
         are not causal mediators established by this experiment.
+- graph_id: west_marin_commercial_compost_solid_carbon_nitrogen_and_porosity
+  title: Carbon-to-nitrogen ratio and pore space in a commercial manure and yard-waste
+    windrow
+  description: Vergara and Silver followed one commercially managed windrow of predominantly
+    cattle manure mixed with other manure and yard trimmings at the West Marin Composting
+    Facility in Nicasio, California, in 2016. The pile was turned weekly and watered
+    periodically over 98 days.
+  nodes:
+  - node_id: commercial_compost
+    label: commercial compost
+    node_type: HABITAT
+    description: Mixed-feedstock compost produced at a commercial facility.
+    grounding: habitatmech:GOLD.f9bc260cd7
+  - node_id: west_marin_2016_windrow_composting
+    label: Elapsed time in the 2016 West Marin manure and yard-waste windrow
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Vergara and Silver followed one commercially managed windrow of predominantly
+      cattle manure mixed with other manure and yard trimmings at the West Marin Composting
+      Facility in Nicasio, California, in 2016. The pile was turned weekly and watered
+      periodically over 98 days.
+  - node_id: west_marin_solid_compost_cn
+    label: Carbon-to-nitrogen mass ratio of the compost solids
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Each week the investigators took six grabs from the windrow, one
+      at each of three heights before and after turning. They measured total carbon
+      and nitrogen by elemental analysis of dried, sieved and ground compost.
+  - node_id: west_marin_sampled_compost_porosity
+    label: Pore volume fraction of sampled compost
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Pore space was estimated by adding water to removed compost, with
+      five determinations per sample. Disturbing the material during collection could
+      change its pore space.
+  edges:
+  - edge_id: west_marin_windrow_commercial_compost
+    subject: commercial_compost
+    predicate: was studied over
+    object: west_marin_2016_windrow_composting
+    description: The investigators sampled the mixed compost at three heights before
+      and after weekly turning.
+    evidence:
+    - reference: https://doi.org/10.1088/1748-9326/ab5262
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Methods, pp. 2–3. Samples came from the 2016 main windrow at the West
+        Marin Composting Facility. Six samples per week represent within-pile positions
+        and mixing states.
+  - edge_id: west_marin_windrow_solid_cn_decline
+    subject: west_marin_2016_windrow_composting
+    predicate: was accompanied by a decline in
+    object: west_marin_solid_compost_cn
+    description: The solid carbon-to-nitrogen mass ratio was initially 26 across the
+      three positions. At the end it was 21 at 0.5 m, 21 at 1.0 m and 19 at 1.5 m
+      above the pile base.
+    evidence:
+    - reference: https://doi.org/10.1088/1748-9326/ab5262
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Biogeochemical characteristics, p. 5. The reported initial estimate was
+        26 ± 0.7. Final estimates at the bottom, middle and top were 21 ± 0.7, 21
+        ± 0.6 and 19 ± 0.6. C:N varied by week (P < 0.001). The six weekly grabs were
+        subsamples of one windrow. The study did not isolate the effects of watering,
+        turning or elapsed time. A separately reported pilot windrow provided an emissions
+        comparison.
+  - edge_id: west_marin_windrow_sampled_pore_fraction
+    subject: west_marin_2016_windrow_composting
+    predicate: was accompanied by temporal variation in
+    object: west_marin_sampled_compost_porosity
+    description: Estimated pore volume fraction varied with week and sampling position.
+      Values ranged from 0.59 to 0.84 over the study. The endpoints of this range
+      have no assigned date in the Results.
+    evidence:
+    - reference: https://doi.org/10.1088/1748-9326/ab5262
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Biogeochemical characteristics, p. 5. Both week and position were associated
+        with pore fraction (P < 0.001 for each), with a week-by-position interaction
+        (P < 0.05). Pore space was estimated by adding water to removed compost, with
+        five determinations per sample. Disturbing the material during collection
+        could change its pore space.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -136,4 +215,10 @@ curation_history:
     to associated microbial taxa or generalize suppressiveness to all composts. Preserve
     the cited intervention, measured endpoint and inference limits; this example does
     not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-16T20:53:40Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the 2016 West Marin windrow measurements of solid carbon-to-nitrogen
+    ratio and estimated pore fraction. Scientific review 20261216T205326Z-west-marin-commercial-manure-compost.
   llm_assisted: true
