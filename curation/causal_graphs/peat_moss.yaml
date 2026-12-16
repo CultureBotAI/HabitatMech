@@ -20,6 +20,12 @@ curation_history:
     graph/node/edge identifier. These items are NO_QUOTE, not validated abstract quotations.
     No evidence exception is added; strict evidence revalidation is pending.'
   llm_assisted: true
+- timestamp: '2026-12-16T15:53:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the water-table experiment and the leaf-trait comparison to the peat moss-associated
+    habitat. Scientific review 20261216T155243Z-peat-moss-capitulum-drawdown.
+  llm_assisted: true
 causal_graphs:
 - graph_id: peat_moss_kox2020_light_isotope_assays
   title: Light responses in Sphagnum-associated isotope incorporation assays
@@ -103,3 +109,67 @@ causal_graphs:
         The graph retains the actual isotope-incorporation endpoint and does not infer a fivefold
         field methane sink, pure methane-oxidation rate, taxon-specific activity or photosynthesis-mediated
         mechanism. Discussion explicitly proposes alternative mechanisms for future testing.
+- graph_id: sphagnum_shoot_apex_water_table_drawdown
+  title: Water retention in living Sphagnum shoot tips during water-table drawdown
+  description: Lowering the water table dried the living shoot tips of Sphagnum at rates that differed
+    among species. At the lowest water level, larger hyaline-cell pores and greater total pore area
+    were associated with wetter capitula.
+  nodes:
+  - node_id: sphagnum_apex_owner
+    label: peat moss-associated environment
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.7f57b82cab
+  - node_id: sphagnum_apex_depth
+    label: Experimental depth of the water table below the moss tips
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: sphagnum_apex_water
+    label: Water content of the living Sphagnum shoot apex
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: sphagnum_apex_pore
+    label: Hyaline-cell pore size and summed pore area in moss leaves
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: sphagnum_apex_retention
+    label: Capitulum water content at 200 mm depth to water
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: sphagnum_apex_drawdown_edge
+    subject: sphagnum_apex_owner
+    predicate: was examined during
+    object: sphagnum_apex_depth
+    evidence:
+    - reference: DOI:10.1093/aob/mcaa033
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The researchers lowered the water table in steps from 20 to 200 mm below the shoot tips
+        in field-collected cores of 13 Sphagnum species. They measured water content in the living
+        shoot apices.
+  - edge_id: sphagnum_apex_change_edge
+    subject: sphagnum_apex_depth
+    predicate: reduced
+    object: sphagnum_apex_water
+    evidence:
+    - reference: DOI:10.1093/aob/mcaa033
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Capitulum water content declined as the water table dropped, and the slope of that decline
+        differed among the species tested.
+  - edge_id: sphagnum_apex_pore_edge
+    subject: sphagnum_apex_owner
+    predicate: had measurements of
+    object: sphagnum_apex_pore
+    evidence:
+    - reference: DOI:10.1093/aob/mcaa033
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The researchers measured pore traits in the water-storing hyaline cells of Sphagnum
+        leaves and compared these measurements with water retained in the shoot tips.
+  - edge_id: sphagnum_apex_retention_edge
+    subject: sphagnum_apex_pore
+    predicate: was positively associated at the lowest water level with
+    object: sphagnum_apex_retention
+    evidence:
+    - reference: DOI:10.1093/aob/mcaa033
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At 200 mm below the moss tips, species with larger hyaline-cell pores or greater summed
+        pore area retained more water in their capitula in the authors’ trait analysis.
