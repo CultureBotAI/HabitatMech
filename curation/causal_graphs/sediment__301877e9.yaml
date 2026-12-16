@@ -1,0 +1,68 @@
+identifier: habitatmech:GOLD.e7dced4681
+causal_graphs:
+- graph_id: guaymas_mat_mound_vent_sediment_temperature_and_silicate_profiles
+  title: Temperature and porewater silicate profiles in Guaymas Basin hydrothermal sediment
+  description: A sediment temperature profile and porewater measurements from an adjacent core at
+    one vent site in December 2016.
+  nodes:
+  - node_id: mat_mound_hydrothermal_vent_sediment
+    label: Sediment
+    node_type: HABITAT
+    description: During Alvin dive 4868 on December 19, 2016, the team surveyed sediment at Mat
+      Mound Massif in the southern Guaymas Basin at 2,003 m water depth.
+    grounding: habitatmech:GOLD.e7dced4681
+  - node_id: mat_mound_depth_below_seafloor
+    label: Depth below the sediment surface
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Depths refer to the heat-flow probe at the field site or to porewater sampler insertion
+      depths in the adjacent core, as indicated for each observation.
+  - node_id: mat_mound_sediment_temperature
+    label: Sediment temperature
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Temperature measured in place by the Alvin probe.
+  - node_id: mat_mound_porewater_silicate
+    label: Dissolved silicate concentration in sediment porewater
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Dissolved silicate concentrations measured in core 4868-10.
+  edges:
+  - edge_id: mat_mound_vent_sediment_profiled_by_depth
+    subject: mat_mound_hydrothermal_vent_sediment
+    predicate: was_profiled_by
+    object: mat_mound_depth_below_seafloor
+    evidence:
+    - reference: PMID:34335545
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The heat-flow probe measured an in-place temperature profile next to two sediment cores.
+        Core 4868-10 supplied porewater samples from 1, 3, 5 and 7 cm below the sediment surface.
+        Figure 1 locates the probe and coring sites.
+  - edge_id: mat_mound_deeper_sediment_had_higher_temperature
+    subject: mat_mound_depth_below_seafloor
+    predicate: was_associated_with_higher
+    object: mat_mound_sediment_temperature
+    evidence:
+    - reference: PMID:34335545
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Supplementary Table 1 gives sediment temperatures of 59.2, 100.9, 111.8, 114.6 and
+        115.9 °C at 10, 20, 30, 40 and 50 cm below the seafloor, respectively. Water immediately
+        over the sediment was about 3 °C.
+  - edge_id: mat_mound_porewater_silicate_varied_by_depth
+    subject: mat_mound_depth_below_seafloor
+    predicate: was_associated_with_variation_in
+    object: mat_mound_porewater_silicate
+    evidence:
+    - reference: PMID:34335545
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 1 reports dissolved silicate concentrations of 267, 261, 385 and 451 µmol/L at
+        porewater sampler insertion depths of 1, 3, 5 and 7 cm in core 4868-10, respectively. The
+        deepest sampled concentration exceeded the shallowest, with a small decrease from 1 to 3
+        cm.
+curation_history:
+- timestamp: '2026-12-16T06:51:19Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Temperature and porewater silicate profiles in Guaymas Basin hydrothermal sediment. https://doi.org/10.3389/fmicb.2021.710881.
+    Mat Mound sampling, Figure 1, Table 1 and Supplementary Table 1. Scientific review reviews/structured/20261216T065024Z-guaymas-mat-mound-vent-sediment/review.yaml.
+  llm_assisted: true
