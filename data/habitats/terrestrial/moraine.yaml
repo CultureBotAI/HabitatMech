@@ -77,6 +77,77 @@ causal_graphs:
         The PLFA results on page 27 found no significant total-PLFA difference among
         site E treatments. Respiration therefore does not establish microbial population
         growth, priming of native carbon, or taxon-specific mediation.
+- graph_id: steigletscher_moraine_rainfall_runoff_and_exported_sediment
+  title: Simulated rainfall generated overland flow and exported sediment from plots
+    on Swiss moraines
+  description: On a footslope of the 1990 Steigletscher moraine, successive simulated
+    rainfall events produced 1.4–3.6 mm of runoff and 1–46 g of exported sediment.
+    Across experiments on both moraines, sediment yield and total overland flow covaried.
+  nodes:
+  - node_id: steigletscher_moraine_owner
+    label: moraine
+    node_type: HABITAT
+    grounding: ENVO:00000177
+  - node_id: steigletscher_moraine_rain
+    label: Three successive field rainfall treatments on bounded moraine plots
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: steigletscher_moraine_flow
+    label: Total overland flow collected at a moraine plot outlet
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: steigletscher_moraine_sediment
+    label: Sediment mass exported at a moraine plot outlet during a rainfall event
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: steigletscher_moraine_study_edge
+    subject: steigletscher_moraine_owner
+    predicate: was studied under
+    object: steigletscher_moraine_rain
+    evidence:
+    - reference: DOI:10.5194/hess-27-4609-2023
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Maier, Lustenberger and van Meerveld studied five bounded plots on the
+        1860 and 1990 moraines below the Steigletscher in the Swiss Alps in 2018.
+        They applied three successive rainfall treatments at each plot, measuring
+        rainfall, overland flow and sediment leaving the downslope plot boundary.
+  - edge_id: steigletscher_moraine_flow_edge
+    subject: steigletscher_moraine_rain
+    predicate: generated measured
+    object: steigletscher_moraine_flow
+    evidence:
+    - reference: DOI:10.5194/hess-27-4609-2023
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 2, plot 1990L at the foot of the younger moraine. The three treatments
+        delivered total rainfall depths of 19, 30 and 32 mm at mean intensities of
+        15, 37 and 48 mm/h. The experiments ran in that order. Water collected as
+        surface runoff amounted to 1.4, 3.1 and 3.6 mm, respectively.
+  - edge_id: steigletscher_moraine_export_edge
+    subject: steigletscher_moraine_rain
+    predicate: mobilized
+    object: steigletscher_moraine_sediment
+    evidence:
+    - reference: DOI:10.5194/hess-27-4609-2023
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At 1990L, total sediment recovered at the outlet was 1, 28 and 46 g in
+        the three successive rainfall experiments. The other footslope plot, 1990H,
+        yielded 0, 6 and 15 g. Its overland-flow totals were similar across treatments
+        (1.9, 1.6 and 1.8 mm). Table 2 gives event totals; Figure 6 also shows the
+        amounts per unit of applied rainfall.
+  - edge_id: steigletscher_moraine_covariation_edge
+    subject: steigletscher_moraine_flow
+    predicate: was positively associated across the experiments with
+    object: steigletscher_moraine_sediment
+    evidence:
+    - reference: DOI:10.5194/hess-27-4609-2023
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 7b and Results section 4.2. Across the fifteen experiments on
+        the five plots, total overland flow and total sediment yield were positively
+        associated (Spearman correlation 0.81, P = 0.0007). Some experiments had no
+        detectable outlet flow or sediment yield. The plot comparison is distinct
+        from the fluorescent particles imaged on the slope.
 curation_history:
 - timestamp: '2026-08-12T00:00:00Z'
   curator: claude-opus-5
@@ -116,4 +187,11 @@ curation_history:
     stages. The separately sampled site L is outside this graph. Preserve the cited
     intervention, measured endpoint and inference limits; this example does not establish
     comprehensive mechanism coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-16T09:51:44Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the experimentally observed runoff and sediment yields from the Swiss
+    moraines, together with the reported event-level association. Scientific review
+    20261216T095043Z-steigletscher-moraine-sediment-transport.
   llm_assisted: true
