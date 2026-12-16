@@ -315,6 +315,61 @@ causal_graphs:
         P < 0.05). Methods define the balance using unrespired glucose and primed
         native C. This is not direct measurement of a persistent mineral pool or field
         C stocks; supplementary Table S3 was not inspected.
+- graph_id: luquillo_tropical_soil_warming_respiration_fine_roots
+  title: Soil respiration and live fine roots under forest understory warming in Puerto
+    Rico
+  description: Soil CO₂ flux was higher in each warmed plot than in its paired control,
+    with increases of 42% at mid slope, 59% at lower slope and 204% at upper slope.
+    Six months into treatment, live fine-root biomass was 32% lower in the warmed
+    plots.
+  nodes:
+  - node_id: luquillo_soil_owner
+    label: tropical soil
+    node_type: HABITAT
+    grounding: ENVO:00005778
+  - node_id: luquillo_soil_heat
+    label: Warming of tropical forest understory and soil by infrared heaters
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: luquillo_soil_flux
+    label: Soil surface carbon dioxide efflux
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: luquillo_soil_root
+    label: Live fine-root biomass in the sampled soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: luquillo_soil_heat_edge
+    subject: luquillo_soil_owner
+    predicate: has_studied_treatment
+    object: luquillo_soil_heat
+    evidence:
+    - reference: DOI:10.1038/s41467-025-62065-6
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Three 12 m² plots were warmed and paired by slope position with three
+        unheated plots fitted with the same infrastructure. At 10 cm depth, average
+        achieved warming was 3.69–4.02 °C.
+  - edge_id: luquillo_soil_flux_edge
+    subject: luquillo_soil_heat
+    predicate: increases
+    object: luquillo_soil_flux
+    evidence:
+    - reference: DOI:10.1038/s41467-025-62065-6
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Half-hourly chambers recorded total soil efflux. Warmed plots exceeded
+        their paired controls by 42% at mid slope, 59% at lower slope and 204% at
+        upper slope.
+  - edge_id: luquillo_soil_root_edge
+    subject: luquillo_soil_heat
+    predicate: decreases
+    object: luquillo_soil_root
+    evidence:
+    - reference: DOI:10.1038/s41467-025-62065-6
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The plots began with similar live fine-root biomass. After six months
+        of warming, live fine-root biomass was 32% lower in the warmed plots than
+        in controls.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -342,4 +397,10 @@ curation_history:
     single glucose-input contrast and mass-balance definition; do not claim field
     sequestration or independently verified long-term stabilization. Scientific proposal:
     reviews/structured/20261212T221647Z-assay-node-types-nine-scoped-proposals/review.yaml.'
+  llm_assisted: true
+- timestamp: '2026-12-16T02:08:53Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add direct flux and fine-root measurements from the Puerto Rican warming
+    experiment to tropical soil. Scientific review 20261216T020740Z-luquillo-tropical-soil-warming.
   llm_assisted: true
