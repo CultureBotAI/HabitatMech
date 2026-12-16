@@ -200,6 +200,79 @@ causal_graphs:
         in tubes anoxia_045, anoxia_046 and anoxia_047 declined by 8.39, 8.04 and 8.27 mg/L, respectively.
         Changes were calculated from the same optode channel at both times. Subtracting each trace minimum
         changes its zero point but leaves the within-tube difference intact.
+- graph_id: tvc_lakeshore_upland_soil_moisture_frost_table_and_temperature
+  title: Soil moisture, frost-table depth and temperature across three western Arctic lakeshore uplands
+  description: In the Canadian western Arctic, eroding tundra slopes beside three lakes had wetter
+    soil and a deeper frost table on average than adjacent stable upland tundra. The reported mean
+    near-surface soil temperatures were 14.1 and 13.3 °C, respectively.
+  nodes:
+  - node_id: tvc_upland_owner
+    label: lakeshore upland zone soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.16ef0500e1
+  - node_id: tvc_upland_sites
+    label: Naturally eroding and stable tundra soils on three lakeshore transects near Trail Valley
+      Creek
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: tvc_upland_moisture
+    label: Terrestrial soil volumetric water content
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: tvc_upland_frost
+    label: Field-probed frost-table depth beneath the terrestrial soil surface
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: tvc_upland_temperature
+    label: Mean near-surface terrestrial soil temperature
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: tvc_upland_context_edge
+    subject: tvc_upland_owner
+    predicate: was monitored in
+    object: tvc_upland_sites
+    evidence:
+    - reference: DOI:10.1029/2026JG009893
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Bennett et al. mapped three tundra-to-lake transects at Big Bear, Little Bear and Kigiaq
+        near Trail Valley Creek, Northwest Territories, Canada. Each ran from stable mineral upland
+        tundra across a slope with visible thermokarst erosion to its adjoining lake. Figure 1f identifies
+        the two terrestrial sampling zones. The following comparisons concern the soil of those zones
+        during the 2022 and 2023 growing-season campaigns.
+  - edge_id: tvc_upland_water_edge
+    subject: tvc_upland_sites
+    predicate: differed in
+    object: tvc_upland_moisture
+    evidence:
+    - reference: DOI:10.1029/2026JG009893
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Field-probe measurements showed higher volumetric soil water content in the naturally
+        eroding tundra than in the stable upslope tundra (Results §3.2, P < 0.001). Three probe readings
+        around each terrestrial microsite were averaged at a visit. Locations with an organic surface
+        layer were calibrated for tundra soils.
+  - edge_id: tvc_upland_frost_edge
+    subject: tvc_upland_sites
+    predicate: differed in
+    object: tvc_upland_frost
+    evidence:
+    - reference: DOI:10.1029/2026JG009893
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The probed frost table deepened earlier in the growing season on the eroding tundra
+        slopes and was deeper on average than in the stable upslope tundra (Results §3.2, P = 0.03
+        for the average-depth comparison). The investigators averaged three probe depths to mechanical
+        resistance around each terrestrial microsite.
+  - edge_id: tvc_upland_temperature_edge
+    subject: tvc_upland_sites
+    predicate: had reported zone-specific values of
+    object: tvc_upland_temperature
+    evidence:
+    - reference: DOI:10.1029/2026JG009893
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors report mean near-surface soil temperatures of 14.1 °C in eroding tundra
+        and 13.3 °C in stable upland tundra (§4.2). Temperatures came from continuous measurements
+        in the upper approximately 2.5 cm, with handheld measurements at 2.5 cm used to fill gaps.
+        The two means describe the monitored terrestrial zones.
 curation_history:
 - timestamp: '2026-12-15T10:29:02Z'
   curator: codex-gpt-6
@@ -227,4 +300,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the measured within-tube dissolved-oxygen decline during sealed inundation of pooled
     upland forest A-horizon soil from Old Woman Creek, Ohio. Scientific review 20261215T132158Z-lakeshore-upland-old-woman-creek-optodes.
+  llm_assisted: true
+- timestamp: '2026-12-16T14:36:44Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the independently documented lakeshore-upland soil moisture, frost-table and near-surface
+    temperature comparisons at three named western Arctic lakes. Scientific review 20261216T143631Z-tuktoyaktuk-lakeshore-upland-soil.
   llm_assisted: true
