@@ -136,6 +136,69 @@ causal_graphs:
         when methane was inhibited. The graph therefore does not assign all methylamine
         loss to methanogenesis or prove that methylamine mediates all aldicarb-stimulated
         methane.
+- graph_id: north_inlet_salt_marsh_soil_nutrients_and_carbon
+  title: Soil carbon in fertilized and control plots at North Inlet salt marsh
+  description: Morris and Bradley (1999) compared permanently marked plots in a Spartina
+    alterniflora marsh at North Inlet, South Carolina. The field measurements cover
+    a soil carbon stock in June 1996 and surface carbon dioxide efflux in August 1996.
+  nodes:
+  - node_id: north_inlet_salt_marsh_soil
+    label: wetland salt marsh soil
+    node_type: HABITAT
+    description: Soil beneath cordgrass in the permanent North Inlet field plots.
+    grounding: habitatmech:GOLD.3d17e0fdbe
+  - node_id: north_inlet_plot_nitrogen_and_phosphorus
+    label: Growing-season nitrogen and phosphorus addition
+    node_type: EXPERIMENTAL_FACTOR
+    description: The fertilized plots received nitrogen and phosphorus together each
+      month during the growing season beginning in 1984. Permanent unfertilized plots
+      supplied the comparison.
+  - node_id: north_inlet_surface_soil_macroorganic_carbon
+    label: Macroorganic carbon in the upper 5 cm of soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Carbon per square metre in the soil organic fraction retained on
+      a 1 mm sieve. The authors corrected the retained material for ash.
+  - node_id: north_inlet_soil_surface_carbon_dioxide_efflux
+    label: Soil-surface carbon dioxide efflux
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Volume of carbon dioxide accumulating in an in situ chamber per unit
+      soil area and time.
+  edges:
+  - edge_id: north_inlet_salt_marsh_soil_received_nutrients
+    subject: north_inlet_salt_marsh_soil
+    predicate: received
+    object: north_inlet_plot_nitrogen_and_phosphorus
+    evidence:
+    - reference: DOI:10.4319/lo.1999.44.3.0699
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Page 699 describes growing-season additions of nitrogen and phosphorus
+        to permanent plots in this nutrient-poor South Carolina salt marsh. The field
+        comparison used untreated plots at the same site.
+  - edge_id: north_inlet_fertilized_soil_had_less_macroorganic_carbon
+    subject: north_inlet_plot_nitrogen_and_phosphorus
+    predicate: had_lower
+    object: north_inlet_surface_soil_macroorganic_carbon
+    evidence:
+    - reference: DOI:10.4319/lo.1999.44.3.0699
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: June 1996 cores from five control and five fertilized sites. The upper
+        5 cm contained 1,201 g C/m² in controls and 726 g C/m² under fertilization
+        (P < 0.04). The adjacent text on page 700 reports these areal stocks. Figure
+        1 gives the depth profiles as percentages of dry sediment.
+  - edge_id: north_inlet_fertilized_soil_had_higher_carbon_dioxide_efflux
+    subject: north_inlet_plot_nitrogen_and_phosphorus
+    predicate: had_higher
+    object: north_inlet_soil_surface_carbon_dioxide_efflux
+    evidence:
+    - reference: DOI:10.4319/lo.1999.44.3.0699
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 1, August 1996. Mean soil-surface flux was 90 ± 13 mL CO₂ m⁻² h⁻¹
+        in controls and 217 ± 46 in fertilized plots (±1 SE). In situ chambers measured
+        total CO₂ accumulation. The treatment test reported for Table 1 covers the
+        full series of sampling dates.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -201,4 +264,12 @@ curation_history:
     doses and aquifer experiments; they are not pooled into this selected Figure 3
     contrast. Preserve the cited intervention, measured endpoint and inference limits;
     this example does not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-16T04:26:08Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the June 1996 soil macroorganic carbon inventory and August 1996 soil-surface
+    carbon dioxide flux contrasts from permanent North Inlet nutrient-addition and
+    control plots. Morris and Bradley (1999), DOI 10.4319/lo.1999.44.3.0699, pp. 699–700
+    and Table 1. Scientific review reviews/structured/20261216T042524Z-north-inlet-salt-marsh-soil-nutrients-and-carbon/review.yaml.
   llm_assisted: true
