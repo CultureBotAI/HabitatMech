@@ -75,6 +75,55 @@ causal_graphs:
         HSD at p below 0.05. The authors examined treatment slices despite a nonsignificant
         interaction at this date. No independent test of nutrient versus carbon mediation, fungal
         activity or site-general restoration rate is asserted.
+- graph_id: oak_hill_reclaimed_soil_cross_ripping_and_disking
+  title: Cross-ripping and disking lowered bulk density and increased porosity at Oak Hill Mine
+  description: A randomized field trial at a reclaimed lignite surface mine in Rusk County, Texas, compared soil tillage treatments in five blocks. The selected comparison uses the combined cross-ripping and disking treatment and the no-tillage control.
+  nodes:
+  - node_id: oak_hill_reclaimed_soil
+    label: reclaimed surface mine soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.18caa9152c
+    description: Scraper-placed mine soil made from salvaged pre-mining surface material over graded overburden at Oak Hill Mine.
+  - node_id: oak_hill_cross_ripping_plus_disking
+    label: Combined cross-ripping and disking
+    node_type: EXPERIMENTAL_FACTOR
+    description: Combined field tillage assigned in August 2015, with a no-tillage plot in each block.
+  - node_id: oak_hill_soil_core_bulk_density
+    label: Soil bulk density
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Soil core bulk density measured at 15, 45 and 75 cm in July 2016 and summarized across depths by treatment.
+  - node_id: oak_hill_soil_core_total_porosity
+    label: Total soil porosity
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Percentage porosity determined from cores collected at the same three depths.
+  edges:
+  - edge_id: oak_hill_reclaimed_soil_received_combined_tillage
+    subject: oak_hill_reclaimed_soil
+    predicate: was_subject_to
+    object: oak_hill_cross_ripping_plus_disking
+    evidence:
+    - reference: DOI:10.2136/sssaj2017.09.0329
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Angel et al. (2018), Study Area and Experimental Design, Figures 1–2. Five randomized blocks each contained a cross-ripped and disked plot and a no-tillage control alongside two other treatments. All plots were subsequently revegetated.
+  - edge_id: oak_hill_combined_tillage_lowered_soil_bulk_density
+    subject: oak_hill_cross_ripping_plus_disking
+    predicate: decreased
+    object: oak_hill_soil_core_bulk_density
+    evidence:
+    - reference: DOI:10.2136/sssaj2017.09.0329
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Soil Sampling and Tables 2–3. July treatment means across the three sampled depths were 1.36 ± 0.03 Mg/m³ with cross-ripping plus disking and 1.55 ± 0.02 Mg/m³ with no tillage (mean ± SE). Table 3 assigns these means different letters at α = 0.10.
+  - edge_id: oak_hill_combined_tillage_increased_total_porosity
+    subject: oak_hill_cross_ripping_plus_disking
+    predicate: increased
+    object: oak_hill_soil_core_total_porosity
+    evidence:
+    - reference: DOI:10.2136/sssaj2017.09.0329
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Soil Sampling and Tables 2–3. July treatment means for total porosity were 49 ± 1.16% with cross-ripping plus disking and 43 ± 1.00% with no tillage (mean ± SE). The six-percentage-point contrast had different letters at α = 0.10. Two pits per plot supplied samples for both physical endpoints.
 curation_history:
 - timestamp: '2026-12-11T00:18:39Z'
   curator: codex-gpt-6
@@ -83,3 +132,10 @@ curation_history:
   changes: Add a field graph for poultry-litter responses of two fungal lipid proxies in reclaimed
     bauxite-mine soil. Retain the 14-month, Brachiaria subplot and four-block scope; no isolated
     mediator or symbiotic mechanism is inferred.
+- timestamp: '2026-12-16T01:15:12Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the randomized Oak Hill combined tillage comparison and its July soil bulk density
+    and total porosity measurements. Angel et al. (2018), Tables 2 and 3, DOI 10.2136/sssaj2017.09.0329.
+    Scientific review reviews/structured/20261216T011359Z-oak-hill-reclaimed-soil-tillage/review.yaml.
+  llm_assisted: true
