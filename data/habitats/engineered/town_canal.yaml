@@ -21,6 +21,60 @@ source_attestations:
   source_label: Town canal
   source_path: Engineered > Built environment > Canal > Town canal
   notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: delft_inner_city_canal_bed_deposit_distribution
+  title: Accumulated bed deposits in the canals of central Delft
+  description: The field survey found 20–40 cm of deposited material in the city centre,
+    with deposits approaching 1 m at some connected reaches. Material was thinner
+    where water entered the network.
+  nodes:
+  - node_id: delft_canal_owner
+    label: town canal
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.96a29ab857
+  - node_id: delft_canal_site
+    label: Municipal canal network in central Delft
+    node_type: HABITAT
+  - node_id: delft_canal_position
+    label: Survey position within the inner-city canal network
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: delft_canal_depth
+    label: Thickness of accumulated canal-bed deposits
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: delft_canal_site_edge
+    subject: delft_canal_owner
+    predicate: has_studied_habitat_example
+    object: delft_canal_site
+    evidence:
+    - reference: https://www.ewa-online.eu/files/downloads/publications/E-Water_Journal/87_2002_04l.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 2 maps the canals through the inner city of Delft, including connections
+        to the Rijn-Schie canal and the reach adjoining the pumping station.
+  - edge_id: delft_canal_survey_edge
+    subject: delft_canal_site
+    predicate: has_studied_condition
+    object: delft_canal_position
+    evidence:
+    - reference: https://www.ewa-online.eu/files/downloads/publications/E-Water_Journal/87_2002_04l.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The 1996–1997 survey measured deposits at 5–15 m intervals, 12 years
+        after the preceding dredging operation. Sampling included central reaches
+        and the network's entrances.
+  - edge_id: delft_canal_pattern_edge
+    subject: delft_canal_position
+    predicate: associated_with
+    object: delft_canal_depth
+    evidence:
+    - reference: https://www.ewa-online.eu/files/downloads/publications/E-Water_Journal/87_2002_04l.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Deposits in the centre were generally 20–40 cm thick. The thickest reached
+        around 1 m in connected canals and near the pumping station, while the immediate
+        entrances from the Rijn-Schie canal had deposits of 0–30 cm (Figure 2 and
+        p. 6).
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -42,3 +96,9 @@ curation_history:
     under ENVO:00000014 'canal' (parent_mode ADD) for GOLD path 'Engineered > Built
     environment > Canal > Town canal'; supported by microbial ecology literature (PMID
     31521863; DOI:10.1016/j.scitotenv.2019.134267).
+- timestamp: '2026-12-16T01:28:09Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the field distribution of deposited sediment in the Delft municipal
+    canal network. Scientific review 20261216T012532Z-delft-town-canal-sediment.
+  llm_assisted: true
