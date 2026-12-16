@@ -177,6 +177,89 @@ causal_graphs:
         biological consumption under the assay conditions, not a proven enzyme, a
         separated mineralization pathway or an in situ atmospheric sink. No unreported
         treatment-effect P value is assigned.
+- graph_id: hubbard_brook_forest_b_horizon_harvest_and_phosphorus
+  title: Phosphorus in Bh and Bs soil water following whole-tree harvest at Hubbard
+    Brook
+  description: Harvested forest sites had greater phosphorus input from the organic
+    layer. The Bh and Bs waters below it showed statistically nonsignificant concentration
+    differences between harvested and undisturbed sites. The paper estimated annual
+    flux from modeled drainage and measured concentrations.
+  nodes:
+  - node_id: hubbard_b_horizon_owner
+    label: temperate forest soil B horizon
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.711a362a45
+  - node_id: hubbard_b_horizon_harvest
+    label: Whole-tree harvest and nearby undisturbed northern hardwood forest
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: hubbard_b_horizon_bh
+    label: Total phosphorus in Bh-horizon drainage
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: hubbard_b_horizon_bs
+    label: Total phosphorus in Bs-horizon drainage
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: hubbard_b_horizon_input
+    label: Phosphorus concentration in Oa drainage entering mineral soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: hubbard_b_horizon_flux
+    label: Estimated phosphorus flux from Oa to B soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: hubbard_b_horizon_design_edge
+    subject: hubbard_b_horizon_owner
+    predicate: was studied under
+    object: hubbard_b_horizon_harvest
+    evidence:
+    - reference: DOI:10.2136/sssaj1991.03615995005500060040x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At Hubbard Brook, Yanai collected water below the Bh and Bs horizons
+        in a harvested northern hardwood forest and nearby undisturbed forest at similar
+        elevations, from January 1984 to December 1985.
+  - edge_id: hubbard_b_horizon_bh_water_edge
+    subject: hubbard_b_horizon_harvest
+    predicate: was compared for
+    object: hubbard_b_horizon_bh
+    evidence:
+    - reference: DOI:10.2136/sssaj1991.03615995005500060040x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Mean total phosphorus in Bh drainage was 16 µg/L at undisturbed sites
+        and 32 µg/L at harvested sites. This mineral-horizon difference was statistically
+        nonsignificant.
+  - edge_id: hubbard_b_horizon_bs_water_edge
+    subject: hubbard_b_horizon_harvest
+    predicate: was compared for
+    object: hubbard_b_horizon_bs
+    evidence:
+    - reference: DOI:10.2136/sssaj1991.03615995005500060040x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In deeper Bs drainage, total phosphorus averaged 10 µg/L in the undisturbed
+        forest and 15 µg/L at harvested sites. This contrast was also statistically
+        nonsignificant.
+  - edge_id: hubbard_b_horizon_organic_inflow_edge
+    subject: hubbard_b_horizon_harvest
+    predicate: was associated with higher
+    object: hubbard_b_horizon_input
+    evidence:
+    - reference: DOI:10.2136/sssaj1991.03615995005500060040x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Drainage entering mineral soil from the organic Oa horizon contained
+        significantly more total phosphorus at harvested sites than undisturbed sites,
+        averaging 248 and 67 µg/L respectively.
+  - edge_id: hubbard_b_horizon_delivery_edge
+    subject: hubbard_b_horizon_input
+    predicate: was used to estimate
+    object: hubbard_b_horizon_flux
+    evidence:
+    - reference: DOI:10.2136/sssaj1991.03615995005500060040x
+      evidence_source: COMPUTATIONAL
+      supports: SUPPORT
+      notes: Yanai combined modeled drainage with measured concentrations to estimate
+        phosphorus delivery from Oa to B soil. The estimated annual flux was 1.02
+        kg/ha in the harvested watershed and 0.34 kg/ha in the reference watershed.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -253,3 +336,9 @@ curation_history:
     and inspected horizon criteria. Exact source path retained. Reconciled upstream
     PR #2421 with the branch item review; no graph or source observation is transferred.
     https://github.com/CultureBotAI/HabitatMech/issues/2460'
+- timestamp: '2026-12-16T23:25:40Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add field lysimeter evidence and label the modeled phosphorus input. Scientific
+    review 20261216T232457Z-hubbard-brook-forest-b-horizon-phosphorus.
+  llm_assisted: true
