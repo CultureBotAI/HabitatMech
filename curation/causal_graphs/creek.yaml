@@ -116,6 +116,77 @@ causal_graphs:
         bottles supplied each mean. Results and Discussion retain this uranium release despite
         reduced nickel and cobalt concentrations. The graph makes no exact pairwise significance
         or uranium-speciation claim.
+- graph_id: plum_island_creek_bank_soil_respiration_and_shear_strength
+  title: Soil respiration during tidal creek enrichment and shear strength at the creek bank
+  description: At Plum Island, soil on banks of creeks receiving long-term nutrient additions had
+    higher summer carbon dioxide efflux than soil on paired reference banks. At 40–60 cm depth, bank
+    soil had lower shear strength than soil under the adjoining marsh vegetation zones across the
+    study groups.
+  nodes:
+  - node_id: plum_banksoil_owner
+    label: creek bank soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.59cb2c0cce
+  - node_id: plum_banksoil_nutrients
+    label: Long-term enrichment of flood tides in the Plum Island creek experiment
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: plum_banksoil_efflux
+    label: Summer soil carbon dioxide efflux from the tall cordgrass creek bank
+    node_type: COMMUNITY_PROCESS
+  - node_id: plum_banksoil_zone
+    label: Creek bank vegetation zone sampled beside the interface and high marsh
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: plum_banksoil_strength
+    label: Lower shear strength in bank soil at 40–60 cm than in the adjoining zones
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: plum_banksoil_treatment_edge
+    subject: plum_banksoil_owner
+    predicate: was studied under
+    object: plum_banksoil_nutrients
+    evidence:
+    - reference: DOI:10.1002/ecs2.2329
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At Plum Island Sound, Massachusetts, two first-order tidal creeks received growing-season
+        nutrient additions beginning in 2004 and were paired with two long-term reference creeks.
+        Nitrate was added to incoming tides; phosphate additions ended after 2010. In summer 2011,
+        Wigand and colleagues measured soil carbon dioxide efflux near low tide between tall cordgrass
+        stems on the creek banks.
+  - edge_id: plum_banksoil_respiration_edge
+    subject: plum_banksoil_nutrients
+    predicate: increased
+    object: plum_banksoil_efflux
+    evidence:
+    - reference: DOI:10.1002/ecs2.2329
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors report mean soil respiration of 4.02 ± 1.05 μmol CO₂ m⁻² s⁻¹ in the long-term
+        enrichment group and 1.77 ± 0.30 μmol CO₂ m⁻² s⁻¹ at long-term reference creeks. They averaged
+        repeated collar measurements within creek bank sampling locations. Figure 3 shows the group
+        means and multiple comparisons.
+  - edge_id: plum_banksoil_zone_edge
+    subject: plum_banksoil_owner
+    predicate: was sampled in
+    object: plum_banksoil_zone
+    evidence:
+    - reference: DOI:10.1002/ecs2.2329
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The vane profiles were measured about one metre back from the creek bank edge in tall
+        cordgrass, separately from mixed interface vegetation and high marsh.
+  - edge_id: plum_banksoil_strength_edge
+    subject: plum_banksoil_zone
+    predicate: was associated with
+    object: plum_banksoil_strength
+    evidence:
+    - reference: DOI:10.1002/ecs2.2329
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The 2012 vane measurements distinguished the tall cordgrass creek bank from the adjacent
+        mixed-vegetation interface and high marsh. At 40–60 cm, soil strength was lower in the creek
+        bank zone than in the other two zones across the study groups (zone by depth interaction,
+        P = 0.02; Table 1 and Results).
 curation_history:
 - timestamp: '2026-12-11T23:53:41Z'
   curator: codex-gpt-6
@@ -129,4 +200,10 @@ curation_history:
     metal immobilization in creek banks. Preserve the cited intervention, measured endpoint
     and inference limits; this example does not establish comprehensive mechanism coverage for
     the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-16T10:22:26Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the bank-specific field carbon dioxide response to long-term nutrient enrichment and
+    the depth-specific soil strength comparison. Scientific review 20261216T102027Z-plum-island-creek-bank-soil-strength.
   llm_assisted: true
