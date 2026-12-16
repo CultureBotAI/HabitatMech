@@ -55,6 +55,77 @@ causal_graphs:
         CFU value, effect size, significance test or proof of complete bacterial absence. No
         complementation rescue is reported. The authors acknowledge that growth deficiencies
         could contribute to mutant colonization phenotypes.
+- graph_id: bao_maize_water_contact_lateral_root_emergence
+  title: Water contact and the side of lateral-root emergence in B73 maize seedlings
+  description: In intact maize seedlings, lateral roots emerged preferentially from the face of the
+    primary root in contact with moist agar or a soil macropore wall.
+  nodes:
+  - node_id: bao_lateral_root
+    label: lateral root
+    node_type: HABITAT
+    grounding: BTO:0005441
+  - node_id: bao_lateral_root_emergence
+    label: lateral-root emergence from the maize primary root
+    node_type: BIOLOGICAL_PROCESS
+  - node_id: bao_maize_one_wet_face
+    label: one face of the maize primary root touching moist agar and the other exposed to air
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: bao_maize_two_wet_faces
+    label: opposing faces of the maize primary root touching moist control agar
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: bao_maize_soil_pore_wall
+    label: one-sided contact with the wall of a soil macropore in a pot
+    node_type: ENVIRONMENTAL_FACTOR
+  edges:
+  - edge_id: bao_emergence_produces_lateral_organ
+    subject: bao_lateral_root_emergence
+    predicate: produces
+    object: bao_lateral_root
+    description: Bao et al. classified emerged lateral roots by their position on the parent root.
+    evidence:
+    - reference: PMID:24927545
+      supports: SUPPORT
+      evidence_source: IN_VIVO
+      notes: Figure 1H scores emerged maize lateral roots in circumferential categories. Roots per
+        centimetre refers to the length of the parent primary root.
+  - edge_id: bao_single_wet_face_biases_emergence
+    subject: bao_maize_one_wet_face
+    predicate: directed most
+    object: bao_lateral_root_emergence
+    description: About 94% of emerged lateral roots were on the moist control face in the air/control
+      treatment. The mean total density was 7.7 lateral roots per centimetre of primary root.
+    evidence:
+    - reference: PMID:24927545
+      supports: SUPPORT
+      evidence_source: IN_VIVO
+      notes: Figure 1H, air/control, group d. The share is estimated from the stacked bar. The study
+        distinguishes the opposite face from intervening gaps, and reports n > 10.
+  - edge_id: bao_two_wet_faces_share_emergence
+    subject: bao_maize_two_wet_faces
+    predicate: distributed across both wet faces
+    object: bao_lateral_root_emergence
+    description: Lateral roots emerged about equally on the two moist faces in the mock/control treatment.
+      The mean total density was 14.0 lateral roots per centimetre of primary root.
+    evidence:
+    - reference: PMID:24927545
+      supports: SUPPORT
+      evidence_source: IN_VIVO
+      notes: Figure 1H, mock/control, group a. Fisher’s exact grouping distinguishes the distributions
+        in air/control and mock/control at P < 0.05. It does not provide a separate significance
+        test of total density.
+  - edge_id: bao_soil_wall_contact_locates_emergence
+    subject: bao_maize_soil_pore_wall
+    predicate: was associated with soil-facing
+    object: bao_lateral_root_emergence
+    description: The soil-contacting face bore most visible lateral branches in the illustrated wall-contacting
+      root.
+    evidence:
+    - reference: PMID:24927545
+      supports: SUPPORT
+      evidence_source: IN_VIVO
+      notes: Figure 1I–K shows separate pot-grown maize roots. Branches appeared around a primary
+        root surrounded by continuous soil. A root suspended within an air-filled pore produced scattered
+        branches in several directions. These images supply a qualitative spatial comparison.
 curation_history:
 - timestamp: '2026-12-11T23:53:41Z'
   curator: codex-gpt-6
@@ -66,4 +137,10 @@ curation_history:
     taxa. Quantitative whole-root counts and their replicate statistics are not reassigned to
     the lateral-root images. Preserve the cited intervention, measured endpoint and inference
     limits; this example does not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-16T16:52:47Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured sidedness of maize lateral-root emergence under asymmetric and bilateral
+    water contact and the separate soil-pore observation. Scientific review 20261216T165232Z-bao-lateral-root-water-contact.
   llm_assisted: true
