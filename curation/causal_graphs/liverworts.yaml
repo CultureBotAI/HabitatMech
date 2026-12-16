@@ -1,0 +1,75 @@
+identifier: habitatmech:GOLD.b2bb6d6801
+causal_graphs:
+- graph_id: liverwort_mucoromycotina_soil_nutrients_for_photosynthate
+  title: Reciprocal nutrient exchange between two liverworts and soil fungi
+  description: Soil fungi supplied phosphorus and nitrogen to two liverwort species in growth chambers.
+    The liverworts supplied photosynthetically fixed carbon to their fungal partners in the soil.
+  nodes:
+  - node_id: liverwort_exchange_owner
+    label: liverwort-associated environment
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.b2bb6d6801
+  - node_id: liverwort_exchange_partners
+    label: Mucoromycotina fungal partners of Haplomitrium gibbsiae and Treubia lacunosa
+    node_type: TAXON
+  - node_id: liverwort_exchange_p
+    label: Soil-derived phosphorus in tissues of the two experimental liverworts
+    node_type: CHEMICAL
+  - node_id: liverwort_exchange_n
+    label: Soil-derived nitrogen in tissues of the two experimental liverworts
+    node_type: CHEMICAL
+  - node_id: liverwort_exchange_c
+    label: Newly fixed carbon from the two experimental liverworts
+    node_type: CHEMICAL
+  edges:
+  - edge_id: liverwort_exchange_host_edge
+    subject: liverwort_exchange_owner
+    predicate: harbored
+    object: liverwort_exchange_partners
+    evidence:
+    - reference: DOI:10.1111/nph.13024
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Field and colleagues identified Mucoromycotina fungi in Haplomitrium gibbsiae and Treubia
+        lacunosa collected on New Zealand’s South Island. The same fungal group was present in both
+        host species after the growth-chamber study.
+  - edge_id: liverwort_exchange_p_edge
+    subject: liverwort_exchange_partners
+    predicate: supplied
+    object: liverwort_exchange_p
+    evidence:
+    - reference: DOI:10.1111/nph.13024
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: Both species gained phosphorus from labeled orthophosphate in soil cores that excluded
+        plant rhizoids. The estimates accounted for label movement measured when the fungal connections
+        were severed, and transfer was detected at both experimental atmospheric CO₂ levels.
+  - edge_id: liverwort_exchange_n_edge
+    subject: liverwort_exchange_partners
+    predicate: supplied
+    object: liverwort_exchange_n
+    evidence:
+    - reference: DOI:10.1111/nph.13024
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: Both species received nitrogen from the ammonium tracer supplied to the soil cores via
+        their fungal partners at both experimental atmospheric CO₂ levels. Figure 4B reports fungal-derived
+        nitrogen in plant tissue after the severed-connection correction.
+  - edge_id: liverwort_exchange_c_edge
+    subject: liverwort_exchange_c
+    predicate: was transferred to the external mycelia of
+    object: liverwort_exchange_partners
+    evidence:
+    - reference: DOI:10.1111/nph.13024
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: Newly fixed plant carbon reached the external fungal network in soil. The estimate used
+        labeled carbon and the difference between soil cores with intact and severed hyphae. Both
+        liverwort species allocated photosynthate to the fungi.
+curation_history:
+- timestamp: '2026-12-16T18:51:00Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add measured transfer of soil phosphorus and nitrogen to the liverworts and plant-fixed
+    carbon to the associated fungi. Scientific review 20261216T184928Z-liverwort-soil-fungal-nutrient-exchange.
+  llm_assisted: true
