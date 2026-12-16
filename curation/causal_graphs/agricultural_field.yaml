@@ -69,6 +69,64 @@ causal_graphs:
         phase; residue incorporation itself was not a separately randomized contrast. Table
         1 shows no significant annual N2O difference. Nitrogen retention, residue decomposition
         and denitrification are proposed explanations, not proven mediating edges.
+- graph_id: gibbs_farm_tillage_runoff_and_sediment_export
+  title: Surface runoff and sediment export under two tillage systems at Gibbs Farm
+  description: Across ten years at Gibbs Farm, the strip-tilled block produced about 41% less cumulative
+    surface runoff and 87% lower estimated mean annual sediment export than the conventionally tilled
+    block. Both blocks supported cotton and peanuts with winter cover crops. Each tillage system
+    occupied one block containing three fields along the slope.
+  nodes:
+  - node_id: gibbs_field_owner
+    label: agricultural field
+    node_type: HABITAT
+    grounding: ENVO:00000114
+  - node_id: gibbs_field_tillage
+    label: Conventional or strip tillage in the two cropped Gibbs Farm blocks
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: gibbs_field_runoff
+    label: Mean ten-year cumulative surface runoff depth at the field outlets
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: gibbs_field_sediment
+    label: Mean annual sediment export in field surface runoff
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: gibbs_field_setting_edge
+    subject: gibbs_field_owner
+    predicate: was the setting for
+    object: gibbs_field_tillage
+    evidence:
+    - reference: DOI:10.13031/trans.57.10554
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Endale et al. randomly allocated tillage to two blocks at the University of Georgia
+        Gibbs Farm in Tift County. The north block received conventional tillage with residue incorporation;
+        the south block received strip tillage through the cover-crop mulch. Each block comprised
+        three bermed 0.2 ha fields at upper, middle and lower slope positions. Surface runoff was
+        monitored at the six field outlets during cotton–peanut production from 2000 through 2009.
+  - edge_id: gibbs_field_runoff_edge
+    subject: gibbs_field_tillage
+    predicate: differed in observed
+    object: gibbs_field_runoff
+    evidence:
+    - reference: DOI:10.13031/trans.57.10554
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: 'Calibrated flume measurements gave a mean ten-year cumulative runoff depth of 2,686
+        mm across the three conventional-tillage fields and 1,577 mm across the three strip-tillage
+        fields, about 41% less under strip tillage. The values are cumulative field depths for 2000–2009:
+        the Results report sums of 8,059 and 4,731 mm across the three fields in each treatment.'
+  - edge_id: gibbs_field_sediment_edge
+    subject: gibbs_field_tillage
+    predicate: differed in estimated
+    object: gibbs_field_sediment
+    evidence:
+    - reference: DOI:10.13031/trans.57.10554
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Mean annual sediment export in field surface runoff was estimated at 1,823 kg ha⁻¹ yr⁻¹
+        under conventional tillage and 237 kg ha⁻¹ yr⁻¹ under strip tillage, about 87% lower in the
+        strip-tilled block. The investigators estimated daily loads from measured runoff and suspended
+        sediment concentrations. The flow-proportional samples covered 88–95% of the runoff volume.
 curation_history:
 - timestamp: '2026-12-13T06:54:59Z'
   curator: codex-gpt-6
@@ -76,4 +134,10 @@ curation_history:
   changes: 'Add the bounded mechanism graph assessed in immutable review 20261212T195003Z-agricultural-field-current-proposal.
     Preserve the reviewed experimental, material and measurement scope; shared evidence is not
     independent replication. Sources: DOI:10.1038/srep43677.'
+  llm_assisted: true
+- timestamp: '2026-12-16T17:47:19Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the monitored Gibbs Farm tillage comparison and preserve the complete Queensland
+    fertiliser graph, native identity, history and source scope. Scientific review 20261216T174705Z-gibbs-farm-tillage-sediment.
   llm_assisted: true
