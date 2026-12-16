@@ -76,6 +76,58 @@ causal_graphs:
         efficacy, specific organism or causal mediator is inferred. The discussion''s
         blanket negative-control statement conflicts with some 8 percent entries;
         those entries are outside this selected comparison.'
+- graph_id: hanford_army_loop_vadose_zone_wetting_profiles
+  title: Field wetting profiles in the Hanford vadose zone
+  description: Water applied along a surface line wetted the upper metre at both monitored
+    positions. At one position water content also increased between 1 and 2 m depth.
+  nodes:
+  - node_id: hanford_vz_owner
+    label: vadose zone
+    node_type: HABITAT
+    grounding: ENVO:00000328
+  - node_id: hanford_vz_field
+    label: Water applied along a surface line at the Army Loop Road field site
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: hanford_vz_moisture
+    label: Upper-metre water content in calibrated neutron-probe profiles
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: hanford_vz_depth
+    label: Depth of observed wetting in two access-tube profiles
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: hanford_vz_condition_edge
+    subject: hanford_vz_owner
+    predicate: has_studied_condition
+    object: hanford_vz_field
+    evidence:
+    - reference: DOI:10.2172/978552
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Ward and colleagues monitored water applied to unsaturated field sediment.
+        Figure 3.5 reports the resulting profiles at CPT-6 and CPT-7, both west of
+        the clastic dike.
+  - edge_id: hanford_vz_upper_edge
+    subject: hanford_vz_field
+    predicate: increases
+    object: hanford_vz_moisture
+    evidence:
+    - reference: DOI:10.2172/978552
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: During infiltration the upper metre reached reported maxima of 0.30 m³/m³
+        at CPT-6 and 0.20 m³/m³ at CPT-7. The values are calibrated estimates of volumetric
+        water content.
+  - edge_id: hanford_vz_depth_edge
+    subject: hanford_vz_field
+    predicate: has_spatially_variable_effect_on
+    object: hanford_vz_depth
+    evidence:
+    - reference: DOI:10.2172/978552
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At CPT-6 the wetting front stayed in the upper metre throughout the experiment.
+        At CPT-7 the investigators also recorded increasing water content at depths
+        of 1–2 m.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -114,4 +166,10 @@ curation_history:
     for pink resorufin and the two unamended tubes remained blue at the selected time
     and water content. The result is a qualitative indicator reading from an ex situ
     biochemical assay. Scientific review reviews/structured/20261215T113828Z-vadose-zone-experimental-evidence-design/review.yaml.
+  llm_assisted: true
+- timestamp: '2026-12-16T01:36:49Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Hanford line-source infiltration experiment to the vadose zone
+    record. Scientific review 20261216T013526Z-hanford-vadose-zone-infiltration.
   llm_assisted: true
