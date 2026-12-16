@@ -22,6 +22,78 @@ source_attestations:
   source_label: Acid lake
   source_path: Environmental > Aquatic > Thermal springs > Acid lake
   notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: poas_laguna_caliente_unrest_field_observations
+  title: Lake-water temperature, level and pH during the 2017 unrest at Poás volcano
+  description: Laguna Caliente occupied the active crater of Poás volcano in Costa
+    Rica. The observations refer to the acidic lake present in March and April 2017.
+  nodes:
+  - node_id: poas_laguna_caliente
+    label: geothermal acid lake
+    node_type: HABITAT
+    description: Laguna Caliente occupied the active crater of Poás volcano in Costa
+      Rica. The observations refer to the acidic lake present in March and April 2017.
+    grounding: habitatmech:GOLD.21e53e7981
+  - node_id: poas_2017_volcanic_unrest
+    label: Poás volcanic unrest in March and April 2017
+    node_type: ENVIRONMENTAL_FACTOR
+    description: One episode of volcanic unrest spanning the four dated lake observations.
+  - node_id: poas_lake_water_temperature
+    label: Lake-water temperature
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Water temperature measured during visits to Laguna Caliente.
+  - node_id: poas_lake_water_level
+    label: Relative lake level
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Change in lake-surface height during the observation interval.
+  - node_id: poas_lake_water_ph
+    label: Lake-water pH
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Acidity of the sampled lake water, expressed as pH.
+  edges:
+  - edge_id: poas_lake_monitored_during_unrest
+    subject: poas_laguna_caliente
+    predicate: was_monitored_during
+    object: poas_2017_volcanic_unrest
+    evidence:
+    - reference: DOI:10.3389/feart.2018.00160
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Section 2.2 documents volcanic unrest beginning in late March 2017. The
+        observatory team reported direct lake measurements through April 13. These
+        repeated observations come from one lake.
+  - edge_id: poas_unrest_coincided_with_water_warming
+    subject: poas_2017_volcanic_unrest
+    predicate: coincided_with_increase_in
+    object: poas_lake_water_temperature
+    evidence:
+    - reference: DOI:10.3389/feart.2018.00160
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Section 2.2.5, p. 6. Water temperatures at Laguna Caliente were 35 °C
+        on March 28, 41 °C on April 4, 54 °C on April 10 and 64 °C on April 13, 2017.
+  - edge_id: poas_unrest_coincided_with_rising_level
+    subject: poas_2017_volcanic_unrest
+    predicate: coincided_with_increase_in
+    object: poas_lake_water_level
+    evidence:
+    - reference: DOI:10.3389/feart.2018.00160
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Section 2.2.5, p. 6. The lake surface rose 1 m between March 28 and April
+        11 and another 0.5 m by April 13. The authors reported no rain during this
+        interval.
+  - edge_id: poas_unrest_accompanied_by_similar_ph
+    subject: poas_2017_volcanic_unrest
+    predicate: was_accompanied_by_nearly_stable
+    object: poas_lake_water_ph
+    evidence:
+    - reference: DOI:10.3389/feart.2018.00160
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Section 2.2.5, p. 7. The authors described lake-water pH as nearly stable
+        during the recorded warming. They reported pH 1.44 on March 28 and 1.39 on
+        April 13.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -43,3 +115,10 @@ curation_history:
     denotes a geothermally heated acidic crater lake or thermal acid pool. Define
     under ENVO:00000051 (hot spring) (PMID 25609811; DOI:10.1038/ismej.2014.254).
     Path: Environmental > Aquatic > Thermal springs > Acid lake'
+- timestamp: '2026-12-16T05:26:56Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Lake-water temperature, level and pH during the 2017 unrest at Poás volcano.
+    https://doi.org/10.3389/feart.2018.00160. Results §2.2.5, pp. 6–7. Scientific
+    review reviews/structured/20261216T052613Z-poas-geothermal-acid-lake-unrest/review.yaml.
+  llm_assisted: true
