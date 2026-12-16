@@ -114,6 +114,87 @@ causal_graphs:
         in full-rate garden-compost soil than in the unamended control. The plot presents
         treatment means and standard errors for eight replicates; no individual contrast
         P value or independently measured aeration mechanism is asserted.
+- graph_id: ntembeni_community_garden_mulch_and_soil_water
+  title: Water content of mulched and unmulched soil at Ntembeni community garden
+  description: Everson et al. reported two field comparisons in this partially irrigated
+    community garden in KwaZulu-Natal, South Africa. They used the standard calibration
+    of a capacitance probe to compare water contents. The 2005 profiles show individual
+    access tubes. The 2006 trial compared flat, ridged and runoff beds with and without
+    straw. Only the flat beds are represented here.
+  nodes:
+  - node_id: ntembeni_community_garden_soil
+    label: garden soil
+    node_type: HABITAT
+    description: Soil under garden crops at Ntembeni, South Africa.
+    grounding: ENVO:00002263
+  - node_id: ntembeni_bean_residue_mulch
+    label: Bean-residue mulch on cabbage soil in 2005
+    node_type: EXPERIMENTAL_FACTOR
+    description: Cabbage plots in one block received bean residues from an earlier
+      crop. Cabbage plots in a separate block had no mulch.
+  - node_id: ntembeni_cabbage_soil_water_at_30_cm
+    label: Probe-estimated water content at 0.30 m
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Volumetric water content on the instrument’s default calibration.
+      The authors used the calibration to estimate relative differences in the profiles.
+  - node_id: ntembeni_flat_bed_straw_mulch
+    label: Straw on flat garden beds in 2006
+    node_type: EXPERIMENTAL_FACTOR
+    description: Straw mulch was applied to subplots within the flat-bed land-modification
+      control. The comparator was the unmulched flat bed in the same trial.
+  - node_id: ntembeni_flat_bed_profile_water_storage
+    label: Water stored in the upper metre of garden soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Probe-estimated profile water content expressed as an equivalent
+      water depth in millimetres.
+  edges:
+  - edge_id: ntembeni_soil_received_bean_residue_mulch
+    subject: ntembeni_community_garden_soil
+    predicate: received
+    object: ntembeni_bean_residue_mulch
+    evidence:
+    - reference: https://www.wrc.org.za/wp-content/uploads/mdocs/1465-1-111.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Sections 4.2.3.3 and 4.3.2.2, Table 4.3 and Figure 4.22. Cabbage soil
+        at this community garden received a bean-residue mulch in 2005. The two cabbage
+        treatments occupied separate blocks, each containing 24 plot positions.
+  - edge_id: ntembeni_mulched_cabbage_soil_had_higher_water_content
+    subject: ntembeni_bean_residue_mulch
+    predicate: was_associated_with_higher
+    object: ntembeni_cabbage_soil_water_at_30_cm
+    evidence:
+    - reference: https://www.wrc.org.za/wp-content/uploads/mdocs/1465-1-111.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 4.22, 4 October 2005. At 0.30 m, readings were approximately 27%
+        at the mulched tube T8 and 6% at the unmulched tube T5. The plotted points
+        are individual tube readings within distinct treatment blocks. The authors
+        used these default-calibrated values to compare profiles.
+  - edge_id: ntembeni_soil_received_flat_bed_straw_mulch
+    subject: ntembeni_community_garden_soil
+    predicate: received
+    object: ntembeni_flat_bed_straw_mulch
+    evidence:
+    - reference: https://www.wrc.org.za/wp-content/uploads/mdocs/1465-1-111.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Section 4.2.3.5 and Figure 4.12. Straw mulch was applied as a subplot
+        treatment within three replicated land modifications. The experiment included
+        cabbage and Chinese cabbage in separate adjacent crop blocks and supplementary
+        irrigation.
+  - edge_id: ntembeni_flat_bed_mulch_had_higher_profile_water
+    subject: ntembeni_flat_bed_straw_mulch
+    predicate: was_associated_with_higher
+    object: ntembeni_flat_bed_profile_water_storage
+    evidence:
+    - reference: https://www.wrc.org.za/wp-content/uploads/mdocs/1465-1-111.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Section 4.3.2.4 and Figure 4.28. The straw-mulched flat-bed series lay
+        above the unmulched flat control from June to September 2006. The report describes
+        a difference of about 50 mm in upper-metre water storage versus the control.
+        It reports no uncertainty or separate crop-specific estimate for this comparison.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -147,3 +228,11 @@ curation_history:
   changes: Add one inspected field-treatment graph with two parallel measured soil-property
     responses. Preserve experimental conditions, assay scope and the original source-derived
     identity and taxon projection; do not infer untested biological mediation.
+- timestamp: '2026-12-16T04:14:51Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add direct soil-water comparisons from the 2005 and 2006 mulch field trials
+    at Ntembeni community garden, South Africa. Everson et al., WRC 1465/1/11, sections
+    4.2.3.3, 4.2.3.5, 4.3.2.2, 4.3.2.4 and Figures 4.22 and 4.28. Scientific review
+    reviews/structured/20261216T041414Z-ntembeni-community-garden-soil-water/review.yaml.
+  llm_assisted: true
