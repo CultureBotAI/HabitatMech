@@ -305,6 +305,81 @@ causal_graphs:
         1–3, respectively, versus 8, 16 and 18 days under the site-specific regime.
         The paper reports the counts without a treatment-specific significance test
         for this endpoint.
+- graph_id: los_banos_paddy_soil_residue_dissolved_methane
+  title: Dissolved methane in paddy soil after rice-straw and green-manure amendments
+    at Los Baños
+  description: Wassmann et al. measured dissolved methane in soil solution at the
+    International Rice Research Institute experimental farm in Los Baños, Philippines.
+    They compared amendments containing rice straw or Sesbania green manure in 1997.
+  nodes:
+  - node_id: los_banos_paddy_soil
+    label: paddy field soil
+    node_type: HABITAT
+    grounding: ENVO:00005740
+    description: Paddy soil at the Los Baños experimental farm.
+  - node_id: los_banos_paddy_matched_amendments
+    label: Rice straw and green manure under matched nitrogen and water management
+    node_type: EXPERIMENTAL_FACTOR
+    description: In each of the 1997 dry and wet seasons there were four amendment
+      treatments in a randomized complete-block design, with three 4 × 5 m plots per
+      treatment. The two organic treatments each supplied 60 kg organic N and 90 kg
+      urea N per hectare and shared a midtillering and preharvest drainage schedule.
+  - node_id: los_banos_paddy_dry_dissolved_methane
+    label: Dry-season dissolved methane in paddy soil solution
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Across 19 sampling dates in the dry season, mean dissolved methane
+      was 6.04 µL CH₄ per mL soil solution in rice-straw plots and 1.25 µL/mL in green-manure
+      plots.
+  - node_id: los_banos_paddy_wet_dissolved_methane
+    label: Wet-season dissolved methane in paddy soil solution
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Across 10 sampling dates in the wet season, mean dissolved methane
+      was 5.47 µL CH₄ per mL soil solution in rice-straw plots and 2.46 µL/mL in green-manure
+      plots.
+  edges:
+  - edge_id: los_banos_paddy_soil_field_study
+    subject: los_banos_paddy_soil
+    predicate: was sampled under
+    object: los_banos_paddy_matched_amendments
+    description: Wassmann et al. measured dissolved methane in soil solution at the
+      International Rice Research Institute experimental farm in Los Baños, Philippines.
+      They compared amendments containing rice straw or Sesbania green manure in 1997.
+      In each of the 1997 dry and wet seasons there were four amendment treatments
+      in a randomized complete-block design, with three 4 × 5 m plots per treatment.
+      The two organic treatments each supplied 60 kg organic N and 90 kg urea N per
+      hectare and shared a midtillering and preharvest drainage schedule.
+    evidence:
+    - reference: https://doi.org/10.1023/A:1009838401699
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Methods and Table 1 identify the 1997 field plots, season-specific amendments
+        and common drainage treatment.
+  - edge_id: los_banos_dry_soil_solution_amendment
+    subject: los_banos_paddy_matched_amendments
+    predicate: gave a higher mean concentration under rice straw in
+    object: los_banos_paddy_dry_dissolved_methane
+    description: Across 19 sampling dates in the dry season, mean dissolved methane
+      was 6.04 µL CH₄ per mL soil solution in rice-straw plots and 1.25 µL/mL in green-manure
+      plots.
+    evidence:
+    - reference: https://doi.org/10.1023/A:1009838401699
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 3, dry-season means, 3–87 days after transplanting. The season
+        mean averages the concentrations observed across sampling dates.
+  - edge_id: los_banos_wet_soil_solution_amendment
+    subject: los_banos_paddy_matched_amendments
+    predicate: gave a higher mean concentration under rice straw in
+    object: los_banos_paddy_wet_dissolved_methane
+    description: Across 10 sampling dates in the wet season, mean dissolved methane
+      was 5.47 µL CH₄ per mL soil solution in rice-straw plots and 2.46 µL/mL in green-manure
+      plots.
+    evidence:
+    - reference: https://doi.org/10.1023/A:1009838401699
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 3, wet-season means, 6–70 days after transplanting. The sampled
+        solution represents soil from 0 to 20 cm depth.
 curation_history:
 - timestamp: '2026-08-13T00:00:00Z'
   curator: claude-opus-5
@@ -365,4 +440,10 @@ curation_history:
   changes: Add the observed dry-season counts of days with water below the soil surface
     under two irrigation regimes at Prachin Buri from Chidthaisong et al., Section
     3.1 and Figure 1g–i. Scientific review reviews/structured/20261215T224706Z-prachin-buri-paddy-soil-water-levels/review.yaml.
+  llm_assisted: true
+- timestamp: '2026-12-16T23:36:17Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Los Baños field comparison of dissolved methane in paddy soil under
+    rice-straw and green-manure amendments. Scientific review 20261216T233600Z-los-banos-paddy-soil-solution.
   llm_assisted: true
