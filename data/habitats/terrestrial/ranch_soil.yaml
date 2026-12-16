@@ -84,6 +84,70 @@ causal_graphs:
         as the wetting-effect significance. Five jars derived from treatment-composited
         soil. No nitrogen-pathway, microbial-only respiration, priming or field-wide
         flux claim is assigned.
+- graph_id: north_texas_ranch_soil_structure_and_sediment_loss
+  title: Soil aggregate stability and sediment loss on North Texas cattle ranches
+  description: Teague et al. compared soils under established heavy continuous and
+    planned multipaddock grazing in Cooke, Parker and Jack counties. They measured
+    aggregate stability and estimated sediment loss during field rainfall simulations.
+  nodes:
+  - node_id: teague_ranch_soil
+    label: ranch soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.b102e734ce
+    description: Native tallgrass prairie soils on commercial cattle ranches in North
+      Texas.
+  - node_id: teague_established_ranch_management
+    label: Heavy continuous and planned multipaddock grazing on selected ranches
+    node_type: ENVIRONMENTAL_FACTOR
+    description: The authors selected ranches with existing management histories in
+      three counties and sampled comparable upland and footslope positions.
+  - node_id: teague_ranch_soil_aggregate_stability
+    label: Soil aggregate stability
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Aggregate stability as a percentage, measured at 5, 10 and 15 cm
+      and summarized by management group.
+  - node_id: teague_ranch_simulated_rain_sediment_loss
+    label: Soil sediment loss per unit area under simulated rainfall
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Sediment loss per unit plot area estimated from runoff during an
+      imposed rainfall event.
+  edges:
+  - edge_id: teague_ranch_soil_field_groups
+    subject: teague_ranch_soil
+    predicate: was_compared_across
+    object: teague_established_ranch_management
+    evidence:
+    - reference: DOI:10.1016/j.agee.2011.03.009
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Sections 2.2–2.4 and Tables 1 and 12. Ranches were selected by prior
+        management across three counties. Section 2.4 identifies the replacement heavy-continuous
+        site in Parker County.
+  - edge_id: teague_ranch_management_associated_with_aggregate_stability
+    subject: teague_established_ranch_management
+    predicate: was_associated_with_differences_in
+    object: teague_ranch_soil_aggregate_stability
+    evidence:
+    - reference: DOI:10.1016/j.agee.2011.03.009
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Section 2.5, Results 3.1 and Table 4. Mean aggregate stability was 81%
+        under heavy continuous grazing and 93% under multipaddock grazing. The groups
+        have different significance letters at p < 0.05. Physical sampling was mainly
+        in 2007, with the replacement Parker site sampled in April 2009.
+  - edge_id: teague_ranch_management_associated_with_simulated_rain_sediment_loss
+    subject: teague_established_ranch_management
+    predicate: was_associated_with_differences_in
+    object: teague_ranch_simulated_rain_sediment_loss
+    evidence:
+    - reference: DOI:10.1016/j.agee.2011.03.009
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Sections 2.4–2.5, Results 3.1 and Table 4. Estimated sediment loss under
+        simulated rain was 18.0 g/m² on heavy-continuous plots and 4.0 g/m² on multipaddock
+        plots, with different letters at p < 0.05. The three plots per treatment at
+        each site were sampled in fall 2008 or, at the replacement Parker site, spring
+        2009.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -127,4 +191,11 @@ curation_history:
     native-soil carbon priming, a named pathway or taxon, or an annual field emission
     effect. Preserve the cited intervention, measured endpoint and inference limits;
     this example does not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-16T01:05:15Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add group means for aggregate stability and field rainfall-simulation sediment
+    loss on North Texas cattle ranches. Teague et al. (2011), Table 4, DOI 10.1016/j.agee.2011.03.009.
+    Scientific review reviews/structured/20261216T010437Z-north-texas-ranch-soil-comparison/review.yaml.
   llm_assisted: true
