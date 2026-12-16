@@ -313,6 +313,17 @@ def _build(out_dir: Path, text_map: PreparedTextMap | None) -> None:
 
     slug_of = {doc["identifier"]: slugify(f"{doc['label']}-{doc['identifier']}") for _, doc in records}
     label_of = {doc["identifier"]: doc["label"] for _, doc in records}
+    tree_rows = [
+        {"id": doc["identifier"], "label": doc["label"], "group": "Habitats",
+         "categories": [doc.get("habitat_category") or "Unassigned category"],
+         "url": f"habitats/{slug_of[doc['identifier']]}.html",
+         "relations": [
+             {"predicate": "parent_habitats", "target": parent, "label": label_of.get(parent, parent),
+              "url": f"habitats/{slug_of[parent]}.html" if parent in slug_of else term_iri(parent)}
+             for parent in doc.get("parent_habitats") or []
+         ]}
+        for _, doc in records
+    ]
     # A cross-referenced term is usually NOT a record — that is what makes it a
     # cross-reference — so the corpus cannot name it. Falling back to the
     # vendored slice is the difference between "ENVO:00002204" and
@@ -593,6 +604,8 @@ def _build(out_dir: Path, text_map: PreparedTextMap | None) -> None:
         encoding="utf-8",
     )
     by_identifier = {r["identifier"]: r for r in term_requests}
+    (out_dir / "tree.html").write_text(
+        env.get_template("tree.html").render(tree_rows=tree_rows), encoding="utf-8")
     (out_dir / "term-requests.html").write_text(
         env.get_template("term_requests.html").render(
             # The shared unit-aware worklist order, so this page and
@@ -624,7 +637,7 @@ def _build(out_dir: Path, text_map: PreparedTextMap | None) -> None:
     # pages, and every record page is otherwise reachable only by following a
     # category link — three clicks from the root, with no machine-readable index
     # of the deepest and most numerous content (#36).
-    listed = ["index.html", "browse.html", "term-requests.html"]
+    listed = ["index.html", "browse.html", "tree.html", "term-requests.html"]
     listed += category_pages
     listed += [f"habitats/{slug}.html" for slug in sorted(slug_of.values())]
     urls = "\n".join(f"  <url><loc>{SITE_BASE}{page}</loc></url>" for page in listed)
@@ -692,7 +705,7 @@ def _build(out_dir: Path, text_map: PreparedTextMap | None) -> None:
     # serving a page for a habitat the corpus has dropped, and --check reports it
     # as orphaned forever. Same reason the seeder has --prune.
     written = {
-        out_dir / "index.html", out_dir / "browse.html", out_dir / "term-requests.html",
+        out_dir / "index.html", out_dir / "browse.html", out_dir / "tree.html", out_dir / "term-requests.html",
         out_dir / "style.css", out_dir / "theme-toggle.js", out_dir / ".nojekyll",
         out_dir / "sitemap.xml", out_dir / "robots.txt", out_dir / "404.html",
     }
