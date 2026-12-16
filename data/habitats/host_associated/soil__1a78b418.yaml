@@ -85,6 +85,66 @@ causal_graphs:
         establish a significant functional-diversity increase for this same rhizosphere
         comparison; neither decomposition rates, niche mediation, cross-feeding nor
         a general field-soil response is inferred.
+- graph_id: ryegrass_rhizosphere_plant_carbon_into_soil_phospholipids
+  title: Recently fixed ryegrass carbon entered phospholipids in root-adhering soil
+  description: One day after an isotope pulse to ryegrass, two soil phospholipids
+    showed greater carbon-13 enrichment near the roots than in the detached fraction.
+    Enrichment in the root-adhering soil declined over the following week.
+  nodes:
+  - node_id: ryegrass_rhizolipid_owner
+    label: rhizosphere soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.067f7f5e2a
+  - node_id: ryegrass_rhizolipid_label
+    label: Carbon-13 pulse supplied to greenhouse ryegrass shoots 41 days after germination
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: ryegrass_rhizolipid_lipids
+    label: Day-one carbon-13 enrichment in the 18:2ω6,9 and 16:0 lipids of root-adhering
+      soil
+    node_type: STATE
+  - node_id: ryegrass_rhizolipid_change
+    label: Lower carbon-13 enrichment of those rhizosphere lipids at day eight
+    node_type: STATE
+  edges:
+  - edge_id: ryegrass_rhizolipid_setting_edge
+    subject: ryegrass_rhizolipid_owner
+    predicate: was sampled following
+    object: ryegrass_rhizolipid_label
+    evidence:
+    - reference: DOI:10.1128/AEM.69.11.6793-6800.2003
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Butler and colleagues traced carbon fixed by greenhouse-grown annual
+        ryegrass into lipids of its root-associated soil. For the first pulse they
+        labeled plants 41 days after germination. Soil that stayed on the roots after
+        shaking comprised about one fifth of the initial root–soil mass and was collected
+        separately from the detached fraction. Four labeled plants were sampled at
+        each date, with unlabeled plants providing background isotope values.
+  - edge_id: ryegrass_rhizolipid_uptake_edge
+    subject: ryegrass_rhizolipid_label
+    predicate: was traced into
+    object: ryegrass_rhizolipid_lipids
+    evidence:
+    - reference: DOI:10.1128/AEM.69.11.6793-6800.2003
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: One day after the first pulse, the 18:2ω6,9 and 16:0 phospholipid fatty
+        acids in the root-adhering soil were significantly more enriched in carbon-13
+        than the corresponding lipids in the detached soil fraction (Figure 2a). Both
+        lipids retained a significant difference between fractions at day eight.
+  - edge_id: ryegrass_rhizolipid_time_edge
+    subject: ryegrass_rhizolipid_lipids
+    predicate: was followed by
+    object: ryegrass_rhizolipid_change
+    evidence:
+    - reference: DOI:10.1128/AEM.69.11.6793-6800.2003
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: During the first pulse-chase, the carbon isotope values of both 18:2ω6,9
+        and 16:0 in the rhizosphere fell significantly between days one and eight
+        (Figure 2a–b). These measurements trace recently fixed carbon into community
+        lipids; changes in their isotope ratios do not directly quantify an absolute
+        carbon loss from the soil.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -144,4 +204,10 @@ curation_history:
     experimental scope and stable graph/node/edge identifier. These items are NO_QUOTE,
     not validated abstract quotations. No evidence exception is added; strict evidence
     revalidation is pending.'
+  llm_assisted: true
+- timestamp: '2026-12-16T10:19:53Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the first ryegrass pulse-chase and its measured transfer of recent
+    photosynthate into root-adhering soil lipids. Scientific review 20261216T101824Z-ryegrass-rhizosphere-carbon-flow.
   llm_assisted: true
