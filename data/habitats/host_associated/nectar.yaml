@@ -272,6 +272,74 @@ causal_graphs:
         for pollinators.
       notes: Nectar-inhabiting microbial communities directly modulate floral nectar
         chemistry, volatile emissions, nutrition, and pollinator attraction (PMID:33370885).
+- graph_id: borage_soil_water_floral_nectar_volume_and_sugar_mass
+  title: Nectar volume and sugar mass per borage flower under restricted watering
+  description: Descamps et al. measured floral nectar in potted Borago officinalis
+    grown at Louvain-la-Neuve, Belgium, in June–July 2020. This comparison uses the
+    two watering regimes within the 21 °C day/19 °C night chamber.
+  nodes:
+  - node_id: borage_floral_nectar
+    label: nectar
+    node_type: HABITAT
+    grounding: BTO:0000537
+  - node_id: borage_restricted_pot_watering
+    label: restricted watering of flowering borage grown in sand and peat compost
+    node_type: EXPERIMENTAL_FACTOR
+    description: Daily watering maintained substrate water content around 30%, while
+      twice-weekly watering kept it below 15%.
+  - node_id: borage_floral_nectar_volume
+    label: volume of floral nectar per borage flower
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Volume in microlitres estimated from the length of nectar collected
+      in a capillary.
+  - node_id: borage_total_sugar_per_flower
+    label: total sugar mass in nectar per borage flower
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Milligrams of sugar per flower calculated from nectar volume, refractometric
+      sugar concentration and sucrose-solution density.
+  edges:
+  - edge_id: borage_nectar_sampled_under_watering_contrast
+    subject: borage_floral_nectar
+    predicate: was sampled under
+    object: borage_restricted_pot_watering
+    description: The authors collected nectar from borage flowers under each watering
+      regime.
+    evidence:
+    - reference: PMID:34707633
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Methods and Figure 2. Each of three growth chambers held one temperature
+        with two watering sections. The 21 °C comparison uses the 12 plants allocated
+        to each watering group. Seven flowers per treatment were sampled during weeks
+        2–3; the figure reports seven plants per treatment.
+  - edge_id: borage_restricted_watering_reduced_nectar_volume
+    subject: borage_restricted_pot_watering
+    predicate: reduced
+    object: borage_floral_nectar_volume
+    description: Flowers in the restricted-water group held less nectar per flower.
+    evidence:
+    - reference: PMID:34707633
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Figure 2A and Results. The well-watered mean was 6.1 ± 0.5 µL per flower
+        (SE) and the water-stressed mean was approximately 3.2 µL per flower. The
+        groups had different post-hoc letters at P < 0.05. Each watering regime occupied
+        one section of the 21 °C chamber.
+  - edge_id: borage_restricted_watering_reduced_nectar_sugar_mass
+    subject: borage_restricted_pot_watering
+    predicate: reduced
+    object: borage_total_sugar_per_flower
+    description: The calculated mass of sugar in each flower’s nectar was lower under
+      restricted watering.
+    evidence:
+    - reference: PMID:34707633
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Figure 2B–C and Results. The reported well-watered mean was 3.57 ± 0.28
+        mg per flower (SE) and the restricted-water mean was approximately 2.0 mg
+        per flower. Their post-hoc groups differ at P < 0.05. Sugar concentration
+        considered alone was approximately 48 and 53 °Brix in the same groups, with
+        overlapping post-hoc letters.
 curation_history:
 - timestamp: '2026-08-13T00:00:00Z'
   curator: claude-opus-5
@@ -301,4 +369,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Added nectar_osmotic_climatic_selection_and_pollinator_attractiveness mechanism
     graph for nectar (BTO:0000537) backed by PMID:25041632, PMID:33370885.
+  llm_assisted: true
+- timestamp: '2026-12-16T12:34:29Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add measured borage nectar volume and calculated sugar mass per flower
+    under different watering regimes within the 21 °C chamber. Scientific review 20261216T123342Z-borage-nectar-soil-moisture.
   llm_assisted: true
