@@ -89,6 +89,60 @@ causal_graphs:
         treatment contrast does not imply positive priming for all input schedules
         or a directly observed biochemical mechanism. No unreported point-specific
         significance or numerical effect is assigned.
+- graph_id: dinghushan_throughfall_soil_moisture_and_respiration
+  title: Added throughfall, soil moisture and CO₂ efflux in three subtropical forest
+    stands
+  description: Redirecting throughfall onto field plots raised moisture in the upper
+    5 cm of soil in all three stands. Soil CO₂ efflux increased detectably in the
+    pine stand only.
+  nodes:
+  - node_id: dinghushan_dp_owner
+    label: subtropical forest soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.5276c32abd
+  - node_id: dinghushan_dp_treatment
+    label: Redistribution of additional throughfall onto forest plots
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: dinghushan_dp_water
+    label: Volumetric water content of the upper 5 cm of forest soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: dinghushan_dp_resp
+    label: Chamber-measured soil CO₂ efflux in each stand
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: dinghushan_dp_design_edge
+    subject: dinghushan_dp_owner
+    predicate: has_studied_condition
+    object: dinghushan_dp_treatment
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0041493
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Deng et al. studied pine, mixed pine–broadleaf and broadleaf stands at
+        Dinghushan. Each site contained three blocks with an ambient plot and a plot
+        receiving additional throughfall from an adjacent collection area.
+  - edge_id: dinghushan_dp_water_edge
+    subject: dinghushan_dp_treatment
+    predicate: increases
+    object: dinghushan_dp_water
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0041493
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 3 reports greater three-year mean water content under double precipitation
+        in all three stands. Ambient and treated means were 18.13% and 21.11% in pine,
+        28.46% and 30.98% in mixed forest, and 27.40% and 30.36% in broadleaf forest.
+  - edge_id: dinghushan_dp_resp_edge
+    subject: dinghushan_dp_treatment
+    predicate: has_stand_specific_effect_on
+    object: dinghushan_dp_resp
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0041493
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At the pine site, mean soil respiration was 15.4% higher in the added-precipitation
+        plots than in controls. The within-stand differences in the mixed and broadleaf
+        sites were not statistically significant (Table 3).
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -141,4 +195,10 @@ curation_history:
     mineral-associated carbon, or a named microbial taxon is assigned. Preserve the
     cited intervention, measured endpoint and inference limits; this example does
     not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-16T01:28:07Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the distinct throughfall, soil moisture and respiration comparisons
+    at Dinghushan. Scientific review 20261216T012532Z-dinghushan-subtropical-forest-soil.
   llm_assisted: true
