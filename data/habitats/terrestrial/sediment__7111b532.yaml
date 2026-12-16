@@ -101,6 +101,91 @@ causal_graphs:
         endpoint and the complete watering schedule. The proposed nitrification mechanism
         is not established by a mediator-specific intervention or direct process-rate
         assay.
+- graph_id: pocomoke_floodplain_sediment_deposition_across_reconnection
+  title: Floodplain sediment deposition before and after Pocomoke River levee breaches
+  description: Sediment accumulated faster on both reconnected Pocomoke River floodplains
+    during the later, wetter period. Deposition also increased at both comparison
+    sites. Within restored floodplains, the spatial pattern varied among levee breaches.
+  nodes:
+  - node_id: pocomoke_owner
+    label: floodplain sediment
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.4fcc4e7851
+  - node_id: pocomoke_network
+    label: Sediment deposits at four Pocomoke River marker networks
+    node_type: HABITAT
+  - node_id: pocomoke_interval
+    label: Before-and-after monitoring across two levee reconnections
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: pocomoke_rates
+    label: Higher mean annual vertical accretion at the four monitored sites
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: pocomoke_position
+    label: Location of sediment markers relative to levee breaches
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: pocomoke_pattern
+    label: Spatial variation in sediment deposition on reconnected floodplains
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: pocomoke_site_edge
+    subject: pocomoke_owner
+    predicate: was surveyed at
+    object: pocomoke_network
+    evidence:
+    - reference: DOI:10.5066/P9G2LP0Z
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Noe and colleagues measured sediment deposited above feldspar marker
+        horizons at four Pocomoke River floodplains. The archived plot inventory lists
+        75 markers, including six integration plots per site.
+  - edge_id: pocomoke_period_edge
+    subject: pocomoke_network
+    predicate: was studied across
+    object: pocomoke_interval
+    evidence:
+    - reference: DOI:10.1016/j.ecoleng.2019.08.002
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Partial levee breaches reconnected a headwater floodplain and a mainstem
+        floodplain. The study also monitored a channelized mainstem site and a naturally
+        connected mainstem site. The before period ran from April to December 2014
+        and the after period from December 2014 to November 2016.
+  - edge_id: pocomoke_rates_edge
+    subject: pocomoke_interval
+    predicate: was associated with
+    object: pocomoke_rates
+    evidence:
+    - reference: DOI:10.1016/j.ecoleng.2019.08.002
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Mean annual vertical deposition increased from 1.0 to 3.5 mm at the restored
+        headwater and from 1.8 to 5.3 mm at the restored mainstem. It also increased
+        from 1.3 to 5.0 mm at the channelized site and from 1.0 to 12.2 mm at the
+        natural site. All four sites experienced the wetter later period.
+  - edge_id: pocomoke_position_edge
+    subject: pocomoke_network
+    predicate: included variation in
+    object: pocomoke_position
+    evidence:
+    - reference: DOI:10.1016/j.ecoleng.2019.08.002
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: After reconnection, the authors found greater deposition near some levee
+        breaches. On the restored mainstem floodplain, accumulation remained moderate
+        or low near the three most downstream breaches. Figure 6 maps the marker measurements
+        within each floodplain.
+  - edge_id: pocomoke_pattern_edge
+    subject: pocomoke_position
+    predicate: was associated with
+    object: pocomoke_pattern
+    evidence:
+    - reference: DOI:10.1016/j.ecoleng.2019.08.002
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: After reconnection, the authors found greater deposition near some levee
+        breaches. On the restored mainstem floodplain, accumulation remained moderate
+        or low near the three most downstream breaches. Figure 6 maps the marker measurements
+        within each floodplain.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -156,4 +241,10 @@ curation_history:
     as the mediator or establish an annual field nitrogen flux. Preserve the cited
     intervention, measured endpoint and inference limits; this example does not establish
     comprehensive mechanism coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-16T20:46:49Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the four before-and-after deposition rates and the spatial variation
+    near breaches. Scientific review 20261216T204518Z-pocomoke-floodplain-sediment-reconnection.
   llm_assisted: true
