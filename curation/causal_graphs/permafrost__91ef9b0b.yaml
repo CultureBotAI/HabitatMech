@@ -96,6 +96,60 @@ causal_graphs:
         in scale from Figure 5. The lower cumulative endpoint is distinct from the
         separately reported shorter lag before detectable CH4 production; no specific
         methanogen or electron-acceptor mechanism is inferred.'
+- graph_id: lutose_plateau_permafrost_peat_temperature_and_gas_carbon
+  title: Incubation temperature and carbon mineralization in deep permafrost peat from the Lutose
+    plateau
+  description: Across all 11 permafrost layers of the intact plateau core, cumulative CO₂-C plus
+    CH₄-C was higher at 14 °C than at 5 °C on day 714. At 180 cm, the 5 and 14 °C values were 7.14
+    and 10.33 mg C per g initial soil C. At 587 cm they were 2.13 and 4.45 in the same units. The
+    authors calculated cumulative production by integrating measured gas production rates. Only material
+    below the active layer of the intact plateau core is included. The endpoints describe carbon
+    mineralization in recovered, thawed peat under the two laboratory temperatures.
+  nodes:
+  - node_id: lutose_peat_owner
+    label: peat permafrost
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.dd598a891d
+  - node_id: lutose_peat_temperature
+    label: Incubation of thawed deep peat at 5 and 14 °C under anoxia
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: lutose_peat_cumulative
+    label: Cumulative carbon mineralized as CO₂ and CH₄ per gram of initial soil carbon
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: lutose_peat_sample_edge
+    subject: lutose_peat_owner
+    predicate: supplied the depth-matched material for
+    object: lutose_peat_temperature
+    evidence:
+    - reference: DOI:10.1029/2022JG006910
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: One core from the intact Lutose peat plateau in northern Alberta supplied the material.
+        The authors classified 11 layers between 106 and 587 cm as permafrost peat; maximum active-layer
+        depth at the site was 95 cm. Paired subsamples of each homogenized layer were incubated under
+        anoxia at 5 and 14 °C for 714 days before the separate glucose experiment. The four active-layer
+        samples and the two neighboring thermokarst bog cores were excluded from this comparison.
+  - edge_id: lutose_peat_effect_edge
+    subject: lutose_peat_temperature
+    predicate: yielded higher values at 14 °C than at 5 °C for
+    object: lutose_peat_cumulative
+    evidence:
+    - reference: DOI:10.5281/zenodo.6326855
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: Across all 11 permafrost layers of the intact plateau core, cumulative CO₂-C plus CH₄-C
+        was higher at 14 °C than at 5 °C on day 714. At 180 cm, the 5 and 14 °C values were 7.14
+        and 10.33 mg C per g initial soil C. At 587 cm they were 2.13 and 4.45 in the same units.
+        The authors calculated cumulative production by integrating measured gas production rates.
+    - reference: DOI:10.1029/2022JG006910
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: Methods §§2.3–2.4. Carbon production was calculated from changes in CO₂ and CH₄, including
+        both gas and dissolved phases. The authors integrated production over the initial incubation
+        to estimate cumulative mineralization. There was one jar at 5 °C per layer and one or four
+        at 14 °C; the 180 and 587 cm examples each had one jar per temperature. These layers provide
+        within-core comparisons.
 curation_history:
 - timestamp: '2026-12-10T12:16:24Z'
   curator: codex-gpt-6
@@ -103,4 +157,10 @@ curation_history:
   changes: Added controlled Peera palsa permafrost pond-water responses from DOI:10.1029/2025JG008847.
     Separate gas endpoints and preserve the pooled-replicate design and joint chemical/microbial
     treatment scope.
+  llm_assisted: true
+- timestamp: '2026-12-16T10:26:57Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the paired 5 and 14 °C comparison of cumulative gas carbon for the 11 permafrost peat
+    layers of the Lutose plateau core. Scientific review 20261216T102606Z-lutose-peat-soil-permafrost.
   llm_assisted: true
