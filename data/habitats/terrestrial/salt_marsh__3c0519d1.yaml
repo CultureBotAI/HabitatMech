@@ -113,6 +113,62 @@ causal_graphs:
         in TS than SS, but the graph does not turn that observational cross-material
         comparison into a causal vegetation effect. No sulfate-specific numeric value
         or uniquely resolved intermediate pathway is assigned.
+- graph_id: prisme_intertidal_high_marsh_soil_rainfall_salinity
+  title: Storm rainfall and soil porewater salinity in two tidal high marshes
+  description: During a storm at the sandy marsh, rain-excluded plots had more saline
+    soil porewater than ambient plots. At the peaty marsh during a different storm,
+    doubled-rainfall plots had less saline porewater than ambient plots. Measurements
+    on three later sampling dates after other storms showed no significant treatment
+    difference.
+  nodes:
+  - node_id: prisme_high_marsh_owner
+    label: intertidal salt marsh soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.22385a9b81
+  - node_id: prisme_high_marsh_rain
+    label: Experimental rain exclusion or supplementation in high marsh plots
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: prisme_high_marsh_sand
+    label: Higher sandy-site porewater salinity under rain exclusion than ambient
+      rain
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: prisme_high_marsh_peat
+    label: Lower peaty-site porewater salinity under doubled than ambient rain
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: prisme_high_marsh_exposure_edge
+    subject: prisme_high_marsh_owner
+    predicate: was_subject_to
+    object: prisme_high_marsh_rain
+    evidence:
+    - reference: DOI:10.1029/2018JG004788
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The investigators used three field blocks with replicated ambient, dry
+        and wet treatments in the Spartina patens zone at each marsh. They monitored
+        periodic tidal flooding of the marsh platforms.
+  - edge_id: prisme_high_marsh_sandy_edge
+    subject: prisme_high_marsh_rain
+    predicate: produced
+    object: prisme_high_marsh_sand
+    evidence:
+    - reference: DOI:10.1029/2018JG004788
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: On 1 October 2014, during rainfall at the sandy site (38 mm in the preceding
+        24 hours), mean salinity was 30.3 in dry plots versus 14.6 in ambient plots
+        (Table 2; dry versus ambient p = 0.03).
+  - edge_id: prisme_high_marsh_peaty_edge
+    subject: prisme_high_marsh_rain
+    predicate: produced
+    object: prisme_high_marsh_peat
+    evidence:
+    - reference: DOI:10.1029/2018JG004788
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: On 22 August 2015, during rainfall at the peaty site (45 mm in the preceding
+        24 hours), mean salinity was 21.2 in doubled-rainfall plots versus 23.3 in
+        ambient plots (Table 2; wet versus ambient p = 0.03).
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -178,4 +234,10 @@ curation_history:
     TS experiment and are not independent experimental evidence. Preserve the cited
     intervention, measured endpoint and inference limits; this example does not establish
     comprehensive mechanism coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-16T03:21:32Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the two site-specific storm salinity responses to the intertidal salt
+    marsh soil graph overlay. Scientific review 20261216T032044Z-massachusetts-intertidal-soil-storm-salinity.
   llm_assisted: true
