@@ -315,6 +315,75 @@ causal_graphs:
         standard-error bars. This supports inhibitor-sensitive carbon incorporation
         in the assayed population; it does not identify the molecular binding target
         of DCD.'
+- graph_id: rincine_loam_wheeled_tractor_compaction
+  title: Wheel traffic and soil compaction in Rincine forest loam
+  description: An unloaded wheeled tractor crossed mineral loam in a mixed conifer
+    stand in central Italy. The investigators compared cores from the moist wheel
+    tracks with samples from nearby undisturbed soil.
+  nodes:
+  - node_id: rincine_forest_loam
+    label: loam
+    node_type: HABITAT
+    grounding: ENVO:00002258
+    description: Mineral soil in a mixed conifer plantation at Rincine, Italy. Five
+      topsoil texture samples placed the site within the USDA loam class.
+  - node_id: rincine_moist_soil_wheeled_traffic
+    label: Five unloaded tractor round trips on moist loam
+    node_type: EXPERIMENTAL_FACTOR
+    description: The field design placed a wheeled and a tracked trail in each plot.
+      Half the plots were trafficked when soil moisture was 24–25%. This comparison
+      uses the wheeled trail and its undisturbed moist-soil reference.
+  - node_id: rincine_moist_loam_bulk_density
+    label: Dry bulk density of surface mineral soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Dry soil mass per volume of the shallow cores collected after litter
+      removal.
+  - node_id: rincine_moist_loam_total_porosity
+    label: Calculated total porosity of surface mineral soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Pore space as a percentage of soil volume, derived from core bulk
+      density and measured particle density.
+  edges:
+  - edge_id: rincine_loam_traffic_example
+    subject: rincine_forest_loam
+    predicate: had_studied_perturbation
+    object: rincine_moist_soil_wheeled_traffic
+    evidence:
+    - reference: DOI:10.3832/ifor1382-008
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Cambi et al., Materials and methods and Results. Five hydrometer samples
+        from the upper 30 cm of mineral soil in Rincine forest gave mean sand, silt
+        and clay fractions of 509, 389 and 102 g/kg. The authors classified the soil
+        as USDA loam. An unloaded wheeled tractor made five round trips on marked
+        trails in plots selected under moist conditions.
+  - edge_id: rincine_traffic_bulk_density
+    subject: rincine_moist_soil_wheeled_traffic
+    predicate: increased
+    object: rincine_moist_loam_bulk_density
+    evidence:
+    - reference: DOI:10.3832/ifor1382-008
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Cambi et al., Table 1, WM and CM. Mean dry bulk density was 1.02 ± 0.17
+        g/cm³ in the wheel tracks after five round trips and 0.77 ± 0.11 g/cm³ in
+        undisturbed moist soil sampled 2 m from the tracks before traffic (mean ±
+        SD). The authors collected shallow volume cores after removing the litter.
+        Five cores from each trail were subsamples. Table 1 marks these groups with
+        different letters.
+  - edge_id: rincine_traffic_porosity
+    subject: rincine_moist_soil_wheeled_traffic
+    predicate: decreased
+    object: rincine_moist_loam_total_porosity
+    evidence:
+    - reference: DOI:10.3832/ifor1382-008
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Cambi et al., Materials and methods, Equation 1 and Table 1, WM and CM.
+        Porosity was 62 ± 7% for the moist wheeled tracks and 71 ± 4% for the moist
+        control (mean ± SD). The authors calculated porosity from core bulk density
+        and particle density measured by pycnometer. These values concern the same
+        soil samples as the bulk-density contrast.
 curation_history:
 - timestamp: '2026-08-13T00:00:00Z'
   curator: claude-opus-5
@@ -350,3 +419,9 @@ curation_history:
     nitrogen-pool, gene-copy and DNA-label responses retain their exact Hangzhou conditions.
     Preserved identity, source-specific assertion counts and characteristic taxa;
     no particular listed taxon is assigned to the measured response.
+- timestamp: '2026-12-16T01:51:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Rincine field comparison of wheel traffic, dry bulk density and
+    derived porosity in moist mineral loam. Scientific review 20261216T015016Z-rincine-loam-wheel-traffic.
+  llm_assisted: true
