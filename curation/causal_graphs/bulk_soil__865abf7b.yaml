@@ -65,6 +65,60 @@ causal_graphs:
         it does not assign unreported point-specific P values, numerical effect sizes or mechanisms.
         The authors use one-way ANOVA with LSD comparisons; no separate allocation of the response
         to canopy removal versus debris removal is possible.
+- graph_id: breuil_chenue_forest_bulk_soil_acidity_and_base_saturation
+  title: Fertilisation history and bulk-soil chemistry under Douglas-fir at Breuil-Chenue
+  description: Root-free soil in a previously fertilised Douglas-fir plot had higher pH and base
+    saturation in both upper mineral-soil layers than soil in the unfertilised plot. The measurements
+    came from pits within two plantation plots at Breuil-Chenue.
+  nodes:
+  - node_id: breuil_douglas_fir_bulk_owner
+    label: forest bulk soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.bcf29a5536
+  - node_id: breuil_douglas_fir_bulk_history
+    label: Multi-nutrient fertilisation history of the Douglas-fir plot
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: breuil_douglas_fir_bulk_ph
+    label: Bulk-soil pH measured in water
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: breuil_douglas_fir_bulk_bases
+    label: Bulk-soil exchange-complex base saturation
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: breuil_douglas_fir_bulk_setting_edge
+    subject: breuil_douglas_fir_bulk_owner
+    predicate: was sampled in plots differing in
+    object: breuil_douglas_fir_bulk_history
+    evidence:
+    - reference: DOI:10.1007/s11104-010-0710-x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At Breuil-Chenue, France, Calvaruso et al. sampled fertilised and unfertilised Douglas-fir
+        stands in June 2000. They removed the forest floor and retained the root-free material as
+        bulk soil. Within each plantation plot they sampled 18–20 pits. The fertilised plot had received
+        phosphorus, potassium and nitrogen in 1979 and phosphorus and calcium in 1983.
+  - edge_id: breuil_douglas_fir_bulk_ph_contrast_edge
+    subject: breuil_douglas_fir_bulk_history
+    predicate: was associated with higher
+    object: breuil_douglas_fir_bulk_ph
+    evidence:
+    - reference: DOI:10.1007/s11104-010-0710-x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At 0–3 cm, the mean water-extract pH of bulk soil was 4.5 in the fertilised Douglas-fir
+        plot and 3.9 in the unfertilised plot. At 3–10 cm it was 4.4 and 4.0, respectively. The between-plot
+        bulk-soil comparisons at both depths were significant at the study's 5% threshold.
+  - edge_id: breuil_douglas_fir_bulk_saturation_contrast_edge
+    subject: breuil_douglas_fir_bulk_history
+    predicate: was associated with higher
+    object: breuil_douglas_fir_bulk_bases
+    evidence:
+    - reference: DOI:10.1007/s11104-010-0710-x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Base saturation in root-free soil was 58.6% in the fertilised plot versus 28.4% in the
+        unfertilised plot at 0–3 cm. The corresponding values at 3–10 cm were 26.0% and 8.1%. Table
+        2 marks both between-plot bulk-soil comparisons as significant.
 curation_history:
 - timestamp: '2026-12-10T16:58:27Z'
   curator: codex-gpt-6
@@ -89,4 +143,10 @@ curation_history:
     Apply only the reviewed type/wording substitutions for forest_bulk_august_microbial_biomass_carbon;
     preserve stable identities, treatment directions, assay scope, source evidence and earlier
     history. No new graph or independent experiment is added.
+  llm_assisted: true
+- timestamp: '2026-12-16T13:43:32Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Breuil-Chenue comparison of bulk-soil pH and base saturation under Douglas-fir.
+    Scientific review 20261216T134212Z-breuil-chenue-forest-bulk-soil.
   llm_assisted: true
