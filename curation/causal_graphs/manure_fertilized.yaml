@@ -131,6 +131,75 @@ causal_graphs:
       notes: Macdonald and Poulton, Broadbalk standard soil weights. The 0–23 cm layer in plot 2.2
         contained 2.78 million kg/ha oven-dry fine soil in 1865, 2.60 in 1914 and 2.52 in 2000. These
         three years are listed as measurements.
+- graph_id: lethbridge_cattle_manure_soil_water_and_infiltration
+  title: Shallow soil water and infiltration after long-term cattle-manure addition at Lethbridge
+  description: Long-term cattle-manure additions at Lethbridge increased summer water content in
+    shallow clay loam. The largest ponded-infiltration responses occurred at specific application
+    rates and differed between the dryland and irrigated experiments.
+  nodes:
+  - node_id: lethbridge_manure_owner
+    label: manure-fertilized soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.f4b3e65e7c
+  - node_id: lethbridge_manure_treatment
+    label: Annual cattle-manure rates under dryland and irrigated management
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: lethbridge_manure_moisture
+    label: Summer water content at 0–5 and 10–15 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: lethbridge_manure_infiltration
+    label: Ponded infiltration under the reported rate and year combinations
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: lethbridge_manure_conductivity
+    label: Field-saturated hydraulic conductivity near the soil surface
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: lethbridge_manure_management_edge
+    subject: lethbridge_manure_owner
+    predicate: received
+    object: lethbridge_manure_treatment
+    evidence:
+    - reference: DOI:10.4141/S01-025
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Miller, Sweetland and Chang studied clay loam after 24 years of annual autumn beef-manure
+        additions. The dryland plots received 0, 30, 60 or 90 Mg/ha each year on a fresh-mass basis.
+        Irrigated plots received 0, 60, 120 or 180 Mg/ha. Their companion physical-soil report identifies
+        the trial at Lethbridge, Alberta.
+  - edge_id: lethbridge_manure_water_edge
+    subject: lethbridge_manure_treatment
+    predicate: increased
+    object: lethbridge_manure_moisture
+    evidence:
+    - reference: DOI:10.2134/jeq2002.9890
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Across the summer measurements in 1997 and 1998, the authors report 10–22% higher field
+        soil water content under manure treatment for the 0–5 and 10–15 cm samples. The abstract
+        gives a range across the reported measurements.
+  - edge_id: lethbridge_manure_infiltration_edge
+    subject: lethbridge_manure_treatment
+    predicate: increased at high rates
+    object: lethbridge_manure_infiltration
+    evidence:
+    - reference: DOI:10.2134/jeq2002.9890
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Relative to the control, ponded infiltration increased by more than 200% at 90 Mg/ha
+        on dryland in 1998. In the irrigated plots in 1997, that increase occurred at 120 Mg/ha and
+        above.
+  - edge_id: lethbridge_manure_conductivity_edge
+    subject: lethbridge_manure_treatment
+    predicate: increased
+    object: lethbridge_manure_conductivity
+    evidence:
+    - reference: DOI:10.2134/jeq2002.9890
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Near the soil surface (1 cm), field-saturated hydraulic conductivity rose by 76–128%
+        in the reported 1998 dryland and 1997 irrigated comparisons. Manure rate had little or no
+        effect on unsaturated conductivity measured at four matric potentials between −0.3 and −1.0
+        kPa in those two years.
 curation_history:
 - timestamp: '2026-12-10T19:37:17Z'
   curator: codex-gpt-6
@@ -145,4 +214,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the Broadbalk carbon-stock comparison and measured topsoil weights to the manure-fertilized
     soil record. Scientific review 20261216T011819Z-broadbalk-manure-soil-carbon.
+  llm_assisted: true
+- timestamp: '2026-12-16T17:07:13Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the shallow soil water, ponded infiltration and field conductivity measurements with
+    their treatment and year. Scientific review 20261216T170613Z-lethbridge-manured-soil-hydrology.
   llm_assisted: true
