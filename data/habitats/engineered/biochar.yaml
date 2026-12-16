@@ -91,6 +91,101 @@ causal_graphs:
         groups (P < 0.05). The Argiustoll comparison shares a significance letter
         and is not included. These are compositional treatment outcomes, not independent
         absolute growth responses.
+- graph_id: cheng_black_locust_char_incubation_exchange_capacity
+  title: Laboratory aging increased the exchange capacity of black locust biochar
+  description: After four months, the char alone had higher potential cation exchange
+    capacity at 70 °C than at 30 °C and a lower pH in water. Adding the char also
+    increased the exchange capacity of a Cerrado subsoil relative to the soil-only
+    control in the 70 °C treatment.
+  nodes:
+  - node_id: cheng_locust_owner
+    label: biochar
+    node_type: HABITAT
+    grounding: ENVO:2000007
+  - node_id: cheng_locust_char
+    label: Black locust wood char used in the Cerrado subsoil experiment
+    node_type: HABITAT
+  - node_id: cheng_locust_aging
+    label: Char aged alone at 70 °C versus 30 °C for four months
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: cheng_locust_cec
+    label: Potential cation exchange capacity of the char at pH 7
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: cheng_locust_ph
+    label: Water pH of the char after incubation
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: cheng_locust_addition
+    label: Addition of wood char to Cerrado subsoil incubated at 70 °C
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: cheng_locust_soilcec
+    label: Potential cation exchange capacity of the incubated soil–char mixture
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: cheng_locust_material_edge
+    subject: cheng_locust_owner
+    predicate: has_studied_example
+    object: cheng_locust_char
+    evidence:
+    - reference: DOI:10.1016/j.orggeochem.2006.06.022
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The experiment used charcoal made from black locust wood and compared
+        treatments containing the charcoal alone or mixed with Cerrado subsoil.
+  - edge_id: cheng_locust_aging_edge
+    subject: cheng_locust_char
+    predicate: was_subject_to
+    object: cheng_locust_aging
+    evidence:
+    - reference: DOI:10.1016/j.orggeochem.2006.06.022
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The unamended char was incubated at each of two temperatures in a randomized
+        block design with four replicates for four months. These treatments had no
+        microbial inoculum.
+  - edge_id: cheng_locust_cec_edge
+    subject: cheng_locust_aging
+    predicate: increased
+    object: cheng_locust_cec
+    evidence:
+    - reference: DOI:10.1016/j.orggeochem.2006.06.022
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Potential cation exchange capacity was 214 ± 14 at 30 °C and 893 ± 66
+        at 70 °C, in millimoles of charge per kilogram (mean ± SD). The unincubated
+        char measured 140 ± 10. All three means had different significance letters
+        in Table 1.
+  - edge_id: cheng_locust_ph_edge
+    subject: cheng_locust_aging
+    predicate: decreased
+    object: cheng_locust_ph
+    evidence:
+    - reference: DOI:10.1016/j.orggeochem.2006.06.022
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At 70 °C the water pH was 3.41, compared with 5.22 at 30 °C. The 30 °C
+        and unincubated samples shared a significance letter.
+  - edge_id: cheng_locust_amendment_edge
+    subject: cheng_locust_char
+    predicate: was_used_in
+    object: cheng_locust_addition
+    evidence:
+    - reference: DOI:10.1016/j.orggeochem.2006.06.022
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: A separate arm compared Cerrado subsoil incubated with and without the
+        wood char at 70 °C. The comparison uses treatments without manure, fertilizer
+        or microbial inoculum.
+  - edge_id: cheng_locust_soilcec_edge
+    subject: cheng_locust_addition
+    predicate: increased
+    object: cheng_locust_soilcec
+    evidence:
+    - reference: DOI:10.1016/j.orggeochem.2006.06.022
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At 70 °C, the control and amended means were 22.8 and 87.8 mmol of charge
+        per kg. They had different significance letters in Table 1. The amended value
+        is for the whole soil–char mixture.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -125,4 +220,10 @@ curation_history:
     nor taxon-specific activity is established by these data. Preserve the cited intervention,
     measured endpoint and inference limits; this example does not establish comprehensive
     mechanism coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-16T07:23:35Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the temperature comparison for char particles and the paired subsoil
+    amendment comparison. Scientific review 20261216T072231Z-black-locust-biochar-oxidation.
   llm_assisted: true
