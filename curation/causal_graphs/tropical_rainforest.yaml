@@ -61,6 +61,94 @@ causal_graphs:
         The same comparison was not significant when macrofauna could enter the overlying
         litter. No litter respiration or litter decomposition edge is substituted
         for this soil assay.
+- graph_id: golfo_dulce_rainforest_soil_throughfall_and_carbon_flux
+  title: Partial throughfall exclusion increased soil respiration in the Golfo Dulce rainforest
+  description: Diverting part of the throughfall increased the concentration of dissolved organic
+    matter reaching the soil from the litter. Total dissolved organic matter flux from the litter
+    showed no reported difference between treatments. Soil respiration rose in both exclusion treatments.
+  nodes:
+  - node_id: cleveland_osa_owner
+    label: tropical rainforest soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.2233edb538
+  - node_id: cleveland_osa_plots
+    label: Rainforest soil in the Golfo Dulce throughfall experiment
+    node_type: HABITAT
+  - node_id: cleveland_osa_exclusion
+    label: Partial exclusion of throughfall in field plots
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: cleveland_osa_rain
+    label: Water reaching the plots as throughfall
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: cleveland_osa_concentration
+    label: Dissolved organic matter concentration in litter leachate reaching the soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: cleveland_osa_flux
+    label: Total dissolved organic matter flux leached from the litter
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: cleveland_osa_respiration
+    label: Soil respiration in the experimental plots
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: cleveland_osa_example_edge
+    subject: cleveland_osa_owner
+    predicate: has_studied_example
+    object: cleveland_osa_plots
+    evidence:
+    - reference: DOI:10.1890/09-1582.1
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The investigators studied soils in a tropical rainforest. The publication record locates
+        the experiment in the Golfo Dulce Forest Reserve, Costa Rica.
+  - edge_id: cleveland_osa_exclusion_edge
+    subject: cleveland_osa_plots
+    predicate: was_subject_to
+    object: cleveland_osa_exclusion
+    evidence:
+    - reference: DOI:10.1890/09-1582.1
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The experiment compared plots assigned nominal throughfall reductions of 25% and 50%
+        with ambient controls.
+  - edge_id: cleveland_osa_rain_edge
+    subject: cleveland_osa_exclusion
+    predicate: decreased
+    object: cleveland_osa_rain
+    evidence:
+    - reference: DOI:10.1890/09-1582.1
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Measured throughfall was 26% lower in the first treatment and 55% lower in the second.
+  - edge_id: cleveland_osa_concentration_edge
+    subject: cleveland_osa_exclusion
+    predicate: increased
+    object: cleveland_osa_concentration
+    evidence:
+    - reference: DOI:10.1890/09-1582.1
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Mean annual concentrations were 7.7 mg C/L in controls, 11.2 mg C/L with the smaller
+        exclusion and 15.8 mg C/L with the larger exclusion.
+  - edge_id: cleveland_osa_flux_edge
+    subject: cleveland_osa_exclusion
+    predicate: produced_no_reported_difference_in
+    object: cleveland_osa_flux
+    evidence:
+    - reference: DOI:10.1890/09-1582.1
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The study reports similar total dissolved organic matter flux from the litter across
+        treatments even though the concentrations in the leachate differed.
+  - edge_id: cleveland_osa_respiration_edge
+    subject: cleveland_osa_exclusion
+    predicate: increased
+    object: cleveland_osa_respiration
+    evidence:
+    - reference: DOI:10.1890/09-1582.1
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors report greater soil respiration in both exclusion treatments. They also
+        report a positive field association between respiration and dissolved organic matter concentration.
 curation_history:
 - timestamp: '2026-12-10T11:13:45Z'
   curator: codex-gpt-6
@@ -68,4 +156,10 @@ curation_history:
   changes: Added three field-fertilization effects on laboratory soil respiratory
     capacity from Fanin et al. 2012, preserving factorial comparisons, the litter-fauna
     condition and the distinction from in situ carbon flux.
+  llm_assisted: true
+- timestamp: '2026-12-16T07:47:27Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured throughfall, litter-leachate and soil respiration responses. Scientific
+    review 20261216T074609Z-osa-rainforest-soil-throughfall.
   llm_assisted: true
