@@ -282,6 +282,71 @@ causal_graphs:
         not further increase rates at these base-flow dates. The stream-water contrast
         does not isolate nutrient supply, water content, inoculation or field redox
         change.
+- graph_id: iowa_cropland_catchment_prairie_strips_and_surface_export
+  title: Runoff, sediment and phosphorus export from Iowa catchments with prairie
+    strips
+  description: In experimental corn–soybean catchments, planting prairie strips reduced
+    total surface runoff by 37%. Sediment and total phosphorus export at the outlets
+    were lower by factors of 20 and 4.3, respectively.
+  nodes:
+  - node_id: iowa_prairie_basin_owner
+    label: drainage basin
+    node_type: HABITAT
+    grounding: ENVO:00000291
+  - node_id: iowa_prairie_basin_strips
+    label: Prairie strips within cropland versus catchments under continuous crops
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: iowa_prairie_basin_water
+    label: Total surface-water runoff at the catchment outlet
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: iowa_prairie_basin_sediment
+    label: Sediment exported in surface runoff
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: iowa_prairie_basin_phosphorus
+    label: Total phosphorus exported in surface runoff
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: iowa_prairie_basin_study_edge
+    subject: iowa_prairie_basin_owner
+    predicate: was studied under
+    object: iowa_prairie_basin_strips
+    evidence:
+    - reference: DOI:10.1073/pnas.1620229114
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Twelve small Iowa catchments were assigned to corn–soybean treatments
+        with either continuous crops or strips of native prairie vegetation. Runoff
+        and transported material were collected at catchment outlets.
+  - edge_id: iowa_prairie_basin_water_edge
+    subject: iowa_prairie_basin_strips
+    predicate: reduced
+    object: iowa_prairie_basin_water
+    evidence:
+    - reference: DOI:10.1073/pnas.1620229114
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Catchments containing prairie strips produced 37% less total surface
+        runoff than the fully cropped catchments.
+  - edge_id: iowa_prairie_basin_sediment_edge
+    subject: iowa_prairie_basin_strips
+    predicate: reduced
+    object: iowa_prairie_basin_sediment
+    evidence:
+    - reference: DOI:10.1073/pnas.1620229114
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Sediment export was lower in the prairie-strip catchments by a factor
+        of 20 (95% CI 5.6–50) relative to the fully cropped controls.
+  - edge_id: iowa_prairie_basin_phosphorus_edge
+    subject: iowa_prairie_basin_strips
+    predicate: reduced
+    object: iowa_prairie_basin_phosphorus
+    evidence:
+    - reference: DOI:10.1073/pnas.1620229114
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Total phosphorus export in surface runoff was lower in the prairie-strip
+        catchments by a factor of 4.3 (95% CI 1.4–14).
 curation_history:
 - timestamp: '2026-08-13T00:00:00Z'
   curator: claude-opus-5
@@ -328,4 +393,10 @@ curation_history:
     the stream-water versus Dry treatment response, assay conditions, context limitations
     and earlier history. This remains one shared experiment across habitat placements,
     not independent replication. The selected PDF remains local.
+  llm_assisted: true
+- timestamp: '2026-12-16T15:13:11Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the measured catchment-scale responses to the existing drainage
+    basin graph collection. Scientific review 20261216T151157Z-iowa-prairie-strip-drainage-basins.
   llm_assisted: true
