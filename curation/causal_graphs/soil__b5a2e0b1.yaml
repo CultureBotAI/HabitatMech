@@ -67,6 +67,77 @@ causal_graphs:
         control or isotope tracer establishes an exclusive biological pathway or the origin
         of each N atom. Community profiles and the later pooled metagenomes are not causal microbial
         mediators.'
+- graph_id: everglades_wca2b_slough_soil_phosphorus_addition
+  title: Soil inorganic phosphorus fractions after four years of phosphorus addition in an Everglades
+    slough
+  description: Chiang et al. applied high phosphorus alone (4.8 g P m⁻² yr⁻¹) to 2 m × 2 m plots
+    in the slough of Water Conservation Area 2B, central Florida Everglades. They compared treated
+    and control plots in a randomized complete-block field experiment. Additional 0–5 cm marl soil
+    was collected in August 1994 for phosphorus fractionation, four years after additions began.
+    The slough had a marl surface over peat. The study compared the plots at harvest.
+  nodes:
+  - node_id: wca2b_freshwater_soil
+    label: freshwater wetland soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.fc35741739
+    description: Surface marl soil of the freshwater slough in Water Conservation Area 2B, Florida
+      Everglades.
+  - node_id: wca2b_high_p
+    label: Phosphorus addition to slough plots
+    node_type: EXPERIMENTAL_FACTOR
+    description: Surface application of a high phosphorus treatment without added nitrogen, compared
+      with unfertilized controls at the same slough.
+  - node_id: wca2b_calcium_bound_p
+    label: Calcium-bound inorganic phosphorus in surface soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: An operational inorganic P fraction in the 0–5 cm soil sample, measured by sequential
+      chemical extraction.
+  - node_id: wca2b_exchangeable_p
+    label: Easily exchangeable inorganic phosphorus in surface soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The easily exchangeable inorganic P fraction of the same 0–5 cm slough soil samples.
+  edges:
+  - edge_id: wca2b_slough_field_treatment
+    subject: wca2b_freshwater_soil
+    predicate: was studied under
+    object: wca2b_high_p
+    description: Chiang et al. applied high phosphorus alone (4.8 g P m⁻² yr⁻¹) to 2 m × 2 m plots
+      in the slough of Water Conservation Area 2B, central Florida Everglades. They compared treated
+      and control plots in a randomized complete-block field experiment.
+    evidence:
+    - reference: DOI:10.1016/S0304-3770(00)00098-X
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Chiang et al. (2000), Methods §§2.1, 2.3–2.4. The treatment began in August 1990. Table
+        2 concerns surface soil collected in August 1994.
+  - edge_id: wca2b_high_p_calcium_fraction
+    subject: wca2b_high_p
+    predicate: increased
+    object: wca2b_calcium_bound_p
+    description: The mean concentration of operationally calcium-bound inorganic P in high-P plots
+      was about 11.7 times the control mean. This fraction constituted 45% of the sum of extracted
+      P fractions in high-P soil and 7% in control soil.
+    evidence:
+    - reference: DOI:10.1016/S0304-3770(00)00098-X
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Table 2, slough, high P versus control. The concentration ratio is 223/19. Parenthetical
+        entries describe the composition of the extracted P pool. The table marks the concentration
+        difference at the 0.05 criterion.
+  - edge_id: wca2b_high_p_exchangeable_fraction
+    subject: wca2b_high_p
+    predicate: increased
+    object: wca2b_exchangeable_p
+    description: The mean concentration of easily exchangeable inorganic P in high-P surface soil
+      was 16 times the control mean, calculated from 32 divided by 2 in the slough rows of Table
+      2.
+    evidence:
+    - reference: DOI:10.1016/S0304-3770(00)00098-X
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods §2.3 and Table 2, slough. The authors marked the high-P concentration as significantly
+        different from the control at the 0.05 criterion. The samples came from the field plots and
+        were fractionated after collection.
 curation_history:
 - timestamp: '2026-12-11T21:41:23Z'
   curator: codex-gpt-6
@@ -80,4 +151,10 @@ curation_history:
     mechanism. The existing vernal-pool record uses the same experiment; these applications
     are not independent replications. Preserve the cited intervention, endpoint, inference and
     access limitations; this example is not comprehensive habitat mechanism coverage.
+  llm_assisted: true
+- timestamp: '2026-12-16T00:56:15Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Water Conservation Area 2B slough field treatment and the calcium-bound and easily
+    exchangeable inorganic phosphorus contrasts. Scientific review 20261216T005519Z-everglades-wetland-soil-phosphorus.
   llm_assisted: true
