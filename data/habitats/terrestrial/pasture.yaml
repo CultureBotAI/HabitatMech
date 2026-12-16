@@ -155,6 +155,70 @@ causal_graphs:
         endpoint and is not generalized from the aboveground result. No arrow links
         plant production to the CO2 response, and no net ecosystem carbon-storage
         claim is assigned.
+- graph_id: pasture_zegwaard2006_te_kowhai_treading_soil_physical_responses
+  title: A day of cattle grazing reduced surface-soil macroporosity and unsaturated
+    hydraulic conductivity in a wet Waikato pasture
+  description: In a blocked field experiment at Ruakura No. 5 Dairy, the upper 5 cm
+    of wet pasture soil had a smaller macropore fraction and lower unsaturated hydraulic
+    conductivity after 24 hours of cattle occupancy than under mown controls. Intact
+    cores supplied the physical measurements. The comparison includes all effects
+    of the grazing event.
+  nodes:
+  - node_id: pasture_zegwaard2006_owner
+    label: pasture
+    node_type: HABITAT
+    grounding: ENVO:00000266
+  - node_id: pasture_zegwaard2006_treading
+    label: 24-hour cattle grazing treatment on wet pasture soil, compared with mown
+      controls
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: pasture_zegwaard2006_pores
+    label: 0–5 cm soil volume fraction occupied by pores larger than 30 µm
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: pasture_zegwaard2006_conductivity
+    label: 0–5 cm soil-core unsaturated hydraulic conductivity at −0.4 kPa
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: pasture_zegwaard2006_context_edge
+    subject: pasture_zegwaard2006_owner
+    predicate: was studied under
+    object: pasture_zegwaard2006_treading
+    evidence:
+    - reference: https://hdl.handle.net/10289/12707
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In paddock E3b on 6 August 2001, Zegwaard compared 24 hours of cattle
+        occupancy with controls mown to the residual sward height of the three-hour
+        grazing treatment. Each of three blocks contained one plot for each of four
+        grazing durations. Random assignment kept the nine-hour and 24-hour plots
+        apart. Five lactating Friesian cows occupied each grazed 166.65 m² plot. The
+        wetted pasture soil contained 81% water by dry mass.
+  - edge_id: pasture_zegwaard2006_pores_edge
+    subject: pasture_zegwaard2006_treading
+    predicate: decreases
+    object: pasture_zegwaard2006_pores
+    evidence:
+    - reference: https://hdl.handle.net/10289/12707
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the upper 5 cm on 9 August, pores larger than 30 µm occupied 0.10
+        cm³/cm³ in the 24-hour plots and 0.20 cm³/cm³ in mown controls. On 28 July,
+        before treading, the respective fractions were 0.21 and 0.23. Appendix V.1.3
+        (p. 360) gives the plot-treatment means. Section 5.2.2 reports P < 0.01 for
+        the post-treatment pair.
+  - edge_id: pasture_zegwaard2006_conductivity_edge
+    subject: pasture_zegwaard2006_treading
+    predicate: decreases
+    object: pasture_zegwaard2006_conductivity
+    evidence:
+    - reference: https://hdl.handle.net/10289/12707
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: On 9 August, unsaturated hydraulic conductivity at −0.4 kPa in intact
+        0–5 cm cores was 17.25 mm/h in the 24-hour plots and 39.39 mm/h in mown controls.
+        On 28 July, the respective values were 48.06 and 36.71 mm/h. Appendix VI.1
+        (p. 396) reports geometric means of plot means. Section 5.3.2 gives P < 0.05
+        for the post-treatment pair.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -181,4 +245,11 @@ curation_history:
     this same study and do not constitute three independent experiments. Preserve
     the cited intervention, measured endpoint and inference limits; this example does
     not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-16T21:05:43Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the 2001 Te Kowhai pasture field comparison of cattle occupancy
+    and mown controls, with its measured soil porosity and unsaturated hydraulic conductivity.
+    Scientific review 20261216T210454Z-te-kowhai-pasture-cattle-treading.
   llm_assisted: true
