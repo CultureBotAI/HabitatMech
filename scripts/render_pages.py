@@ -705,7 +705,8 @@ def _build(out_dir: Path, text_map: PreparedTextMap | None) -> None:
     # serving a page for a habitat the corpus has dropped, and --check reports it
     # as orphaned forever. Same reason the seeder has --prune.
     written = {
-        out_dir / "index.html", out_dir / "browse.html", out_dir / "tree.html", out_dir / "term-requests.html",
+        out_dir / "index.html", out_dir / "browse.html", out_dir / "tree.html",
+        out_dir / "term-requests.html",
         out_dir / "style.css", out_dir / "theme-toggle.js", out_dir / ".nojekyll",
         out_dir / "sitemap.xml", out_dir / "robots.txt", out_dir / "404.html",
     }
