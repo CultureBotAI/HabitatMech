@@ -84,6 +84,74 @@ causal_graphs:
         incompletely specified density and ambiguous culture preparation limit reproducibility
         and inference. Carbonate-strength covariation does not establish a unique
         mediator, gene or protein pathway.'
+- graph_id: devon_silt_temperature_and_deformation_rate_in_bending
+  title: Temperature and deformation rate affect the tensile strength of Devon silt
+  description: In four-point bending tests on Devon silt, lower temperatures near
+    freezing increased peak tensile strength. At −0.70 °C, increasing the deformation
+    rate reduced peak strength.
+  nodes:
+  - node_id: devon_silt_owner
+    label: silt
+    node_type: HABITAT
+    grounding: ENVO:01000016
+  - node_id: devon_silt_beams
+    label: Consolidated Devon silt specimens in four-point bending
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: devon_silt_response
+    label: Peak tensile strength of the silt specimens
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: devon_silt_temp
+    label: Lower specimen temperature near freezing
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: devon_silt_rate
+    label: Higher deformation rate at −0.70 °C
+    node_type: EXPERIMENTAL_FACTOR
+  edges:
+  - edge_id: devon_silt_specimens_edge
+    subject: devon_silt_owner
+    predicate: supplied the material for
+    object: devon_silt_beams
+    evidence:
+    - reference: DOI:10.7939/R3ZG6GG6M
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The authors tested consolidated Devon silt consisting of 75% silt and
+        25% clay. They derived peak tensile strength from the load at failure in four-point
+        bending tests on prepared beams.
+  - edge_id: devon_silt_test_edge
+    subject: devon_silt_beams
+    predicate: were used to determine
+    object: devon_silt_response
+    evidence:
+    - reference: DOI:10.7939/R3ZG6GG6M
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The authors tested consolidated Devon silt consisting of 75% silt and
+        25% clay. They derived peak tensile strength from the load at failure in four-point
+        bending tests on prepared beams.
+  - edge_id: devon_silt_temp_edge
+    subject: devon_silt_temp
+    predicate: increased
+    object: devon_silt_response
+    evidence:
+    - reference: DOI:10.7939/R3ZG6GG6M
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Across the near-freezing temperature series, peak tensile strength rose
+        from 686 kPa at −0.30 °C to 1,220 kPa at −1.40 °C. Measurements apply to the
+        consolidated specimens at the stated test temperatures.
+  - edge_id: devon_silt_rate_edge
+    subject: devon_silt_rate
+    predicate: decreased
+    object: devon_silt_response
+    evidence:
+    - reference: DOI:10.7939/R3ZG6GG6M
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At −0.70 °C, peak tensile strength fell from 900 kPa at a loading-head
+        displacement rate of 0.08 mm/min to 484 kPa at 8.0 mm/min. The authors also
+        found the direction of the rate response changed in a colder comparison at
+        −5.45 °C.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -123,4 +191,10 @@ curation_history:
     and clarified the source of the material. The hatched treatment bar is higher
     than the blank-medium bar at Pb0.1. The quantity is unconfined compressive strength
     of cured material. This is a mechanical specimen test. Scientific review reviews/structured/20261215T113820Z-silt-experimental-evidence-design/review.yaml.
+  llm_assisted: true
+- timestamp: '2026-12-16T16:36:40Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the separate near-freezing temperature and deformation-rate comparisons
+    for Devon silt. Scientific review 20261216T163511Z-devon-silt-freezing-strength.
   llm_assisted: true
