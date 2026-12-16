@@ -11,6 +11,12 @@ curation_history:
     measured endpoint and inference limits; this example does not establish comprehensive mechanism
     coverage for the habitat.
   llm_assisted: true
+- timestamp: '2026-12-16T06:19:16Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the one- versus two-pass field comparison of puddled depth, settled-soil volume fraction
+    and 24-hour soil cone index. Scientific review 20261216T061810Z-puddled-field-muddy-soil.
+  llm_assisted: true
 causal_graphs:
 - graph_id: muddy_soil_phy2014_biochar_methane_response
   title: Biochar increases methane production in a prepared muddy paddy-soil model
@@ -69,3 +75,85 @@ causal_graphs:
         within clay soil. Different lowercase letter groups indicate P<0.01; bars show standard
         errors. No exact effect size is transcribed. Other textures and rates differ, so no
         universal direction, microbial mediator or isolated pH mechanism is inferred.'
+- graph_id: behera_field_puddling_soil_physical_response
+  title: Depth, settled-soil fraction and penetration resistance after field puddling
+  description: Two passes of the same peg puddler produced a deeper muddy layer, a higher settled-soil
+    volume fraction and lower 0–15 cm penetration resistance at 24 hours than one pass in the rice
+    field.
+  nodes:
+  - node_id: behera_muddy_field_soil
+    label: muddy soil
+    node_type: HABITAT
+    description: The Indian rice field had silty clay loam with 42.00% silt and 25.18% clay. Mechanical
+      puddling mixed the saturated soil with water. The researchers sampled the resulting suspension
+      and observed mud flowing across planted rows.
+    grounding: ENVO:00005771
+  - node_id: behera_peg_puddling
+    label: One or two passes of a peg puddler
+    node_type: EXPERIMENTAL_FACTOR
+    description: Both treatments used the same type of implement in a previously flooded silty clay
+      loam.
+  - node_id: behera_puddled_depth
+    label: Depth of the puddled soil layer
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Depth of the disturbed soil layer measured by penetrometer, in centimetres.
+  - node_id: behera_suspension_settled_volume
+    label: Settled-soil volume fraction in the puddled suspension
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Volume of settled soil divided by the initial volume of a field-collected soil–water
+      suspension, expressed as a percentage.
+  - node_id: behera_field_cone_index
+    label: Soil cone index at 24 hours
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Average resistance over the 0–15 cm profile, including material beneath the puddled
+      layer.
+  edges:
+  - edge_id: behera_field_puddling
+    subject: behera_muddy_field_soil
+    predicate: was studied under
+    object: behera_peg_puddling
+    description: The main plots received one or two passes of the same peg puddler or one rotary
+      pass. The 24-, 36- and 48-hour settling intervals were subplot treatments. The comparison uses
+      the two peg treatments.
+    evidence:
+    - reference: https://cigrjournal.org/index.php/Ejounral/article/view/1073
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: The field observations of flowing mud and sampling of the soil–water suspension establish
+        the material. Methods §§2.1, 2.4 and 2.5.2 and Results §3.3.4.
+  - edge_id: behera_puddled_layer_depth
+    subject: behera_peg_puddling
+    predicate: increased with a second pass
+    object: behera_puddled_depth
+    description: The penetrometer indicated a puddled layer 8.91 cm deep after one peg pass and 10.93
+      cm after two.
+    evidence:
+    - reference: https://cigrjournal.org/index.php/Ejounral/article/view/1073
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Table 3, P1 and P2. The 2.02 cm difference exceeds the reported critical difference
+        of 1.00 cm at the 0.05 level.
+  - edge_id: behera_suspension_solids
+    subject: behera_peg_puddling
+    predicate: increased with a second pass
+    object: behera_suspension_settled_volume
+    description: The volume of soil settled from the sampled suspension after 48 hours was 19.40%
+      of the starting volume after one pass and 30.13% after two.
+    evidence:
+    - reference: https://cigrjournal.org/index.php/Ejounral/article/view/1073
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Suspension was collected on the last pass through each plot. Table 3 and §2.5.2 give
+        a settling-volume measurement in a cylinder, distinct from field settling time.
+  - edge_id: behera_surface_profile_resistance
+    subject: behera_peg_puddling
+    predicate: decreased with a second pass
+    object: behera_field_cone_index
+    description: At 24 hours, mean cone penetration resistance over 0–15 cm was 254.85 kPa after
+      one peg pass and 211.78 kPa after two.
+    evidence:
+    - reference: https://cigrjournal.org/index.php/Ejounral/article/view/1073
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Sections 2.5.5 and 3.1.5 and Table 4. Five locations per treatment supplied resistance
+        profiles in 2.5 cm steps. The authors report a significant P1–P2 contrast at 24 hours.
