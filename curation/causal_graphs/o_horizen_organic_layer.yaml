@@ -76,6 +76,99 @@ causal_graphs:
         P<0.001). This supports a greater proportional incubation response. It is not a test
         of an absolute nitrogen-release difference. The discussion proposes nutrient return,
         trampling and substrate changes without isolating those mediators.
+- graph_id: raisduoddar_pasture_o_horizon_carbon_fractions
+  title: Organic-horizon carbon chemistry across a reindeer pasture fence at Raisduoddar
+  description: In 2014, the O horizon on the lightly grazed side of the Raisduoddar pasture fence
+    had more acid-hydrolysable carbon per gram of dry soil and a higher carbon-to-nitrogen ratio
+    than the heavily grazed side. A separate chamber experiment within both areas detected no effect
+    on acid-resistant soil carbon concentration.
+  nodes:
+  - node_id: raisduoddar_o_owner
+    label: pasture soil O horizon
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.b220a9866e
+  - node_id: raisduoddar_o_grazing
+    label: Light and heavy reindeer grazing histories on opposite sides of the pasture fence
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: raisduoddar_o_hydrolysable
+    label: Acid-hydrolysable carbon concentration in dry organic-horizon soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: raisduoddar_o_ratio
+    label: Soil carbon-to-nitrogen mass ratio in the organic horizon
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: raisduoddar_o_chamber
+    label: Seasonal open-top warming chambers and unchambered controls
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: raisduoddar_o_residue
+    label: Acid-resistant carbon concentration in dry organic-horizon soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: raisduoddar_o_site_edge
+    subject: raisduoddar_o_owner
+    predicate: was sampled across
+    object: raisduoddar_o_grazing
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2024.109441
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At Raisduoddar in northern Norway, a pasture rotation fence built in the 1960s separated
+        the lightly grazed, shrub-dominated side from the heavily grazed, graminoid-dominated side.
+        In 2014 the investigators collected three or four organic-horizon cores per plot and pooled
+        them after removing litter, roots and mineral soil. The organic horizons averaged 4.5 cm
+        deep on the lightly grazed side and 4.3 cm on the heavily grazed side.
+  - edge_id: raisduoddar_o_c_edge
+    subject: raisduoddar_o_grazing
+    predicate: was associated with differences in
+    object: raisduoddar_o_hydrolysable
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2024.109441
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In unchambered control plots the acid-hydrolysable carbon fraction averaged about 120
+        mg C/g dry organic soil on the lightly grazed side and 90 mg/g on the heavily grazed side.
+        The corresponding chamber means were about 100 and 80 mg/g (Fig. 2a, rounded graphical values,
+        bars ± SE). This fraction was calculated from the initial soil carbon and the carbon remaining
+        after acid hydrolysis. Across chamber and control plots, the grazing-history term had F =
+        5.65, P < 0.05.
+  - edge_id: raisduoddar_o_cn_edge
+    subject: raisduoddar_o_grazing
+    predicate: was associated with differences in
+    object: raisduoddar_o_ratio
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2024.109441
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The mean soil carbon-to-nitrogen mass ratio in unchambered plots was about 26 on the
+        lightly grazed side and 20 on the heavily grazed side. In chamber plots it was about 28 and
+        23, respectively (Fig. 2c, approximate means ± SE). The authors measured total carbon and
+        nitrogen by elemental analysis. The grazing-history comparison across both chamber conditions
+        had F = 12.77, P < 0.01.
+  - edge_id: raisduoddar_o_design_edge
+    subject: raisduoddar_o_owner
+    predicate: was sampled in plots assigned to
+    object: raisduoddar_o_chamber
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2024.109441
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In 2010 the investigators established eight blocks. In each block they assigned an open-top
+        chamber and an unchambered control on each side of the pasture fence. The seasonal chambers
+        were removed before reindeer arrived. They raised surface temperatures at this site, with
+        no reported increase in soil temperature. In 2014 both chamber conditions supplied O-horizon
+        samples.
+  - edge_id: raisduoddar_o_stable_edge
+    subject: raisduoddar_o_chamber
+    predicate: showed no statistically detectable effect on
+    object: raisduoddar_o_residue
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2024.109441
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The carbon remaining after acid hydrolysis showed no statistically detectable chamber
+        effect in the 2014 soil samples (Table 1, F = 0.53 for warming). Grazing history and its
+        interaction with warming also had no significant effect on this residual fraction (F = 1.73
+        and 0.27). This result concerns the chemically defined fraction measured per gram of dry
+        soil.
 curation_history:
 - timestamp: '2026-12-13T14:23:23Z'
   curator: codex-gpt-6
@@ -91,4 +184,10 @@ curation_history:
     field flux or nutrient-return/trampling mediator. Retain documented discrepancies in descriptive
     plot counts and net-change summaries. Work by Codex GPT-6 using native causal, seeding and
     history tools; record actual execution checks when applied. Scientific proposal: reviews/structured/20261213T002104Z-pasture-o-grazing-nitrogen-proposal/review.yaml.'
+  llm_assisted: true
+- timestamp: '2026-12-16T16:01:22Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the Raisduoddar pasture O-horizon carbon fraction and elemental ratio comparisons.
+    Scientific review 20261216T160107Z-raisduoddar-pasture-o-horizon.
   llm_assisted: true
