@@ -68,6 +68,109 @@ causal_graphs:
         potential in TV than in the other inoculated treatments, including TIV. The
         reported month-6 exception is outside this endpoint. Figure letters compare
         times within each treatment; no specific redox mediator is isolated.
+- graph_id: iron_king_tailings_field_amendment_ph_and_conductivity
+  title: Acidity and electrical conductivity in compost-amended Iron King mine tailings
+  description: Adding compost raised both pH and electrical conductivity in the tailings.
+    In later samples from the mixed layer, conductivity declined and pH fell in the
+    seeded treatments that received 10% and 15% compost.
+  nodes:
+  - node_id: iron_tail_owner
+    label: mine tailing
+    node_type: HABITAT
+    grounding: ENVO:00000003
+  - node_id: iron_tail_matrix
+    label: Acidic tailings in the Iron King field plots
+    node_type: HABITAT
+  - node_id: iron_tail_amend
+    label: Compost addition at the three field treatment rates
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: iron_tail_ph
+    label: Initial pH of field tailings
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: iron_tail_conduct
+    label: Initial electrical conductivity of field tailings
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: iron_tail_follow
+    label: Follow-up sampling of the mixed layer at 8 cm
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: iron_tail_laterph
+    label: pH in the seeded 10% and 15% compost treatments
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: iron_tail_laterec
+    label: Electrical conductivity in the compost-amended plots
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: iron_tail_matrix_edge
+    subject: iron_tail_owner
+    predicate: has_studied_example
+    object: iron_tail_matrix
+    evidence:
+    - reference: DOI:10.1016/j.scitotenv.2016.04.168
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The study sampled the pyritic tailings on the Iron King pile in Dewey-Humboldt,
+        Arizona.
+  - edge_id: iron_tail_amend_edge
+    subject: iron_tail_matrix
+    predicate: was_studied_under
+    object: iron_tail_amend
+    evidence:
+    - reference: DOI:10.1016/j.scitotenv.2016.04.168
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Plots received 10%, 15% or 20% compost by weight. Four plots represented
+        each treatment and the unamended controls occupied the four corners.
+  - edge_id: iron_tail_ph_edge
+    subject: iron_tail_amend
+    predicate: raised
+    object: iron_tail_ph
+    evidence:
+    - reference: DOI:10.1016/j.scitotenv.2016.04.168
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Mean pH was 2.5 in unamended tailings. Immediately after mixing, it was
+        5.8, 6.1 and 7.5 at the three increasing compost rates.
+  - edge_id: iron_tail_conduct_edge
+    subject: iron_tail_amend
+    predicate: raised
+    object: iron_tail_conduct
+    evidence:
+    - reference: DOI:10.1016/j.scitotenv.2016.04.168
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Mean conductivity rose from 8.3 mS/cm in unamended tailings to 17.1,
+        17.6 and 27.0 mS/cm after mixing at the three rates.
+  - edge_id: iron_tail_follow_edge
+    subject: iron_tail_matrix
+    predicate: was_sampled_in
+    object: iron_tail_follow
+    evidence:
+    - reference: DOI:10.1016/j.scitotenv.2016.04.168
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The 8 cm samples represented the mixed tailings and compost layer. The
+        study also examined the interface and deeper tailings separately.
+  - edge_id: iron_tail_laterph_edge
+    subject: iron_tail_follow
+    predicate: recorded_a_decrease_in
+    object: iron_tail_laterph
+    evidence:
+    - reference: DOI:10.1016/j.scitotenv.2016.04.168
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 5A and section 3.5 report a significant pH decline from months
+        17 to 41 in the seeded 10% and 15% treatments.
+  - edge_id: iron_tail_laterec_edge
+    subject: iron_tail_follow
+    predicate: recorded_a_decrease_in
+    object: iron_tail_laterec
+    evidence:
+    - reference: DOI:10.1016/j.scitotenv.2016.04.168
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Section 3.5 reports that conductivity at 8 cm declined after the initial
+        amendment, averaging 4.2 mS/cm in the compost treatments across subsequent
+        annual measurements.
 curation_history:
 - timestamp: '2026-08-12T00:00:00Z'
   curator: claude-opus-5
@@ -143,4 +246,10 @@ curation_history:
     Results statement. Preserve graph, node and edge identifiers, treatment scope,
     causal directions and all earlier events. The abstract-only quote gate does not
     validate these unquoted scientific interpretations.
+  llm_assisted: true
+- timestamp: '2026-12-16T06:25:48Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the field measurements of tailings chemistry alongside the existing
+    mesocosm study. Scientific review 20261216T062450Z-iron-king-tailings-chemistry.
   llm_assisted: true
