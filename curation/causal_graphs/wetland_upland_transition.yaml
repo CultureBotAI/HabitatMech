@@ -149,6 +149,84 @@ causal_graphs:
       notes: At the same transition positions, soil redox potential at 15 cm was positively correlated
         with surface CO₂ efflux in the growing season (r = 0.41, P < 0.001). The authors report r
         = 0.08 for the non-growing season, with no significance marking in Table 2.
+- graph_id: serc_wetland_upland_transition_soil_alternating_floods
+  title: Exchangeable soil sodium after freshwater and alternating brackish floods at a Maryland
+    wetland–upland transition
+  description: At the Maryland forest–marsh transition, soil cores from both horizons had more exchangeable
+    sodium after alternating brackish and freshwater floods than after freshwater alone. The larger
+    measured contrast occurred in the A horizon.
+  nodes:
+  - node_id: serc_ecotone_soil
+    label: wetland-upland transition soil
+    node_type: HABITAT
+    description: Aquic Hapludult at the toe of a coastal forest slope in the Maryland tidal marsh–upland
+      forest transition.
+    grounding: habitatmech:GOLD.7465227149
+  - node_id: serc_ecotone_floods
+    label: Six freshwater floods or alternating brackish and freshwater floods
+    node_type: EXPERIMENTAL_FACTOR
+    description: Controlled flood and drain sequences in intact soil cores recovered from the transition
+      zone.
+  - node_id: serc_ecotone_a_sodium
+    label: A-horizon exchangeable sodium percentage
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Sodium as a percentage of cation exchange capacity in the middle section of a core
+      collected from the A horizon.
+  - node_id: serc_ecotone_btg_sodium
+    label: Btg-horizon exchangeable sodium percentage
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Sodium as a percentage of cation exchange capacity in the middle section of a core
+      collected from the Btg horizon.
+  edges:
+  - edge_id: serc_ecotone_core_floods
+    subject: serc_ecotone_soil
+    predicate: provided_soil_for
+    object: serc_ecotone_floods
+    evidence:
+    - reference: DOI:10.1002/vzj2.70073
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: At the forest–tidal marsh transition, the authors collected 5-cm-tall intact cores separately
+        from the A horizon at 3–8 cm and Btg horizon at 15–25 cm. In the laboratory, they compared
+        six freshwater floods with six alternating floods, three using Rhode River estuarine water
+        at 6.4‰ salinity and three using freshwater. Each flooding and intervening drainage phase
+        lasted 24 h.
+  - edge_id: serc_ecotone_a_response
+    subject: serc_ecotone_floods
+    predicate: yielded_higher_values_after_alternating_floods
+    object: serc_ecotone_a_sodium
+    evidence:
+    - reference: DOI:10.1002/vzj2.70073
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: Figure 4 and section 3.3 show the A-horizon exchangeable sodium percentage reaching
+        about 15% after six alternating floods and remaining much lower after freshwater flooding
+        alone.
+    - reference: DOI:10.15485/2998886
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: After six floods, exchangeable sodium accounted for 15.44% of cation exchange capacity
+        in the A-horizon core that received alternating brackish and fresh water, compared with 1.37%
+        in the freshwater-only core. The selected material was the middle 2–3 cm section of each
+        recovered core. The authors measured exchangeable sodium by extraction after the final water-retention
+        assay.
+  - edge_id: serc_ecotone_btg_response
+    subject: serc_ecotone_floods
+    predicate: yielded_higher_values_after_alternating_floods
+    object: serc_ecotone_btg_sodium
+    evidence:
+    - reference: DOI:10.1002/vzj2.70073
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: Figure 4 and section 3.3 show a smaller separation between the terminal B-horizon sodium
+        measurements under the two flood regimes.
+    - reference: DOI:10.15485/2998886
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: After six floods, exchangeable sodium accounted for 1.33% of cation exchange capacity
+        in the Btg-horizon core that received alternating brackish and fresh water, compared with
+        0.97% in the freshwater-only core. Each value is a terminal measurement from the middle 2–3
+        cm section of a separate core.
 curation_history:
 - timestamp: '2026-12-10T21:46:06Z'
   curator: codex-gpt-6
@@ -169,4 +247,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the two growing-season correlations measured in wetland-edge soil alongside the existing
     nitrate tracer experiment. Scientific review 20261216T132011Z-seasonal-wetland-upland-transition-soil.
+  llm_assisted: true
+- timestamp: '2026-12-16T17:03:48Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Maryland transition-soil core comparison of exchangeable sodium after six freshwater
+    or alternating brackish and freshwater floods. Scientific review 20261216T170310Z-serc-ecotone-soil-salt-floods.
   llm_assisted: true
