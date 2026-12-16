@@ -79,6 +79,61 @@ causal_graphs:
         reported pairwise significance test, direct N2 measurement or a field-emission
         response. Strong acid/base effects and substrate-amended assay conditions
         remain part of the treatment.
+- graph_id: aberystwyth_grassland_loam_roller_compaction
+  title: Roller compaction increased bulk density and penetration resistance in Welsh
+    grassland loam
+  description: One randomly selected half of each grass subplot received six roller
+    passes in March. Autumn measurements averaged 1.40 g dry matter cm⁻³ in compacted
+    soil and 1.34 in untreated soil. Penetration resistance also increased, with the
+    clearest response at 5–15 cm.
+  nodes:
+  - node_id: rheidol_owner
+    label: loam grassland soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.7e1f0d46a2
+  - node_id: rheidol_traffic
+    label: Six roller passes on a randomly selected half of each grass subplot
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: rheidol_density
+    label: Dry bulk density of the sampled soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: rheidol_resistance
+    label: Penetration resistance through the upper 30 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: rheidol_treatment_edge
+    subject: rheidol_owner
+    predicate: was_subject_to
+    object: rheidol_traffic
+    evidence:
+    - reference: DOI:10.1002/fes3.227
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At Aberystwyth, the March 2016 treatment was applied to one randomly
+        selected half of each grass subplot on well-drained loam. The other half served
+        as the uncompacted comparison.
+  - edge_id: rheidol_density_edge
+    subject: rheidol_traffic
+    predicate: increased
+    object: rheidol_density
+    evidence:
+    - reference: DOI:10.1002/fes3.227
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In autumn the mean dry bulk density was 1.40 g cm⁻³ in compacted soil
+        and 1.34 g cm⁻³ in uncompacted soil across five grasses (Table 2, compaction
+        effect p = 0.011).
+  - edge_id: rheidol_pr_edge
+    subject: rheidol_traffic
+    predicate: increased
+    object: rheidol_resistance
+    evidence:
+    - reference: DOI:10.1002/fes3.227
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 2 shows a higher summed 0–30 cm penetration-resistance measure
+        in compacted soil (p < 0.001). Figure 1 places the clearest contrast at 5–15
+        cm.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -124,4 +179,10 @@ curation_history:
     Acid/base addition may affect properties besides pH. Preserve the cited intervention,
     measured endpoint and inference limits; this example does not establish comprehensive
     mechanism coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-16T02:41:14Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the randomized Welsh grassland compaction trial to the loam grassland
+    soil record. Scientific review 20261216T024018Z-rheidol-grassland-loam-compaction.
   llm_assisted: true
