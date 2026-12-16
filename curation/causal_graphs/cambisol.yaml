@@ -116,6 +116,57 @@ causal_graphs:
       supports: SUPPORT
       notes: The hot-water-extractable carbon ratios were 1.13 for F+M3 and 0.860 for the unfertilized
         control in Table 3. These are dimensionless ratios for carbon extracted from soil samples.
+- graph_id: davos_cambisol_natural_snow_and_net_ammonification
+  title: Winter net ammonification under compacted natural snow in a Davos Cambisol
+  description: The field experiment compared accumulation of ammonium-N in incubated meadow topsoil
+    beneath compacted and uncompacted natural snow.
+  nodes:
+  - node_id: davos_cambisol_soil
+    label: cambisol
+    node_type: HABITAT
+    grounding: ENVO:00002235
+    description: Organic-rich topsoil from 0–10 cm in the subalpine meadow studied near Davos, Switzerland.
+  - node_id: davos_cambisol_natural_snow_compaction
+    label: Compacted and uncompacted natural snow cover
+    node_type: EXPERIMENTAL_FACTOR
+    description: The vehicle compacted natural snow over treated plots during winter 1999–2000. Untouched
+      natural-snow comparison plots surrounded the treated area.
+  - node_id: davos_cambisol_net_ammonification
+    label: Winter net soil ammonification
+    node_type: COMMUNITY_PROCESS
+    description: Net production of ammonium-N over a single winter incubation, quantified by the
+      change in extractable ammonium-N per kilogram of dry Cambisol.
+  edges:
+  - edge_id: davos_cambisol_snow_cover_comparison
+    subject: davos_cambisol_soil
+    predicate: was_studied_under
+    object: davos_cambisol_natural_snow_compaction
+    evidence:
+    - reference: DOI:10.1657/1523-0430(07-044)[RIXEN]2.0.CO;2
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Experimental design, Figure 1 and Methods, p. 569. In winter 1999–2000 Rixen et al.
+        manipulated snow cover over a subalpine meadow Cambisol near Davos, Switzerland. The soil
+        had a 10-cm organic-rich surface horizon. The selected arms had natural snow compacted by
+        a grooming vehicle and natural snow left uncompacted. The three compacted treatments were
+        randomized within blocks. The untouched plots were distributed around the treated area.
+  - edge_id: davos_cambisol_winter_ammonification
+    subject: davos_cambisol_natural_snow_compaction
+    predicate: had_higher_net_ammonification_under_compacted_snow_for
+    object: davos_cambisol_net_ammonification
+    evidence:
+    - reference: DOI:10.1657/1523-0430(07-044)[RIXEN]2.0.CO;2
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Soil nitrogen dynamics, p. 570, and Figure 4 and Results, p. 571. Winter net ammonification
+        averaged 45.9 ± 0.5 mg N/kg dry soil under compacted natural snow and 38.4 ± 1.6 mg N/kg
+        under uncompacted natural snow (means ± SE). The authors calculated the winter increment
+        in extractable ammonium-N from initially analyzed soil and cores incubated in buried bags
+        from 1 December 1999 until melt-out. This is net accumulation of ammonium-N over the incubation
+        period. The bags excluded plant uptake and constrained exchange with surrounding soil. The
+        four-treatment omnibus test was F(3,15) = 14.5, P < 0.001. The compacted versus uncompacted
+        comparison also differed in plot placement, snow thickness and snow density. Gross mineralization,
+        taxon contributions and a daily flux were not measured by this endpoint.
 curation_history:
 - timestamp: '2026-12-10T19:08:08Z'
   curator: codex-gpt-6
@@ -129,4 +180,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Append the combined fertilization treatment and two site-normalized soil carbon outcomes
     from the Czech Cambisol field trials. Scientific review 20261215T233312Z-czech-cambisol-field-fertilization.
+  llm_assisted: true
+- timestamp: '2026-12-16T10:18:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Davos in situ winter net ammonification comparison beneath compacted and uncompacted
+    natural snow. Scientific review 20261216T101719Z-davos-cambisol-snow-ammonification.
   llm_assisted: true
