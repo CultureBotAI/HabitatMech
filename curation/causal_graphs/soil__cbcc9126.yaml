@@ -86,6 +86,88 @@ causal_graphs:
         v-tests in main Table 1 or Supplementary Table S2 are not converted into pairwise effects
         or microbial mediation. No mineralization, nutrient uptake, functional redundancy or
         enzyme pathway follows from this edge.
+- graph_id: horqin_mesocosm_soil_rainfall_frequency
+  title: Rainfall frequency changes surface-soil carbon pools and microbial lipid concentrations
+    in grassland mesocosms
+  description: At equal seasonal water input, seven rain events instead of fourteen reduced total
+    soil carbon per unit area and total microbial phospholipid fatty acids per gram in lightly and
+    moderately degraded grassland soils. The severely degraded soil showed a smaller dissolved organic
+    carbon pool.
+  nodes:
+  - node_id: horqin_owner
+    label: mesocosm soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.3e86b794ef
+  - node_id: horqin_soil
+    label: Upper 10 cm of grassland soil in outdoor mesocosms in Jilin Province
+    node_type: HABITAT
+  - node_id: horqin_rain
+    label: Seven versus fourteen rain events supplying 304 mm over the growing season
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: horqin_total
+    label: Total soil carbon pool per unit area in lightly and moderately degraded soils
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: horqin_lipids
+    label: Total microbial phospholipid fatty acid concentration in lightly and moderately degraded
+      soils
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: horqin_dissolved
+    label: Dissolved organic carbon pool per unit area in severely degraded soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: horqin_example_edge
+    subject: horqin_owner
+    predicate: has_studied_example
+    object: horqin_soil
+    evidence:
+    - reference: DOI:10.3390/agronomy15040977
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: The researchers enclosed intact monoliths in cylinders, embedded the cylinders in the
+        ground under a rainfall shelter, and sampled the top 10 cm of soil at the end of August 2019.
+  - edge_id: horqin_design_edge
+    subject: horqin_soil
+    predicate: was_studied_under
+    object: horqin_rain
+    evidence:
+    - reference: DOI:10.3390/agronomy15040977
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: The randomized block design compared seven with fourteen water applications between
+        May and August. Both schedules delivered 304 mm in total, with five replicates reported per
+        combination of schedule and grassland degradation class.
+  - edge_id: horqin_total_edge
+    subject: horqin_rain
+    predicate: decreased
+    object: horqin_total
+    evidence:
+    - reference: DOI:10.3390/agronomy15040977
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: Figure 1a marks a lower total soil carbon pool for the seven-event treatment in the
+        lightly and moderately degraded soils. The severely degraded comparison lacks a significance
+        mark.
+  - edge_id: horqin_lipids_edge
+    subject: horqin_rain
+    predicate: decreased
+    object: horqin_lipids
+    evidence:
+    - reference: DOI:10.3390/agronomy15040977
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: Figure 2a shows a lower total microbial phospholipid fatty acid concentration per gram
+        of dry soil with seven events in the lightly and moderately degraded soils.
+  - edge_id: horqin_dissolved_edge
+    subject: horqin_rain
+    predicate: decreased
+    object: horqin_dissolved
+    evidence:
+    - reference: DOI:10.3390/agronomy15040977
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: Figure 1c marks a lower dissolved organic carbon pool for the seven-event treatment
+        in severely degraded soil. The lightly and moderately degraded comparisons in this panel
+        lack a significance mark.
 curation_history:
 - timestamp: '2026-12-11T21:41:23Z'
   curator: codex-gpt-6
@@ -111,4 +193,10 @@ curation_history:
     detailed source locator and explanation, scientific claim, experimental scope and stable
     graph/node/edge identifier. These items are NO_QUOTE, not validated abstract quotations.
     No evidence exception is added; strict evidence revalidation is pending.'
+  llm_assisted: true
+- timestamp: '2026-12-16T05:41:09Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the randomized rainfall comparison to the mesocosm soil record. Scientific review
+    20261216T054005Z-horqin-mesocosm-rainfall.
   llm_assisted: true
