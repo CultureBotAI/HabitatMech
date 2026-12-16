@@ -313,6 +313,9 @@ def _build(out_dir: Path, text_map: PreparedTextMap | None) -> None:
 
     slug_of = {doc["identifier"]: slugify(f"{doc['label']}-{doc['identifier']}") for _, doc in records}
     label_of = {doc["identifier"]: doc["label"] for _, doc in records}
+    # Name external parent terms from the vendored ontology label table.
+    for _row in _slice_labels():
+        label_of.setdefault(_row["term_id"], _row["label"])
     tree_rows = [
         {"id": doc["identifier"], "label": doc["label"], "group": "Habitats",
          "categories": [doc.get("habitat_category") or "Unassigned category"],
@@ -324,13 +327,6 @@ def _build(out_dir: Path, text_map: PreparedTextMap | None) -> None:
          ]}
         for _, doc in records
     ]
-    # A cross-referenced term is usually NOT a record — that is what makes it a
-    # cross-reference — so the corpus cannot name it. Falling back to the
-    # vendored slice is the difference between "ENVO:00002204" and
-    # "anthropogenic contamination feature" on the page.
-    for _row in _slice_labels():
-        label_of.setdefault(_row["term_id"], _row["label"])
-
     by_category: dict[str, list[dict]] = defaultdict(list)
     grounding_counts: Counter = Counter()
     status_counts: Counter = Counter()
