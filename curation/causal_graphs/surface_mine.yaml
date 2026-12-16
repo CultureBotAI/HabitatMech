@@ -70,6 +70,59 @@ causal_graphs:
         with nonoverlapping significance letters under the stated ANOVA/LSD procedure. This
         is estimated amplicon richness in three beakers from one soil composite. Neither restored
         field diversity nor an increased abundance of a named organism is established.
+- graph_id: snowville_quarry_surface_mine_ripping_and_density
+  title: Bulk density after deep ripping in Snowville Quarry soil
+  description: Nine months after deep ripping at Snowville Quarry, the top 5 cm of soil was denser
+    at intersecting rips than it had been before treatment. In one pit on the slope, soil at depths
+    of 20 cm and greater was less dense inside a downslope rip than between rips.
+  nodes:
+  - node_id: snowville_rip_owner
+    label: surface mine soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.6dcf5c1705
+  - node_id: snowville_rip_treatment
+    label: Deep ripping on a grid at Snowville Quarry
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: snowville_rip_surface
+    label: Bulk density in the top 5 cm at intersecting rips
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: snowville_rip_profile
+    label: Bulk density at and below 20 cm in one downslope rip
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: snowville_rip_treatment_edge
+    subject: snowville_rip_owner
+    predicate: was_subject_to
+    object: snowville_rip_treatment
+    evidence:
+    - reference: DOI:10.1016/j.geoderma.2024.116788
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At Snowville Quarry, managers ripped the reclaimed surface-mine soil in two directions
+        in September 2018. The field survey distinguished intersections, single rips and the spaces
+        between them.
+  - edge_id: snowville_rip_surface_edge
+    subject: snowville_rip_treatment
+    predicate: increased
+    object: snowville_rip_surface
+    evidence:
+    - reference: DOI:10.1016/j.geoderma.2024.116788
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Nine months after ripping, surface cores from intersections were denser than the pre-treatment
+        samples (Holm-adjusted p = 0.0008). Table 2 gives 12 intersection samples and 20 pre-treatment
+        samples at the quarry.
+  - edge_id: snowville_rip_profile_edge
+    subject: snowville_rip_treatment
+    predicate: was_associated_with_lower
+    object: snowville_rip_profile
+    evidence:
+    - reference: DOI:10.1016/j.geoderma.2024.116788
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At depths of 20 cm and greater in the downslope profile, bulk density averaged 1.31
+        g cm⁻³ inside the rip and 1.45 g cm⁻³ between rips. These means describe measurements along
+        the profile shown in Figure 4E.
 curation_history:
 - timestamp: '2026-12-11T00:07:36Z'
   curator: codex-gpt-6
@@ -78,3 +131,9 @@ curation_history:
   changes: Add a scoped biochar-incubation graph for biomass-carbon and estimated bacterial
     richness responses in surface-mine soil. Preserve laboratory replication and assay limits;
     no field reclamation or molecular mediator is inferred.
+- timestamp: '2026-12-16T02:51:21Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured surface and subsurface bulk-density responses from Snowville Quarry.
+    Scientific review 20261216T025029Z-cuyahoga-surface-mine-ripping.
+  llm_assisted: true
