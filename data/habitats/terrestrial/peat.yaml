@@ -73,6 +73,57 @@ causal_graphs:
         twice as high in anaerobic as aerobic peat. Methane remained a small part
         of total carbon release; an increase in methane does not imply that total
         gas-carbon release or warming potential increased in this comparison.
+- graph_id: bellechasse_peat_surface_subsidence_after_drainage
+  title: Peat surface subsidence after experimental drainage in a Québec fen
+  description: After drainage lowered the water level in one fen pool by about 20
+    cm, the authors reported surface subsidence of 5 cm at hummocks, 15 cm at lawns
+    and 20 cm at hollows.
+  nodes:
+  - node_id: scb_peat_owner
+    label: wetland peat soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.bcbbbfaedc
+  - node_id: scb_peat_drain
+    label: A fen pool connected to a drainage ditch
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: scb_peat_level
+    label: Water level in the drained pool
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: scb_peat_surface
+    label: Peat surface elevation across hummocks, lawns and hollows
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: scb_peat_drain_edge
+    subject: scb_peat_owner
+    predicate: has_studied_treatment
+    object: scb_peat_drain
+    evidence:
+    - reference: DOI:10.1029/2006GB002715
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: A ditch connected one pool to a drainage network on 10 June 2002. A separate
+        sector of the same poor fen served as the undisturbed comparison.
+  - edge_id: scb_peat_level_edge
+    subject: scb_peat_drain
+    predicate: lowers
+    object: scb_peat_level
+    evidence:
+    - reference: DOI:10.1029/2006GB002715
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors report a drop of approximately 20 cm in the treated pool
+        after the ditch connection.
+  - edge_id: scb_peat_surface_edge
+    subject: scb_peat_drain
+    predicate: is_followed_by_subsidence_of
+    object: scb_peat_surface
+    evidence:
+    - reference: DOI:10.1029/2006GB002715
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Surface elevation fell by 5 cm at hummocks, 15 cm at lawns and 20 cm
+        at hollows in the drained sector. The moving peat surface reduced the water-table
+        change measured relative to the surface.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -119,4 +170,10 @@ curation_history:
     effects from Treat et al. 2014. Preserved the incubation, peat and temperature
     scope; did not turn nonsignificant inoculum differences or substrate correlations
     into causal edges.
+  llm_assisted: true
+- timestamp: '2026-12-16T01:56:29Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the pool drawdown and the observed peat-surface subsidence to the wetland
+    peat soil record. Scientific review 20261216T015521Z-bellechasse-wetland-peat-drawdown.
   llm_assisted: true
