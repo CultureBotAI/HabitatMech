@@ -218,6 +218,76 @@ causal_graphs:
         from fifty plants each, with SE bars. No exact iron concentration is digitized. The
         measurement does not establish the causal contribution of siderophores, a named taxon
         or this iron pool to the shoot response.
+- graph_id: pine_bark_potting_mixture_coir_fraction_and_pore_properties
+  title: Changing the coir fraction altered water capacity, air space and bulk density in a pine-bark
+    potting mixture
+  description: In 15 cm porometer cores, a pine-bark growing medium containing 65% coconut coir retained
+    more water after drainage and had less air space and a lower dry bulk density than the medium
+    containing 25% coir.
+  nodes:
+  - node_id: pine_bark_coir_owner
+    label: agricultural potting mixture
+    node_type: HABITAT
+    grounding: ENVO:03000133
+  - node_id: pine_bark_coir_composition
+    label: Increasing coir from 25% to 65% of pine-bark growing medium by volume
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: pine_bark_coir_water
+    label: Water retained after saturation and free drainage in 15 cm cores
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: pine_bark_coir_air
+    label: Air space after free drainage in 15 cm cores
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: pine_bark_coir_density
+    label: Dry bulk density in the same packed cores
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: pine_bark_coir_comparison_edge
+    subject: pine_bark_coir_owner
+    predicate: was studied under
+    object: pine_bark_coir_composition
+    evidence:
+    - reference: DOI:10.3390/w12020362
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Basiri Jahromi and colleagues prepared pine-bark container substrates with five proportions
+        of coconut coir by volume. They measured the physical properties of three packed cores per
+        formulation in a 15 cm porometer. This comparison selects the 25% and 65% coir blends, both
+        used as growing media in the accompanying hydrangea study.
+  - edge_id: pine_bark_coir_capacity_edge
+    subject: pine_bark_coir_composition
+    predicate: increased
+    object: pine_bark_coir_water
+    evidence:
+    - reference: DOI:10.3390/w12020362
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Table 1 reports that water retained at container capacity rose from 48% by volume with
+        25% coir to 59% with 65% coir. The authors saturated and drained each core and calculated
+        retained water from wet and dry weights. The two means have different pairwise grouping letters,
+        b and a. The overall test across five formulations gives P = 0.0006.
+  - edge_id: pine_bark_coir_airspace_edge
+    subject: pine_bark_coir_composition
+    predicate: decreased
+    object: pine_bark_coir_air
+    evidence:
+    - reference: DOI:10.3390/w12020362
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Table 1 reports 29% air space for 25% coir and 21% for 65% coir, calculated from the
+        drained water volume divided by core volume. The means have different grouping letters, a
+        and b. The overall test gives P = 0.0300.
+  - edge_id: pine_bark_coir_dry_density_edge
+    subject: pine_bark_coir_composition
+    predicate: decreased
+    object: pine_bark_coir_density
+    evidence:
+    - reference: DOI:10.3390/w12020362
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Table 1 reports dry bulk densities of 0.16 and 0.11 g/cm³ for the 25% and 65% coir blends,
+        respectively. The authors measured oven-dry mass per core volume. The two blends have distinct
+        groups b and d in a five-formulation test with P < 0.0001.
 curation_history:
 - timestamp: '2026-12-10T18:52:42Z'
   curator: codex-gpt-6
@@ -235,3 +305,9 @@ curation_history:
     fresh-mass and DTPA-extractable rhizosphere iron responses. Preserve the existing five-edge
     graph, mixed-community/filter-control scope and pooled replicate units; do not infer a sufficient
     iron mediator or transfer this evidence to the narrower compost-soil identity.
+- timestamp: '2026-12-16T09:28:30Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured 25% and 65% coir contrast to the agricultural potting mixture. Scientific
+    review 20261216T092710Z-pine-bark-coir-potting-mixture.
+  llm_assisted: true
