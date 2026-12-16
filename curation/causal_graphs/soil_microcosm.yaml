@@ -79,6 +79,59 @@ causal_graphs:
         treatment/time; error bars are SEM. This is an accumulation response under
         inhibited ammonia oxidation, not evidence that acetylene directly stimulates
         gross organic-nitrogen mineralization.'
+- graph_id: fairbanks_soil_microcosm_pcb_root_amendment
+  title: PCB disappearance after willow or spruce root amendment in Fairbanks soil microcosms
+  description: After 180 days, adding crushed feltleaf willow roots increased the disappearance of
+    several PCB congeners relative to untreated live soil. The white spruce treatment showed no significant
+    additional loss in this comparison.
+  nodes:
+  - node_id: fairbanks_pcb_owner
+    label: soil microcosm
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.853ee40b1d
+  - node_id: fairbanks_pcb_treatments
+    label: Willow and spruce fine-root treatments and untreated live soil
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: fairbanks_pcb_willow
+    label: Greater loss of several extractable PCB congeners with feltleaf willow roots
+    node_type: STATE
+  - node_id: fairbanks_pcb_spruce
+    label: No detectable additional congener loss with white spruce roots
+    node_type: STATE
+  edges:
+  - edge_id: fairbanks_pcb_design_edge
+    subject: fairbanks_pcb_owner
+    predicate: was_represented_in
+    object: fairbanks_pcb_treatments
+    evidence:
+    - reference: DOI:10.1016/j.chemosphere.2011.04.058
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The study compared crushed roots of feltleaf willow (Salix alaxensis) and white spruce
+        (Picea glauca) in separate soil microcosms, using live, unamended soil as the reference.
+        Figure 1 reports six live replicates per treatment.
+  - edge_id: fairbanks_pcb_willow_edge
+    subject: fairbanks_pcb_treatments
+    predicate: showed
+    object: fairbanks_pcb_willow
+    evidence:
+    - reference: DOI:10.1016/j.chemosphere.2011.04.058
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At day 180 several congeners, including PCB 77, 105 and 169, had significantly greater
+        losses with willow roots than in untreated soil (p < 0.05). The result concerns extractable
+        compounds in the soil.
+  - edge_id: fairbanks_pcb_spruce_edge
+    subject: fairbanks_pcb_treatments
+    predicate: showed
+    object: fairbanks_pcb_spruce
+    evidence:
+    - reference: DOI:10.1016/j.chemosphere.2011.04.058
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In the comparison with untreated live soil, white spruce roots did not significantly
+        increase congener disappearance at the 180-day endpoint. This is the result of that comparison
+        and does not establish equivalence.
 curation_history:
 - timestamp: '2026-12-10T11:13:45Z'
   curator: codex-gpt-6
@@ -91,3 +144,9 @@ curation_history:
     combined nitrite-plus-nitrate and ammonium endpoints. No bacterial/archaeal dominance,
     protein instance or direct enzyme mechanism is inferred. Definition citation corrections
     are recorded separately in maintained tables and session history; see issue #2383.'
+- timestamp: '2026-12-16T03:54:06Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured root-treatment responses alongside the existing acetylene experiment.
+    Scientific review 20261216T035301Z-fairbanks-soil-microcosm-willow.
+  llm_assisted: true
