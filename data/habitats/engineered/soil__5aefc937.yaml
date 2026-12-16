@@ -73,6 +73,69 @@ causal_graphs:
         P<0.05. Select this same-day treatment contrast, not a before/after effect
         or a claim that every non-rhizosphere treatment is indistinguishable. No numeric
         fold change, plant-growth mediation or universal field effect is assigned.
+- graph_id: kleve_growth_chamber_grassland_soil_nitrogen_addition
+  title: Nitrogen addition increased extractable soil nitrogen and nitrous oxide emissions
+    from planted pots
+  description: After 100 days, grassland soil in the highest fertilizer treatment
+    contained more extractable inorganic and organic nitrogen than the control. The
+    planted pots also released more nitrous oxide over the experiment.
+  nodes:
+  - node_id: kleve_chamber_soil_owner
+    label: plant growth chamber soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.e9844fc187
+  - node_id: kleve_chamber_soil_treatment
+    label: Four mineral nitrogen additions to pots holding ryegrass sods and grassland
+      soil
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: kleve_chamber_soil_pools
+    label: Higher concentrations of extractable inorganic and organic nitrogen in
+      soil at final harvest
+    node_type: STATE
+  - node_id: kleve_chamber_soil_flux
+    label: Higher cumulative nitrous oxide emissions from planted soil pots over 100
+      days
+    node_type: STATE
+  edges:
+  - edge_id: kleve_chamber_soil_setting_edge
+    subject: kleve_chamber_soil_owner
+    predicate: was studied under
+    object: kleve_chamber_soil_treatment
+    evidence:
+    - reference: DOI:10.3390/s17071483
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Knoblauch and colleagues placed intact perennial ryegrass sods and sieved
+        Ah-horizon soil from a Lower Rhine grassland in pots in a programmable plant
+        growth chamber. They assigned four calcium ammonium nitrate treatments in
+        a randomized block design with seven pots per treatment. The total amounts
+        were equivalent to 0, 85, 170 and 340 kg N per hectare, applied in four portions
+        over 100 days.
+  - edge_id: kleve_chamber_soil_pool_edge
+    subject: kleve_chamber_soil_treatment
+    predicate: increased at the highest addition
+    object: kleve_chamber_soil_pools
+    evidence:
+    - reference: DOI:10.3390/s17071483
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At the final harvest, the soil in the highest nitrogen treatment contained
+        a mean of 12.8 micrograms of extractable inorganic N per gram, compared with
+        8.9 in the control. Extractable organic N averaged 34.5 and 22.8 micrograms
+        per gram, respectively. The control and highest treatment differed significantly
+        for both measurements (Table 2, seven replicates).
+  - edge_id: kleve_chamber_soil_emission_edge
+    subject: kleve_chamber_soil_treatment
+    predicate: increased at the highest addition
+    object: kleve_chamber_soil_flux
+    evidence:
+    - reference: DOI:10.3390/s17071483
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Over 100 days the pots receiving the largest addition emitted significantly
+        more cumulative nitrous oxide than the unfertilized pots and those receiving
+        85 kg N per hectare (Figure 4A, Results section 3.3). The authors note that
+        the gas measurements could have missed short peaks just after fertilization.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -147,4 +210,10 @@ curation_history:
     experimental scope and stable graph/node/edge identifier. These items are NO_QUOTE,
     not validated abstract quotations. No evidence exception is added; strict evidence
     revalidation is pending.'
+  llm_assisted: true
+- timestamp: '2026-12-16T10:47:20Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the fertilizer comparison for the two measured soil nitrogen pools
+    and cumulative nitrous oxide from the planted pots. Scientific review 20261216T104625Z-growth-chamber-grassland-soil-nitrogen.
   llm_assisted: true
