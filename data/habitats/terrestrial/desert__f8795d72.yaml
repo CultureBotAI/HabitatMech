@@ -216,6 +216,73 @@ causal_graphs:
       notes: Methods §2.3 and Figure 3e. The plotted means and standard errors describe
         four field plots per water level. Natural rain marked on May 13 came later.
         The measurement does not partition the sources of soil CO₂.
+- graph_id: fort_irwin_desert_soil_trampling_and_wind_erosion
+  title: Foot traffic and wind erosion of Mojave Desert soils at Fort Irwin
+  description: Trampling lowered the wind erosion threshold and increased sediment
+    production in Fort Irwin desert soils. Each effect was statistically detectable
+    at four of five sites, with different exceptions.
+  nodes:
+  - node_id: fort_irwin_soil_owner
+    label: desert soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.e2cd238930
+  - node_id: fort_irwin_soil_trial
+    label: Randomized foot traffic on Mojave Desert soil at Fort Irwin
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: fort_irwin_soil_threshold
+    label: Threshold friction velocity for soil-particle movement
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: fort_irwin_soil_sediment
+    label: Sediment collected during field wind-tunnel runs
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: fort_irwin_soil_rocks
+    label: Ground cover by rocks larger than 1 mm
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: fort_irwin_soil_trial_edge
+    subject: fort_irwin_soil_owner
+    predicate: was tested under
+    object: fort_irwin_soil_trial
+    evidence:
+    - reference: DOI:10.1002/esp.1372
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At five Fort Irwin sites in the Mojave Desert, Belnap and colleagues
+        tested 24 pairs of plots in spring 2000. Within each block they randomly assigned
+        one plot to foot traffic and kept the other untrampled. A portable wind tunnel
+        tested the soil surface.
+  - edge_id: fort_irwin_soil_threshold_edge
+    subject: fort_irwin_soil_trial
+    predicate: lowered at four of five sites
+    object: fort_irwin_soil_threshold
+    evidence:
+    - reference: DOI:10.1002/esp.1372
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Compared with untrampled plots, trampling lowered the friction velocity
+        needed to start soil-particle movement by 84%, 72%, 50% and 43% at sites C1,
+        C2, C3 and D1, respectively. The D2 contrast was not statistically significant.
+  - edge_id: fort_irwin_soil_sediment_edge
+    subject: fort_irwin_soil_trial
+    predicate: increased at four of five sites
+    object: fort_irwin_soil_sediment
+    evidence:
+    - reference: DOI:10.1002/esp.1372
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The wind tunnel collected significantly more sediment from trampled plots
+        at C2, C3, D1 and D2. C1 also had a higher mean after trampling, but its contrast
+        was not statistically significant.
+  - edge_id: fort_irwin_soil_rocks_edge
+    subject: fort_irwin_soil_trial
+    predicate: reduced at four of five sites
+    object: fort_irwin_soil_rocks
+    evidence:
+    - reference: DOI:10.1002/esp.1372
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Trampled plots had significantly less surface cover by rocks larger than
+        1 mm at C1, C2, C3 and D2. D1 showed no significant difference.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -288,4 +355,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the randomized Gansu field comparison of bare-soil moisture and surface
     CO₂ efflux after 5.8 mm added rainfall. Scientific review 20261216T015400Z-gansu-desert-soil-rain.
+  llm_assisted: true
+- timestamp: '2026-12-16T17:48:40Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured site-specific changes in wind erosion threshold, sediment
+    production and rock cover. Scientific review 20261216T174737Z-fort-irwin-desert-soil-wind.
   llm_assisted: true
