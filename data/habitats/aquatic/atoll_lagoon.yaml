@@ -18,6 +18,52 @@ source_attestations:
   source_label: Atoll lagoon
   source_path: Environmental > Aquatic > Marine > Atoll lagoon
   notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: apataki_july_2022_atoll_lagoon_surge
+  title: Lagoon water level during the July 2022 swell at Apataki Atoll
+  description: Pressure records inside and outside the lagoon captured a single large
+    swell in the western Tuamotu Archipelago, French Polynesia.
+  nodes:
+  - node_id: apataki_atoll_lagoon
+    label: atoll lagoon
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.603ed7e7eb
+    description: The lagoon inside the coral rim of Apataki Atoll, connected to the
+      ocean by two deep passes on its western side.
+  - node_id: apataki_mid_july_2022_swell
+    label: Mid-July 2022 swell at Apataki Atoll
+    node_type: ENVIRONMENTAL_FACTOR
+    description: Significant wave height at the southern outer reef reached approximately
+      4 m during this event.
+  - node_id: apataki_lagoon_surge_relative_to_record_mean
+    label: Lagoon water-level surge relative to the local record mean
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The surge component of the lagoon pressure record, expressed in metres
+      relative to the local water-level baseline.
+  edges:
+  - edge_id: apataki_atoll_lagoon_experienced_july_swell
+    subject: apataki_atoll_lagoon
+    predicate: experienced
+    object: apataki_mid_july_2022_swell
+    evidence:
+    - reference: DOI:10.5194/essd-15-5553-2023
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Bruyère et al. (2023), sections 3.3 and 6.3 and Figures 6 and 11a. The
+        southern outer-reef station O1 recorded the large incident waves while instruments
+        monitored the lagoon.
+  - edge_id: apataki_july_swell_coincided_with_lagoon_surge
+    subject: apataki_mid_july_2022_swell
+    predicate: coincided_with
+    object: apataki_lagoon_surge_relative_to_record_mean
+    evidence:
+    - reference: DOI:10.5194/essd-15-5553-2023
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Section 6.3 and Figure 11 show a positive lagoon surge of approximately
+        0.50 m around 15 July. The outer-reef surge stayed close to zero at the lagoon
+        peak. Section 5 describes the mean-depth reference for each pressure record.
+        The two stations observed a single event.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -39,3 +85,10 @@ curation_history:
     enclosed by a coral atoll. Define under ENVO:00000038 (lagoon) with parent_mode
     REPLACE (PMID 26000478; DOI:10.1126/science.1261359). Path: Environmental > Aquatic
     > Marine > Atoll lagoon'
+- timestamp: '2026-12-16T00:46:42Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the July 2022 Apataki field observations of southern outer-reef waves
+    and relative lagoon surge from Bruyère et al., sections 3.3, 5 and 6.3 and Figure
+    11. Scientific review reviews/structured/20261216T004553Z-apataki-atoll-lagoon-swell/review.yaml.
+  llm_assisted: true
