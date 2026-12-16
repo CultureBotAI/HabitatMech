@@ -22,6 +22,12 @@ curation_history:
     stable identities, treatment directions, assay scope, source evidence and earlier history.
     No new graph or independent experiment is added.
   llm_assisted: true
+- timestamp: '2026-12-16T20:48:19Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the ex situ rewetting comparison of intergranular biomaterial and pore fractions
+    in intact Gurbantunggut crust material. Scientific review 20261216T204719Z-gurbantunggut-soil-particle-biofilm.
+  llm_assisted: true
 causal_graphs:
 - graph_id: soil_biofilm_hu2026_inoculation_eps_water_sorption
   title: Bacterial inoculation increases extractable matrix material and alters dry-soil water
@@ -111,3 +117,64 @@ causal_graphs:
         check: the reported mutants show different biofilm phenotypes, but accession, construction
         and complementation evidence were not resolved, so neither gene necessity nor EPS-only
         mediation is asserted.'
+- graph_id: soil_biofilm_li2025_gurbantunggut_hydration_and_intergranular_pores
+  title: Rewetting expands the visible biomaterial fraction and reduces pore space in Gurbantunggut
+    soil crusts
+  description: In three subsamples of field-collected desert crust, laboratory rewetting increased
+    the fraction of the scanned near-surface volume occupied by filaments and their extracellular
+    matrix and decreased its pore fraction. Both quantities were estimated from the same reconstructed
+    images.
+  nodes:
+  - node_id: soil_biofilm_li2025_owner
+    label: soil biofilm
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.331b32cbb4
+  - node_id: soil_biofilm_li2025_rewetting
+    label: Laboratory rewetting of fixed, field-collected crust subsamples
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: soil_biofilm_li2025_biomaterial
+    label: Near-surface volume fraction occupied by filaments and extracellular matrix
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: soil_biofilm_li2025_pore
+    label: Near-surface pore volume fraction among crust particles
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: soil_biofilm_li2025_context_edge
+    subject: soil_biofilm_li2025_owner
+    predicate: was examined by
+    object: soil_biofilm_li2025_rewetting
+    evidence:
+    - reference: DOI:10.1016/j.xinn.2025.100947
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Li et al. collected dry cyanobacterial crusts from leeward dune slopes in the Gurbantunggut
+        Desert in October 2023. Figure 4B/E shows filaments and extracellular polymeric matrix among
+        sand grains. Panels P/Q identify the same particle pairs and nearby filament or matrix features
+        in dry and wet sections. The graph concerns this intergranular biofilm. Three fixed and stained
+        crust subsamples from the field material were each scanned dry and again after rewetting
+        in the laboratory. Figure 4 used material collected before the separate wet-incubation experiment.
+        The analysis compared the upper 200 image slices below the surface in each subsample.
+  - edge_id: soil_biofilm_li2025_biomaterial_edge
+    subject: soil_biofilm_li2025_rewetting
+    predicate: increases
+    object: soil_biofilm_li2025_biomaterial
+    evidence:
+    - reference: DOI:10.1016/j.xinn.2025.100947
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In the near-surface volumes, the average fraction occupied by imaged biomaterial increased
+        from 4.5% dry to 25.0% after rewetting. Dry scans pooled filaments and extracellular polymeric
+        substances. Wet scans resolved them separately. Figure 4G gives means and standard deviations
+        for three subsamples and marks the dry–wet difference at P < 0.05.
+  - edge_id: soil_biofilm_li2025_porosity_edge
+    subject: soil_biofilm_li2025_rewetting
+    predicate: decreases
+    object: soil_biofilm_li2025_pore
+    evidence:
+    - reference: DOI:10.1016/j.xinn.2025.100947
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The fraction of the imaged near-surface crust volume classified as pores decreased from
+        37.3% dry to 15.9% after rewetting. Figure 4G gives means and standard deviations for the
+        three subsamples and marks the difference at P < 0.05. The denominator is the analyzed crust
+        volume, including mineral grains.
