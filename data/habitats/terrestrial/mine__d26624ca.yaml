@@ -86,6 +86,79 @@ causal_graphs:
         sentence is not propagated. The whole-preparation response cannot be assigned
         specifically to living inoculum, a named organism, plant effects or a biochemical
         pathway, and no field outcome or quantitative effect size is asserted.
+- graph_id: schuylkill_mine_soil_stehouwer2010_field_amendments
+  title: Mine-soil pH and total carbon under two reclamation treatments in Pennsylvania
+  description: Two reclamation treatments at an abandoned Pennsylvania coal mine yielded
+    different surface-soil pH and total carbon concentrations three years after application.
+  nodes:
+  - node_id: stehouwer_schuylkill_mine_soil
+    label: mine soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.17a7055549
+    description: Stehouwer et al. worked at an abandoned coal surface mine in Schuylkill
+      County, Pennsylvania. The soil was a very channery sandy loam classified as
+      a strip-mine Udorthent, with coal fragments in the spoil.
+  - node_id: stehouwer_schuylkill_compost_lime_comparison
+    label: Lower compost rate versus limestone and fertilizer
+    node_type: EXPERIMENTAL_FACTOR
+    description: In 2006 the field experiment assigned five reclamation treatments
+      in four randomized complete blocks. The selected comparison is the lower compost
+      rate (Compost 1, composted poultry manure with woody and leaf material) versus
+      the standard limestone and inorganic fertilizer treatment. Each treatment had
+      four plots; the plots were also seeded and straw-mulched.
+  - node_id: stehouwer_schuylkill_surface_ph
+    label: Surface mine-soil pH
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Soil pH in the upper 5 cm of the treated mine soil.
+  - node_id: stehouwer_schuylkill_surface_total_c
+    label: Surface mine-soil total carbon concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Total carbon measured by combustion, expressed as grams of carbon
+      per kilogram of soil.
+  edges:
+  - edge_id: stehouwer_mine_soil_in_field_comparison
+    subject: stehouwer_schuylkill_mine_soil
+    predicate: was_studied_under
+    object: stehouwer_schuylkill_compost_lime_comparison
+    description: Stehouwer et al. worked at an abandoned coal surface mine in Schuylkill
+      County, Pennsylvania. The soil was a very channery sandy loam classified as
+      a strip-mine Udorthent, with coal fragments in the spoil. In 2006 the field
+      experiment assigned five reclamation treatments in four randomized complete
+      blocks. The selected comparison is the lower compost rate (Compost 1, composted
+      poultry manure with woody and leaf material) versus the standard limestone and
+      inorganic fertilizer treatment. Each treatment had four plots; the plots were
+      also seeded and straw-mulched.
+    evidence:
+    - reference: DOI:10.21000/JASMR10011184
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods, pp. 1188–1191 and Table 1. Plot treatments were assigned in
+        four complete blocks on one mine site.
+  - edge_id: stehouwer_compost_higher_mine_soil_ph
+    subject: stehouwer_schuylkill_compost_lime_comparison
+    predicate: resulted_in_higher
+    object: stehouwer_schuylkill_surface_ph
+    description: Three years after reclamation, the 0–5 cm soil had pH 7.28 with Compost
+      1 and 6.99 with the conventional amendment.
+    evidence:
+    - reference: DOI:10.21000/JASMR10011184
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Table 2, p. 1192. The pH values carry distinct letters at α = 0.05. Each
+        plot supplied one five-core composite.
+  - edge_id: stehouwer_compost_higher_mine_soil_total_c
+    subject: stehouwer_schuylkill_compost_lime_comparison
+    predicate: resulted_in_higher
+    object: stehouwer_schuylkill_surface_total_c
+    description: Total carbon in 0–5 cm soil was 94.2 g/kg under Compost 1 and 48.1
+      g/kg under limestone and fertilizer in 2009.
+    evidence:
+    - reference: DOI:10.21000/JASMR10011184
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods, p. 1191 and Table 2, p. 1192. The reported concentrations are
+        in distinct statistical groups at α = 0.05. The combustion measurement includes
+        carbon from multiple sources in the mine soil.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -141,4 +214,10 @@ curation_history:
     is retained, with no numerical effect size or inferred restoration benefit. Preserve
     the cited intervention, measured endpoint and inference limits; this example does
     not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-16T03:17:33Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the Schuylkill County field comparison of mine-soil pH and total
+    carbon under Compost 1 and limestone plus fertilizer. Scientific review 20261216T031625Z-schuylkill-mine-soil.
   llm_assisted: true
