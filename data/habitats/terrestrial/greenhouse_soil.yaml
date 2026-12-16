@@ -134,6 +134,90 @@ causal_graphs:
         reduction, but this graph retains direction only. The comparison does not
         identify a particular fungal mediator or establish a lasting response after
         subsequent crops.
+- graph_id: shunyi_greenhouse_soil_irrigation_drainage_and_root_zone_nitrogen
+  title: Irrigation and fertilizer effects on drainage and root-zone nitrogen in greenhouse
+    soil in Shunyi
+  description: In a randomized greenhouse plot trial, applying less irrigation water
+    reduced collected drainage at most sampling times. Higher nitrogen fertilizer
+    input generally increased mineral nitrogen in the upper 20 cm of soil, particularly
+    in the winter–spring crop.
+  nodes:
+  - node_id: shunyi_owner
+    label: greenhouse soil
+    node_type: HABITAT
+    grounding: ENVO:00005780
+  - node_id: shunyi_site
+    label: Soil of cucumber plots in a solar greenhouse in Shunyi, Beijing
+    node_type: HABITAT
+  - node_id: shunyi_irrigation
+    label: Lower-volume irrigation schedule compared with conventional irrigation
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: shunyi_drainage
+    label: Volume of drainage water collected by lysimeters
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: shunyi_fertilizer
+    label: Higher conventional nitrogen input compared with the soil-budgeted fertilizer
+      rate
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: shunyi_mineral_n
+    label: Mineral nitrogen in soil sampled at 0–20 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: shunyi_example_edge
+    subject: shunyi_owner
+    predicate: has_studied_example
+    object: shunyi_site
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0204570
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Li et al. followed two successive cucumber crops in soil plots inside
+        a Shunyi solar greenhouse. They assigned four combinations of irrigation and
+        nitrogen rate in randomized blocks, with four replicate plots per combination.
+  - edge_id: shunyi_irrigation_factor_edge
+    subject: shunyi_site
+    predicate: was_studied_under
+    object: shunyi_irrigation
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0204570
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At each nitrogen rate, seasonal totals were 1,950 versus 2,850 cubic
+        metres per hectare in autumn–winter and 2,625 versus 3,675 in winter–spring
+        for the lower and conventional irrigation schedules, respectively (Table 1).
+  - edge_id: shunyi_leachate_response_edge
+    subject: shunyi_irrigation
+    predicate: reduced
+    object: shunyi_drainage
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0204570
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Less water drained at most sampling times under the lower-volume schedule
+        (Figure 3). Table 3 reports irrigation main effects for leachate volume in
+        both seasons (F = 560.1 and 69.7, both P < 0.001).
+  - edge_id: shunyi_fertilizer_factor_edge
+    subject: shunyi_site
+    predicate: was_studied_under
+    object: shunyi_fertilizer
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0204570
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The design crossed two nitrogen rates with each irrigation schedule.
+        Phosphorus and potassium fertilizer inputs were held equal among treatments.
+  - edge_id: shunyi_mineral_n_response_edge
+    subject: shunyi_fertilizer
+    predicate: generally_increased
+    object: shunyi_mineral_n
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0204570
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Mineral nitrogen in the upper 20 cm was generally higher under conventional
+        nitrogen input, especially during winter–spring (Figure 2C–D). Table 2 reports
+        a fertilizer main effect (F = 84.33) and a fertilizer-by-season interaction
+        (F = 19.26), both P < 0.001.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -168,3 +252,9 @@ curation_history:
   changes: Add one inspected field-treatment graph with three parallel measured responses.
     Preserve experimental conditions, assay scope and the original source-derived
     identity and taxon projection; do not infer untested biological mediation.
+- timestamp: '2026-12-16T04:34:38Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Shunyi greenhouse trial and preserve the earlier greenhouse soil
+    treatment graph. Scientific review 20261216T043355Z-shunyi-greenhouse-drainage.
+  llm_assisted: true
