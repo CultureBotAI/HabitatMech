@@ -65,6 +65,65 @@ causal_graphs:
         it does not assign unreported point-specific P values, numerical effect sizes or mechanisms.
         The authors use one-way ANOVA with LSD comparisons; no separate allocation of the response
         to canopy removal versus debris removal is possible.
+- graph_id: bifor_temperate_forest_bulk_soil_co2_ammonium_and_microbial_biomass
+  title: Higher ammonium and microbial biomass carbon in temperate forest bulk soil under elevated
+    atmospheric CO₂
+  description: In August of the sixth enrichment season, bulk soil from the elevated-CO₂ forest arrays
+    contained more extractable ammonium nitrogen and microbial biomass carbon on average than bulk
+    soil from ambient-air arrays.
+  nodes:
+  - node_id: bifor_bulk_soil_owner
+    label: temperate forest bulk soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.452b64e218
+  - node_id: bifor_bulk_soil_co2
+    label: Forest exposure to elevated atmospheric CO₂
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: bifor_bulk_soil_ammonium
+    label: Extractable ammonium nitrogen in the bulk soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: bifor_bulk_soil_microbialc
+    label: Microbial biomass carbon in the bulk soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: bifor_bulk_soil_treatment_edge
+    subject: bifor_bulk_soil_owner
+    predicate: was sampled under
+    object: bifor_bulk_soil_co2
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2024.109537
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Rumeau and colleagues compared three forest arrays supplied with elevated atmospheric
+        carbon dioxide and three ambient-air arrays at BIFoR FACE in central England. The arrays
+        were in a mature oak-dominated temperate forest. In the sixth growing season, daytime enrichment
+        averaged 135 ± 24 ppm above ambient (mean ± SD). On 13 August 2022 the researchers collected
+        organic-horizon soil from three plots per array, combining three cores per plot after removing
+        surface litter. After gently shaking roots, they separated adhering rhizosphere material
+        from the remaining bulk soil. Table 1 gives nine plot samples per treatment, with three independently
+        treated arrays per group.
+  - edge_id: bifor_bulk_soil_ammonium_edge
+    subject: bifor_bulk_soil_co2
+    predicate: had a higher measured mean for
+    object: bifor_bulk_soil_ammonium
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2024.109537
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Extractable ammonium nitrogen in bulk soil averaged 3.8 ± 0.7 µg N/g soil in ambient
+        arrays and 6.9 ± 1.1 in enriched arrays (means ± SE). Table 1 reports P < 0.001 for the treatment
+        across fractions and P = 0.24 for its interaction with soil fraction.
+  - edge_id: bifor_bulk_soil_biomass_edge
+    subject: bifor_bulk_soil_co2
+    predicate: had a higher measured mean for
+    object: bifor_bulk_soil_microbialc
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2024.109537
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Bulk-soil microbial biomass carbon averaged 695 ± 62 µg C/g soil in ambient arrays and
+        969 ± 79 in enriched arrays (means ± SE). Table 1 reports P = 0.02 for the treatment across
+        soil fractions and P = 0.36 for the interaction.
 curation_history:
 - timestamp: '2026-12-10T16:58:27Z'
   curator: codex-gpt-6
@@ -89,4 +148,10 @@ curation_history:
     Apply only the reviewed type/wording substitutions for temperate_forest_bulk_august_microbial_biomass_carbon;
     preserve stable identities, treatment directions, assay scope, source evidence and earlier
     history. No new graph or independent experiment is added.
+  llm_assisted: true
+- timestamp: '2026-12-16T12:28:22Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the bulk-soil ammonium and microbial biomass carbon measurements from the forest CO₂
+    experiment. Scientific review 20261216T122718Z-bifor-temperate-forest-bulk-soil.
   llm_assisted: true
