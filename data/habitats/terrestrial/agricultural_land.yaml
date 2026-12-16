@@ -138,6 +138,75 @@ causal_graphs:
         standard-error bars. This supports inhibitor-sensitive carbon incorporation
         in the assayed population; it does not identify the molecular binding target
         of DCD.'
+- graph_id: shihezi_loam_cotton_irrigation_salinity
+  title: Irrigation salinity increased soil salinity in a loam cotton field near Shihezi
+  description: Over two cotton seasons near Shihezi, saline irrigation produced higher
+    measured conductivity in soil extracts and larger estimated seasonal gains in
+    profile salt storage than low-salinity irrigation at the same quota. Each treatment
+    had one plot in each of four blocks.
+  nodes:
+  - node_id: shihezi_loam_owner
+    label: loam agricultural land
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.41a1abb4c2
+  - node_id: shihezi_loam_irrigation
+    label: Low- and high-salinity drip irrigation at the same field quota
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: shihezi_loam_ec
+    label: Seasonal saturated-paste extract conductivity of the covered 0–60 cm soil
+      in the cotton rows
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: shihezi_loam_storage
+    label: Estimated seasonal change in 0–100 cm soil salt storage across the covered
+      and bare strips
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: shihezi_loam_site_edge
+    subject: shihezi_loam_owner
+    predicate: was represented by field plots receiving
+    object: shihezi_loam_irrigation
+    evidence:
+    - reference: DOI:10.3390/w18222880
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Near Shihezi, northern Xinjiang, a cotton field with 38% sand, 44% silt
+        and 18% clay in the upper 60 cm was drip irrigated under film. Four randomized
+        complete blocks each had one plot for every combination of three water salinities
+        and two irrigation quotas. The same 24 plots retained their treatments in
+        2024 and 2025. At full quota, the paired treatments received 460 mm in 2024
+        and 500 mm in 2025. The lower-salinity water measured 0.9 dS/m both years
+        and the higher-salinity water 6.8 and 7.2 dS/m, respectively.
+  - edge_id: shihezi_loam_ec_edge
+    subject: shihezi_loam_irrigation
+    predicate: altered measured
+    object: shihezi_loam_ec
+    evidence:
+    - reference: DOI:10.3390/w18222880
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At full irrigation quota, seasonal mean soil-extract conductivity under
+        film in the upper 60 cm was 3.42 ± 0.23 versus 4.62 ± 0.43 dS/m in 2024, and
+        3.04 ± 0.21 versus 6.16 ± 0.06 in 2025, for lower- and higher-salinity irrigation,
+        respectively (means ± SE; four plots per treatment). Conductivity was measured
+        on saturated-paste extracts at 25 °C. Five sampling dates contributed to the
+        time-weighted seasonal mean. Table 2 gives separate Tukey groups for the lower
+        and higher salinity treatments in both years (P < 0.05).
+  - edge_id: shihezi_loam_storage_edge
+    subject: shihezi_loam_irrigation
+    predicate: altered estimated
+    object: shihezi_loam_storage
+    evidence:
+    - reference: DOI:10.3390/w18222880
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the 0–100 cm soil profile, the estimated pre-sowing to harvest increase
+        in stored salt averaged 1.6 ± 0.7 versus 17.2 ± 0.6 t/ha in 2024 and 2.5 ±
+        0.6 versus 18.8 ± 0.5 t/ha in 2025, under lower- and higher-salinity irrigation
+        at full quota (means ± SE; four plots per treatment). The authors calculated
+        the change from measured extract conductivity, layer thickness, bulk density
+        and a fixed conductivity-to-salt conversion. They weighted covered and uncovered
+        soil by area (90% and 10%). The two treatments had different Tukey groups
+        within each season (P < 0.05).
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -197,4 +266,10 @@ curation_history:
     with a stable reference to the shared experimental example. Preserve the non-independence
     qualification, graph/node/edge identifiers, all scientific claims, evidence and
     prior events.'
+  llm_assisted: true
+- timestamp: '2026-12-16T15:51:20Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the full-quota Shihezi field irrigation comparison to the loam agricultural
+    land record. Scientific review 20261216T155109Z-shihezi-loam-irrigation-salinity.
   llm_assisted: true
