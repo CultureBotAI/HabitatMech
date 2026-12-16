@@ -281,6 +281,71 @@ causal_graphs:
         and group c versus CK group a. The selected endpoints are parallel responses
         to the fertilizer regime, not a causal chain among enzymes. The study’s fitted
         structural-equation paths do not establish the proposed mediators experimentally.'
+- graph_id: stubai_mountain_meadow_rain_exclusion
+  title: Soil drying and extractable nitrate under rain exclusion in a Stubai mountain
+    meadow
+  description: Rain exclusion at a Stubai Valley mountain meadow reduced shallow soil
+    water content and lowered the pre-mowing extractable nitrate pool relative to
+    nearby controls.
+  nodes:
+  - node_id: stubai_meadow_habitat
+    label: meadow ecosystem
+    node_type: HABITAT
+    description: The managed mountain meadow near Neustift in the Stubai Valley, Austria,
+      at 1,850 m elevation as reported by Fuchslueger and colleagues.
+    grounding: ENVO:00000108
+  - node_id: stubai_meadow_shelters
+    label: Eight weeks of summer rain exclusion
+    node_type: EXPERIMENTAL_FACTOR
+    description: Sheltered meadow plots and nearby unsheltered controls in summer
+      2010.
+  - node_id: stubai_meadow_water
+    label: Volumetric soil water content at 5 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The measured water volume fraction of the meadow soil at 5 cm depth.
+  - node_id: stubai_meadow_nitrate
+    label: Water-extractable nitrate in the upper 10 cm of meadow soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The nitrate pool measured in field-collected soil before mowing.
+  edges:
+  - edge_id: stubai_meadow_experiment
+    subject: stubai_meadow_habitat
+    predicate: hosted
+    object: stubai_meadow_shelters
+    evidence:
+    - reference: PMID:24171922
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Three rain shelters excluded precipitation for eight weeks at a mown
+        mountain meadow near Neustift in the Austrian Stubai Valley, June 16 to August
+        11, 2010. The authors compared sheltered plots with nearby controls and reported
+        363 mm of excluded rainfall. The same plots had experienced a similar drought
+        treatment the previous year.
+  - edge_id: stubai_meadow_surface_drying
+    subject: stubai_meadow_shelters
+    predicate: reduced
+    object: stubai_meadow_water
+    evidence:
+    - reference: PMID:24171922
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: During rain exclusion, volumetric soil water content at 5 cm depth in
+        sheltered plots fell from 48.4% to 14.1%. The controls ranged from 38.8% to
+        53.3% during the same period. The sheltered plots started slightly drier.
+        The published range for controls covers the entire period.
+  - edge_id: stubai_meadow_nitrate_contrast
+    subject: stubai_meadow_shelters
+    predicate: reduced_before_mowing
+    object: stubai_meadow_nitrate
+    evidence:
+    - reference: PMID:24171922
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Before mowing, mean water-extractable soil nitrate was 55.4% lower in
+        the sheltered treatment than in controls (Table 1a, P < 0.05). Each soil sample
+        combined material from two collars to 10 cm depth. Nitrate was quantified
+        by ion chromatography of a water extract. The post-mowing drought contrast
+        was nonsignificant (Table 1b).
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -311,4 +376,10 @@ curation_history:
     phosphorus action, field carbon flux or mediation by community associations. Preserve
     the cited intervention, measured endpoint and inference limits; this example does
     not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-16T16:55:03Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Stubai meadow soil-water and pre-mowing extractable nitrate responses
+    to the 2010 field rain-exclusion experiment. Scientific review 20261216T165431Z-stubai-meadow-rain-exclusion.
   llm_assisted: true
