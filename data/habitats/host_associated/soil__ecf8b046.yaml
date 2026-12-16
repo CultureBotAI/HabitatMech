@@ -93,6 +93,61 @@ causal_graphs:
         alone are separate arms; neither is used to assign this combined-treatment
         effect to one component. Supplementary Table S1 was not acquired, and no extra
         statistic is inferred from it.
+- graph_id: belgian_potato_tuber_adhering_soil_at_harvest
+  title: Soil moisture and clay content in relation to soil adhering to harvested
+    potato tubers
+  description: Across mechanized harvests in Belgian potato fields, wetter ridge soil
+    and greater clay content each predicted a higher dry mass of soil remaining on
+    tubers per unit net potato mass.
+  nodes:
+  - node_id: belgian_potato_adhering_soil_owner
+    label: stem tuber-associated soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.61fa6361ee
+  - node_id: belgian_potato_adhering_soil_water
+    label: Gravimetric water content of the potato ridge soil at harvest
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: belgian_potato_adhering_soil_clay
+    label: Clay fraction of the potato ridge soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: belgian_potato_adhering_soil_load
+    label: Dry mass of soil attached per unit net mass of harvested tubers
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: belgian_potato_adhering_soil_material_edge
+    subject: belgian_potato_adhering_soil_owner
+    predicate: was quantified by
+    object: belgian_potato_adhering_soil_load
+    evidence:
+    - reference: DOI:10.1016/j.still.2005.02.016
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Ruysschaert and colleagues sampled mechanized potato harvests on 29 field
+        plots in Belgium. They removed loose clods and stones, washed the tubers,
+        and estimated the dry mass of adhering soil per unit net potato mass. They
+        measured gravimetric water content and texture in the ridges.
+  - edge_id: belgian_potato_adhering_soil_moisture_edge
+    subject: belgian_potato_adhering_soil_water
+    predicate: was positively associated with
+    object: belgian_potato_adhering_soil_load
+    evidence:
+    - reference: DOI:10.1016/j.still.2005.02.016
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Across 48 sampling observations with the adhering fraction measured,
+        wetter ridge soil was associated with more dry soil attached per unit net
+        potato mass. The simple linear regression gave R² = 0.51 and P < 0.0001.
+  - edge_id: belgian_potato_adhering_soil_texture_edge
+    subject: belgian_potato_adhering_soil_clay
+    predicate: was positively associated with
+    object: belgian_potato_adhering_soil_load
+    evidence:
+    - reference: DOI:10.1016/j.still.2005.02.016
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Ridge soil with a higher clay percentage was also associated with more
+        adhering dry soil per unit net potato mass in a separate simple regression
+        (48 observations, R² = 0.15, P = 0.007).
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -147,4 +202,10 @@ curation_history:
     experimental scope and stable graph/node/edge identifier. These items are NO_QUOTE,
     not validated abstract quotations. No evidence exception is added; strict evidence
     revalidation is pending.'
+  llm_assisted: true
+- timestamp: '2026-12-16T14:12:06Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the field associations for adhering soil, with the response denominator
+    and regression sample counts. Scientific review 20261216T141112Z-belgian-potato-tuber-adhering-soil.
   llm_assisted: true
