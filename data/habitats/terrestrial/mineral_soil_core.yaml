@@ -126,6 +126,60 @@ causal_graphs:
         cells per g in mineral horizons, with no detected increase across the thaw
         stages. The assay does not separate specific carbon donors, identify a pure
         palsa isolate, or provide a sterile-soil-inoculum comparison for abiotic carryover.'
+- graph_id: wolf_creek_palsa_mineral_core_segregated_ice_and_water
+  title: Ice lenses and moisture in the mineral core of Wolf Creek Palsa 10
+  description: A core through a growing palsa at Wolf Creek showed thin ice lenses
+    within frozen sands and silts beneath peat. Ice and moisture content increased
+    down the mineral part of the core.
+  nodes:
+  - node_id: wolf_palsa_owner
+    label: palsa mineral soil core
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.d732aac660
+  - node_id: wolf_palsa_mineral
+    label: Frozen sands and silts beneath the peat at Wolf Creek Palsa 10
+    node_type: HABITAT
+  - node_id: wolf_palsa_water
+    label: Higher visible ice and gravimetric moisture deeper in the mineral section
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: wolf_palsa_lenses
+    label: Thin lenticular ice structures attributed to segregation during freezing
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: wolf_palsa_sample_edge
+    subject: wolf_palsa_owner
+    predicate: included at Wolf Creek
+    object: wolf_palsa_mineral
+    evidence:
+    - reference: https://www.arlis.org/docs/vol1/ICOP/55700698/Pdf/Chapter_030.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Coultish and Lewkowicz cored Palsa 10 at Wolf Creek in the southern Yukon.
+        A 20 cm peat cover overlaid organic-bearing sands and silts. The frost table
+        was at 36 cm on 5 August 2001, and unfrozen sediment lay below 146 cm.
+  - edge_id: wolf_palsa_water_edge
+    subject: wolf_palsa_mineral
+    predicate: showed
+    object: wolf_palsa_water
+    evidence:
+    - reference: https://www.arlis.org/docs/vol1/ICOP/55700698/Pdf/Chapter_030.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the frozen mineral material below the frost table, estimated visible
+        ice increased from 15% near the top to 40% above the basal ice body. Gravimetric
+        moisture increased over the same interval from 65% to 110%.
+  - edge_id: wolf_palsa_lenses_edge
+    subject: wolf_palsa_mineral
+    predicate: contained
+    object: wolf_palsa_lenses
+    evidence:
+    - reference: https://www.arlis.org/docs/vol1/ICOP/55700698/Pdf/Chapter_030.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Thin, discontinuous ice lenses recurred through the sediment. The authors
+        interpreted these structures as evidence that ice segregation operated in
+        the growing palsa. They left open an intrusive origin for the separate 22
+        cm basal ice body.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -179,4 +233,10 @@ curation_history:
   changes: Classify the two Patzner et al. palsa mineral-soil plate-culture evidence
     items as IN_VITRO. The authors scored the visible iron product in enrichment wells.
     Scientific review 20261215T121703Z-palsa-enrichment-culture-design.
+  llm_assisted: true
+- timestamp: '2026-12-16T20:02:20Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Wolf Creek cryostratigraphic observations and the authors’ bounded
+    interpretation. Scientific review 20261216T200115Z-wolf-creek-palsa-mineral-core.
   llm_assisted: true
