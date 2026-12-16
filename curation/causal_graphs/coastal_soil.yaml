@@ -28,6 +28,12 @@ curation_history:
     endpoint and inference limits; this example does not establish comprehensive mechanism coverage
     for the habitat.
   llm_assisted: true
+- timestamp: '2026-12-16T00:56:12Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add measured 15 cm bulk electrical conductivity during the June 2022 freshwater and brackish-water
+    flooding of intact coastal forest soil in Maryland. Scientific review 20261216T005451Z-tempest-coastal-soil-field-conductivity.
+  llm_assisted: true
 causal_graphs:
 - graph_id: coastal_soil_hopple2022_monolith_relocation
   title: Relocation of coastal forest soil monoliths reduces measured carbon dioxide efflux
@@ -101,3 +107,66 @@ causal_graphs:
         response only. Inconsistent percentage language and a caption typo are not propagated;
         the actual Figure 3 plot was unavailable in the inspected manuscript. No isolated salinity
         effect, microbial-only endpoint or mechanism mediator is inferred.
+- graph_id: coastal_soil_tempest2022_flood_conductivity
+  title: Soil electrical conductivity during experimental flooding in a Maryland coastal forest
+  description: In June 2022, the TEMPEST experiment flooded one intact upland forest plot with municipal
+    freshwater and another with brackish Rhode River estuary water. A third plot served as the unflooded
+    reference. Sensors embedded 15 cm below the soil surface recorded electrical conductivity throughout
+    the event. The three 50 × 40 m plots each received a different treatment. Sensor locations and
+    repeated readings therefore describe variation within each plot. This independent field intervention
+    at the Smithsonian Environmental Research Center differs from the earlier relocation of individual
+    soil monoliths at Muddy Creek.
+  nodes:
+  - node_id: tempest2022_coastal_forest_soil
+    label: coastal soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.b7fb94216a
+    description: Well-drained sandy and fine sandy loams in an upland deciduous forest on the western
+      shore of Chesapeake Bay, Maryland. The sampled material was soil in place in the TEMPEST plots.
+  - node_id: tempest2022_june_flood
+    label: Freshwater and brackish-water flooding on June 22, 2022
+    node_type: EXPERIMENTAL_FACTOR
+    description: The nine-hour event delivered 263 m³ of freshwater to one plot and 267 m³ of estuarine
+      water to another. The unflooded control was a separate plot. Distributed sensors at 15 cm sampled
+      the soil before and during the event in each plot.
+  - node_id: tempest2022_soil_conductivity
+    label: Increase in bulk soil electrical conductivity at 15 cm during flooding
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The mean over the 48 hours before flooding and the maximum during flooding were 82.24
+      and 120.31 µS/cm in the freshwater plot, and 49.23 and 1,916.50 µS/cm in the brackish-water
+      plot. These values were calculated from the archived plot series. The sensor measures bulk electrical
+      conductivity, which responds to both soil water content and dissolved ions.
+  edges:
+  - edge_id: tempest2022_plot_flood_context
+    subject: tempest2022_coastal_forest_soil
+    predicate: has_studied_treatment
+    object: tempest2022_june_flood
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0323584
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Myers-Pigg et al. (2026), Site description, Flood manipulation, and Figure 1. The June
+        22 flood was applied directly to coastal forest soil. Each treatment and the unflooded reference
+        occupied one 2,000 m² plot.
+  - edge_id: tempest2022_during_flood_soil_conductivity
+    subject: tempest2022_june_flood
+    predicate: was_accompanied_by
+    object: tempest2022_soil_conductivity
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0323584
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Ecosystem-level analysis and Hydrologic responses, Figure 2, and Supplemental Figure
+        S2, top panel. The authors compared the maximum during the nine-hour flood with each plot's
+        preceding 48-hour mean. The published time series shows an increase in both flooded plots.
+        Groundwater and incoming water were measured separately. One plot received each treatment.
+        Natural rain began after the selected event.
+    - reference: DOI:10.15485/2999515
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: The ESS-DIVE hydrological_teros.csv file gives plot-level soil EC at 15 cm. Each preceding
+        48-hour mean uses 192 successive quarter-hour values, including eight gap-filled entries for
+        freshwater and six for brackish water. The two in-event maxima are unfilled observations at
+        13:30 and 14:15 EST, respectively. The paper's rounded percent changes differ from percentages
+        reconstructed from these archived series. The values here retain the electrical units of the
+        archive.
