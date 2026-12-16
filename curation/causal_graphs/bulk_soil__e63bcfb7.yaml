@@ -115,6 +115,88 @@ causal_graphs:
         in community composition at any site. It followed three months of exclusion at Gigante and
         nine months at the other sites. Prolonged treatment was sampled in January 2020, so duration
         and sampling season differed together.
+- graph_id: panama_forest_bulk_soil_radiocarbon_and_warmed_soil_efflux
+  title: Radiocarbon in tropical forest bulk soil and carbon dioxide released under warming
+  description: Warming increased the radiocarbon content of soil carbon dioxide during the wet season.
+    Bulk soil to 20 cm had a radiocarbon signature consistent with a possible source of older carbon.
+    Under common incubation conditions, gas released by soils from the two treatments had similar
+    radiocarbon values.
+  nodes:
+  - node_id: panama_soil_radiocarbon_owner
+    label: tropical forest bulk soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.e2ed60169c
+  - node_id: panama_soil_radiocarbon_cores
+    label: Bulk-soil cores from five pairs of tropical forest plots at SWELTR
+    node_type: HABITAT
+  - node_id: panama_soil_radiocarbon_warming
+    label: Field warming and ambient-temperature controls
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: panama_soil_radiocarbon_wet
+    label: Wet-season radiocarbon enrichment in field carbon dioxide
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: panama_soil_radiocarbon_shallow
+    label: Radiocarbon in the upper 20 cm of bulk mineral soil relative to field carbon dioxide
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: panama_soil_radiocarbon_incubation
+    label: Radiocarbon of carbon dioxide from incubated core material
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: panama_soil_radiocarbon_cores_edge
+    subject: panama_soil_radiocarbon_owner
+    predicate: was sampled as
+    object: panama_soil_radiocarbon_cores
+    evidence:
+    - reference: DOI:10.1038/s41467-024-51422-6
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In October 2019, the researchers collected soil cores from five paired warmed and control
+        plots in a lowland Panamanian forest. Each core was divided into four intervals spanning
+        0–100 cm for bulk-soil radiocarbon and incubation measurements.
+  - edge_id: panama_soil_radiocarbon_warming_edge
+    subject: panama_soil_radiocarbon_cores
+    predicate: were collected from plots subject to
+    object: panama_soil_radiocarbon_warming
+    evidence:
+    - reference: DOI:10.1038/s41467-024-51422-6
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The experiment warmed soil by about 4 °C. The researchers compared the radiocarbon content
+        of carbon dioxide emitted from warmed and control plots during the dry and wet seasons of
+        2019.
+  - edge_id: panama_soil_radiocarbon_wet_edge
+    subject: panama_soil_radiocarbon_warming
+    predicate: increased
+    object: panama_soil_radiocarbon_wet
+    evidence:
+    - reference: DOI:10.1038/s41467-024-51422-6
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Wet-season soil carbon dioxide from warmed plots had a mean Δ¹⁴C value 12 ± 5‰ above
+        controls. The study detected a warming effect in the wet season and no significant contrast
+        in the dry season.
+  - edge_id: panama_soil_radiocarbon_shallow_edge
+    subject: panama_soil_radiocarbon_cores
+    predicate: contained a potential source identified by
+    object: panama_soil_radiocarbon_shallow
+    evidence:
+    - reference: DOI:10.1038/s41467-024-51422-6
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The upper 20 cm of bulk soil had a higher Δ¹⁴C value than carbon dioxide emitted in
+        the field. The authors interpreted this contrast as evidence that upper mineral soil could
+        supply some of the older carbon.
+  - edge_id: panama_soil_radiocarbon_incubation_edge
+    subject: panama_soil_radiocarbon_cores
+    predicate: showed similar treatment values for
+    object: panama_soil_radiocarbon_incubation
+    evidence:
+    - reference: DOI:10.1038/s41467-024-51422-6
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: When core material from warmed and control plots was incubated at the same temperature
+        and field moisture, the Δ¹⁴C values of carbon dioxide released from the two groups were similar.
+        The incubation omitted fresh plant inputs.
 curation_history:
 - timestamp: '2026-12-10T17:16:27Z'
   curator: codex-gpt-6
@@ -128,4 +210,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the site-specific comparison of prokaryotic composition under partial throughfall
     exclusion. Scientific review 20261216T125026Z-panama-tropical-bulk-soil-throughfall.
+  llm_assisted: true
+- timestamp: '2026-12-16T23:12:56Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the depth-resolved bulk-soil study and keep its field response, laboratory comparison
+    and inferred carbon source distinct. Scientific review 20261216T231132Z-panama-tropical-bulk-soil-radiocarbon.
   llm_assisted: true
