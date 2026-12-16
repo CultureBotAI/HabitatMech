@@ -86,6 +86,77 @@ causal_graphs:
         that significant contrast. Figure 2a does not establish a P < 0.05 organic-matter
         mass-loss contrast for these two meshes at the third harvest. No carbon-loss,
         enzyme-mediation or specific nitrogen-export mechanism is inferred.
+- graph_id: sodankyla_boreal_bulk_soil_incubation_and_stabilized_respiration
+  title: Temperature and moisture responses of stabilized respiration in incubated
+    boreal forest bulk soil
+  description: In a composite of mineral bulk soil from a Finnish boreal forest, stabilized
+    CO₂ respiration increased with incubation temperature. At 7 °C, the wettest matric-potential
+    treatment had lower stabilized respiration.
+  nodes:
+  - node_id: sodankyla_bulk_owner
+    label: boreal forest bulk soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.a964ef903a
+  - node_id: sodankyla_bulk_temperature
+    label: Warming across four incubation temperatures
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: sodankyla_bulk_wet
+    label: Wettest matric potential at 7 °C
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: sodankyla_bulk_rate
+    label: Stabilized microbial CO₂ respiration rate
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: sodankyla_bulk_temperature_exposure_edge
+    subject: sodankyla_bulk_owner
+    predicate: was exposed to
+    object: sodankyla_bulk_temperature
+    evidence:
+    - reference: DOI:10.1093/femsec/fiag003
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Gaimaro et al. sampled sandy mineral bulk soil to 30 cm at four locations
+        5–20 m apart in a Scots pine forest at Sodankylä, Finland. Equal aliquots
+        were pooled, air-dried and sieved. The laboratory experiment used four jars
+        from this composite for each of 16 combinations of incubation temperature
+        and target matric potential. The incubation crossed temperatures of 1, 7,
+        14 and 21 °C with target matric potentials of −25, −14, −10 and −8 kPa. The
+        authors monitored CO₂ release about every four hours and calculated a stabilized
+        rate from the last ten intervals per jar.
+  - edge_id: sodankyla_bulk_stabilized_edge
+    subject: sodankyla_bulk_temperature
+    predicate: increased
+    object: sodankyla_bulk_rate
+    evidence:
+    - reference: DOI:10.1093/femsec/fiag003
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Stabilized respiration increased overall with incubation temperature
+        (χ² = 54.1, 3 degrees of freedom, P = 1.07 × 10⁻¹¹). Figure 2B reports the
+        stabilized rates separately from the initial measurements.
+  - edge_id: sodankyla_bulk_wet_exposure_edge
+    subject: sodankyla_bulk_owner
+    predicate: was incubated under the
+    object: sodankyla_bulk_wet
+    evidence:
+    - reference: DOI:10.1093/femsec/fiag003
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The incubation crossed temperatures of 1, 7, 14 and 21 °C with target
+        matric potentials of −25, −14, −10 and −8 kPa. The authors monitored CO₂ release
+        about every four hours and calculated a stabilized rate from the last ten
+        intervals per jar.
+  - edge_id: sodankyla_bulk_wet_response_edge
+    subject: sodankyla_bulk_wet
+    predicate: lowered the
+    object: sodankyla_bulk_rate
+    evidence:
+    - reference: DOI:10.1093/femsec/fiag003
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At 7 °C the wettest treatment, −8 kPa, showed lower stabilized respiration.
+        The within-temperature test across all four matric potentials gave P = 0.0002.
+        At 1 °C the authors detected no effect of matric potential on stabilized respiration.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -142,4 +213,10 @@ curation_history:
     and retain the third-harvest percentage-loss endpoint in increases_third_harvest_percentage_loss_of.
     Preserve the root-excluding mesh comparison; this is the same experiment as the
     generic bulk-soil example, not independent replication. Scientific proposal: reviews/structured/20261212T221647Z-assay-node-types-nine-scoped-proposals/review.yaml.'
+  llm_assisted: true
+- timestamp: '2026-12-16T12:51:45Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured laboratory responses to temperature and the wettest treatment
+    at 7 °C. Scientific review 20261216T125026Z-sodankyla-boreal-bulk-soil-respiration.
   llm_assisted: true
