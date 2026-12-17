@@ -19,6 +19,116 @@ source_attestations:
   source_label: Skeletonized remains
   source_path: 'Host-associated > Mammals: Human > Remains > Skeletonized remains'
   notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: crown_mines_cemetery_femur_preservation_and_cavity_infill
+  title: Regional preservation and infilling of erosion cavities in human femora from
+    the Crown Mines Cemetery
+  description: The middle femoral cortex most often retained the highest preservation
+    grade. The same 50 bones had lower regional score distributions at the outer and
+    inner surfaces. Colored infill in erosion cavities records a local sequence of
+    destruction and deposition.
+  nodes:
+  - node_id: crown_owner
+    label: human skeletonized remains
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.2f62ba7993
+  - node_id: crown_femur
+    label: Femoral cortical bone from the Crown Mines Cemetery
+    node_type: HABITAT
+  - node_id: crown_outer
+    label: Periosteal region of the sampled femoral cortex
+    node_type: HABITAT
+  - node_id: crown_inner
+    label: Endosteal region of the sampled femoral cortex
+    node_type: HABITAT
+  - node_id: crown_middle
+    label: Intra-cortical region of the sampled femoral cortex
+    node_type: HABITAT
+  - node_id: crown_cavities
+    label: Non-Wedl erosion cavities in the femoral cortex
+    node_type: HABITAT
+  - node_id: crown_fill
+    label: Exogenous material occupying cortical cavities
+    node_type: HABITAT
+  edges:
+  - edge_id: crown_material_edge
+    subject: crown_owner
+    predicate: was represented in the exhumed assemblage by
+    object: crown_femur
+    evidence:
+    - reference: DOI:10.3390/biology12030378
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At the historical Crown Mines Cemetery south of Johannesburg, investigators
+        selected 50 femora from approximately 100 exhumed individuals. Figure 5 counts
+        the individuals represented by the sections. The femora supplied matched outer,
+        inner and middle cortical regions. The cemetery had previously been covered
+        by a mine dump.
+  - edge_id: crown_outercontrast_edge
+    subject: crown_outer
+    predicate: had fewer sections with 95–100% intact tissue than the matched
+    object: crown_middle
+    evidence:
+    - reference: DOI:10.3390/biology12030378
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Each anterior midshaft section contributed one score per region on a
+        six-grade general histological index. In the outer (periosteal) cortex the
+        most frequent grade was 2, seen in 21 of 50 individuals and corresponding
+        to approximately 16–49% intact tissue. Grade 5, corresponding to 95–100% intact
+        tissue, occurred in 22 of 50 middle (intra-cortical) regions and none of the
+        outer regions.
+  - edge_id: crown_innercontrast_edge
+    subject: crown_inner
+    predicate: had fewer sections with 95–100% intact tissue than the matched
+    object: crown_middle
+    evidence:
+    - reference: DOI:10.3390/biology12030378
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In the inner (endosteal) cortex 32 of 50 individuals scored grade 3,
+        corresponding to approximately 50–84% intact tissue. None of these regions
+        scored grade 5. The middle cortex of the same specimens had ten grade-3 and
+        22 grade-5 scores. The authors scored the same three regions in each bone.
+  - edge_id: crown_voids_edge
+    subject: crown_femur
+    predicate: contained clusters of microscopically identified
+    object: crown_cavities
+    evidence:
+    - reference: DOI:10.3390/biology12030378
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In examined sections the authors observed clusters of round, non-Wedl
+        cavities around Haversian canals and enlarged osteocyte spaces. These features
+        occurred across the cortex, especially toward the outer surface. Their shape
+        and distribution supported an interpretation of bacterial bioerosion.
+  - edge_id: crown_infill_edge
+    subject: crown_cavities
+    predicate: were partly occupied by subsequently deposited
+    object: crown_fill
+    evidence:
+    - reference: DOI:10.3390/biology12030378
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Colored material occupied some of the previously formed cavities. The
+        investigators observed blue-green or brown material within the cavities shown
+        in Figure 6 and occasional rims around cavities where the fill was less dense.
+        This superposition establishes that filling followed cavity formation in those
+        locations.
+  - edge_id: crown_sampledregion_edge
+    subject: crown_femur
+    predicate: included the scored
+    object: crown_middle
+    evidence:
+    - reference: DOI:10.3390/biology12030378
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Each anterior midshaft section contributed one score per region on a
+        six-grade general histological index. In the outer (periosteal) cortex the
+        most frequent grade was 2, seen in 21 of 50 individuals and corresponding
+        to approximately 16–49% intact tissue. Grade 5, corresponding to 95–100% intact
+        tissue, occurred in 22 of 50 middle (intra-cortical) regions and none of the
+        outer regions.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -47,3 +157,9 @@ curation_history:
     remains'' is context-dependent, ambiguous, or names a host/disease/process rather
     than the defined habitat ''human skeletonized remains''; suppress automatic exact-synonym
     retention while preserving verbatim source provenance.'
+- timestamp: '2026-12-17T19:07:29Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the independently excavated material, the regional preservation comparisons
+    and the relative sequence supported by cavity infill. Scientific review 20261217T190714Z-crown-mines-skeletal-remains-in-burial-soil.
+  llm_assisted: true
