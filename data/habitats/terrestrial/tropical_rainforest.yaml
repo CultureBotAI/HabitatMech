@@ -169,6 +169,103 @@ causal_graphs:
       notes: The authors report greater soil respiration in both exclusion treatments.
         They also report a positive field association between respiration and dissolved
         organic matter concentration.
+- graph_id: luquillo_rainforest_soil_warming_ethylene_and_bacterial_community
+  title: Warmed Luquillo rainforest surface soil differs in bacterial composition
+    and archived acetylene-reduction measurements
+  description: At Luquillo, communities sampled from warmed and ambient rainforest
+    soils differed in composition. The deposited soil assay data give a lower mean
+    ethylene production rate in warmed plots. The published converted nitrogen estimates
+    have the opposite ordering, and the joint model reports a nonsignificant overall
+    warming effect in soil.
+  nodes:
+  - node_id: luquillo_soil
+    label: tropical rainforest soil
+    node_type: HABITAT
+    description: Surface soil sampled at Luquillo, Puerto Rico.
+    grounding: habitatmech:GOLD.2233edb538
+  - node_id: luquillo_warming
+    label: Experimental understory warming in Luquillo forest plots
+    node_type: EXPERIMENTAL_FACTOR
+    description: Three infrared-warmed plots and three ambient plots.
+  - node_id: luquillo_ethylene
+    label: Whole-soil acetylene-reduction assay measured as ethylene
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Measured ethylene production rate normalized to dry soil and assay
+      time.
+  - node_id: luquillo_community
+    label: Bacterial community of the sampled rainforest soil
+    node_type: COMMUNITY
+    description: Aggregate soil-community composition compared between field treatment
+      arms.
+  - node_id: luquillo_model
+    label: Estimated soil N fixation in the joint model
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Soil-specific estimate derived from postcollection gas measurements.
+  edges:
+  - edge_id: luquillo_rainforest_plot_comparison
+    subject: luquillo_soil
+    predicate: was_sampled_across
+    object: luquillo_warming
+    evidence:
+    - reference: DOI:10.1111/nph.70592
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: The Luquillo TRACE experiment included three warmed and three ambient
+        12-m² forest-understory plots. Infrared warming began in September 2016, paused
+        after the September 2017 hurricanes and resumed in September 2018. During
+        sampling in summer 2023, warmed surface soils were about 2 °C warmer. One
+        surface-soil sample from each of four quadrants per plot produced 24 samples.
+        The investigators sampled a fixed mass without specifying a fixed depth. Methods
+        date collection to July, while the archived README says August. The quadrants
+        are subsamples of six field plots.
+  - edge_id: luquillo_rainforest_archived_ethylene
+    subject: luquillo_warming
+    predicate: had_a_lower_archived_plot_mean_for
+    object: luquillo_ethylene
+    evidence:
+    - reference: DOI:10.5281/zenodo.14366667
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: The two study-deposited CSVs agree at each matched sample. Nine of twelve
+        ambient and eight of twelve warmed quadrant rows contain numerical ethylene
+        production rates. Averaging the available quadrants within each plot, then
+        weighting its three plots equally, gives 0.04097 and 0.01508 nmol C₂H₄ g⁻¹
+        dry soil h⁻¹, respectively. The three ambient plot means were 0.08773, 0.02095
+        and 0.01422; warmed means were 0.01584, 0.01421 and 0.01519. This descriptive
+        contrast measures a postcollection soil assay. Missing values were excluded.
+        The archive labels the column C₂H₄; its README calls the product acetylene
+        in error.
+  - edge_id: luquillo_rainforest_assemblage
+    subject: luquillo_warming
+    predicate: was_associated_with_different_composition_of
+    object: luquillo_community
+    evidence:
+    - reference: DOI:10.1111/nph.70592
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Figure 2a and Supplementary Table S2 compare whole soil bacterial assemblages
+        between arms. The published distance-based redundancy analysis for the warming
+        term reports F(1,23) = 2.51, P = 0.005. Samples came from four quadrants in
+        each of six plots. The test concerns composition of the assayed assemblage,
+        with no count of absolute community abundance or demonstration of a change
+        in N-fixation mediated by that assemblage.
+  - edge_id: luquillo_rainforest_overall_soil_model
+    subject: luquillo_warming
+    predicate: had_no_significant_overall_modeled_effect_on
+    object: luquillo_model
+    evidence:
+    - reference: DOI:10.1111/nph.70592
+      supports: SUPPORT
+      evidence_source: COMPUTATIONAL
+      notes: The published Results give ambient and warmed soil N-fixation estimates
+        of 0.007 and 0.01 nmol N₂ g⁻¹ h⁻¹, with a reported 55% increase. The authors
+        converted ethylene to estimated N₂ by dividing by three. Dividing either the
+        plot-weighted or available-quadrant archive means by three does not reproduce
+        the published means or their direction. The joint model in Figure 4e gives
+        a significant direct warming term, a nonsignificant community-mediated term
+        and a nonsignificant overall soil effect. The summary calls the soil increase
+        significant. The study supplies no measured in situ N₂ uptake or independently
+        observed mediation.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -221,4 +318,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the measured throughfall, litter-leachate and soil respiration responses.
     Scientific review 20261216T074609Z-osa-rainforest-soil-throughfall.
+  llm_assisted: true
+- timestamp: '2026-12-17T13:48:26Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the six-plot Luquillo soil comparison with its observed gas and community
+    endpoints and the qualified model result. Scientific review 20261217T134750Z-luquillo-rainforest-soil-warming.
   llm_assisted: true
