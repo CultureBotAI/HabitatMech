@@ -153,6 +153,84 @@ causal_graphs:
       notes: After floodwaters receded, the authors found lower mean cadmium and chromium
         concentrations (p < 0.01) and lower mean copper concentration (p < 0.05) in
         extracted soil porewater compared with the pre-flood period (Figure 4A).
+- graph_id: yanga_managed_flood_and_surface_soil_organic_matter_and_carbon
+  title: Organic matter and extractable carbon in Yanga floodplain soil before and
+    during managed inundation
+  description: Within 16 days of managed flooding at Yanga National Park, organic
+    matter and two measured carbon fractions declined in surface soil at three broad
+    floodplain sites. Those fractions showed no significant change at the three unflooded
+    sites over the same period. All locations were followed during one watering event.
+  nodes:
+  - node_id: yanga_owner
+    label: floodplain soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.07fe1c5b62
+  - node_id: yanga_flood
+    label: Flood status and days since managed inundation at Yanga
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: yanga_organic
+    label: Organic matter in floodplain surface soil passing a 10-mm sieve
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: yanga_oxidizable
+    label: Permanganate-oxidizable carbon per dry mass of surface soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: yanga_extractable
+    label: Potassium sulfate-extractable carbon per dry mass of surface soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: yanga_sites_edge
+    subject: yanga_owner
+    predicate: was sampled across
+    object: yanga_flood
+    evidence:
+    - reference: DOI:10.1086/681009
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In July 2009, a managed flood reached three broad floodplain sites in
+        Yanga National Park, Australia. Three other floodplain sites remained unflooded.
+        Litter was removed and the upper 5 to 10 cm of soil was sampled 0.5–6 h before
+        the flood arrived and again 16 days later. Five auger samples were taken within
+        5 m at each site on each visit.
+  - edge_id: yanga_organic_edge
+    subject: yanga_flood
+    predicate: was followed by lower
+    object: yanga_organic
+    evidence:
+    - reference: DOI:10.1086/681009
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the flooded stratum, mean organic matter in the soil fraction passing
+        a 10-mm sieve fell from 10.7 ± 1.53% before inundation to 6.4 ± 0.3% on day
+        16. The corresponding unflooded control means were 9.5 ± 1.3% and 8.9 ± 0.5%.
+        Table 1 reports means ± SE on a dry-mass basis. Loss on ignition measured
+        organic matter. Only the flooded stratum showed a significant change in this
+        comparison (P < 0.05).
+  - edge_id: yanga_oxidizable_edge
+    subject: yanga_flood
+    predicate: was followed by lower
+    object: yanga_oxidizable
+    evidence:
+    - reference: DOI:10.1086/681009
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Permanganate-oxidizable carbon in flooded surface soil fell from 2.8
+        ± 0.5 to 0.83 ± 0.02 mg C/kg dry soil over the first 16 days. Control means
+        were 2.5 ± 0.3 and 2.0 ± 0.1 mg C/kg. These means ± SE are the chemically
+        oxidizable fraction as reported in Table 1. The within-stratum change reached
+        P < 0.05 at flooded sites only.
+  - edge_id: yanga_extractable_edge
+    subject: yanga_flood
+    predicate: was followed by lower
+    object: yanga_extractable
+    evidence:
+    - reference: DOI:10.1086/681009
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Potassium sulfate-extractable carbon in the same flooded stratum fell
+        from 56 ± 21 before inundation to 8.8 ± 0.7 mg C/kg dry soil on day 16, versus
+        50 ± 2 and 47 ± 2 mg C/kg in the unflooded control. Table 1 reports means
+        ± SE and marks the change at the flooded sites significant (P < 0.05). The
+        measured fraction came from extraction of field-moist soil.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -248,4 +326,11 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Append a field graph for the Loddon Meadow flood and preserve the existing
     denitrification study. Scientific review 20261216T002802Z-loddon-floodplain-soil-porewater.
+  llm_assisted: true
+- timestamp: '2026-12-17T06:23:13Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the Yanga managed-flood comparison, including the contemporaneous
+    unflooded sites, the measured soil fractions and the unit of replication. Scientific
+    review 20261217T062247Z-yanga-floodplain-soil-carbon.
   llm_assisted: true
