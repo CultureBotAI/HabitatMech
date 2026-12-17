@@ -231,6 +231,74 @@ causal_graphs:
         At Arches the mean was 20% lower (one-tailed P < 0.10). Figure 1b reports µg/cm² and one
         standard error. Ten random surface scoops from the upper 0–0.5 cm were combined for each
         plot.
+- graph_id: canyonlands_biocrust_disturbance_runoff_and_sediment_loss
+  title: Runoff and sediment loss after disturbance of light and dark soil biocrusts near Canyonlands
+  description: Disturbance reduced early runoff from light crusts. Trampling raised the measured
+    30-minute runoff and sediment export from dark crusts in a separate field experiment.
+  nodes:
+  - node_id: canyonlands_biocrust_owner
+    label: soil biocrust
+    node_type: HABITAT
+    grounding: ENVO:01000910
+  - node_id: canyonlands_biocrust_trials
+    label: Field disturbance followed by simulated rain on soil biocrusts
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: canyonlands_biocrust_light
+    label: Fraction of applied water running off light biocrust
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: canyonlands_biocrust_dark
+    label: Fraction of applied water running off dark biocrust
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: canyonlands_biocrust_erosion
+    label: Cumulative dry sediment export from the dark crust
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: canyonlands_biocrust_treatment_edge
+    subject: canyonlands_biocrust_owner
+    predicate: was studied in
+    object: canyonlands_biocrust_trials
+    evidence:
+    - reference: DOI:10.1002/ecs2.1691
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Near the Island-in-the-Sky District of Canyonlands National Park, investigators disturbed
+        subplots in seven dark biocrust plots in October 2001 and eight light biocrust plots in June
+        2002. The Colorado Plateau plots had loamy fine sand. Simulated rain lasted 30 minutes, averaging
+        227 mm/h for dark crusts and 222 mm/h for light crusts.
+  - edge_id: canyonlands_biocrust_light_runoff_edge
+    subject: canyonlands_biocrust_trials
+    predicate: reduced early runoff from disturbed light crusts
+    object: canyonlands_biocrust_light
+    evidence:
+    - reference: DOI:10.1002/ecs2.1691
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: After ten minutes, intact light biocrusts yielded 27% of the applied water as runoff.
+        The three disturbed treatments yielded 12–16%. After 30 minutes, intact light crusts averaged
+        46% runoff, compared with 35% after scraping and 36% after scraping and trampling.
+  - edge_id: canyonlands_biocrust_dark_runoff_edge
+    subject: canyonlands_biocrust_trials
+    predicate: increased thirty-minute runoff after trampling dark crusts
+    object: canyonlands_biocrust_dark
+    evidence:
+    - reference: DOI:10.1002/ecs2.1691
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the separate dark-crust trial, trampled subplots produced 46% cumulative runoff over
+        30 minutes, compared with 37% in intact controls and 34% after scraping. The dark-crust treatments
+        did not differ significantly at ten minutes.
+  - edge_id: canyonlands_biocrust_sediment_edge
+    subject: canyonlands_biocrust_trials
+    predicate: increased sediment export after trampling dark crusts
+    object: canyonlands_biocrust_erosion
+    evidence:
+    - reference: DOI:10.1002/ecs2.1691
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: During the dark-crust trial, trampled plots lost 1,555 ± 594 g/m² of dry sediment, compared
+        with 398 ± 148 g/m² from intact controls (means ± SE, P = 0.09). The paper used a 0.10 significance
+        threshold. Total sediment loss did not differ significantly among treatments in the light-crust
+        trial.
 curation_history:
 - timestamp: '2026-12-10T11:13:45Z'
   curator: codex-gpt-6
@@ -248,4 +316,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the three-site field comparison of combined moss and lichen cover and surface-soil
     chlorophyll a after annual plot trampling. Scientific review 20261215T224705Z-colorado-soil-biocrust-trampling.
+  llm_assisted: true
+- timestamp: '2026-12-17T02:48:37Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Record the light- and dark-crust runoff comparisons and the dark-crust sediment result
+    with their respective controls. Scientific review 20261217T024646Z-canyonlands-soil-biocrust-runoff-and-erosion.
   llm_assisted: true
