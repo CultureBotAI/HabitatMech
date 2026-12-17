@@ -140,6 +140,87 @@ causal_graphs:
       notes: For collars with solid sides, fitted mean surface efflux was 0.46 (95%
         CI 0.36–0.59) under ambient conditions and 0.87 (0.68–1.12) g CO₂ m⁻² h⁻¹
         under warming.
+- graph_id: siziwang_steppe_bulk_soil_root_exudate_and_community_diversity
+  title: Root-exudate effects on fungal and bacterial diversity in Siziwang grassland
+    bulk soil
+  description: Fungal estimated richness was lower in soil incubated with Stipa root
+    exudates. The study detected no difference between the same treatments for bacterial
+    estimated richness or for either community’s Shannon index.
+  nodes:
+  - node_id: siziwang_owner
+    label: grassland bulk soil
+    node_type: HABITAT
+    description: Bulk soil from a grassland ecosystem.
+    grounding: habitatmech:GOLD.af0455b502
+  - node_id: siziwang_soil
+    label: Bulk soil from unvegetated Siziwang desert steppe
+    node_type: HABITAT
+    description: Field-collected grassland bulk soil used in the incubation.
+  - node_id: siziwang_exudate
+    label: Stipa root exudate addition to grassland bulk soil
+    node_type: EXPERIMENTAL_FACTOR
+    description: Laboratory addition of plant root exudates versus equivalent water
+      addition.
+  - node_id: siziwang_fungi
+    label: Fungal assemblage assayed in the bulk soil
+    node_type: COMMUNITY
+    description: The fungal community characterized by an estimated richness index
+      (Chao1) and Shannon diversity.
+  - node_id: siziwang_bacteria
+    label: Bacterial assemblage assayed in the bulk soil
+    node_type: COMMUNITY
+    description: The bacterial community characterized by an estimated richness index
+      (Chao1) and Shannon diversity.
+  edges:
+  - edge_id: siziwang_material
+    subject: siziwang_owner
+    object: siziwang_soil
+    predicate: has_studied_example
+    evidence:
+    - reference: DOI:10.3390/microorganisms14050950
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: E and colleagues collected about 1 kg of bulk soil from unvegetated areas
+        in a fenced desert steppe at Siziwang Banner, Inner Mongolia, in August 2018.
+        They air-dried and sieved the soil. The authors give no separate field-plot
+        count or depth for the bulk sample.
+  - edge_id: siziwang_exposure
+    subject: siziwang_soil
+    object: siziwang_exudate
+    predicate: was_studied_under
+    evidence:
+    - reference: DOI:10.3390/microorganisms14050950
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Three portions of soil per treatment were incubated for three weeks.
+        One treatment received exudates collected from Stipa breviflora roots, and
+        the matched controls received an equal volume of water. The fifteen plants
+        collected per species supplied the exudates. The soil comparisons have three
+        laboratory replicates per treatment.
+  - edge_id: siziwang_fungal_richness
+    subject: siziwang_exudate
+    object: siziwang_fungi
+    predicate: decreased_estimated_richness_of
+    evidence:
+    - reference: DOI:10.3390/microorganisms14050950
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In Fig. 2f the fungal Chao1 richness estimate has a median of about 6,700
+        under water and 5,350 under Stipa exudates. The plotted groups have distinct
+        letters (abc and d). Fig. 2e shows fungal Shannon medians of about 4.75 and
+        5.01, with the same significance letter in both arms.
+  - edge_id: siziwang_bacterial_diversity
+    subject: siziwang_exudate
+    object: siziwang_bacteria
+    predicate: was_tested_for_effect_on_diversity_of
+    evidence:
+    - reference: DOI:10.3390/microorganisms14050950
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In Fig. 2c the bacterial Chao1 index has medians of about 23,200 under
+        water and 18,200 under Stipa exudates. The plotted groups share a letter (a
+        and ab). Fig. 2b shows bacterial Shannon medians of about 8.07 and 8.00. The
+        study detected no pairwise difference in either bacterial index for this comparison.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -203,4 +284,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the paired field warming comparison for the two root-excluded soil
     compartments. Scientific review 20261216T032528Z-nilgiri-grassland-bulk-soil-respiration.
+  llm_assisted: true
+- timestamp: '2026-12-17T14:44:30Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the matched Stipa exudate and water comparison and its fungal and bacterial
+    community outcomes. Scientific review 20261217T144347Z-siziwang-grassland-bulk-soil-exudates.
   llm_assisted: true
