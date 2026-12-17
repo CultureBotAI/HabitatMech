@@ -150,6 +150,102 @@ causal_graphs:
         traces read approximately 33% in the lawn and 16% in the woods. Lawn position
         at the foot of the slope covaried with land cover. The comparison describes
         the monitored profiles through time.
+- graph_id: donghu_lakeshore_soil_temperature_and_decomposition
+  title: Temperature response of decomposing soil on the Donghu shoreline of Lake
+    Poyang
+  description: Laboratory warming from 10 to 30 °C increased CO₂ release from surface
+    soil collected in the Donghu reed belt. At 30 °C, deeper soil released less CO₂.
+    A separate substrate-induced respiration assay indicated less microbial biomass
+    carbon in deeper soil.
+  nodes:
+  - node_id: donghu_soil
+    label: lakeshore soil
+    node_type: HABITAT
+    description: Soil from a shoreline reed belt during low water.
+    grounding: habitatmech:GOLD.64aa5bc441
+  - node_id: donghu_temperature
+    label: Laboratory soil temperature
+    node_type: EXPERIMENTAL_FACTOR
+    description: Five assay temperatures applied to root-removed soil.
+  - node_id: donghu_depth
+    label: Field soil depth
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Three depth intervals from spatially replicated quadrats in the reed
+      zone.
+  - node_id: donghu_respiration
+    label: Soil CO₂ release
+    node_type: COMMUNITY_PROCESS
+    description: CO₂ exchange used to estimate potential organic-matter decomposition
+      per dry soil mass.
+  - node_id: donghu_biomass
+    label: Soil microbial biomass carbon
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Microbial biomass carbon estimated by substrate-induced respiration.
+  edges:
+  - edge_id: donghu_experiment
+    subject: donghu_soil
+    object: donghu_temperature
+    predicate: was_assayed_across
+    evidence:
+    - reference: DOI:10.18307/2024.0523
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In November 2020, during low water at Donghu in southwestern Lake Poyang,
+        China, Liu and colleagues sampled a reed belt on a transect parallel to the
+        shore. The transect contained eight 1-m² quadrats. Three cores per quadrat
+        were composited by depth. Roots and stones were removed. Investigators measured
+        soil CO₂ release in the laboratory at five temperatures from 10 to 30 °C and
+        a common moisture content of 55% saturation.
+  - edge_id: donghu_thermal_response
+    subject: donghu_temperature
+    object: donghu_respiration
+    predicate: increased
+    evidence:
+    - reference: DOI:10.18307/2024.0523
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: For reed-zone soil from 0–10 cm, the gray bars in Figure 2 indicate approximately
+        60 µg g⁻¹ day⁻¹ at 10 °C and 380 µg g⁻¹ day⁻¹ at 30 °C. The reported decomposition
+        rate derives from measured CO₂ exchange per gram of dry soil. The article
+        does not state a conversion to carbon mass in Equation 1. Each panel tests
+        vegetation zone, depth and their interaction at its own temperature.
+  - edge_id: donghu_depth_respiration
+    subject: donghu_depth
+    object: donghu_respiration
+    predicate: was_associated_with_less
+    evidence:
+    - reference: DOI:10.18307/2024.0523
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In the 30 °C assay, Figure 2 shows approximately 380, 55 and 30 µg g⁻¹
+        day⁻¹ from reed soil sampled at 0–10, 10–20 and 20–30 cm, respectively. The
+        overall depth effect across vegetation zones was significant (P < 0.001),
+        with a depth-by-zone interaction (P = 0.004). The figure gives no separate
+        significance test for these three reed-zone values.
+  - edge_id: donghu_depth_biomass
+    subject: donghu_depth
+    object: donghu_biomass
+    predicate: was_associated_with_less
+    evidence:
+    - reference: DOI:10.18307/2024.0523
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Using substrate-induced respiration, the authors estimated microbial
+        biomass carbon in the reed-zone soil. Figure 3 shows approximately 1,200,
+        600 and 440 mg C kg⁻¹ at 0–10, 10–20 and 20–30 cm, respectively. The overall
+        depth and vegetation-zone effects each had P < 0.001. Their interaction had
+        P = 0.058. The plotted bars do not identify SD or SE.
+  - edge_id: donghu_soil_depth
+    subject: donghu_soil
+    object: donghu_depth
+    predicate: was_sampled_by
+    evidence:
+    - reference: DOI:10.18307/2024.0523
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Reed-soil composites came from eight shore-parallel quadrats at 0–10,
+        10–20 and 20–30 cm. The depths were sampled in the field before laboratory
+        assays.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -198,4 +294,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the two Wisconsin lakeshore soil-moisture observations with their site-specific
     cover and topographic comparisons. Scientific review 20261216T100424Z-wisconsin-lakeshore-soil-moisture.
+  llm_assisted: true
+- timestamp: '2026-12-17T10:18:40Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the Donghu lakeshore soil decomposition and microbial biomass comparison.
+    Scientific review 20261217T101758Z-donghu-lakeshore-soil-temperature-respiration.
   llm_assisted: true
