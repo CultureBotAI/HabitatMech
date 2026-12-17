@@ -37,6 +37,12 @@ curation_history:
   changes: Add the observed rain responses and associated peat density comparison at BC06 and BC35,
     retaining the two-site observational scope. Scientific review 20261217T053239Z-slave-lake-bog-peat-fire-and-rainfall.
   llm_assisted: true
+- timestamp: '2026-12-17T20:56:08Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the field comparison of microbial biomass in upper and water-table peat across
+    the three Bois-des-Bel sections. Scientific review 20261217T205555Z-bois-des-bel-bog-peat-microbial-biomass.
+  llm_assisted: true
 causal_graphs:
 - graph_id: bog_peat_preston2012_surface_co2_response
   title: 'Bog peat soil: surface-peat CO2 responses to temperature and headspace treatment'
@@ -246,3 +252,125 @@ causal_graphs:
         from hollows at each location, to 45 cm depth. Across 5-cm sections of the cores the reported
         mean peat bulk density was 0.085 g/cm³ at BC06 and 0.056 g/cm³ at BC35 (site term P < 0.001).
         These means summarize sampled profiles.
+- graph_id: bois_des_bel_bog_peat_restoration_and_microbial_biomass
+  title: Peat microbial biomass after bog restoration at Bois-des-Bel
+  description: Microbial biomass carbon was highest in natural peat, intermediate in restored peat
+    and lowest in cutover peat at both sampled layers. Biomass nitrogen followed that ordering in
+    upper peat. At the water table, restored and cutover peat had statistically indistinguishable
+    biomass nitrogen. Microbial biomass C and N were estimated by fumigation–extraction on field-collected
+    peat. Values are means ± standard errors per gram dry peat. Within-depth group letters follow
+    the authors’ nonparametric pairwise comparisons at α = 0.05. This follow-up compares peat communities
+    in three sections of one bog after restoration. Restoration components, site history, depth and
+    hydrology cannot be separated through these spatial samples. Table 2 also reports respiration-based
+    biomass estimates with different between-section contrasts.
+  nodes:
+  - node_id: bois_des_bel_owner
+    label: bog peat soil
+    node_type: HABITAT
+    description: Ombrotrophic bog peat soil.
+    grounding: habitatmech:GOLD.cdd860b392
+  - node_id: bois_des_bel_site
+    label: Bois-des-Bel natural, restored and cutover bog peat
+    node_type: HABITAT
+    description: At Bois-des-Bel near Rivière-du-Loup, Québec, adjoining sections of a previously
+      harvested Sphagnum bog supplied restored and unrestored cutover peat. The surrounding natural
+      ombrotrophic peatland provided the reference. In June 2003 the investigators sampled six peat
+      profiles per section at two randomly selected points within each of three stations.
+  - node_id: bois_des_bel_history
+    label: Contrasting restoration and harvest histories within the bog
+    node_type: ENVIRONMENTAL_FACTOR
+    description: One 8-ha harvested area received ditch blocking, plant fragments, mulch and later
+      phosphate addition. One 2-ha harvested section remained unrestored, and the surrounding natural
+      bog retained its peat profile. The six peat profiles in each section are spatial subsamples
+      of one restoration history.
+  - node_id: bois_des_bel_upper
+    label: Microbial community in the aerated upper peat
+    node_type: COMMUNITY
+    description: The upper aerated peat was approximately 10–20 cm below the surface and below the
+      litter in all three sections. Microbial biomass C and N were estimated by fumigation–extraction
+      on field-collected peat. Values are means ± standard errors per gram dry peat. Within-depth
+      group letters follow the authors’ nonparametric pairwise comparisons at α = 0.05.
+  - node_id: bois_des_bel_water_table
+    label: Microbial community in peat at the local water table
+    node_type: COMMUNITY
+    description: Peat at the water table lay 30–40 cm below the surface in the natural and restored
+      sections and 45–55 cm in the cutover section. Microbial biomass C and N were estimated by fumigation–extraction
+      on field-collected peat. Values are means ± standard errors per gram dry peat. Within-depth
+      group letters follow the authors’ nonparametric pairwise comparisons at α = 0.05.
+  edges:
+  - edge_id: bois_des_bel_site
+    subject: bois_des_bel_owner
+    predicate: has_studied_example
+    object: bois_des_bel_site
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2005.10.012
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At Bois-des-Bel near Rivière-du-Loup, Québec, adjoining sections of a previously harvested
+        Sphagnum bog supplied restored and unrestored cutover peat. The surrounding natural ombrotrophic
+        peatland provided the reference. In June 2003 the investigators sampled six peat profiles
+        per section at two randomly selected points within each of three stations.
+  - edge_id: bois_des_bel_histories
+    subject: bois_des_bel_site
+    predicate: was_compared_across
+    object: bois_des_bel_history
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2005.10.012
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: One 8-ha harvested area received ditch blocking, plant fragments, mulch and later phosphate
+        addition. One 2-ha harvested section remained unrestored, and the surrounding natural bog
+        retained its peat profile. The six peat profiles in each section are spatial subsamples of
+        one restoration history. Microbial biomass C and N were estimated by fumigation–extraction
+        on field-collected peat. Values are means ± standard errors per gram dry peat. Within-depth
+        group letters follow the authors’ nonparametric pairwise comparisons at α = 0.05.
+  - edge_id: bois_des_bel_upper_carbon
+    subject: bois_des_bel_history
+    predicate: was_associated_with_intermediate_biomass_carbon_in_restored_peat_for
+    object: bois_des_bel_upper
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2005.10.012
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The upper aerated peat was approximately 10–20 cm below the surface and below the litter
+        in all three sections. Table 2 reports upper-peat microbial biomass C of 5.78 ± 0.26, 2.31
+        ± 0.22 and 1.37 ± 0.17 mg C/g dry peat in natural, restored and unrestored cutover peat,
+        respectively. The three fumigation–extraction estimates have distinct comparison letters
+        (a, b, c).
+  - edge_id: bois_des_bel_water_table_carbon
+    subject: bois_des_bel_history
+    predicate: was_associated_with_intermediate_biomass_carbon_in_restored_peat_for
+    object: bois_des_bel_water_table
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2005.10.012
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Peat at the water table lay 30–40 cm below the surface in the natural and restored sections
+        and 45–55 cm in the cutover section. At the local water table, microbial biomass C was 4.22
+        ± 0.26, 2.03 ± 0.26 and 0.96 ± 0.22 mg C/g dry peat in natural, restored and unrestored cutover
+        sections, respectively (Table 2, groups a, b, c).
+  - edge_id: bois_des_bel_upper_nitrogen
+    subject: bois_des_bel_history
+    predicate: was_associated_with_intermediate_biomass_nitrogen_in_restored_peat_for
+    object: bois_des_bel_upper
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2005.10.012
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The upper aerated peat was approximately 10–20 cm below the surface and below the litter
+        in all three sections. In upper peat the corresponding microbial biomass N estimates were
+        242 ± 14, 160 ± 16 and 76 ± 14 µg N/g dry peat for natural, restored and unrestored cutover
+        sections (Table 2, groups a, b, c).
+  - edge_id: bois_des_bel_water_table_nitrogen
+    subject: bois_des_bel_history
+    predicate: was_associated_with_higher_biomass_nitrogen_only_in_natural_peat_for
+    object: bois_des_bel_water_table
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2005.10.012
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Peat at the water table lay 30–40 cm below the surface in the natural and restored sections
+        and 45–55 cm in the cutover section. At the water table, natural, restored and unrestored
+        cutover peat had microbial biomass N of 344 ± 16, 50 ± 18 and 59 ± 15 µg N/g dry peat, respectively.
+        The natural section was higher than either harvested section. Restored and cutover estimates
+        shared letter b (Table 2, groups a, b, b).
