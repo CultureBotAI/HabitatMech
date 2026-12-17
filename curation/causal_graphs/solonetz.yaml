@@ -33,6 +33,12 @@ curation_history:
   changes: Add the exchangeable sodium percentage comparison in natural pasture and two reclaimed
     solonetz variants at Kumane, Serbia. Belić et al. (2012), Table 7. Scientific review reviews/structured/20261215T190503Z-kumane-solonetz-field-reclamation/review.yaml.
   llm_assisted: true
+- timestamp: '2026-12-17T01:56:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the Glenside strip-pair comparison for the two confirmed solonetzic blocks and
+    the 30–45 cm sampled interval. Scientific review 20261217T015631Z-glenside-solonetz-deep-ripping.
+  llm_assisted: true
 causal_graphs:
 - graph_id: solonetz_sun2021_acetylene_microcosm
   title: Acetylene suppression of net oxidized nitrogen accumulation in solonetz microcosms
@@ -132,3 +138,72 @@ causal_graphs:
       evidence_source: FIELD_STUDY
       supports: SUPPORT
       notes: Table 7 on p. 1478 reports means of 17.56%, 9.53% and 6.22% at 0–10 cm in the pasture, 25 t/ha and 50 t/ha variants, respectively. At 20–30 cm the values were 22.75%, 10.64% and 7.20%. Row letters distinguish the control from both managed variants at these depths (Fisher’s LSD, P ≤ 0.05). At 40–50 cm all three means share one significance group. The comparison estimates differences among management packages at the sampling date.
+- graph_id: glenside_solonetz_deep_ripping_soil_conductivity_and_soluble_sodium
+  title: Deep ripping and soil salinity in two solonetzic blocks near Glenside
+  description: Three years after deep ripping, soil sampled at 30–45 cm in two irrigated solonetzic
+    blocks had lower electrical conductivity, sodium adsorption ratio and soluble sodium fraction
+    in the ripped strips than in the adjacent controls. These are individual paired observations
+    within one heterogeneous field.
+  nodes:
+  - node_id: glenside_owner
+    label: solonetz
+    node_type: HABITAT
+    grounding: ENVO:00002255
+  - node_id: glenside_ripping
+    label: Deep-ripped and adjacent unripped strips in the middle and north solonetzic blocks
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: glenside_conductivity
+    label: Soil electrical conductivity at 30–45 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: glenside_ratio
+    label: Soil sodium adsorption ratio at 30–45 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: glenside_fraction
+    label: Water-soluble sodium as a percentage of soluble cations at 30–45 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: glenside_design_edge
+    subject: glenside_owner
+    predicate: was studied in
+    object: glenside_ripping
+    evidence:
+    - reference: https://harvest.usask.ca/server/api/core/bitstreams/7b46dca4-8466-4768-bc82-d682628471c2/content
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In autumn 1987, six alternating 30 × 400 m strips on the irrigated Jerry Eliason farm
+        near Glenside, Saskatchewan, formed three adjacent ripped and unripped pairs. Ripping reached
+        about 60 cm. The final field report classified the middle and north blocks as solonetzic
+        from their B-horizon chemistry. The comparisons below use only those two pairs.
+  - edge_id: glenside_conductivity_edge
+    subject: glenside_ripping
+    predicate: had lower values in ripped strips for
+    object: glenside_conductivity
+    evidence:
+    - reference: https://harvest.usask.ca/server/api/core/bitstreams/7b46dca4-8466-4768-bc82-d682628471c2/content
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At 30–45 cm in autumn 1990, electrical conductivity was 3.33 dS/m in the control and
+        2.73 dS/m in the ripped strip of the middle block. The north block gave 6.2 and 3.20 dS/m,
+        respectively. The two blocks had one strip per condition.
+  - edge_id: glenside_ratio_edge
+    subject: glenside_ripping
+    predicate: had lower values in ripped strips for
+    object: glenside_ratio
+    evidence:
+    - reference: https://harvest.usask.ca/server/api/core/bitstreams/7b46dca4-8466-4768-bc82-d682628471c2/content
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: For the same depth and sampling, sodium adsorption ratio was 11.0 in the control and
+        5.2 in the ripped strip of the middle block, and 12.5 and 5.6 in the corresponding strips
+        of the north block.
+  - edge_id: glenside_fraction_edge
+    subject: glenside_ripping
+    predicate: had lower values in ripped strips for
+    object: glenside_fraction
+    evidence:
+    - reference: https://harvest.usask.ca/server/api/core/bitstreams/7b46dca4-8466-4768-bc82-d682628471c2/content
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At 30–45 cm, water-soluble sodium as a percentage of soluble cations was 67% in the
+        middle control and 50% in the ripped strip. The north control and ripped strips gave 62%
+        and 52%, respectively.
