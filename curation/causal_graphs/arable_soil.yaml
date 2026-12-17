@@ -277,6 +277,105 @@ causal_graphs:
       supports: SUPPORT
       notes: With dried samples, the investigators reported that wet sieving could no longer distinguish
         aggregate stability between farming systems.
+- graph_id: cerignola_irrigated_arable_soil_sodium_and_adsorption_ratio
+  title: Soil sodium during two years of vegetable cultivation at Cerignola
+  description: Soil sodium and the sodium adsorption ratio increased between June 2000 and December
+    2001 in plots irrigated with either well water or membrane-filtered effluent. The study followed
+    both groups through the same crop rotation.
+  nodes:
+  - node_id: cerignola_irrigation_soil_owner
+    label: arable soil
+    node_type: HABITAT
+    grounding: ENVO:00005742
+  - node_id: cerignola_irrigation_soil_field
+    label: Tomato and fennel field soil at Cerignola
+    node_type: HABITAT
+  - node_id: cerignola_irrigation_soil_well
+    label: June 2000 to December 2001 in well-water plots
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: cerignola_irrigation_soil_permeate
+    label: June 2000 to December 2001 in membrane-permeate plots
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: cerignola_irrigation_soil_sodium
+    label: Soil sodium concentration in the 0–80 cm composite
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: cerignola_irrigation_soil_sar
+    label: Sodium adsorption ratio of the sampled soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: cerignola_irrigation_soil_example_edge
+    subject: cerignola_irrigation_soil_owner
+    predicate: has_studied_example
+    object: cerignola_irrigation_soil_field
+    evidence:
+    - reference: DOI:10.1016/j.scitotenv.2003.10.018
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At Cerignola, four randomized blocks contained plots irrigated with well water or membrane-filtered
+        municipal secondary effluent. Processing tomato and fennel were grown in rotation. Each plot
+        sample for soil chemistry combined material from four depth intervals spanning 0–80 cm.
+  - edge_id: cerignola_irrigation_soil_well_interval_edge
+    subject: cerignola_irrigation_soil_field
+    predicate: was_sampled_over
+    object: cerignola_irrigation_soil_well
+    evidence:
+    - reference: DOI:10.1016/j.scitotenv.2003.10.018
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At Cerignola, four randomized blocks contained plots irrigated with well water or membrane-filtered
+        municipal secondary effluent. Processing tomato and fennel were grown in rotation. Each plot
+        sample for soil chemistry combined material from four depth intervals spanning 0–80 cm.
+  - edge_id: cerignola_irrigation_soil_permeate_interval_edge
+    subject: cerignola_irrigation_soil_field
+    predicate: was_sampled_over
+    object: cerignola_irrigation_soil_permeate
+    evidence:
+    - reference: DOI:10.1016/j.scitotenv.2003.10.018
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At Cerignola, four randomized blocks contained plots irrigated with well water or membrane-filtered
+        municipal secondary effluent. Processing tomato and fennel were grown in rotation. Each plot
+        sample for soil chemistry combined material from four depth intervals spanning 0–80 cm.
+  - edge_id: cerignola_irrigation_soil_well_na_edge
+    subject: cerignola_irrigation_soil_well
+    predicate: was_accompanied_by_an_increase_in
+    object: cerignola_irrigation_soil_sodium
+    evidence:
+    - reference: DOI:10.1016/j.scitotenv.2003.10.018
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the well-water plots, mean soil sodium was 6.3 meq/kg in June 2000 and 9.4 meq/kg
+        in December 2001. The corresponding sodium adsorption ratios were 5 and 7.
+  - edge_id: cerignola_irrigation_soil_well_sar_edge
+    subject: cerignola_irrigation_soil_well
+    predicate: was_accompanied_by_an_increase_in
+    object: cerignola_irrigation_soil_sar
+    evidence:
+    - reference: DOI:10.1016/j.scitotenv.2003.10.018
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the well-water plots, mean soil sodium was 6.3 meq/kg in June 2000 and 9.4 meq/kg
+        in December 2001. The corresponding sodium adsorption ratios were 5 and 7.
+  - edge_id: cerignola_irrigation_soil_permeate_na_edge
+    subject: cerignola_irrigation_soil_permeate
+    predicate: was_accompanied_by_an_increase_in
+    object: cerignola_irrigation_soil_sodium
+    evidence:
+    - reference: DOI:10.1016/j.scitotenv.2003.10.018
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the membrane-permeate plots, mean soil sodium was 7.3 meq/kg in June 2000 and 11.1
+        meq/kg in December 2001. The corresponding sodium adsorption ratios were 5 and 8.
+  - edge_id: cerignola_irrigation_soil_permeate_sar_edge
+    subject: cerignola_irrigation_soil_permeate
+    predicate: was_accompanied_by_an_increase_in
+    object: cerignola_irrigation_soil_sar
+    evidence:
+    - reference: DOI:10.1016/j.scitotenv.2003.10.018
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the membrane-permeate plots, mean soil sodium was 7.3 meq/kg in June 2000 and 11.1
+        meq/kg in December 2001. The corresponding sodium adsorption ratios were 5 and 8.
 curation_history:
 - timestamp: '2026-12-11T21:41:23Z'
   curator: codex-gpt-6
@@ -313,4 +412,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the plot comparison and the assay-specific outcomes, including the result for dried
     soil. Scientific review 20261217T075839Z-therwil-silt-loam-aggregate-stability.
+  llm_assisted: true
+- timestamp: '2026-12-17T12:09:08Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the before-and-after soil sodium measurements for both irrigation groups, with the
+    sampled depth and comparison dates. Scientific review 20261217T120839Z-cerignola-arable-soil-irrigation-sodium.
   llm_assisted: true
