@@ -173,6 +173,107 @@ causal_graphs:
       notes: The investigators collected runoff at five-minute intervals and dried
         the retained sediment. Table 5 gives a mean suspended load of 9.4 g/m² across
         all plots, including the three zero-load runs.
+- graph_id: karst_forest_eutric_leptosol_carbon_additions
+  title: Carbon additions and enzyme activity in southwestern Chinese karst forest
+    topsoil
+  description: Glucose and glycine increased cumulative carbon dioxide release in
+    field-collected karst forest eutric Leptosols. Glycine also produced greater isotope-estimated
+    native-carbon priming than glucose.
+  nodes:
+  - node_id: karst_forest_owner
+    label: eutric leptosol
+    node_type: HABITAT
+    description: The reviewed GOLD soil type.
+    grounding: habitatmech:GOLD.bfd28de801
+  - node_id: karst_forest_soil
+    label: Carbonate-derived secondary forest topsoil
+    node_type: HABITAT
+    description: Three 0–10 cm topsoil composites from secondary forests in southwest
+      China.
+  - node_id: karst_forest_additions
+    label: Glucose, glycine and water treatments
+    node_type: EXPERIMENTAL_FACTOR
+    description: Matched laboratory treatments applied to soil from each source stand.
+  - node_id: karst_forest_co2
+    label: Cumulative soil carbon dioxide release
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Carbon released as carbon dioxide per unit soil organic carbon over
+      64 days.
+  - node_id: karst_forest_priming
+    label: Estimated additional native carbon release
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Isotope-based estimate of the native-carbon contribution above baseline.
+  - node_id: karst_forest_lap
+    label: Potential soil leucine aminopeptidase activity
+    node_type: COMMUNITY_PROCESS
+    description: Extracellular enzyme activity measured on recovered soil from each
+      treatment.
+  edges:
+  - edge_id: karst_forest_site
+    subject: karst_forest_owner
+    predicate: has_field_example
+    object: karst_forest_soil
+    evidence:
+    - reference: DOI:10.1111/1365-2435.70231
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In summer 2020, one 20 × 30 m secondary-forest plot on carbonate parent
+        material in each of Dushan, Nanchuan and Longzhou supplied 20 randomly located
+        0–10 cm soil samples. Material from each plot was pooled separately, sieved
+        and cleared of visible roots. The paired clastic-rock soils were Haplic Acrisols.
+  - edge_id: karst_forest_design
+    subject: karst_forest_soil
+    predicate: was_tested_under
+    object: karst_forest_additions
+    evidence:
+    - reference: DOI:10.1111/1365-2435.70231
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Each of the three karst soil composites supplied three vessels per treatment.
+        Water controls were compared with labelled glucose or glycine at equal carbon
+        input. The nine vessels per arm came from three field composites. The laboratory
+        measurements extended to day 64.
+  - edge_id: karst_forest_emissions
+    subject: karst_forest_additions
+    predicate: altered
+    object: karst_forest_co2
+    evidence:
+    - reference: DOI:10.6084/m9.figshare.29829098.v2
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Over 64 days, mean cumulative CO₂–C release was 16.92, 28.49 and 36.56
+        mg C per g soil organic carbon with water, glucose and glycine, respectively.
+        The investigators integrated the rates measured on ten dates. Figure 1e reports
+        greater release with either addition and a greater glycine response (P < 0.05
+        across the karst soil composites). In the archive subset DS-K, the means were
+        15.91, 25.16 and 31.42 from three vessels per arm.
+  - edge_id: karst_forest_native
+    subject: karst_forest_additions
+    predicate: yielded_substrate_specific
+    object: karst_forest_priming
+    evidence:
+    - reference: DOI:10.6084/m9.figshare.29829098.v2
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The glucose and glycine arms yielded 1.513 and 5.705 mg additional native
+        CO₂–C per g soil organic carbon. A two-source isotope model estimated the
+        native-carbon share of emission and the investigators subtracted water-control
+        emission. Figure 1f reports P < 0.05 for the pooled karst glucose–glycine
+        comparison. In DS-K the reconstructed means were 2.599 and 5.969. The control
+        cells for priming are empty in the archive.
+  - edge_id: karst_forest_activity
+    subject: karst_forest_additions
+    predicate: yielded_different_mean
+    object: karst_forest_lap
+    evidence:
+    - reference: DOI:10.6084/m9.figshare.29829098.v2
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At day 64 the karst soils assayed for potential leucine aminopeptidase
+        activity averaged 154.5, 194.4 and 120.0 nmol per g soil per hour after water,
+        glucose and glycine, respectively. In DS-K the means were 130.2, 150.2 and
+        117.8. These values describe the treatment means, with no site-specific test
+        reported.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -249,4 +350,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add measured plot-scale runoff and sediment export during rainfall on vineyard
     Eutric Leptosol. Scientific review 20261216T030623Z-malaga-eutric-leptosol-rainfall.
+  llm_assisted: true
+- timestamp: '2026-12-17T17:27:36Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the field source, laboratory exposure and three defined soil responses.
+    Scientific review 20261217T172702Z-guizhou-karst-eutric-leptosol-carbon-additions.
   llm_assisted: true
