@@ -108,6 +108,72 @@ causal_graphs:
         The gravimetric determination used oven drying and weighing, and Figure 4.5 identifies the
         denominator as dry weight. The soil locations were compared along a natural gradient at one
         spring.
+- graph_id: lemonade_creek_bank_soil_time_of_day_and_polar_metabolites
+  title: Time of day and polar metabolites in the surface soil bordering Lemonade Creek
+  description: Surface soil collected at early dusk and after dark at Lemonade Creek differed in
+    the relative abundance of polar metabolites. The study compared field sampling times and reported
+    separate measurements for the pellet and supernatant.
+  nodes:
+  - node_id: lemonade_bank_owner
+    label: thermal spring runoff channel adjacent soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.245555f695
+  - node_id: lemonade_bank_times
+    label: Time of day at bank soil collection
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: lemonade_bank_surface
+    label: Sampled algal layer at the bank soil surface
+    node_type: HABITAT
+  - node_id: lemonade_bank_targeted
+    label: Abundance differences in targeted soil supernatant metabolites
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: lemonade_bank_features
+    label: Abundance differences in untargeted soil pellet features
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: lemonade_bank_time_edge
+    subject: lemonade_bank_owner
+    predicate: was sampled across
+    object: lemonade_bank_times
+    evidence:
+    - reference: DOI:10.1093/ismeco/ycae151
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The investigators sampled soil bordering Lemonade Creek in Yellowstone separately from
+        the submerged biofilm. The field sampling design used four replicates at each time point.
+        Midday, early dusk and darkness corresponded to 12:50, 16:50 and 19:25.
+  - edge_id: lemonade_bank_layer_edge
+    subject: lemonade_bank_owner
+    predicate: was sampled in its
+    object: lemonade_bank_surface
+    evidence:
+    - reference: DOI:10.1093/ismeco/ycae151
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The soil metabolomics samples came from the algal layer in the upper approximately 0.5
+        cm of bank soil. The team separated a pellet and supernatant from a suspension of each sample.
+        The supplementary results report missing sunrise soil metabolomics data.
+  - edge_id: lemonade_bank_supernatant_edge
+    subject: lemonade_bank_times
+    predicate: was associated with differences in
+    object: lemonade_bank_targeted
+    evidence:
+    - reference: DOI:10.1093/ismeco/ycae151
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In targeted analyses of soil supernatants, three metabolites had greater abundance at
+        19:25 than at 12:50. Three also had greater abundance at 19:25 than at 16:50. The table reports
+        a separate count for each comparison.
+  - edge_id: lemonade_bank_pellet_edge
+    subject: lemonade_bank_times
+    predicate: was associated with differences in
+    object: lemonade_bank_features
+    evidence:
+    - reference: DOI:10.1093/ismeco/ycae151
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In untargeted analyses of soil pellets, 30 features had lower abundance and three had
+        higher abundance at 19:25 than at 16:50. These are counts of mass spectrometric features.
 curation_history:
 - timestamp: '2026-12-15T10:40:53Z'
   curator: codex-gpt-6
@@ -120,4 +186,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the observed gradient in soil water content at the four Dragon Spring bank and uphill
     sites. Scientific review 20261216T141318Z-dragon-spring-bank-moisture.
+  llm_assisted: true
+- timestamp: '2026-12-17T07:33:42Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the field comparisons from the bank soil and preserve the analytical fraction, observed
+    sampling times and direction of each comparison. Scientific review 20261217T073311Z-lemonade-creek-runoff-bank-soil-diel.
   llm_assisted: true
