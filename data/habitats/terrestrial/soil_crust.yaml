@@ -274,6 +274,108 @@ causal_graphs:
         6 at Greasewood and class 5 at Sagebrush (Fisher's exact test, P = 0.035).
         Measurements within each plot supplied a plot median. The study found no significant
         size contrast and collected no initial field slake measurement.
+- graph_id: tabernas_soil_crust_rainfall_runoff_and_sediment
+  title: Rainfall intensity, runoff and detached sediment in Tabernas soil crusts
+  description: Across wet runs, the fraction of applied water recovered as runoff
+    increased with rainfall intensity through 120 mm/h. The mean fractions at 120
+    and 240 mm/h were similar. Runoff started sooner as rainfall intensity increased
+    in the wet treatments. The average time at 120 mm/h approached the minimum observed
+    in the final 240 mm/h run. Among wet runs, dry sediment mass per litre of runoff
+    peaked at 60 mm/h and decreased at higher intensities. The physical crusts accounted
+    for this pattern. Biological crusts yielded lower sediment concentrations than
+    physical crusts under simulated rainfall. All sampled biological crusts remained
+    macroscopically intact through the final 240 mm/h treatment.
+  nodes:
+  - node_id: tabcrust_owner
+    label: soil crust
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.b1b5044bde
+  - node_id: tabcrust_cores
+    label: Field cores of seven physical and biological soil-crust types
+    node_type: HABITAT
+  - node_id: tabcrust_rain
+    label: Simulated equal-depth rainfall at varying intensity
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: tabcrust_runoff
+    label: Fraction of applied water recovered as surface runoff
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: tabcrust_delay
+    label: Time to first runoff in wet treatments
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: tabcrust_sed
+    label: Dry sediment mass per litre of runoff
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: tabcrust_bio
+    label: Integrity and relative sediment retention of the biological crusts
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: tabcrust_sample_edge
+    subject: tabcrust_owner
+    predicate: was sampled in
+    object: tabcrust_cores
+    evidence:
+    - reference: DOI:10.3389/fmicb.2023.1171096
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The Tabernas study sampled intact soil cores from three physical crust
+        types and four biological crust types. Each of three sets contained four replicates
+        of each crust type, for 84 cores in total.
+  - edge_id: tabcrust_experiment_edge
+    subject: tabcrust_cores
+    predicate: were exposed to
+    object: tabcrust_rain
+    evidence:
+    - reference: DOI:10.3389/fmicb.2023.1171096
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Each laboratory simulation applied 24 mm of rainfall to a core tilted
+        15 degrees. Initial intensities of 18, 60 or 120 mm/h were repeated on the
+        same core after wetting. All cores then received a final wet treatment at
+        240 mm/h.
+  - edge_id: tabcrust_runoff_edge
+    subject: tabcrust_rain
+    predicate: increased through 120 mm/h the
+    object: tabcrust_runoff
+    evidence:
+    - reference: DOI:10.3389/fmicb.2023.1171096
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Across wet runs, the fraction of applied water recovered as runoff increased
+        with rainfall intensity through 120 mm/h. The mean fractions at 120 and 240
+        mm/h were similar.
+  - edge_id: tabcrust_delay_edge
+    subject: tabcrust_rain
+    predicate: shortened with increasing intensity the
+    object: tabcrust_delay
+    evidence:
+    - reference: DOI:10.3389/fmicb.2023.1171096
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Runoff started sooner as rainfall intensity increased in the wet treatments.
+        The average time at 120 mm/h approached the minimum observed in the final
+        240 mm/h run.
+  - edge_id: tabcrust_sed_edge
+    subject: tabcrust_rain
+    predicate: produced a maximum at 60 mm/h in
+    object: tabcrust_sed
+    evidence:
+    - reference: DOI:10.3389/fmicb.2023.1171096
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Among wet runs, dry sediment mass per litre of runoff peaked at 60 mm/h
+        and decreased at higher intensities. The physical crusts accounted for this
+        pattern.
+  - edge_id: tabcrust_bio_edge
+    subject: tabcrust_cores
+    predicate: showed crust-class differences in
+    object: tabcrust_bio
+    evidence:
+    - reference: DOI:10.3389/fmicb.2023.1171096
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Biological crusts yielded lower sediment concentrations than physical
+        crusts under simulated rainfall. All sampled biological crusts remained macroscopically
+        intact through the final 240 mm/h treatment.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -355,4 +457,10 @@ curation_history:
   changes: Add field measurements of chlorophyll a, total extractable exopolysaccharide
     and aggregate stability in recovering Canyonlands biological soil crust. Scientific
     review 20261216T001550Z-canyonlands-soil-crust-field-recovery.
+  llm_assisted: true
+- timestamp: '2026-12-17T20:07:32Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the core-scale runoff and sediment responses with separate intensity
+    and crust-type comparisons. Scientific review 20261217T200608Z-tabernas-soil-crust-rainfall-runoff-and-sediment.
   llm_assisted: true
