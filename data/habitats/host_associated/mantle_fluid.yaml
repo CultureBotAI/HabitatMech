@@ -24,6 +24,91 @@ source_attestations:
   source_label: Mantle fluid
   source_path: Host-associated > Mollusca > Integumentary system > Mantle > Mantle
     fluid
+causal_graphs:
+- graph_id: san_juan_intertidal_mussel_mantle_fluid_exposure
+  title: Mussel mantle cavity fluid chemistry during tidal exposure on San Juan Island
+  description: Mantle fluid at Cattle Point had higher chloride and osmolarity relative
+    to seawater than fluid at Eagle Point. In a separate comparison, the fluid oxygen
+    partial pressure declined during emersion and recovered on reimmersion.
+  nodes:
+  - node_id: bayne_owner
+    label: mollusc mantle cavity fluid
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.6cb602e8f8
+  - node_id: bayne_survey
+    label: Field comparison of exposed mussels at Cattle Point and Eagle Point
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: bayne_chloride
+    label: Chloride
+    node_type: CHEMICAL
+  - node_id: bayne_osmolarity
+    label: Mantle cavity fluid osmolarity
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: bayne_exposure
+    label: Controlled emersion and reimmersion of intact mussels
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: bayne_oxygen
+    label: Mantle cavity fluid oxygen partial pressure
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: bayne_field_edge
+    subject: bayne_owner
+    predicate: was sampled in
+    object: bayne_survey
+    evidence:
+    - reference: DOI:10.1007/BF00344794
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 5 compares fluid from Mytilus californianus on four shore surfaces.
+        At Cattle Point the investigators sampled 25 mussels on a sunny horizontal
+        rock face after 4–7 hours of estimated air exposure. At Eagle Point they sampled
+        12 on a foggy vertical rock face after 3–7 hours.
+  - edge_id: bayne_chloride_edge
+    subject: bayne_survey
+    predicate: found a higher percentage of seawater concentration at Cattle Point
+      for
+    object: bayne_chloride
+    evidence:
+    - reference: DOI:10.1007/BF00344794
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Fluid chloride averaged 117.7 ± 0.9% of seawater chloride on the Cattle
+        Point surface and 100.4 ± 0.7% on the Eagle Point surface (Table 5, mean ±
+        SD; 25 and 12 mussels).
+  - edge_id: bayne_osmotic_edge
+    subject: bayne_survey
+    predicate: found a higher percentage of the seawater value at Cattle Point for
+    object: bayne_osmolarity
+    evidence:
+    - reference: DOI:10.1007/BF00344794
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Fluid osmolarity averaged 110.0 ± 0.5% of seawater osmolarity on the
+        Cattle Point surface and 98.1 ± 0.5% on the Eagle Point surface (Table 5,
+        mean ± SD; 25 and 12 mussels).
+  - edge_id: bayne_trial_edge
+    subject: bayne_owner
+    predicate: was also sampled during
+    object: bayne_exposure
+    evidence:
+    - reference: DOI:10.1007/BF00344794
+      evidence_source: IN_VIVO
+      supports: SUPPORT
+      notes: Figure 6 describes a separate laboratory comparison. The investigators
+        measured mantle fluid oxygen repeatedly in four intact mussels during immersion,
+        six hours of air exposure and reimmersion.
+  - edge_id: bayne_oxygen_edge
+    subject: bayne_exposure
+    predicate: lowered and then restored
+    object: bayne_oxygen
+    evidence:
+    - reference: DOI:10.1007/BF00344794
+      evidence_source: IN_VIVO
+      supports: SUPPORT
+      notes: Initially the mantle fluid oxygen partial pressure was 3–6 mm Hg below
+        the surrounding water at 135 mm Hg. It reached about 40 mm Hg within 60 minutes
+        of air exposure and recovered to near the original level within two minutes
+        of reimmersion (Figure 6 and Results).
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -47,3 +132,9 @@ curation_history:
     rather than the mantle tissue itself (UBERON:0006575). Define under UBERON:0006314
     (bodily fluid) with parent_mode REPLACE (PMID 29487366; DOI:10.3389/fmicb.2018.00286).
     Path: Host-associated > Mollusca > Integumentary system > Mantle > Mantle fluid'
+- timestamp: '2026-12-17T17:38:32Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the shore comparison and separate oxygen response in the mantle cavity
+    fluid of intact mussels. Scientific review 20261217T173815Z-san-juan-intertidal-mantle-cavity-fluid.
+  llm_assisted: true
