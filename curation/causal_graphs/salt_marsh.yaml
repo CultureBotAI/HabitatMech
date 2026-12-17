@@ -168,6 +168,118 @@ causal_graphs:
         that in the top 10 cm. Segment heights describe mean stocks across four sites. Sampling depth
         to inorganic clay or sand varied, and the panel does not test significance between depth
         intervals.
+- graph_id: porter_blohm_boundary_soil_salinity_and_upland_plant_cover
+  title: Soil salinity and plant cover in salt-addition experiments at the Porter–Blohm marsh–upland
+    boundary
+  description: In a degraded marsh–upland transition at Porter–Blohm, adding salt to soil raised
+    estimated porewater salinity and reduced upland plant cover. A second set of plots at the active
+    boundary also lost upland cover. The measured shift in boundary position had P = 0.06.
+  nodes:
+  - node_id: porter_blohm_owner
+    label: wetland-upland transition salt marsh soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.0bf8cdd127
+  - node_id: porter_blohm_trial
+    label: Porter–Blohm plot experiment and adjacent fully tidal ecotone reference
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: porter_blohm_baseline
+    label: Pretreatment salinity in upper-soil porewater at the two sites
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: porter_blohm_salt
+    label: Repeated soil salt addition in invaded former ecotone plots in 2009
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: porter_blohm_salinity
+    label: Calculated porewater salinity in the top 10 cm after treatment
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: porter_blohm_cover
+    label: Upland plant cover in the 2009 dose experiment
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: porter_blohm_repeat
+    label: Soil salt addition at the active boundary in 2010–2011
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: porter_blohm_later_cover
+    label: Upland plant cover in the boundary-centered plots
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: porter_blohm_site_edge
+    subject: porter_blohm_owner
+    predicate: was represented by the tidal reference in
+    object: porter_blohm_trial
+    evidence:
+    - reference: https://escholarship.org/uc/item/14h0v9jn
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Fresquez sampled the top 10 cm in 30 plots across six blocks in an invaded former ecotone
+        at Porter–Blohm. Native marsh vegetation still covered at least 30% of each block. The comparison
+        site was the midpoint of an adjacent fully tidal marsh–upland ecotone.
+  - edge_id: porter_blohm_baseline_edge
+    subject: porter_blohm_trial
+    predicate: documented a pretreatment contrast in
+    object: porter_blohm_baseline
+    evidence:
+    - reference: https://escholarship.org/uc/item/14h0v9jn
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Before treatment, reconstructed soil porewater salinity averaged 2.89 ppt in the restricted
+        marsh plots and 29.25 ppt at the fully tidal ecotone. This comparison involves two different
+        sites.
+  - edge_id: porter_blohm_design_edge
+    subject: porter_blohm_trial
+    predicate: included
+    object: porter_blohm_salt
+    evidence:
+    - reference: https://escholarship.org/uc/item/14h0v9jn
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Fresquez sampled the top 10 cm in 30 plots across six blocks in an invaded former ecotone
+        at Porter–Blohm. Native marsh vegetation still covered at least 30% of each block. The comparison
+        site was the midpoint of an adjacent fully tidal marsh–upland ecotone.
+  - edge_id: porter_blohm_salinity_edge
+    subject: porter_blohm_salt
+    predicate: raised
+    object: porter_blohm_salinity
+    evidence:
+    - reference: https://escholarship.org/uc/item/14h0v9jn
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Soil salt additions raised calculated porewater salinity in the degraded plots. The
+        six-group comparison, including untreated plots and the tidal reference, yielded P = 0.0012.
+        Three intermediate treatments overlapped the reference in pairwise comparisons.
+  - edge_id: porter_blohm_cover_edge
+    subject: porter_blohm_salt
+    predicate: reduced
+    object: porter_blohm_cover
+    evidence:
+    - reference: https://escholarship.org/uc/item/14h0v9jn
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: After three monthly applications, upland plant cover averaged 69% in controls and 3.2–23.7%
+        across the four salt treatments. Marsh plant cover showed no treatment effect at this assessment
+        (P = 0.45).
+  - edge_id: porter_blohm_later_edge
+    subject: porter_blohm_owner
+    predicate: was tested at the active boundary with
+    object: porter_blohm_repeat
+    evidence:
+    - reference: https://escholarship.org/uc/item/14h0v9jn
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: A second experiment compared seven untreated and seven salt-treated plots centered on
+        the contemporary marsh–upland boundary. Treated plots had lower upland cover (P = 0.017).
+        The tests for marsh cover (P = 0.69) and landward boundary movement (P = 0.06) did not meet
+        the 0.05 threshold.
+  - edge_id: porter_blohm_boundary_edge
+    subject: porter_blohm_repeat
+    predicate: reduced
+    object: porter_blohm_later_cover
+    evidence:
+    - reference: https://escholarship.org/uc/item/14h0v9jn
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: A second experiment compared seven untreated and seven salt-treated plots centered on
+        the contemporary marsh–upland boundary. Treated plots had lower upland cover (P = 0.017).
+        The tests for marsh cover (P = 0.69) and landward boundary movement (P = 0.06) did not meet
+        the 0.05 threshold.
 curation_history:
 - timestamp: '2026-12-12T13:17:53Z'
   curator: codex-gpt-6
@@ -208,4 +320,10 @@ curation_history:
   action: REVISE_CAUSAL_GRAPH
   changes: Correct the native types of chesapeake_profiles, chesapeake_total, chesapeake_depth in
     the Chesapeake Bay marsh–forest transition study. Scientific review 20261216T052704Z-soil-study-node-semantics.
+  llm_assisted: true
+- timestamp: '2026-12-17T00:33:43Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Record the soil measurements, treatment comparisons and separately assessed boundary response.
+    Scientific review 20261217T003238Z-porter-blohm-marsh-upland-soil-salinity.
   llm_assisted: true
