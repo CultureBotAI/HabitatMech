@@ -256,6 +256,76 @@ causal_graphs:
         day 270, the profiles read approximately 310 and 40 mg/kg, respectively (Figure
         6). Table 2 reports a 703% excess over the same-day control. The authors measured
         available potassium by flame photometry.
+- graph_id: heinersreuth_garden_soil_anoxia_water_nitrous_oxide
+  title: Oxygen and water content control initial nitrous oxide production in Heinersreuth
+    garden soil
+  description: In unamended garden soil from Heinersreuth, initial nitrous oxide production
+    became detectable when oxygen was removed. Under anoxia, production per gram dry
+    soil declined as water content increased.
+  nodes:
+  - node_id: heinersreuth_owner
+    label: garden soil
+    node_type: HABITAT
+    grounding: ENVO:00002263
+  - node_id: heinersreuth_oxygen
+    label: Removal of oxygen at 18% soil water content
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: heinersreuth_water
+    label: Increased soil water content under anoxia
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: heinersreuth_rate
+    label: Initial nitrous oxide production by garden soil
+    node_type: COMMUNITY_PROCESS
+  edges:
+  - edge_id: heinersreuth_incubation_edge
+    subject: heinersreuth_owner
+    predicate: was studied under
+    object: heinersreuth_oxygen
+    evidence:
+    - reference: DOI:10.1128/AEM.69.3.1662-1669.2003
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Horn et al. used unamended sandy clay loam from site H, an organically
+        managed garden at Heinersreuth. They measured initial nitrous oxide production
+        in triplicate microcosms. The paper reports linear rates during the first
+        10 to 24 hours. Table 4 compares oxygen availability at the fresh soil water
+        content and compares three water contents under anoxia.
+  - edge_id: heinersreuth_water_test_edge
+    subject: heinersreuth_owner
+    predicate: was studied under
+    object: heinersreuth_water
+    evidence:
+    - reference: DOI:10.1128/AEM.69.3.1662-1669.2003
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Horn et al. used unamended sandy clay loam from site H, an organically
+        managed garden at Heinersreuth. They measured initial nitrous oxide production
+        in triplicate microcosms. The paper reports linear rates during the first
+        10 to 24 hours. Table 4 compares oxygen availability at the fresh soil water
+        content and compares three water contents under anoxia.
+  - edge_id: heinersreuth_oxygen_edge
+    subject: heinersreuth_oxygen
+    predicate: increased
+    object: heinersreuth_rate
+    evidence:
+    - reference: DOI:10.1128/AEM.69.3.1662-1669.2003
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At the fresh soil water content of 18%, mean nitrous oxide production
+        was undetectable under oxic conditions and 0.90 ± 0.19 nmol per gram dry soil
+        per hour under anoxia. Table 4 gives means and standard deviations of three
+        microcosms.
+  - edge_id: heinersreuth_moisture_edge
+    subject: heinersreuth_water
+    predicate: decreased
+    object: heinersreuth_rate
+    evidence:
+    - reference: DOI:10.1128/AEM.69.3.1662-1669.2003
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Under anoxia, mean initial nitrous oxide production was 0.90, 0.21 and
+        0.18 nmol per gram dry soil per hour at 18%, 50% and 70% water content, respectively.
+        The decline was observed in unamended soil from site H.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -302,4 +372,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Append the measured pH and available potassium comparison for Mizoram garden
     soil. Scientific review 20261216T131742Z-mizoram-garden-soil-compost.
+  llm_assisted: true
+- timestamp: '2026-12-17T09:31:45Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the oxygen comparison at fresh soil water content and the water-content
+    series under anoxia. Scientific review 20261217T093100Z-heinersreuth-garden-soil-oxygen-and-moisture.
   llm_assisted: true
