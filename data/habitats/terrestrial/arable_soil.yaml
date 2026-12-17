@@ -140,6 +140,103 @@ causal_graphs:
       notes: The tot_N_pct field in soil_data gives total nitrogen concentration.
         The contrast was observed in the same 0–23 cm samples used for organic carbon
         and does not independently estimate a manure treatment effect across fields.
+- graph_id: risuty_arable_soil_field_rainfall_runoff_and_sediment
+  title: Runoff and soil loss under simulated rainfall on arable Cambisol at Řisuty
+  description: On the same farm, direct seeding into a terminated cover crop reduced
+    plot runoff at each maize growth stage and reduced sediment export compared with
+    conventional maize. On prepared fallow, the second rainfall produced more runoff
+    while mean sediment export was similar in both runs.
+  nodes:
+  - node_id: risuty_owner
+    label: arable soil
+    node_type: HABITAT
+    grounding: ENVO:00005742
+  - node_id: risuty_maize
+    label: Direct seeding into a terminated cover crop versus conventional maize
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: risuty_fallow
+    label: Successive initial and wet rainfall runs on bare arable soil
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: risuty_water
+    label: Volume of surface runoff from the bounded plot
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: risuty_soil
+    label: Mass of soil transported to the plot outlet
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: risuty_maize_edge
+    subject: risuty_owner
+    predicate: was studied under
+    object: risuty_maize
+    evidence:
+    - reference: DOI:10.3390/land12020431
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: On a 9% slope of the AGRA Řisuty farm in central Czechia, maize grew
+        on conventionally ploughed, downslope-seeded plots or was sown directly into
+        a terminated cover crop. Runoff and transported soil were sampled below 2
+        × 8 m bounded plots under 60 mm/h simulated rain. Table 1 records 60 maize
+        runs across all management regimes and stages in 2017–2021.
+  - edge_id: risuty_fallow_edge
+    subject: risuty_owner
+    predicate: was studied under
+    object: risuty_fallow
+    evidence:
+    - reference: DOI:10.3390/land12020431
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The separate bare-fallow trials used vegetation-cleared soil tilled downslope
+        and rolled. A first rainfall at the initial moisture condition was followed
+        after a 15-minute pause by another rainfall on the same plot. Results report
+        71 successful bare-soil measurements across both conditions during 2016–2021.
+  - edge_id: risuty_maize_water_edge
+    subject: risuty_maize
+    predicate: reduced
+    object: risuty_water
+    evidence:
+    - reference: DOI:10.3390/land12020431
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 5 gives conventional versus direct-seeded mean plot runoff of
+        251 versus 160 L, 214 versus 36 L, and 275 versus 129 L at successive maize
+        growth stages (BBCH 00–30, 31–60 and 61–99). Each stage mean includes initially
+        dry and subsequent wet runs.
+  - edge_id: risuty_maize_soil_edge
+    subject: risuty_maize
+    predicate: reduced
+    object: risuty_soil
+    evidence:
+    - reference: DOI:10.3390/land12020431
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Across stages and runs, conventional maize plots exported a reported
+        mean of 2.7 kg of soil per 16 m² plot-run, compared with 0.1 kg under direct
+        seeding into the terminated cover crop. Sediment concentration from filtered,
+        dried samples and interval discharge gave the integrated mass at the plot
+        outlet.
+  - edge_id: risuty_fallow_water_edge
+    subject: risuty_fallow
+    predicate: increased mean
+    object: risuty_water
+    evidence:
+    - reference: DOI:10.3390/land12020431
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In Table 3 the first runs on bare soil averaged 311.1 L of surface runoff
+        per 16 m² plot (SD 77.8). The subsequent wet runs averaged 404.1 L (SD 49.4).
+        Surface runoff began around the fourth minute of the initial runs and the
+        first minute of the wet runs in the reported median time courses.
+  - edge_id: risuty_fallow_soil_edge
+    subject: risuty_fallow
+    predicate: produced similar mean
+    object: risuty_soil
+    evidence:
+    - reference: DOI:10.3390/land12020431
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Mean sediment export from bare plots was 8.3 kg per run in each rainfall
+        condition at the printed precision. Table 3 reports SDs of 3.5 kg in the initial
+        runs and 2.7 kg in the subsequent wet runs, with medians of 8.1 and 7.9 kg.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -185,4 +282,11 @@ curation_history:
   changes: Add the Broadbalk Section 1 comparison of strips 2.2 and 3 across seven
     dates, including field carbon and nitrogen concentrations for the 2020 topsoil
     samples. Scientific review 20261215T180645Z-broadbalk-arable-topsoil.
+  llm_assisted: true
+- timestamp: '2026-12-17T01:12:16Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Řisuty field comparison of conventional and direct-seeded maize
+    and the separate sequential rainfall tests on bare arable soil. Scientific review
+    20261217T011205Z-risuty-arable-soil-erosion.
   llm_assisted: true
