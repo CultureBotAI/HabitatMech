@@ -1,0 +1,102 @@
+identifier: habitatmech:GOLD.3892ec1c72
+causal_graphs:
+- graph_id: leonardite_solubilization_by_trametes_versicolor_filtrate_and_iron_binding
+  title: Leonardite solubilization by extracellular fungal fractions and iron-binding compounds
+  description: Fredrickson and colleagues tested water-soluble products released from leonardite,
+    an oxidized low-rank coal, after contact with cell-free material from Trametes versicolor cultures.
+    Among the ultrafiltered fractions of the fungal culture filtrate, the nominal 500–1,000 molecular-weight
+    fraction had the greatest coal-solubilizing activity. Little activity remained in the fractions
+    above 5,000. Adding ferric sulfate to the fungal filtrate assay suppressed solubilization. At
+    the lowest ferric sulfate concentration tested, activity fell by nearly a factor of ten.
+  nodes:
+  - node_id: leonard_owner
+    label: coal biosolubilization environment
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.3892ec1c72
+  - node_id: leonard_test
+    label: Leonardite assay system using Trametes versicolor filtrate
+    node_type: HABITAT
+  - node_id: leonard_frac
+    label: Capacity of the 500–1,000 molecular-weight fraction to solubilize coal
+    node_type: CAPACITY
+  - node_id: leonard_ferric
+    label: Ferric sulfate addition
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: leonard_sol
+    label: Leonardite solubilization by fungal filtrate
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: leonard_chelator
+    label: Leonardite solubilization in reference chelator comparisons
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: leonard_ref
+    label: Leonardite solubilization by the reference iron chelator desferrioxamine
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: leonard_test_edge
+    subject: leonard_owner
+    predicate: was represented experimentally by
+    object: leonard_test
+    evidence:
+    - reference: DOI:10.1007/BF01578100
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: Fredrickson and colleagues tested water-soluble products released from leonardite, an
+        oxidized low-rank coal, after contact with cell-free material from Trametes versicolor cultures.
+  - edge_id: leonard_frac_edge
+    subject: leonard_test
+    predicate: yielded
+    object: leonard_frac
+    evidence:
+    - reference: DOI:10.1007/BF01578100
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: Among the ultrafiltered fractions of the fungal culture filtrate, the nominal 500–1,000
+        molecular-weight fraction had the greatest coal-solubilizing activity. Little activity remained
+        in the fractions above 5,000.
+  - edge_id: leonard_ferric_edge
+    subject: leonard_ferric
+    predicate: decreased
+    object: leonard_sol
+    evidence:
+    - reference: DOI:10.1007/BF01578100
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: Adding ferric sulfate to the fungal filtrate assay suppressed solubilization. At the
+        lowest ferric sulfate concentration tested, activity fell by nearly a factor of ten.
+  - edge_id: leonard_compare_edge
+    subject: leonard_test
+    predicate: was compared with
+    object: leonard_chelator
+    evidence:
+    - reference: DOI:10.1007/BF01578100
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: The reference iron-binding compounds desferrioxamine mesylate and EDTA each solubilized
+        leonardite. The 8-hydroxyquinoline comparison produced less soluble material.
+  - edge_id: leonard_ref_edge
+    subject: leonard_ferric
+    predicate: also decreased in a separate assay
+    object: leonard_ref
+    evidence:
+    - reference: DOI:10.1007/BF01578100
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: In a separate reference assay using desferrioxamine, ferric sulfate addition reduced
+        the measured solubilization by 37%.
+  - edge_id: leonard_iron_test_edge
+    subject: leonard_test
+    predicate: was tested with varying
+    object: leonard_ferric
+    evidence:
+    - reference: DOI:10.1007/BF01578100
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: The investigators varied ferric sulfate in the leonardite assay containing fungal filtrate
+        and determined the mass of coal solubilized.
+curation_history:
+- timestamp: '2026-12-17T22:40:12Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the study comparisons with their measurement conditions and evidence type. Scientific
+    review 20261217T224001Z-leonardite-coal-solubilization-by-fungal-products.
+  llm_assisted: true
