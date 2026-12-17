@@ -140,6 +140,105 @@ causal_graphs:
         was 1.83 and 2.11 kg C/m² in D3 and 1.84 and 1.84 kg C/m² in D0. Table 3 gives the paired
         32-year changes as +0.29 ± 0.15 and 0.00 ± 0.04 kg C/m², respectively (mean ± SE, four replicate
         blocks). Stocks were estimated from collected soil material with a 30% deduction for stoniness.
+- graph_id: solling_throughfall_mineral_horizon_respiration
+  title: Seasonal substrate-induced respiration in mineral horizons below two Solling throughfall
+    roofs
+  description: At Solling the control Ah soil respired less than soil from the partially deionized
+    throughfall plot in April and more in October in the same standardized assay. The study detected
+    a treatment-by-date interaction in Ah and a sampling-date effect in Bw. It followed one plot
+    per roof condition.
+  nodes:
+  - node_id: solling_mineral_owner
+    label: mineral horizon
+    node_type: HABITAT
+    description: Mineral layer of a soil profile.
+    grounding: ENVO:03600011
+  - node_id: solling_mineral_material
+    label: Ah and Bw soil under Solling spruce
+    node_type: HABITAT
+    description: Field samples separated by horizon beneath the two roofs.
+  - node_id: solling_mineral_roof
+    label: Throughfall chemistry and sampling date
+    node_type: EXPERIMENTAL_FACTOR
+    description: Returned field throughfall with or without partial deionization, sampled twice in
+      2006.
+  - node_id: solling_mineral_ah
+    label: Ah-horizon substrate-induced respiration
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Standardized laboratory CO₂ release per 100 g of collected Ah soil per hour.
+  - node_id: solling_mineral_bw
+    label: Bw-horizon substrate-induced respiration
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Laboratory respiratory activity in recovered Bw soil on both sampling dates.
+  - node_id: solling_mineral_ph
+    label: Mineral-soil pH in calcium chloride
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: April pH of each separately sampled mineral horizon.
+  edges:
+  - edge_id: solling_mineral_site
+    subject: solling_mineral_owner
+    predicate: has_studied_example
+    object: solling_mineral_material
+    evidence:
+    - reference: DOI:10.1111/j.1574-6941.2008.00632.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At the Solling plateau in central Germany, Kandeler and colleagues sampled mineral soil
+        below a Norway spruce stand. The Ah horizon occupied 5–12 cm and the underlying Bw began
+        at 12 cm; the study gives no lower boundary for that sample. Late April and late October
+        2006 sampling covered four subplots under each of two 300 m² roofs. Up to five cores per
+        subplot were combined separately by horizon.
+  - edge_id: solling_mineral_plots
+    subject: solling_mineral_material
+    predicate: was_sampled_under
+    object: solling_mineral_roof
+    evidence:
+    - reference: DOI:10.1111/j.1574-6941.2008.00632.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In one roofed plot, collected throughfall passed through partial deionization before
+        returning to the soil. The control roof returned untreated throughfall. Treatment began in
+        1991. The investigators reported reductions in inputs of protons, sulfate, ammonium and nitrate
+        and a higher pH of the treated throughfall. The design had one roof per treatment. Multiple
+        cores, subplots and laboratory duplicates measure variation within these two plots.
+  - edge_id: solling_mineral_ah_respiration
+    subject: solling_mineral_roof
+    predicate: corresponded_to_date_dependent_activity_in_Ah
+    object: solling_mineral_ah
+    evidence:
+    - reference: DOI:10.1111/j.1574-6941.2008.00632.x
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The Ah-soil substrate-induced respiration means were approximately 0.4 and 1.7 mg CO₂
+        per 100 g soil per hour for the control and partially deionized throughfall plots in April
+        2006. In October they were about 2.6 and 1.9, respectively. Figure 1 shows means ± SE for
+        four subplot composites per roof and a treatment-by-date interaction of P = 0.015 in the
+        Ah horizon. The two within-date pairs are descriptive. The units are CO₂ mass per soil mass
+        and time for a laboratory assay of the collected soil.
+  - edge_id: solling_mineral_bw_respiration
+    subject: solling_mineral_roof
+    predicate: showed_seasonal_variation_in_Bw
+    object: solling_mineral_bw
+    evidence:
+    - reference: DOI:10.1111/j.1574-6941.2008.00632.x
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In the Bw horizon, substrate-induced respiration increased between the April and October
+        samples in both plots. Figure 1 identifies a sampling-date effect (P = 0.005) and reports
+        no significant treatment-by-date interaction there. The direction of the control-versus-treated
+        comparison in Bw cannot establish an independent replicated roof effect.
+  - edge_id: solling_mineral_ph_contrast
+    subject: solling_mineral_roof
+    predicate: had_measured_horizon_specific_pH
+    object: solling_mineral_ph
+    evidence:
+    - reference: DOI:10.1111/j.1574-6941.2008.00632.x
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: April soil pH measured in calcium chloride was 2.94 ± 0.06 and 3.19 ± 0.04 in Ah and
+        3.80 ± 0.02 and 4.05 ± 0.05 in Bw (control and treated plots, respectively; Table 1, mean
+        ± SE). The authors found a statistically significant within-horizon pH difference only in
+        the separately sampled organic Oa layer. The numerical mineral-soil pH differences are descriptive.
 curation_history:
 - timestamp: '2026-12-11T04:41:16Z'
   curator: codex-gpt-6
@@ -162,4 +261,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Append the replicated Hasslöv mineral soil pH and carbon stock comparisons. Scientific
     review 20261216T154150Z-hasslov-mineral-horizon-liming.
+  llm_assisted: true
+- timestamp: '2026-12-17T16:14:40Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the two-roof field comparison and the date-dependent laboratory respiration observations
+    from Ah and Bw, with the descriptive mineral-soil pH values. Scientific review 20261217T161326Z-solling-mineral-horizon-throughfall.
   llm_assisted: true
