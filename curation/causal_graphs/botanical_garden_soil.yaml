@@ -28,6 +28,12 @@ curation_history:
   changes: Add the 2017 Craiova no-till field comparisons of soil moisture and bulk density. Scientific
     review 20261215T215006Z-craiova-botanical-garden-soil.
   llm_assisted: true
+- timestamp: '2026-12-17T14:14:00Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the three field soil observations from the Phoenix surface-mulch trial. Scientific
+    review 20261217T141303Z-phoenix-botanical-garden-soil-mulch.
+  llm_assisted: true
 causal_graphs:
 - description: A growth-chamber experiment used sandy soil collected from the Utrecht University
     Botanical Garden, sieved at 2 mm, gamma irradiated above 25 kGray, and reinoculated with
@@ -158,3 +164,68 @@ causal_graphs:
       notes: Table 2, p. 191. On 15 June at 5–15 cm, bulk density was 1.27 g/cm³ under V3 and 1.45
         g/cm³ under V2. This is a comparison of the whole field treatments. Table 2 gives no dispersion
         or test for density, and the July density heading omits the sampling depth.
+- graph_id: phoenix_botanical_garden_soil_mulch_temperature_and_water
+  title: Organic mulch moderated summer soil temperatures in a Phoenix botanical garden
+  description: In a randomized Arizona field experiment, soil beneath composted pine residue or shredded
+    tree trimmings stayed cooler than bare soil or soil beneath decomposing granite. The soil-temperature
+    contrast extended to 30 cm. Monthly shallow volumetric water content showed no significant difference
+    by cover. Singer and Martin’s Experiment 1 randomized mulches among fourteen 9 × 9 m plots of
+    Rillito gravelly loam. Their companion poster locates these 14 plots at the Desert Botanical
+    Gardens research site. The field soil was measured at depth, separately from the surface of the
+    mulch.
+  nodes:
+  - node_id: botanical_soil
+    label: botanical garden soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.d47196cd59
+  - node_id: assigned_surface_cover
+    label: Randomly assigned pine residue, tree trimmings, decomposing granite or bare soil
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: shallow_soil_heat
+    label: Summer soil temperature at 5 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: deeper_soil_heat
+    label: Summer soil temperature at 30 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: upper_soil_vwc
+    label: Volumetric water content in the upper 5 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: phoenix_soil_5cm_temperature
+    subject: botanical_soil
+    predicate: had shorter exposure above 40 °C under the organic covers at
+    object: shallow_soil_heat
+    evidence:
+    - reference: DOI:10.48044/jauf.2008.031
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At 5 cm depth in the randomized plots, mean bare-soil temperatures exceeded 40 °C for
+        about 12 hours of the August 2004 daily cycle and 9 hours in July 2005. Soil beneath granite
+        exceeded 40 °C for about 10 and 9 hours, respectively. Neither organic cover exceeded 40
+        °C in those mean cycles (Experiment 1 Results and Fig. 2). Bare soil reached about 54 °C
+        around 16:00 in August.
+  - edge_id: phoenix_soil_30cm_temperature
+    subject: assigned_surface_cover
+    predicate: produced lower temperatures under organic covers for
+    object: deeper_soil_heat
+    evidence:
+    - reference: DOI:10.48044/jauf.2008.031
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At 30 cm in the same plots, the authors reported soil beneath decomposing granite or
+        bare soil was about 8–10 °C warmer than under either composted ponderosa pine residue or
+        tree trimmings during the selected summer cycles. The organic-cover means were roughly 28–32
+        °C with little diurnal change (Fig. 2 and Experiment 1 Results).
+  - edge_id: phoenix_soil_water_content
+    subject: assigned_surface_cover
+    predicate: produced no detected difference in
+    object: upper_soil_vwc
+    evidence:
+    - reference: DOI:10.48044/jauf.2008.031
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Monthly readings in the upper 5 cm showed no significant effect of mulch type on volumetric
+        soil water content during Experiment 1. The authors report a site mean of about 20% in March
+        2005, following a wet winter, and about 6% in the hot, dry summer months. Those two seasonal
+        values are aggregated across covers. The paper supplies no moisture means by treatment and
+        no exact P value.
