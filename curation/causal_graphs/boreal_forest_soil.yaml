@@ -39,6 +39,12 @@ curation_history:
   changes: Add the nongirdled Flakaliden comparison of total soil-surface carbon dioxide efflux and
     its growing-season integral. Scientific review 20261217T042106Z-flakaliden-boreal-soil-surface-respiration.
   llm_assisted: true
+- timestamp: '2026-12-17T22:31:42Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured responses and retain the explicit depth, treatment and seasonal comparisons.
+    Scientific review 20261217T223125Z-rosinedalsheden-boreal-soil-nitrogen-and-mycorrhizal-retention.
+  llm_assisted: true
 causal_graphs:
 - description: Gaimaro et al. 2026 collected author-designated bulk mineral soil from the upper
     30 cm at four nearby locations in a Scots pine forest near Sodankyla, Finland. Equal aliquots
@@ -329,3 +335,101 @@ causal_graphs:
         and heterotrophic respiration. Partitioning those sources required additional girdled plots
         and assumptions about root reserves. The significance test reported for the cumulative contrast
         covers the observation period.
+- graph_id: rosinedalsheden_boreal_pine_soil_nitrogen_addition_and_tracer_partitioning
+  title: Nitrogen addition changed tracer partitioning between boreal pine soil microbes and foliage
+  description: Näsholm and colleagues compared nitrogen-amended plots with paired unfertilized plots
+    in a young Scots pine stand. Two pairs were labelled in June and two in August. Nitrate tracer
+    was placed in the lower organic mor layer and tree canopies received labelled carbon dioxide.
+    Nitrogen addition reduced excess tracer nitrogen recovered in soil microbial cytoplasm. The temporal-mean
+    comparison was significant for the August labelling campaign (P < 0.001). In the August cohort,
+    sampled ectomycorrhizal root tips showed lower nitrogen tracer enrichment in fertilized plots.
+    The authors compared treatment means across eight sampling times (P = 0.001). The June cohort
+    had no significant difference.
+  nodes:
+  - node_id: rosen_owner
+    label: boreal forest soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.a653b66a73
+  - node_id: rosen_addition
+    label: Nitrogen fertilizer addition to paired Scots pine plots
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: rosen_microbial
+    label: Nitrogen tracer recovered in soil microbial cytoplasm
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: rosen_tips
+    label: August nitrogen tracer enrichment of ectomycorrhizal root tips
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: rosen_needle
+    label: Nitrogen tracer enrichment of current-year needles
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: rosen_ratio
+    label: Carbon to nitrogen ratio of microbial cytoplasm
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: rosen_carbon
+    label: Canopy-derived carbon labelling of microbial cytoplasm and fungal marker
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: rosen_site_edge
+    subject: rosen_owner
+    predicate: was studied under
+    object: rosen_addition
+    evidence:
+    - reference: DOI:10.1111/nph.12139
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Näsholm and colleagues compared nitrogen-amended plots with paired unfertilized plots
+        in a young Scots pine stand. Two pairs were labelled in June and two in August. Nitrate tracer
+        was placed in the lower organic mor layer and tree canopies received labelled carbon dioxide.
+  - edge_id: rosen_microbial_edge
+    subject: rosen_addition
+    predicate: reduced
+    object: rosen_microbial
+    evidence:
+    - reference: DOI:10.1111/nph.12139
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Nitrogen addition reduced excess tracer nitrogen recovered in soil microbial cytoplasm.
+        The temporal-mean comparison was significant for the August labelling campaign (P < 0.001).
+  - edge_id: rosen_tips_edge
+    subject: rosen_addition
+    predicate: reduced
+    object: rosen_tips
+    evidence:
+    - reference: DOI:10.1111/nph.12139
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the August cohort, sampled ectomycorrhizal root tips showed lower nitrogen tracer
+        enrichment in fertilized plots. The authors compared treatment means across eight sampling
+        times (P = 0.001). The June cohort had no significant difference.
+  - edge_id: rosen_needle_edge
+    subject: rosen_addition
+    predicate: increased
+    object: rosen_needle
+    evidence:
+    - reference: DOI:10.1111/nph.12139
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors found higher excess nitrogen tracer in current-year needles of fertilized
+        trees in the comparison at two and four weeks (Figure 5).
+  - edge_id: rosen_ratio_edge
+    subject: rosen_addition
+    predicate: reduced
+    object: rosen_ratio
+    evidence:
+    - reference: DOI:10.1111/nph.12139
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The microbial cytoplasm C:N ratio was 7 in controls and 5 in nitrogen-amended plots
+        (paired test, P < 0.009). Microbial cytoplasmic carbon alone did not differ significantly
+        in June or August.
+  - edge_id: rosen_carbon_edge
+    subject: rosen_addition
+    predicate: had no detectable effect on
+    object: rosen_carbon
+    evidence:
+    - reference: DOI:10.1111/nph.12139
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Nitrogen addition did not significantly change labelling of soil microbial cytoplasm
+        or the fungal lipid marker with canopy-derived carbon. The carbon labelling of both was more
+        than threefold higher in August than June.
