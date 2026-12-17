@@ -144,6 +144,104 @@ causal_graphs:
       notes: The linear relation between crack depth and width had an R² of 0.50.
         The authors found no significant change in this relation with relief class
         or wetting versus drying history.
+- graph_id: temple_prairie_clay_soil_atmospheric_co2_gradient
+  title: Atmospheric carbon dioxide gradient and microbial biomass, carbon mineralization
+    and field efflux in Texas prairie clay soil
+  description: Houston Black prairie soil from locations higher along the outdoor
+    CO₂ gradient gave higher respiration-derived active microbial biomass estimates
+    and higher initial carbon mineralization in the laboratory. The same field gradient
+    was associated with higher total soil CO₂ efflux in 2009.
+  nodes:
+  - node_id: temple_clay_soil
+    label: clay grassland soil
+    node_type: HABITAT
+    description: The Houston Black series monoliths were planted with perennial grasses
+      and forbs.
+    grounding: habitatmech:GOLD.2b17b82ecc
+  - node_id: temple_clay_gradient
+    label: Atmospheric carbon dioxide gradient imposed on prairie monoliths
+    node_type: EXPERIMENTAL_FACTOR
+    description: Carbon dioxide varied along two field tunnels. The two ranges met
+      near ambient concentration.
+  - node_id: temple_clay_biomass
+    label: Respiration-derived active microbial biomass carbon
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Active biomass carbon per gram of sampled grassland clay soil, estimated
+      from substrate-induced respiration.
+  - node_id: temple_clay_initial
+    label: Initial carbon mineralization in collected prairie soil
+    node_type: COMMUNITY_PROCESS
+    description: Carbon mineralization assayed from CO₂ accumulation in the laboratory
+      near the start of a one-year incubation.
+  - node_id: temple_clay_field
+    label: Total field soil carbon dioxide efflux
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Surface flux from soil collars, including microbial and root respiration.
+  edges:
+  - edge_id: temple_clay_monoliths
+    subject: temple_clay_soil
+    predicate: was_studied_under
+    object: temple_clay_gradient
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2015.01.012
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Two outdoor tunnel chambers near Temple, Texas, imposed adjoining daytime
+        CO₂ gradients from about 250 to 380 and 380 to 510 ppm. The researchers installed
+        intact 1 × 1 × 1.5 m soil monoliths and planted a common prairie species mixture.
+        The seasonal CO₂ treatment began in 2006. They removed 0–15 cm cores on November
+        9, 2009, at the end of the fourth exposure season. Each of the 20 tunnel sections
+        contained four monoliths, two each from two soil types. For the laboratory
+        endpoints the researchers averaged two soil samples within a section. They
+        planned ten section means for the black clay, and Figure 4c and 4f each show
+        nine points. Each field-flux point summarizes five monthly measurements. Monoliths,
+        sections and dates share the same two adjoining exposure ranges at one facility.
+        The experiment lacks independent tunnel replicates at a common CO₂ concentration.
+  - edge_id: temple_clay_community_carbon
+    subject: temple_clay_gradient
+    predicate: was_positively_associated_with
+    object: temple_clay_biomass
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2015.01.012
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Active microbial biomass C estimated by substrate-induced respiration
+        increased along the gradient. Figure 4c shows approximately 445 µg C per g
+        soil at the lowest sampled black-clay exposure (about 270 ppm), and about
+        525 at the highest (about 515 ppm). The fitted slope was 0.42 ± 0.10 µg C
+        per g soil per ppm CO₂, R² = 0.71, P = 0.004. Table 1 summarizes the fitted
+        increase as about 18%. Biomass was calculated from headspace CO₂ accumulation
+        after substrate addition to processed soil.
+  - edge_id: temple_clay_initial_mineralization
+    subject: temple_clay_gradient
+    predicate: was_positively_associated_with
+    object: temple_clay_initial
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2015.01.012
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Figure 4f shows the initial carbon mineralization rate measured on a
+        separate portion of the collected soil. The initial rate was approximately
+        13 and 16 µg CO₂-C per g soil per day at about 270 and 515 ppm prior field
+        exposure. The gradient slope was 0.018 ± 0.007 µg CO₂-C per g soil per day
+        per ppm, R² = 0.46, P = 0.043. Table 1 reports a fitted increase of 31%. The
+        yearlong cumulative proportion of initial soil organic C lost showed no significant
+        exposure response in this clay. The initial rate is separate from modeled
+        carbon pools.
+  - edge_id: temple_clay_field_flux
+    subject: temple_clay_gradient
+    predicate: was_positively_associated_with
+    object: temple_clay_field
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2015.01.012
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 4i shows total CO₂ efflux through field soil collars, averaged
+        over monthly observations from May through September 2009. Table 1 gives about
+        30% higher fitted efflux across the gradient, R² = 0.21 and P = 0.043 in the
+        figure. Both roots and microorganisms contributed to field efflux. The study
+        detected no treatment gradient in the total organic carbon concentration or
+        in mineral-associated C for this clay.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -194,4 +292,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add field measurements of crack area and geometry in prairie clay. Scientific
     review 20261216T020740Z-laewest-grassland-clay-cracks.
+  llm_assisted: true
+- timestamp: '2026-12-17T12:34:35Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Temple field exposure and the associated biomass, initial mineralization
+    and total field efflux measurements. Scientific review 20261217T123118Z-temple-prairie-clay-soil-carbon-dioxide.
   llm_assisted: true
