@@ -36,6 +36,12 @@ curation_history:
   changes: Add the low-tide oxygen measurements with separate natural and artificial burrow comparisons.
     Scientific review 20261216T130738Z-phillips-creek-intertidal-soil-oxygen.
   llm_assisted: true
+- timestamp: '2026-12-17T17:47:45Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the field placements, post-transplant porewater salinity, gas-production assays and
+    community outcome. Scientific review 20261217T174705Z-cumberland-taskinas-intertidal-soil-transplants.
+  llm_assisted: true
 causal_graphs:
 - graph_id: intertidal_soil_king1980_glucose_carbon_fate
   title: 'Intertidal zone soil: glucose carbon recovered in carbon dioxide and methane'
@@ -192,3 +198,114 @@ causal_graphs:
       notes: At a horizontal distance of 2 mm, mean oxygen penetration was 3.3 mm beside artificial
         burrows and 2.0 mm at the unburrowed reference positions (SE 0.2 mm for each, pairwise P
         = 0.0005).
+- graph_id: cumberland_taskinas_tidal_marsh_soil_reciprocal_transplants
+  title: Tidal marsh soil gas production and bacterial composition after a reciprocal transplant
+  description: Cumberland soil transferred to the brackish Taskinas marsh produced less methane in
+    the subsequent laboratory assay than soil returned home. Both soil origin and recipient marsh
+    were associated with changes in bacterial community composition.
+  nodes:
+  - node_id: virginia_tidal_owner
+    label: intertidal zone soil
+    node_type: HABITAT
+    description: Soil in an intertidal zone.
+    grounding: habitatmech:GOLD.38f7a3c934
+  - node_id: virginia_tidal_cores
+    label: Cumberland and Taskinas tidal marsh soil
+    node_type: HABITAT
+    description: Intact cores from vegetated tidal marsh surfaces.
+  - node_id: virginia_tidal_field
+    label: Soil origin and recipient marsh
+    node_type: EXPERIMENTAL_FACTOR
+    description: Matched home placements and transfers between two marshes.
+  - node_id: virginia_tidal_porewater
+    label: Salinity of soil porewater
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Salinity in recovered soil cores.
+  - node_id: virginia_tidal_co2
+    label: Anaerobic carbon dioxide production
+    node_type: COMMUNITY_PROCESS
+    description: Production potential in a laboratory soil assay.
+  - node_id: virginia_tidal_ch4
+    label: Anaerobic methane production
+    node_type: COMMUNITY_PROCESS
+    description: Production potential in a laboratory soil assay.
+  - node_id: virginia_tidal_community
+    label: Bacterial community in marsh soil
+    node_type: COMMUNITY
+    description: Composition and aggregate bacterial marker abundance after field exposure.
+  edges:
+  - edge_id: virginia_tidal_origin
+    subject: virginia_tidal_owner
+    predicate: has_field_example
+    object: virginia_tidal_cores
+    evidence:
+    - reference: DOI:10.3389/fmicb.2015.01013
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Morrissey and Franklin collected 0–10 cm soil cores from vegetated tidal marsh surfaces
+        at Cumberland (freshwater) and Taskinas Creek (brackish), Virginia. The plots were in stands
+        of emergent marsh plants. The native owner describes soil between high and low tide. The
+        investigators documented the tidal setting but did not report elevations for individual cores.
+  - edge_id: virginia_tidal_placement
+    subject: virginia_tidal_cores
+    predicate: was_examined_under
+    object: virginia_tidal_field
+    evidence:
+    - reference: DOI:10.3389/fmicb.2015.01013
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Ten cores came from randomly sampled positions in one 10 × 10 m plot per marsh. The
+        researchers returned five cores from each origin to its own marsh and moved five to the other
+        marsh. Positions within the recipient plots were random. The 20 chambers remained in the
+        marsh soils for 40 days in June–August 2013.
+  - edge_id: virginia_tidal_salinity
+    subject: virginia_tidal_field
+    predicate: altered
+    object: virginia_tidal_porewater
+    evidence:
+    - reference: DOI:10.3389/fmicb.2015.01013
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: For Cumberland-origin soils at Cumberland and Taskinas, respectively, porewater salinity
+        was 0.09 ± 0.01 and 4.09 ± 0.38 ppt. For Taskinas-origin soils at the same recipients, the
+        means were 0.35 ± 0.11 and 4.70 ± 0.08 ppt. Values are mean ± SE from five cores per combination.
+        Two-way ANOVA detected a recipient-site effect at α = 0.05.
+  - edge_id: virginia_tidal_carbon_dioxide
+    subject: virginia_tidal_field
+    predicate: altered_subsequently_assayed
+    object: virginia_tidal_co2
+    evidence:
+    - reference: DOI:10.3389/fmicb.2015.01013
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: After field recovery, mean anaerobic CO₂ production in Cumberland-origin soil at Cumberland
+        and Taskinas was 1,339 ± 84 and 1,071 ± 40 ng CO₂-C per g organic matter per hour. Taskinas-origin
+        soils at the same recipients gave 2,512 ± 266 and 2,066 ± 144. The 48-hour laboratory assay
+        used two technical determinations per core. Two-way ANOVA detected both origin and recipient
+        effects at α = 0.05.
+  - edge_id: virginia_tidal_methane
+    subject: virginia_tidal_field
+    predicate: altered_subsequently_assayed
+    object: virginia_tidal_ch4
+    evidence:
+    - reference: DOI:10.3389/fmicb.2015.01013
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In the same post-recovery assays, Cumberland-origin soil returned home or moved to Taskinas
+        produced 3.42 ± 0.48 and 0.16 ± 0.01 ng CH₄-C per g organic matter per hour. Taskinas-origin
+        soil at Cumberland and Taskinas produced 0.52 ± 0.10 and 0.37 ± 0.06. The origin-by-recipient
+        interaction was significant in two-way ANOVA at α = 0.05. Values are means ± SE across five
+        cores per group.
+  - edge_id: virginia_tidal_assemblage
+    subject: virginia_tidal_field
+    predicate: altered_composition_of
+    object: virginia_tidal_community
+    evidence:
+    - reference: DOI:10.3389/fmicb.2015.01013
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Across the recovered soils, bacterial community composition (weighted UniFrac) differed
+        by origin (F = 32.6), recipient (F = 4.9) and their interaction (F = 5.7), all P < 0.01.
+        Each transplant remained closer to its origin-site control. Total bacterial marker abundance
+        had no detected treatment effect in the separate analysis of log₁₀ 16S rRNA gene copies per
+        g organic matter.
