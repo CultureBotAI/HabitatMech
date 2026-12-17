@@ -181,6 +181,88 @@ causal_graphs:
         SE, five plots). The isotope mixing calculation attributed 23 ± 4.6% of organic carbon in
         this soil layer to the added litter. The same layer accounted for 3.0 ± 1.0% of the applied
         litter carbon (mean ± SE, n = 5).
+- graph_id: damma_glacial_soil_biomass_and_marker_abundance
+  title: Microbial biomass carbon and DNA markers across four Damma Glacier forefield soil stages
+  description: Older, more vegetated soils in the Damma Glacier forefield had higher microbial biomass
+    carbon. The stage with the most 16S copies per gram stood apart from the other three. For fungal
+    ITS copies, only the youngest stage differed from the other three. The comparison covers one
+    forefield at one sampling time.
+  nodes:
+  - node_id: damma_microbes_owner
+    label: glacial soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.72c624d166
+  - node_id: damma_microbes_soil
+    label: Damma Glacier forefield surface soil
+    node_type: HABITAT
+  - node_id: damma_microbes_stage
+    label: Forefield stage defined by time since deglaciation and vegetation cover
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: damma_microbes_carbon
+    label: Microbial biomass carbon concentration in surface soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: damma_microbes_bact
+    label: Soil 16S rRNA gene quantification by qPCR
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: damma_microbes_fungi
+    label: Soil fungal ITS quantification by qPCR
+    node_type: EXPERIMENTAL_FACTOR
+  edges:
+  - edge_id: damma_microbes_material_edge
+    subject: damma_microbes_owner
+    predicate: has_studied_example
+    object: damma_microbes_soil
+    evidence:
+    - reference: DOI:10.1111/1462-2920.16497
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In 2016 the study team sampled the top 10 cm of soil at four sites in the Damma Glacier
+        forefield in Switzerland. They pooled subsamples within one square metre at each site on
+        each of three parallel transects, giving three composites per stage.
+  - edge_id: damma_microbes_design_edge
+    subject: damma_microbes_soil
+    predicate: was_sampled_across
+    object: damma_microbes_stage
+    evidence:
+    - reference: DOI:10.1111/1462-2920.16497
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The four sites had been ice-free for approximately 4, 12, 45 and 120 years. Vegetation
+        cover was 0%, 10%, 35% and 95%, respectively. The team compared the sites across space.
+  - edge_id: damma_microbes_carbon_edge
+    subject: damma_microbes_stage
+    predicate: was_associated_with_differences_in
+    object: damma_microbes_carbon
+    evidence:
+    - reference: DOI:10.1111/1462-2920.16497
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Mean microbial biomass carbon was 8.9, 19.5, 60.5 and 151.9 µg per g soil across the
+        four stages in age order. The team measured this carbon pool by fumigation–extraction. The
+        first two means shared a statistical group. The two older stages each differed from that
+        group and from each other.
+  - edge_id: damma_microbes_bact_edge
+    subject: damma_microbes_stage
+    predicate: was_associated_with_different_copy_counts_in
+    object: damma_microbes_bact
+    evidence:
+    - reference: DOI:10.1111/1462-2920.16497
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The mean 16S rRNA gene count was 3.9 million copies per g dry soil at the 4-year stage
+        and 1.5 billion at the 120-year stage. Table 1 assigns the oldest stage to a different statistical
+        group from all three younger stages.
+  - edge_id: damma_microbes_fungi_edge
+    subject: damma_microbes_stage
+    predicate: was_associated_with_different_copy_counts_in
+    object: damma_microbes_fungi
+    evidence:
+    - reference: DOI:10.1111/1462-2920.16497
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The mean fungal ITS count across the four stages was 5.0 million, 31 million, 31 million
+        and 46 million copies per g dry soil, respectively. The three older stages shared a statistical
+        group and differed from the youngest.
 curation_history:
 - timestamp: '2026-12-11T23:53:41Z'
   curator: codex-gpt-6
@@ -209,4 +291,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the Damma field litter application and its measured tracer recovery in the upper centimetre
     of young forefield soil. Scientific review 20261216T080207Z-damma-glacial-soil-litter-carbon.
+  llm_assisted: true
+- timestamp: '2026-12-17T11:12:27Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Damma Glacier field measurements of microbial biomass carbon and two DNA markers.
+    Scientific review 20261217T111128Z-damma-glacial-soil-microbial-biomass.
   llm_assisted: true
