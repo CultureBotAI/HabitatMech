@@ -224,6 +224,86 @@ causal_graphs:
       supports: SUPPORT
       notes: Executive summary, p. iii, and heavy-oil Results, pp. 6–7. The final date and elapsed-day
         label are internally inconsistent.
+- graph_id: daura_oil_contaminated_soil_tillage_and_residual_oil
+  title: Tillage and residual oil in refinery-sludge field plots at Daura
+  description: For seasonal applications, the oil content measured at 0–15 cm after four months was
+    0.160%, 0.070% and 0.020% in tilled plots at the three loadings, compared with 0.420%, 0.160%
+    and 0.075% in the corresponding untilled plots.
+  nodes:
+  - node_id: daura_owner
+    label: oil contaminated soil
+    node_type: HABITAT
+    grounding: ENVO:00002875
+  - node_id: daura_plots
+    label: Oil-contaminated loamy sand plots at Daura Refinery
+    node_type: HABITAT
+  - node_id: daura_input
+    label: Incorporation of refinery wastewater-treatment sludge
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: daura_till
+    label: Weekly tillage versus no subsequent tillage
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: daura_oil
+    label: Residual extractable oil after four months
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: daura_change
+    label: Decrease in extractable oil from day one to month four
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: daura_site_edge
+    subject: daura_owner
+    predicate: had a field example in
+    object: daura_plots
+    evidence:
+    - reference: DOI:10.24018/ejeng.2018.3.9.876
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At Daura Refinery in Iraq, the investigator established 24 outdoor plots in local loamy
+        sand and incorporated oily wastewater-treatment sludge into the surface soil of 18 plots.
+        Six plots served as controls.
+  - edge_id: daura_input_edge
+    subject: daura_input
+    predicate: produced oil contamination in
+    object: daura_plots
+    evidence:
+    - reference: DOI:10.24018/ejeng.2018.3.9.876
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At Daura Refinery in Iraq, the investigator established 24 outdoor plots in local loamy
+        sand and incorporated oily wastewater-treatment sludge into the surface soil of 18 plots.
+        Six plots served as controls.
+  - edge_id: daura_till_edge
+    subject: daura_plots
+    predicate: were compared under
+    object: daura_till
+    evidence:
+    - reference: DOI:10.24018/ejeng.2018.3.9.876
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Three loading levels and three application schedules each had one plot with weekly tillage
+        and one without subsequent tillage. Three subsamples within a plot were pooled for measurement.
+  - edge_id: daura_residue_edge
+    subject: daura_till
+    predicate: was associated with lower values in tilled plots for
+    object: daura_oil
+    evidence:
+    - reference: DOI:10.24018/ejeng.2018.3.9.876
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: For seasonal applications, the oil content measured at 0–15 cm after four months was
+        0.160%, 0.070% and 0.020% in tilled plots at the three loadings, compared with 0.420%, 0.160%
+        and 0.075% in the corresponding untilled plots.
+  - edge_id: daura_loss_edge
+    subject: daura_till
+    predicate: was associated with larger values in tilled plots for
+    object: daura_change
+    evidence:
+    - reference: DOI:10.24018/ejeng.2018.3.9.876
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: From day one to month four, extractable surface-soil oil decreased in each of the six
+        seasonal treatment plots. Across increasing sludge loadings, the relative decreases were
+        95.7%, 92.1% and 89.9% with tillage and 85.9%, 80.0% and 74.5% without it.
 curation_history:
 - timestamp: '2026-11-04T00:00:00Z'
   curator: antigravity-claude-opus-4-6
@@ -271,4 +351,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the Fairbanks field comparison of petroleum hydrocarbon concentrations in bagged heavy-oil
     soil under nutrient-amended and unamended landfarming. Scientific review 20261216T233030Z-fairbanks-field-oil-contaminated-soil.
+  llm_assisted: true
+- timestamp: '2026-12-17T18:04:06Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the Daura soil comparison with its chemical endpoint and preserve all earlier graphs.
+    Scientific review 20261217T180351Z-daura-refinery-soil-tillage-and-oil-residues.
   llm_assisted: true
