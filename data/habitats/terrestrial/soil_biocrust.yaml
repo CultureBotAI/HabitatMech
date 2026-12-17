@@ -362,6 +362,94 @@ causal_graphs:
         dry sediment, compared with 398 ± 148 g/m² from intact controls (means ± SE,
         P = 0.09). The paper used a 0.10 significance threshold. Total sediment loss
         did not differ significantly among treatments in the light-crust trial.
+- graph_id: moab_soil_biocrust_disturbance_and_wind_erosion
+  title: Disturbance lowered the wind threshold for movement of grains on Moab soil
+    biocrusts
+  description: In July 1995, disturbance lowered the threshold friction velocity for
+    grain movement on dry biological crusts near Moab. Intact crusts with greater
+    surface development also required higher friction velocities to move loose grains
+    or detach crust fragments. The most developed crusts remained intact at the maximum
+    tested friction velocity.
+  nodes:
+  - node_id: moab_wind_owner
+    label: soil biocrust
+    node_type: HABITAT
+    grounding: ENVO:01000910
+  - node_id: moab_wind_class
+    label: Field comparison across classes of soil biocrust development and adjacent
+      bare sand
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: moab_wind_disturbance
+    label: Foot or vehicle passage across the previously measured soil biocrust
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: moab_wind_grains
+    label: Threshold friction velocity for detachment and transport of surface grains
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: moab_wind_fragments
+    label: Threshold friction velocity for detachment and transport of intact crust
+      fragments
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: moab_wind_classes_edge
+    subject: moab_wind_owner
+    predicate: was sampled across
+    object: moab_wind_class
+    evidence:
+    - reference: https://pubs.usgs.gov/publication/70194228
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At a dry Rizzo sandy loam site about 16 km south of Moab, Utah, investigators
+        tested two sites per crust class within a 300 m circle in July 1995. They
+        distinguished flat, moderately bumpy and strongly developed crusts from bare
+        sand by surface morphology and cover. The recovery ages assigned to the classes
+        were estimates.
+  - edge_id: moab_wind_treatment_edge
+    subject: moab_wind_owner
+    predicate: was tested before and after
+    object: moab_wind_disturbance
+    evidence:
+    - reference: https://pubs.usgs.gov/publication/70194228
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors recorded wind profiles over each selected surface before
+        disturbance and again over the same area after a single foot passage or one
+        or two vehicle passages. The 196 wind profiles cover the entire study.
+  - edge_id: moab_wind_grain_classes_edge
+    subject: moab_wind_class
+    predicate: differed in
+    object: moab_wind_grains
+    evidence:
+    - reference: https://pubs.usgs.gov/publication/70194228
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The mean threshold friction velocities for surface grains were 16 cm/s
+        on bare sand and 46, 87 and 376 cm/s for intact crust classes 1, 2 and 3,
+        respectively. The authors fitted the wind profiles recorded when sustained
+        grain movement was observed. Figure 2 shows standard errors.
+  - edge_id: moab_wind_grain_disturbance_edge
+    subject: moab_wind_disturbance
+    predicate: reduced
+    object: moab_wind_grains
+    evidence:
+    - reference: https://pubs.usgs.gov/publication/70194228
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In class 3, a single foot passage lowered the grain-movement threshold
+        by 73% from the intact value. One vehicle passage lowered it by 85% and two
+        vehicle passages by 92%. Each disturbed group differed from its class control
+        (P < 0.05). Within class 3, the two-pass vehicle treatment differed from both
+        single-pass treatments, which did not differ from each other.
+  - edge_id: moab_wind_fragment_classes_edge
+    subject: moab_wind_class
+    predicate: differed in
+    object: moab_wind_fragments
+    evidence:
+    - reference: https://pubs.usgs.gov/publication/70194228
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Intact class 1 and class 2 crusts lost fragments at 88 and 148 cm/s,
+        respectively. No fragment broke away from the class 3 crust at the instrument
+        limit of 573 cm/s, leaving the threshold above that value.
 curation_history:
 - timestamp: '2026-08-16T00:00:00Z'
   curator: claude-opus-5
@@ -422,4 +510,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Record the light- and dark-crust runoff comparisons and the dark-crust
     sediment result with their respective controls. Scientific review 20261217T024646Z-canyonlands-soil-biocrust-runoff-and-erosion.
+  llm_assisted: true
+- timestamp: '2026-12-17T22:59:38Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the field comparisons of grain movement and fragment breakage on intact
+    and disturbed soil biocrusts. Scientific review 20261217T225848Z-moab-soil-biocrust-and-wind-erosion.
   llm_assisted: true
