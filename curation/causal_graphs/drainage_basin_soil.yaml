@@ -136,6 +136,92 @@ causal_graphs:
       supports: SUPPORT
       notes: Table 2, O horizon under softwoods. The between-watershed magnesium contrast is marked
         significant at α = 0.05.
+- graph_id: hubbard_brook_watershed_soil_calcium_and_microbial_biomass
+  title: Microbial biomass and soil pH after watershed-scale calcium silicate addition at Hubbard
+    Brook
+  description: After calcium silicate addition to one New Hampshire watershed, its upper organic
+    soil had lower microbial biomass nitrogen than the reference catchment in four subsequent years.
+    The carbon difference seen in the first two years had disappeared by 2003. The pH increase in
+    the upper organic horizon was already evident in 2000.
+  nodes:
+  - node_id: hubbard_w1_soil
+    label: drainage basin soil
+    node_type: HABITAT
+    description: Organic and mineral soil in the experimental watersheds at Hubbard Brook.
+    grounding: habitatmech:GOLD.f3498a50c0
+  - node_id: hubbard_w1_watersheds
+    label: Wollastonite addition to Watershed 1
+    node_type: EXPERIMENTAL_FACTOR
+    description: Single catchment addition relative to nearby untreated Bear Brook in New Hampshire.
+  - node_id: hubbard_w1_mbn
+    label: Oie soil microbial biomass nitrogen concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Aggregate microbial N estimate in the sampled upper organic horizon.
+  - node_id: hubbard_w1_mbc
+    label: Oie soil microbial biomass carbon concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Aggregate microbial C estimate in the sampled upper organic horizon.
+  - node_id: hubbard_w1_ph
+    label: Soil pH within sampled horizons
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Soil pH in water, measured using the same extraction ratio for the two catchments
+      within each horizon.
+  edges:
+  - edge_id: hubbard_w1_study
+    subject: hubbard_w1_soil
+    predicate: was_sampled_across
+    object: hubbard_w1_watersheds
+    evidence:
+    - reference: DOI:10.1007/s10021-006-0177-z
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In October 1999 one 11.8 ha forested catchment, Watershed 1, received 850 kg calcium
+        per hectare as wollastonite. Soil from the nearby untreated Bear Brook catchment at Hubbard
+        Brook supplied the reference. Each catchment had five plots in each of four elevation zones.
+        Two to eight samples per plot were composited by soil horizon at each visit. The twenty plots
+        in each catchment were sampled in May, July and October in 1998, 2000 and 2002, and only
+        in July in 1999, 2001 and 2003. The four elevation zones were used as replicates in the authors’
+        statistical comparison. There was one catchment per field treatment.
+  - edge_id: hubbard_w1_microbial_n
+    subject: hubbard_w1_watersheds
+    predicate: was_followed_by_lower
+    object: hubbard_w1_mbn
+    evidence:
+    - reference: DOI:10.1007/s10021-006-0177-z
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 1, Oie horizon. The reference and treated catchments averaged approximately 795
+        and 740 mg microbial biomass N kg⁻¹ soil before treatment in July 1999. Their July 2003 means
+        were approximately 580 and 445 mg N kg⁻¹. The 2003 pair is marked P < 0.10 by the figure
+        legend. In 2000, averaging three visits, the reference and treated values were about 560
+        and 320 mg N kg⁻¹ (P < 0.05). The endpoint is the soil fumigation-incubation estimate of
+        aggregate microbial biomass nitrogen.
+  - edge_id: hubbard_w1_microbial_c
+    subject: hubbard_w1_watersheds
+    predicate: was_followed_by_transiently_lower
+    object: hubbard_w1_mbc
+    evidence:
+    - reference: DOI:10.1007/s10021-006-0177-z
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 1, Oie horizon. In July 1999 the reference and treated soil means were approximately
+        5,650 and 5,450 mg microbial biomass C kg⁻¹. In 2000 they averaged about 4,150 and 3,150
+        mg C kg⁻¹ over three visits (P < 0.05). By July 2003 they were about 2,660 and 2,770 mg C
+        kg⁻¹, without a significant difference. The paper found no significant microbial biomass
+        C differences in Oa or upper mineral soil. The carbon estimates derive from the soil fumigation-incubation
+        response.
+  - edge_id: hubbard_w1_soil_ph
+    subject: hubbard_w1_watersheds
+    predicate: was_followed_by_horizon_specific_differences_in
+    object: hubbard_w1_ph
+    evidence:
+    - reference: DOI:10.1007/s10021-006-0177-z
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Results give a soil pH of 4.29 in the reference Oie horizon and 5.45 in the treated
+        Oie horizon in 2000 (P < 0.001). In the top 10 cm of mineral soil both catchments had pH
+        4.33 in that year. Soil pH was measured in water with soil-to-water ratios of 1:4 for Oie
+        and 1:2 for mineral soil. Within-horizon pairs share a measurement basis.
 curation_history:
 - timestamp: '2026-12-11T23:53:41Z'
   curator: codex-gpt-6
@@ -174,4 +260,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the Bear Brook 1998 softwood O-horizon calcium and magnesium comparisons after the
     West Bear watershed treatment. Scientific review 20261216T060555Z-bear-brook-drainage-basin-soil.
+  llm_assisted: true
+- timestamp: '2026-12-17T13:33:54Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Hubbard Brook whole-watershed calcium addition and upper organic soil microbial
+    N, microbial C and soil pH comparisons. Scientific review 20261217T133320Z-hubbard-brook-watershed-soil-calcium.
   llm_assisted: true
