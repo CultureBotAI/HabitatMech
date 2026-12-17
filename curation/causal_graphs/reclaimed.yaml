@@ -124,6 +124,71 @@ causal_graphs:
       evidence_source: FIELD_STUDY
       supports: SUPPORT
       notes: Soil Sampling and Tables 2–3. July treatment means for total porosity were 49 ± 1.16% with cross-ripping plus disking and 43 ± 1.00% with no tillage (mean ± SE). The six-percentage-point contrast had different letters at α = 0.10. Two pits per plot supplied samples for both physical endpoints.
+- graph_id: inden_reclaimed_mine_soil_carbon_fractions
+  title: Organic carbon recovery in agricultural soils reconstructed after lignite mining at Inden
+  description: In the Inden reclamation sequence, total and occluded organic carbon stocks were higher
+    in a six-year field than in newly reconstructed soil. Mineral-associated carbon in a 56-year
+    field remained below the unmined reference.
+  nodes:
+  - node_id: inden_mine_soil_owner
+    label: reclaimed surface mine soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.18caa9152c
+  - node_id: inden_mine_soil_period
+    label: Years since reconstruction and recultivation
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: inden_mine_soil_total
+    label: Higher total organic carbon stock in the six-year field
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: inden_mine_soil_occluded
+    label: Higher occluded light-fraction organic carbon stock at six years
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: inden_mine_soil_mineral
+    label: Mineral-associated carbon below the unmined reference
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: inden_mine_soil_land_edge
+    subject: inden_mine_soil_owner
+    predicate: was sampled across fields differing in
+    object: inden_mine_soil_period
+    evidence:
+    - reference: DOI:10.1016/j.scitotenv.2025.179445
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Leal and colleagues compared eight fields reclaimed for 0–56 years after open-cast lignite
+        mining near Inden, Germany, with a separate unmined reference. The fields represented different
+        periods since reclamation.
+  - edge_id: inden_mine_soil_carbon_edge
+    subject: inden_mine_soil_period
+    predicate: was associated with
+    object: inden_mine_soil_total
+    evidence:
+    - reference: DOI:10.1016/j.scitotenv.2025.179445
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the upper 30 cm, total organic carbon stocks were 13.2 Mg C/ha in the newly reconstructed
+        field and 31.0 Mg C/ha at six years. Management and time since reclamation varied together.
+  - edge_id: inden_mine_soil_occluded_edge
+    subject: inden_mine_soil_period
+    predicate: was associated with
+    object: inden_mine_soil_occluded
+    evidence:
+    - reference: DOI:10.1016/j.scitotenv.2025.179445
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the same layer, the organic carbon stock in the occluded light fraction was 2.1 Mg
+        C/ha at zero years and 8.9 Mg C/ha at six years.
+  - edge_id: inden_mine_soil_mineral_edge
+    subject: inden_mine_soil_period
+    predicate: at 56 years retained
+    object: inden_mine_soil_mineral
+    evidence:
+    - reference: DOI:10.1016/j.scitotenv.2025.179445
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: After 56 years the plough layer contained 27.1 Mg/ha of mineral-associated organic carbon,
+        compared with 37.7 Mg/ha in the unmined reference field. The authors reported a significant
+        28% difference.
 curation_history:
 - timestamp: '2026-12-11T00:18:39Z'
   curator: codex-gpt-6
@@ -138,4 +203,10 @@ curation_history:
   changes: Add the randomized Oak Hill combined tillage comparison and its July soil bulk density
     and total porosity measurements. Angel et al. (2018), Tables 2 and 3, DOI 10.2136/sssaj2017.09.0329.
     Scientific review reviews/structured/20261216T011359Z-oak-hill-reclaimed-soil-tillage/review.yaml.
+  llm_assisted: true
+- timestamp: '2026-12-17T03:41:17Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the observed plough-layer carbon stocks and their distinct reference comparisons.
+    Scientific review 20261217T033841Z-inden-reclaimed-mine-soil-mineral-carbon.
   llm_assisted: true
