@@ -165,6 +165,71 @@ causal_graphs:
       notes: Table 3 estimates 52.84 mg CH₄ m⁻² d⁻¹ for restored sites, 2.09 for drained sites and
         1.51 for undrained sites. The estimates for managed sites weight chamber measurements by
         the areas of ditch, beside-ditch and intervening surfaces.
+- graph_id: bohemian_spruce_swamp_surface_peat_aerobic_methane_oxidation
+  title: Methane oxidation potential and methanotrophs in surface peat from a Czech spruce swamp
+  description: Upper peat from a spruce swamp consumed 48% of the supplied methane in five days under
+    aerobic conditions. Ammonium addition did not yield a statistically detectable change in consumption.
+    The separate community profile detected Methylocystis-like and Methylocella-like sequences.
+  nodes:
+  - node_id: bohemian_owner
+    label: forested peat soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.35031d7053
+  - node_id: bohemian_upper
+    label: Surface peat from the Bohemian Forest spruce swamp, 0–10 cm
+    node_type: HABITAT
+  - node_id: bohemian_oxidation
+    label: Potential aerobic methane oxidation in upper peat
+    node_type: COMMUNITY_PROCESS
+  - node_id: bohemian_ammonium
+    label: Ammonium addition to the aerobic methane incubation
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: bohemian_community
+    label: Upper-peat methanotroph assemblage including Methylocystis and Methylocella
+    node_type: COMMUNITY
+  edges:
+  - edge_id: bohemian_site_edge
+    subject: bohemian_owner
+    predicate: has a studied example in
+    object: bohemian_upper
+    evidence:
+    - reference: DOI:10.1093/femsec/fiae153
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors sampled upper peat (0–10 cm) in a spruce swamp forest in the Czech Bohemian
+        Forest. Its vegetation included Sphagnum and scattered Norway spruce. The open fen was a
+        separate site.
+  - edge_id: bohemian_oxidation_edge
+    subject: bohemian_upper
+    predicate: supported under aerobic incubation
+    object: bohemian_oxidation
+    evidence:
+    - reference: DOI:10.1093/femsec/fiae153
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Aerobically incubated swamp peat without added ammonium consumed 48% of the supplied
+        methane in five days. This laboratory comparison used peat from three independent swamp cores.
+  - edge_id: bohemian_nitrogen_edge
+    subject: bohemian_ammonium
+    predicate: did not produce a statistically detectable change in
+    object: bohemian_oxidation
+    evidence:
+    - reference: DOI:10.1093/femsec/fiae153
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Upper swamp peat had rate constants of −0.10 ± 0.04 and −0.17 ± 0.07 per day without
+        and with ammonium, respectively. The treatment difference was not statistically significant.
+  - edge_id: bohemian_profile_edge
+    subject: bohemian_upper
+    predicate: contained
+    object: bohemian_community
+    evidence:
+    - reference: DOI:10.1093/femsec/fiae153
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In upper swamp peat, 2.6% of the prokaryotic community was assigned to methanotrophs.
+        Methylocystis-like and Methylocella-like sequences comprised 1.70% and 0.79% of the prokaryotic
+        community, respectively.
 curation_history:
 - timestamp: '2026-12-10T16:04:50Z'
   curator: codex-gpt-6
@@ -179,4 +244,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the water-level and methane-flux comparisons from restored forested peatlands. Scientific
     review 20261216T023402Z-finnish-forested-peat-restoration.
+  llm_assisted: true
+- timestamp: '2026-12-17T10:17:26Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the oxidation potential, its ammonium comparison and the separately measured methanotroph
+    composition. Scientific review 20261217T101653Z-bohemian-spruce-swamp-surface-peat-oxidation.
   llm_assisted: true
