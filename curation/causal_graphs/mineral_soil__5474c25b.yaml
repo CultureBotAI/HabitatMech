@@ -136,6 +136,99 @@ causal_graphs:
         flux at 20 cm over the following year showed no significant treatment difference. Net nitrogen
         mineralization in the sampled upper mineral soil during the first three months after thaw
         also showed no detectable response.
+- graph_id: andrews_mineral_soil_root_exclusion_and_lipid_composition
+  title: Field root exclusion and microbial lipid markers in H.J. Andrews forest mineral soil
+  description: Six years after field root exclusion, upper mineral soil had a lower fungal lipid
+    fraction and fungal-to-bacterial marker ratio. Total extractable soil lipids varied by season,
+    with no detected treatment effect.
+  nodes:
+  - node_id: andrews_owner
+    label: temperate forest mineral soil
+    node_type: HABITAT
+    description: Mineral-dominated soil beneath the temperate forest floor.
+    grounding: habitatmech:GOLD.ff82e6ad1b
+  - node_id: andrews_soil
+    label: H.J. Andrews forest mineral soil at 0–10 cm
+    node_type: HABITAT
+    description: Upper mineral soil from the old-growth Oregon study stand.
+  - node_id: andrews_roots
+    label: Field root exclusion with surface litter retained
+    node_type: EXPERIMENTAL_FACTOR
+    description: Root exclusion compared with undisturbed control plots at one field site.
+  - node_id: andrews_fraction
+    label: Fungal marker as a fraction of soil phospholipid fatty acids
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Percentage of the measured soil lipid pool on a molar basis.
+  - node_id: andrews_ratio
+    label: Fungal-to-bacterial lipid marker ratio in mineral-soil extracts
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Ratio of the fungal lipid marker to the combined bacterial lipid markers in the
+      same extract.
+  - node_id: andrews_total
+    label: Total extractable soil phospholipid fatty acids
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Measured lipid concentration per gram of sampled mineral soil.
+  edges:
+  - edge_id: andrews_material
+    subject: andrews_owner
+    object: andrews_soil
+    predicate: has_studied_example
+    evidence:
+    - reference: DOI:10.1007/s00442-006-0402-7
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Brant and colleagues sampled the upper 0–10 cm of mineral soil in an old-growth Douglas-fir
+        and western hemlock stand at H.J. Andrews Experimental Forest in Oregon. In November 2003,
+        seven to ten stratified randomly located cores per plot were combined into one sample. Each
+        field treatment had three 10 × 15 m plots.
+  - edge_id: andrews_intervention
+    subject: andrews_soil
+    object: andrews_roots
+    predicate: was_studied_under
+    evidence:
+    - reference: DOI:10.1007/s00442-006-0402-7
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The H.J. Andrews field experiment began in 1997. Root exclusion used a 1 m trench and
+        a barrier to further root growth. The no-roots plots continued to receive aboveground litter.
+        The November comparison uses this treatment and the unmanipulated controls. July 2003 and
+        April 2004 were additional visits to the same field plots.
+  - edge_id: andrews_fraction
+    subject: andrews_roots
+    object: andrews_fraction
+    predicate: decreased
+    evidence:
+    - reference: DOI:10.1007/s00442-006-0402-7
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In November the fungal marker accounted for 5.4 ± 0.5 mol% of total phospholipid fatty
+        acids in control soil and 2.5 ± 0.2 mol% in root-excluded soil (means ± SE, Table 1). The
+        table assigns separate a and b groups. The authors report lower relative fungal marker abundance
+        in the rootless plots across the three sampling dates.
+  - edge_id: andrews_ratio
+    subject: andrews_roots
+    object: andrews_ratio
+    predicate: decreased
+    evidence:
+    - reference: DOI:10.1007/s00442-006-0402-7
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The November fungal-to-bacterial phospholipid fatty acid marker ratio was 0.11 ± 0.01
+        in control soil and 0.05 ± 0.01 in root-excluded soil (means ± SE, Table 1 groups a and b).
+        The ratio uses lipid markers in a soil extract. The site analysis used repeated-measures
+        ANOVA with planned treatment contrasts.
+  - edge_id: andrews_total
+    subject: andrews_roots
+    object: andrews_total
+    predicate: was_tested_for_effect_on
+    evidence:
+    - reference: DOI:10.1007/s00442-006-0402-7
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: November control and root-excluded soil contained 35.6 ± 6.9 and 28.3 ± 2.3 nmol of
+        total extractable phospholipid fatty acids per g soil, respectively (means ± SE). The H.J.
+        Andrews analysis detected seasonal variation in total extractable lipids but found no treatment
+        effect. The November means therefore give a descriptive comparison for this biomass proxy.
 curation_history:
 - timestamp: '2026-12-10T11:13:45Z'
   curator: codex-gpt-6
@@ -158,4 +251,10 @@ curation_history:
   action: UPDATE_CAUSAL_GRAPH
   changes: Classify the dimensionless PLFA ratio as ENVIRONMENTAL_PARAMETER and identify the measured
     soil extract in its label. Scientific review 20261217T142412Z-blodgett-mineral-soil-extract-lipid-ratio.
+  llm_assisted: true
+- timestamp: '2026-12-17T14:36:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the field exclusion contrast and the measured fungal fraction, marker ratio and total
+    lipid outcome. Scientific review 20261217T143552Z-andrews-mineral-soil-root-exclusion.
   llm_assisted: true
