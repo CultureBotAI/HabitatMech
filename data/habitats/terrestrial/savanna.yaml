@@ -110,6 +110,80 @@ causal_graphs:
         no original figure-derived magnitude or individual-day contrast is asserted.
         Protease-specific exceptions, substrate-induced biomass estimates and inferred
         ammonification or community succession are not represented by this edge.
+- graph_id: brasilia_campo_sujo_wetting_soil_gas_flux
+  title: Dry-season soil wetting and gas flux in a Brasília campo sujo savanna
+  description: A July 2000 water-addition experiment in an unburned, grass-dominated
+    savanna produced short-lived increases in soil-surface nitric oxide and carbon
+    dioxide flux.
+  nodes:
+  - node_id: brasilia_campo_sujo_wetting_habitat
+    label: savanna
+    node_type: HABITAT
+    description: Open grass-dominated campo sujo in the IBGE ecological reserve near
+      Brasília.
+    grounding: ENVO:00000261
+  - node_id: brasilia_campo_sujo_wetting_water
+    label: Dry-season water additions to savanna soil
+    node_type: EXPERIMENTAL_FACTOR
+    description: Two field water additions equivalent to 20 and 180 mm of rain, monitored
+      alongside separate control rings.
+  - node_id: brasilia_campo_sujo_wetting_no
+    label: Soil-surface nitric oxide flux
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Nitrogen emitted as nitric oxide per unit soil area and time, estimated
+      from chamber measurements.
+  - node_id: brasilia_campo_sujo_wetting_co2
+    label: Soil-surface carbon dioxide flux
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Carbon dioxide flux per unit soil area and time from the same field
+      wetting study.
+  edges:
+  - edge_id: brasilia_campo_sujo_wetting_design
+    subject: brasilia_campo_sujo_wetting_habitat
+    object: brasilia_campo_sujo_wetting_water
+    predicate: received_experimental_water_additions
+    evidence:
+    - reference: DOI:10.1029/2001JD000342
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In July 2000, in a single unburned campo sujo plot 35 km south of Brasília,
+        investigators applied water equivalent to 20 or 180 mm of rain, with three
+        collars per treatment and three separate unwatered control rings. They measured
+        flux before wetting, 30 minutes later, and after 1, 2, 3 and 5 days.
+  - edge_id: brasilia_campo_sujo_wetting_response_no
+    subject: brasilia_campo_sujo_wetting_water
+    object: brasilia_campo_sujo_wetting_no
+    predicate: briefly_increased_nitric_oxide_flux
+    evidence:
+    - reference: DOI:10.1029/2001JD000342
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 4 and Results report a rise from approximately 0.1 to 10 ng NO–N
+        cm⁻² h⁻¹ by 30 minutes, followed by a sharp decline one day after watering
+        (Nemenyi P < 0.10 for the reported increase).
+    - reference: https://www.repositorio.unb.br/handle/10482/37814
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Before wetting, mean soil nitric oxide flux was approximately 0.1 ng
+        NO–N cm⁻² h⁻¹. At 30 minutes the 20 and 180 mm additions gave 8.1 and 10.5
+        ng NO–N cm⁻² h⁻¹, respectively. After one day the same treatments gave 1.1
+        and 2.8. Pinto’s thesis reports that by day 2 neither treated series differed
+        significantly from its pre-wetting value. Individual collars varied.
+  - edge_id: brasilia_campo_sujo_wetting_response_co2
+    subject: brasilia_campo_sujo_wetting_water
+    object: brasilia_campo_sujo_wetting_co2
+    predicate: briefly_increased_carbon_dioxide_flux
+    evidence:
+    - reference: DOI:10.1029/2001JD000342
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At 30 minutes soil-surface CO₂ flux was approximately 5.0 and 6.6 µmol
+        CO₂ m⁻² s⁻¹ under 20 and 180 mm of water, respectively (Figure 7, means ±
+        SE). Two days after wetting the reported fluxes were statistically indistinguishable
+        from pre-wetting values of 1.6–2.0 µmol CO₂ m⁻² s⁻¹. The journal reports P
+        < 0.10 for the post-wetting increase (Nemenyi test); the two dose-specific
+        means are read from the original plotted bars. No control bar is plotted at
+        30 minutes.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -131,4 +205,10 @@ curation_history:
   changes: 'Add the bounded mechanism graph assessed in immutable review 20261212T204508Z-savanna-chemical-endpoints-proposal.
     Preserve the reviewed experimental, material and measurement scope; shared evidence
     is not independent replication. Sources: DOI:10.1016/j.apsoil.2008.03.010.'
+  llm_assisted: true
+- timestamp: '2026-12-17T02:00:54Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the field water-addition response beside the existing Australian soil-burial
+    study. Scientific review 20261217T020022Z-brasilia-savanna-soil-wetting.
   llm_assisted: true
