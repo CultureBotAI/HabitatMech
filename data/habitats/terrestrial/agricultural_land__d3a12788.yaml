@@ -155,6 +155,81 @@ causal_graphs:
         exchange expressed as the mass of nitrogen in nitrous oxide per unit land
         area. It includes background emissions. The treatments had three chamber subplots
         each within one research station.
+- graph_id: hermitage_agricultural_clay_soil_incubated_carbon
+  title: Incubated microbial biomass carbon and CO₂-C release after long-term field
+    management of Hermitage clay soil
+  description: Among plots with burnt stubble and no added nitrogen, conventionally
+    tilled soil had higher microbial biomass carbon than no-till soil after ten days
+    of incubation. In conventionally tilled plots with no added nitrogen, soil from
+    the stubble-retention treatment released more CO₂-C during 126 days of incubation
+    than soil from burnt-stubble plots.
+  nodes:
+  - node_id: hermitage_clay_land
+    label: clay-soil agricultural land
+    node_type: HABITAT
+    description: Continuously cropped land at Hermitage with a clay-textured Vertisol.
+    grounding: habitatmech:GOLD.9f684e44fb
+  - node_id: hermitage_clay_management
+    label: Field tillage, stubble management and nitrogen addition
+    node_type: EXPERIMENTAL_FACTOR
+    description: Eight treatment combinations in a long-term field experiment.
+  - node_id: hermitage_clay_biomass
+    label: Microbial biomass carbon in incubated field soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Microbial biomass C per kilogram of sampled soil on the tenth incubation
+      day.
+  - node_id: hermitage_clay_gas
+    label: Cumulative carbon dioxide carbon released by incubated soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: CO₂-C per kilogram of soil over 126 days of incubation.
+  edges:
+  - edge_id: hermitage_clay_field_design
+    subject: hermitage_clay_land
+    object: hermitage_clay_management
+    predicate: was_studied_under
+    evidence:
+    - reference: DOI:10.1016/j.still.2017.08.005
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The Hermitage long-term cropping trial in Queensland, Australia, began
+        in 1968. Its surface Vertisol contained 63% clay (standard error 1.2 percentage
+        points, Table 1). Conventional tillage and no tillage, retained and burnt
+        crop stubble, and annual urea nitrogen at 0 or 90 kg N/ha were crossed in
+        four randomized field blocks. In early May 2014, the investigators sampled
+        three field plots per treatment. Each of 24 plot composites combined 12–15
+        cores from 0–10 cm. They incubated the processed soil under common laboratory
+        conditions. Cores, incubation subsamples and assay dates share their field
+        plot of origin.
+  - edge_id: hermitage_clay_biomass_response
+    subject: hermitage_clay_management
+    object: hermitage_clay_biomass
+    predicate: affected_subsequent_soil_assay_of
+    evidence:
+    - reference: DOI:10.1016/j.still.2017.08.005
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: After ten days of incubation, soil from conventionally tilled plots had
+        microbial biomass C of 304.1 mg C/kg soil, compared with 232.7 mg C/kg for
+        no tillage, with stubble burnt and no urea nitrogen in both arms (Table 4).
+        Microbial biomass C was estimated by fumigation–extraction. The day-ten least
+        significant difference was 44.8 mg/kg. Results §3.4 reports a tillage main
+        effect at P < 0.01 across the factorial trial.
+  - edge_id: hermitage_clay_gas_response
+    subject: hermitage_clay_management
+    object: hermitage_clay_gas
+    predicate: affected_subsequent_soil_assay_of
+    evidence:
+    - reference: DOI:10.1016/j.still.2017.08.005
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At 126 days, Figure 1c gives approximately 395 mg CO₂-C/kg soil for retained
+        stubble and 244 mg CO₂-C/kg for burnt stubble, both under conventional tillage
+        with no added nitrogen. The researchers measured cumulative carbon dioxide
+        released by incubated soil. Bars are means ± standard error for three field
+        composites per treatment. The day-126 least significant difference was 76
+        mg/kg. The full range for eight treatments was 244–410 mg CO₂-C/kg. The tillage-by-stubble
+        interaction had P < 0.001 and the three-way interaction with nitrogen was
+        non-significant.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -210,4 +285,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the field comparison of irrigation scheduling and seasonal soil nitrous
     oxide emissions at Kingsthorpe. Scientific review 20261216T135418Z-kingsthorpe-clay-wheat-irrigation.
+  llm_assisted: true
+- timestamp: '2026-12-17T12:04:54Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Hermitage field design and the two incubated carbon measurements
+    of the sampled clay soil. Scientific review 20261217T120413Z-hermitage-clay-soil-agricultural-land.
   llm_assisted: true
