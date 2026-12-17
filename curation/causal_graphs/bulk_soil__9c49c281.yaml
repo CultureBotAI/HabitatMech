@@ -145,6 +145,70 @@ causal_graphs:
       supports: SUPPORT
       notes: Root litter addition increased respiration in mineral soil relative to its own no-litter
         control (F₁,₅ = 18.89, p = 0.007, Figure 2.1a and chapter 2 Results).
+- graph_id: abisko_tundra_bulk_soil_tracer_nitrogen_partitioning
+  title: Nitrogen tracer recovery in bulk soil at two Abisko tundra sites
+  description: Microbial recovery of applied nitrogen-15 in bulk soil fell by about half between
+    days 2 and 26 at two tundra sites near Abisko. Tracer form affected microbial recovery at the
+    shrub site. Dissolved recovery also differed between sites.
+  nodes:
+  - node_id: abisko_bulk_owner
+    label: tundra bulk soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.660a97fe3c
+  - node_id: abisko_bulk_harvest
+    label: Field harvests at both tundra sites on days 2 and 26
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: abisko_bulk_microbial
+    label: Fraction of applied nitrogen-15 in extractable microbial biomass
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: abisko_bulk_form
+    label: Nitrogen compound carrying the tracer in field plots
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: abisko_bulk_dissolved
+    label: Fraction of added tracer recovered in dissolved total nitrogen
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: abisko_bulk_sampling_edge
+    subject: abisko_bulk_owner
+    predicate: was sampled at
+    object: abisko_bulk_harvest
+    evidence:
+    - reference: DOI:10.1657/1523-0430(06-114)[SORENSEN]2.0.CO;2
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At separate harvests six plots per treatment provided bulk soil. The authors removed
+        roots and rhizomes from mixed soil subsamples taken to 10 cm at the heath and 15 cm at the
+        shrub site.
+  - edge_id: abisko_bulk_time_edge
+    subject: abisko_bulk_harvest
+    predicate: showed a decline in
+    object: abisko_bulk_microbial
+    evidence:
+    - reference: DOI:10.1657/1523-0430(06-114)[SORENSEN]2.0.CO;2
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Extractable microbial biomass contained about half as much of the applied nitrogen-15
+        on day 26 as on day 2. Each site showed a harvest effect (P < 0.01).
+  - edge_id: abisko_bulk_form_edge
+    subject: abisko_bulk_form
+    predicate: affected shrub-site recovery in
+    object: abisko_bulk_microbial
+    evidence:
+    - reference: DOI:10.1657/1523-0430(06-114)[SORENSEN]2.0.CO;2
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At the shrub site, microbial tracer recovery was lower for nitrate than for ammonium
+        or glycine. The authors found no significant form effect at the heath.
+  - edge_id: abisko_bulk_solution_edge
+    subject: abisko_bulk_harvest
+    predicate: yielded different site-specific values of
+    object: abisko_bulk_dissolved
+    evidence:
+    - reference: DOI:10.1657/1523-0430(06-114)[SORENSEN]2.0.CO;2
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Dissolved total nitrogen held 0.08–0.24% of the added tracer at the heath and 0.30–0.46%
+        at the shrub site (site P < 0.001).
 curation_history:
 - timestamp: '2026-12-11T23:53:41Z'
   curator: codex-gpt-6
@@ -169,4 +233,10 @@ curation_history:
   action: REVISE_CAUSAL_GRAPH
   changes: Correct the native types of toolik_litter_organic, toolik_litter_mineral in the North Slope
     tundra bulk soil study. Scientific review 20261216T052704Z-soil-study-node-semantics.
+  llm_assisted: true
+- timestamp: '2026-12-17T00:57:09Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the effects of harvest time and tracer form and the observed site difference in dissolved
+    tracer recovery. Scientific review 20261217T005213Z-abisko-tundra-bulk-soil-nitrogen-tracers.
   llm_assisted: true
