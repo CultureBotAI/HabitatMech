@@ -175,6 +175,76 @@ causal_graphs:
         in the overlying water after reflooding. The experiment did not identify a
         particular microbial or mineral mechanism or estimate whole-lake phosphorus
         loading.
+- graph_id: okeechobee_littoral_soil_tillage_burial_and_phosphorus
+  title: Burial of surface organic soil and redistribution of phosphorus in the Lake
+    Okeechobee littoral marsh
+  description: At a Lake Okeechobee littoral marsh exposed by drought, plowing buried
+    most of the organic layer 15–30 cm deep and lowered surface concentrations of
+    total and extractable phosphorus. Intact cores collected after tillage released
+    less dissolved reactive phosphorus when flooded.
+  nodes:
+  - node_id: okeechobee_till_owner
+    label: lakeshore wetland zone soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.b449dc6329
+  - node_id: okeechobee_till_treatment
+    label: Field plowing of exposed organic soil in the northwest littoral marsh
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: okeechobee_till_depth
+    label: Depth distribution of the buried organic material
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: okeechobee_till_surface
+    label: Total and Mehlich-I extractable phosphorus in the 0–15 cm layer
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: okeechobee_till_potential
+    label: Potential dissolved reactive phosphorus flux from flooded intact cores
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: okeechobee_till_study_edge
+    subject: okeechobee_till_owner
+    predicate: was sampled before and after
+    object: okeechobee_till_treatment
+    evidence:
+    - reference: https://www.sfwmd.gov/sites/default/files/documents/tillingdiskingprojoverview.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Drought exposed the vegetated northwest littoral wetland of Lake Okeechobee.
+        At a 40-acre site by Indian Prairie Canal, investigators compared soil from
+        before and after two plow treatments and sampled a neighboring untreated site.
+  - edge_id: okeechobee_till_burial_edge
+    subject: okeechobee_till_treatment
+    predicate: redistributed
+    object: okeechobee_till_depth
+    evidence:
+    - reference: https://www.sfwmd.gov/sites/default/files/documents/tillingdiskingprojoverview.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Plowing redistributed organic material from the surface into the sandy
+        subsoil. The depth profiles indicated that most of the buried organic layer
+        was in the 15–30 cm interval.
+  - edge_id: okeechobee_till_phosphorus_edge
+    subject: okeechobee_till_treatment
+    predicate: reduced
+    object: okeechobee_till_surface
+    evidence:
+    - reference: https://www.sfwmd.gov/sites/default/files/documents/tillingdiskingprojoverview.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the surface layer, total phosphorus fell by about 80% and Mehlich-I
+        extractable phosphorus by about 70% after either plowing technique. Total
+        phosphorus at the untreated site resembled the pretreatment values.
+  - edge_id: okeechobee_till_flux_edge
+    subject: okeechobee_till_treatment
+    predicate: was followed by a lower
+    object: okeechobee_till_potential
+    evidence:
+    - reference: https://www.sfwmd.gov/sites/default/files/documents/tillingdiskingprojoverview.pdf
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: Investigators measured potential dissolved reactive phosphorus flux from
+        intact cores flooded after collection. Pretreatment cores averaged above 3.5
+        mg m⁻² d⁻¹. In the first flooding cycle, cores from the two plowed treatments
+        averaged 0.081 mg m⁻² d⁻¹.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -220,4 +290,11 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the randomized Upper Klamath marsh-soil drying experiment and its two
     measured phosphorus flux intervals. Scientific review 20261216T092427Z-upper-klamath-lakeshore-soil-phosphorus.
+  llm_assisted: true
+- timestamp: '2026-12-17T00:46:04Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the field effects of plowing on burial and surface phosphorus, with
+    separate evidence for potential flux measured after core collection. Scientific
+    review 20261217T004315Z-okeechobee-lakeshore-wetland-soil-tillage.
   llm_assisted: true
