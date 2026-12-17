@@ -19,6 +19,112 @@ source_attestations:
   source_label: Dental calculus
   source_path: 'Host-associated > Mammals: Human > Remains > Skeletonized remains
     > Dental calculus'
+causal_graphs:
+- graph_id: jewbury_dental_calculus_trace_elements_and_strontium_isotopes
+  title: Trace-element enrichment and strontium isotope contrasts in medieval dental
+    calculus at Jewbury Cemetery
+  description: Excavated medieval dental calculus had higher strontium and uranium
+    concentrations than a separate modern reference series. Within one named archaeological
+    specimen the associated calculus also had a higher median strontium isotope ratio
+    than enamel and dentine. The investigators interpreted these results as evidence
+    of post-burial alteration.
+  nodes:
+  - node_id: jewbury_owner
+    label: skeletonized human remains dental calculus
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.da4109db9e
+  - node_id: jewbury_series
+    label: Archaeological versus modern bulk calculus comparison
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: jewbury_strontium
+    label: Strontium
+    node_type: CHEMICAL
+  - node_id: jewbury_uranium
+    label: Uranium
+    node_type: CHEMICAL
+  - node_id: jewbury_tissue
+    label: Calculus, enamel and dentine from archaeological specimen ACAD8327
+    node_type: EXPERIMENTAL_FACTOR
+  edges:
+  - edge_id: jewbury_series_edge
+    subject: jewbury_owner
+    predicate: provided the archaeological specimens for
+    object: jewbury_series
+    evidence:
+    - reference: DOI:10.1007/s10816-024-09651-y
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Dosseto and colleagues examined five named archaeological calculus samples
+        from Jewbury Cemetery in York, dated to 1200–1300 CE. Their separate comparison
+        comprised six modern calculus samples supplied by a practice in Wollongong,
+        Australia, in 2022 (Methods and Table 1). The two groups have different geographic
+        origins, collection histories and analytical sessions.
+  - edge_id: jewbury_strontium_edge
+    subject: jewbury_series
+    predicate: showed higher archaeological concentrations of
+    object: jewbury_strontium
+    evidence:
+    - reference: DOI:10.1007/s10816-024-09651-y
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 1 reports 225–520 ppm strontium in the five York calculus samples
+        and 14.2–73.5 ppm in the six modern Australian reference samples. The ranges
+        describe separate specimens. The archaeological and modern materials were
+        analyzed three years apart with different internal-standard treatment.
+  - edge_id: jewbury_uranium_edge
+    subject: jewbury_series
+    predicate: showed detectable archaeological concentrations and censored modern
+      concentrations of
+    object: jewbury_uranium
+    evidence:
+    - reference: DOI:10.1007/s10816-024-09651-y
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Bulk uranium in the five archaeological samples ranged from 0.88 to 4.61
+        ppm. Each of the six modern calculus samples was reported below 0.002 ppm
+        (Table 1). This contrast supports the authors’ interpretation of post-burial
+        uptake. A burial-soil source and an uptake rate were unmeasured.
+  - edge_id: jewbury_same_tooth_edge
+    subject: jewbury_owner
+    predicate: was measured alongside its associated tooth tissues in
+    object: jewbury_tissue
+    evidence:
+    - reference: DOI:10.1007/s10816-024-09651-y
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: For archaeological sample ACAD8327, Table 1 reports 520 ppm strontium
+        in dissolved calculus. Supplementary Table 1 gives median strontium concentrations
+        of 201.4 ppm across six enamel spots and 202.8 ppm across fourteen dentine
+        spots in the associated tooth. These within-tooth measurements use a different
+        analytical method from the bulk calculus result.
+  - edge_id: jewbury_paired_edge
+    subject: jewbury_tissue
+    predicate: showed higher concentration in bulk calculus than in the analyzed dental
+      tissues for
+    object: jewbury_strontium
+    evidence:
+    - reference: DOI:10.1007/s10816-024-09651-y
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: For archaeological sample ACAD8327, Table 1 reports 520 ppm strontium
+        in dissolved calculus. Supplementary Table 1 gives median strontium concentrations
+        of 201.4 ppm across six enamel spots and 202.8 ppm across fourteen dentine
+        spots in the associated tooth. These within-tooth measurements use a different
+        analytical method from the bulk calculus result.
+  - edge_id: jewbury_isotope_edge
+    subject: jewbury_tissue
+    predicate: showed a higher median in situ ⁸⁷Sr/⁸⁶Sr in calculus than in enamel
+      or dentine for
+    object: jewbury_strontium
+    evidence:
+    - reference: DOI:10.1007/s10816-024-09651-y
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: For ACAD8327, the median in situ ⁸⁷Sr/⁸⁶Sr was 0.711012 in calculus (16
+        readings), 0.709984 in enamel (61) and 0.709839 in dentine (45), calculated
+        by material from Supplementary Table 2. Bulk calculus measured in solution
+        gave 0.710732 ± 0.000019 (internal 2 SE, Table 1). The observations are nested
+        within one archaeological specimen.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -51,3 +157,9 @@ curation_history:
     names a host/disease/process rather than the defined habitat ''skeletonized human
     remains dental calculus''; suppress automatic exact-synonym retention while preserving
     verbatim source provenance.'
+- timestamp: '2026-12-17T17:10:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the archaeological material comparison and the separate within-tooth
+    measurements. Scientific review 20261217T171003Z-york-archaeological-calculus-trace-elements.
+  llm_assisted: true
