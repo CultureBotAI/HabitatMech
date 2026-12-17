@@ -182,6 +182,102 @@ causal_graphs:
       notes: Table IV, mineral horizon, %OM column. Plot means ± SE. The table groups
         bulk and rhizosphere soil separately at P < 0.05. This comparison pools the
         field arms.
+- graph_id: fernow_bulk_mineral_soil_potential_extracellular_enzyme_activity
+  title: Potential enzyme activity in Fernow bulk mineral soil after watershed fertilization
+  description: Bulk mineral soil from the ammonium-sulfate-treated watershed showed
+    lower potential β-glucosidase, acid phosphatase and phenol oxidase activity than
+    soil from the ambient reference watershed.
+  nodes:
+  - node_id: fernow_bulk_owner
+    label: drainage basin bulk soil
+    node_type: HABITAT
+    description: Mineral bulk soil from a defined watershed.
+    grounding: habitatmech:GOLD.48845e371f
+  - node_id: fernow_bulk_soil
+    label: Fernow 0–15 cm bulk mineral soil
+    node_type: HABITAT
+    description: The field mineral fraction remaining after removing roots and root-adhering
+      material.
+  - node_id: fernow_bulk_exposure
+    label: Long-term watershed ammonium sulfate addition
+    node_type: EXPERIMENTAL_FACTOR
+    description: Watershed 3 received the field treatment. Watershed 7 supplied the
+      reference soil.
+  - node_id: fernow_bulk_bg
+    label: Potential β-glucosidase activity of bulk soil
+    node_type: COMMUNITY_PROCESS
+    description: A hydrolytic enzyme activity measured in recovered soil.
+  - node_id: fernow_bulk_ap
+    label: Potential acid phosphatase activity of bulk soil
+    node_type: COMMUNITY_PROCESS
+    description: A hydrolytic enzyme activity measured in recovered soil.
+  - node_id: fernow_bulk_po
+    label: Potential phenol oxidase activity of bulk soil
+    node_type: COMMUNITY_PROCESS
+    description: An oxidative enzyme activity measured in recovered soil.
+  edges:
+  - edge_id: fernow_bulk_site
+    subject: fernow_bulk_owner
+    predicate: has_field_example
+    object: fernow_bulk_soil
+    evidence:
+    - reference: DOI:10.1111/gcb.14081
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the Fernow Experimental Forest, West Virginia, investigators sampled
+        the upper 15 cm of mineral soil after removing the organic horizon. Soil adhering
+        to roots was separated from each mineral sample. The remaining bulk fraction
+        was sieved and assayed separately from rhizosphere and forest-floor material.
+  - edge_id: fernow_bulk_treatment
+    subject: fernow_bulk_soil
+    predicate: was_compared_across
+    object: fernow_bulk_exposure
+    evidence:
+    - reference: DOI:10.1111/gcb.14081
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Watershed 3 received annual ammonium sulfate equivalent to 35 kg N per
+        hectare from 1989. Watershed 7 provided a reference receiving ambient deposition.
+        On visits in June, July and August 2015, three mineral cores were collected
+        per plot from ten 25 × 25 m plots in each watershed. Treatment was applied
+        to one entire watershed and the two watersheds differed in aspect and land-use
+        history.
+  - edge_id: fernow_bulk_bg
+    subject: fernow_bulk_exposure
+    predicate: was_associated_with_lower
+    object: fernow_bulk_bg
+    evidence:
+    - reference: DOI:10.1111/gcb.14081
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Seasonal mean potential β-glucosidase activity of bulk soil was 52% lower
+        in the fertilized watershed. The reference and treated means in Figure 1a
+        are approximately 0.34 and 0.16 μmol product per gram dry soil per hour. The
+        authors report P < 0.05 for the within-fraction comparison.
+  - edge_id: fernow_bulk_ap
+    subject: fernow_bulk_exposure
+    predicate: was_associated_with_lower
+    object: fernow_bulk_ap
+    evidence:
+    - reference: DOI:10.1111/gcb.14081
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Bulk-soil acid phosphatase activity was 12% lower in the fertilized watershed
+        (Figure 1b). The seasonal means read approximately 0.88 and 0.78 μmol product
+        per gram dry soil per hour in the reference and treated watersheds, respectively
+        (P < 0.05).
+  - edge_id: fernow_bulk_po
+    subject: fernow_bulk_exposure
+    predicate: was_associated_with_lower
+    object: fernow_bulk_po
+    evidence:
+    - reference: DOI:10.1111/gcb.14081
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Bulk-soil potential phenol oxidase activity was 45% lower in the fertilized
+        watershed (Figure 1d), with seasonal means of approximately 0.73 versus 0.40
+        μmol product per gram dry soil per hour in the reference and treated watersheds
+        (P < 0.05).
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -244,4 +340,10 @@ curation_history:
   changes: Record the measured bulk-soil aluminum comparison and the mineral-horizon
     pH and organic-matter contrasts with adjacent root-adhering soil. Scientific review
     20261216T074913Z-falls-brook-drainage-bulk-soil.
+  llm_assisted: true
+- timestamp: '2026-12-17T17:21:28Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Fernow bulk mineral-soil sampling scheme and the three independently
+    assayed potential activities. Scientific review 20261217T172058Z-fernow-bulk-mineral-soil-enzyme-activities.
   llm_assisted: true
