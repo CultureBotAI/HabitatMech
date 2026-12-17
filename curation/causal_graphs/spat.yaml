@@ -1,0 +1,63 @@
+identifier: habitatmech:GOLD.cfec381b0d
+causal_graphs:
+- graph_id: bideford_oyster_spat_settlement_under_siltation
+  title: Added sediment reduced eastern oyster spat density on bottom shells
+  description: Sediment addition reduced the density of newly settled eastern oysters on empty bottom
+    shells in laboratory tanks. The strongest reduction occurred on the upper shell surfaces.
+  nodes:
+  - node_id: peioyster_owner
+    label: bivalve spat-associated environment
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.cfec381b0d
+  - node_id: peioyster_sediment
+    label: Sediment addition to the settlement tanks
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: peioyster_total
+    label: Density of newly settled oyster spat on bottom shells
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: peioyster_upper
+    label: Settlement of oyster spat on upper faces of bottom shells
+    node_type: BIOLOGICAL_PROCESS
+  edges:
+  - edge_id: peioyster_exposure_edge
+    subject: peioyster_owner
+    predicate: was_subject_to
+    object: peioyster_sediment
+    evidence:
+    - reference: DOI:10.1016/j.marenvres.2021.105432
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Poirier et al. compared 30 laboratory tanks containing seawater from the Bideford River,
+        Prince Edward Island. Fifteen tanks received the sediment treatment and 15 served as controls.
+        The authors counted newly settled eastern oysters (Crassostrea virginica) on empty shells
+        placed on the tank bottom.
+  - edge_id: peioyster_total_response_edge
+    subject: peioyster_sediment
+    predicate: decreased
+    object: peioyster_total
+    evidence:
+    - reference: DOI:10.1016/j.marenvres.2021.105432
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Mean density was 10.3 ± 3.5 spat per 10 cm² of bottom shell with sediment and 31.1 ±
+        5.4 without sediment (mean ± SE). The authors reported a significant sediment main effect
+        on total density. The suspended collector main effect and the collector-by-sediment interaction
+        were nonsignificant.
+  - edge_id: peioyster_upper_response_edge
+    subject: peioyster_sediment
+    predicate: decreased
+    object: peioyster_upper
+    evidence:
+    - reference: DOI:10.1016/j.marenvres.2021.105432
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The authors report that most of the decline in settlement on bottom shells occurred
+        on the upper shell surface. Settlement on the underside was less affected. The published
+        section gives this comparison qualitatively.
+curation_history:
+- timestamp: '2026-12-17T08:55:18Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured effect of siltation on attached eastern oyster spat density and the observed
+    difference between shell surfaces. Scientific review 20261217T085503Z-gulf-canada-oyster-spat-siltation.
+  llm_assisted: true
