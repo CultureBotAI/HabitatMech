@@ -162,6 +162,103 @@ causal_graphs:
       notes: The final article reports the two-year contrast in the Soil compaction results, pp.
         270–271, alongside Figure 5. The four lane sets shared one woodland stand. No per-contrast
         uncertainty is reported.
+- graph_id: bronx_urban_forest_soil_transplant_net_nitrogen_turnover
+  title: Nitrogen mineralization in urban forest soil cores transplanted between the Bronx and Connecticut
+  description: Intact urban-origin forest soil accumulated more nitrate than rural-origin soil in
+    both receiving environments over eight months. Comparisons between receiving environments within
+    soil origin were nonsignificant.
+  nodes:
+  - node_id: bronx_transplant_owner
+    label: urban forest soil
+    node_type: HABITAT
+    description: Soil within a wooded urban stand.
+    grounding: habitatmech:GOLD.47755865da
+  - node_id: bronx_transplant_source
+    label: Surface soil from Bronx oak stands
+    node_type: HABITAT
+    description: Four plots within three urban parks.
+  - node_id: bronx_transplant_experiment
+    label: Reciprocal forest soil-core transplant
+    node_type: EXPERIMENTAL_FACTOR
+    description: Urban and rural source cores were incubated in both field environments.
+  - node_id: bronx_transplant_spring
+    label: Spring extractable nitrate and total inorganic nitrogen increases
+    node_type: CHEMICAL
+    description: Seasonal net accumulations per unit soil organic matter.
+  - node_id: bronx_transplant_nitrate
+    label: Cumulative net nitrification
+    node_type: COMMUNITY_PROCESS
+    description: Operational net nitrate-N accumulation over successive incubations.
+  - node_id: bronx_transplant_mineral
+    label: Cumulative net nitrogen mineralization
+    node_type: COMMUNITY_PROCESS
+    description: Net change in the sum of extractable ammonium-N and nitrate-N.
+  edges:
+  - edge_id: bronx_transplant_field
+    subject: bronx_transplant_owner
+    predicate: has_field_example
+    object: bronx_transplant_source
+    evidence:
+    - reference: DOI:10.1023/A:1024040219752
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Four 20 × 20 m oak-forest plots in the Bronx comprised two plots at the New York Botanical
+        Garden Forest and one each at Van Cortlandt and Pelham Bay parks. Four rural plots spanned
+        two Connecticut state forests. The comparison used eight plots within this single urban–rural
+        transect. Four further suburban plots supplied native cores only.
+  - edge_id: bronx_transplant_design
+    subject: bronx_transplant_source
+    predicate: provided_material_for
+    object: bronx_transplant_experiment
+    evidence:
+    - reference: DOI:10.1023/A:1024040219752
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In April–December 1990 the investigators compared soil from the top 5 cm in its native
+        and reciprocal forest environment. Each of the eight plots contained four randomly selected
+        quadrats. Figure 3 specifies 32 field-incubated cores per receiving land-use type per sampling
+        period. Four successive intervals lasted 50–60 days each. Matched initial samples supplied
+        extractable nitrate and ammonium baselines.
+  - edge_id: bronx_transplant_spring
+    subject: bronx_transplant_experiment
+    predicate: yielded_origin_specific
+    object: bronx_transplant_spring
+    evidence:
+    - reference: DOI:10.1023/A:1024040219752
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the spring interval, urban-origin and rural-origin soil accumulated 228 ± 78 and
+        26 ± 4 µg nitrate-N g⁻¹ organic matter in the Bronx plots. In the Connecticut plots the corresponding
+        means were 195 ± 42 and 43 ± 10. Total net inorganic N in the same order was 368 ± 76 and
+        172 ± 35 in the Bronx, and 348 ± 26 and 215 ± 25 in Connecticut, in µg N g⁻¹ organic matter.
+        Table 5 gives means ± SE across the four plots per land-use type. The four quadrats per plot
+        are subsamples.
+  - edge_id: bronx_transplant_nitrate
+    subject: bronx_transplant_experiment
+    predicate: showed_higher_urban_origin
+    object: bronx_transplant_nitrate
+    evidence:
+    - reference: DOI:10.1023/A:1024040219752
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Over the four field-incubation intervals, net nitrate accumulation in urban-origin soil
+        was 6.3 times that in rural-origin soil in the Bronx plots (least-squares means P = 0.003)
+        and 5.4 times that in rural receiving plots (P = 0.002). Table 4 reports source-by-receiving-environment
+        interaction P = 0.0009 for cumulative net nitrification. Changing receiving environment within
+        either soil origin gave no significant nitrate difference.
+  - edge_id: bronx_transplant_mineral
+    subject: bronx_transplant_experiment
+    predicate: showed_origin_specific
+    object: bronx_transplant_mineral
+    evidence:
+    - reference: DOI:10.1023/A:1024040219752
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Across the eight months, urban-origin cores accumulated 83% more total inorganic N than
+        rural-origin cores at the urban sites (P = 0.043 in the detailed Results). They accumulated
+        87% more at the rural sites (P = 0.08). Table 4 gives interaction P = 0.009. The comparisons
+        between receiving environments within each soil origin were nonsignificant. The combined
+        endpoint is the change in extracted ammonium-N plus nitrate-N.
 curation_history:
 - timestamp: '2026-12-11T00:34:46Z'
   curator: codex-gpt-6
@@ -175,4 +272,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the immediate and two-year penetration-resistance contrasts for the 500-pass lanes
     and their untrampled controls at Tocil Wood. Scientific review 20261216T174302Z-tocil-urban-forest-trampling.
+  llm_assisted: true
+- timestamp: '2026-12-17T16:45:05Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the field transplant and its origin-specific nitrogen transformations. Scientific
+    review 20261217T164434Z-new-york-urban-forest-soil-transplants.
   llm_assisted: true
