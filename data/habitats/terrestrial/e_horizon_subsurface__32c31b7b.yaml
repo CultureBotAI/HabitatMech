@@ -155,6 +155,97 @@ causal_graphs:
         measurements at both stations shows the higher concentration in Es water.
         This spatial contrast does not quantify adsorption, microbial processing or
         mass transported between the horizons.
+- graph_id: sao_gabriel_forested_podzol_e_horizon_clay_carbon
+  title: Clay-fraction carbon across two forested Campinarana E horizons near São
+    Gabriel da Cachoeira
+  description: In a deep and a hydromorphic podzol in one forested catchment, the
+    separated E-horizon clay contained 10.06% and 16.31% total carbon by mass. The
+    underlying Bh clay contained 38.4% and 29.14%, respectively. Each value represents
+    a horizon sample from one soil profile.
+  nodes:
+  - node_id: sao_gabriel_forested_podzol_owner
+    label: tropical forest soil E horizon
+    node_type: HABITAT
+    description: The eluvial mineral-soil horizon beneath tropical forest.
+    grounding: habitatmech:GOLD.cd2c75c5f4
+  - node_id: sao_gabriel_forested_podzol_profiles
+    label: Eluvial horizons from two forested Campinarana profiles
+    node_type: HABITAT
+    description: Deep podzol and hydromorphic podzol from two trenches in one mapped
+      catchment.
+  - node_id: sao_gabriel_forested_podzol_depth
+    label: Field depth of the eluvial to spodic horizon boundary
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Depth from the soil surface, recorded separately in each profile.
+  - node_id: sao_gabriel_forested_podzol_deep
+    label: Total carbon in deep-podzol clay-size fractions
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Carbon mass percentage in separated clay from the AE, E2 and Bh horizons.
+  - node_id: sao_gabriel_forested_podzol_hydromorphic
+    label: Total carbon in hydromorphic-podzol clay-size fractions
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Carbon mass percentage in separated clay from the AE, E and Bh horizons.
+  edges:
+  - edge_id: sao_gabriel_forested_podzol_sampling
+    subject: sao_gabriel_forested_podzol_owner
+    predicate: was_sampled_in
+    object: sao_gabriel_forested_podzol_profiles
+    evidence:
+    - reference: https://hdl.handle.net/11449/152503
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Rossin’s doctoral thesis describes four trenches in a 1-ha catchment
+        near São Gabriel da Cachoeira, upper Rio Negro, Brazil. The map and descriptions
+        place the deep podzol and the hydromorphic podzol under forested Campinarana.
+        The other two trenches sampled a cryptopodzol and a gleysol. Seventeen soil
+        samples across the four trenches were collected during low water in November
+        2010. The carbon comparison uses the two profiles with clearly identified
+        E horizons. Chapter 2, Methods §2.3.3 and the sentence preceding Table 2.1
+        identify the denominator as the mass of the separated clay-size fraction (≤2
+        µm in Results). Dry combustion measured total carbon in the 17 separated fractions.
+        The four trenches were selected along a mapped slope. Each of the two compared
+        soils contributed one profile and the table gives one value for each reported
+        horizon.
+  - edge_id: sao_gabriel_forested_podzol_boundary
+    subject: sao_gabriel_forested_podzol_profiles
+    predicate: had_measured_horizon_boundaries_at
+    object: sao_gabriel_forested_podzol_depth
+    evidence:
+    - reference: https://hdl.handle.net/11449/152503
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the deep podzol, E2 extended from 73 to 153 cm and met the Bh at 153
+        cm. In the hydromorphic podzol, Table 2.1 places E at 42–97 cm and Bh below
+        97 cm. The table interval spans 55 cm; the profile description calls the white
+        E1 layer 45 cm thick. Figure 2.2 maps both profiles under the forest with
+        their surrounding soils.
+  - edge_id: sao_gabriel_forested_podzol_deep_carbon
+    subject: sao_gabriel_forested_podzol_profiles
+    predicate: had_a_lower_eluvial_fraction_value_for
+    object: sao_gabriel_forested_podzol_deep
+    evidence:
+    - reference: https://hdl.handle.net/11449/152503
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The deep podzol had 48.84% total C in the separated clay fraction of
+        AE (13–45 cm), 10.06% in E2 (73–153 cm) and 38.40% in the immediately underlying
+        Bh (153 cm and deeper). The morphological description identifies E1 between
+        AE and E2. Table 2.1 gives no clay carbon concentration for that E1. The table
+        gives one value per sampled horizon.
+  - edge_id: sao_gabriel_forested_podzol_hydromorphic_carbon
+    subject: sao_gabriel_forested_podzol_profiles
+    predicate: had_a_lower_eluvial_fraction_value_for
+    object: sao_gabriel_forested_podzol_hydromorphic
+    evidence:
+    - reference: https://hdl.handle.net/11449/152503
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The hydromorphic podzol had 42.54% total C in the separated clay fraction
+        of AE (20–42 cm), 16.31% in E (42–97 cm) and 29.14% in Bh (97 cm and deeper).
+        The measured E fraction contained less carbon by mass than either neighboring
+        fraction in this profile. Both soil profiles were more than 95% sand. The
+        percentages refer to separated fine material, and the study did not measure
+        a carbon transport rate.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -239,4 +330,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the observed Alto Rio Negro soil-water DOC contrast and retain the
     existing Restinga column graph. Scientific review 20261215T215041Z-alto-rio-negro-tropical-e-horizon.
+  llm_assisted: true
+- timestamp: '2026-12-17T23:33:44Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the São Gabriel field horizon depths and clay-fraction carbon contrasts
+    with exact sample denominators. Scientific review 20261217T233227Z-sao-gabriel-tropical-forest-e-horizon-clay-carbon.
   llm_assisted: true
