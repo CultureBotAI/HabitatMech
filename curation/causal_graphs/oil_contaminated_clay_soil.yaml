@@ -34,6 +34,12 @@ curation_history:
   changes: Add the treatment comparison and the two final dry-soil wettability measurements to the
     oil-contaminated clay soil record. Scientific review 20261216T135623Z-tabasco-crude-oil-clay-soil.
   llm_assisted: true
+- timestamp: '2026-12-17T01:18:54Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the gradient and clay-only wettability measurements together with the field observation.
+    Scientific review 20261217T011713Z-tabasco-floodable-clay-oil-wettability.
+  llm_assisted: true
 causal_graphs:
 - graph_id: oil_clay_li2021_amended_matrix_treatment
   title: Combined nutrient and surfactant treatment increases extractable petroleum loss in
@@ -161,3 +167,67 @@ causal_graphs:
       supports: SUPPORT
       notes: After 18 months without added fertilizer, the ethanol molarity required in the drop
         test was 0.62 M for heavy crude and 0.00 M for medium crude.
+- graph_id: la_venta_oil_affected_clay_field_moisture_and_dry_sample_repellency
+  title: Field moisture and potential water repellency in oil-affected clay at La Venta
+  description: Near a La Venta pipeline, field samples with higher hydrocarbon concentrations showed
+    stronger water repellency when tested dry. The marsh remained moist at the end of the dry season.
+  nodes:
+  - node_id: la_venta_clay_owner
+    label: oil-contaminated clay soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.1987807a0b
+  - node_id: la_venta_clay_sites
+    label: Surface clay sampled along the La Venta contamination gradient
+    node_type: HABITAT
+  - node_id: la_venta_clay_load
+    label: Measured soil hydrocarbon concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: la_venta_clay_med
+    label: Ethanol-drop repellency severity in dried clay samples
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: la_venta_clay_field
+    label: End-of-dry-season field moisture relative to field capacity
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: la_venta_clay_site_edge
+    subject: la_venta_clay_owner
+    predicate: was sampled in
+    object: la_venta_clay_sites
+    evidence:
+    - reference: DOI:10.1007/BF03326040
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Adams and colleagues sampled the upper 25 cm of oil-affected marsh clay at several distances
+        from the contamination source along a pipeline right-of-way near La Venta, Tabasco.
+  - edge_id: la_venta_clay_load_edge
+    subject: la_venta_clay_sites
+    predicate: varied in
+    object: la_venta_clay_load
+    evidence:
+    - reference: DOI:10.1007/BF03326040
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The distant reference sample contained 8,950 mg/kg of measured extractable hydrocarbons.
+        Values in nearer samples ranged from 10,600 to 20,980 mg/kg. The authors noted that natural
+        organic compounds could contribute to the reference reading.
+  - edge_id: la_venta_clay_association_edge
+    subject: la_venta_clay_load
+    predicate: was positively correlated with
+    object: la_venta_clay_med
+    evidence:
+    - reference: DOI:10.1007/BF03326040
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In dried, screened clay the ethanol concentration needed for drop infiltration ranged
+        from zero at the reference location to 3.6 mol/L closer to the source. Repellency severity
+        was positively correlated with measured hydrocarbon concentration (R = 0.962).
+  - edge_id: la_venta_clay_field_edge
+    subject: la_venta_clay_sites
+    predicate: retained high
+    object: la_venta_clay_field
+    evidence:
+    - reference: DOI:10.1007/BF03326040
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: After ten dry weeks and four days before the first rains, soil moisture exceeded 80%
+        of field capacity. The investigators observed no surface water repellency in the marsh.
