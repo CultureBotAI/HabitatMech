@@ -75,6 +75,75 @@ causal_graphs:
         (reported Dunnet alpha=0.05, n=3). The control itself loses 6.7% of recoverable mass.
         This gravimetric outcome is parallel to the optical response; no causal mediation between
         them is asserted.
+- graph_id: fengshuigou_lignite_water_content_and_volume_during_drying
+  title: Water loss and volume shrinkage of Fengshuigou lignite during laboratory drying
+  description: Lignite specimens came from the Fengshuigou mine in Inner Mongolia, China. The authors
+    measured the rock after laboratory water saturation.
+  nodes:
+  - node_id: fengshuigou_lignite
+    label: lignite
+    node_type: HABITAT
+    description: Lignite specimens came from the Fengshuigou mine in Inner Mongolia, China. The authors
+      measured the rock after laboratory water saturation.
+    grounding: ENVO:2000008
+  - node_id: fengshuigou_drying
+    label: Drying of saturated lignite specimens
+    node_type: ENVIRONMENTAL_FACTOR
+    description: The experiment followed 18 specimens from one mine under three temperature and humidity
+      combinations. Specimens 4-1, 4-2 and 4-3 were dried under the same conditions with zero, two
+      and four faces covered in wax, respectively.
+  - node_id: fengshuigou_moisture
+    label: Specimen moisture content after 48 hours
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Group 4 began at about 25% moisture. After 48 hours of drying, the reported moisture
+      contents were 15.5% for specimen 4-1, 16.5% for 4-2 and 16.3% for 4-3.
+  - node_id: fengshuigou_volume
+    label: Volume shrinkage relative to the initial specimen volume
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: In group 4, mean volume shrinkage was 3.5% in the slow-shrinkage phase of the moisture
+      profile (phase 2) and 14.8% in the final stable phase (phase 4). Shrinkage is expressed relative
+      to specimen volume before drying.
+  edges:
+  - edge_id: fengshuigou_material
+    subject: fengshuigou_lignite
+    predicate: was subjected to
+    object: fengshuigou_drying
+    description: The experiment followed 18 specimens from one mine under three temperature and humidity
+      combinations. Specimens 4-1, 4-2 and 4-3 were dried under the same conditions with zero, two
+      and four faces covered in wax, respectively.
+    evidence:
+    - reference: DOI:10.1021/acsomega.1c05575
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Lignite specimens came from the Fengshuigou mine in Inner Mongolia, China. The authors
+        measured the rock after laboratory water saturation.
+  - edge_id: fengshuigou_water
+    subject: fengshuigou_drying
+    predicate: reduced
+    object: fengshuigou_moisture
+    description: Group 4 began at about 25% moisture. After 48 hours of drying, the reported moisture
+      contents were 15.5% for specimen 4-1, 16.5% for 4-2 and 16.3% for 4-3.
+    evidence:
+    - reference: DOI:10.1021/acsomega.1c05575
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The authors weighed the specimens repeatedly and estimated their volumes from scans.
+        Each group 4 specimen had a different number of covered faces. The phase means summarize
+        these same three specimens.
+  - edge_id: fengshuigou_shrinkage
+    subject: fengshuigou_drying
+    predicate: was accompanied by
+    object: fengshuigou_volume
+    description: In group 4, mean volume shrinkage was 3.5% in the slow-shrinkage phase of the moisture
+      profile (phase 2) and 14.8% in the final stable phase (phase 4). Shrinkage is expressed relative
+      to specimen volume before drying.
+    evidence:
+    - reference: DOI:10.1021/acsomega.1c05575
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The authors weighed the specimens repeatedly and estimated their volumes from scans.
+        Each group 4 specimen had a different number of covered faces. The phase means summarize
+        these same three specimens.
 curation_history:
 - timestamp: '2026-12-11T23:53:41Z'
   curator: codex-gpt-6
@@ -89,4 +158,9 @@ curation_history:
     excludes field soil improvement and plant responses, which were not tested in this experiment.
     Preserve the cited intervention, measured endpoint and inference limits; this example does
     not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-17T05:18:56Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add measured water loss and shrinkage of Fengshuigou lignite. Scientific review 20261217T051843Z-fengshuigou-lignite-moisture-and-shrinkage.
   llm_assisted: true
