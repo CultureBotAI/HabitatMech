@@ -132,6 +132,104 @@ causal_graphs:
       notes: In the comparison with untreated live soil, white spruce roots did not significantly
         increase congener disappearance at the 180-day endpoint. This is the result of that comparison
         and does not establish equivalence.
+- graph_id: montpellier_forest_soil_microcosm_drying_and_rewetting
+  title: Repeated drying and rewetting altered CO₂ flux in Montpellier forest-soil microcosms
+  description: Soil CO₂ flux was lower than the concurrent control at both drought endpoints and
+    higher seven days after each rewetting. The final microbial biomass estimate showed no detected
+    treatment response.
+  nodes:
+  - node_id: montpellier_owner
+    label: soil microcosm
+    node_type: HABITAT
+    description: A controlled system constructed using soil.
+    grounding: habitatmech:GOLD.853ee40b1d
+  - node_id: montpellier_system
+    label: Forest-soil microcosms at Montpellier
+    node_type: HABITAT
+    description: Separate containers of topsoil from 64 forest plots.
+  - node_id: montpellier_regime
+    label: Two drying and rewetting cycles
+    node_type: EXPERIMENTAL_FACTOR
+    description: Drying and rewetting compared with continuously moist controls.
+  - node_id: montpellier_dry_flux
+    label: Soil CO₂ flux at each drought endpoint
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Carbon released as CO₂ per unit dry soil mass and time.
+  - node_id: montpellier_wet_flux
+    label: Soil CO₂ flux seven days after rewetting
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Carbon released as CO₂ per unit dry soil mass and time.
+  - node_id: montpellier_biomass
+    label: Terminal microbial biomass estimate
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Microbial biomass estimated from substrate-induced respiration after the second
+      cycle.
+  edges:
+  - edge_id: montpellier_system
+    subject: montpellier_owner
+    predicate: has_studied_example
+    object: montpellier_system
+    evidence:
+    - reference: DOI:10.1038/s42003-020-1112-0
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Gillespie and colleagues constructed 384 soil microcosms at the Montpellier European
+        Ecotron using 0–10 cm topsoil from 64 mature forest plots in Finland, Poland, Romania and
+        Italy. They removed surface litter before collection. Each forest plot supplied soil for
+        six microcosms.
+  - edge_id: montpellier_design
+    subject: montpellier_system
+    predicate: was_studied_under
+    object: montpellier_regime
+    evidence:
+    - reference: DOI:10.1038/s42003-020-1112-0
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Three vials per source plot underwent two cycles of drying and rewetting and three were
+        held at 80% of water-holding capacity. Each of six growth chambers housed one treatment replicate
+        with soil from all 64 plots, giving three physical chambers per regime. The authors rerandomized
+        vial positions within chambers and measured the same microcosms over five stages.
+  - edge_id: montpellier_drying
+    subject: montpellier_regime
+    predicate: decreased
+    object: montpellier_dry_flux
+    evidence:
+    - reference: DOI:10.1038/s42003-020-1112-0
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In the worksheet, the first drying endpoint averaged 2.280 in controls and 1.081 in
+        dried soil (187 and 190 observed vials). At the second endpoint the means were 1.883 and
+        0.656 (190 each), in µg CO₂–C g⁻¹ dry soil h⁻¹. The article reports average reductions of
+        48% and 61% for the corresponding stages. These reported percentages differ from ratios calculated
+        directly from the pooled, unadjusted means. The authors compared fluxes with controls measured
+        at each stage. Figure 1 and Table 1 report a treatment-by-stage interaction in a mixed model
+        accounting for chamber and source plot nested in site. At the initial stage the authors detected
+        no treatment difference. The original workbook gave unadjusted arithmetic means of 1.138
+        and 1.137 µg CO₂–C g⁻¹ dry soil h⁻¹ across 192 control and 190 future drying-treatment readings.
+  - edge_id: montpellier_rewetting
+    subject: montpellier_regime
+    predicate: increased
+    object: montpellier_wet_flux
+    evidence:
+    - reference: DOI:10.1038/s42003-020-1112-0
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Seven days after the first rewetting, unadjusted control and rewetted means were 2.249
+        and 3.199 µg CO₂–C g⁻¹ dry soil h⁻¹ (191 and 188 observed vials). Seven days after the second,
+        means were 1.392 and 1.922 (192 and 190). The article reports increases of 24% and 26%, respectively.
+        The first hours following rewetting were unsampled.
+  - edge_id: montpellier_final_biomass
+    subject: montpellier_regime
+    predicate: had_no_detectable_effect_on
+    object: montpellier_biomass
+    evidence:
+    - reference: DOI:10.1038/s42003-020-1112-0
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: After cycle two, the authors estimated microbial biomass from substrate-induced respiration.
+        Supplementary Table 4 omits the drying–rewetting term from the selected biomass model. The
+        same table gives P = 0.020 for the drying–rewetting effect on final basal respiration and
+        P = 0.070 for the tree-species-number term in the separate biomass model.
 curation_history:
 - timestamp: '2026-12-10T11:13:45Z'
   curator: codex-gpt-6
@@ -155,4 +253,10 @@ curation_history:
   action: REVISE_CAUSAL_GRAPH
   changes: Correct the native types of fairbanks_pcb_willow, fairbanks_pcb_spruce in the Fairbanks
     soil microcosms study. Scientific review 20261216T052704Z-soil-study-node-semantics.
+  llm_assisted: true
+- timestamp: '2026-12-17T15:21:16Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the two drought endpoints, delayed rewetting fluxes and final biomass result alongside
+    both earlier experiments. Scientific review 20261217T152020Z-montpellier-soil-microcosm-drying-rewetting.
   llm_assisted: true
