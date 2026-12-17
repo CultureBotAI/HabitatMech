@@ -37,6 +37,12 @@ curation_history:
   changes: Add observed changes in shallow fen peat porewater calcium and alkalinity after summer
     inundation at Kiersche Wiede. Scientific review 20261216T133413Z-kiersche-wiede-fen-peat-inundation.
   llm_assisted: true
+- timestamp: '2026-12-17T10:31:21Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add controlled comparisons of net sulfate turnover and microbial community responses in
+    Schlöppnerbrunnen fen peat. Scientific review 20261217T103035Z-schloeppnerbrunnen-fen-peat-sulfate-turnover.
+  llm_assisted: true
 causal_graphs:
 - graph_id: fen_peat_preston2012_surface_co2_response
   title: 'Fen peat soil: surface-peat CO2 responses to temperature and headspace treatment'
@@ -250,3 +256,76 @@ causal_graphs:
         4 reports a summer mean alkalinity-to-chloride ratio of 0.8 before and 1.8 after inundation.
         The figure and ratio describe different quantities. The study did not partition the observed
         increase between imported and internally generated alkalinity.
+- graph_id: schloeppnerbrunnen_fen_peat_sulfate_turnover
+  title: Organic substrates alter sulfate turnover and microbial responses in fen peat
+  description: In anoxic incubations of fen peat, the organic substrate altered estimated net sulfate
+    turnover. Supplemental sulfate also produced a detectable response in initially rare members
+    of the peat community with some substrates.
+  nodes:
+  - node_id: schloeppnerbrunnen_peat_owner
+    label: fen peat soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.7aa9e7da9a
+  - node_id: schloeppnerbrunnen_peat_soil
+    label: Fresh peat from the 10–20 cm layer of Schlöppnerbrunnen II fen
+    node_type: HABITAT
+  - node_id: schloeppnerbrunnen_peat_conditions
+    label: Organic substrate and sulfate supply to fen peat microcosms
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: schloeppnerbrunnen_peat_turnover
+    label: Substrate-specific net sulfate turnover per volume of fresh peat
+    node_type: COMMUNITY_PROCESS
+  - node_id: schloeppnerbrunnen_peat_responsive
+    label: Initially rare microbial groups responding to sulfate addition
+    node_type: COMMUNITY_PROCESS
+  edges:
+  - edge_id: schloeppnerbrunnen_peat_material_edge
+    subject: schloeppnerbrunnen_peat_owner
+    predicate: has_studied_example
+    object: schloeppnerbrunnen_peat_soil
+    evidence:
+    - reference: DOI:10.1038/ismej.2016.42
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Hausmann and colleagues used fresh peat soil collected at 10–20 cm depth at Schlöppnerbrunnen
+        II in Germany. They divided September 2010 peat from a box core among laboratory vessels
+        before homogenization.
+  - edge_id: schloeppnerbrunnen_peat_treatment_edge
+    subject: schloeppnerbrunnen_peat_soil
+    predicate: was_subject_to
+    object: schloeppnerbrunnen_peat_conditions
+    evidence:
+    - reference: DOI:10.1038/ismej.2016.42
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The study crossed five organic substrates and a no-added-substrate control with sulfate
+        addition or no added sulfate. The design included three vessels per combination and 36 vessels
+        in total. The investigators repeatedly measured sulfate through day 49 and collected material
+        for community measurements on days 5, 26 and 50. One sulfate-plus-butyrate vessel was lost
+        after day 43. Its day-43 community sample was analyzed alongside the other two day-50 samples.
+  - edge_id: schloeppnerbrunnen_peat_turnover_edge
+    subject: schloeppnerbrunnen_peat_conditions
+    predicate: altered
+    object: schloeppnerbrunnen_peat_turnover
+    evidence:
+    - reference: DOI:10.1038/ismej.2016.42
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At the final sulfate sampling visit (day 49), Figure 1 shows the two remaining butyrate
+        vessels at approximately 160–170 nmol per cm³ fresh peat per day. The three formate vessels
+        span approximately 10–105 in the same units. These are estimates from the slopes of fitted
+        sulfate concentration curves, corrected against sulfate-amended peat with no added organic
+        substrate.
+  - edge_id: schloeppnerbrunnen_peat_response_edge
+    subject: schloeppnerbrunnen_peat_conditions
+    predicate: altered
+    object: schloeppnerbrunnen_peat_responsive
+    evidence:
+    - reference: DOI:10.1038/ismej.2016.42
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Depending on which of butyrate, propionate or lactate was added, five to eleven initially
+        rare microbial groups responded positively to supplemental sulfate. With formate or acetate,
+        the authors detected no significant sulfate-responsive groups. The comparison used relative
+        ribosomal RNA or relative genome abundance and required significant effects of sulfate, organic
+        substrate and time under the authors’ false-discovery-rate criterion (adjusted P < 0.05).
