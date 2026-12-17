@@ -1,0 +1,101 @@
+identifier: habitatmech:GOLD.deb06c4e48
+causal_graphs:
+- graph_id: continuous_flow_chemostat_temperature_carbon_supply_and_carbon_isotope_partitioning
+  title: Carbon isotope partitioning in continuous-flow chemostats
+  description: Biomass was depleted in ¹³C relative to the cellobiose feed, and respiratory carbon
+    dioxide was further depleted relative to biomass. Both measured product pools had higher δ¹³C
+    at higher reactor temperatures and lower δ¹³C at lower carbon supply.
+  nodes:
+  - node_id: chemostat_isotope_owner
+    label: continuous culture bioreactor
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.deb06c4e48
+  - node_id: chemostat_isotope_study
+    label: Continuous-flow isotope experiment with cellobiose as the carbon source
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: chemostat_isotope_feed
+    label: Supplied cellobiose carbon
+    node_type: CHEMICAL
+  - node_id: chemostat_isotope_biomass
+    label: Carbon in collected microbial biomass
+    node_type: CHEMICAL
+  - node_id: chemostat_isotope_co2
+    label: Respired carbon dioxide
+    node_type: CHEMICAL
+  - node_id: chemostat_isotope_warm
+    label: Higher reactor temperature across the isotope comparison
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: chemostat_isotope_supply
+    label: Lower carbon availability in the isotope comparison
+    node_type: EXPERIMENTAL_FACTOR
+  edges:
+  - edge_id: chemostat_isotope_design_edge
+    subject: chemostat_isotope_owner
+    predicate: was represented by
+    object: chemostat_isotope_study
+    evidence:
+    - reference: DOI:10.3389/fmicb.2016.02083
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Min and colleagues measured the carbon isotope composition of supplied cellobiose, microbial
+        biomass and respired carbon dioxide in continuous-flow chemostats containing a single Pseudomonas
+        fluorescens strain. Carbon availability and reactor temperature varied across runs.
+  - edge_id: chemostat_isotope_substrate_edge
+    subject: chemostat_isotope_study
+    predicate: followed carbon from
+    object: chemostat_isotope_feed
+    evidence:
+    - reference: DOI:10.3389/fmicb.2016.02083
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Min and colleagues measured the carbon isotope composition of supplied cellobiose, microbial
+        biomass and respired carbon dioxide in continuous-flow chemostats containing a single Pseudomonas
+        fluorescens strain. Carbon availability and reactor temperature varied across runs.
+  - edge_id: chemostat_isotope_biomass_order_edge
+    subject: chemostat_isotope_feed
+    predicate: had a higher δ¹³C than
+    object: chemostat_isotope_biomass
+    evidence:
+    - reference: DOI:10.3389/fmicb.2016.02083
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At both carbon supplies, biomass had a more negative carbon isotope composition (δ¹³C)
+        than the supplied cellobiose. Respired carbon dioxide had a more negative δ¹³C than biomass.
+        These are measured differences among carbon pools.
+  - edge_id: chemostat_isotope_respired_order_edge
+    subject: chemostat_isotope_biomass
+    predicate: had a higher δ¹³C than
+    object: chemostat_isotope_co2
+    evidence:
+    - reference: DOI:10.3389/fmicb.2016.02083
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At both carbon supplies, biomass had a more negative carbon isotope composition (δ¹³C)
+        than the supplied cellobiose. Respired carbon dioxide had a more negative δ¹³C than biomass.
+        These are measured differences among carbon pools.
+  - edge_id: chemostat_isotope_temperature_edge
+    subject: chemostat_isotope_warm
+    predicate: was associated with higher δ¹³C in
+    object: chemostat_isotope_biomass
+    evidence:
+    - reference: DOI:10.3389/fmicb.2016.02083
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Across the two carbon supplies, δ¹³C of both biomass and respired carbon dioxide increased
+        with reactor temperature. The fitted common slope was 0.23‰ per °C (p = 0.007).
+  - edge_id: chemostat_isotope_availability_edge
+    subject: chemostat_isotope_supply
+    predicate: was associated with lower δ¹³C in
+    object: chemostat_isotope_co2
+    evidence:
+    - reference: DOI:10.3389/fmicb.2016.02083
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The lower cellobiose supply yielded more negative δ¹³C in biomass and respired carbon
+        dioxide than the higher supply. The model reported a carbon-availability effect (p < 0.001).
+curation_history:
+- timestamp: '2026-12-17T14:19:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the continuous-flow chemostat carbon isotope measurements. Scientific review 20261217T141909Z-continuous-culture-carbon-isotope-discrimination.
+  llm_assisted: true
