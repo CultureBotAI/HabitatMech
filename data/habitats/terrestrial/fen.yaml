@@ -218,6 +218,104 @@ causal_graphs:
         soils, not a separate fen-specific P value. The edge retains the observed
         direction without assigning that pooled P value to the fen comparison. No
         sulfate-reducer competition or iron-mediated causal path is asserted.
+- graph_id: minnesota_calcareous_fen_peat_carbonate_profiles_and_wetland_soils
+  title: Peat carbonate profiles and soil properties in Minnesota calcareous fens
+  description: Peat cores from six Minnesota River Basin calcareous fens commonly
+    had a carbonate-poor zone between carbonate-rich surface and deeper peat. In a
+    separate Minnesota field survey, selected calcareous fen soils averaged higher
+    carbonate equivalent and organic matter and lower bulk density than selected non-fen
+    wetland soils. Both comparisons describe sampled field conditions.
+  nodes:
+  - node_id: mn_fen_owner
+    label: fen
+    node_type: HABITAT
+    grounding: ENVO:00000232
+  - node_id: mn_fen_zones
+    label: Surface, intervening and deeper peat zones in Minnesota River Basin fens
+    node_type: HABITAT
+  - node_id: mn_fen_profile
+    label: Carbonate content of dry peat by zone
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: mn_fen_survey
+    label: Selected calcareous fen and comparison wetland soils in the Minnesota survey
+    node_type: HABITAT
+  - node_id: mn_fen_carbonate
+    label: Soil calcium carbonate equivalent
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: mn_fen_density
+    label: Soil bulk density
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: mn_fen_organic
+    label: Soil organic matter by loss on ignition at 400 °C
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: mn_fen_zones_edge
+    subject: mn_fen_owner
+    predicate: contained the sampled
+    object: mn_fen_zones
+    evidence:
+    - reference: DOI:10.1023/A:1005905431071
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In six Minnesota River Basin calcareous fens fed by spring seepage, most
+        peat cores contained a carbonate-bearing surface zone, a depleted zone below
+        it and a deeper carbonate-bearing zone.
+  - edge_id: mn_fen_profile_edge
+    subject: mn_fen_zones
+    predicate: had a depth-specific pattern in
+    object: mn_fen_profile
+    evidence:
+    - reference: DOI:10.1023/A:1005905431071
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: 'In that recurring surface, intervening and lower sequence, mean carbonate
+        contents were 27%, 4% and 42% of dry peat mass, respectively. The authors
+        classified zones using carbonate content: above 10% in the surface and lower
+        zones and at most 10% in the intervening zone.'
+  - edge_id: mn_fen_survey_edge
+    subject: mn_fen_owner
+    predicate: was represented in
+    object: mn_fen_survey
+    evidence:
+    - reference: https://files.dnr.state.mn.us/eco/wetlands/calfen_criteria.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The Minnesota Department of Natural Resources compared soils collected
+        at selected calcareous fen and non-fen wetland sites. Table 4 records muck,
+        marly peat or peat throughout the 49 fen sites assessed there. Table 5 reports
+        laboratory measurements on 27 fen soil samples and 11 non-fen soil samples.
+  - edge_id: mn_fen_carbonate_edge
+    subject: mn_fen_survey
+    predicate: differed in mean
+    object: mn_fen_carbonate
+    evidence:
+    - reference: https://files.dnr.state.mn.us/eco/wetlands/calfen_criteria.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Calcium carbonate equivalent averaged 26.98% (SD 23.16%) in 27 fen soils
+        and 9.88% (SD 8.34%) in 11 non-fen wetland soils. Sample ranges overlapped,
+        spanning 1.6–69.0% and 0.6–30.0%, respectively.
+  - edge_id: mn_fen_density_edge
+    subject: mn_fen_survey
+    predicate: differed in mean
+    object: mn_fen_density
+    evidence:
+    - reference: https://files.dnr.state.mn.us/eco/wetlands/calfen_criteria.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Bulk density averaged 0.342 g/cm³ (SD 0.133) in 27 fen soil samples and
+        0.821 g/cm³ (SD 0.391) in 11 non-fen wetland soil samples.
+  - edge_id: mn_fen_organic_edge
+    subject: mn_fen_survey
+    predicate: differed in mean
+    object: mn_fen_organic
+    evidence:
+    - reference: https://files.dnr.state.mn.us/eco/wetlands/calfen_criteria.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Organic matter measured by loss on ignition at 400 °C averaged 37.57%
+        (SD 17.58%) in the 27 fen soil samples and 12.25% (SD 21.38%) in the 11 non-fen
+        wetland soil samples.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -248,3 +346,9 @@ curation_history:
     definition, peatland parent, PREGO source count and taxon association, both experimental
     graphs and native status. This is a bounded witness of the global untyped-synonym
     extraction issue #1249, not a fix to that whole implementation contract.'
+- timestamp: '2026-12-17T01:43:58Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the Minnesota calcareous-fen peat profile and wetland soil comparisons
+    with separate study units and field evidence. Scientific review 20261217T014330Z-minnesota-calcareous-fen-peat-carbonate.
+  llm_assisted: true
