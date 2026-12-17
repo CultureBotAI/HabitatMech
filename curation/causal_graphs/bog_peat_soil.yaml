@@ -31,6 +31,12 @@ curation_history:
     and the unheated enclosure at ambient atmospheric CO2. Retain the original Victor Bog surface-peat
     graph. Scientific review 20261215T162613Z-spruce-ombrotrophic-peat-dic-radiocarbon.
   llm_assisted: true
+- timestamp: '2026-12-17T05:32:48Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the observed rain responses and associated peat density comparison at BC06 and BC35,
+    retaining the two-site observational scope. Scientific review 20261217T053239Z-slave-lake-bog-peat-fire-and-rainfall.
+  llm_assisted: true
 causal_graphs:
 - graph_id: bog_peat_preston2012_surface_co2_response
   title: 'Bog peat soil: surface-peat CO2 responses to temperature and headspace treatment'
@@ -171,3 +177,72 @@ causal_graphs:
         in ¹⁴C over time in the two heated enclosures. The authors report a difference approaching 50‰
         relative to the unheated enclosure at 200 cm. This is their approximate maximum across the compared
         profiles. One ambient-CO₂ enclosure represented each temperature.
+- graph_id: slave_lake_bog_peat_rainfall_water_table_and_bulk_density
+  title: Rainfall responses and peat bulk density at two bog plots north of Slave Lake
+  description: Rain events produced different peat water-table rises at two plots in one Alberta
+    bog. A larger fraction of events showed a rise at the plot burned in 2006. Cores from this plot
+    had higher mean bulk density than cores from the plot last burned around 1935.
+  nodes:
+  - node_id: slave_lake_bog_owner
+    label: bog peat soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.cdd860b392
+  - node_id: slave_lake_bog_history
+    label: Bog plots last burned in 2006 versus about 1935
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: slave_lake_bog_rain
+    label: Daily rainfall at the paired bog plots
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: slave_lake_bog_rise
+    label: Rise in peat water-table elevation after rainfall
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: slave_lake_bog_density
+    label: Mean bulk density of sectioned hummock and hollow peat cores
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: slave_lake_bog_design_edge
+    subject: slave_lake_bog_owner
+    predicate: was monitored across
+    object: slave_lake_bog_history
+    evidence:
+    - reference: DOI:10.1016/j.jhydrol.2013.01.014
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: One ombrotrophic peatland about 70 km north of Slave Lake, Alberta, contained two plots
+        800 m apart. A wildfire had crossed one in September 2006 (BC06). The other lay outside its
+        perimeter and had last burned around 1935 (BC35). The investigators recorded rainfall and
+        peat water-table levels at 20-minute intervals during the 2009 and 2010 field seasons.
+  - edge_id: slave_lake_bog_fraction_edge
+    subject: slave_lake_bog_history
+    predicate: more often showed a
+    object: slave_lake_bog_rise
+    evidence:
+    - reference: DOI:10.1016/j.jhydrol.2013.01.014
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In summer 2009 and 2010, 42% of rainfall events at BC06 and 54% at BC35 showed no rise
+        in the peat water table. Those events averaged 1.2 mm of rain at BC06 and 1.1 mm at BC35.
+        These percentages use the number of rainfall events observed at each bog plot.
+  - edge_id: slave_lake_bog_response_edge
+    subject: slave_lake_bog_rain
+    predicate: was followed by
+    object: slave_lake_bog_rise
+    evidence:
+    - reference: https://hdl.handle.net/11375/11977
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At about 17 mm of daily rainfall, the plotted points show a water-table rise of approximately
+        68 mm at BC06 and 46 mm at BC35. Figure 5.2a plots rainfall against elevation change at each
+        site. Panel b pairs elevation changes for the same rainfall events.
+  - edge_id: slave_lake_bog_density_association_edge
+    subject: slave_lake_bog_history
+    predicate: was associated with higher
+    object: slave_lake_bog_density
+    evidence:
+    - reference: DOI:10.1002/wrcr.20278
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In August 2010 the investigators collected three peat cores from hummocks and three
+        from hollows at each location, to 45 cm depth. Across 5-cm sections of the cores the reported
+        mean peat bulk density was 0.085 g/cm³ at BC06 and 0.056 g/cm³ at BC35 (site term P < 0.001).
+        These means summarize sampled profiles.
