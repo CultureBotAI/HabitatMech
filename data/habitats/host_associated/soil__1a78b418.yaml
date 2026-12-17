@@ -145,6 +145,94 @@ causal_graphs:
         (Figure 2a–b). These measurements trace recently fixed carbon into community
         lipids; changes in their isotope ratios do not directly quantify an absolute
         carbon loss from the soil.
+- graph_id: jilin_maize_rhizosphere_tillage_and_phosphorus
+  title: Maize rhizosphere phosphorus and phosphatase activity under field tillage
+    in Jilin
+  description: Xomphoutheb and colleagues compared annual rotary tillage with continuous
+    no-till in maize rhizosphere soil at Qingshan Town in Baicheng, Jilin, China.
+    The authors described the field soil as a sandy, loamy chernozem.
+  nodes:
+  - node_id: qingshan_soil
+    label: rhizosphere soil
+    node_type: HABITAT
+    description: Xomphoutheb and colleagues compared annual rotary tillage with continuous
+      no-till in maize rhizosphere soil at Qingshan Town in Baicheng, Jilin, China.
+      The authors described the field soil as a sandy, loamy chernozem. The researchers
+      removed loose soil and collected the earth that remained attached to excavated
+      maize roots. The 40 cm depth refers to the excavation. It does not identify
+      a specific depth within the root-adhering sample. Plant roots were subsamples
+      within plots.
+    grounding: habitatmech:GOLD.067f7f5e2a
+  - node_id: qingshan_tillage
+    label: Annual rotary tillage compared with continuous no-till
+    node_type: EXPERIMENTAL_FACTOR
+    description: Three 500 m² plots received each of four tillage regimes from 2016
+      through 2018. Annual rotary tillage reached about 10–12 cm. The no-till treatment
+      used direct seeding. All plots retained crop residues and received the same
+      compound basal fertilizer. The paper does not specify random allocation.
+  - node_id: qingshan_available_p
+    label: Available phosphorus in root-adhering soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Operational soil P concentration from the chemical analysis of field-collected
+      soil.
+  - node_id: qingshan_phosphatase
+    label: Soil alkaline phosphatase assay activity
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Assayed p-nitrophenol release per unit mass of root-adhering soil
+      per hour.
+  edges:
+  - edge_id: qingshan_context
+    subject: qingshan_soil
+    predicate: was sampled under
+    object: qingshan_tillage
+    description: The researchers removed loose soil and collected the earth that remained
+      attached to excavated maize roots. The 40 cm depth refers to the excavation.
+      It does not identify a specific depth within the root-adhering sample. Plant
+      roots were subsamples within plots.
+    evidence:
+    - reference: PMID:32313140
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Three 500 m² plots received each of four tillage regimes from 2016 through
+        2018. Annual rotary tillage reached about 10–12 cm. The no-till treatment
+        used direct seeding. All plots retained crop residues and received the same
+        compound basal fertilizer. The paper does not specify random allocation.
+  - edge_id: qingshan_available_p_response
+    subject: qingshan_tillage
+    predicate: gave higher measured concentrations of
+    object: qingshan_available_p
+    description: Figure 1a shows approximately 38 versus 22 mg available P/kg soil
+      under annual rotary tillage versus continuous no-till at the seedling stage
+      (6 May 2018), and 11 versus 7 mg/kg at maturity (2 October). The letters for
+      rotary and no-till differ at each of these two stages (ab/c and d/e).
+    evidence:
+    - reference: PMID:32313140
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Figures 1a and 3a show means and standard errors from three field plots
+        per treatment. Duncan groups use a 0.05 threshold. Stage-specific values were
+        read from the printed bars, and no pair-specific P value is provided.
+  - edge_id: qingshan_phosphatase_response
+    subject: qingshan_tillage
+    predicate: gave a higher seedling-stage value and similar maturity-stage values
+      for
+    object: qingshan_phosphatase
+    description: Figure 3a shows approximately 6,800 versus 6,000 mg p-nitrophenol/kg
+      soil/hour under annual rotary tillage versus continuous no-till at the seedling
+      stage (groups b/c). At maturity both means are approximately 2,000 in the same
+      units and both belong to group i.
+    evidence:
+    - reference: PMID:32313140
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: The alkaline phosphatase assay measures potential activity in field-collected
+        soil. Figure 3a and the Results place the seedling no-till mean below the
+        rotary-tillage mean, although the Discussion reverses the ranking. Root uptake,
+        phosphorus mineralization in place and an organism-specific contribution were
+        not measured by these two endpoints. Figures 1a and 3a show means and standard
+        errors from three field plots per treatment. Duncan groups use a 0.05 threshold.
+        Stage-specific values were read from the printed bars, and no pair-specific
+        P value is provided.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -217,4 +305,10 @@ curation_history:
   changes: Classify ryegrass_rhizolipid_lipids and ryegrass_rhizolipid_change as measured
     environmental parameters in the Butler ryegrass pulse–chase study. Scientific
     review 20261216T112508Z-ryegrass-rhizosphere-measurement-types.
+  llm_assisted: true
+- timestamp: '2026-12-17T01:06:12Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Qingshan maize field tillage study and its two measurements in
+    root-adhering soil. Scientific review 20261217T010559Z-jilin-maize-rhizosphere-tillage.
   llm_assisted: true
