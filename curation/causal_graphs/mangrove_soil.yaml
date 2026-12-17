@@ -148,6 +148,102 @@ causal_graphs:
       notes: Fine-root accumulation in interior plots averaged 339 ± 44 g per square metre per year
         with phosphorus and 43 ± 24 in controls (Table 1, mean ± SE). The nutrient response depended
         on forest zone.
+- graph_id: thuwal_intertidal_mangrove_soil_nutrient_and_carbon_incubation
+  title: Carbon release and microbial biomass in Thuwal intertidal mangrove soil after carbon and
+    nutrient additions
+  description: Adding glucose to the collected Thuwal soil increased cumulative respiration and yielded
+    a higher microbial biomass carbon estimate than the control. Nitrogen plus phosphorus without
+    glucose yielded the same reported cumulative respiration as the control and a higher microbial
+    biomass nitrogen estimate.
+  nodes:
+  - node_id: thuwal_soil
+    label: marine intertidal mangrove soil
+    node_type: HABITAT
+    description: Upper soil from the tide-exposed Avicennia marina stand by Thuwal.
+    grounding: habitatmech:GOLD.abc3a7c55b
+  - node_id: thuwal_treatments
+    label: Carbon and nutrient treatments on collected intertidal soil
+    node_type: EXPERIMENTAL_FACTOR
+    description: Separate unamended, glucose-only and nitrogen-plus-phosphorus treatments.
+  - node_id: thuwal_resp
+    label: Cumulative respiration of collected mangrove soil
+    node_type: COMMUNITY_PROCESS
+    description: Cumulative carbon dioxide release during the 150-hour incubation of processed soil.
+  - node_id: thuwal_mbc
+    label: Microbial biomass carbon in mangrove soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Fumigation-extraction estimate per gram of dry soil.
+  - node_id: thuwal_mbn
+    label: Microbial biomass nitrogen in mangrove soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Fumigation-extraction estimate of nitrogen held in microbial biomass per gram of
+      dry soil.
+  edges:
+  - edge_id: thuwal_incubation
+    subject: thuwal_soil
+    predicate: was_studied_under
+    object: thuwal_treatments
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2012.08.007
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In November 2010, investigators sampled the upper 10 cm of soil at nine locations in
+        one Avicennia marina stand on the Red Sea coast of Saudi Arabia. They collected eight cores
+        per location. A Rhizophora stand on another island was sampled a year earlier and supplied
+        a separate comparison. The researchers drained the soil, removed roots and shells, homogenized
+        the material, and divided it among laboratory treatments. We compare the unamended control,
+        addition of readily available carbon as glucose, and addition of nitrogen plus phosphorus
+        without glucose. The statistical analysis included replicate as a random factor for soil
+        heterogeneity. The nine locations are field sampling locations, and the article gives no
+        final vessel count for each Table 4 cell after outlier exclusion.
+  - edge_id: thuwal_carbon_release
+    subject: thuwal_treatments
+    predicate: yielded_different_amounts_of
+    object: thuwal_resp
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2012.08.007
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Cumulative respiration was calculated by integrating repeated CO₂ measurements. In the
+        Thuwal soil over 150 hours, glucose-only and control means in Table 3 differed by about 3.4-fold
+        (0.61 divided by 0.18 on the authors’ cumulative scale). Control and nitrogen-plus-phosphorus
+        means were equal to the displayed precision, 0.18 in each. The Tukey groups for control and
+        nitrogen plus phosphorus are both a, and for glucose alone bc. The Table 3 caption assigns
+        P < 0.01 to group differences for cumulative respiration. The investigators estimated residual
+        mineralization of native soil organic carbon from a carbon budget that incorporated added
+        glucose. Their analysis found no significant glucose effect on net native soil carbon mineralization.
+        The increase in total carbon dioxide release and the biomass estimate therefore cannot establish
+        a positive priming effect or loss of long-stored carbon in the field.
+  - edge_id: thuwal_biomass_carbon
+    subject: thuwal_treatments
+    predicate: yielded_different_estimates_of
+    object: thuwal_mbc
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2012.08.007
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The Table 4 mean fumigation-extraction estimates of microbial biomass carbon were 174
+        ± 51 µg C per g dry soil in the control, 621 ± 27 after glucose alone and 216 ± 6 after nitrogen
+        plus phosphorus alone. The authors report standard errors. In the deposited manuscript, Table
+        4 and Figure 3 place the biomass comparison at 80 hours, whereas Methods section 2.4 places
+        soil sampling at 56 hours and describes a subsequent 24-hour fumigation. The comparison is
+        reported as an incubation endpoint with uncertain elapsed time. The 150-hour respiration
+        series has a separate endpoint.
+  - edge_id: thuwal_biomass_nitrogen
+    subject: thuwal_treatments
+    predicate: yielded_different_estimates_of
+    object: thuwal_mbn
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2012.08.007
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: For the control, glucose-only and nitrogen-plus-phosphorus arms, the microbial biomass
+        nitrogen concentrations were 15 ± 5, 24 ± 5 and 68 ± 17 µg N per g dry soil (means ± SE).
+        Table 4 reports no separate significance test for these three means. In the deposited manuscript,
+        Table 4 and Figure 3 place the biomass comparison at 80 hours, whereas Methods section 2.4
+        places soil sampling at 56 hours and describes a subsequent 24-hour fumigation. The comparison
+        is reported as an incubation endpoint with uncertain elapsed time. The 150-hour respiration
+        series has a separate endpoint.
 curation_history:
 - timestamp: '2026-12-10T18:28:31Z'
   curator: codex-gpt-6
@@ -168,4 +264,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Append the field experiment with the interior zone, unfertilized controls and plot replication
     explicit. Scientific review 20261215T224928Z-twin-cays-mangrove-soil.
+  llm_assisted: true
+- timestamp: '2026-12-17T12:50:36Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Thuwal soil incubation, cumulative respiration response and the measured microbial
+    biomass carbon and nitrogen concentrations. Scientific review 20261217T124941Z-thuwal-mangrove-biome-soil-carbon-and-nitrogen.
   llm_assisted: true
