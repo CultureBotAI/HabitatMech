@@ -1,0 +1,76 @@
+identifier: habitatmech:GOLD.ebabcbea1e
+causal_graphs:
+- graph_id: drake_passage_bathypelagic_water_cross_density_mixing
+  title: Cross-density mixing at 1,500 m on the approach to Drake Passage
+  description: A tracer released near 1,500 m spread across a wider range of water densities as it
+    passed through Drake Passage. The field profiles gave higher path-averaged mixing estimates there.
+    A model fitted to the observations estimated a roughly twentyfold regional increase relative
+    to the eastern Pacific.
+  nodes:
+  - node_id: dimes_drake_owner
+    label: marine bathyal pelagic zone
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.ebabcbea1e
+  - node_id: dimes_drake_release
+    label: Tracer release near 1,500 m in Upper Circumpolar Deep Water
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: dimes_drake_profiles
+    label: Vertical tracer concentration profiles expressed on neutral-density surfaces
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: dimes_drake_path
+    label: Path-averaged cross-density diffusivity
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: dimes_drake_region
+    label: Modeled regional cross-density diffusivity
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: dimes_drake_setting_edge
+    subject: dimes_drake_owner
+    predicate: was the field setting for
+    object: dimes_drake_release
+    evidence:
+    - reference: DOI:10.1038/nature12432
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In February 2009 the DIMES team released a tracer at about 1,500 m in Upper Circumpolar
+        Deep Water near 58° S, 107° W, roughly 2,000 km upstream of Drake Passage.
+  - edge_id: dimes_drake_observation_edge
+    subject: dimes_drake_release
+    predicate: was tracked with
+    object: dimes_drake_profiles
+    evidence:
+    - reference: DOI:10.1038/nature12432
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Between December 2010 and April 2011, the team sampled the downstream part of the tracer
+        patch along five sections. At the eastern exit from Drake Passage the tracer occupied a wider
+        range of neutral densities.
+  - edge_id: dimes_drake_dispersion_edge
+    subject: dimes_drake_profiles
+    predicate: were used to estimate
+    object: dimes_drake_path
+    evidence:
+    - reference: DOI:10.1038/nature12432
+      evidence_source: COMPUTATIONAL
+      supports: SUPPORT
+      notes: The spread of the tracer profiles gave a path-averaged cross-density diffusivity two
+        to three times larger for paths reaching the eastern exit than for those confined to the
+        Pacific sector.
+  - edge_id: dimes_drake_regional_model_edge
+    subject: dimes_drake_profiles
+    predicate: constrained
+    object: dimes_drake_region
+    evidence:
+    - reference: DOI:10.1038/nature12432
+      evidence_source: COMPUTATIONAL
+      supports: SUPPORT
+      notes: Fitting a model with distinct rates for the eastern Pacific and Drake Passage to the
+        tracer profiles gave a regional cross-density diffusivity about 20 times greater in Drake
+        Passage. The authors attributed the difference to turbulence over rough seafloor.
+curation_history:
+- timestamp: '2026-12-17T00:22:55Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the release, repeat water-column observations and their distinct path-averaged and
+    modeled regional mixing estimates. Scientific review 20261217T002153Z-drake-passage-bathypelagic-water-mixing.
+  llm_assisted: true
