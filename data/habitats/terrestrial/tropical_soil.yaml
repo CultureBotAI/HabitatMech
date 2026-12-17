@@ -370,6 +370,77 @@ causal_graphs:
       notes: The plots began with similar live fine-root biomass. After six months
         of warming, live fine-root biomass was 32% lower in the warmed plots than
         in controls.
+- graph_id: gigante_tropical_soil_phosphorus_addition_and_phosphomonoesterase
+  title: Phosphorus addition, microbial biomass phosphorus and phosphomonoesterase
+    in tropical soil at Gigante
+  description: After long-term phosphorus addition to tropical forest plots on the
+    Gigante Peninsula, the surface soil contained more microbial biomass phosphorus
+    and had lower potential phosphomonoesterase activity. The two responses were measured
+    on soil composites from the same field trial.
+  nodes:
+  - node_id: gigante_owner
+    label: tropical soil
+    node_type: HABITAT
+    grounding: ENVO:00005778
+  - node_id: gigante_soil
+    label: Gigante Peninsula tropical forest surface soil
+    node_type: HABITAT
+  - node_id: gigante_treatment
+    label: Field phosphorus addition versus no added phosphorus
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: gigante_pool
+    label: Soil microbial biomass phosphorus concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: gigante_activity
+    label: Potential phosphomonoesterase activity in field-collected soil
+    node_type: MOLECULAR_FUNCTION
+  edges:
+  - edge_id: gigante_material_edge
+    subject: gigante_owner
+    predicate: has_studied_example
+    object: gigante_soil
+    evidence:
+    - reference: DOI:10.1007/s10533-013-9848-y
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Turner and Wright studied clay-rich surface soil in mature lowland tropical
+        forest on the Gigante Peninsula, Panama. Nine cores from the central 20 ×
+        20 m of each plot were composited to represent its upper 10 cm of soil.
+  - edge_id: gigante_factor_edge
+    subject: gigante_soil
+    predicate: was_subject_to
+    object: gigante_treatment
+    evidence:
+    - reference: DOI:10.1007/s10533-013-9848-y
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The nutrient trial began in 1998. The full factorial compared eight combinations
+        of nitrogen, phosphorus and potassium in four 40 × 40 m plots each. All 32
+        plots were sampled four times between November 2006 and November 2007, giving
+        16 plots per phosphorus level when averaged across nitrogen and potassium.
+  - edge_id: gigante_pool_edge
+    subject: gigante_treatment
+    predicate: increased
+    object: gigante_pool
+    evidence:
+    - reference: DOI:10.1007/s10533-013-9848-y
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Soil microbial biomass phosphorus averaged 64.3 ± 3.1 mg P/kg dry soil
+        in plots without added phosphorus and 95.9 ± 7.7 mg P/kg with phosphorus (means
+        ± SE). The full factorial phosphorus main effect was F(1,18) = 14.5, P = 0.001.
+  - edge_id: gigante_activity_edge
+    subject: gigante_treatment
+    predicate: reduced
+    object: gigante_activity
+    evidence:
+    - reference: DOI:10.1007/s10533-013-9848-y
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Potential soil phosphomonoesterase activity averaged 83.1 ± 3.5 without
+        phosphorus addition and 27.0 ± 0.9 with it, in nmol methylumbelliferone released
+        per gram of dry soil per minute (means ± SE). The phosphorus main effect was
+        F(1,18) = 129, P < 0.001.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -403,4 +474,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add direct flux and fine-root measurements from the Puerto Rican warming
     experiment to tropical soil. Scientific review 20261216T020740Z-luquillo-tropical-soil-warming.
+  llm_assisted: true
+- timestamp: '2026-12-17T11:57:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured microbial phosphorus pool and potential enzyme responses
+    to phosphorus addition at Gigante. Scientific review 20261217T115505Z-gigante-tropical-soil-phosphorus-and-phosphatase.
   llm_assisted: true
