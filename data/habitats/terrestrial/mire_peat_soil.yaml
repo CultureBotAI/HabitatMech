@@ -217,6 +217,103 @@ causal_graphs:
         was 65 ± 9.6% in the fenced plots and 36 ± 3.9% in controls (means ± SE).
         The authors do not specify the number of probe insertions for this comparison
         or a test specific to these water-content means.
+- graph_id: lakkasuo_surface_mire_peat_drainage_phenol_oxidase
+  title: Surface peat phenol oxidase activity and soluble phenolics after long-term
+    drainage at Lakkasuo mire
+  description: At a mesotrophic fen, an oligotrophic fen and an ombrotrophic bog,
+    drained surface peat had lower potential phenol oxidase activity and more water-extractable
+    phenolics than the adjacent undrained surface peat. A pH difference was detected
+    in the two fens only.
+  nodes:
+  - node_id: lakkasuo_peat
+    label: mire peat soil
+    node_type: HABITAT
+    description: Upper 0–4 cm of peat from the Lakkasuo complex in central Finland.
+    grounding: habitatmech:GOLD.3839b46c20
+  - node_id: lakkasuo_drainage
+    label: Field drainage history at the sampled mire sites
+    node_type: ENVIRONMENTAL_FACTOR
+    description: Adjacent drained and undrained areas at each of two fens and one
+      bog.
+  - node_id: lakkasuo_oxidase
+    label: Potential extracellular phenol oxidase activity
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Laboratory measurement of the combined oxidation activity in whole-peat
+      extracts per dry mass and time.
+  - node_id: lakkasuo_phenolics
+    label: Water-extractable phenolics in surface peat
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Phenol-equivalent concentration per cubic centimetre of field-wet
+      peat.
+  - node_id: lakkasuo_ph
+    label: Surface peat homogenate pH
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Measurement on the homogenates of drained and undrained peat at each
+      site.
+  edges:
+  - edge_id: lakkasuo_history
+    subject: lakkasuo_peat
+    predicate: was_sampled_across
+    object: lakkasuo_drainage
+    evidence:
+    - reference: DOI:10.1111/j.1365-2389.2010.01292.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Approximately half of the Lakkasuo mire complex was ditched for forestry
+        in 1961. The investigators sampled over four consecutive days in October 2006.
+        At each of the mesotrophic fen, oligotrophic fen and ombrotrophic bog, they
+        sampled nine randomly located small cores in the drained area and nine in
+        an adjacent undrained area. Each area supplied the upper 0–4 cm of peat below
+        the litter. The 54 cores sample spatial variation within six areas. Each mire
+        type had one area per drainage history. The adjacent areas also differed in
+        vegetation, litter and other accumulated effects of the 45-year history.
+  - edge_id: lakkasuo_oxidase_comparison
+    subject: lakkasuo_drainage
+    predicate: was_associated_with_lower
+    object: lakkasuo_oxidase
+    evidence:
+    - reference: DOI:10.1111/j.1365-2389.2010.01292.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 1a shows approximately 146 and 42 nmol oxidation product per g
+        dry peat per minute in the undrained and drained mesotrophic fen, respectively
+        (plotted means, error bars are SE). The authors measured the combined potential
+        activity of enzymes that oxidized the assay substrate. They report smaller
+        activity under drainage at all three mire types. Within-type one-way ANOVA
+        gave P < 0.001 at each fen and P = 0.010 at the bog. The across-type letter
+        comparisons used only the undrained areas and constitute a separate test.
+        The measurements compare field drainage histories followed by laboratory assays.
+        They neither determine which organisms or enzymes contributed to oxidation
+        in the soil nor measure the rate of decomposition or carbon storage in the
+        mire. Covariation between pH, extractable phenolics and substrate oxidation
+        cannot isolate a causal pathway.
+  - edge_id: lakkasuo_phenolic_comparison
+    subject: lakkasuo_drainage
+    predicate: was_associated_with_higher
+    object: lakkasuo_phenolics
+    evidence:
+    - reference: DOI:10.1111/j.1365-2389.2010.01292.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 1b shows approximately 66 and 94 µg water-extractable phenolics
+        per cm³ field-wet peat in the undrained and drained mesotrophic fen, respectively
+        (plotted means ± SE). Drainage-history comparisons gave P = 0.028 at the mesotrophic
+        fen, 0.017 at the oligotrophic fen and 0.005 at the bog. These assay concentrations
+        summarize a pool of extractable material and differ in both numerator and
+        denominator from the enzyme activity measurements.
+  - edge_id: lakkasuo_ph_comparison
+    subject: lakkasuo_drainage
+    predicate: was_associated_with_site_specific_differences_in
+    object: lakkasuo_ph
+    evidence:
+    - reference: DOI:10.1111/j.1365-2389.2010.01292.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 1c shows mean peat homogenate pH of about 5.5 versus 4.2 in the
+        undrained and drained mesotrophic fen, 4.5 versus 4.3 in the oligotrophic
+        fen and about 4.0 in both areas of the bog. The within-type comparisons gave
+        P < 0.001, P = 0.004 and P = 0.526, respectively. The bog therefore showed
+        the enzyme and phenolic differences in the absence of a detectable pH difference.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -289,4 +386,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add four responses to randomized seasonal snow fencing on Storflaket mire
     peat. Scientific review 20261215T194343Z-storflaket-mire-peat-snow.
+  llm_assisted: true
+- timestamp: '2026-12-17T13:05:08Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add measured phenol oxidase activity, soluble phenolics and pH in surface
+    mire peat across Lakkasuo drainage histories. Scientific review 20261217T130423Z-lakkasuo-mire-peat-drainage-and-phenol-oxidase.
   llm_assisted: true
