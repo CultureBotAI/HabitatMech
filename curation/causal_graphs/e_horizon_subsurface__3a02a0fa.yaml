@@ -136,6 +136,81 @@ causal_graphs:
         m⁻² h⁻¹ at the exposed C surface (mean ± SE) across all-block measurements in 1998–2000.
         These surface measurements integrate the underlying soil profile. Table 3 tests each treatment
         against the uncut forest and gives no E-versus-C test.
+- graph_id: bispgarden_boreal_e_soil_mineral_surface_hydrolysis_and_glucosamine
+  title: Biotite-associated soil chemistry and enzyme activity in a boreal forest E horizon
+  description: E-horizon soil recovered from biotite surfaces after four years contained more chitin-derived
+    glucosamine and released more fluorescein in a hydrolysis assay than depth-matched bulk soil.
+  nodes:
+  - node_id: bispgarden_e_owner
+    label: boreal forest soil E horizon
+    node_type: HABITAT
+    description: Eluvial mineral horizon of boreal forest soil.
+    grounding: habitatmech:GOLD.7bbfe1f8d2
+  - node_id: bispgarden_e_soil
+    label: Bispgården Podzol E horizon
+    node_type: HABITAT
+    description: Soil at the E-horizon boundary under spruce and pine.
+  - node_id: bispgarden_e_surface
+    label: Soil recovered from biotite surfaces after field placement
+    node_type: EXPERIMENTAL_FACTOR
+    description: Biotite, apatite and bulk soil at matching depths.
+  - node_id: bispgarden_e_chitin
+    label: Chitin-derived glucosamine concentration
+    node_type: CHEMICAL
+    description: Proxy for fungal material in the recovered dry soil.
+  - node_id: bispgarden_e_hydrolysis
+    label: Hydrolysis of fluorescein diacetate by the recovered soil
+    node_type: COMMUNITY_PROCESS
+    description: Assayed hydrolysis quantified as the amount of fluorescein formed per dry soil mass.
+  edges:
+  - edge_id: bispgarden_e_field
+    subject: bispgarden_e_owner
+    predicate: has_field_example
+    object: bispgarden_e_soil
+    evidence:
+    - reference: https://miun.diva-portal.org/smash/get/diva2:857185/FULLTEXT01.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Madelen Olofsson studied the eluvial E horizon beneath an 80–90-year-old stand of Norway
+        spruce and Scots pine at Bispgården in central Sweden. The sites for soil recovery at the
+        base of this horizon averaged 14 cm below the surface.
+  - edge_id: bispgarden_e_design
+    subject: bispgarden_e_soil
+    predicate: contained_mineral_placements_for
+    object: bispgarden_e_surface
+    evidence:
+    - reference: https://miun.diva-portal.org/smash/get/diva2:857185/FULLTEXT01.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The investigators placed duplicate pieces of each mineral at horizon boundaries, including
+        beneath the E horizon, in June 2009. In October 2013 they recovered soil adhering to the
+        mineral surfaces and collected bulk soil at matching depths. The E-horizon biotite and bulk-soil
+        samples came from a single forest catchment.
+  - edge_id: bispgarden_e_glucosamine
+    subject: bispgarden_e_surface
+    predicate: was_associated_with_higher
+    object: bispgarden_e_chitin
+    evidence:
+    - reference: https://miun.diva-portal.org/smash/get/diva2:857185/FULLTEXT01.pdf
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: For E-horizon soil recovered from biotite surfaces, Table 5 gives mean chitin-derived
+        glucosamine of 0.88 mmol/kg dry soil, compared with 0.31 in the corresponding bulk soil and
+        0.46 around apatite. The author reports higher values near biotite than in both comparators
+        under the stated within-horizon P < 0.05 criterion. Glucosamine is a fungal biomass proxy
+        that can include residues.
+  - edge_id: bispgarden_e_hydrolytic
+    subject: bispgarden_e_surface
+    predicate: showed_greater_assayed
+    object: bispgarden_e_hydrolysis
+    evidence:
+    - reference: https://miun.diva-portal.org/smash/get/diva2:857185/FULLTEXT01.pdf
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Table 5 gives 0.88 mmol fluorescein formed/kg dry soil in the E-horizon material on
+        biotite, compared with 0.43 in bulk soil and 0.50 in soil on apatite. The author reports
+        higher hydrolysis beside biotite than in both comparators at P < 0.05. The table reports
+        a product amount per dry-soil mass without a time denominator.
 curation_history:
 - timestamp: '2026-12-11T02:53:58Z'
   curator: codex-gpt-6
@@ -151,4 +226,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the Finnish exposed E- and C-surface CO₂ efflux comparison while preserving the existing
     E-horizon isolate assays. Scientific review 20261215T213935Z-hyytiala-boreal-e-horizon-efflux.
+  llm_assisted: true
+- timestamp: '2026-12-17T17:08:31Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the field-deployed mineral comparison and its measured laboratory endpoints. Scientific
+    review 20261217T170804Z-bispgarden-boreal-e-horizon-mineral-surfaces.
   llm_assisted: true
