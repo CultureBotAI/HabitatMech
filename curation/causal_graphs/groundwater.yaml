@@ -51,6 +51,72 @@ causal_graphs:
         designation and clone-library fraction are retained. The text dates the first sample
         at day 17 while the figure labels day 18; no exact-day estimate or absolute abundance
         is adopted.
+- graph_id: wights_groundwater_response_to_forest_conversion
+  title: Groundwater rise after forest conversion to pasture in the Wights catchment
+  description: Groundwater rose by 2–8 m across monitored bores after the forested Wights catchment
+    became pasture. Within-year water-level variation diminished and the stream-zone saturated area
+    expanded. Nearby Salmon remained forested.
+  nodes:
+  - node_id: wights_groundwater_owner
+    label: groundwater
+    node_type: HABITAT
+    grounding: ENVO:01001004
+  - node_id: wights_groundwater_clearing
+    label: Forest clearing and pasture establishment at Wights
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: wights_groundwater_level
+    label: Rise in groundwater level at Wights
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: wights_groundwater_amplitude
+    label: Seasonal amplitude of groundwater level at Wights
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: wights_groundwater_saturation
+    label: Area of ground saturated beside the stream
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: wights_groundwater_study_edge
+    subject: wights_groundwater_owner
+    predicate: was monitored during
+    object: wights_groundwater_clearing
+    evidence:
+    - reference: DOI:10.5194/hess-8-903-2004
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Bari and Smettem analysed bore measurements in two Western Australian catchments monitored
+        before and after clearing. The Wights native forest was logged in the summer of 1976–77 and
+        sown to pasture; Salmon remained forested.
+  - edge_id: wights_groundwater_rise_edge
+    subject: wights_groundwater_clearing
+    predicate: was followed by
+    object: wights_groundwater_level
+    evidence:
+    - reference: DOI:10.5194/hess-8-903-2004
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Before clearing, the catchments had similar annual water-level fluctuations and spatial
+        patterns. Following conversion at Wights the groundwater rose by 2–8 m, depending on the
+        bore. Most Salmon piezometers showed a declining trend over 1972–98.
+  - edge_id: wights_groundwater_season_edge
+    subject: wights_groundwater_clearing
+    predicate: was followed by a decrease in
+    object: wights_groundwater_amplitude
+    evidence:
+    - reference: DOI:10.5194/hess-8-903-2004
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The seasonal amplitude of water levels decreased at Wights after clearing. Most piezometers
+        at Salmon showed 1–4 m of within-year variation. The comparison used repeated bore measurements
+        in one catchment of each type.
+  - edge_id: wights_groundwater_saturation_edge
+    subject: wights_groundwater_level
+    predicate: expanded
+    object: wights_groundwater_saturation
+    evidence:
+    - reference: DOI:10.5194/hess-8-903-2004
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Water levels at Wights reached a new stable pattern by 1985. The authors also report
+        that a larger area beside the stream became saturated as the groundwater rose.
 curation_history:
 - timestamp: '2026-10-20T00:00:00Z'
   curator: antigravity-claude-opus-4-6
@@ -84,4 +150,10 @@ curation_history:
     the two parallel initial field responses, one treatment zone, sample-day discrepancy, source
     reference and original history. No absolute population growth, measured U(IV) product or
     isolated microbial mediation is inferred. Scientific proposal: reviews/structured/20261213T000719Z-groundwater-endpoint-representation-proposal/review.yaml.'
+  llm_assisted: true
+- timestamp: '2026-12-17T08:23:15Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the observed post-clearing rise, seasonal change and stream-zone saturation at Wights.
+    Scientific review 20261217T082303Z-wights-catchment-groundwater-levels.
   llm_assisted: true
