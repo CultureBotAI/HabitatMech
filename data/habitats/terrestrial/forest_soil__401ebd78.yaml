@@ -267,6 +267,111 @@ causal_graphs:
       notes: Within the wheel tracks at 10–20 cm, post-traffic dry bulk density was
         1,596 ± 129 kg/m³. The mean spatially matched after/before ratio was 1.05
         ± 0.03 (95% confidence intervals, six sampling locations on one trail).
+- graph_id: barbeau_forest_loam_field_litter_inputs_and_co2_efflux
+  title: Fresh litter alters surface CO₂ efflux from forest loam at Barbeau
+  description: Fresh-litter exclusion reduced total field CO₂ efflux at Barbeau and
+    a doubled input increased it. Soil water content and the separately assayed root-free
+    topsoil showed no detectable treatment response. The chamber measures flux through
+    the forest floor over loam topsoil.
+  nodes:
+  - node_id: barbeau_owner
+    label: loam forest soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.355d101579
+  - node_id: barbeau_site
+    label: Oak–hornbeam forest plots on loam topsoil at Barbeau
+    node_type: HABITAT
+  - node_id: barbeau_input
+    label: Assigned exclusion, ambient return or doubling of fresh oak–hornbeam litter
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: barbeau_less
+    label: Total surface CO₂ efflux with litter excluded relative to ambient input
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: barbeau_more
+    label: Total surface CO₂ efflux with doubled litter relative to ambient input
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: barbeau_water
+    label: Water content in the top 10 cm of field soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: barbeau_rootfree
+    label: Area-scaled heterotrophic CO₂ efflux from root-free topsoil in the laboratory
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: barbeau_example
+    subject: barbeau_owner
+    predicate: has_studied_example
+    object: barbeau_site
+    evidence:
+    - reference: DOI:10.1016/j.apsoil.2010.06.004
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At Barbeau National Forest in France the authors measured 41.9% sand,
+        38.8% silt and 19.3% clay in the topsoil of a mature oak stand with hornbeam
+        understory. The topsoil was classified as loam and the bottom of the profile
+        as clay loam.
+  - edge_id: barbeau_comparison
+    subject: barbeau_site
+    predicate: was_studied_under
+    object: barbeau_input
+    evidence:
+    - reference: DOI:10.1016/j.apsoil.2010.06.004
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: 'In four randomized complete blocks, one 1.2 × 1.2 m plot per block received
+        each fresh-litter input: exclusion, 486 or 972 g dry litter/m². The oak–hornbeam
+        litter was returned on 24 March 2006. Twelve adjacent plots occupied one stand.
+        Four collars per plot supplied one plot-level flux estimate per monthly visit
+        from May 2006 to March 2007.'
+  - edge_id: barbeau_exclusion
+    subject: barbeau_input
+    predicate: decreased_with_exclusion
+    object: barbeau_less
+    evidence:
+    - reference: DOI:10.1016/j.apsoil.2010.06.004
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Excluding fresh litter lowered the field surface CO₂ flux by 25–45% relative
+        to ambient input across sampling dates (paired Wilcoxon P<0.001). Exclusion
+        versus ambient means were 2.2 versus 3.0 µmol CO₂ m⁻² s⁻¹ in June 2006 and
+        0.4 versus 0.5 in March 2007. These dates show the measured range; the reported
+        test is for the series.
+  - edge_id: barbeau_doubling
+    subject: barbeau_input
+    predicate: increased_with_doubling
+    object: barbeau_more
+    evidence:
+    - reference: DOI:10.1016/j.apsoil.2010.06.004
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Doubling the fresh-litter input increased field surface CO₂ flux by 60–120%
+        relative to ambient across dates (paired Wilcoxon P<0.004). Doubled versus
+        ambient means were 5.6 versus 3.0 µmol CO₂ m⁻² s⁻¹ in June 2006 and 0.9 versus
+        0.5 in March 2007. Figure 2 displays means and standard errors.
+  - edge_id: barbeau_moisture
+    subject: barbeau_input
+    predicate: had_no_detected_effect_on
+    object: barbeau_water
+    evidence:
+    - reference: DOI:10.1016/j.apsoil.2010.06.004
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Repeated measurements of soil water content at 0–10 cm ranged from 7.6
+        to 26.0% across plots and dates. The authors found no detectable response
+        to litter input. Before litter was returned, the exclusion, ambient and double
+        plots averaged 20.8, 20.4 and 21.9%, respectively (Table 1).
+  - edge_id: barbeau_rootfree_assay
+    subject: barbeau_input
+    predicate: had_no_detected_effect_on
+    object: barbeau_rootfree
+    evidence:
+    - reference: DOI:10.1016/j.apsoil.2010.06.004
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In a separate laboratory assay, soil cores from 0–10 cm in each field
+        plot were pooled, sieved and cleared of roots. Area-scaled heterotrophic CO₂
+        efflux from this soil ranged from about 0.5 to 4 µmol CO₂ m⁻² s⁻¹ in all three
+        groups. The authors reported no significant treatment effect at the 5% threshold
+        (Fig. 4b; 2–4 observations per mean).
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -313,4 +418,11 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Append the two directly observed pre- and post-traffic soil responses at
     Leuven 1. Scientific review 20261216T130710Z-meerdaal-forest-loam-traffic.
+  llm_assisted: true
+- timestamp: '2026-12-17T18:09:01Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the measured response to litter input, preserving the distinction
+    between whole forest-floor flux, root-free topsoil and modeled partitioning. Scientific
+    review 20261217T180848Z-barbeau-forest-loam-litter-respiration.
   llm_assisted: true
