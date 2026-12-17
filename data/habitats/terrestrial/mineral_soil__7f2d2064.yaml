@@ -179,6 +179,79 @@ causal_graphs:
       supports: SUPPORT
       notes: The exposed BC composite had a higher zirconium concentration at the
         same sampling, Figure 2 and section 3.2.
+- graph_id: vastmanland_boreal_mineral_soil_postfire_microbial_lipid_markers
+  title: Microbial lipid markers in upper mineral soil two years after the Västmanland
+    wildfire
+  description: Burned stands had lower concentrations of fungal and bacterial phospholipid
+    fatty acids in the upper 5 cm of mineral soil than nearby unburned stands. The
+    fungal-to-bacterial marker ratio showed no statistically detectable difference.
+    The comparison covers stands sampled after one wildfire.
+  nodes:
+  - node_id: vastmanland_soil
+    node_type: HABITAT
+    label: boreal forest mineral soil
+    grounding: habitatmech:GOLD.cf61f100c6
+  - node_id: vastmanland_burn
+    node_type: ENVIRONMENTAL_FACTOR
+    label: Burn history of the sampled pine stand
+  - node_id: vastmanland_fungal
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Fungal phospholipid fatty acid concentration in dry mineral soil
+  - node_id: vastmanland_bacterial
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Summed bacterial phospholipid fatty acid concentration in dry mineral soil
+  - node_id: vastmanland_ratio
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Ratio of fungal to bacterial phospholipid fatty acid markers
+  edges:
+  - edge_id: vastmanland_sample
+    subject: vastmanland_soil
+    predicate: was compared across
+    object: vastmanland_burn
+    evidence:
+    - reference: PMID:37206687
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: In September 2016, two years after the Västmanland wildfire, investigators
+        sampled the upper 5 cm of mineral soil separately from the overlying organic
+        horizon. They collected one mineral-soil composite per stand from available
+        material at 25 grid positions in each of 25 burned and seven nearby unburned
+        stands. Bedrock or boulders prevented recovery of mineral soil at some positions.
+  - edge_id: vastmanland_fungal_contrast
+    subject: vastmanland_burn
+    predicate: was associated with a lower
+    object: vastmanland_fungal
+    evidence:
+    - reference: PMID:37206687
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: In the burned and unburned stands, respectively, the mean concentration
+        of the fungal phospholipid fatty acid (PLFA) marker was 22.8 ± 1.8 and 34.3
+        ± 5.3 nmol per g dry mineral soil (mean ± SE, stand comparison P = 0.023).
+        The authors used this lipid as an indicator of fungal biomass.
+  - edge_id: vastmanland_bacterial_contrast
+    subject: vastmanland_burn
+    predicate: was associated with a lower
+    object: vastmanland_bacterial
+    evidence:
+    - reference: PMID:37206687
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: The mean summed concentration of the bacterial PLFA markers was 74.1
+        ± 5.4 nmol per g dry mineral soil in burned stands and 102 ± 10 in unburned
+        stands (mean ± SE, P = 0.020). The sum represents the selected bacterial lipids
+        detected in each soil composite.
+  - edge_id: vastmanland_ratio_comparison
+    subject: vastmanland_burn
+    predicate: showed no statistically detectable difference in the
+    object: vastmanland_ratio
+    evidence:
+    - reference: PMID:37206687
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: The fungal-to-bacterial PLFA ratio averaged 0.31 ± 0.01 in burned stands
+        and 0.34 ± 0.04 in unburned stands (mean ± SE). The field comparison did not
+        detect a difference in the ratio (P = 0.285).
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -251,4 +324,11 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the three measured compositional differences between exposed and undisturbed
     Karkkila BC material. Scientific review 20261215T215305Z-karkkila-boreal-mineral-soil.
+  llm_assisted: true
+- timestamp: '2026-12-17T10:25:16Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the mineral-soil fungal and bacterial lipid-marker concentrations and
+    their ratio from the Västmanland burned and unburned stands. Scientific review
+    20261217T102457Z-vastmanland-boreal-mineral-soil-fire.
   llm_assisted: true
