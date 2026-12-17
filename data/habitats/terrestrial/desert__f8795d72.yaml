@@ -283,6 +283,76 @@ causal_graphs:
       supports: SUPPORT
       notes: Trampled plots had significantly less surface cover by rocks larger than
         1 mm at C1, C2, C3 and D2. D1 showed no significant difference.
+- graph_id: avdat_desert_soil_rainfall_and_bacterial_richness
+  title: Simulated rain and bacterial community richness in Avdat desert soil
+  description: In crust-free Negev Desert soil held at 25 °C, a heavier simulated
+    rain raised early soil water content and was followed by fewer detectable bacterial
+    RNA sequence clusters than a lighter rain three weeks later.
+  nodes:
+  - node_id: avdat_desert_owner
+    label: desert soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.e2cd238930
+  - node_id: avdat_desert_soil
+    label: Crust-free bulk soil collected at Avdat
+    node_type: HABITAT
+  - node_id: avdat_desert_rain
+    label: Simulated 50-mm or 10-mm rain at 25 °C
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: avdat_desert_water
+    label: Soil water content after half a day
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: avdat_desert_community
+    label: Observed bacterial RNA sequence-cluster richness and evenness after 21
+      days
+    node_type: COMMUNITY_PROCESS
+  edges:
+  - edge_id: avdat_desert_material_edge
+    subject: avdat_desert_owner
+    predicate: has_studied_example
+    object: avdat_desert_soil
+    evidence:
+    - reference: DOI:10.3389/fmicb.2017.01078
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Šťovíček and colleagues sampled barren patches of one plot at Avdat in
+        the Negev Desert. They removed the surface crust and pooled eight randomly
+        collected subsamples of bulk soil from the upper 5 cm.
+  - edge_id: avdat_desert_experiment_edge
+    subject: avdat_desert_soil
+    predicate: was_studied_with
+    object: avdat_desert_rain
+    evidence:
+    - reference: DOI:10.3389/fmicb.2017.01078
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The matched conditions compared single simulated rain events equivalent
+        to 10 or 50 mm at a constant 25 °C. Each condition had three columns of homogenized
+        soil. Day zero used the soil stock before column packing. Samples from the
+        columns were collected from 0.5 to 21 days after wetting.
+  - edge_id: avdat_desert_hydration_edge
+    subject: avdat_desert_rain
+    predicate: changed
+    object: avdat_desert_water
+    evidence:
+    - reference: DOI:10.3389/fmicb.2017.01078
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At 0.5 days, Figure 2B shows approximately 15% gravimetric water content
+        after 50 mm and 5% after 10 mm at 25 °C. The figure reports SEM over 12 observations
+        per point from the replicated columns.
+  - edge_id: avdat_desert_richness_edge
+    subject: avdat_desert_rain
+    predicate: was_followed_by
+    object: avdat_desert_community
+    evidence:
+    - reference: DOI:10.3389/fmicb.2017.01078
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At day 21, Figure 4 shows mean bacterial RNA sequence-cluster richness
+        of about 680 after 50 mm and just above 800 after 10 mm at 25 °C. The corresponding
+        Pielou evenness indices were about 0.55 and 0.58. Each plotted mean has three
+        observations and SEM. The day-specific comparison is descriptive.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -361,4 +431,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the measured site-specific changes in wind erosion threshold, sediment
     production and rock cover. Scientific review 20261216T174737Z-fort-irwin-desert-soil-wind.
+  llm_assisted: true
+- timestamp: '2026-12-17T11:02:33Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured hydration and community responses after light and heavy
+    rain in collected Avdat soil. Scientific review 20261217T110203Z-avdat-desert-soil-hydration.
   llm_assisted: true
