@@ -130,6 +130,94 @@ causal_graphs:
         ± 1.9 and 14.9 ± 1.2 g/kg (mean ± SE). The combustion analysis included native
         carbonates. The reported treatment test covered both depths and positions
         within plots.
+- graph_id: songpan_shrubland_nitrogen_and_bulk_soil_carbon_fractions
+  title: Nitrogen addition and bulk-soil carbon fractions in a Tibetan alpine shrubland
+  description: After nitrogen addition to shrubland plots in Songpan County, organic
+    carbon concentrations increased in the isolated heavy fraction. At the highest
+    addition, the bulk soil contained more organic carbon overall and less carbon
+    in its free light fraction.
+  nodes:
+  - node_id: songpan_bulk_soil_material
+    label: shrubland bulk soil
+    node_type: HABITAT
+    description: Non-adhering mineral topsoil separated from root-adhering soil in
+      an alpine shrubland at 3,300 m on the eastern Tibetan Plateau.
+    grounding: habitatmech:GOLD.e7de4a8838
+  - node_id: songpan_bulk_soil_nitrogen
+    label: Field nitrogen addition
+    node_type: EXPERIMENTAL_FACTOR
+    description: Randomized field additions of 50 or 100 kg N/ha/year and a water-only
+      control, starting in May 2012.
+  - node_id: songpan_bulk_soil_total
+    label: Organic carbon concentration in bulk soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Grams of organic carbon per kilogram of dry bulk soil.
+  - node_id: songpan_bulk_soil_heavy
+    label: Organic carbon concentration in the isolated heavy fraction
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Grams of organic carbon per kilogram of the denser material isolated
+      from bulk soil.
+  - node_id: songpan_bulk_soil_light
+    label: Carbon in the free light fraction per kilogram of bulk soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Organic carbon recovered in the floating fraction, expressed per
+      unit mass of bulk soil.
+  edges:
+  - edge_id: songpan_bulk_soil_experiment
+    subject: songpan_bulk_soil_material
+    predicate: was_studied_under
+    object: songpan_bulk_soil_nitrogen
+    evidence:
+    - reference: DOI:10.1111/1365-2745.13417
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In May 2012 the researchers started a randomized field experiment in
+        three blocks. Each block contained one 5 × 5 m plot per treatment, receiving
+        0, 50 or 100 kg N/ha/year. The control received the same amount of water.
+        In July 2017 the researchers removed the organic horizon and collected five
+        cores through the upper 15 cm of mineral soil per plot. They separated soil
+        adhering to living shrub roots from the remaining bulk soil. The three plot
+        averages per treatment were the units of analysis.
+  - edge_id: songpan_bulk_soil_bulk_response
+    subject: songpan_bulk_soil_nitrogen
+    predicate: at_the_highest_level_increased
+    object: songpan_bulk_soil_total
+    evidence:
+    - reference: DOI:10.1111/1365-2745.13417
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The nine plot entries in the investigator archive, DATASET 1, cells G4:G12,
+        give mean bulk-soil organic carbon concentrations of 77.40 ± 0.80, 90.82 ±
+        5.22 and 103.59 ± 2.40 g C/kg dry bulk soil under 0, 50 and 100 kg N/ha/year,
+        respectively (mean ± SE across three plots). The high treatment exceeded the
+        control by 34% (Figure 1 and Results, P = 0.04).
+  - edge_id: songpan_bulk_soil_heavy_response
+    subject: songpan_bulk_soil_nitrogen
+    predicate: increased
+    object: songpan_bulk_soil_heavy
+    evidence:
+    - reference: DOI:10.1111/1365-2745.13417
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In Table 1, carbon concentrations in the isolated heavy fraction of bulk
+        soil were 74.99 ± 4.13, 93.11 ± 1.21 and 102.19 ± 2.93 g C/kg dry heavy fraction
+        under 0, 50 and 100 kg N/ha/year, respectively (means ± SE, three plots per
+        treatment). Each treatment had a different Tukey letter at P < 0.05. The authors
+        separated this denser material at 1.8 g/cm³. The three means and standard
+        errors can also be calculated from cells D46:D54 in DATASET 1.
+  - edge_id: songpan_bulk_soil_light_response
+    subject: songpan_bulk_soil_nitrogen
+    predicate: at_the_highest_level_decreased
+    object: songpan_bulk_soil_light
+    evidence:
+    - reference: DOI:10.1111/1365-2745.13417
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 1 reports 16.67 ± 0.57, 17.07 ± 1.03 and 14.34 ± 0.12 g free-light-fraction
+        C/kg dry bulk soil under the control, lower and higher nitrogen additions,
+        respectively (means ± SE, three plots per treatment). The highest addition
+        had a lower value than either other treatment. The control and lower addition
+        shared a Tukey group at P < 0.05.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -190,4 +278,12 @@ curation_history:
   changes: Add total soil carbon in the open interspaces of sagebrush-removal and
     control plots. Bechtold and Inouye (2007), Table 2, DOI:10.1016/j.jaridenv.2007.02.004.
     Scientific review reviews/structured/20261216T092518Z-barton-road-shrubland-bulk-carbon/review.yaml.
+  llm_assisted: true
+- timestamp: '2026-12-17T04:00:36Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add whole-soil organic carbon, isolated heavy-fraction carbon concentration
+    and free-light-fraction carbon per unit bulk soil under field nitrogen addition
+    to the Songpan shrubland bulk soil example. Zhu et al. (2020), Table 1, DOI:10.1111/1365-2745.13417.
+    Scientific review 20261217T035950Z-songpan-shrubland-bulk-soil-carbon.
   llm_assisted: true
