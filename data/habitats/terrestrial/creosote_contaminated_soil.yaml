@@ -239,6 +239,78 @@ causal_graphs:
       notes: The C10–C40 fraction of total petroleum hydrocarbons declined at both
         depths. Mean plot-level concentration decreases were 50% at 5–10 cm and 37%
         at 10–50 cm in blocks I–III.
+- graph_id: luumaki_creosote_soil_contamination_and_microbial_activity
+  title: Soil hydrocarbon concentrations and microbial activity at Luumäki
+  description: Across a former wood-preservation site, basal soil respiration increased
+    with total PAH concentration. Soil enzyme hydrolysis varied across the same site
+    and had no detected association with total PAHs.
+  nodes:
+  - node_id: luumaki_creosote_owner
+    label: creosote contaminated soil
+    node_type: HABITAT
+    grounding: ENVO:00002117
+  - node_id: luumaki_creosote_soil
+    label: Sandy topsoil at the former Luumäki wood-preservation site
+    node_type: HABITAT
+  - node_id: luumaki_creosote_pah
+    label: Total concentration of priority polycyclic aromatic hydrocarbons in soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: luumaki_creosote_respiration
+    label: Basal respiration by the soil community
+    node_type: COMMUNITY_PROCESS
+  - node_id: luumaki_creosote_hydrolysis
+    label: Enzymatic hydrolysis of fluorescein diacetate in soil
+    node_type: MOLECULAR_FUNCTION
+  edges:
+  - edge_id: luumaki_creosote_material_edge
+    subject: luumaki_creosote_owner
+    predicate: has_studied_example
+    object: luumaki_creosote_soil
+    evidence:
+    - reference: DOI:10.1038/ismej.2014.151
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In September 2011, Mukherjee and colleagues sampled sandy topsoil at
+        a former railway-sleeper treatment site in Luumäki, Finland. After removing
+        the surface organic layer, they combined 0–10 cm samples from five pits per
+        plot.
+  - edge_id: luumaki_creosote_gradient_edge
+    subject: luumaki_creosote_soil
+    predicate: varied_in
+    object: luumaki_creosote_pah
+    evidence:
+    - reference: DOI:10.1038/ismej.2014.151
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The researchers measured the sum of 16 priority polycyclic aromatic hydrocarbons
+        (PAHs) in field composites. Concentrations varied across the grid and reached
+        714 mg/kg. Grid spacing was finer in the more heavily contaminated part of
+        the site.
+  - edge_id: luumaki_creosote_respiration_edge
+    subject: luumaki_creosote_pah
+    predicate: positively_correlated_with_rate_of
+    object: luumaki_creosote_respiration
+    evidence:
+    - reference: DOI:10.1038/ismej.2014.151
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Basal respiration of the collected soil ranged from 0.1 to 1.1 µL CO₂
+        per g soil per hour in laboratory assays. Across sampled plots, its Spearman
+        rank correlation was 0.4991 with total PAH concentration and 0.4441 with total
+        petroleum hydrocarbons (Supplementary Table S3).
+  - edge_id: luumaki_creosote_hydrolysis_edge
+    subject: luumaki_creosote_pah
+    predicate: had_no_detected_rank_association_with_rate_of
+    object: luumaki_creosote_hydrolysis
+    evidence:
+    - reference: DOI:10.1038/ismej.2014.151
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Hydrolysis released 19.6–140.5 µg fluorescein per g soil in three hours.
+        Supplementary Table S3 reports no significant association with total PAHs
+        or total petroleum hydrocarbons, although five individual PAHs had positive
+        associations. The two activity assays correlated across plots (r = 0.75, P
+        < 0.0001).
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -264,4 +336,10 @@ curation_history:
   changes: Add the field comparison by sampling depth, with separate endpoints for
     polycyclic aromatic hydrocarbons and the C10–C40 petroleum fraction. Scientific
     review 20261216T130659Z-creosote-soil-field-remediation.
+  llm_assisted: true
+- timestamp: '2026-12-17T11:14:01Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the spatial comparison of contamination and microbial activity in field-collected
+    sandy topsoil. Scientific review 20261217T111336Z-luumaki-creosote-soil-microbial-activity.
   llm_assisted: true
