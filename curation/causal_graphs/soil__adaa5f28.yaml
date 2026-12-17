@@ -31,6 +31,12 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Record the two measured gas fluxes and their sampling context. Scientific review 20261217T065700Z-pindal-cave-soil-gas-exchange.
   llm_assisted: true
+- timestamp: '2026-12-17T07:33:07Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the whole-soil incubation and site-specific initial methane depletion rates from Chifley
+    Cave. Scientific review 20261217T073257Z-chifley-cave-soil-methane.
+  llm_assisted: true
 causal_graphs:
 - graph_id: cave_soil_huang2026_isolate_guided_benzaldehyde_assay
   title: Cave-soil isolate provenance and a benzaldehyde fungal-growth assay
@@ -227,3 +233,73 @@ causal_graphs:
       notes: Methane concentration in cave air averaged 1.71 ppm in the March survey, when the soil
         took up more methane. Concentrations averaged 0.37 and 0.44 ppm in the two June surveys.
         Ventilation, date and air composition covaried.
+- graph_id: chifley_cave_soil_methane_depletion
+  title: Methane depletion by whole soil from Chifley Cave
+  description: In laboratory incubations, untreated soil from Chifley Cave depleted the headspace
+    methane within 20 days. The sterilized soil controls showed no depletion. Initial rates ranged
+    from 0.81 to 3.93 nmol CH₄ per gram of soil per hour across five locations within the cave.
+  nodes:
+  - node_id: chifley_soil_owner
+    label: cave soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.5aba47d0e6
+  - node_id: chifley_soil_incubation
+    label: Untreated and heat-sterilized cave soil in the methane assay
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: chifley_soil_loss
+    label: Headspace methane depletion during soil incubation
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: chifley_soil_origin
+    label: Sampling position within Chifley Cave
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: chifley_soil_rate
+    label: Initial methane depletion rate per gram of soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: chifley_soil_assay_edge
+    subject: chifley_soil_owner
+    predicate: was compared under
+    object: chifley_soil_incubation
+    evidence:
+    - reference: DOI:10.1038/s41598-017-07769-6
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The authors tested whole soil samples from inside Chifley Cave, New South Wales. They
+        compared methane loss from the enclosed air in untreated soil incubations with heat-sterilized
+        soil controls. The paper also calls the recovered material cave sediment; Supplementary Table
+        3 identifies the tested material as cave soil.
+  - edge_id: chifley_soil_response_edge
+    subject: chifley_soil_incubation
+    predicate: showed a difference between untreated and sterilized soil in
+    object: chifley_soil_loss
+    evidence:
+    - reference: DOI:10.1038/s41598-017-07769-6
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The live-soil incubations depleted the initial 1,000 ppm methane within 20 days. The
+        authors observed no methane depletion in the sterilized soil controls. This is a laboratory
+        headspace concentration change and the paper reports no site-specific control rates.
+  - edge_id: chifley_soil_sites_edge
+    subject: chifley_soil_owner
+    predicate: was collected at each
+    object: chifley_soil_origin
+    evidence:
+    - reference: DOI:10.1038/s41598-017-07769-6
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Supplementary Table 3 identifies soils from Upper and Lower Katie’s Bower, Flitch of
+        Bacon, the pool behind the door and the niche outside the internal door. The five locations
+        were within the same cave. The researchers compared their initial depletion rates under common
+        laboratory conditions.
+  - edge_id: chifley_soil_rate_edge
+    subject: chifley_soil_origin
+    predicate: had different reported values in the same laboratory assay for
+    object: chifley_soil_rate
+    evidence:
+    - reference: DOI:10.1038/s41598-017-07769-6
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The initial rates were 1.06 ± 0.20 and 1.21 ± 0.27 nmol CH₄ per gram of soil per hour
+        at Upper and Lower Katie’s Bower. The other three soils gave 3.06 ± 0.46 at Flitch of Bacon,
+        3.93 ± 0.23 at the pool behind the door and 0.81 ± 0.07 at the niche outside the internal
+        door. The source reports no test of differences among these locations.
