@@ -32,6 +32,12 @@ curation_history:
   changes: Add the observed comparison of grass-covered and tilled orchard Leptosol under the shared
     rainfall simulation. Scientific review 20261215T222353Z-croatian-olive-terrace-leptosol.
   llm_assisted: true
+- timestamp: '2026-12-17T00:19:05Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Aranjuez field warming and rainfall-exclusion comparison, with its measured shallow-soil
+    temperature and cover- and year-specific surface CO₂ efflux. Scientific review 20261217T001852Z-aranjuez-gypsiric-leptosol-respiration.
+  llm_assisted: true
 causal_graphs:
 - graph_id: leptosol_spohn2013_glucose_microcosm
   title: Microbial carbon response to glucose in a forest Leptosol microcosm
@@ -128,3 +134,77 @@ causal_graphs:
       notes: In Figure 2D and the associated results, mean soil loss was 1.8 g/m² in the grass-covered
         orchard and 31.5 g/m² in the tilled orchard. The plots had different management histories
         before the rainfall simulation.
+- graph_id: aranjuez_gypsiric_leptosol_field_respiration
+  title: Rainfall exclusion modified the dry-year soil respiration response to warming in high-biocrust-cover
+    Leptosol at Aranjuez
+  description: Escolar, Maestre and Rey measured soil-surface CO₂ efflux between perennial plant
+    patches on a gypsum-derived Leptosol at Aranjuez, Spain.
+  nodes:
+  - node_id: aranjuez_leptosol
+    label: leptosol
+    node_type: HABITAT
+    description: Escolar, Maestre and Rey measured soil-surface CO₂ efflux between perennial plant
+      patches on a gypsum-derived Leptosol at Aranjuez, Spain.
+    grounding: ENVO:00002241
+  - node_id: aranjuez_treatments
+    label: Field warming and partial rainfall exclusion by initial biocrust cover
+    node_type: EXPERIMENTAL_FACTOR
+    description: Eighty plots spanned two initial biocrust-cover classes (<25% and >75%), with ten
+      plots in each combination of cover, warming and partial rainfall exclusion. The researchers
+      installed open-top warming chambers in July 2008 and rain shelters in November 2008.
+  - node_id: aranjuez_shallow_temperature
+    label: Mean temperature in the upper 2 cm of soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Soil sensors recorded temperature at 0–2 cm across the observation period.
+  - node_id: aranjuez_respiration
+    label: Midday CO₂ efflux at the soil surface
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: One collar per plot was surveyed 21 times from November 2008 through January 2011
+      between 10:00 and 14:00. Reported CO₂ efflux combines the sources within the collar. Repeated
+      surveys follow the same plots.
+  edges:
+  - edge_id: aranjuez_context
+    subject: aranjuez_leptosol
+    predicate: was studied under
+    object: aranjuez_treatments
+    description: Eighty plots spanned two initial biocrust-cover classes (<25% and >75%), with ten
+      plots in each combination of cover, warming and partial rainfall exclusion. The researchers
+      installed open-top warming chambers in July 2008 and rain shelters in November 2008.
+    evidence:
+    - reference: PMID:25914428
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods, study site and experimental design. Pre-existing cover classes and the two
+        imposed field treatments define the eight groups.
+  - edge_id: aranjuez_warming
+    subject: aranjuez_treatments
+    predicate: increased under open-top warming
+    object: aranjuez_shallow_temperature
+    description: Mean shallow-soil temperature was 2.4 °C higher under warming than in unheated plots.
+    evidence:
+    - reference: PMID:25914428
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Across the observation period, warming chambers raised mean soil temperature at 0–2
+        cm by 2.4 °C. The shelters intercepted an average of 33% of incoming precipitation. Results,
+        treatment microclimate and Appendix C.
+  - edge_id: aranjuez_respiration_response
+    subject: aranjuez_treatments
+    predicate: increased with warming under ambient rainfall in high-cover plots during the dry year
+    object: aranjuez_respiration
+    description: During the 214-mm dry year (November 2008–November 2009), warming increased CO₂
+      efflux in high-cover plots receiving ambient rainfall (F₁,₁₈ = 13.24, P = 0.002). Under partial
+      rainfall exclusion, the corresponding warming test gave F₁,₁₈ = 0.14, P = 0.715. The warming-by-exclusion
+      interaction within high-cover plots was significant (F₁,₃₆ = 5.75, P = 0.022).
+    evidence:
+    - reference: PMID:25914428
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: At the spring 2009 survey with the highest value in the warming-only series, the high-cover
+        plot means in Figure 1b were approximately 2.1 with warming and 0.95 under ambient conditions
+        (µmol CO₂ m⁻² s⁻¹). The reported F tests compare repeated observations across the dry year.
+        Dry-year tests for warming, rainfall exclusion and their interaction in low-cover plots all
+        had P > 0.70. In the 553-mm wet year (January 2010–January 2011), warming gave P = 0.056
+        at high cover and P = 0.190 at low cover. The wet-year warming-by-exclusion tests gave P
+        = 0.125 and 0.947, respectively. The rainfall-exclusion tests gave P = 0.278 and 0.875 in
+        those groups.
