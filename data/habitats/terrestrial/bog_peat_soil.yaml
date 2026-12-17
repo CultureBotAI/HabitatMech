@@ -371,6 +371,116 @@ causal_graphs:
         ± 16, 50 ± 18 and 59 ± 15 µg N/g dry peat, respectively. The natural section
         was higher than either harvested section. Restored and cutover estimates shared
         letter b (Table 2, groups a, b, b).
+- graph_id: marcell_bog_peat_heating_and_depth_specific_methane_production
+  title: Peat warming and depth-specific methane production in the Marcell S1 bog
+  description: Wilson and colleagues warmed peat in ten plots at the S1 bog. Two plots
+    had each target temperature increment, from ambient to +9 °C in 2.25 °C steps.
+    The reported phase applied heat below ground. Methane flux measured over the bog
+    surface rose exponentially with deep peat temperature in the snow- and ice-free
+    season. Winter chamber measurements under snow and ice showed no detectable methane
+    flux response to warming.
+  nodes:
+  - node_id: s1dph_owner
+    label: bog peat soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.cdd860b392
+  - node_id: s1dph_heat
+    label: Deep peat heating in ten S1 bog plots
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: s1dph_flux
+    label: Snow-free surface methane flux
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: s1dph_winter
+    label: Winter methane flux under snow and ice
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: s1dph_dark
+    label: Surface carbon dioxide flux measured in darkness
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: s1dph_surface
+    label: Anaerobic methane and carbon dioxide production in peat from 20–30 cm
+    node_type: BIOLOGICAL_PROCESS
+  - node_id: s1dph_deep
+    label: Anaerobic gas production in four deeper peat intervals
+    node_type: BIOLOGICAL_PROCESS
+  - node_id: s1dph_legacy
+    label: Gas production at a common incubation temperature after thirteen months
+    node_type: BIOLOGICAL_PROCESS
+  edges:
+  - edge_id: s1dph_site_edge
+    subject: s1dph_owner
+    predicate: was studied under
+    object: s1dph_heat
+    evidence:
+    - reference: DOI:10.1038/ncomms13723
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Wilson and colleagues warmed peat in ten plots at the S1 bog. Two plots
+        had each target temperature increment, from ambient to +9 °C in 2.25 °C steps.
+        The reported phase applied heat below ground.
+  - edge_id: s1dph_summer_edge
+    subject: s1dph_heat
+    predicate: increased
+    object: s1dph_flux
+    evidence:
+    - reference: DOI:10.1038/ncomms13723
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Methane flux measured over the bog surface rose exponentially with deep
+        peat temperature in the snow- and ice-free season.
+  - edge_id: s1dph_winter_edge
+    subject: s1dph_heat
+    predicate: had no detectable effect on
+    object: s1dph_winter
+    evidence:
+    - reference: DOI:10.1038/ncomms13723
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Winter chamber measurements under snow and ice showed no detectable methane
+        flux response to warming.
+  - edge_id: s1dph_dark_edge
+    subject: s1dph_heat
+    predicate: showed no detectable relationship with
+    object: s1dph_dark
+    evidence:
+    - reference: DOI:10.1038/ncomms13723
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: During dark chamber measurements, surface carbon dioxide flux showed
+        no detectable relationship to deep peat temperature at any measurement time.
+  - edge_id: s1dph_shallow_edge
+    subject: s1dph_heat
+    predicate: was associated at treatment temperatures with greater
+    object: s1dph_surface
+    evidence:
+    - reference: DOI:10.1038/ncomms13723
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In anaerobic incubations near the field temperature, methane and carbon
+        dioxide production increased with temperature in peat from 20–30 cm below
+        hollows (P < 0.001). The two campaigns followed about four and thirteen months
+        of warming.
+  - edge_id: s1dph_deep_edge
+    subject: s1dph_heat
+    predicate: showed no detectable temperature response in
+    object: s1dph_deep
+    evidence:
+    - reference: DOI:10.1038/ncomms13723
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Across the four deeper sampled intervals, spanning 50–200 cm below hollows
+        with gaps, neither methane nor carbon dioxide production showed a temperature
+        response in the near-field-temperature incubations (P ≥ 0.97).
+  - edge_id: s1dph_legacy_edge
+    subject: s1dph_heat
+    predicate: left no detectable correlation with
+    object: s1dph_legacy
+    evidence:
+    - reference: DOI:10.1038/ncomms13723
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: After thirteen months of field treatment, samples incubated at a common
+        20 °C showed no correlation between their previous treatment temperature and
+        production rates of methane or carbon dioxide.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -457,4 +567,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Append the field comparison of microbial biomass in upper and water-table
     peat across the three Bois-des-Bel sections. Scientific review 20261217T205555Z-bois-des-bel-bog-peat-microbial-biomass.
+  llm_assisted: true
+- timestamp: '2026-12-17T22:29:59Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured responses and retain the explicit depth, treatment and
+    seasonal comparisons. Scientific review 20261217T222943Z-spruce-bog-peat-warming-and-methane-production.
   llm_assisted: true
