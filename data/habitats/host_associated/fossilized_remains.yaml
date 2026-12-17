@@ -18,6 +18,78 @@ source_attestations:
   source_label: Fossilized remains
   source_path: Host-associated > Birds > Remains > Fossilized remains
   notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: pysht_avian_fossil_bone_bioerosion
+  title: Bioerosion in early Oligocene marine bird bones from the Pysht Formation
+  description: Kiel, Kahl and Goedert examined two partial early Oligocene plotopterid
+    bird skeletons recovered in sedimentary concretions near Murdock Creek, Washington,
+    from the Pysht Formation. Measurements were made on the collected bones. Their
+    quantitative site comparisons and vertebral scan refer to Tonsala hildegardae
+    specimen UWBM 86873.
+  nodes:
+  - node_id: pysht_remains
+    label: fossilized avian remains
+    node_type: HABITAT
+    description: The GOLD avian fossil-remains path contains two category nodes and
+      zero direct organism counts. The curated record covers mineralized or permineralized
+      bird remains in geological strata.
+    grounding: habitatmech:GOLD.4af8939c1f
+  - node_id: pysht_bone
+    label: Vertebra and femur of Tonsala hildegardae
+    node_type: HABITAT
+    description: The bones belong to fossil plotopterid specimen UWBM 86873 from the
+      Pysht Formation.
+  - node_id: pysht_borings
+    label: Bioerosion of the outer bone
+    node_type: ENVIRONMENTAL_FACTOR
+    description: The fossil preserves sharp-edged openings and cavities produced by
+      removal of bone.
+  - node_id: pysht_cavities
+    label: Subsurface cavity network
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Channels through the outer bone connect to cavities reconstructed
+      by microtomography.
+  edges:
+  - edge_id: pysht_specimen
+    subject: pysht_remains
+    predicate: includes
+    object: pysht_bone
+    description: Kiel, Kahl and Goedert examined two partial early Oligocene plotopterid
+      bird skeletons recovered in sedimentary concretions near Murdock Creek, Washington,
+      from the Pysht Formation. Measurements were made on the collected bones. Their
+      quantitative site comparisons and vertebral scan refer to Tonsala hildegardae
+      specimen UWBM 86873.
+    evidence:
+    - reference: DOI:10.1007/s00114-010-0740-5
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Methods and Figure 1 identify the bones by specimen number and provenance.
+  - edge_id: pysht_density
+    subject: pysht_bone
+    predicate: preserves localized traces of
+    object: pysht_borings
+    description: The smooth surface of the scanned vertebra had 35 borings per cm².
+      The highest reported local density on the same skeleton’s femur was 40 per cm²
+      just below the head. The vertebral openings reached 0.3 mm in diameter.
+    evidence:
+    - reference: DOI:10.1007/s00114-010-0740-5
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Results and Figure 1a–b. The two local counts are within one fossil partial
+        skeleton. No independent population estimates or uncertainty are given.
+  - edge_id: pysht_geometry
+    subject: pysht_borings
+    predicate: left
+    object: pysht_cavities
+    description: X-ray microtomography traced the openings in one vertebra into interconnected
+      cavities beneath its surface. Remaining bone above these cavities was often
+      only 0.1–0.2 mm thick. One bore also intersected a pre-existing trabecular cavity.
+    evidence:
+    - reference: DOI:10.1007/s00114-010-0740-5
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Results and Figure 1c–f. The reconstructed trace records material removed
+        from bone. The identity of the trace maker was inferred from its geometry.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -45,3 +117,9 @@ curation_history:
     ambiguous, or names a host/disease/process rather than the defined habitat 'fossilized
     avian remains'; suppress automatic exact-synonym retention while preserving verbatim
     source provenance.
+- timestamp: '2026-12-17T07:11:05Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Record the measured density of surface borings and the connected network
+    of subsurface cavities in UWBM 86873. Scientific review 20261217T071047Z-pysht-fossil-avian-bone-bioerosion.
+  llm_assisted: true
