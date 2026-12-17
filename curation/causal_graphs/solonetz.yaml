@@ -39,6 +39,12 @@ curation_history:
   changes: Append the Glenside strip-pair comparison for the two confirmed solonetzic blocks and
     the 30–45 cm sampled interval. Scientific review 20261217T015631Z-glenside-solonetz-deep-ripping.
   llm_assisted: true
+- timestamp: '2026-12-17T10:37:26Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the three second-harvest wheat rhizosphere lipid measurements from the controlled
+    Karcag Solonetz pot experiment. Scientific review 20261217T103701Z-karcag-solonetz-soil-lipid-amendment.
+  llm_assisted: true
 causal_graphs:
 - graph_id: solonetz_sun2021_acetylene_microcosm
   title: Acetylene suppression of net oxidized nitrogen accumulation in solonetz microcosms
@@ -207,3 +213,75 @@ causal_graphs:
       notes: At 30–45 cm, water-soluble sodium as a percentage of soluble cations was 67% in the
         middle control and 50% in the ripped strip. The north control and ripped strips gave 62%
         and 52%, respectively.
+- graph_id: karcag_solonetz_phosphogypsum_rhizosphere_lipid_response
+  title: Phosphogypsum amendment and rhizosphere microbial lipids in Karcag Solonetz
+  description: After two wheat crops, pots receiving a low phosphogypsum dose in the first year or
+    in both years had more total phospholipid fatty acids and higher concentrations of the 16:1ω5
+    marker than unamended pots. The summed 10-methyl markers increased only in the annually amended
+    group among these three treatments.
+  nodes:
+  - node_id: karcag_solonetz_soil
+    node_type: HABITAT
+    label: solonetz
+    grounding: ENVO:00002255
+  - node_id: karcag_solonetz_treatment
+    node_type: EXPERIMENTAL_FACTOR
+    label: History of low-dose phosphogypsum amendment in planted Solonetz pots
+  - node_id: karcag_solonetz_total
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Total phospholipid fatty acids in dry wheat rhizosphere soil
+  - node_id: karcag_solonetz_am
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Rhizosphere concentration of the 16:1ω5 lipid marker
+  - node_id: karcag_solonetz_actino
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Rhizosphere concentration of the summed 10-methyl lipid markers
+  edges:
+  - edge_id: karcag_solonetz_sample
+    subject: karcag_solonetz_soil
+    predicate: was used to compare
+    object: karcag_solonetz_treatment
+    evidence:
+    - reference: https://doi.org/10.3390/agriculture16192066
+      supports: SUPPORT
+      evidence_source: MESOCOSM
+      notes: The authors collected 0–30 cm Solonetz at Karcag and grew spring wheat in pots at Debrecen.
+        They compared pots receiving no phosphogypsum, the low dose in 2024 only, or the same dose
+        in both 2024 and 2025 (2 t/ha equivalent per application). After the second harvest they
+        sampled the rhizosphere soil from three pots per arm. All arms received the same nitrogen
+        and potassium fertilization.
+  - edge_id: karcag_solonetz_total_response
+    subject: karcag_solonetz_treatment
+    predicate: increased
+    object: karcag_solonetz_total
+    evidence:
+    - reference: https://doi.org/10.3390/agriculture16192066
+      supports: SUPPORT
+      evidence_source: MESOCOSM
+      notes: After the 2025 harvest, total phospholipid fatty acids (PLFA) in wheat rhizosphere soil
+        averaged 220.9, 260.3 and 301.7 nmol/g dry soil in the control, first-year-only and annually
+        amended low-dose arms, respectively (Figure 2, Tukey groups A, B and C; three pots per arm).
+  - edge_id: karcag_solonetz_am_response
+    subject: karcag_solonetz_treatment
+    predicate: increased
+    object: karcag_solonetz_am
+    evidence:
+    - reference: https://doi.org/10.3390/agriculture16192066
+      supports: SUPPORT
+      evidence_source: MESOCOSM
+      notes: The 16:1ω5 lipid used as an arbuscular mycorrhizal indicator averaged 10.7 ± 6.0, 37.3
+        ± 3.4 and 47.3 ± 10.1 nmol/g dry rhizosphere soil in control, first-year-only and annually
+        amended low-dose pots, respectively (Table 12, mean ± SD, groups a, b and b). Both amended
+        arms exceeded the control.
+  - edge_id: karcag_solonetz_actino_response
+    subject: karcag_solonetz_treatment
+    predicate: increased under annual application
+    object: karcag_solonetz_actino
+    evidence:
+    - reference: https://doi.org/10.3390/agriculture16192066
+      supports: SUPPORT
+      evidence_source: MESOCOSM
+      notes: The summed 10-methyl lipids used as actinomycete indicators averaged 11.2 ± 0.7, 11.8
+        ± 0.5 and 14.6 ± 0.6 nmol/g dry rhizosphere soil in the control, first-year-only and annually
+        amended low-dose arms, respectively (Table 12, mean ± SD, groups a, a and b). Only the annual
+        arm exceeded the control for these markers among the three selected arms.
