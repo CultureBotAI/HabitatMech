@@ -199,6 +199,83 @@ causal_graphs:
         1, mean ± SE, reported P = 0.0005). These are pooled summaries of repeated
         readings in the same trays. One probe in the center of each tray measured
         temperature within the medium.
+- graph_id: paris_rooftop_compost_layer_carbon_density_and_exchange_capacity
+  title: Carbon, bulk density and cation exchange capacity in a cultivated green-roof
+    soil in Paris
+  description: The upper soil layer of three planted rooftop beds in Paris had a lower
+    organic carbon concentration at year five than at year two. Its year-five bulk
+    density and its cation exchange capacity at both sampling dates exceeded the values
+    measured in the compost used to form that layer. Each spring the researchers restored
+    the bed height with fresh compost.
+  nodes:
+  - node_id: paris_roof_owner
+    label: green roof soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.5d6193a7b8
+  - node_id: paris_roof_stage
+    label: Parent compost and sampling years in the managed rooftop beds
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: paris_roof_carbon
+    label: Organic carbon concentration in the upper green-roof soil layer
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: paris_roof_density
+    label: Bulk density of the upper green-roof soil layer
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: paris_roof_exchange
+    label: Cation exchange capacity of the upper green-roof soil layer
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: paris_roof_sample_edge
+    subject: paris_roof_owner
+    predicate: was sampled across
+    object: paris_roof_stage
+    evidence:
+    - reference: DOI:10.3390/ijerph17093210
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In March 2012 three planted beds on an AgroParisTech rooftop in Paris
+        received a 15 cm layer of green-waste compost over 15 cm of crushed wood.
+        From this design, designated L, the researchers cored the upper and lower
+        soil layers separately after two and five years. Fresh compost was added at
+        the start of each cropping season to restore bed height.
+  - edge_id: paris_roof_carbon_edge
+    subject: paris_roof_stage
+    predicate: showed a decline from year two to year five in
+    object: paris_roof_carbon
+    evidence:
+    - reference: DOI:10.3390/ijerph17093210
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Organic carbon in the upper soil layer declined from 234.7 ± 16.3 g/kg
+        dry matter at year two to 184.3 ± 21.5 at year five. Dry combustion supplied
+        the concentrations. The original compost had 230 ± 22.6 g/kg. Table 4 places
+        the parent compost and year-two soil in group c and the year-five soil in
+        group d (P < 0.05 for groups with no letter in common).
+  - edge_id: paris_roof_density_edge
+    subject: paris_roof_stage
+    predicate: showed a year-five increase relative to the parent compost in
+    object: paris_roof_density
+    evidence:
+    - reference: DOI:10.3390/ijerph17093210
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The upper soil layer at year five had a bulk density of 0.40 ± 0.01 g/cm³,
+        compared with 0.20 ± 0.02 g/cm³ in its green-waste-compost parent material.
+        The Table 4 groups a and cd differ at P < 0.05. The year-two upper-layer bulk
+        density cell is empty.
+  - edge_id: paris_roof_exchange_edge
+    subject: paris_roof_stage
+    predicate: showed higher values at both soil sampling dates than in parent compost
+      for
+    object: paris_roof_exchange
+    evidence:
+    - reference: DOI:10.3390/ijerph17093210
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Cation exchange capacity was 40.6 ± 1.3 cmol of charge/kg in the compost
+        parent material, 53.4 ± 2.6 in the upper soil layer at year two and 54.2 ±
+        2.7 at year five. Table 4 assigns the parent compost to group c and both roof-soil
+        measurements to group b (P < 0.05 for groups with no letter in common).
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -262,4 +339,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Append the Corvallis comparison of summertime daytime maximum and nighttime
     minimum temperatures inside unplanted green-roof media. Scientific review 20261216T231334Z-corvallis-green-roof-shade.
+  llm_assisted: true
+- timestamp: '2026-12-17T06:51:33Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Paris upper-layer measurements with distinct comparisons to the
+    parent compost and between the two soil sampling years. Scientific review 20261217T065115Z-paris-rooftop-compost-soil.
   llm_assisted: true
