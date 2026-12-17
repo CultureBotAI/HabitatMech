@@ -141,6 +141,61 @@ causal_graphs:
       notes: Table 2, samples III and IV. Thermal conductivity fell from 1.05 to 0.52 W m⁻¹ K⁻¹
         in sample III and from 1.23 to 0.48 W m⁻¹ K⁻¹ in sample IV between the frozen and thawed
         measurements. Each comparison follows a single specimen at the indicated depth.
+- graph_id: skallovarri_snow_removal_persistent_frozen_peat_core
+  title: Snow removal and formation of a frozen peat core at Skallovarri
+  description: Repeated snow clearing deepened winter freezing compared with nearby undisturbed peat.
+    Frozen peat survived consecutive summers within the cleared square and became the core of a young
+    palsa.
+  nodes:
+  - node_id: skall_palsa_owner
+    label: palsa peat permafrost
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.78b905bd97
+  - node_id: skall_palsa_removal
+    label: Repeated snow removal from one initially unfrozen peat plot
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: skall_palsa_depth
+    label: Maximum winter depth of frost penetration in peat
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: skall_palsa_remaining
+    label: Thickness of central frozen peat surviving the summer thaw
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: skall_palsa_formation_edge
+    subject: skall_palsa_owner
+    predicate: formed during
+    object: skall_palsa_removal
+    evidence:
+    - reference: https://pubs.aina.ucalgary.ca/cpc/CPC4-36.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At Skallovarri in northern Finland, one 5 × 5 m square was marked on flat unfrozen bog
+        peat in October 1976. Snow was cleared 13, 8 and 4 times in three successive winters. Two
+        frost gauges tracked the square and two nearby positions retained natural snow as a frozen
+        peat core formed.
+  - edge_id: skall_palsa_depth_edge
+    subject: skall_palsa_removal
+    predicate: increased
+    object: skall_palsa_depth
+    evidence:
+    - reference: https://pubs.aina.ucalgary.ca/cpc/CPC4-36.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the first winter, frost penetrated about 78 cm at Point 2 inside the cleared square,
+        about 48 cm at control Point 3 and less than 40 cm at control Point 4. In the second winter
+        the maximum depths were 104 cm in the square, 64 cm at Point 3 and 45 cm at Point 4.
+  - edge_id: skall_palsa_persistence_edge
+    subject: skall_palsa_removal
+    predicate: allowed frozen peat to persist, as measured by
+    object: skall_palsa_remaining
+    evidence:
+    - reference: https://pubs.aina.ucalgary.ca/cpc/CPC4-36.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Both control positions thawed completely by mid-August 1977. When surface freezing resumed
+        in early October, about 35 cm of frozen peat still remained at the centre of the cleared
+        plot. About 50 cm remained there at the end of the 1978 thaw season. Figure 3 tracks the
+        continuing frozen layer into the third summer.
 curation_history:
 - timestamp: '2026-12-10T12:16:24Z'
   curator: codex-gpt-6
@@ -155,4 +210,10 @@ curation_history:
   changes: Add measured thermal conductivity before and after thawing two deep palsa peat specimens
     from Vaisjeäggi. Kujala et al. (2008), Tables 1 and 2, DOI:10.1016/j.coldregions.2007.08.002.
     Scientific review reviews/structured/20261216T074642Z-vaisjeaggi-deep-palsa-peat-conductivity/review.yaml.
+  llm_assisted: true
+- timestamp: '2026-12-17T00:43:38Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Skallovarri snow-removal comparison and keep the maximum winter frost depth distinct
+    from the frozen thickness remaining after summer. Scientific review 20261217T004315Z-palsa-field-snow.
   llm_assisted: true
