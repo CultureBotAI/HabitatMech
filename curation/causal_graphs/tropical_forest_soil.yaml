@@ -28,6 +28,12 @@ curation_history:
   changes: Add the two field litter treatments and measured respiration contrasts using the ambient
     plots as the comparator. Scientific review 20261215T224000Z-gigante-tropical-soil-litter.
   llm_assisted: true
+- timestamp: '2026-12-17T10:48:27Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the Cordillera field study on experimental rainfall exclusion and recovery. Scientific
+    review 20261217T104503Z-cordillera-tropical-forest-soil-drought.
+  llm_assisted: true
 causal_graphs:
 - graph_id: tropical_forest_soil_qiao2014_glucose_schedule_priming_response
   title: 'Tropical forest soil: glucose delivery schedule changes cumulative priming'
@@ -159,3 +165,87 @@ causal_graphs:
       notes: From May 2004, about 17 months after treatment started, respiration averaged 20% lower
         than in controls. Only two of the twelve month-specific contrasts in Figure 2 were significantly
         lower.
+- graph_id: cordillera_tropical_forest_soil_drought
+  title: Rainfall exclusion, soil fungal richness and litter mass loss in Dominican montane forests
+  description: Soil fungal richness rose after rainfall resumed in plots formerly under five months
+    of complete rainfall exclusion. Whole leaves lost less dry mass under eleven months of continuous
+    exclusion than under ambient rainfall at both montane forest sites.
+  nodes:
+  - node_id: cordillera_soil
+    label: tropical forest soil
+    node_type: HABITAT
+    description: Topsoil in one lower and one upper montane tropical forest in the Dominican Republic.
+    grounding: habitatmech:GOLD.afbd4f90f7
+  - node_id: cordillera_rain
+    label: Rainfall exclusion and resumption
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: In paired field plots, shelters excluded rainfall for five or eleven months.
+  - node_id: cordillera_water
+    label: Volumetric soil water content
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Water content at 7.5 cm, measured by field probes.
+  - node_id: cordillera_richness
+    label: Soil fungal richness
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Number of fungal taxa detected at a common soil-sample sequencing depth.
+  - node_id: cordillera_litter
+    label: Dry leaf mass lost from field litterbags
+    node_type: COMMUNITY_PROCESS
+    description: Cumulative loss of initial dry leaf mass of a common substrate in the experimental
+      plots.
+  edges:
+  - edge_id: cordillera_design
+    subject: cordillera_soil
+    object: cordillera_rain
+    predicate: was_exposed_to
+    evidence:
+    - reference: DOI:10.1093/femsec/fiag112
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In 2018 Sapsford and Martin sampled the upper 12.5 cm of soil after removing loose litter
+        in two tropical montane forests, one at 1,350 m and one at 2,250 m. Each site contained 24
+        plots of 1 m² in ambient–treatment pairs. Twelve plots were ambient, six excluded half the
+        rainfall for 11 months, and three each excluded all rainfall for five or eleven months. Mid-January
+        soil samples preceded treatment. Investigators removed the five-month shelters in mid-June
+        and returned in mid-December, six months after removal.
+  - edge_id: cordillera_water
+    subject: cordillera_rain
+    object: cordillera_water
+    predicate: reduced
+    evidence:
+    - reference: DOI:10.1093/femsec/fiag112
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Sensors at 7.5 cm recorded volumetric soil water content in three plots per treatment
+        per site. The Results summarize 49% in ambient plots, 23% under half exclusion and 17% under
+        intense exclusion, without separate site means in the text. Gravimetric moisture measured
+        at the three collection dates showed no significant treatment pair within either site.
+  - edge_id: cordillera_richness
+    subject: cordillera_rain
+    object: cordillera_richness
+    predicate: was_associated_with_a_recovery_period_increase_in
+    evidence:
+    - reference: DOI:10.1093/femsec/fiag112
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In Figure 2A the five-month exclusion plots had estimated rarefied fungal richness of
+        approximately 62, 69 and 113 taxa per standardized soil sample at months 0, 5 and 11 at the
+        lower site and 78, 106 and 137 at the upper site. The month-11 estimate exceeded baseline
+        at both sites. Only the lower site also differed significantly between months 5 and 11. Points
+        show estimated marginal means with 95% confidence intervals. The overall treatment-by-time
+        test gave P = 0.031. The study found no terminal excess over ambient and no detectable drought
+        effect on fungal hyphal length, bacterial richness or bacterial abundance.
+  - edge_id: cordillera_litter
+    subject: cordillera_rain
+    object: cordillera_litter
+    predicate: reduced_under_continued_exclusion
+    evidence:
+    - reference: DOI:10.1093/femsec/fiag112
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Whole Podocarpus gracilior leaves from one botanical collection provided a common litter
+        substrate. At month 11, the fraction of initial dry leaf mass lost was approximately 73%
+        in ambient plots and 44% under continuous exclusion at the lower site, and 57% and 35%, respectively,
+        at the upper site (Figure 1F estimated marginal means). At both sites, the five-month exclusion
+        plots were statistically indistinguishable from ambient plots at month 11. Separate bags
+        supplied each harvest.
