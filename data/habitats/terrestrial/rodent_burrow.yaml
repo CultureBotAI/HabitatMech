@@ -69,6 +69,75 @@ causal_graphs:
         comparison. No exact bar values, pairwise P values, microbial mediator, field
         rainfall response or waste-deposition effect is inferred. Colony composites,
         not pooled cores, supply replication. Supplemental Table S4 was not inspected.
+- graph_id: pilani_gerbil_burrow_excavation_and_soil_conditions
+  title: Burrow openings, tunnel temperature and excavated soil at Pilani
+  description: A field survey near Pilani counted more desert gerbil burrow entrances
+    per plot in the uncultivated dune field than in the cultivated field. Repeated
+    observations of an open-area burrow recorded tunnel warming, drying of excavated
+    soil and a changing mass of soil deposited at the entrance.
+  nodes:
+  - node_id: pilani_gerbil_owner
+    label: rodent burrow
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.edb9d1fa5c
+  - node_id: pilani_gerbil_survey
+    label: Field surveys and repeated burrow observations near Pilani
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: pilani_gerbil_counts
+    label: Total and active entrances per survey plot
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: pilani_gerbil_conditions
+    label: Temperature inside the tunnel and moisture of excavated soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: pilani_gerbil_mass
+    label: Mass of soil excavated at the opening
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: pilani_gerbil_context_edge
+    subject: pilani_gerbil_owner
+    predicate: was measured in
+    object: pilani_gerbil_survey
+    evidence:
+    - reference: https://epubs.icar.org.in/index.php/AAZ/article/view/64456
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In May–June 1972, Sharma and Joshi counted desert gerbil burrow openings
+        in four 15 × 15 m plots in each of two sandy fields near Pilani. They also
+        followed openings over successive days, measuring soil excavated at the opening
+        and noon temperature about 45 cm inside the tunnel.
+  - edge_id: pilani_gerbil_entrances_edge
+    subject: pilani_gerbil_survey
+    predicate: recorded site differences in
+    object: pilani_gerbil_counts
+    evidence:
+    - reference: https://epubs.icar.org.in/index.php/AAZ/article/view/64456
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 1 reports means of 45 openings per plot in the cultivated field
+        and 99 in the uncultivated field. Of these, the reported means for active
+        openings were 18 and 36, respectively.
+  - edge_id: pilani_gerbil_conditions_edge
+    subject: pilani_gerbil_survey
+    predicate: recorded changes in
+    object: pilani_gerbil_conditions
+    evidence:
+    - reference: https://epubs.icar.org.in/index.php/AAZ/article/view/64456
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: For the open-area burrow series in Table 3, noon temperature increased
+        from 30 °C in the first entry to 39 °C in the seventh. Moisture in the excavated
+        soil fell from 2.12% to 0.36% across the same entries.
+  - edge_id: pilani_gerbil_mass_edge
+    subject: pilani_gerbil_survey
+    predicate: recorded daily variation in
+    object: pilani_gerbil_mass
+    evidence:
+    - reference: https://epubs.icar.org.in/index.php/AAZ/article/view/64456
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the open-area series, collected excavated soil weighed 9.55 kg in
+        the first observation, 10.78 kg in the fifth and 178 g in the seventh. Excavation
+        varied over time as the tunnel warmed and the soil dried.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -115,4 +184,10 @@ curation_history:
     The exact execution-base composition and overlay schema passed before this authoritative-input
     write. Native session history, record/site regeneration and full application acceptance
     remain pending.'
+  llm_assisted: true
+- timestamp: '2026-12-17T08:06:45Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the field observations with plot areas, measurement locations and the
+    open-area series identified. Scientific review 20261217T080631Z-pilani-gerbil-burrow-soil-excavation.
   llm_assisted: true
