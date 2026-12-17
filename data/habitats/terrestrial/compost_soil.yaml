@@ -303,6 +303,82 @@ causal_graphs:
         profile design occupied one plot. The repeated field observations identify
         the direction of change within each horizon; the contribution of vegetation,
         weathering or underlying material was not isolated.
+- graph_id: new_york_constructed_compost_soil_sediment_respiration_and_tomato_biomass
+  title: Adding mineral sediment to compost soil changed carbon dioxide release and
+    tomato growth
+  description: Adding an equal volume of mineral sediment to constructed compost soil
+    reduced carbon dioxide release per unit dry mass in three tomato-grown media.
+    The treatment increased tomato dry biomass in Big Reuse compost but reduced it
+    in Lower East Side Ecology Center compost.
+  nodes:
+  - node_id: nyc_compost_soil_owner
+    label: compost soil
+    node_type: HABITAT
+    grounding: ENVO:00005747
+  - node_id: nyc_compost_soil_mix
+    label: Equal-volume sediment addition versus undiluted compost soil
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: nyc_compost_soil_flux
+    label: Postharvest carbon dioxide release per gram of dry tomato growing medium
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: nyc_compost_soil_big
+    label: Aboveground tomato growth on Big Reuse compost soil, measured as dry biomass
+    node_type: BIOLOGICAL_PROCESS
+  - node_id: nyc_compost_soil_les
+    label: Aboveground tomato growth on Lower East Side compost soil, measured as
+      dry biomass
+    node_type: BIOLOGICAL_PROCESS
+  edges:
+  - edge_id: nyc_compost_soil_trial_edge
+    subject: nyc_compost_soil_owner
+    predicate: was compared under
+    object: nyc_compost_soil_mix
+    evidence:
+    - reference: DOI:10.1093/jue/juad016
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Garcia and colleagues grew plants in constructed soils from four New
+        York City compost sources. They compared each undiluted compost with an equal-volume
+        blend of that compost and excavated sediment. The randomized growth-chamber
+        study used ten pots per combination of compost source, sediment treatment
+        and crop, with 240 pots across tomato, pepper and kale.
+  - edge_id: nyc_compost_soil_flux_edge
+    subject: nyc_compost_soil_mix
+    predicate: reduced in three composts the
+    object: nyc_compost_soil_flux
+    evidence:
+    - reference: DOI:10.1093/jue/juad016
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: After the eight-week trial, the investigators measured carbon dioxide
+        release in short laboratory incubations of growing media. For tomato-grown
+        media, adding sediment reduced release per gram of dry medium for Big Reuse
+        (P < 0.0001), New York City Department of Sanitation (P = 0.001) and Lower
+        East Side Ecology Center compost (P = 0.014). Three randomly selected samples
+        per growing-medium combination were assayed.
+  - edge_id: nyc_compost_soil_big_edge
+    subject: nyc_compost_soil_mix
+    predicate: increased
+    object: nyc_compost_soil_big
+    evidence:
+    - reference: DOI:10.1093/jue/juad016
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In Big Reuse compost, mixing in sediment raised tomato aboveground dry
+        biomass by 98% relative to undiluted compost (P = 0.0004). Biomass was measured
+        at the eight-week harvest.
+  - edge_id: nyc_compost_soil_les_edge
+    subject: nyc_compost_soil_mix
+    predicate: decreased
+    object: nyc_compost_soil_les
+    evidence:
+    - reference: DOI:10.1093/jue/juad016
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: With Lower East Side Ecology Center compost, the same sediment treatment
+        lowered tomato aboveground dry biomass by 29% (P = 0.0049). The interaction
+        between compost source and mixing was significant for tomato biomass (P =
+        0.0002).
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -330,4 +406,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Record the field pH decline in the compost-derived horizons of the two
     Homécourt profiles. Scientific review 20261215T213220Z-homecourt-compost-soil-horizon-ph.
+  llm_assisted: true
+- timestamp: '2026-12-17T06:46:56Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Capture the treatment and its source-dependent soil and plant responses.
+    Scientific review 20261217T064540Z-new-york-compost-soil-sediment-amendment.
   llm_assisted: true
