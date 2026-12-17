@@ -158,6 +158,81 @@ causal_graphs:
         dissolution of HgS at hydrothermal vents.
       notes: Oxidation of mineral-derived sulfide supports deep-sea chemosynthetic
         community proliferation and mineral dissolution at diffuse-flow vents (PMID:32336020).
+- graph_id: lucky_strike_montsegur_diffuse_crack_temperature_and_tidal_coherence
+  title: Temperature of diffuse hydrothermal fluid in two Montsegur cracks at Lucky
+    Strike
+  description: Temperatures recorded inside two diffuse-discharge cracks at Montsegur
+    differed in their mean and temporal variability in 2009–2010. The two crack records
+    also differed in how closely they tracked tidal pressure and current at the principal
+    lunar semidiurnal frequency.
+  nodes:
+  - node_id: lucky_strike_crack_owner
+    label: diffuse-flow hydrothermal vent fluid
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.5c80d6475a
+  - node_id: lucky_strike_crack_mean
+    label: Mean and temporal standard deviation of crack-fluid temperature over each
+      deployment
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: lucky_strike_crack_temperature
+    label: Temperature recorded inside actively discharging Montsegur cracks
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: lucky_strike_crack_pressure
+    label: Semidiurnal bottom pressure measured at Lucky Strike
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: lucky_strike_crack_current
+    label: Semidiurnal near-bottom current measured at Lucky Strike
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: lucky_strike_crack_means_edge
+    subject: lucky_strike_crack_owner
+    predicate: had deployment-specific values of
+    object: lucky_strike_crack_mean
+    evidence:
+    - reference: DOI:10.1002/2013JB010478
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: For two Montsegur cracks monitored from September 2009 to October 2010
+        at about 1,701 m depth, mean fluid temperature was 67.04 °C at C01 (temporal
+        SD 2.71 °C, 390.8 days) and 29.23 °C at C02 (temporal SD 14.40 °C, 391.3 days).
+        Each probe tip was inside a crack discharging shimmering water; the readings
+        belong to two locations at one mound.
+  - edge_id: lucky_strike_crack_variation_edge
+    subject: lucky_strike_crack_owner
+    predicate: exhibited a ten-day range in
+    object: lucky_strike_crack_temperature
+    evidence:
+    - reference: DOI:10.1594/PANGAEA.820388
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: During 27 December 2009 through 5 January 2010, the 959 temperature readings
+        from the probe in crack C01 ranged from 67.18 to 67.91 °C. These are the limits
+        of the archived observations in the ten-day window plotted in Fig. 9a. The
+        sensor precision was ±0.22 °C.
+  - edge_id: lucky_strike_crack_pressure_edge
+    subject: lucky_strike_crack_pressure
+    predicate: showed crack-specific spectral coherence with
+    object: lucky_strike_crack_temperature
+    evidence:
+    - reference: DOI:10.1002/2013JB010478
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At the principal lunar semidiurnal frequency (M₂), the coherence of crack-fluid
+        temperature with concurrent bottom pressure was approximately 0.32 for C01
+        and 0.57 for C02. These are dimensionless estimates read from Fig. 11b for
+        the 2009–2010 deployment.
+  - edge_id: lucky_strike_crack_current_edge
+    subject: lucky_strike_crack_current
+    predicate: showed crack-specific spectral coherence with
+    object: lucky_strike_crack_temperature
+    evidence:
+    - reference: DOI:10.1002/2013JB010478
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At the same M₂ frequency, the coherence of crack-fluid temperature with
+        concurrent near-bottom current was approximately 0.12 for C01 and 0.62 for
+        C02 (Fig. 11b, 2009–2010). One current meter recorded 14 m above the seafloor,
+        about 60 m east of Tour Eiffel that year.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -208,4 +283,10 @@ curation_history:
     hydrogeniphila NW10 (PMID:41447692) proteins are UniParc-only without active UniProtKB
     accessions and Axial Seamount soxB sequences (PMID:23847608) are environmental
     amplicons.'
+  llm_assisted: true
+- timestamp: '2026-12-17T00:05:20Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the two Montsegur crack temperature records and their observed semidiurnal
+    coherence with pressure and current. Scientific review 20261217T000455Z-lucky-strike-diffuse-fluid-temperature.
   llm_assisted: true
