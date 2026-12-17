@@ -179,6 +179,74 @@ causal_graphs:
         mm/h. The upper weir intercepting colluvial outflow recovered about one-third to one-half
         of the applied rate during quasi-steady conditions. A second weir about 15 m downslope recovered
         more runoff, consistent with flow beneath the first weir through near-surface bedrock.
+- graph_id: harbechy_soil_limestone_field_carbon_dioxide_profile
+  title: Soil-air carbon dioxide above limestone on the Harbechy Plateau
+  description: CO₂ in one Harbechy soil profile rose from about 0.9 vol.% at 0.6 m to 2.9 vol.% at
+    1.7 m. The deepest measurement, at the soil–limestone contact at 2.5 m, was also about 2.9 vol.%.
+  nodes:
+  - node_id: harbechy_soil_limestone_owner
+    label: soil-bedrock interface
+    node_type: HABITAT
+    description: Contact between the base of a soil profile and the rock beneath it.
+    grounding: habitatmech:GOLD.1d9982b7bf
+  - node_id: harbechy_soil_limestone_profile
+    label: Soil gas profile down to limestone in Harbechy borehole PS17-01
+    node_type: HABITAT
+    description: The bottom measurement in this field profile lies at the soil–limestone contact,
+      2.5 m below the surface.
+  - node_id: harbechy_soil_limestone_loess
+    label: Soil-air CO₂ from overlying loess to the top of the basal layer
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Volume fraction of CO₂ measured at 0.6, 1.2 and 1.7 m.
+  - node_id: harbechy_soil_limestone_base
+    label: Soil-air CO₂ at the top and base of the layer over limestone
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Volume fraction of CO₂ at 1.7 and 2.5 m.
+  edges:
+  - edge_id: harbechy_soil_limestone_sampled
+    subject: harbechy_soil_limestone_owner
+    predicate: was_profiled_at
+    object: harbechy_soil_limestone_profile
+    evidence:
+    - reference: DOI:10.3390/app15168907
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Faimon and colleagues followed soil air down to the limestone surface in borehole PS17-01
+        on the Harbechy Plateau, Moravian Karst, Czech Republic. Figure 9 explicitly identifies the
+        lowest gas measurement, at 2.5 m, with the boundary between basal soil and limestone. The
+        shallower points provide depth comparisons within that profile. The investigators drilled
+        the agricultural soil and underlying loess through to limestone. Figure 9 shows four marked
+        depths in a single profile. The caption gives no collection date, replicate count per depth,
+        dispersion or statistical test. The connecting lines interpolate between measurements.
+  - edge_id: harbechy_soil_limestone_depth_increase
+    subject: harbechy_soil_limestone_profile
+    predicate: showed_higher_values_with_depth_for
+    object: harbechy_soil_limestone_loess
+    evidence:
+    - reference: DOI:10.3390/app15168907
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The open symbols in Figure 9 indicate about 0.9 vol.% CO₂ at 0.6 m and 2.0 vol.% at
+        1.2 m in the overlying loess. Soil air reached about 2.9 vol.% where the basal layer began
+        at 1.7 m. These concentrations are approximate readings of the plotted markers.
+  - edge_id: harbechy_soil_limestone_basal_values
+    subject: harbechy_soil_limestone_profile
+    predicate: had_similar_endpoint_values_for
+    object: harbechy_soil_limestone_base
+    evidence:
+    - reference: DOI:10.3390/app15168907
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The two markers at 1.7 m and 2.5 m both indicate about 2.9 vol.% CO₂. The lower one
+        lies at the drawn limestone surface. This gives the two observed endpoints of the 0.8 m basal
+        interval. The authors describe its baseline as 3 vol.% in §5.3. Figure 9 documents one vertical
+        concentration profile. The transition at 1.7 m appears as a change in slope. The space between
+        the basal measurements contains no plotted samples. The profile has no temporal repeats or
+        independently replicated contacts in the figure. Repeated multiwell observations in Figure
+        6, isotopic comparisons among labeled samples in Figure 7 and the calculated drip-water value
+        of 3.8 vol.% have separate sampling or analytical support. Local microbial CO₂ production,
+        organic-matter transfer and flux into bedrock belong to the proposed explanation. This profile
+        measured gas concentration.
 curation_history:
 - timestamp: '2026-12-12T13:23:25Z'
   curator: codex-gpt-6
@@ -218,4 +286,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the two location-specific gradient responses and the independent catchment runoff
     evidence. Scientific review 20261217T032624Z-coos-bay-soil-bedrock-stormflow.
+  llm_assisted: true
+- timestamp: '2026-12-17T22:57:10Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Record the four marked concentrations and the location of the deepest point at the limestone
+    surface. Scientific review 20261217T225622Z-harbechy-soil-limestone-contact-carbon-dioxide.
   llm_assisted: true
