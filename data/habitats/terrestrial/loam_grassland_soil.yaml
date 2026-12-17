@@ -196,6 +196,89 @@ causal_graphs:
         11.6 nmol m⁻² s⁻¹. The authors report peaks 51 ± 12 hours after wetting. These
         repeated observations came from seven droughted monoliths. Mid-June to October
         cumulative emissions were similar in control and drought monoliths.
+- graph_id: hickory_corners_grassland_loam_cellulose_carbon
+  title: Cellulose carbon enters microbial DNA and carbon dioxide in Michigan grassland
+    loam
+  description: Adding labelled cellulose increased carbon dioxide production in Michigan
+    grassland loam. Cellulose-derived carbon also appeared in bacterial and fungal
+    DNA, including a dominant Chaetomium-like fungal cluster in both heavy-DNA libraries.
+  nodes:
+  - node_id: hickory_owner
+    label: loam grassland soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.7e1f0d46a2
+  - node_id: hickory_soil
+    label: Managed grassland loam from Hickory Corners, Michigan
+    node_type: HABITAT
+  - node_id: hickory_addition
+    label: Addition of carbon-13-labelled cellulose to the grassland loam
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: hickory_respiration
+    label: Mineralization of organic carbon to carbon dioxide
+    node_type: COMMUNITY_PROCESS
+  - node_id: hickory_fungi
+    label: Chaetomium-like fungal cluster OTU 209
+    node_type: TAXON
+  - node_id: hickory_bacteria
+    label: Mucilaginibacter-related bacterial cluster OTU 3
+    node_type: TAXON
+  edges:
+  - edge_id: hickory_site_edge
+    subject: hickory_owner
+    predicate: has a studied example in
+    object: hickory_soil
+    evidence:
+    - reference: DOI:10.1128/AEM.07313-11
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The investigators sampled a no-till successional grassland at the Kellogg
+        Biological Station in Hickory Corners, Michigan. Table 1 describes the soil
+        as Kalamazoo/Oshtemo loam.
+  - edge_id: hickory_treatment_edge
+    subject: hickory_soil
+    predicate: was compared with and without
+    object: hickory_addition
+    evidence:
+    - reference: DOI:10.1128/AEM.07313-11
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Adding carbon-13-labelled cellulose doubled mean cumulative carbon dioxide
+        at day 30 relative to unamended grassland loam. The day-five difference in
+        total carbon dioxide was already significant (P < 0.01).
+  - edge_id: hickory_gas_edge
+    subject: hickory_addition
+    predicate: contributed labelled carbon to
+    object: hickory_respiration
+    evidence:
+    - reference: DOI:10.1128/AEM.07313-11
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At day 13, labelled carbon dioxide accounted for 50.0 ± 1.4% of headspace
+        carbon dioxide in the grassland cellulose treatment (mean ± SD, three microcosms).
+  - edge_id: hickory_fungi_edge
+    subject: hickory_addition
+    predicate: contributed carbon recovered in the DNA of
+    object: hickory_fungi
+    evidence:
+    - reference: DOI:10.1128/AEM.07313-11
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The fungal LSU marker cluster OTU 209 accounted for 70.13% and 77.05%
+        of sequences in the two day-30 heavy-DNA libraries from the grassland treatment.
+        Its nearest named sequence matched at 95% identity. The cluster is described
+        as Chaetomium-like.
+  - edge_id: hickory_bacteria_edge
+    subject: hickory_addition
+    predicate: contributed carbon recovered in the DNA of
+    object: hickory_bacteria
+    evidence:
+    - reference: DOI:10.1128/AEM.07313-11
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The bacterial cluster classified as Mucilaginibacter comprised 8.3% and
+        19.9% of sequences in the two grassland heavy-DNA libraries. Stable-isotope
+        labelling establishes access to cellulose-derived carbon, which can include
+        secondary products.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -253,4 +336,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the measured moisture response and transient N₂O efflux pulse following
     rewetting of droughted Kaserstatt meadow loam. Scientific review 20261217T080745Z-kaserstatt-grassland-loam-rewetting.
+  llm_assisted: true
+- timestamp: '2026-12-17T10:16:02Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the grassland-specific isotope evidence and retain the separate measurements
+    from earlier studies. Scientific review 20261217T101530Z-hickory-corners-grassland-loam-cellulose.
   llm_assisted: true
