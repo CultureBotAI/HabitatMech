@@ -154,6 +154,96 @@ causal_graphs:
         Loosened plots were sampled 10 and 25 cm from each side of a tine slot and
         in the closed slot itself at 40 weeks. The control contributed one core per
         plot and depth.
+- graph_id: jaun_pasture_mineral_soil_temperature_and_carbon_turnover
+  title: Temperature effects on respiration and lipid biomass markers in Jaun pasture
+    mineral soil
+  description: In unamended Jaun pasture soil, warmer incubation increased cumulative
+    respiration. The lipid biomass contrast between the coolest and warmest soils
+    changed direction between days 168 and 359.
+  nodes:
+  - node_id: jaun_owner
+    label: pasture mineral soil
+    node_type: HABITAT
+    description: Mineral soil underlying pasture turf.
+    grounding: habitatmech:GOLD.debc272058
+  - node_id: jaun_soil
+    label: Jaun pasture mineral soil at 5–10 cm
+    node_type: HABITAT
+    description: Homogenized mineral soil from one 1 m² pasture sampling area, after
+      removal of the densely rooted surface layer.
+  - node_id: jaun_temperature
+    label: Constant incubation temperature in unamended soil
+    node_type: EXPERIMENTAL_FACTOR
+    description: Three controlled temperatures applied to laboratory jars without
+      added litter.
+  - node_id: jaun_co2
+    label: Cumulative soil CO₂–C release
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Carbon released as carbon dioxide across the incubation, in grams
+      per kilogram of soil.
+  - node_id: jaun_plfa
+    label: Soil phospholipid fatty acid marker concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Sum of the selected microbial marker groups shown in the authors’
+      stacked bars, per unit dry soil.
+  edges:
+  - edge_id: jaun_material
+    subject: jaun_owner
+    object: jaun_soil
+    predicate: has_studied_example
+    evidence:
+    - reference: DOI:10.5194/soil-12-599-2026
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In July 2020 Püntener and colleagues removed the upper 5 cm of densely
+        rooted pasture turf near Jaun, Switzerland, and sampled 5–10 cm mineral soil
+        beneath it. This pasture had persisted for at least approximately 160 years.
+        All sampled pasture soil came from one approximately 1 m² area. Roots were
+        removed, the soil was homogenized and the material was stored for ten months.
+  - edge_id: jaun_comparison
+    subject: jaun_soil
+    object: jaun_temperature
+    predicate: was_studied_under
+    evidence:
+    - reference: DOI:10.5194/soil-12-599-2026
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The investigators incubated the homogenized pasture mineral soil at constant
+        temperatures of 12.5, 16.5 or 20.5 °C. The selected comparison uses only jars
+        without added litter. Conductivity measurements from successive carbon dioxide
+        traps supplied the estimates of cumulative CO₂–C. The authors describe a 360-day
+        incubation, with day 359 recorded for the final sampling in supplementary
+        Table S1 and both deposited workbooks.
+  - edge_id: jaun_respiration
+    subject: jaun_temperature
+    object: jaun_co2
+    predicate: increased
+    evidence:
+    - reference: DOI:10.5194/soil-12-599-2026
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At the final sampling the pasture circles in Fig. 1a show approximately
+        1.1, 4.3 and 7.7 g cumulative CO₂–C per kg soil at 12.5, 16.5 and 20.5 °C,
+        respectively. The figure shows means and SE. The investigators’ workbook contains
+        seven distinct pasture control jars per temperature at day zero and two nonmissing
+        final measurements per temperature. The reported temperature tests (P < 0.001
+        for each warmer regime versus 12.5 °C) include both the pasture and forest
+        soils.
+  - edge_id: jaun_lipid_response
+    subject: jaun_temperature
+    object: jaun_plfa
+    predicate: affected
+    evidence:
+    - reference: DOI:10.5194/soil-12-599-2026
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In the no-litter pasture soil at 12.5 versus 20.5 °C, the summed microbial
+        lipid marker concentrations in Fig. 5b were about 380 versus 225 µg per g
+        dry soil on day 168. On day 359 the corresponding plotted concentrations were
+        about 230 versus 305 µg per g. These estimates use the full heights of the
+        stacked phospholipid fatty acid groups. The investigators’ archive contains
+        one lipid analysis per temperature at day 168 and two at day 359. The panel
+        provides no interval or pairwise significance test.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -198,4 +288,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the 40-week Ruakura field comparison of macroporosity at two pasture
     mineral soil depths after mechanical loosening. Scientific review 20261215T222708Z-ruakura-pasture-soil-macroporosity.
+  llm_assisted: true
+- timestamp: '2026-12-17T14:27:07Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the sampled mineral soil, incubation temperatures and measured cumulative
+    carbon dioxide and microbial lipid endpoints. Scientific review 20261217T142636Z-jaun-pasture-mineral-soil-warming.
   llm_assisted: true
