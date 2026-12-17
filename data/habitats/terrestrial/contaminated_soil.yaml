@@ -291,6 +291,110 @@ causal_graphs:
         samples and 26% from the phosphoric-acid amendment samples. These are the
         two-year pooled means in Fig. 1; the selected fields and dates match the pH
         1.5 comparison.
+- graph_id: nixon_lawn_soil_xylene_mineralization_and_humus_recovery
+  title: Fate of xylene carbon in experimentally contaminated Nixon sandy loam
+  description: Nixon sandy loam mineralized added xylene under laboratory conditions.
+    When para-xylene was one component of a solvent mixture, a smaller fraction of
+    its carbon reached carbon dioxide and a larger fraction was recovered in soil
+    humus.
+  nodes:
+  - node_id: nixon_xylene_owner
+    label: contaminated soil
+    node_type: HABITAT
+    grounding: ENVO:00002116
+  - node_id: nixon_xylene_soil
+    label: Nixon sandy loam experimentally contaminated with xylene
+    node_type: HABITAT
+  - node_id: nixon_xylene_active
+    label: Biologically active soil compared with an abiotic control
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: nixon_xylene_co2
+    label: Carbon dioxide derived from labeled ortho- or para-xylene
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: nixon_xylene_mix
+    label: Para-xylene in a benzene–toluene mixture compared with a higher dose of
+      para-xylene alone
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: nixon_xylene_fraction
+    label: Fraction of applied para-xylene radiocarbon recovered as carbon dioxide
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: nixon_xylene_humus
+    label: Fraction of applied para-xylene radiocarbon recovered in soil humus
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: nixon_xylene_example_edge
+    subject: nixon_xylene_owner
+    predicate: has_studied_example
+    object: nixon_xylene_soil
+    evidence:
+    - reference: DOI:10.1128/AEM.64.12.4924-4929.1998
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Tsao and colleagues collected Nixon sandy loam from a lawn at the New
+        Jersey Agricultural Experiment Station. They added labeled solvent in the
+        laboratory. The source lawn had no known history of hydrocarbon exposure.
+  - edge_id: nixon_xylene_design_edge
+    subject: nixon_xylene_soil
+    predicate: was_compared_under
+    object: nixon_xylene_active
+    evidence:
+    - reference: DOI:10.1128/AEM.64.12.4924-4929.1998
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In soil dosed with either xylene isomer alone, vapor depletion approached
+        completion by day 13 and solvent-derived carbon dioxide was detected. Abiotic
+        controls yielded no measurable labeled carbon dioxide. Figure 2 reports means
+        and standard deviations for three active samples. The abiotic controls were
+        unreplicated.
+  - edge_id: nixon_xylene_co2_edge
+    subject: nixon_xylene_active
+    predicate: supported_measurable_production_of
+    object: nixon_xylene_co2
+    evidence:
+    - reference: DOI:10.1128/AEM.64.12.4924-4929.1998
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In soil dosed with either xylene isomer alone, vapor depletion approached
+        completion by day 13 and solvent-derived carbon dioxide was detected. Abiotic
+        controls yielded no measurable labeled carbon dioxide. Figure 2 reports means
+        and standard deviations for three active samples. The abiotic controls were
+        unreplicated.
+  - edge_id: nixon_xylene_mix_edge
+    subject: nixon_xylene_soil
+    predicate: underwent
+    object: nixon_xylene_mix
+    evidence:
+    - reference: DOI:10.1128/AEM.64.12.4924-4929.1998
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At the same total solvent loading, each component of the three-solvent
+        mixture had one-third the single-solvent dose. With benzene and toluene present,
+        38% of applied para-xylene radiocarbon was recovered as carbon dioxide, a
+        lower fraction than for para-xylene alone.
+  - edge_id: nixon_xylene_fraction_edge
+    subject: nixon_xylene_mix
+    predicate: yielded_a_lower
+    object: nixon_xylene_fraction
+    evidence:
+    - reference: DOI:10.1128/AEM.64.12.4924-4929.1998
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At the same total solvent loading, each component of the three-solvent
+        mixture had one-third the single-solvent dose. With benzene and toluene present,
+        38% of applied para-xylene radiocarbon was recovered as carbon dioxide, a
+        lower fraction than for para-xylene alone.
+  - edge_id: nixon_xylene_humus_edge
+    subject: nixon_xylene_mix
+    predicate: yielded_a_higher
+    object: nixon_xylene_humus
+    evidence:
+    - reference: DOI:10.1128/AEM.64.12.4924-4929.1998
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: After four weeks a larger share of para-xylene carbon was recovered in
+        the soil humus fraction from the mixture than from the single-solvent treatment.
+        The authors measured the distribution of radiocarbon and proposed a mechanism
+        for its incorporation. The para-xylene dose differed between treatments.
 curation_history:
 - timestamp: '2026-08-12T00:00:00Z'
   curator: claude-opus-5
@@ -358,4 +462,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the matched field comparison of lead fractions released from phosphate-amended
     and control soil at the two reported extraction pH values. Scientific review 20261216T133112Z-joplin-field-soil-phosphate.
+  llm_assisted: true
+- timestamp: '2026-12-17T13:20:36Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add measured xylene carbon partitioning from the Nixon soil experiment.
+    Scientific review 20261217T132011Z-nixon-soil-xylene-isomer-carbon-fate.
   llm_assisted: true
