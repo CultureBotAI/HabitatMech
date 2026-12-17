@@ -64,6 +64,75 @@ causal_graphs:
         This is a qualitative experimental response without within-source replication
         or a statistical effect estimate. Technical sequencing replicates do not replicate
         treatments; endpoint taxon abundance does not identify the causal mediator.
+- graph_id: carbondale_mine_wetland_ochre_transformation
+  title: Schwertmannite conversion to goethite in Carbondale wetland ochre
+  description: In a wetland receiving acid mine drainage, ochre near the inlet had
+    more schwertmannite toward the surface and more goethite at depth. Repeat coring
+    documented a further change in the mineral inventory. The authors used these observations
+    to estimate how rapidly schwertmannite converted to goethite.
+  nodes:
+  - node_id: carbondale_ochre_owner
+    label: mine drainage-associated environmental material
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.acc3f2cd61
+  - node_id: carbondale_ochre_core
+    label: Inlet ochre deposits near Carbondale
+    node_type: HABITAT
+  - node_id: carbondale_ochre_depth
+    label: Vertical change in schwertmannite and goethite proportions
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: carbondale_ochre_dates
+    label: Lower schwertmannite abundance at depth in 2000
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: carbondale_ochre_rate
+    label: Estimated rate of schwertmannite conversion to goethite
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: carbondale_ochre_setting_edge
+    subject: carbondale_ochre_owner
+    predicate: includes
+    object: carbondale_ochre_core
+    evidence:
+    - reference: DOI:10.1016/j.gca.2003.10.038
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Gagliano and colleagues collected ochre near the inlet to the first treatment
+        cell in 1996 and 2000. About 33 cm of sediment had accumulated at the sampling
+        site by 1996.
+  - edge_id: carbondale_ochre_profile_edge
+    subject: carbondale_ochre_core
+    predicate: exhibited
+    object: carbondale_ochre_depth
+    evidence:
+    - reference: DOI:10.1016/j.gca.2003.10.038
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the 1996 core, schwertmannite accounted for nearly all of the mineral
+        mass at the surface and roughly 10% at the base. Goethite increased from about
+        5% to 80% over the same depth interval.
+  - edge_id: carbondale_ochre_repeat_edge
+    subject: carbondale_ochre_core
+    predicate: showed
+    object: carbondale_ochre_dates
+    evidence:
+    - reference: DOI:10.1016/j.gca.2003.10.038
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Below the top 6 cm, sediment contained more schwertmannite in 1996 than
+        at corresponding depths in 2000. The authors used selective dissolution and
+        X-ray diffraction to characterize the minerals.
+  - edge_id: carbondale_ochre_rate_edge
+    subject: carbondale_ochre_dates
+    predicate: informed the later estimate of
+    object: carbondale_ochre_rate
+    evidence:
+    - reference: DOI:10.1016/j.gca.2003.10.038
+      evidence_source: COMPUTATIONAL
+      supports: SUPPORT
+      notes: Assuming continued early deposition and formation of all goethite from
+        schwertmannite, the authors calculated a minimum rate of 30 mol/m³/year over
+        1990–1996. The change in the core inventory gave an approximate rate of 10
+        mol/m³/year over 1996–2000.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -114,4 +183,10 @@ curation_history:
     a specific microbial mediator. Retain the intervention, measurement and inference
     limits in the reviewed overlay. This example does not establish comprehensive
     habitat mechanism coverage.
+  llm_assisted: true
+- timestamp: '2026-12-17T08:33:17Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the mineral profiles and the inventory-based conversion estimate for
+    the inlet ochre. Scientific review 20261217T083306Z-mine-drainage-wetland-ochre.
   llm_assisted: true
