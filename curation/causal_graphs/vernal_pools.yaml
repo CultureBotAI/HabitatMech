@@ -115,6 +115,75 @@ causal_graphs:
       supports: SUPPORT
       notes: Electrodes at 5 cm often recorded redox potentials in the 200–300 mV range. The published
         abstract does not provide a flooded-versus-dry effect estimate.
+- graph_id: travis_vernal_pool_basin_soil_after_restoration
+  title: Soil carbon and nitrogen in created and natural California vernal pools
+  description: About twelve years after basin excavation, soil from the created vernal pools had
+    a lower carbon-to-nitrogen ratio and lower microbial biomass carbon than the native-dominated
+    natural reference pools.
+  nodes:
+  - node_id: travis_vernal_soil_material
+    label: vernal pool wetland soil
+    node_type: HABITAT
+    description: Bulk soil from the bottoms of seasonally flooded pool basins at Travis Air Force
+      Base, California.
+    grounding: habitatmech:GOLD.30027d024a
+  - node_id: travis_vernal_soil_basins
+    label: Created, invaded natural, and native-dominated natural pool basins
+    node_type: HABITAT
+    description: Three field settings within one meadow, classified by basin history and vegetation
+      at sampling.
+  - node_id: travis_vernal_soil_ratio
+    label: Bottom-soil carbon-to-nitrogen mass ratio
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Ratio of elemental carbon and nitrogen measured in bulk soil.
+  - node_id: travis_vernal_soil_biomass
+    label: Soil microbial biomass carbon per gram of dry soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The amount of microbial carbon recovered by the biomass extraction assay, expressed
+      on a dry-soil mass basis.
+  edges:
+  - edge_id: travis_vernal_soil_settings
+    subject: travis_vernal_soil_material
+    predicate: was_sampled_across
+    object: travis_vernal_soil_basins
+    evidence:
+    - reference: PMID:34804465
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In one 15-ha meadow, the authors compared 24 pools. The created pools had been excavated
+        by removing about 20 cm of topsoil in 1999 and seeded. By the sampling date they were dominated
+        by invasive grasses. The natural pools included invaded and native-dominated reference sites.
+        In April 2011 one 125-cm³ sample was collected from each pool bottom, transition and edge.
+        The Methods assign microbial biomass sampling to the pool bottoms. The published data provide
+        complete bottom-labelled values for the created and native-dominated reference pools.
+  - edge_id: travis_vernal_soil_composition
+    subject: travis_vernal_soil_basins
+    predicate: differed_in
+    object: travis_vernal_soil_ratio
+    evidence:
+    - reference: PMID:34804465
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the three classes, created, naturally invaded and naturally native-dominated reference,
+        the respective mean bottom-soil C:N mass ratios were 10.37, 11.88, 11.40, calculated from
+        the original soil archive. Figure 4A and the published mixed model combine all three sampling
+        positions. The Results report ratios of 10.7, 11.8 and 11.7 in the same order, with lower
+        C:N in the created pools (F₂,₆₈ = 11.9, P < 0.001). The study gives no separate significance
+        test for the bottom-only ratios.
+  - edge_id: travis_vernal_soil_carbon
+    subject: travis_vernal_soil_basins
+    predicate: differed_in
+    object: travis_vernal_soil_biomass
+    evidence:
+    - reference: PMID:34804465
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: For eight created pool bottoms and seven native-dominated natural reference pool bottoms,
+        mean microbial biomass carbon was 4.983 and 6.717 mg C/g dry soil, respectively, calculated
+        from individual observations in the archive. Both classes have one recorded value per sampled
+        bottom. The published three-class comparison gave F₂,₂₁ = 4.6, P = 0.02. Figure 4B shows
+        the 95% interval for created pools below the natural reference, with the interval for naturally
+        invaded pools including zero.
 curation_history:
 - timestamp: '2026-12-10T22:15:31Z'
   curator: codex-gpt-6
@@ -129,4 +198,11 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the observed Oregon hydrology and shallow redox measurements while preserving the
     earlier nitrate assay. Scientific review 20261216T005504Z-oregon-vernal-pool-soil-hydrology.
+  llm_assisted: true
+- timestamp: '2026-12-17T04:18:31Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the April 2011 comparison of created and natural vernal-pool basin soil carbon at
+    Travis Air Force Base, based on the measured field soil and original data (PMID:34804465). Scientific
+    review 20261217T041342Z-travis-vernal-pool-bottom-soil.
   llm_assisted: true
