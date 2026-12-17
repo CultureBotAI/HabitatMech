@@ -36,6 +36,12 @@ curation_history:
   changes: Add the Thurston phosphorus fertilization contrast and incubation-estimated active carbon
     fraction in a tropical forest mineral A horizon. Scientific review 20261216T021639Z-thurston-a-horizon-fertilization.
   llm_assisted: true
+- timestamp: '2026-12-17T17:03:07Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add measured moisture and carbon mineralization on the Uaupés A horizon. Scientific review
+    20261217T170237Z-uaupes-tropical-a-horizon-respiration.
+  llm_assisted: true
 causal_graphs:
 - graph_id: tropical_forest_a_pendall2008_incubation_carbon_mineralization
   title: 'Tropical forest A horizon: carbon mineralization inferred from root-removed incubations'
@@ -214,3 +220,83 @@ causal_graphs:
         no P value for the phosphorus-only versus control pair. The figure caption gives errors as
         one standard error and lists n = 10, distinct from the four field plots per treatment described
         in Methods.
+- graph_id: uaupes_tropical_forest_a_horizon_water_adjustment_and_respiration
+  title: Water adjustment and carbon mineralization in the Uaupés tropical forest A horizon
+  description: An aliquot of the forest A horizon that underwent saturation and drainage had lower
+    water content and cumulative respiratory carbon loss than soil held at its collection moisture.
+  nodes:
+  - node_id: uaupes_a_owner
+    label: tropical forest soil A horizon
+    node_type: HABITAT
+    description: Mineral A horizon of a tropical forest soil.
+    grounding: habitatmech:GOLD.160a1f9808
+  - node_id: uaupes_a_soil
+    label: Uaupés forest A-horizon composite
+    node_type: HABITAT
+    description: One field composite spanning the 0–20 cm A horizon of a sandy Podzol beneath evergreen
+      forest.
+  - node_id: uaupes_a_treatment
+    label: Soil retained at collection moisture or saturated and drained before incubation
+    node_type: EXPERIMENTAL_FACTOR
+    description: Preparation of comparable aliquots of a single disturbed forest soil sample.
+  - node_id: uaupes_a_water
+    label: Water content at the beginning of incubation
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Gravimetric water content of the A-horizon aliquots.
+  - node_id: uaupes_a_respiration
+    label: Cumulative carbon mineralization during incubation
+    node_type: COMMUNITY_PROCESS
+    description: Carbon dioxide release measured during incubation of the sampled soil.
+  edges:
+  - edge_id: uaupes_a_field
+    subject: uaupes_a_owner
+    predicate: has_field_example
+    object: uaupes_a_soil
+    evidence:
+    - reference: DOI:10.1016/j.mex.2020.101039
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the Upper Rio Negro basin, Brazil, the investigators sampled the full 20 cm thickness
+        of the sandy A horizon of a Podzol on a slope toward the Uaupés River, under evergreen Campinarana
+        Florestada. They combined the disturbed material into one sample. Table 1 gives 1.9% soil
+        organic carbon and 18% water by weight at collection.
+  - edge_id: uaupes_a_design
+    subject: uaupes_a_soil
+    predicate: provided_aliquots_for
+    object: uaupes_a_treatment
+    evidence:
+    - reference: DOI:10.1016/j.mex.2020.101039
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The investigators compared aliquots of the same field composite. Five series retained
+        collection moisture and began incubation after 0, 3, 6, 9 or 12 days of refrigerated storage.
+        A separate aliquot underwent saturation, drainage on a tension table and seven days of stabilization
+        at room temperature before its respiration measurements began.
+  - edge_id: uaupes_a_moisture
+    subject: uaupes_a_treatment
+    predicate: resulted_in_different
+    object: uaupes_a_water
+    evidence:
+    - reference: DOI:10.1016/j.mex.2020.101039
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The original-moisture aliquots stayed at 18% water by weight across the storage interval.
+        The A-TT aliquot had 10% water by weight at the beginning of the respiration measurement.
+        The tension-table treatment also changed the wetting history and the duration at room temperature.
+  - edge_id: uaupes_a_loss
+    subject: uaupes_a_treatment
+    predicate: showed_lower_after_water_adjustment
+    object: uaupes_a_respiration
+    evidence:
+    - reference: DOI:10.1016/j.mex.2020.101039
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Near incubation day 250 in Figure 1, the A0 curve for original-moisture soil incubated
+        on the sampling day indicates about 3.8% carbon emitted, compared with about 3.0% on the
+        A-TT curve. These are approximate readings on the original cumulative carbon-emission axis.
+        Each curve represents an aliquot of the Uaupés A-horizon composite. The authors report 26%
+        lower terminal carbon mineralization for the tension-table A-horizon aliquot relative to
+        aliquots kept at their collection moisture. They report no systematic ordering with the 0–12-day
+        storage delay at original moisture. The Methods describe gas sampling through day 520. Figure
+        1 shows the A-TT curve ending near day 260 and A0 near day 310; the prose gives no common
+        measurement date for the 26% comparison.
