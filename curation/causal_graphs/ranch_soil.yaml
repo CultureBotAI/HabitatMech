@@ -21,6 +21,12 @@ curation_history:
     North Texas cattle ranches. Teague et al. (2011), Table 4, DOI 10.1016/j.agee.2011.03.009. Scientific
     review reviews/structured/20261216T010437Z-north-texas-ranch-soil-comparison/review.yaml.
   llm_assisted: true
+- timestamp: '2026-12-17T11:48:08Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the repeated Buck Island Ranch comparison of soil microbial carbon and nitrogen pools.
+    Scientific review 20261217T114723Z-buck-island-ranch-soil-microbial-biomass.
+  llm_assisted: true
 causal_graphs:
 - graph_id: ranch_soil_ryals2013_wetting_co2_response
   title: Wetting dry livestock-grazed soil produces a short carbon-dioxide pulse
@@ -137,3 +143,70 @@ causal_graphs:
       evidence_source: FIELD_STUDY
       supports: SUPPORT
       notes: Sections 2.4–2.5, Results 3.1 and Table 4. Estimated sediment loss under simulated rain was 18.0 g/m² on heavy-continuous plots and 4.0 g/m² on multipaddock plots, with different letters at p < 0.05. The three plots per treatment at each site were sampled in fall 2008 or, at the replacement Parker site, spring 2009.
+- graph_id: buck_island_ranch_grazing_and_soil_microbial_biomass
+  title: Grazing history and soil microbial biomass in semi-native pasture at Buck Island Ranch
+  description: In two June surveys at Buck Island Ranch, soil in heavily grazed bahiagrass patches
+    contained more microbial biomass carbon and nitrogen than soil from pasture where cattle had
+    been excluded since 1996. These are local comparisons among selected patches within one ranch.
+  nodes:
+  - node_id: buck_island_owner
+    label: ranch soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.b102e734ce
+  - node_id: buck_island_soil
+    label: Surface soil from bahiagrass pasture at Buck Island Ranch
+    node_type: HABITAT
+  - node_id: buck_island_grazing
+    label: Heavy cattle grazing versus long-term pasture exclusion
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: buck_island_carbon
+    label: Microbial biomass carbon per gram of pasture soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: buck_island_nitrogen
+    label: Microbial biomass nitrogen per gram of pasture soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: buck_island_material_edge
+    subject: buck_island_owner
+    predicate: has_studied_example
+    object: buck_island_soil
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2005.12.019
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: On 6 June 2002 and 3 June 2003, investigators sampled the unfertilized semi-native pasture
+        at Buck Island Ranch, Florida, following its winter grazing seasons. Each observation combined
+        twelve soil cores taken to 20 cm depth within a 1 m² bahiagrass quadrat.
+  - edge_id: buck_island_occasion_edge
+    subject: buck_island_soil
+    predicate: was_sampled_across
+    object: buck_island_grazing
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2005.12.019
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At each visit, ten quadrats per grazing condition were sampled along transects with
+        5 m between plot centers. Heavily grazed patches had visibly clipped leaf blades. The comparison
+        pastures had excluded cattle since 1996. All plots were at least 1 m from visible manure.
+  - edge_id: buck_island_carbon_edge
+    subject: buck_island_grazing
+    predicate: was_associated_with_higher
+    object: buck_island_carbon
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2005.12.019
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Soil microbial biomass C in grazed and ungrazed patches averaged 292.14 and 209.62 µg
+        C/g soil in June 2002, then 697.91 and 331.73 µg C/g soil in June 2003. Table 1 marks the
+        within-date ANOVA comparisons P ≤ 0.05 and P ≤ 0.01, respectively.
+  - edge_id: buck_island_nitrogen_edge
+    subject: buck_island_grazing
+    predicate: was_associated_with_higher
+    object: buck_island_nitrogen
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2005.12.019
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Soil microbial biomass N in grazed and ungrazed patches averaged 64.47 and 37.04 µg
+        N/g soil in June 2002, then 104.70 and 51.80 µg N/g soil in June 2003. Both comparisons used
+        ten quadrat composites per arm. Table 1 marks P ≤ 0.05 and P ≤ 0.01, respectively.
