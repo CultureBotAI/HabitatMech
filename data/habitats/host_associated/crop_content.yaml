@@ -8,6 +8,116 @@ source_attestations:
   source_id: gold.ecosystem:7426
   source_label: Crop content
   source_path: Host-associated > Birds > Digestive system > Esophagus > Crop content
+causal_graphs:
+- graph_id: tambopata_macaw_crop_content_minerals_by_visible_soil
+  title: Visible soil and mineral concentrations in scarlet macaw chick crop contents
+    at Tambopata
+  description: Macaw crop contents with visible soil had higher sodium and iron concentrations
+    and lower phosphorus than contents without visible soil. Copper showed no detectable
+    difference. These were observations of naturally provisioned meals. The study
+    compiled available soil-mineral concentrations from earlier geophagy studies and
+    estimated soil totals using published extraction efficiencies. It did not weigh
+    the soil coating or directly measure the absorbed mineral dose or the fraction
+    of each chick’s dietary mineral intake supplied by soil.
+  nodes:
+  - node_id: tambopata_crop_record
+    label: Crop content
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.57a0497838
+  - node_id: tambopata_crop_material
+    label: Crop contents of free-living scarlet macaw chicks at Tambopata
+    node_type: HABITAT
+  - node_id: tambopata_crop_soil
+    label: Visible adhering soil in crop contents compared with no visible soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: tambopata_crop_sodium
+    label: Sodium mass fraction in dry crop contents
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: tambopata_crop_iron
+    label: Total iron concentration in dry crop contents
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: tambopata_crop_phosphorus
+    label: Phosphorus mass fraction in dry crop contents
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: tambopata_crop_copper
+    label: Copper concentration in dry crop contents
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: tambopata_crop_edge_example
+    subject: tambopata_crop_record
+    predicate: has_studied_example
+    object: tambopata_crop_material
+    evidence:
+    - reference: PMID:20496602
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: From January to March 2005, Brightsmith and colleagues examined 48 samples
+        of crop contents from 10 free-living scarlet macaw chicks (Ara macao) in seven
+        nests at Tambopata, southeastern Peru. The chicks were 13–77 days old. The
+        chicks’ parents provisioned the meals.
+  - edge_id: tambopata_crop_edge_comparison
+    subject: tambopata_crop_material
+    predicate: was_compared_by
+    object: tambopata_crop_soil
+    evidence:
+    - reference: PMID:20496602
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: 'Soil was visible in 19% of the 48 field samples, often as a coating
+        of clay-rich mud on food. The material adhered too strongly to weigh separately.
+        The comparison used visible soil versus no visible soil, so small undetected
+        amounts could occur in the latter group. Thirteen field samples were assayed
+        individually. The other 35 contributed to 17 composites: nine combined material
+        from nestmates sampled on the same day, and eight included chicks from different
+        nests. Table 2 counts analytical samples; individual chicks and nests recur.
+        The authors did not assign soil exposure or match food composition between
+        groups.'
+  - edge_id: tambopata_crop_edge_sodium
+    subject: tambopata_crop_soil
+    predicate: was_associated_with_higher
+    object: tambopata_crop_sodium
+    evidence:
+    - reference: PMID:20496602
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Mean sodium was 0.057% of dry crop contents with visible soil (8 analytical
+        samples) and 0.012% without visible soil (22 samples), P<0.001. Table 2 prints
+        an inconsistent SD of 0.970% for the latter group; only the sodium means are
+        reported here.
+  - edge_id: tambopata_crop_edge_iron
+    subject: tambopata_crop_soil
+    predicate: was_associated_with_higher
+    object: tambopata_crop_iron
+    evidence:
+    - reference: PMID:20496602
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Iron averaged 8,286 ± 7,601 ppm in dry crop contents with visible soil
+        (8 samples) and 236 ± 240 ppm without (21 samples), P<0.001. The values are
+        means ± SD. Acid digestion measures iron in the recovered material, including
+        soil particles.
+  - edge_id: tambopata_crop_edge_phosphorus
+    subject: tambopata_crop_soil
+    predicate: was_associated_with_lower
+    object: tambopata_crop_phosphorus
+    evidence:
+    - reference: PMID:20496602
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Phosphorus averaged 0.35 ± 0.14% of dry crop contents with visible soil
+        (8 samples) and 0.52 ± 0.10% without (21 samples), P<0.001. Values are means
+        ± SD.
+  - edge_id: tambopata_crop_edge_copper
+    subject: tambopata_crop_soil
+    predicate: showed_no_detectable_difference_in
+    object: tambopata_crop_copper
+    evidence:
+    - reference: PMID:20496602
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Copper averaged 15 ± 4 ppm in dry crop contents with visible soil (8
+        samples) and 15 ± 6 ppm without (21 samples), P>0.05. Table 2 reports means
+        ± SD and no detectable group difference.
 curation_history:
 - timestamp: '2026-08-12T00:00:00Z'
   curator: claude-opus-5
@@ -33,3 +143,10 @@ curation_history:
     retaining independent genera and source observations. This does not settle generic
     cortex identity or equivalent avian crop sources. Exact target habitatmech:GOLD.57a0497838.
     Other identity and mapping findings remain separate.'
+- timestamp: '2026-12-17T19:03:57Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the independent Tambopata field comparison of mineral concentrations
+    in avian crop contents stratified by visible adhering soil. Scientific review
+    20261217T190339Z-tambopata-macaw-crop-contents-and-soil.
+  llm_assisted: true
