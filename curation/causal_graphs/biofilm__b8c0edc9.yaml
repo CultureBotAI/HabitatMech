@@ -28,6 +28,12 @@ curation_history:
   changes: Append the ex situ rewetting comparison of intergranular biomaterial and pore fractions
     in intact Gurbantunggut crust material. Scientific review 20261216T204719Z-gurbantunggut-soil-particle-biofilm.
   llm_assisted: true
+- timestamp: '2026-12-17T15:57:06Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the La Cage field source, laboratory light comparison, film and pigment, hydrolytic
+    activity and two aggregate stability outcomes. Scientific review 20261217T155615Z-la-cage-soil-aggregate-biofilms.
+  llm_assisted: true
 causal_graphs:
 - graph_id: soil_biofilm_hu2026_inoculation_eps_water_sorption
   title: Bacterial inoculation increases extractable matrix material and alters dry-soil water
@@ -178,3 +184,126 @@ causal_graphs:
         37.3% dry to 15.9% after rewetting. Figure 4G gives means and standard deviations for the
         three subsamples and marks the difference at P < 0.05. The denominator is the analyzed crust
         volume, including mineral grains.
+- graph_id: la_cage_aggregate_biofilms_light_pigment_and_stability
+  title: Light exposure, photosynthetic films and aggregate stability in French agricultural topsoil
+  description: After 50 days, aggregates from organically managed soil at La Cage had visible photosynthetic
+    films under light, more chlorophyll and higher aggregate-associated hydrolytic activity than
+    aggregates kept in darkness. The illuminated aggregates also retained a larger fraction of their
+    dry mass above 2 mm in the slow-wetting test.
+  nodes:
+  - node_id: la_cage_soil_owner
+    label: soil biofilm
+    node_type: HABITAT
+    description: Biofilm on soil particles or aggregates.
+    grounding: habitatmech:GOLD.331b32cbb4
+  - node_id: la_cage_soil_material
+    label: La Cage topsoil aggregates from organic winter-wheat interrows
+    node_type: HABITAT
+    description: Field-collected agricultural soil aggregates with minimal visible crust before the
+      treatment.
+  - node_id: la_cage_soil_exposure
+    label: Light exposure or continuous darkness
+    node_type: EXPERIMENTAL_FACTOR
+    description: Matched 50-day microcosm treatments on the organic soil.
+  - node_id: la_cage_soil_pigment
+    label: Photosynthetic film appearance and aggregate chlorophyll a
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Visible surface films and chlorophyll a concentration per gram of dry aggregate
+      soil.
+  - node_id: la_cage_soil_activity
+    label: Aggregate-associated hydrolytic activity
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Fluorescein diacetate hydrolysis measured on aggregate soil.
+  - node_id: la_cage_soil_fraction
+    label: Dry mass fraction retained above 2 mm
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Percentage of starting aggregate mass recovered in the largest size class after
+      slow wetting.
+  - node_id: la_cage_soil_diameter
+    label: Mean weight diameter after aggregate breakdown
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Mass-weighted diameter in millimetres of aggregate size fractions after each test.
+  edges:
+  - edge_id: la_cage_soil_material
+    subject: la_cage_soil_owner
+    predicate: has_studied_example
+    object: la_cage_soil_material
+    evidence:
+    - reference: DOI:10.3389/fmicb.2019.01319
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In March 2015 Crouzet and colleagues collected 0–2 cm soil from winter-wheat interrows
+        at La Cage, Versailles, France. The source plots had about 20 years of cropping-system history.
+        Within each plot the authors combined samples from multiple locations. This comparison uses
+        the 3.15–5 mm aggregates from the organically managed soil. The day-zero reference aggregates
+        had minimal visible photosynthetic crust.
+  - edge_id: la_cage_soil_design
+    subject: la_cage_soil_material
+    predicate: provided_material_for
+    object: la_cage_soil_exposure
+    evidence:
+    - reference: DOI:10.3389/fmicb.2019.01319
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: For the organic field soil, three replicate microcosms per condition received a daily
+        light period or continuous darkness. After 50 days, the authors sampled the upper centimetre
+        of aggregates in each microcosm. The 50 days describe the experimental exposure. The field
+        ages of individual films and the number of source plots represented in each treatment mean
+        were unspecified.
+  - edge_id: la_cage_soil_surface
+    subject: la_cage_soil_exposure
+    predicate: changed_surface_film_and_pigment
+    object: la_cage_soil_pigment
+    evidence:
+    - reference: DOI:10.3389/fmicb.2019.01319
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At day 50, photosynthetic films were visible on illuminated organic-soil aggregates
+        in Figure 1A, while dark-incubated aggregates had no visible algal growth in Figure 1C. In
+        Figure 2A the pale bars labelled organic soil read approximately 0.1 and 6.2 µg chlorophyll
+        a per g dry soil for dark and light treatments. The patterned conventional light bar reads
+        about 5.2. The Results reverse the two cropping-system light values, assigning 5.2 to organic
+        and 6.2 to conventional. The authors described the dark measurements as close to the quantification
+        limit. Developing moss rhizoids also occurred on the aggregates.
+  - edge_id: la_cage_soil_esterase
+    subject: la_cage_soil_exposure
+    predicate: increased_hydrolytic_activity_under_light
+    object: la_cage_soil_activity
+    evidence:
+    - reference: DOI:10.3389/fmicb.2019.01319
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In Figure 2C the organic-soil means for fluorescein diacetate hydrolysis are approximately
+        0.41 mU per g dry soil under darkness and 0.63 under light at day 50 (means ± SD across three
+        microcosms, different significance letters). The Results give a 62.2% increase for the organic
+        soil. The plotted bars imply roughly 54% when their approximate heights are used. The assay
+        measures aggregate-associated hydrolytic activity. The incubation-condition × cropping-system
+        interaction across the full study had P = 0.206.
+  - edge_id: la_cage_soil_stability
+    subject: la_cage_soil_exposure
+    predicate: increased_retained_coarse_fraction_under_light
+    object: la_cage_soil_fraction
+    evidence:
+    - reference: DOI:10.3389/fmicb.2019.01319
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: After slow wetting on day 50, aggregates larger than 2 mm accounted for 2.3 ± 0.7% of
+        the initial dry aggregate mass for dark-exposed organic soil and 21.5 ± 4.8% for light-exposed
+        soil (Table 2). Means ± SD across three microcosms. The authors tested three subsamples per
+        microcosm per breakdown method.
+  - edge_id: la_cage_soil_size
+    subject: la_cage_soil_exposure
+    predicate: increased_mean_weight_diameter_under_light
+    object: la_cage_soil_diameter
+    evidence:
+    - reference: DOI:10.3389/fmicb.2019.01319
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Mean weight diameter after slow wetting was 0.68 ± 0.03 mm for the dark treatment and
+        1.24 ± 0.11 mm for light. After fast wetting the corresponding values were 0.31 ± 0.02 and
+        0.75 ± 0.09 mm. Separate measurements after mechanical breakdown were 0.56 ± 0.04 and 1.02
+        ± 0.09 mm (Table 2, mean ± SD, three microcosms per condition). The authors reported distinct
+        letter groups for the organic-soil light and dark contrasts in Table 2. Its footnote names
+        a Tukey comparison and the general Methods names Bonferroni adjustment. Aggregate size and
+        pigment were measured on material from the same experiment. The experiment leaves contributions
+        of particular organisms or matrix constituents to the change in stability unresolved.
