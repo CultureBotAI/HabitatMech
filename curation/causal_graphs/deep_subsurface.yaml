@@ -69,6 +69,73 @@ causal_graphs:
         possible dead-cell DNA and earlier groundwater contamination. No sulfate-reduction,
         methanogenesis, taxon-specific growth or in situ stimulation claim follows from this
         DNA-marker response.'
+- graph_id: kidd_creek_deep_fracture_fluid_tracers
+  title: Noble gases distinguish deep fracture waters at Kidd Creek
+  description: Argon isotope ratios differed between fracture waters at 2.4 and 2.9 km at Kidd Creek.
+    Repeat sampling at the shallower level found a lower radiogenic argon signature. Residence times
+    inferred from the noble gases also differed between the sampled fluids.
+  nodes:
+  - node_id: kidd_fracture_owner
+    label: deep terrestrial subsurface environment
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.151ba43519
+  - node_id: kidd_fracture_water
+    label: Fracture waters sampled at 2.4 and 2.9 km
+    node_type: HABITAT
+  - node_id: kidd_fracture_ratio
+    label: Argon isotope ratio in samples from each level
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: kidd_fracture_repeat
+    label: Lower argon isotope ratio at the resampled 2.4 km level
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: kidd_fracture_residence
+    label: Modelled mean residence times of the sampled waters
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: kidd_fracture_site_edge
+    subject: kidd_fracture_owner
+    predicate: contains
+    object: kidd_fracture_water
+    evidence:
+    - reference: DOI:10.1016/j.gca.2017.10.022
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Warr and colleagues sampled fracture fluids through boreholes at 2.4 and 2.9 km depth
+        in the Canadian Shield at Kidd Creek. They sampled two boreholes per level, with two collections
+        from each of the deeper boreholes.
+  - edge_id: kidd_fracture_argon_edge
+    subject: kidd_fracture_water
+    predicate: differed in
+    object: kidd_fracture_ratio
+    evidence:
+    - reference: DOI:10.1016/j.gca.2017.10.022
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The gas samples had mean ⁴⁰Ar/³⁶Ar ratios of 15,100 at 2.4 km and 102,000 at 2.9 km.
+        The two levels intersected different fracture systems. Depth was not manipulated.
+  - edge_id: kidd_fracture_repeat_edge
+    subject: kidd_fracture_water
+    predicate: showed
+    object: kidd_fracture_repeat
+    evidence:
+    - reference: DOI:10.1016/j.gca.2017.10.022
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At the 2.4 km level, the average ⁴⁰Ar/³⁶Ar ratio fell from 31,100 in the earlier sampling
+        to 15,100 in the follow-up. The team interprets the change during continued discharge as
+        a change in the mixture of fluids reaching the boreholes.
+  - edge_id: kidd_fracture_residence_edge
+    subject: kidd_fracture_water
+    predicate: yielded distinct estimates of
+    object: kidd_fracture_residence
+    evidence:
+    - reference: DOI:10.1016/j.gca.2017.10.022
+      evidence_source: COMPUTATIONAL
+      supports: SUPPORT
+      notes: At 2.4 km the authors’ recalculated mean residence time for the earlier fluid was 1,240
+        Ma and the value for the later sampling was 387 Ma. At 2.9 km they estimated 1,741 Ma. These
+        averages combine radiogenic noble gas systems under production and porosity assumptions;
+        they describe mixtures of fracture water.
 curation_history:
 - timestamp: '2026-12-12T13:17:53Z'
   curator: codex-gpt-6
@@ -82,4 +149,10 @@ curation_history:
     deep aquifer or reproduce native pressure and substrate conditions. Retain the intervention,
     measurement and inference limits in the reviewed overlay. This example does not establish
     comprehensive habitat mechanism coverage.
+  llm_assisted: true
+- timestamp: '2026-12-17T08:32:04Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the two-level field comparison, the resampling result and the model-dependent fluid
+    residence times. Scientific review 20261217T083154Z-kidd-creek-deep-fracture-fluids.
   llm_assisted: true
