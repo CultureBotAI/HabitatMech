@@ -174,6 +174,87 @@ causal_graphs:
       supports: SUPPORT
       notes: At 100 cm, suction was generally about 10–20 kPa higher in the bare or cropped turf
         than under clump grass.
+- graph_id: yangtze_riverside_soil_and_nearshore_sediment_lipid_markers
+  title: Microbial lipid markers in Yangtze riverbank soil and nearshore sediment
+  description: Across 38 sites on the Yangtze, bank soil had a median total phospholipid fatty acid
+    concentration of about 12 nmol per gram of dry material. Nearby sediment had a median of 4–5
+    nmol per gram. The fungal-to-bacterial marker ratio was higher on the banks, while the Gram-positive
+    to Gram-negative marker ratio was lower.
+  nodes:
+  - node_id: yangtze_riverside_soil_owner
+    label: riverside soil
+    node_type: HABITAT
+    description: Soil along the margin of a river.
+    grounding: habitatmech:GOLD.c520027f8e
+  - node_id: yangtze_riverside_soil_bank
+    label: Mainstem Yangtze riverbank soil beside the sampled nearshore sediment
+    node_type: HABITAT
+    description: Field-sampled bank soil at 38 sites with corresponding nearby sediment specimens.
+  - node_id: yangtze_riverside_soil_total
+    label: Total phospholipid fatty acid concentration per dry mass
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Sum of the measured lipid markers used as a microbial biomass proxy.
+  - node_id: yangtze_riverside_soil_fungal_ratio
+    label: Fungal-to-bacterial lipid marker ratio
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Dimensionless ratio of the selected fungal and combined bacterial indicators.
+  - node_id: yangtze_riverside_soil_bacterial_ratio
+    label: Gram-positive to Gram-negative lipid marker ratio
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Dimensionless ratio calculated from the corresponding bacterial marker groups.
+  edges:
+  - edge_id: yangtze_riverside_soil_samples
+    subject: yangtze_riverside_soil_owner
+    predicate: was_sampled_as
+    object: yangtze_riverside_soil_bank
+    evidence:
+    - reference: DOI:10.1016/j.envres.2025.120903
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Zhang and colleagues sampled bank soils along the main channel of the Yangtze River
+        from the plateau to the estuary. At each of 38 sites they collected the usually grass-covered
+        bank soil 10–25 m from the water and sampled nearshore sediment below 0.2–0.5 m of water.
+        The GOLD Riverside soil path includes nine organism assertions. The field specimens supply
+        an independent example of this habitat. Between 10 October and 20 November 2019, five cores
+        to 5 cm depth were combined into one composite per site and material, giving 38 bank soils
+        and 38 sediment composites (76 total). Each bank and sediment pair came from the same site.
+        The field sites spanned about 5,500 km along one river.
+  - edge_id: yangtze_riverside_soil_total_contrast
+    subject: yangtze_riverside_soil_bank
+    predicate: had_higher_median_than_nearshore_sediment_for
+    object: yangtze_riverside_soil_total
+    evidence:
+    - reference: DOI:10.1016/j.envres.2025.120903
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure S1 shows a median total phospholipid fatty acid concentration of approximately
+        12 nmol g⁻¹ dry material in bank soil and 4–5 nmol g⁻¹ in sediment. The published Wilcoxon
+        rank-sum comparison across the two sets of 38 composites gave P=1×10⁻¹⁰. These are lipid
+        concentrations used to indicate microbial biomass. The graph reports the medians read from
+        the display.
+  - edge_id: yangtze_riverside_soil_fungal_marker_contrast
+    subject: yangtze_riverside_soil_bank
+    predicate: had_higher_median_than_nearshore_sediment_for
+    object: yangtze_riverside_soil_fungal_ratio
+    evidence:
+    - reference: DOI:10.1016/j.envres.2025.120903
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The median fungal-to-bacterial marker ratio was about 0.08 in bank soil and 0.03 in
+        nearshore sediment (Fig. S1, rank-sum P=1.1×10⁻¹³). The numerator is the study’s saprotrophic
+        fungal lipid marker. The denominator combines its Gram-positive, Gram-negative, actinobacterial
+        and sulfate-reducing bacterial marker groups.
+  - edge_id: yangtze_riverside_soil_bacterial_marker_contrast
+    subject: yangtze_riverside_soil_bank
+    predicate: had_lower_median_than_nearshore_sediment_for
+    object: yangtze_riverside_soil_bacterial_ratio
+    evidence:
+    - reference: DOI:10.1016/j.envres.2025.120903
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The median Gram-positive to Gram-negative bacterial lipid marker ratio was about 6.5–7
+        in bank soil and 13–14 in nearshore sediment (Fig. S1, rank-sum P=1.4×10⁻¹⁰). The ratios
+        compare concentrations of the assigned indicator lipids and have no units.
 curation_history:
 - timestamp: '2026-12-10T20:17:23Z'
   curator: codex-gpt-6
@@ -204,4 +285,10 @@ curation_history:
   curator: codex-gpt-6
   action: ADD_CAUSAL_GRAPH
   changes: Add the observed soil-water contrasts under riparian vegetation. Scientific review 20261217T020402Z-goodwin-creek-riverside-soil-water-and-roots.
+  llm_assisted: true
+- timestamp: '2026-12-17T22:30:08Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the paired-site riverbank soil and sediment observations, including the lower bank
+    Gram-positive to Gram-negative marker ratio. Scientific review 20261217T222931Z-yangtze-riverside-soil-and-channel-sediment-lipids.
   llm_assisted: true
