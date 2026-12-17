@@ -110,6 +110,75 @@ causal_graphs:
         above 20 and at most 40 cm for 27 March–8 April, compared with no rise for 17–21 March. The
         crest bracket applies to the full interval. The time series establishes detection and recession
         at this location.
+- graph_id: coos_bay_stormflow_across_the_soil_bedrock_contact
+  title: Rainfall reverses the soil–bedrock hydraulic gradient at one Coos Bay monitoring site
+  description: In a steep Oregon catchment, intense rainfall drove an upward hydraulic gradient from
+    weathered bedrock into colluvial soil at one nest. A second nest continued to drain into the
+    rock.
+  nodes:
+  - node_id: coos_bay_contact_owner
+    label: soil-bedrock interface
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.1d9982b7bf
+  - node_id: coos_bay_contact_rain
+    label: Rainfall on the CB1 catchment
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: coos_bay_contact_up
+    label: Upward storm gradient at nest 5-3
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: coos_bay_contact_down
+    label: Downward storm gradient at nest 7-6
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: coos_bay_contact_runoff
+    label: Runoff recovered at successive weirs during sprinkling
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: coos_bay_contact_contact_edge
+    subject: coos_bay_contact_owner
+    predicate: responds to
+    object: coos_bay_contact_rain
+    evidence:
+    - reference: DOI:10.1029/96WR02985
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Montgomery and colleagues instrumented an 860 m² headwater catchment near Coos Bay,
+        Oregon. Piezometers in colluvial soil and shallow weathered rock measured hydraulic head
+        on opposite sides of the soil–bedrock contact.
+  - edge_id: coos_bay_contact_reversal_edge
+    subject: coos_bay_contact_rain
+    predicate: could reverse the gradient to produce
+    object: coos_bay_contact_up
+    evidence:
+    - reference: DOI:10.1029/96WR02985
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At piezometer nest 5-3, peak storm response could reverse the normally downward hydraulic
+        gradient. An upward gradient indicated flow from weathered bedrock into the overlying soil.
+        The authors observed these discharge gradients when the maximum six-hour rainfall intensity
+        exceeded about 5 mm/h at this site.
+  - edge_id: coos_bay_contact_recharge_edge
+    subject: coos_bay_contact_rain
+    predicate: strengthened
+    object: coos_bay_contact_down
+    evidence:
+    - reference: DOI:10.1029/96WR02985
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At nest 7-6, storm peaks strengthened the downward hydraulic gradient into bedrock.
+        The two monitored locations therefore showed different directions of exchange during intense
+        rainfall.
+  - edge_id: coos_bay_contact_recovery_edge
+    subject: coos_bay_contact_rain
+    predicate: yielded during the sprinkling experiments
+    object: coos_bay_contact_runoff
+    evidence:
+    - reference: DOI:10.1029/96WR02985
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: During two whole-catchment sprinkling experiments, mean applied rates were 1.5 and 3.0
+        mm/h. The upper weir intercepting colluvial outflow recovered about one-third to one-half
+        of the applied rate during quasi-steady conditions. A second weir about 15 m downslope recovered
+        more runoff, consistent with flow beneath the first weir through near-surface bedrock.
 curation_history:
 - timestamp: '2026-12-12T13:23:25Z'
   curator: codex-gpt-6
@@ -143,4 +212,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add field observations of the transient water table at Panola soil–bedrock contact point
     14.4. Scientific review 20261215T214023Z-panola-water-table-at-soil-bedrock-contact.
+  llm_assisted: true
+- timestamp: '2026-12-17T03:27:44Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the two location-specific gradient responses and the independent catchment runoff
+    evidence. Scientific review 20261217T032624Z-coos-bay-soil-bedrock-stormflow.
   llm_assisted: true
