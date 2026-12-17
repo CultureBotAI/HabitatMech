@@ -127,6 +127,98 @@ causal_graphs:
         year-seven mean of 120 ppm, while the no-input treatment approached approximately 50 ppm.
         These are soil-extract measurements from treatment-level composites. The published graph shows
         individual observations and smoothed trajectories.
+- graph_id: british_allotment_crop_bed_soil_water_holding_capacity_and_carbon
+  title: Water retention and organic carbon in cropped British allotment soils
+  description: In the 2017 and 2018 growing seasons, the researchers sampled 200 cropped allotment
+    plots across ten British cities. Each city contributed four sites, one randomly selected per
+    quadrant, and each site contributed five plots. Each plot supplied soil beneath two crops, one
+    annual and one perennial when both were present. The measurements describe cropped ground within
+    mixed allotments. The rural comparator was drawn from a soil map. Plots received no assigned
+    management intervention. Adding surveyed management practices to the models did not improve their
+    fit. These data cannot establish a compost effect, a temporal change in carbon, or the effect
+    of garden management on water retention.
+  nodes:
+  - node_id: allotment_soil
+    label: vegetable garden soil
+    node_type: HABITAT
+    description: In the 2017 and 2018 growing seasons, the researchers sampled 200 cropped allotment
+      plots across ten British cities. Each city contributed four sites, one randomly selected per
+      quadrant, and each site contributed five plots. Each plot supplied soil beneath two crops,
+      one annual and one perennial when both were present. The measurements describe cropped ground
+      within mixed allotments.
+    grounding: ENVO:00005779
+  - node_id: allotment_type
+    label: Mapped soil type of British allotment crop beds
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: NatMap classified the sites in the nine English and Welsh study cities into ten
+      soil types. Edinburgh lacked map coverage. The types describe pre-existing soils across sites,
+      without experimental assignment.
+  - node_id: allotment_capacity
+    label: Maximum water-holding capacity of crop-bed topsoil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Organic carbon was measured on dried, carbonate-depleted soil from 0–10 and 10–20
+      cm cores using an elemental analyzer. Triplicate auger samples to 20 cm supplied the laboratory
+      maximum water-holding-capacity assay, reported as retained water mass per unit dry soil mass.
+      Crop positions and depth increments were subsamples within plots.
+  - node_id: allotment_carbon
+    label: Organic carbon concentration of cropped allotment topsoil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The study reports median topsoil organic carbon of 58.15 mg C/g in the allotment
+      survey and 23.5 mg C/g for rural arable and horticultural land. The latter comes from NatMap
+      lookups at 88 selected locations surrounding nine cities. The paired regional test gave t =
+      7.80, df = 8, P < 0.0001. Edinburgh was outside this comparison.
+  edges:
+  - edge_id: allotment_survey
+    subject: allotment_soil
+    predicate: was classified by
+    object: allotment_type
+    description: NatMap classified the sites in the nine English and Welsh study cities into ten
+      soil types. Edinburgh lacked map coverage. The types describe pre-existing soils across sites,
+      without experimental assignment.
+    evidence:
+    - reference: PMID:33689888
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods 2.1–2.3. In the 2017 and 2018 growing seasons, the researchers sampled 200 cropped
+        allotment plots across ten British cities. Each city contributed four sites, one randomly
+        selected per quadrant, and each site contributed five plots. Each plot supplied soil beneath
+        two crops, one annual and one perennial when both were present. The measurements describe
+        cropped ground within mixed allotments.
+  - edge_id: allotment_capacity_by_type
+    subject: allotment_type
+    predicate: was associated with differences in
+    object: allotment_capacity
+    description: Figure 4G shows median laboratory water-holding capacity of approximately 87% for
+      loamy and clayey coastal-flat soils with naturally high groundwater and 63–64% for lime-rich
+      loamy and clayey soils with impeded drainage. Table 3 gives an overall soil-type effect, F(9,
+      184.82) = 5.39, P < 0.0001. No pairwise test for these two plotted medians was reported.
+    evidence:
+    - reference: PMID:33689888
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods 2.3 and 2.7, Results 3.2, Table 3 and Figure 4G. Organic carbon was measured
+        on dried, carbonate-depleted soil from 0–10 and 10–20 cm cores using an elemental analyzer.
+        Triplicate auger samples to 20 cm supplied the laboratory maximum water-holding-capacity
+        assay, reported as retained water mass per unit dry soil mass. Crop positions and depth increments
+        were subsamples within plots. The water-holding-capacity model included city as a random
+        effect.
+  - edge_id: allotment_carbon_comparison
+    subject: allotment_soil
+    predicate: was compared with mapped rural topsoil for
+    object: allotment_carbon
+    description: The study reports median topsoil organic carbon of 58.15 mg C/g in the allotment
+      survey and 23.5 mg C/g for rural arable and horticultural land. The latter comes from NatMap
+      lookups at 88 selected locations surrounding nine cities. The paired regional test gave t =
+      7.80, df = 8, P < 0.0001. Edinburgh was outside this comparison.
+    evidence:
+    - reference: PMID:33689888
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods 2.2–2.5 and 2.7, Results 3.3 and Figure 5. The two medians summarize their respective
+        source sets. The paired statistic compares nine regions. The rural comparator was drawn from
+        a soil map. Plots received no assigned management intervention. Adding surveyed management
+        practices to the models did not improve their fit. These data cannot establish a compost
+        effect, a temporal change in carbon, or the effect of garden management on water retention.
 curation_history:
 - timestamp: '2026-12-10T19:08:08Z'
   curator: codex-gpt-6
@@ -140,4 +232,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add loss-on-ignition organic matter and Bray P-1 measurements after seven seasons in Saint
     Paul vegetable beds under high municipal compost or no amendment. Scientific review 20261216T002627Z-st-paul-vegetable-garden-soil-chemistry.
+  llm_assisted: true
+- timestamp: '2026-12-17T06:12:27Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the British allotment field observations with the mapped soil classes, dry-soil water-retention
+    denominator and regional carbon comparator. Scientific review 20261217T061206Z-british-allotment-cropped-topsoil.
   llm_assisted: true
