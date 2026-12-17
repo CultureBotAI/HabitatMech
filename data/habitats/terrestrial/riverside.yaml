@@ -155,6 +155,57 @@ causal_graphs:
         sign. The authors compared the reach medians with pairwise Wilcoxon rank-sum
         tests at α = 0.10. The comparisons apply to the monitored river reaches. Grazing
         history covaried with reach, bank geometry, soil and vegetation.
+- graph_id: goodwin_creek_riverside_soil_cover_and_matric_suction
+  title: Vegetation cover and water tension at two depths in a Mississippi streambank
+  description: At Goodwin Creek, the 30-cm soil layer under trees tended to be wetter
+    in winter and spring than under clump grass or cropped turf. At 1 m the control
+    plot generally had greater matric suction than the grass plot.
+  nodes:
+  - node_id: goodwin_bank_soil_owner
+    label: riverside soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.c520027f8e
+  - node_id: goodwin_bank_soil_cover
+    label: Contrasting vegetation cover on the Goodwin Creek bank
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: goodwin_bank_soil_shallow
+    label: Matric suction and positive pore-water pressure at 30 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: goodwin_bank_soil_deep
+    label: Matric suction at 100 cm under turf and clump grass
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: goodwin_bank_soil_site_edge
+    subject: goodwin_bank_soil_owner
+    predicate: was monitored across
+    object: goodwin_bank_soil_cover
+    evidence:
+    - reference: DOI:10.1002/esp.325
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The investigators monitored five depths in each of three bank-soil plots
+        at Goodwin Creek, including 30 and 100 cm, at ten-minute intervals.
+  - edge_id: goodwin_bank_soil_shallow_contrast_edge
+    subject: goodwin_bank_soil_cover
+    predicate: was associated with differences in
+    object: goodwin_bank_soil_shallow
+    evidence:
+    - reference: DOI:10.1002/esp.325
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At 30 cm during December 1999–May 2000, suction tended to be slightly
+        lower under mixed trees than in the clump-grass and bare or cropped turf plots.
+        Spring rain sometimes produced positive pore-water pressure beneath the trees.
+  - edge_id: goodwin_bank_soil_deep_contrast_edge
+    subject: goodwin_bank_soil_cover
+    predicate: was associated with differences in
+    object: goodwin_bank_soil_deep
+    evidence:
+    - reference: DOI:10.1002/esp.325
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At 100 cm, suction was generally about 10–20 kPa higher in the bare or
+        cropped turf than under clump grass.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -211,4 +262,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the Lower Little Bow field comparison of erosion-pin measurements on
     riverside soil under three grazing histories. Scientific review 20261216T012100Z-little-bow-riverside-soil.
+  llm_assisted: true
+- timestamp: '2026-12-17T02:05:45Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the observed soil-water contrasts under riparian vegetation. Scientific
+    review 20261217T020402Z-goodwin-creek-riverside-soil-water-and-roots.
   llm_assisted: true
