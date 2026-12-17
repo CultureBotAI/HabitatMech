@@ -145,6 +145,104 @@ causal_graphs:
       notes: Bulk-soil microbial biomass carbon averaged 695 ± 62 µg C/g soil in ambient
         arrays and 969 ± 79 in enriched arrays (means ± SE). Table 1 reports P = 0.02
         for the treatment across soil fractions and P = 0.36 for the interaction.
+- graph_id: vienna_beech_bulk_soil_girdling_enzymes_and_lipids
+  title: Potential soil enzyme activities and lipid profiles after tree girdling in
+    an Austrian beech forest
+  description: Four months after tree girdling, potential peptidase and phosphatase
+    activities were higher in the bulk mineral soil of girdled plots. Relative phospholipid
+    fatty-acid profiles showed no detectable treatment difference.
+  nodes:
+  - node_id: vienna_beech_owner
+    label: temperate forest bulk soil
+    node_type: HABITAT
+    description: Bulk soil in a temperate forest.
+    grounding: habitatmech:GOLD.452b64e218
+  - node_id: vienna_beech_soil
+    label: Bulk mineral soil from the Vienna-area beech stand
+    node_type: HABITAT
+    description: Field soil collected after separating roots and their closely adhering
+      soil.
+  - node_id: vienna_beech_girdling
+    label: Field tree-girdling treatment
+    node_type: EXPERIMENTAL_FACTOR
+    description: Tree stems were girdled in three plots. Six ungirdled plots served
+      as controls.
+  - node_id: vienna_beech_peptidase
+    label: Bulk-soil potential peptidase activity
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Fluorimetric estimate of product release per gram of dry soil and
+      minute.
+  - node_id: vienna_beech_phosphatase
+    label: Bulk-soil potential phosphatase activity
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Methylumbelliferone release per gram of dry soil and minute.
+  - node_id: vienna_beech_profiles
+    label: Bulk-soil relative phospholipid fatty-acid profile
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Relative concentrations of measured PLFA markers describing the soil
+      microbial assemblage.
+  edges:
+  - edge_id: vienna_beech_material
+    subject: vienna_beech_owner
+    predicate: has_studied_example
+    object: vienna_beech_soil
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2010.11.022
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Koranda and colleagues studied one mature European beech forest southwest
+        of Vienna, Austria. They collected mineral soil in five 14.5 cm deep cores
+        per composite. They removed roots and soil adhering within approximately 2.5
+        mm of the roots, then sieved the remaining bulk soil.
+  - edge_id: vienna_beech_treatment
+    subject: vienna_beech_soil
+    predicate: was_studied_under
+    object: vienna_beech_girdling
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2010.11.022
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Tree girdling began in May 2008 on three 15 m diameter plots. Six ungirdled
+        5 × 5 m plots served as controls. The investigators removed understory vegetation
+        from both groups. In September they collected one soil composite from each
+        control plot and two from the inner 5 m of each girdled plot.
+  - edge_id: vienna_beech_peptidase
+    subject: vienna_beech_girdling
+    predicate: increased_measured_potential
+    object: vienna_beech_peptidase
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2010.11.022
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Four months after girdling, the open bars in Fig. 3a show mean potential
+        peptidase activity of approximately 360 in control bulk soil and 595 in girdled-plot
+        bulk soil, in pmol product g⁻¹ dry soil min⁻¹ (P < 0.01). Error bars show
+        SE across six composites per group. The panel labels the product MUF, whereas
+        the Methods identify aminomethylcoumarin as the peptidase calibration standard.
+  - edge_id: vienna_beech_phosphatase
+    subject: vienna_beech_girdling
+    predicate: increased_measured_potential
+    object: vienna_beech_phosphatase
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2010.11.022
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In Fig. 3b, mean potential phosphatase activity in bulk soil was approximately
+        26,000 in controls and 33,000 in girdled plots (pmol methylumbelliferone g⁻¹
+        dry soil min⁻¹, P < 0.05). The open bars show means and SE across six soil
+        composites per group.
+  - edge_id: vienna_beech_profiles
+    subject: vienna_beech_girdling
+    predicate: showed_no_detectable_difference_in
+    object: vienna_beech_profiles
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2010.11.022
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Table 1 compares the relative abundances of phospholipid fatty acids
+        (PLFAs) in bulk soil from control and girdled plots. The aggregate marker
+        profile showed no detectable separation between groups (ANOSIM R = −0.084,
+        P = 0.817). The test applies to the relative marker profile as a whole.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -219,4 +317,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the bulk-soil ammonium and microbial biomass carbon measurements from
     the forest CO₂ experiment. Scientific review 20261216T122718Z-bifor-temperate-forest-bulk-soil.
+  llm_assisted: true
+- timestamp: '2026-12-17T15:03:10Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the enzyme assays and relative PLFA profile comparison on bulk mineral
+    soil after field girdling. Scientific review 20261217T150224Z-vienna-beech-forest-bulk-soil-girdling.
   llm_assisted: true
