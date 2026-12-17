@@ -183,6 +183,86 @@ causal_graphs:
       supports: SUPPORT
       notes: Table 3, wet-season means, 6–70 days after transplanting. The sampled solution represents
         soil from 0 to 20 cm depth.
+- graph_id: lombardy_paddy_soil_planting_and_porewater_ferrous_iron
+  title: Dissolved ferrous iron in flooded Lombardy paddy soils with and without rice
+  description: Rice planting reduced porewater Fe(II) in the medium- and low-phosphorus soils. High-phosphorus
+    soils gave no significant planting effect. The plots compare weekly concentrations in a controlled
+    flooding trial.
+  nodes:
+  - node_id: lombardy_paddy_soil_owner
+    label: paddy field soil
+    node_type: HABITAT
+    description: Soil from twelve Lombardy rice fields.
+    grounding: ENVO:00005740
+  - node_id: lombardy_paddy_soil_planting
+    label: Rice present or absent in continuously flooded soil
+    node_type: EXPERIMENTAL_FACTOR
+    description: Potted field soils were compared within each group of initial total soil phosphorus.
+  - node_id: lombardy_paddy_soil_high
+    label: Dissolved Fe(II) in high-phosphorus paddy soils
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Mean porewater Fe(II) concentration during the trial, mg/L.
+  - node_id: lombardy_paddy_soil_medium
+    label: Dissolved Fe(II) in medium-phosphorus paddy soils
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Mean porewater Fe(II) concentration during the trial, mg/L.
+  - node_id: lombardy_paddy_soil_low
+    label: Dissolved Fe(II) in low-phosphorus paddy soils
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Mean porewater Fe(II) concentration during the trial, mg/L.
+  edges:
+  - edge_id: lombardy_paddy_soil_trial
+    subject: lombardy_paddy_soil_owner
+    predicate: was_tested_in
+    object: lombardy_paddy_soil_planting
+    evidence:
+    - reference: DOI:10.1007/s00374-023-01714-8
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Martinengo et al. selected 12 representative soils from 100 paddy topsoils sampled at
+        0–20 cm in Lombardy, northwestern Italy. They grouped the selected soils by their field total
+        phosphorus (P) content. The P groups also differed in other properties. The study compared
+        porewater in flooded, repacked paddy soil with and without rice in a growth chamber. The
+        60-day trial used four replicates according to Methods. Soil solution was sampled weekly,
+        with the sampler near the roots in planted mesocosms. The paper specifies unplanted mesocosms
+        for each P level, without enumerating the control pots per individual soil or the separate
+        observations contributing to each Fig. 3 point.
+  - edge_id: lombardy_paddy_soil_high_iron
+    subject: lombardy_paddy_soil_planting
+    predicate: showed_no_detected_difference_in
+    object: lombardy_paddy_soil_high
+    evidence:
+    - reference: DOI:10.1007/s00374-023-01714-8
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Figure 3a shows about 15 mg/L with rice and 31 mg/L without rice at the last plotted
+        visit. The authors found no significant planting difference in the high-P soils. The grouping
+        used native soil P and there was no randomized P addition. The measured endpoint was dissolved
+        Fe(II) in soil porewater. The investigators interpreted the concentration contrast as a proxy
+        for root oxygen release. Neither oxygen flux from roots nor rates of microbial iron reduction
+        were measured by this comparison. The same mesocosms supplied successive porewater samples.
+  - edge_id: lombardy_paddy_soil_medium_iron
+    subject: lombardy_paddy_soil_planting
+    predicate: reduced_concentration_with_rice_in
+    object: lombardy_paddy_soil_medium
+    evidence:
+    - reference: DOI:10.1007/s00374-023-01714-8
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Figure 3b shows about 42 mg/L with rice and 70 mg/L without rice at the last plotted
+        visit. The authors report about twofold higher concentrations without rice in medium-P soil
+        (P<0.05).
+  - edge_id: lombardy_paddy_soil_low_iron
+    subject: lombardy_paddy_soil_planting
+    predicate: reduced_concentration_with_rice_in
+    object: lombardy_paddy_soil_low
+    evidence:
+    - reference: DOI:10.1007/s00374-023-01714-8
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Figure 3c shows about 39 mg/L with rice and 111 mg/L without rice at the last plotted
+        visit. The authors report about threefold higher concentrations without rice in low-P soil
+        (P<0.05). The graph ends near day 63 whereas Methods states 60 days.
 curation_history:
 - timestamp: '2026-10-25T00:00:00Z'
   curator: antigravity-claude-opus-4-6
@@ -226,4 +306,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the Los Baños field comparison of dissolved methane in paddy soil under rice-straw
     and green-manure amendments. Scientific review 20261216T233600Z-los-banos-paddy-soil-solution.
+  llm_assisted: true
+- timestamp: '2026-12-17T23:24:04Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured planted and unplanted porewater Fe(II) comparisons across the three groups
+    of Lombardy paddy soils. Scientific review 20261217T232318Z-lombardy-paddy-field-soil-porewater-iron.
   llm_assisted: true
