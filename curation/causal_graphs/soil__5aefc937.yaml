@@ -114,6 +114,107 @@ causal_graphs:
         nitrous oxide than the unfertilized pots and those receiving 85 kg N per hectare (Figure
         4A, Results section 3.3). The authors note that the gas measurements could have missed short
         peaks just after fertilization.
+- graph_id: ingleborough_growth_chamber_soil_drought_and_recovery
+  title: Drought and recovery alter microbial biomass and lipid markers in root-adhering growth chamber
+    soil
+  description: Drought reduced soil microbial biomass carbon and total microbial lipid concentrations
+    in planted growth-chamber soil. The fungal-to-bacterial lipid ratio after rewetting depended
+    on plant species and sampling time.
+  nodes:
+  - node_id: ingleborough_owner
+    label: plant growth chamber soil
+    node_type: HABITAT
+    description: Soil contained within a plant growth chamber.
+    grounding: habitatmech:GOLD.e9844fc187
+  - node_id: ingleborough_sample
+    label: Root-adhering soil from grass and sorrel pots
+    node_type: HABITAT
+    description: Soil from Ingleborough grassland remained attached to the roots of Holcus lanatus
+      or Rumex acetosa grown in a controlled chamber.
+  - node_id: ingleborough_factor
+    label: Drought and recovery under controlled watering
+    node_type: EXPERIMENTAL_FACTOR
+    description: Control and droughted pots were destructively sampled at the end of drought or after
+      two weeks at control moisture.
+  - node_id: ingleborough_biomass
+    label: Soil microbial biomass carbon
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Microbial biomass carbon estimated by fumigation and extraction, per unit dry root-adhering
+      soil.
+  - node_id: ingleborough_lipid
+    label: Total microbial phospholipid fatty acid concentration in soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Concentration of microbial lipid biomarkers in the sampled root-adhering soil.
+  - node_id: ingleborough_ratio
+    label: Fungal-to-bacterial lipid biomarker ratio in soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Ratio of fungal to bacterial phospholipid fatty acids in the same soil sample.
+  edges:
+  - edge_id: ingleborough_soil
+    subject: ingleborough_owner
+    object: ingleborough_sample
+    predicate: has_studied_example
+    evidence:
+    - reference: DOI:10.1111/nph.16001
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: De Vries and colleagues collected mesotrophic soil in November 2016 from extensively
+        managed grassland in Ingleborough Nature Reserve, Yorkshire Dales, UK. They filled pots with
+        this sieved field soil, grew one grass (Holcus lanatus) or sorrel (Rumex acetosa) plant per
+        pot in a controlled growth chamber, and sampled root-adhering soil from each harvested plant.
+  - edge_id: ingleborough_comparison
+    subject: ingleborough_sample
+    object: ingleborough_factor
+    predicate: was_studied_under
+    evidence:
+    - reference: DOI:10.1111/nph.16001
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Forty pots were arranged in a randomized block design in one growth chamber, with five
+        pots per combination of plant species, watering regime and harvest. After ten weeks of growth,
+        controls were maintained around 60% of water-holding capacity and water was withheld from
+        drought pots until they reached 20% of water-holding capacity, which was maintained for the
+        rest of the two-week treatment. Different sets of pots were harvested at the end of drought
+        and after two weeks of recovery at 60%. Each plant supplied 50 g of root-adhering soil.
+  - edge_id: ingleborough_biomass_c
+    subject: ingleborough_factor
+    object: ingleborough_biomass
+    predicate: affected
+    evidence:
+    - reference: DOI:10.1111/nph.16001
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At drought end the Holcus root-adhering soil had approximate median microbial biomass
+        C of 500 µg C per g dry soil under control watering and 345 under drought (Fig. 3a). In the
+        Rumex soil, corresponding medians were about 1,290 and 1,210 µg C per g. Biomass C was estimated
+        by fumigation and extraction. The Results describe reduced biomass under drought across species
+        and harvests. The plotted medians are descriptive group contrasts.
+  - edge_id: ingleborough_lipids
+    subject: ingleborough_factor
+    object: ingleborough_lipid
+    predicate: affected
+    evidence:
+    - reference: DOI:10.1111/nph.16001
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At drought end the mean total microbial phospholipid fatty acid concentration in Holcus
+        root-adhering soil was 261.1 ± 14.4 nmol per g dry soil in controls and 215.2 ± 16.6 after
+        drought. At the separate recovery harvest the corresponding concentrations were 289.3 ± 16.8
+        and 240.9 ± 20.3 nmol per g. Table 1 reports SE and a treatment main effect across both host
+        species and harvests (F₁,₂₈ = 8.5, P = 0.01). These lipid pools are community biomass markers.
+  - edge_id: ingleborough_ratio_response
+    subject: ingleborough_factor
+    object: ingleborough_ratio
+    predicate: affected
+    evidence:
+    - reference: DOI:10.1111/nph.16001
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The median fungal-to-bacterial phospholipid fatty acid ratio in Rumex root-adhering
+        soil was about 0.042 in controls and 0.044 under drought at the end of treatment (Fig. 3c).
+        At the recovery harvest the corresponding medians were about 0.041 and 0.034 (Fig. 3d). The
+        full model reported a species-by-treatment-by-harvest interaction (F₁,₂₇ = 9.7, P = 0.004).
+        The ratio compares biomarker concentrations rather than cell counts.
 curation_history:
 - timestamp: '2026-12-11T21:41:23Z'
   curator: codex-gpt-6
@@ -147,4 +248,10 @@ curation_history:
   action: REVISE_CAUSAL_GRAPH
   changes: Classify kleve_chamber_soil_pools and kleve_chamber_soil_flux as measured environmental
     parameters in the Kleve growth-chamber grassland soil study. Scientific review 20261216T111839Z-kleve-grassland-measurement-types.
+  llm_assisted: true
+- timestamp: '2026-12-17T14:20:42Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the planted soil and moisture treatment, the measured soil microbial C pool, and the
+    soil community lipid pool and ratio. Scientific review 20261217T142002Z-holcus-rumex-growth-chamber-soil-drought.
   llm_assisted: true
