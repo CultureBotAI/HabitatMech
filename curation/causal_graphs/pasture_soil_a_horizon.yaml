@@ -35,6 +35,12 @@ curation_history:
   changes: Append the matched Pukemutu pasture A-horizon field comparison and its three core measurements.
     Scientific review 20261216T150437Z-southland-pasture-a-horizon-pores.
   llm_assisted: true
+- timestamp: '2026-12-17T22:47:34Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the plot-specific horizon comparisons in the fertilized mown cattle pastures, with
+    the separate edaphic and community endpoints. Scientific review 20261217T224640Z-hainich-pasture-a-horizon-microbial-lipids-and-diversity.
+  llm_assisted: true
 causal_graphs:
 - graph_id: pasture_a_clough2017_moisture_and_nitrogen_gas
   title: 'Pasture soil A horizon: moisture effects on nitrogen-gas emissions after urea addition'
@@ -199,3 +205,86 @@ causal_graphs:
         1–2 × 10⁻⁶ m/s under intensive winter grazing and 2 × 10⁻⁵ m/s under less intensive winter
         grazing. These are approximate readings from the upper-left panel of Fig. 5, which reports
         measurements on recovered soil cores.
+- graph_id: hainich_pasture_ah_and_subsoil_microbial_markers
+  title: Microbial lipids, organic carbon and bacterial diversity in Hainich pasture Ah horizons
+  description: Ah topsoil in three fertilized mown cattle pastures contained more microbial lipid
+    markers and organic carbon per gram of soil than the underlying Btg at each site. Each paired
+    Ah sample also had a higher estimated bacterial Shannon index at 3% sequence dissimilarity.
+  nodes:
+  - node_id: hainich_pasture_ah_owner
+    label: pasture soil A horizon
+    node_type: HABITAT
+    description: Mineral A horizon of pasture soil.
+    grounding: habitatmech:GOLD.ed11bccaa8
+  - node_id: hainich_pasture_ah_sites
+    label: Ah soil of three mown cattle pastures at Hainich
+    node_type: HABITAT
+    description: Field Ah composites with matched underlying Btg samples from the same pasture plots.
+  - node_id: hainich_pasture_ah_lipids
+    label: Microbial phospholipid fatty acid concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Indicator lipid concentration in dry soil.
+  - node_id: hainich_pasture_ah_soil_c
+    label: Organic carbon concentration in the sampled soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Mass of organic carbon per kg of soil.
+  - node_id: hainich_pasture_ah_bacteria
+    label: Sampled pasture soil bacterial community
+    node_type: COMMUNITY
+    description: Assemblage in each horizon composite, with its Shannon diversity estimated at 3%
+      sequence dissimilarity.
+  edges:
+  - edge_id: hainich_pasture_ah_sources
+    subject: hainich_pasture_ah_owner
+    predicate: was_sampled_as
+    object: hainich_pasture_ah_sites
+    evidence:
+    - reference: DOI:10.1128/AEM.01063-10
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Will and colleagues sampled the Ah mineral topsoil and the underlying Btg horizon at
+        each of three fertilized, mown cattle pasture sites in the Hainich region of Thuringia, Germany
+        (plots 4–6). The pasture Ah samples match the GOLD pasture soil A horizon. The Btg composites
+        are the within-site comparators. In April and May 2008 the investigators collected five cores
+        across a 20 m × 20 m area at each site. They identified horizons in each core and pooled
+        like horizons within a site into one composite, giving three Ah and three Btg samples in
+        the selected pastures. The original survey also included three unfertilized cattle pastures
+        and three fertilized meadows. Certain other sites had transitional horizons in place of Ah
+        or Btg. The source identifies Ah and Btg in plots 4–6. Table S1 lists soil type, use and
+        coordinates, without specifying a common depth cutoff.
+  - edge_id: hainich_pasture_ah_lipid_concentration
+    subject: hainich_pasture_ah_sites
+    predicate: had_higher_values_than_the_paired_btg_horizons_for
+    object: hainich_pasture_ah_lipids
+    evidence:
+    - reference: DOI:10.1128/AEM.01063-10
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 1 gives Ah/Btg phospholipid fatty acid concentrations of 131.00/9.43, 95.19/12.87
+        and 24.13/5.64 nmol per g dry soil in plots 4, 5 and 6, respectively. The authors used summed
+        lipid markers to estimate microbial biomass. These values measure indicator lipid concentrations.
+  - edge_id: hainich_pasture_ah_carbon_concentration
+    subject: hainich_pasture_ah_sites
+    predicate: had_higher_values_than_the_paired_btg_horizons_for
+    object: hainich_pasture_ah_soil_c
+    evidence:
+    - reference: DOI:10.1128/AEM.01063-10
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Organic carbon concentrations in Ah/Btg at the same three pastures were 66.95/6.13,
+        53.41/10.26 and 14.24/4.23 g per kg soil, respectively (Table 1). The significance marker
+        on organic carbon concerns the horizon comparison across all nine sites. The table provides
+        no separate significance test or uncertainty for an individual pasture pair.
+  - edge_id: hainich_pasture_ah_community_diversity
+    subject: hainich_pasture_ah_sites
+    predicate: had_higher_shannon_diversity_than_the_paired_btg_horizons_in
+    object: hainich_pasture_ah_bacteria
+    evidence:
+    - reference: DOI:10.1128/AEM.01063-10
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The Shannon index of the sampled bacterial assemblage at 3% sequence dissimilarity was
+        6.30/5.57 in plot 4, 7.07/6.15 in plot 5 and 6.15/5.64 in plot 6 (Ah/Btg, Table 2). The index
+        is dimensionless. For these plot pairs the original Table S2 gives 39,328/38,856, 53,422/40,189
+        and 41,239/41,027 reads, respectively. The site-level differences are descriptive and the
+        index depends on the sampled community and sequencing coverage.
