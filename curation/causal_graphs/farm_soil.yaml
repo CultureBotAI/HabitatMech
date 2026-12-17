@@ -136,6 +136,74 @@ causal_graphs:
       notes: The authors report higher soil 16:1ω5 neutral lipid abundance under the roof relative
         to open controls in both farming systems. The rise under the roof occurred later in the conventional
         system (Figure 3D–E).
+- graph_id: foulum_field_wheel_traffic_compaction_and_air_permeability
+  title: Tractor traction and repeated trailer traffic compact arable farm soil at Foulum
+  description: High tractor drawbar pull reduced air permeability in upper-soil cores. Six passive
+    trailer-wheel passes increased soil bulk density, and repeated passes raised field penetration
+    resistance.
+  nodes:
+  - node_id: foulum_farm_soil_owner
+    label: farm soil
+    node_type: HABITAT
+    grounding: ENVO:00005749
+  - node_id: foulum_farm_soil_traffic
+    label: Block experiment with tractor traction and passive trailer traffic
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: foulum_farm_soil_pores
+    label: Core air permeability and effective air-filled porosity
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: foulum_farm_soil_density
+    label: Dry bulk density of soil cores at 16 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: foulum_farm_soil_resistance
+    label: In-place penetration resistance at 10–20 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: foulum_farm_soil_sampling_edge
+    subject: foulum_farm_soil_owner
+    predicate: was exposed to
+    object: foulum_farm_soil_traffic
+    evidence:
+    - reference: DOI:10.1016/j.still.2021.105128
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At Foulum, Denmark, investigators applied tractor and trailer traffic to an arable sandy
+        loam in June 2018. Each of three blocks had eight plots. Soil moisture was close to field
+        capacity. They measured track penetration resistance in place and took intact cores centred
+        near 16 cm.
+  - edge_id: foulum_farm_soil_porosity_edge
+    subject: foulum_farm_soil_traffic
+    predicate: reduced under high tractor drawbar pull
+    object: foulum_farm_soil_pores
+    evidence:
+    - reference: DOI:10.1016/j.still.2021.105128
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: After one tractor pass at high drawbar pull, cores from the tractor track had lower
+        Darcian air permeability than untrafficked reference soil (1.35 versus 12.9 µm²) and lower
+        effective air-filled porosity (0.10 versus 0.16 m³ m⁻³). These core measurements used a matric
+        potential of −100 hPa.
+  - edge_id: foulum_farm_soil_density_edge
+    subject: foulum_farm_soil_traffic
+    predicate: increased after six passive passes
+    object: foulum_farm_soil_density
+    evidence:
+    - reference: DOI:10.1016/j.still.2021.105128
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Six passes of a passive trailer wheel increased mean dry bulk density at about 16 cm
+        to 1.57 Mg m⁻³. Reference soil and soil after one, two or three passes ranged from 1.41 to
+        1.47 Mg m⁻³ and differed significantly from the six-pass treatment.
+  - edge_id: foulum_farm_soil_resistance_edge
+    subject: foulum_farm_soil_traffic
+    predicate: increased with successive passive passes
+    object: foulum_farm_soil_resistance
+    evidence:
+    - reference: DOI:10.1016/j.still.2021.105128
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Mean field penetration resistance over 10–20 cm depth increased with the number of passive
+        wheel passes. The fitted slope was 0.090 MPa per pass (R² = 0.80, P = 0.039).
 curation_history:
 - timestamp: '2026-12-10T17:44:18Z'
   curator: codex-gpt-6
@@ -157,4 +225,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the field treatment and its two measured outcomes while preserving the existing nitrogen-pool
     graph and both independent source attestations. Scientific review 20261215T225418Z-therwil-farm-soil-rainout.
+  llm_assisted: true
+- timestamp: '2026-12-17T02:27:56Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add field traffic comparisons in arable soil, distinguishing intact-core measurements
+    from field penetration tests. Scientific review 20261217T022657Z-foulum-farm-soil-traction-and-pore-space.
   llm_assisted: true
