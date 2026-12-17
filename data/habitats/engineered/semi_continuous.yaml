@@ -18,6 +18,91 @@ source_attestations:
   source_label: Semi-continuous
   source_path: Engineered > Bioreactor > Semi-continuous
   notes: 3 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: salisbury_soil_draw_and_fill_reactor_ph_and_hydrocarbon_removal
+  title: Slurry pH and hydrocarbon removal in draw-and-fill reactors treating Salisbury
+    soil
+  description: Two reactors treating the same contaminated soil differed in slurry
+    pH and removal of measured hydrocarbons. Separate tests of reactor slurry linked
+    a larger ammonium nitrate amendment to a lower pH.
+  nodes:
+  - node_id: salisbury_slurry_owner
+    label: semi-continuous bioreactor
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.32c2a98ae8
+  - node_id: salisbury_slurry_regimes
+    label: Weekly and four-week slurry exchange schedules at equal average residence
+      time
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: salisbury_slurry_ph
+    label: Mean slurry pH in the two soil reactors
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: salisbury_slurry_removal
+    label: Removal of measured polycyclic aromatic hydrocarbons relative to feed soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: salisbury_slurry_assay
+    label: Separate batch comparison of ammonium nitrate loading in reactor slurry
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: salisbury_slurry_assay_ph
+    label: Lower slurry pH at the higher nitrogen amendment in the batch comparison
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: salisbury_slurry_design_edge
+    subject: salisbury_slurry_owner
+    predicate: was_studied_under
+    object: salisbury_slurry_regimes
+    evidence:
+    - reference: DOI:10.1007/s10532-011-9463-3
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Salisbury gasworks soil was studied in two draw-and-fill reactors with
+        the same 35-day effective residence time. One exchanged one fifth of its slurry
+        weekly and the other exchanged four fifths every four weeks.
+  - edge_id: salisbury_slurry_ph_edge
+    subject: salisbury_slurry_regimes
+    predicate: were_associated_with_differences_in
+    object: salisbury_slurry_ph
+    evidence:
+    - reference: DOI:10.1007/s10532-011-9463-3
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The weekly-exchange reactor averaged pH 7.0 and the four-week-exchange
+        reactor averaged pH 6.4 during semi-continuous operation. The corresponding
+        startup values had been 7.4 and 7.2.
+  - edge_id: salisbury_slurry_removal_edge
+    subject: salisbury_slurry_regimes
+    predicate: were_associated_with_differences_in
+    object: salisbury_slurry_removal
+    evidence:
+    - reference: DOI:10.1007/s10532-011-9463-3
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Compared with feed soil, the weekly and four-week reactors removed an
+        average 76% and 67% of the total quantified polycyclic aromatic hydrocarbons,
+        respectively. The chemical comparison pooled aliquots across three effluent
+        sampling dates and two feed sampling dates.
+  - edge_id: salisbury_slurry_batch_edge
+    subject: salisbury_slurry_regimes
+    predicate: provided_slurry_for
+    object: salisbury_slurry_assay
+    evidence:
+    - reference: DOI:10.1007/s10532-011-9463-3
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Samples from the reactors were used for a separate batch experiment that
+        varied the ammonium nitrate addition.
+  - edge_id: salisbury_slurry_response_edge
+    subject: salisbury_slurry_assay
+    predicate: showed
+    object: salisbury_slurry_assay_ph
+    evidence:
+    - reference: DOI:10.1007/s10532-011-9463-3
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In separate batch assays of the reactor slurries, increasing the ammonium
+        nitrate amendment lowered pH relative to the lower amendment. The batch comparison
+        helped test one possible explanation for the pH difference between the original
+        reactors.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -47,3 +132,9 @@ curation_history:
     or names a host/disease/process rather than the defined habitat 'semi-continuous
     bioreactor'; suppress automatic exact-synonym retention while preserving verbatim
     source provenance.
+- timestamp: '2026-12-17T13:56:54Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Salisbury draw-and-fill comparison with the sampling units and
+    separate nitrogen-amendment assay. Scientific review 20261217T135644Z-salisbury-soil-draw-and-fill-bioreactors.
+  llm_assisted: true
