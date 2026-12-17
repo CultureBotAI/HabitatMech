@@ -1,0 +1,80 @@
+identifier: habitatmech:GOLD.8f1269c14c
+causal_graphs:
+- graph_id: field_cricket_feeding_and_gastric_caecal_lipase
+  title: Feeding changes lipase activity in adult field cricket gastric caeca
+  description: Two days after the adult moult, female field crickets given food had higher lipase
+    activity in their gastric caecal contents. An assay of the secretion released by isolated caeca
+    showed a smaller feeding-associated difference.
+  nodes:
+  - node_id: cricket_cecal_owner
+    label: insect midgut gastric cecum
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.8f1269c14c
+  - node_id: cricket_cecal_region
+    label: Midgut gastric caecum of an adult female field cricket
+    node_type: HABITAT
+  - node_id: cricket_cecal_feeding
+    label: Standard mixed diet compared with food deprivation after the adult moult
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: cricket_cecal_contents
+    label: Lipase-catalyzed substrate hydrolysis by sampled caecal lumen contents
+    node_type: BIOLOGICAL_PROCESS
+  - node_id: cricket_cecal_secretion
+    label: Lipase-catalyzed substrate hydrolysis by material released from an isolated caecum
+    node_type: BIOLOGICAL_PROCESS
+  edges:
+  - edge_id: cricket_cecal_example_edge
+    subject: cricket_cecal_owner
+    predicate: has_studied_example
+    object: cricket_cecal_region
+    evidence:
+    - reference: DOI:10.1002/arch.21303
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Weidlich and colleagues separately collected the contents of the paired midgut gastric
+        caeca of laboratory-raised adult female Mediterranean field crickets (Gryllus bimaculatus).
+        One caecum supplied each sample in Figure 3. Newly moulted females were housed individually
+        and either given the standard mixed diet or held without food.
+  - edge_id: cricket_cecal_lumen_edge
+    subject: cricket_cecal_region
+    predicate: contained_material_exhibiting
+    object: cricket_cecal_contents
+    evidence:
+    - reference: DOI:10.1002/arch.21303
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In Figure 3, a sample of the caecal lumen contents from fed two-day-old females yielded
+        about 73 nmol p-nitrophenol in the lipase assay; the unfed group yielded about 8 nmol. These
+        approximate means are read from the figure. Its error bars represent SEM, n=10 as reported,
+        and the caption gives P<0.05 for the feeding contrast.
+  - edge_id: cricket_cecal_feeding_contents_edge
+    subject: cricket_cecal_feeding
+    predicate: increased_activity_measured_in
+    object: cricket_cecal_contents
+    evidence:
+    - reference: DOI:10.1002/arch.21303
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In Figure 3, a sample of the caecal lumen contents from fed two-day-old females yielded
+        about 73 nmol p-nitrophenol in the lipase assay; the unfed group yielded about 8 nmol. These
+        approximate means are read from the figure. Its error bars represent SEM, n=10 as reported,
+        and the caption gives P<0.05 for the feeding contrast.
+  - edge_id: cricket_cecal_feeding_secretion_edge
+    subject: cricket_cecal_feeding
+    predicate: increased_activity_measured_in
+    object: cricket_cecal_secretion
+    evidence:
+    - reference: DOI:10.1002/arch.21303
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The investigators separately assayed the medium that received secretions from an isolated
+        caecum over 30 minutes. The tested aliquots from fed and unfed two-day-old females yielded
+        about 15 and 7 nmol p-nitrophenol, respectively (Figure 3, approximate means, SEM, n=10).
+        The authors describe this decrease as about 50%.
+curation_history:
+- timestamp: '2026-12-17T15:19:33Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the directly assayed caecal comparison and distinguish lumen contents from material
+    released ex vivo. Scientific review 20261217T151916Z-bayreuth-cricket-caecal-lumen-lipase.
+  llm_assisted: true
