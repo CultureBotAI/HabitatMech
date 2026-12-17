@@ -50,14 +50,14 @@ causal_graphs:
       allocation was not stated.
   - node_id: surface_mine_kong2021_mbc
     label: Fumigation-extraction estimate of microbial biomass carbon
-    node_type: CHEMICAL
+    node_type: ENVIRONMENTAL_PARAMETER
     description: Operational biomass-carbon estimate measured repeatedly across the
       incubation, using fumigated minus nonfumigated extractable carbon and the reported
       conversion factor. This is not a measured growth rate, taxon count or carbon
       flux.
   - node_id: surface_mine_kong2021_chao1
-    label: Estimated bacterial 16S OTU richness after incubation
-    node_type: COMMUNITY_PROCESS
+    label: Bacterial assemblage detected in incubated mine soil
+    node_type: COMMUNITY
     description: Chao1 estimate from endpoint 16S amplicon sequencing and 97% OTU
       clustering. Estimated richness is not observed organism abundance, gene expression
       or functional recovery.
@@ -89,7 +89,7 @@ causal_graphs:
         no pore-habitat, toxicity-adsorption or nitrogen-cycling mechanism was isolated.
   - edge_id: surface_mine_kong2021_chao1_response
     subject: surface_mine_kong2021_biochar
-    predicate: increases
+    predicate: increased_estimated_OTU_richness_of
     object: surface_mine_kong2021_chao1
     evidence:
     - reference: DOI:10.1002/ece3.7715
@@ -279,4 +279,11 @@ curation_history:
   changes: Add the matched 2017 spoil-treatment comparisons for reconstructed soil
     pH, extractable phosphorus and clay fraction at Bent Mountain. Scientific review
     20261217T054052Z-bent-mountain-mine-soil-spoil.
+  llm_assisted: true
+- timestamp: '2026-12-17T11:26:56Z'
+  curator: codex-gpt-6
+  action: CORRECT_CAUSAL_GRAPH
+  changes: Represent the microbial biomass carbon measurement as a soil parameter
+    and specify estimated richness as the response of the sampled bacterial community.
+    Scientific review 20261217T112607Z-qilian-mine-soil-biomass-and-bacterial-richness-measurements.
   llm_assisted: true
