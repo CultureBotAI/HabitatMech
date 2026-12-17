@@ -146,6 +146,97 @@ causal_graphs:
       evidence_source: FIELD_STUDY
       supports: SUPPORT
       notes: Across the interval from June 13 to November 9, 2005, the deep rod measurements gave a mean elevation gain of 42.8 mm with an SE of 3.3 mm in Table 2. The interval brackets the storm at one site and includes surface deposition and changes within the underlying soil.
+- graph_id: aracati_mangrove_soil_crab_exclusion_and_nitrous_oxide_flux
+  title: Nitrous oxide emissions from crab-exclusion and naturally burrowed mangrove soils at Aracati
+  description: At the rainy-season visit, mean nitrous oxide flux was 47.3 µg m⁻² h⁻¹ in crab-exclusion
+    plots and 36.5 µg m⁻² h⁻¹ in naturally burrowed plots. At the dry-season visit, the corresponding
+    means were 8.9 and 4.5 µg m⁻² h⁻¹. Both treatments showed greater mean flux at the rainy-season
+    visit.
+  nodes:
+  - node_id: aracati_owner
+    label: mangrove biome soil
+    node_type: HABITAT
+    grounding: ENVO:02000138
+  - node_id: aracati_soil
+    label: Red mangrove forest soil in the Jaguaribe estuary
+    node_type: HABITAT
+  - node_id: aracati_treatment
+    label: Buried-mesh crab exclusion versus naturally burrowed plots
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: aracati_season
+    label: Rainy- and dry-season conditions at sampling
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: aracati_flux
+    label: Surface-soil nitrous oxide flux
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: aracati_redox
+    label: In situ soil redox potential
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: aracati_site_edge
+    subject: aracati_owner
+    predicate: had a field example in
+    object: aracati_soil
+    evidence:
+    - reference: DOI:10.3390/app10072215
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Researchers compared soil beneath red mangroves in the Jaguaribe estuary near Aracati,
+        Brazil, in plots that excluded burrowing crabs and nearby plots with natural burrows.
+  - edge_id: aracati_trial_edge
+    subject: aracati_soil
+    predicate: was studied under
+    object: aracati_treatment
+    evidence:
+    - reference: DOI:10.3390/app10072215
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At low tide near the ends of the rainy and dry seasons, static chambers measured nitrous
+        oxide flux. Three plots per treatment survived for measurement. The authors resampled those
+        observations statistically.
+  - edge_id: aracati_visit_edge
+    subject: aracati_soil
+    predicate: was measured during
+    object: aracati_season
+    evidence:
+    - reference: DOI:10.3390/app10072215
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At low tide near the ends of the rainy and dry seasons, static chambers measured nitrous
+        oxide flux. Three plots per treatment survived for measurement. The authors resampled those
+        observations statistically.
+  - edge_id: aracati_treatment_edge
+    subject: aracati_treatment
+    predicate: showed higher means in the exclusion plots for
+    object: aracati_flux
+    evidence:
+    - reference: DOI:10.3390/app10072215
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At the rainy-season visit, mean nitrous oxide flux was 47.3 µg m⁻² h⁻¹ in crab-exclusion
+        plots and 36.5 µg m⁻² h⁻¹ in naturally burrowed plots. At the dry-season visit, the corresponding
+        means were 8.9 and 4.5 µg m⁻² h⁻¹. Both treatments showed greater mean flux at the rainy-season
+        visit.
+  - edge_id: aracati_season_edge
+    subject: aracati_season
+    predicate: showed higher rainy-season means for
+    object: aracati_flux
+    evidence:
+    - reference: DOI:10.3390/app10072215
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At the dry-season visit, the corresponding means were 8.9 and 4.5 µg m⁻² h⁻¹. Both treatments
+        showed greater mean flux at the rainy-season visit.
+  - edge_id: aracati_redox_edge
+    subject: aracati_season
+    predicate: showed lower rainy-season values for
+    object: aracati_redox
+    evidence:
+    - reference: DOI:10.3390/app10072215
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Measured redox potential was lower in the rainy season. Neither redox potential nor
+        pH differed significantly between treatments.
 curation_history:
 - timestamp: '2026-12-10T18:28:31Z'
   curator: codex-gpt-6
@@ -167,4 +258,10 @@ curation_history:
   changes: Add the Shark River field measurements of storm sediment accretion and bedrock-referenced
     soil surface elevation across Hurricane Wilma. Whelan et al. (2009), Table 2, DOI 10.1672/08-125.1.
     Scientific review reviews/structured/20261216T015545Z-shark-river-mangrove-soil-wilma/review.yaml.
+  llm_assisted: true
+- timestamp: '2026-12-17T18:08:55Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the field measurements with their treatment and seasonal comparisons. Scientific review
+    20261217T180845Z-aracati-mangrove-soil-and-crab-exclusion.
   llm_assisted: true
