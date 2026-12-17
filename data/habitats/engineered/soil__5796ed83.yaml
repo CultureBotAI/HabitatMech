@@ -148,6 +148,75 @@ causal_graphs:
         rewetting was released in the first 24 hours, according to the numerical comparison
         in the Results. This describes the timing of cumulative gas release in the
         laboratory soil series.
+- graph_id: mayaguez_microcosm_soil_maize_leaves_earthworms_and_aggregate_size
+  title: Maize leaves and earthworm abundance changed aggregate size in microcosm
+    soil from Mayagüez
+  description: Maize leaf addition increased the share of soil present as large macroaggregates.
+    Among jars that received leaves, adding three worms produced a larger share of
+    small macroaggregates than adding two worms or none.
+  nodes:
+  - node_id: mayaguez_microcosm_owner
+    label: microcosm soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.b1d707114a
+  - node_id: mayaguez_microcosm_leaves
+    label: Addition of ground maize leaves to sieved microcosm soil
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: mayaguez_microcosm_worms
+    label: Number of endogeic earthworms added in the leaf-amended jars
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: mayaguez_microcosm_large
+    label: Mass proportion of large macroaggregates
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: mayaguez_microcosm_small
+    label: Mass proportion of small macroaggregates
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: mayaguez_microcosm_preparation_edge
+    subject: mayaguez_microcosm_owner
+    predicate: was amended with
+    object: mayaguez_microcosm_leaves
+    evidence:
+    - reference: DOI:10.46429/jaupr.v108i2.21597
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Morejón and colleagues used surface soil from a secondary forest at Alzamora
+        Farm. Before incubation they passed it through a 250 µm sieve to remove existing
+        macroaggregates. Four replicate jars received each treatment.
+  - edge_id: mayaguez_microcosm_addition_edge
+    subject: mayaguez_microcosm_leaves
+    predicate: was held constant while investigators varied
+    object: mayaguez_microcosm_worms
+    evidence:
+    - reference: DOI:10.46429/jaupr.v108i2.21597
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The treatments included soil alone, soil plus maize leaves, and the same
+        leaf-amended soil with two or three endogeic earthworms. The authors introduced
+        the worms eight days into the 20-day incubation.
+  - edge_id: mayaguez_microcosm_large_edge
+    subject: mayaguez_microcosm_leaves
+    predicate: increased
+    object: mayaguez_microcosm_large
+    evidence:
+    - reference: DOI:10.46429/jaupr.v108i2.21597
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The mean large-macroaggregate mass proportion was 0.12 with unamended
+        soil and 0.29 with maize leaves alone. These means belonged to different treatment
+        groups in the within-class comparison at P < 0.05.
+  - edge_id: mayaguez_microcosm_small_edge
+    subject: mayaguez_microcosm_worms
+    predicate: at the highest density increased
+    object: mayaguez_microcosm_small
+    evidence:
+    - reference: DOI:10.46429/jaupr.v108i2.21597
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Among leaf-amended jars, small macroaggregates accounted for mean mass
+        proportions of 0.15 with no worms, 0.20 with two and 0.31 with three. The
+        three-worm treatment differed significantly from both other groups at P <
+        0.05.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -239,4 +308,10 @@ curation_history:
     parameters in the Fraser grassland soil rewetting study. Identify the first-day
     outcome as a fraction of cumulative 96-hour carbon dioxide release. Scientific
     review 20261216T111849Z-fraser-microcosm-measurement-types.
+  llm_assisted: true
+- timestamp: '2026-12-17T04:20:36Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the leaf-only contrast for large aggregates and the earthworm contrast
+    for small aggregates. Scientific review 20261217T041819Z-mayaguez-earthworm-microcosm-soil-aggregates.
   llm_assisted: true
