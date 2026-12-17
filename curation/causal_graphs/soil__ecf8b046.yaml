@@ -26,6 +26,12 @@ curation_history:
   changes: Add the field associations for adhering soil, with the response denominator and regression
     sample counts. Scientific review 20261216T141112Z-belgian-potato-tuber-adhering-soil.
   llm_assisted: true
+- timestamp: '2026-12-17T11:33:19Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured arylsulfatase activity and bacterial community comparisons in soil adhering
+    to potato tubers. Scientific review 20261217T113245Z-castletownroche-potato-tuber-soil-sulfur.
+  llm_assisted: true
 causal_graphs:
 - graph_id: stem_tuber_soil_sarikhani2017_combined_amendment
   title: Combined peat and chelated-iron amendment in potato tuberosphere pots
@@ -158,3 +164,73 @@ causal_graphs:
       notes: Ridge soil with a higher clay percentage was also associated with more adhering dry
         soil per unit net potato mass in a separate simple regression (48 observations, R² = 0.15,
         P = 0.007).
+- graph_id: castletownroche_potato_soil_compartment_and_arylsulfatase
+  title: Arylsulfatase activity and bacterial communities in soil adhering to potato tubers at Castletownroche
+  description: Soil attached to potato tubers had lower potential arylsulfatase activity than root-adhering
+    soil in both Irish fields. The bacterial community differed detectably between tuber and root
+    soil in one field and between tuber and nearby bulk soil in the other.
+  nodes:
+  - node_id: castletownroche_owner
+    label: stem tuber-associated soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.61fa6361ee
+  - node_id: castletownroche_soil
+    label: Soil adhering to senescing potato tubers at Castletownroche
+    node_type: HABITAT
+  - node_id: castletownroche_compartment
+    label: Tuber, root or bulk soil location within a potato field
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: castletownroche_activity
+    label: Arylsulfatase-catalysed sulfate ester hydrolysis in sampled soil
+    node_type: MOLECULAR_FUNCTION
+  - node_id: castletownroche_community
+    label: Bacterial community in potato-field soil characterized by sequence composition
+    node_type: COMMUNITY
+  edges:
+  - edge_id: castletownroche_material_edge
+    subject: castletownroche_owner
+    predicate: has_studied_example
+    object: castletownroche_soil
+    evidence:
+    - reference: DOI:10.1016/j.pedobi.2024.150935
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: On 6 September 2019, Voulgari and Schmalenberger sampled four randomly selected senescing
+        potato plants of each of two cultivars in adjacent sandy-loam fields at Castletownroche,
+        County Cork. Shaking removed loose soil. Brushing the tubers recovered firmly adhering soil.
+  - edge_id: castletownroche_location_edge
+    subject: castletownroche_soil
+    predicate: was_compared_by
+    object: castletownroche_compartment
+    evidence:
+    - reference: DOI:10.1016/j.pedobi.2024.150935
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Each field also supplied soil brushed from roots and nearby bulk soil sampled within
+        1 m of the plants. Kerr’s Pink and Rooster occupied separate fields with different pH, phosphorus,
+        potassium and available sulfur.
+  - edge_id: castletownroche_function_edge
+    subject: castletownroche_compartment
+    predicate: was_associated_with_differences_in
+    object: castletownroche_activity
+    evidence:
+    - reference: DOI:10.1016/j.pedobi.2024.150935
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Table 1 gives potential arylsulfatase activity as µg p-nitrophenol released per g soil
+        per hour (mean ± SE). For tuber, root and bulk soil, respectively, Kerr’s Pink had 111.00
+        ± 8.90, 156.78 ± 17.49 and 110.00 ± 6.43. Rooster had 189.22 ± 4.27, 220.08 ± 9.97 and 206.28
+        ± 7.77. Root and tuber means differed within both fields in the LSD comparison at P < 0.05.
+        Tuber and bulk means shared a letter in each field.
+  - edge_id: castletownroche_composition_edge
+    subject: castletownroche_compartment
+    predicate: was_associated_with_compositional_differences_in
+    object: castletownroche_community
+    evidence:
+    - reference: DOI:10.1016/j.pedobi.2024.150935
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Using Bray–Curtis dissimilarity, the authors detected a difference in bacterial community
+        composition between tuber and root soil in the Kerr’s Pink field (pairwise P = 0.0425). The
+        comparison between tuber and bulk soil gave P = 0.215. In the Rooster field, the tuber–root
+        comparison gave P = 0.292 and the tuber–bulk comparison gave P = 0.0425.
