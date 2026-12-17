@@ -141,6 +141,112 @@ causal_graphs:
         thaw and settlement, without an assigned warming treatment. Surface relief was assessed by
         repeat surveys, photographs and photogrammetry. The study does not provide a common benchmark
         time series for every trough.
+- graph_id: samoylov_tundra_permafrost_litter_and_native_carbon_mineralization
+  title: Carbon mineralization in thawed Samoylov Island tundra permafrost after labelled sedge litter
+    addition
+  description: A greater fraction of added sedge carbon and native permafrost carbon was mineralized
+    in oxic vessels than in anoxic vessels from the same wet-tundra core interval. Gas isotope ratios
+    supplied the carbon-source estimates. Each oxygen history also had a different litter addition.
+  nodes:
+  - node_id: samoylov_permafrost_owner
+    label: tundra permafrost
+    node_type: HABITAT
+    description: Permafrost underlying tundra.
+    grounding: habitatmech:GOLD.83818dd6ed
+  - node_id: samoylov_permafrost_sample
+    label: Samoylov tundra permafrost at 0.58–0.80 m
+    node_type: HABITAT
+    description: Selected depth interval of one wet-tundra core.
+  - node_id: samoylov_permafrost_regime
+    label: Oxygen histories with replacement litter carbon
+    node_type: EXPERIMENTAL_FACTOR
+    description: Two oxygen histories with different amounts of litter added after pre-incubation.
+  - node_id: samoylov_permafrost_litter
+    label: Cumulative fraction of added litter carbon mineralized
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Isotope-estimated fraction of added litter C entering the measured gases.
+  - node_id: samoylov_permafrost_native
+    label: Cumulative fraction of native permafrost carbon mineralized
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Isotope-estimated fraction of initial native carbon entering the measured gases.
+  - node_id: samoylov_permafrost_rate
+    label: Terminal mineralization rates of the two carbon sources
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Gas-derived C production per unit remaining C of each substrate per day.
+  edges:
+  - edge_id: samoylov_permafrost_material
+    subject: samoylov_permafrost_owner
+    predicate: has_studied_example
+    object: samoylov_permafrost_sample
+    evidence:
+    - reference: DOI:10.5194/bg-23-3615-2026
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Knoblauch and colleagues sampled a core drilled to 4.5 m through wet sedge tundra into
+        permafrost on Samoylov Island in the Lena River Delta. This comparison uses sample 09-1372,
+        a late-Holocene sandy deposit from 0.58–0.80 m in Table A1. The organic carbon content was
+        5.7 mg C g⁻¹ and sand made up 85.2% of the material.
+  - edge_id: samoylov_permafrost_conditions
+    subject: samoylov_permafrost_sample
+    predicate: was_studied_under
+    object: samoylov_permafrost_regime
+    evidence:
+    - reference: DOI:10.5194/bg-23-3615-2026
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Three laboratory vessels per oxygen regime received portions of the same depth interval.
+        After four years of thawed pre-incubation, the authors added ¹³C-labelled sedge litter to
+        replace carbon mineralized during that period and continued the incubations at 4 °C for approximately
+        nine years. Oxic and anoxic samples received different litter amounts, respectively 0.30
+        and 0.15 mg C g⁻¹ soil (Table A1).
+  - edge_id: samoylov_permafrost_litter
+    subject: samoylov_permafrost_regime
+    predicate: differed_in_cumulative_mineralization
+    object: samoylov_permafrost_litter
+    evidence:
+    - reference: DOI:10.5194/bg-23-3615-2026
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At the last observations (about 3,290 days in oxic material and 3,263 days in anoxic
+        material), 70.65 ± 7.18% versus 51.14 ± 2.71% of added litter carbon was recovered as mineralized
+        gas carbon. Values are arithmetic means ± sample SD for three vessels per arm, calculated
+        from the final rows of the investigators’ S1 and S2 workbooks. Gas quantities and carbon
+        isotope ratios were measured. A two-endmember calculation attributed carbon to the labelled
+        litter or native permafrost material. The oxic series used CO₂ and the anoxic series used
+        CO₂ plus CH₄. For cumulative results each percentage uses its own substrate’s initial amount
+        at litter addition as denominator. Dataset DOI 10.5281/zenodo.20037052.
+  - edge_id: samoylov_permafrost_native
+    subject: samoylov_permafrost_regime
+    predicate: differed_in_cumulative_mineralization
+    object: samoylov_permafrost_native
+    evidence:
+    - reference: DOI:10.5194/bg-23-3615-2026
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In those vessels the terminal gas series attributed 14.17 ± 2.14% versus 3.50 ± 0.96%
+        of initial native carbon to mineralized gases in oxic and anoxic material. The separate S3
+        summary gives 14.19% and 3.54%. Both summaries give the same direction. The article provides
+        no reconciliation of those small differences. The material represents one interval of a single
+        core. The three vials per regime and repeated gas observations do not provide independent
+        tundra sites. The oxygen histories and added litter amounts varied together. The paper gives
+        no test for this depth alone. The incubation measures laboratory production with thawed material.
+        Dataset DOI 10.5281/zenodo.20037052.
+  - edge_id: samoylov_permafrost_rate
+    subject: samoylov_permafrost_regime
+    predicate: differed_in_terminal_mineralization_rate
+    object: samoylov_permafrost_rate
+    evidence:
+    - reference: DOI:10.5194/bg-23-3615-2026
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At the end of about nine years Table A3 gives mean litter-carbon mineralization rates
+        of 220 and 41.3 µmol C mol⁻¹ remaining litter C d⁻¹, and native-carbon rates of 48.7 and
+        9.7 µmol C mol⁻¹ remaining native C d⁻¹, for oxic and anoxic material respectively. These
+        rates used the last three measurements. Their denominators differ from those for cumulative
+        mineralization. The material represents one interval of a single core. The three vials per
+        regime and repeated gas observations do not provide independent tundra sites. The oxygen
+        histories and added litter amounts varied together. The paper gives no test for this depth
+        alone. The incubation measures laboratory production with thawed material.
 curation_history:
 - timestamp: '2026-12-10T12:16:24Z'
   curator: codex-gpt-6
@@ -154,4 +260,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Append the separately sourced frozen-ground temperature and ice-wedge terrain observations
     at Green Cabin. Scientific review 20261216T154456Z-green-cabin-tundra-permafrost.
+  llm_assisted: true
+- timestamp: '2026-12-17T15:33:21Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the field material and its laboratory cumulative and terminal carbon mineralization
+    responses. Scientific review 20261217T153226Z-samoylov-tundra-permafrost-carbon-partition.
   llm_assisted: true
