@@ -307,6 +307,79 @@ causal_graphs:
         The individual cores sampled spatial variation. Table 3 gives no pairwise
         significance test for these pre- and post-storm means. The observations do
         not establish how much organic matter was leached, transformed or exported.
+- graph_id: holy_fire_chaparral_soil_enzymes_and_fungal_abundance
+  title: Soil enzyme activity and fungal abundance after the Holy Fire in California
+    chaparral
+  description: Soils in the burned chaparral plots had lower potential hydrolytic
+    enzyme activity and fewer fungal marker copies than soils in the unburned plots.
+    The fungal marker difference narrowed over four years.
+  nodes:
+  - node_id: holy_fire_chaparral_owner
+    label: chaparral soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.0d8c6b3ef1
+  - node_id: holy_fire_chaparral_soil
+    label: Surface soil from chaparral at the Holy Fire study site
+    node_type: HABITAT
+  - node_id: holy_fire_chaparral_exposure
+    label: Natural wildfire exposure and subsequent sampling of chaparral plots
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: holy_fire_chaparral_hydrolases
+    label: Potential extracellular hydrolytic enzyme activity in chaparral soil
+    node_type: COMMUNITY_PROCESS
+  - node_id: holy_fire_chaparral_fungal
+    label: Fungal marker-gene copies per gram of dry chaparral soil
+    node_type: COMMUNITY_PROCESS
+  edges:
+  - edge_id: holy_fire_chaparral_material_edge
+    subject: holy_fire_chaparral_owner
+    predicate: has_studied_example
+    object: holy_fire_chaparral_soil
+    evidence:
+    - reference: DOI:10.1111/gcb.70404
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Pulido Barriga and colleagues sampled the 0–10 cm soil beneath manzanita-dominated
+        chaparral in Cleveland National Forest, California. They removed surface ash
+        or leaf litter before taking the soil samples.
+  - edge_id: holy_fire_chaparral_groups_edge
+    subject: holy_fire_chaparral_soil
+    predicate: was_studied_across
+    object: holy_fire_chaparral_exposure
+    evidence:
+    - reference: DOI:10.1111/gcb.70404
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The 2018 Holy Fire burned six of the nine study plots. Three nearby unburned
+        plots provided a contemporary comparison. The team sampled 17 days and approximately
+        one, three and four years after the fire. North and south subplots contributed
+        12 burned and six unburned observations at each census.
+  - edge_id: holy_fire_chaparral_activity_edge
+    subject: holy_fire_chaparral_exposure
+    predicate: was_associated_with
+    object: holy_fire_chaparral_hydrolases
+    evidence:
+    - reference: DOI:10.1111/gcb.70404
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 3B shows mean potential β-glucosidase activity around 800 nmol
+        per g soil per hour in unburned plots and around 50 at 17 days in burned plots.
+        Across the series, all six hydrolytic enzyme activities were lower in burned
+        soil (fire main effects P < 0.01). The peroxidase assay had no detected fire
+        effect (P = 0.61).
+  - edge_id: holy_fire_chaparral_abundance_edge
+    subject: holy_fire_chaparral_exposure
+    predicate: was_associated_with
+    object: holy_fire_chaparral_fungal
+    evidence:
+    - reference: DOI:10.1111/gcb.70404
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At day 17, fungal gene-copy abundance averaged 1.55 × 10⁹ per g dry soil
+        in unburned plots and 3.21 × 10⁷ in burned plots. At year four the respective
+        means were 1.07 × 10⁹ and 2.04 × 10⁸. The fire-by-time interaction applies
+        to the series (P < 0.001). Figure 5B shows subplot means with one standard
+        error.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -357,4 +430,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the Mission Canyon repeat field observations of soil moisture, extractable
     organic carbon and estimated extractable organic nitrogen. Scientific review 20261217T025456Z-mission-canyon-chaparral-soil-rain-pulse.
+  llm_assisted: true
+- timestamp: '2026-12-17T10:46:51Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add repeated field observations of chaparral soil enzyme activity and fungal
+    abundance in burned and unburned plots. Scientific review 20261217T104630Z-holy-fire-chaparral-soil-community.
   llm_assisted: true
