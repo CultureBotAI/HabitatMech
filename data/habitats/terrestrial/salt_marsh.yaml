@@ -309,6 +309,77 @@ causal_graphs:
         centered on the contemporary marsh–upland boundary. Treated plots had lower
         upland cover (P = 0.017). The tests for marsh cover (P = 0.69) and landward
         boundary movement (P = 0.06) did not meet the 0.05 threshold.
+- graph_id: phillips_creek_marsh_forest_transition_soil_water_by_elevation
+  title: Soil moisture across the Phillips Creek marsh–forest transition
+  description: Along one summer transect at Phillips Creek, average moisture in the
+    top 30 cm stayed near 40% over the lower elevations and declined to about 15%
+    toward the upland fringe. Variability increased with elevation, and low-tide groundwater
+    stood lower in the upland well.
+  nodes:
+  - node_id: phillips_creek_soil_owner
+    label: wetland-upland transition salt marsh soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.0bf8cdd127
+  - node_id: phillips_creek_soil_transect
+    label: Position along the surveyed marsh–forest elevation gradient
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: phillips_creek_soil_mean
+    label: Mean volumetric water content in the upper 30 cm of soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: phillips_creek_soil_variation
+    label: Coefficient of variation in shallow soil moisture
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: phillips_creek_soil_water_table
+    label: Mean low-tide water-table elevation
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: phillips_creek_soil_transect_edge
+    subject: phillips_creek_soil_owner
+    predicate: was sampled across
+    object: phillips_creek_soil_transect
+    evidence:
+    - reference: https://www.vcrlter.virginia.edu/thesis/Dusterhoff2001.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At Phillips Creek marsh in Virginia, Dusterhoff monitored a 16 m transect
+        from high marsh across the marsh–forest transition to the upland fringe. Sixteen
+        probes at 1 m spacing recorded volumetric moisture in the upper 30 cm hourly
+        from July 14 to August 13, 1999.
+  - edge_id: phillips_creek_soil_mean_edge
+    subject: phillips_creek_soil_transect
+    predicate: showed a plateau followed by a decline with elevation in
+    object: phillips_creek_soil_mean
+    evidence:
+    - reference: https://www.vcrlter.virginia.edu/thesis/Dusterhoff2001.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Mean upper-soil water content stayed near 40% between elevations of 0.85
+        and 1.20 m above mean sea level. On the higher portion from 1.20 to 1.48 m,
+        mean content fell from about 40% to 15% (linear fit R² = 0.89).
+  - edge_id: phillips_creek_soil_variation_edge
+    subject: phillips_creek_soil_transect
+    predicate: showed an increase with elevation in
+    object: phillips_creek_soil_variation
+    evidence:
+    - reference: https://www.vcrlter.virginia.edu/thesis/Dusterhoff2001.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Across the same transect, the coefficient of variation of upper-soil
+        water content increased with surface elevation (exponential fit R² = 0.57).
+        Individual probe locations remained sensitive to soil texture and local surface
+        depressions.
+  - edge_id: phillips_creek_soil_water_table_edge
+    subject: phillips_creek_soil_transect
+    predicate: had a lower upland than transition value for
+    object: phillips_creek_soil_water_table
+    evidence:
+    - reference: https://www.vcrlter.virginia.edu/thesis/Dusterhoff2001.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Daily low-tide measurements over the summer observation period placed
+        the mean water table at 0.79 m above mean sea level at the transition well
+        and 0.46 m at the upland well. These are water-surface elevations relative
+        to the same datum.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -393,4 +464,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Record the soil measurements, treatment comparisons and separately assessed
     boundary response. Scientific review 20261217T003238Z-porter-blohm-marsh-upland-soil-salinity.
+  llm_assisted: true
+- timestamp: '2026-12-17T06:33:29Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Record the shallow soil-moisture profile and low-tide water-table observations
+    with their elevation intervals and field design. Scientific review 20261217T063201Z-virginia-saltmarsh-transition-soil-moisture.
   llm_assisted: true
