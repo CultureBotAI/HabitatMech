@@ -1,0 +1,77 @@
+identifier: habitatmech:GOLD.1aca20ff55
+causal_graphs:
+- graph_id: malaren_finished_chloraminated_water_organic_carbon
+  title: Total organic carbon across treatment of Lake Mälaren water and in the chloraminated product
+  description: Mean total organic carbon declined from 7.9 to 4.3 mg per litre across the initial
+    treatment stages. Subsequent carbon filtration and finishing with UV and monochloramine yielded
+    no further reported reduction.
+  nodes:
+  - node_id: malaren_carbon_owner
+    label: chloraminated drinking water
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.1aca20ff55
+  - node_id: malaren_carbon_finished
+    label: Chloraminated finished water produced from Lake Mälaren
+    node_type: HABITAT
+  - node_id: malaren_carbon_train
+    label: Full-scale sampling stage from lake-water intake to finished water
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: malaren_carbon_upstream
+    label: Decline in mean total organic carbon across initial clarification and sand filtration
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: malaren_carbon_downstream
+    label: Total organic carbon across later carbon filtration and finishing stages
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: malaren_carbon_example_edge
+    subject: malaren_carbon_owner
+    predicate: was represented by
+    object: malaren_carbon_finished
+    evidence:
+    - reference: DOI:10.1039/D0EW00933D
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Ullberg and colleagues sampled finished drinking water following biological activated
+        carbon filtration, UV treatment, monochloramine addition and pH adjustment. Figure 2 reports
+        62 measurements of total organic carbon in finished water.
+  - edge_id: malaren_carbon_process_edge
+    subject: malaren_carbon_finished
+    predicate: was measured in a comparison by
+    object: malaren_carbon_train
+    evidence:
+    - reference: DOI:10.1039/D0EW00933D
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Ullberg and colleagues sampled finished drinking water following biological activated
+        carbon filtration, UV treatment, monochloramine addition and pH adjustment. Figure 2 reports
+        62 measurements of total organic carbon in finished water.
+  - edge_id: malaren_carbon_early_edge
+    subject: malaren_carbon_train
+    predicate: was associated with
+    object: malaren_carbon_upstream
+    evidence:
+    - reference: DOI:10.1039/D0EW00933D
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The full-scale works treated Lake Mälaren water. From the intake to the outlet of rapid
+        sand filtration, mean total organic carbon declined from 7.9 ± 0.4 to 4.3 ± 0.1 mg per litre.
+        Coagulation, flocculation and sedimentation preceded sand filtration. The observed change
+        covers these steps together.
+  - edge_id: malaren_carbon_late_edge
+    subject: malaren_carbon_train
+    predicate: showed no further reported removal of
+    object: malaren_carbon_downstream
+    evidence:
+    - reference: DOI:10.1039/D0EW00933D
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors report no further removal of total organic carbon across biological activated
+        carbon filtration and the subsequent finishing steps, which included UV treatment and monochloramine
+        addition. This is a whole-process observation without a separate monochloramine control.
+curation_history:
+- timestamp: '2026-12-17T14:41:39Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the stage-specific total organic carbon results through production of finished chloraminated
+    water. Scientific review 20261217T144125Z-malaren-chloraminated-finished-water-carbon.
+  llm_assisted: true
