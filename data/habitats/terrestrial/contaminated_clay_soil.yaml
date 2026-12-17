@@ -179,6 +179,91 @@ causal_graphs:
         in the Okpai 4 reference (Fig. 6b, approximate bar heights). Both means carry
         the same Fisher LSD group letter. The imposed pressure comparison describes
         water release from collected cores.
+- graph_id: el_minia_cobalt_contaminated_clay_cellulose_and_enzyme_responses
+  title: Cobalt addition, cellulose-degrading enzyme activity and paper mass loss
+    in Nile Valley clay soil
+  description: Adding cobalt to field-collected Nile Valley clay reduced measured
+    cellulase and β-glucosidase activity. Untreated filter paper beneath similarly
+    treated soil lost a smaller fraction of its mass in a separate 21-day assay.
+  nodes:
+  - node_id: minia_owner
+    label: contaminated clay soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.7f389946d7
+  - node_id: minia_soil
+    label: Laboratory-contaminated clay soil collected in the Nile Valley
+    node_type: HABITAT
+  - node_id: minia_exposure
+    label: Cobalt addition to clay soil versus water-treated control
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: minia_cell
+    label: Potential soil cellulase activity
+    node_type: MOLECULAR_FUNCTION
+  - node_id: minia_gluc
+    label: Potential soil β-glucosidase activity
+    node_type: MOLECULAR_FUNCTION
+  - node_id: minia_loss
+    label: Fraction of initial filter-paper dry mass lost during 21 days
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: minia_material_edge
+    subject: minia_owner
+    predicate: has_studied_example
+    object: minia_soil
+    evidence:
+    - reference: DOI:10.1007/s13762-018-1918-1
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Haddad and colleagues collected Nile Valley soil from the upper 15 cm
+        of fields before cultivation in El-Minia, Egypt. The soil contained 55.54%
+        clay, 25.14% silt and 19.32% sand. They used this material to prepare the
+        laboratory-contaminated clay soil.
+  - edge_id: minia_exposure_edge
+    subject: minia_soil
+    predicate: was_compared_across
+    object: minia_exposure
+    evidence:
+    - reference: DOI:10.1007/s13762-018-1918-1
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The experiment compared clay soil with 250 mg added cobalt per kilogram
+        against clay soil treated with distilled water. The starting soil contained
+        6.55 mg total cobalt per kilogram. A parallel decomposition assay placed untreated
+        filter paper beneath each soil treatment.
+  - edge_id: minia_cell_edge
+    subject: minia_exposure
+    predicate: reduced
+    object: minia_cell
+    evidence:
+    - reference: DOI:10.1007/s13762-018-1918-1
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At this cobalt addition, assayed cellulase activity was 21.9% lower than
+        in the water-treated clay soil. Table 4 reports a least significant difference
+        among metals of 2.3 percentage points at P < 0.05 for this enzyme.
+  - edge_id: minia_gluc_edge
+    subject: minia_exposure
+    predicate: reduced
+    object: minia_gluc
+    evidence:
+    - reference: DOI:10.1007/s13762-018-1918-1
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Assayed β-glucosidase activity was 13.2% lower in cobalt-treated clay
+        soil than in the water-treated clay soil. The least significant difference
+        among metals for this enzyme was 1.3 percentage points at P < 0.05.
+  - edge_id: minia_loss_edge
+    subject: minia_exposure
+    predicate: reduced
+    object: minia_loss
+    evidence:
+    - reference: DOI:10.1007/s13762-018-1918-1
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In a separate 21-day assay, untreated filter paper lost approximately
+        80% of its initial dry mass beneath control clay soil and 38% beneath clay
+        soil with 250 mg added cobalt per kilogram (Figure 3b, filled circles). Five
+        dishes represented each treatment.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -261,4 +346,11 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Append the Beneku intact-core conductivity and water-release comparisons
     for the 15–30 cm clay layer. Scientific review 20261216T141110Z-beneku-contaminated-clay-physics.
+  llm_assisted: true
+- timestamp: '2026-12-17T12:17:57Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the cobalt-contaminated Nile Valley clay experiment and distinguish
+    laboratory enzyme activities from the separate dry-mass response. Scientific review
+    20261217T121652Z-el-minia-contaminated-clay-soil-enzyme-activity.
   llm_assisted: true
