@@ -15,6 +15,89 @@ source_attestations:
   source_label: Rhizaria
   source_path: Host-associated > Protists > Rhizaria
   notes: 3 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: santa_barbara_rhizarian_intracellular_nitrate_and_endobionts
+  title: Nitrate storage and bacterial endobionts in a Santa Barbara Basin foraminifer
+  description: Electron micrographs showed large vacuoles in the host endoplasm and
+    small coccoid bacterial endobionts that sometimes formed short chains. Ten individuals
+    contained measurable nitrate, averaging 570 ± 354 picomoles per individual. Seventeen
+    individuals had no detectable nitrate. Volume-normalized values among the ten
+    averaged 70 ± 49 millimoles per liter and reached 165 in one specimen.
+  nodes:
+  - node_id: sbbendo_owner
+    label: rhizarian-associated environment
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.6b259c237e
+  - node_id: sbbendo_host
+    label: Intracellular environment of sediment-dwelling allogromiid hosts
+    node_type: HABITAT
+  - node_id: sbbendo_endobiont
+    label: Pseudomonas-affiliated bacterial endobionts in the foraminiferal cytoplasm
+    node_type: TAXON
+  - node_id: sbbendo_nitrate
+    label: Intracellular nitrate amount and concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: sbbendo_isotope
+    label: Isotopic composition of intracellular nitrate
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: sbbendo_local
+    label: Endobiont nitrite-reductase gene (nirK)
+    node_type: GENE_OR_PROTEIN
+  edges:
+  - edge_id: sbbendo_site_edge
+    subject: sbbendo_owner
+    predicate: was sampled in
+    object: sbbendo_host
+    evidence:
+    - reference: DOI:10.1038/ismej.2011.171
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Bernhard and colleagues sampled a single-celled, endobiont-bearing allogromiid
+        foraminifer from marine sediments of the Santa Barbara Basin. This study directly
+        examined an intracellular environment in a rhizarian host.
+  - edge_id: sbbendo_bacteria_edge
+    subject: sbbendo_host
+    predicate: contained
+    object: sbbendo_endobiont
+    evidence:
+    - reference: DOI:10.1038/ismej.2011.171
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Electron micrographs showed large vacuoles in the host endoplasm and
+        small coccoid bacterial endobionts that sometimes formed short chains.
+  - edge_id: sbbendo_nitrate_edge
+    subject: sbbendo_host
+    predicate: showed individual variation in
+    object: sbbendo_nitrate
+    evidence:
+    - reference: DOI:10.1038/ismej.2011.171
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Ten individuals contained measurable nitrate, averaging 570 ± 354 picomoles
+        per individual. Seventeen individuals had no detectable nitrate. Volume-normalized
+        values among the ten averaged 70 ± 49 millimoles per liter and reached 165
+        in one specimen.
+  - edge_id: sbbendo_isotope_edge
+    subject: sbbendo_nitrate
+    predicate: had a measured
+    object: sbbendo_isotope
+    evidence:
+    - reference: DOI:10.1038/ismej.2011.171
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: For the seven individuals with sufficient nitrate for an isotope measurement,
+        the mean intracellular nitrate δ15N was 17.6 ± 0.2 per mille.
+  - edge_id: sbbendo_local_edge
+    subject: sbbendo_endobiont
+    predicate: showed intracellular localization of
+    object: sbbendo_local
+    evidence:
+    - reference: DOI:10.1038/ismej.2011.171
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In situ hybridization localized the bacterial signal inside the foraminifer.
+        The authors also observed the nitrite-reductase gene probe signal in the endobionts.
+        The localization supports a potential role in nitrogen cycling.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -43,3 +126,9 @@ curation_history:
     > Protists > Rhizaria' is context-dependent, ambiguous, or names a host/disease/process
     rather than the defined habitat 'rhizarian-associated environment'; suppress automatic
     exact-synonym retention while preserving verbatim source provenance.
+- timestamp: '2026-12-17T19:00:24Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the endobiont compartment, specimen-level nitrate observations, and
+    isotope and microscopy evidence for the sampled host. Scientific review 20261217T190015Z-santa-barbara-basin-rhizarian-intracellular-habitat.
+  llm_assisted: true
