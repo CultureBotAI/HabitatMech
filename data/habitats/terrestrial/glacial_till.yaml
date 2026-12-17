@@ -132,6 +132,73 @@ causal_graphs:
         in Ck). Profile 9 had 9.7% in Apk and 6.8% in Ck. Profile 4 had 0.4% in each
         at the printed precision. These are spatial measurements in selected profiles.
         Rates of erosion, leaching and soil development were unmeasured.
+- graph_id: syv_creek_glacial_till_macropore_transport
+  title: Rapid movement of surface tracer to drains in Syv Creek glacial till soil
+  description: Chloride applied at the soil surface reached tile drains within hours
+    in two Danish till plots. Dye traced through individual earthworm channels provided
+    separate evidence of preferential flow nearly a metre below the surface.
+  nodes:
+  - node_id: syv_till_owner
+    label: glacial till soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.2629126433
+  - node_id: syv_till_tracer
+    label: Surface chloride tracer applications to the field plots
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: syv_till_arrival
+    label: Rapid chloride concentration increase in drainage water
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: syv_till_input
+    label: Cumulative net precipitation at initial breakthrough in plot 3
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: syv_till_channels
+    label: Dye-stained earthworm channels extending deep into the profile
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: syv_till_trial_edge
+    subject: syv_till_owner
+    predicate: received the
+    object: syv_till_tracer
+    evidence:
+    - reference: DOI:10.1016/S0022-1694(98)00129-2
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Villholth and colleagues applied chloride at the surface of three agricultural
+        plots of about 1,000 square metres each in the Syv Creek catchment. The glacial
+        till soil drained to tile lines approximately 1.2 metres below ground.
+  - edge_id: syv_till_arrival_edge
+    subject: syv_till_tracer
+    predicate: produced
+    object: syv_till_arrival
+    evidence:
+    - reference: DOI:10.1016/S0022-1694(98)00129-2
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Drain-water chloride rose within a few hours of surface application.
+        The concentration increased about twentyfold for plot 2 and four hundredfold
+        for plot 3. These magnitudes describe two individual breakthroughs.
+  - edge_id: syv_till_rain_edge
+    subject: syv_till_arrival
+    predicate: was observed alongside a measured
+    object: syv_till_input
+    evidence:
+    - reference: DOI:10.1016/S0022-1694(98)00129-2
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: From the start of tracer application to its first breakthrough at the
+        drain in plot 3, net precipitation totalled 3.3 millimetres. The period was
+        site- and event-specific.
+  - edge_id: syv_till_channels_edge
+    subject: syv_till_owner
+    predicate: contained
+    object: syv_till_channels
+    evidence:
+    - reference: DOI:10.1016/S0022-1694(98)00129-2
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In separate field infiltration observations, the investigators traced
+        dye along individual earthworm channels to depths of 0.9 and 1.1 metres. These
+        observations demonstrate continuity of particular flow paths in the till soil.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -177,4 +244,10 @@ curation_history:
   changes: Add paired field horizon observations and carbonate measurements from 14
     glacial-till soil profiles in the Chełmża survey. Matecka and Świtoniak (2020),
     Table 2, DOI 10.37501/soilsa/121489. Scientific review reviews/structured/20261216T012356Z-chelmza-till-soil-carbonate/review.yaml.
+  llm_assisted: true
+- timestamp: '2026-12-17T04:00:54Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Represent the two measured breakthroughs, the event-specific precipitation
+    and the independent dye observations. Scientific review 20261217T035744Z-syv-creek-glacial-till-preferential-flow.
   llm_assisted: true
