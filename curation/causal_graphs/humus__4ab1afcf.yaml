@@ -206,6 +206,101 @@ causal_graphs:
         directions. Each is an operational measure of material in the sampled humus. Together they
         do not establish a unique change in fungal biomass, in carbon mineralization rate or in a
         taxon’s absolute abundance. The experiment used plots at one forest site.
+- graph_id: jadraas_boreal_humus_pine_root_and_shrub_treatments
+  title: Fungal communities and mass loss in boreal humus under pine root exclusion and shrub removal
+  description: In the second field installation, 17-month humus bags in shrub-removal plots had more
+    fungal ITS2 copies and greater net mass loss where surrounding pine roots retained access. Pine
+    and shrub treatments also shifted fungal community composition.
+  nodes:
+  - node_id: jadraas_mor_owner
+    label: boreal forest humus
+    node_type: HABITAT
+    description: Humus of a boreal forest.
+    grounding: habitatmech:GOLD.68f93ab25d
+  - node_id: jadraas_mor_bags
+    label: Jädraås mor-layer humus
+    node_type: HABITAT
+    description: Field-collected, mixed humus placed in mesh bags within its organic horizon.
+  - node_id: jadraas_mor_plots
+    label: Pine root and shrub treatments
+    node_type: EXPERIMENTAL_FACTOR
+    description: Factorial field treatments surrounding the humus bags.
+  - node_id: jadraas_mor_abundance
+    label: Fungal abundance in recovered humus
+    node_type: COMMUNITY
+    description: The fungal assemblage measured by total ITS2 gene copies per unit dry humus.
+  - node_id: jadraas_mor_mass
+    label: Dry mass lost from the humus bags
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Net loss as a percentage of initial dry substrate mass.
+  - node_id: jadraas_mor_composition
+    label: Fungal assemblage composition in humus
+    node_type: COMMUNITY
+    description: Community structure measured in the recovered humus.
+  edges:
+  - edge_id: jadraas_mor_material
+    subject: jadraas_mor_owner
+    predicate: has_field_example
+    object: jadraas_mor_bags
+    evidence:
+    - reference: DOI:10.1111/nph.70316
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The investigators collected humus from the deeper, fully organic part of the 10–20 cm
+        mor horizon beneath old-growth Scots pine at Jädraås IhV, Sweden. They mixed the material,
+        removed coarse roots and redeployed it in the same forest.
+  - edge_id: jadraas_mor_design
+    subject: jadraas_mor_bags
+    predicate: was_examined_under
+    object: jadraas_mor_plots
+    evidence:
+    - reference: DOI:10.1111/nph.70316
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Eight field blocks each held five plots. Four crossed shrub presence or removal with
+        pine root access or exclusion in the surrounding soil. A fifth plot had an initial root cut
+        and allowed regrowth. Humus bags at 5–10 cm admitted fungal hyphae and fine ericaceous roots
+        while excluding pine roots themselves. Sets installed in June 2017 and June 2018 had separate
+        5- and 17-month harvests.
+  - edge_id: jadraas_mor_copies
+    subject: jadraas_mor_plots
+    predicate: altered_observed_marker_abundance_of
+    object: jadraas_mor_abundance
+    evidence:
+    - reference: DOI:10.1111/nph.70316
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: With shrubs removed, mean fungal ITS2 abundance in humus was 3.94 ± 0.50 billion copies
+        per g dry substrate with pine roots in the surrounding plot and 1.58 ± 0.28 billion with
+        pine roots excluded. The June 2018 set was harvested on 20 November 2019 after 17 months.
+        Each mean and SE uses eight bags, one per field block. The paper reports an overall positive
+        pine effect on this marker for this set and harvest. Gene copies estimate fungal abundance.
+  - edge_id: jadraas_mor_loss
+    subject: jadraas_mor_plots
+    predicate: altered
+    object: jadraas_mor_mass
+    evidence:
+    - reference: DOI:10.1111/nph.70316
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the same shrub-removal plots, humus bags lost 30.43 ± 2.09% and 26.27 ± 0.47% of
+        initial dry mass with and without pine root access in the surrounding plot. With shrubs present
+        the corresponding means were 23.24% and 25.48%. The second-set model found a pine × shrub
+        × incubation interaction (F = 12.9, denominator df = 27, P = 0.001). The recorded mass change
+        includes material entering and leaving the bags.
+  - edge_id: jadraas_mor_community
+    subject: jadraas_mor_plots
+    predicate: altered_composition_of
+    object: jadraas_mor_composition
+    evidence:
+    - reference: DOI:10.1111/nph.70316
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Across field sets and incubation times, humus fungal community composition differed
+        with pine root access (PERMANOVA F = 3.49, R² = 0.021, P = 0.001), shrub presence (F = 2.05,
+        R² = 0.012, P = 0.001) and their interaction (F = 1.57, R² = 0.009, P = 0.007). The pine-by-duration
+        interaction was also significant (P = 0.011). These tests use the four factorial treatments
+        across both installations and harvests.
 curation_history:
 - timestamp: '2026-12-11T23:53:41Z'
   curator: codex-gpt-6
@@ -227,4 +322,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the three material-specific field lipid contrasts alongside the existing native studies.
     Scientific review 20261217T152632Z-svartberget-boreal-humus-microbial-lipids.
+  llm_assisted: true
+- timestamp: '2026-12-17T17:40:49Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the matched field substrate, treatments, fungal marker, net mass loss and fungal community
+    comparisons. Scientific review 20261217T174012Z-jadraas-boreal-humus-field-decomposition.
   llm_assisted: true
