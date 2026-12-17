@@ -166,6 +166,73 @@ causal_graphs:
       supports: SUPPORT
       notes: Across leachate treatments, 2–5 cm soil collected beneath moss had 1.74 times the respiration
         of soil collected beneath dark cyanobacterial crust (95% CI 1.56–1.95), Figure 6.
+- graph_id: almeria_biocrust_removal_and_underlying_soil_water
+  title: Crust removal reduced shallow soil water content during drying at two Spanish dryland sites
+  description: Removing the surface crust reduced mean water content at 3 cm during two months of
+    drying in paired plots at both field sites. A separate crust-stage comparison measured the water-holding
+    capacity of the soil immediately beneath the crust.
+  nodes:
+  - node_id: almeria_subcrust_owner
+    label: sub-biocrust soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.10fdf7ff5a
+  - node_id: almeria_subcrust_plots
+    label: Intact and scraped field plots
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: almeria_subcrust_water
+    label: Mean volumetric water content at 3 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: almeria_subcrust_loss
+    label: Relative loss of soil water at 3 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: almeria_subcrust_capacity
+    label: Available water capacity beneath natural crust stages
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: almeria_subcrust_design_edge
+    subject: almeria_subcrust_owner
+    predicate: was compared in
+    object: almeria_subcrust_plots
+    evidence:
+    - reference: DOI:10.3390/w12030720
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At each of two sites in Almería, Spain, the authors selected three areas bearing well-developed
+        cyanobacterial crust. Each area supplied a pair of plots. One kept its crust and the other
+        had the crust scraped off. Probes measured the underlying soil at 3 cm.
+  - edge_id: almeria_subcrust_water_edge
+    subject: almeria_subcrust_plots
+    predicate: differed in
+    object: almeria_subcrust_water
+    evidence:
+    - reference: DOI:10.3390/w12030720
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: During the drying period from 28 September to 28 November following 20 mm of rain, mean
+        volumetric water content at 3 cm was 7.9% under intact crust and 5.1% after scraping at El
+        Cautivo. At Las Amoladeras the corresponding values were 11.9% and 8.2%.
+  - edge_id: almeria_subcrust_loss_edge
+    subject: almeria_subcrust_plots
+    predicate: differed in
+    object: almeria_subcrust_loss
+    evidence:
+    - reference: DOI:10.3390/w12030720
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Over the same period, the decrease from maximum to minimum water content at 3 cm was
+        83% of the maximum under intact crust and 94% after removal at El Cautivo. At Las Amoladeras
+        the respective losses were 59% and 83%.
+  - edge_id: almeria_subcrust_capacity_edge
+    subject: almeria_subcrust_owner
+    predicate: had measured
+    object: almeria_subcrust_capacity
+    evidence:
+    - reference: DOI:10.3390/w12030720
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In a separate comparison at El Cautivo, soil sampled 0.5–1.5 cm below the surface held
+        21.8% available water beneath well-developed crust and 15.7% beneath incipient crust. This
+        comparison used naturally occurring crust stages.
 curation_history:
 - timestamp: '2026-12-10T23:09:45Z'
   curator: codex-gpt-6
@@ -179,4 +246,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the field nutrient contrasts and the separate leachate-incubation results for collected
     mineral soil. Scientific review 20261215T215356Z-moab-sub-biocrust-soil.
+  llm_assisted: true
+- timestamp: '2026-12-17T07:24:22Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the paired removal trial and distinguish the naturally occurring stage comparison
+    from the manipulation. Scientific review 20261217T071609Z-almeria-sub-biocrust-soil-water.
   llm_assisted: true
