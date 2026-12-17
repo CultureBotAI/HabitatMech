@@ -29,6 +29,12 @@ curation_history:
   changes: Add the randomized Fujian high-nitrogen versus water-control comparison for total soil
     phospholipid fatty acid concentration in the mineral A horizon. Scientific review reviews/structured/20261215T101513Z-subtropical-forest-a-horizon-total-plfa-proposal/review.yaml.
   llm_assisted: true
+- timestamp: '2026-12-17T19:56:30Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the three site-paired surface-horizon comparisons for pH, soil organic matter and
+    total potassium. Scientific review 20261217T195503Z-zhejiang-subtropical-forest-a-horizon-and-adjacent-tea-soil.
+  llm_assisted: true
 causal_graphs:
 - graph_id: subtropical_a_zhang2013_isotope_constrained_nitrogen_transfers
   title: 'Subtropical forest A horizon: isotope-constrained modeled nitrogen transfers'
@@ -200,3 +206,86 @@ causal_graphs:
         32.01 ± 2.33 nmol/g soil in the high-nitrogen arm and 48.37 ± 4.09 nmol/g soil in the
         water controls (mean ± SD, four plots per arm). The groups differed at p < 0.05 by one-way
         ANOVA with Tukey’s HSD.
+- graph_id: zhejiang_forest_ah_and_adjacent_tea_ap_soil_properties
+  title: Surface horizon chemistry in three paired forests and tea plantations in Zhejiang
+  description: Li and colleagues compared forest and tea-plantation profiles in Dagangtou, Shafan
+    and Jianshan, Zhejiang. The three forest surface horizons were classified as Ah. The paired tea
+    horizons were classified as Ap. In Dagangtou, Shafan and Jianshan, respectively, mean forest
+    Ah pH was 4.98, 5.70 and 5.50. Mean tea Ap pH was 4.67, 4.69 and 5.15. These are arithmetic means
+    of the three reported measurements per horizon. Mean soil organic matter in forest Ah versus
+    tea Ap was 25.18 versus 11.90 g/kg at Dagangtou, 27.17 versus 15.33 g/kg at Shafan and 18.39
+    versus 10.26 g/kg at Jianshan. Mean total potassium in forest Ah versus tea Ap was 26.61 versus
+    25.29 g/kg at Dagangtou, 28.63 versus 19.27 g/kg at Shafan and 19.67 versus 13.61 g/kg at Jianshan.
+  nodes:
+  - node_id: zjah_owner
+    label: subtropical forest soil A horizon
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.224d905e99
+  - node_id: zjah_forests
+    label: Three forest Ah horizons in Zhejiang
+    node_type: HABITAT
+  - node_id: zjah_pair
+    label: Paired comparison with adjacent tea-plantation Ap horizons
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: zjah_ph
+    label: Higher mean pH in forest Ah at all three sites
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: zjah_som
+    label: Higher mean soil organic matter in forest Ah at all three sites
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: zjah_potassium
+    label: Higher mean total potassium in forest Ah at all three sites
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: zjah_forest_edge
+    subject: zjah_owner
+    predicate: was represented by
+    object: zjah_forests
+    evidence:
+    - reference: DOI:10.3390/plants15050747
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Li and colleagues compared forest and tea-plantation profiles in Dagangtou, Shafan and
+        Jianshan, Zhejiang. The three forest surface horizons were classified as Ah. The paired tea
+        horizons were classified as Ap.
+  - edge_id: zjah_pair_edge
+    subject: zjah_forests
+    predicate: were sampled in a
+    object: zjah_pair
+    evidence:
+    - reference: DOI:10.3390/plants15050747
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At each site, one profile represented each land use. The authors analyzed three samples
+        per genetic horizon. The comparison uses the top horizon in each of the six profiles.
+  - edge_id: zjah_ph_edge
+    subject: zjah_pair
+    predicate: showed
+    object: zjah_ph
+    evidence:
+    - reference: DOI:10.3390/plants15050747
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In Dagangtou, Shafan and Jianshan, respectively, mean forest Ah pH was 4.98, 5.70 and
+        5.50. Mean tea Ap pH was 4.67, 4.69 and 5.15. These are arithmetic means of the three reported
+        measurements per horizon.
+  - edge_id: zjah_som_edge
+    subject: zjah_pair
+    predicate: showed
+    object: zjah_som
+    evidence:
+    - reference: DOI:10.3390/plants15050747
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Mean soil organic matter in forest Ah versus tea Ap was 25.18 versus 11.90 g/kg at Dagangtou,
+        27.17 versus 15.33 g/kg at Shafan and 18.39 versus 10.26 g/kg at Jianshan.
+  - edge_id: zjah_potassium_edge
+    subject: zjah_pair
+    predicate: showed
+    object: zjah_potassium
+    evidence:
+    - reference: DOI:10.3390/plants15050747
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Mean total potassium in forest Ah versus tea Ap was 26.61 versus 25.29 g/kg at Dagangtou,
+        28.63 versus 19.27 g/kg at Shafan and 19.67 versus 13.61 g/kg at Jianshan.
