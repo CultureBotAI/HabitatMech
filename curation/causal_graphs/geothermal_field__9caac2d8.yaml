@@ -136,6 +136,76 @@ causal_graphs:
       supports: SUPPORT
       notes: The hot soil had a mottled crust of thermophilic algae on the surface of a clay-rich
         horizon (Zone IV description, Figure 1i).
+- graph_id: fairy_falls_geothermal_soil_ammonium_and_nitrous_oxide
+  title: Ammonium accumulation and nitrous oxide production in steam-heated Yellowstone loam
+  description: In recovered steam-heated soil, net ammonium accumulation slowed after the first three
+    days at 65 °C. In a separate assay, identically amended soil slurries produced the most nitrous
+    oxide at 65 °C among the three temperatures tested.
+  nodes:
+  - node_id: fairy_falls_soil_owner
+    label: geothermal field soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.df411b28d5
+  - node_id: fairy_falls_soil_time
+    label: Time during aerobic soil incubation at 65 °C
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: fairy_falls_soil_ammonium
+    label: Net accumulation rate of extractable ammonium per gram of dry soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: fairy_falls_soil_temperature
+    label: Temperature treatment of identically amended soil slurries
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: fairy_falls_soil_gas
+    label: Nitrous oxide production per gram of dry soil per hour
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: fairy_falls_soil_time_design_edge
+    subject: fairy_falls_soil_owner
+    predicate: supplied soil for observing
+    object: fairy_falls_soil_time
+    evidence:
+    - reference: https://rcn.montana.edu/Publications/Pdf/2005/2_10Burr.pdf
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Burr et al. sampled wet, unsubmerged loam near the Fairy Falls trailhead in Yellowstone.
+        Steam heated the depression and carried hydrogen sulfide. At collection the soil was 65 °C
+        at the surface and 92 °C about 12 cm below it. The researchers followed ammonium in aerobic
+        incubations of amended soil from this location.
+  - edge_id: fairy_falls_soil_ammonium_edge
+    subject: fairy_falls_soil_time
+    predicate: showed a slower rate during the later interval for
+    object: fairy_falls_soil_ammonium
+    evidence:
+    - reference: https://rcn.montana.edu/Publications/Pdf/2005/2_10Burr.pdf
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At 65 °C, extractable ammonium accumulated at about 0.32 µmol NH₄⁺ per gram of dry soil
+        per hour during the first three days and 0.069 during the next seven. These are consecutive
+        intervals of the same ten-day incubation. Methods §2.4.2 specifies the dry-soil basis for
+        extraction. Figure 2A gives means and standard errors from three soil replicates.
+  - edge_id: fairy_falls_soil_temperature_design_edge
+    subject: fairy_falls_soil_owner
+    predicate: supplied soil for the
+    object: fairy_falls_soil_temperature
+    evidence:
+    - reference: https://rcn.montana.edu/Publications/Pdf/2005/2_10Burr.pdf
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The authors separately compared three laboratory temperatures in identically amended
+        slurries of the geothermal soil. Each fully amended group had three replicate soil samples;
+        the control conditions each had one sample per temperature.
+  - edge_id: fairy_falls_soil_gas_edge
+    subject: fairy_falls_soil_temperature
+    predicate: produced the highest observed mean at 65 °C for
+    object: fairy_falls_soil_gas
+    evidence:
+    - reference: https://rcn.montana.edu/Publications/Pdf/2005/2_10Burr.pdf
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Figure 2B shows approximately 0.17, 0.54 and 0.40 nmol N₂O per gram of dry soil per
+        hour at 50, 65 and 80 °C, respectively, in the fully amended soil slurries. The highest mean
+        was at 65 °C. Standard errors are plotted for these three groups. The authors report no pairwise
+        significance test for the temperature means.
 curation_history:
 - timestamp: '2026-12-10T20:40:53Z'
   curator: codex-gpt-6
@@ -150,4 +220,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the measured thermal gradient, mineral replacement and surface algal crust from the
     Kamchatka geothermal soil sequence. Scientific review 20261216T114317Z-kamchatka-geothermal-field-soil.
+  llm_assisted: true
+- timestamp: '2026-12-17T07:18:08Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the two Fairy Falls soil assays with their mass denominators, separate time intervals
+    and temperature comparison. Scientific review 20261217T071754Z-fairy-falls-geothermal-soil-nitrogen.
   llm_assisted: true
