@@ -1,0 +1,85 @@
+identifier: habitatmech:GOLD.f278a2544f
+causal_graphs:
+- graph_id: barcelona_kettle_boiling_and_tap_water_byproducts
+  title: Chemical changes after household kettle boiling of chlorinated Barcelona tap water
+  description: The kettle experiment reduced the summed concentration of four trihalomethanes by
+    48%. MX fell below the reporting threshold, and the paired bromate measurements were lower after
+    boiling.
+  nodes:
+  - node_id: bcn_kettle_owner
+    label: chlorinated drinking water
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.f278a2544f
+  - node_id: bcn_kettle_water
+    label: Barcelona chlorinated tap water
+    node_type: HABITAT
+  - node_id: bcn_kettle_heat
+    label: Household kettle boiling of sampled water
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: bcn_kettle_thm
+    label: Summed concentration of four trihalomethanes
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: bcn_kettle_mx
+    label: Concentration of the disinfection by-product MX
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: bcn_kettle_bromate
+    label: Bromate concentration in the water
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: bcn_kettle_site_edge
+    subject: bcn_kettle_owner
+    predicate: was represented by
+    object: bcn_kettle_water
+    evidence:
+    - reference: DOI:10.1155/2013/959480
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Carrasco-Turigas et al. collected Barcelona tap water in May and June 2009. It was a
+        blend from the Llobregat and Ter rivers that had received chlorination.
+  - edge_id: bcn_kettle_treatment_edge
+    subject: bcn_kettle_water
+    predicate: was sampled before and after
+    object: bcn_kettle_heat
+    evidence:
+    - reference: DOI:10.1155/2013/959480
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The investigators compared baseline water with water boiled in a household electric
+        kettle. They report four analytical samples for trihalomethanes and two each for MX and bromate.
+  - edge_id: bcn_kettle_thm_edge
+    subject: bcn_kettle_heat
+    predicate: decreased
+    object: bcn_kettle_thm
+    evidence:
+    - reference: DOI:10.1155/2013/959480
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Table 2 gives a summed concentration of four trihalomethanes of 125.85 µg/L before kettle
+        boiling and 65.05 µg/L afterward, a 48% decrease in this experiment.
+  - edge_id: bcn_kettle_mx_edge
+    subject: bcn_kettle_heat
+    predicate: reduced below the reporting threshold
+    object: bcn_kettle_mx
+    evidence:
+    - reference: DOI:10.1155/2013/959480
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Mean MX was 0.9 ng/L in the baseline water. Both measurements after kettle boiling were
+        below the 0.5 ng/L reporting threshold, so the exact change is unknown.
+  - edge_id: bcn_kettle_bromate_edge
+    subject: bcn_kettle_heat
+    predicate: decreased the measured
+    object: bcn_kettle_bromate
+    evidence:
+    - reference: DOI:10.1155/2013/959480
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Mean bromate was 3.9 µg/L in baseline samples and 2.3 µg/L after kettle boiling. Two
+        analytical samples were reported at each stage.
+curation_history:
+- timestamp: '2026-12-17T15:01:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the study-specific chemical responses of chlorinated tap water to household kettle
+    boiling. Scientific review 20261217T150100Z-finished-water-halogenated-organic-compounds.
+  llm_assisted: true
