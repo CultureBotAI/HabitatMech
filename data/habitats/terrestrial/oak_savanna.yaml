@@ -177,6 +177,86 @@ causal_graphs:
       supports: SUPPORT
       notes: The corresponding stock difference for the cumulative 0–100 cm mineral
         profile was 98.5 Mg C/ha, with the lower stock in frequently burned plots.
+- graph_id: majadas_oak_savanna_microbial_nitrogen_recovery
+  title: Recovery of added nitrogen in microbial biomass in Spanish oak savanna soil
+  description: Across a year, the estimated microbial fraction retained a declining
+    share of the tracer recovered in oak savanna soil. Fertilizer areas differed in
+    open pasture. No difference was detected under the oak canopies.
+  nodes:
+  - node_id: majadas_owner
+    label: oak savanna soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.65d0d2b2f2
+  - node_id: majadas_soil
+    label: Surface soil in the Majadas holm oak savanna
+    node_type: HABITAT
+  - node_id: majadas_label
+    label: Addition of nitrogen-15 tracer to field plots
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: majadas_pool
+    label: Chloroform-labile soil microbial biomass nitrogen
+    node_type: CHEMICAL
+  - node_id: majadas_pasture
+    label: Nitrogen-only versus nitrogen-plus-phosphorus areas in open pasture
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: majadas_canopy
+    label: Nitrogen-only versus nitrogen-plus-phosphorus areas under oak canopies
+    node_type: EXPERIMENTAL_FACTOR
+  edges:
+  - edge_id: majadas_site_edge
+    subject: majadas_owner
+    predicate: has a studied example in
+    object: majadas_soil
+    evidence:
+    - reference: DOI:10.1002/ecs2.2921
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Researchers sampled soil at 0–5 cm in open pasture and beneath holm oak
+        canopies within a grazed savanna near Majadas de Tiétar, Spain.
+  - edge_id: majadas_addition_edge
+    subject: majadas_soil
+    predicate: received
+    object: majadas_label
+    evidence:
+    - reference: DOI:10.1002/ecs2.2921
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Researchers added nitrogen-15 tracer to the field plots and measured
+        recovery in chloroform-labile microbial nitrogen relative to the excess tracer
+        recovered in bulk soil from the same plot.
+  - edge_id: majadas_recovery_edge
+    subject: majadas_label
+    predicate: contributed nitrogen recovered in
+    object: majadas_pool
+    evidence:
+    - reference: DOI:10.1002/ecs2.2921
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Across habitats and fertilizer regimes, the microbial fraction contained
+        24 ± 9% of the soil tracer after one day and 10.8 ± 2% after one year (mean
+        ± SE).
+  - edge_id: majadas_pasture_edge
+    subject: majadas_pasture
+    predicate: showed different tracer recovery in
+    object: majadas_pool
+    evidence:
+    - reference: DOI:10.1002/ecs2.2921
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In open pasture, the microbial share of soil tracer was greater in the
+        nitrogen-only area than in the nitrogen-plus-phosphorus area across sampling
+        campaigns. Each regime occupied one field half.
+  - edge_id: majadas_canopy_edge
+    subject: majadas_canopy
+    predicate: showed no detectable difference in tracer recovery in
+    object: majadas_pool
+    evidence:
+    - reference: DOI:10.1002/ecs2.2921
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Under the oak canopy, the corresponding fertilizer contrast showed no
+        detectable difference in microbial tracer recovery. The habitat-by-treatment
+        interaction had P < 0.05.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -220,4 +300,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the within-savanna prescribed fire comparison for mineral soil carbon
     at two cumulative depths. Scientific review 20261216T031147Z-cedar-creek-oak-savanna-fire.
+  llm_assisted: true
+- timestamp: '2026-12-17T10:26:42Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the field tracer results with separate canopy and open-pasture comparisons.
+    Scientific review 20261217T102605Z-majadas-oak-savanna-microbial-nitrogen.
   llm_assisted: true
