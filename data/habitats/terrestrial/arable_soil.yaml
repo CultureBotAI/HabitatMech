@@ -237,6 +237,73 @@ causal_graphs:
       notes: Mean sediment export from bare plots was 8.3 kg per run in each rainfall
         condition at the printed precision. Table 3 reports SDs of 3.5 kg in the initial
         runs and 2.7 kg in the subsequent wet runs, with medians of 8.1 and 7.9 kg.
+- graph_id: therwil_arable_soil_management_and_aggregate_stability
+  title: Farming system and aggregate stability in arable soil at Therwil
+  description: In the DOK arable-soil experiment at Therwil, soil from the two organic
+    systems showed higher percolation stability than soil from conventionally manured
+    plots. Differences in wet-sieved aggregate stability depended on the farming system
+    and whether the soil was moist or dried.
+  nodes:
+  - node_id: therwil_arable_owner
+    label: arable soil
+    node_type: HABITAT
+    grounding: ENVO:00005742
+  - node_id: therwil_arable_systems
+    label: Long-term plot management at Therwil
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: therwil_arable_percolation
+    label: Percolation stability of soil aggregates
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: therwil_arable_moist
+    label: Water-stable aggregates in field-moist soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: therwil_arable_dry
+    label: Water-stable aggregates after sample drying
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: therwil_arable_context_edge
+    subject: therwil_arable_owner
+    predicate: provided plots for
+    object: therwil_arable_systems
+    evidence:
+    - reference: https://www.fibl.org/fileadmin/documents/shop/1090-doc.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The DOK trial at Therwil assigned farming systems to plots on long-cultivated
+        arable soil. Crop rotations and tillage were similar across systems, while
+        fertilization and plant protection differed.
+  - edge_id: therwil_arable_percolation_edge
+    subject: therwil_arable_systems
+    predicate: differed in
+    object: therwil_arable_percolation
+    evidence:
+    - reference: https://www.fibl.org/fileadmin/documents/shop/1090-doc.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The 1993 percolation test gave about 30% greater aggregate stability
+        in the two organic systems than in the conventional system receiving manure.
+        The conventional manured reference was 43 mL per minute.
+  - edge_id: therwil_arable_moist_edge
+    subject: therwil_arable_systems
+    predicate: differed in
+    object: therwil_arable_moist
+    evidence:
+    - reference: https://www.fibl.org/fileadmin/documents/shop/1090-doc.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In 1999, wet sieving of field-moist soil showed a larger proportion of
+        aggregates above 250 μm in the biodynamic plots than in the conventional manured
+        reference. The bio-organic plots lay close to the reference.
+  - edge_id: therwil_arable_dry_edge
+    subject: therwil_arable_systems
+    predicate: showed no detectable difference in
+    object: therwil_arable_dry
+    evidence:
+    - reference: https://www.fibl.org/fileadmin/documents/shop/1090-doc.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: With dried samples, the investigators reported that wet sieving could
+        no longer distinguish aggregate stability between farming systems.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -289,4 +356,10 @@ curation_history:
   changes: Add the Řisuty field comparison of conventional and direct-seeded maize
     and the separate sequential rainfall tests on bare arable soil. Scientific review
     20261217T011205Z-risuty-arable-soil-erosion.
+  llm_assisted: true
+- timestamp: '2026-12-17T07:59:30Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the plot comparison and the assay-specific outcomes, including the
+    result for dried soil. Scientific review 20261217T075839Z-therwil-silt-loam-aggregate-stability.
   llm_assisted: true
