@@ -27,6 +27,12 @@ curation_history:
     regimes. McDowell et al. PMID:33568642, original Figshare v1 DOI:10.6084/m9.figshare.13530209.v1.
     Scientific review reviews/structured/20261216T084943Z-winchmore-pasture-bulk-soil-olsen-p/review.yaml.
   llm_assisted: true
+- timestamp: '2026-12-17T05:51:28Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the two depth-specific stock comparisons with their paired sample sizes and the nitrogen
+    sensitivity analysis. Scientific review 20261217T055037Z-reporoa-pasture-bulk-soil-carbon-and-irrigation.
+  llm_assisted: true
 causal_graphs:
 - graph_id: pasture_bulk_soil_buckeridge2022_carbon_tracer_fate
   title: Added bacterial necromass carbon reaches carbon dioxide in plant-free pasture soil
@@ -143,3 +149,57 @@ causal_graphs:
         These are arithmetic means of four plot composites per regime, calculated from the authors’
         archived measurements. Metadata B15 and A26 document that the archived mg/kg values retain
         the original mg/L numbers using a measured mean bulk density of 0.995 g/cm³.
+- graph_id: reporoa_pasture_irrigation_and_shallow_soil_carbon_and_nitrogen_stocks
+  title: Irrigation history and topsoil carbon and nitrogen stocks in Reporoa grazed pastures
+  description: Across 14 pairs of grazed Reporoa pastures, soil under irrigation had a lower mean
+    carbon stock to 0.2 m. A difference in nitrogen stock to 0.1 m reached statistical significance
+    only in the 13-pair sensitivity analysis.
+  nodes:
+  - node_id: reporoa_pasture_owner
+    label: pasture bulk soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.3f7014837a
+  - node_id: reporoa_pasture_irrigation
+    label: Irrigated and never-irrigated areas in 14 pairs of grazed pastures
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: reporoa_pasture_carbon
+    label: Cumulative soil carbon stock to 0.2 m at equivalent soil mass
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: reporoa_pasture_nitrogen
+    label: Soil nitrogen stock to 0.1 m at equivalent soil mass
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: reporoa_pasture_site_edge
+    subject: reporoa_pasture_owner
+    predicate: was sampled in
+    object: reporoa_pasture_irrigation
+    evidence:
+    - reference: https://hdl.handle.net/10289/12232
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Millar sampled grazed Pumice Soils in 14 pairs across the Reporoa Basin in 2017. Each
+        pair included a pasture area irrigated for more than three years and a never-irrigated area
+        within 100 m. Soil for carbon and nitrogen analysis was homogenised, sieved to less than
+        2 mm and separated from visible roots.
+  - edge_id: reporoa_pasture_carbon_edge
+    subject: reporoa_pasture_irrigation
+    predicate: was associated with a lower mean in irrigated areas for
+    object: reporoa_pasture_carbon
+    evidence:
+    - reference: https://hdl.handle.net/10289/12232
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: On an equivalent soil mass basis, mean carbon stock to 0.2 m was 77.79 t C/ha under
+        irrigation and 82.65 t C/ha without irrigation across all 14 pairs (P = 0.036). Excluding
+        pair F11-35 gave means of 79.41 and 85.34 t C/ha, respectively.
+  - edge_id: reporoa_pasture_nitrogen_edge
+    subject: reporoa_pasture_irrigation
+    predicate: showed a lower mean in irrigated areas after exclusion of pair F11-35 for
+    object: reporoa_pasture_nitrogen
+    evidence:
+    - reference: https://hdl.handle.net/10289/12232
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Across all 14 pairs, the difference in nitrogen stock to 0.1 m was statistically inconclusive.
+        After exclusion of pair F11-35, irrigated soil averaged 4.73 t N/ha and non-irrigated soil
+        4.97 t N/ha at equivalent soil mass (P = 0.04).
