@@ -94,6 +94,61 @@ causal_graphs:
         plants with standard errors and provides no contrast-specific P value. These are parallel
         mutant-comparison outcomes. No direct mediation between nodule number, enzyme activity
         and growth is asserted.
+- graph_id: sesbania_stem_nodule_outer_cortex_light_response
+  title: Brief supplemental light raised oxygen in the outer cortex of attached stem nodules
+  description: Brief supplemental light raised outer-cortex oxygen partial pressure in attached Sesbania
+    rostrata stem nodules. The response reversed when the light was removed. Under normal growth
+    light, oxygen declined inward and was below detection in the inner cortex and central tissue.
+  nodes:
+  - node_id: sesbania_owner
+    label: stem nodule
+    node_type: HABITAT
+    grounding: BTO:0001816
+  - node_id: sesbania_light
+    label: Brief supplemental light on attached stem nodules
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: sesbania_oxygen
+    label: Oxygen partial pressure in the outer cortex
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: sesbania_profile
+    label: Radial oxygen decline to below detection in deeper tissue
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: sesbania_illumination_edge
+    subject: sesbania_owner
+    predicate: was_subject_to
+    object: sesbania_light
+    evidence:
+    - reference: DOI:10.1046/j.1365-313X.1998.00003.x
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: James and colleagues recorded oxygen in intact Sesbania rostrata stem nodules while
+        they remained attached to plants grown in a controlled environment. They briefly applied
+        and removed supplemental light while the microelectrode remained in the outer cortex. Figure
+        3A and B depicts representative traces from five to ten nodules.
+  - edge_id: sesbania_oxygen_rise_edge
+    subject: sesbania_light
+    predicate: increased
+    object: sesbania_oxygen
+    evidence:
+    - reference: DOI:10.1046/j.1365-313X.1998.00003.x
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: On the representative outer-cortex trace in Figure 3B, oxygen partial pressure rose
+        from below 0.5% to 2.5% when the authors supplied additional light. The rise reversed when
+        they removed the extra light. These are within-nodule readings.
+  - edge_id: sesbania_profile_observation_edge
+    subject: sesbania_owner
+    predicate: exhibited
+    object: sesbania_profile
+    evidence:
+    - reference: DOI:10.1046/j.1365-313X.1998.00003.x
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Under the normal growth light, oxygen partial pressure dropped to 0.5–1.0% about 50
+        µm below the surface of a stem nodule. A further 30 µm inward, in the mid-cortex, it fell
+        below the reported detection limit of about 0.0025% and remained below detection through
+        the inner cortex and central infected tissue (Figure 3A).
 curation_history:
 - timestamp: '2026-12-11T23:53:41Z'
   curator: codex-gpt-6
@@ -106,4 +161,10 @@ curation_history:
     within each nodule, an isolated PufL/PufM mechanism or a universal response of stem-nodule
     symbioses. Preserve the cited intervention, measured endpoint and inference limits; this
     example does not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-17T08:29:09Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the local oxygen response to a brief increase in light and the measured radial oxygen
+    profile in attached stem nodules. Scientific review 20261217T082824Z-sesbania-stem-nodule-irradiance.
   llm_assisted: true
