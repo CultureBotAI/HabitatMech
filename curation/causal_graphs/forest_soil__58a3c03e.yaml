@@ -13,6 +13,12 @@ curation_history:
   changes: Append the three Oi-layer responses while retaining the Swedish trenching experiment.
     Scientific review 20261216T150509Z-southern-appalachian-forest-organic-horizon.
   llm_assisted: true
+- timestamp: '2026-12-17T21:50:24Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the four measured organic-horizon enzyme contrasts under field nitrate addition. Scientific
+    review 20261217T214938Z-michigan-forest-organic-horizon-nitrogen-and-decay-enzymes.
+  llm_assisted: true
 causal_graphs:
 - graph_id: organic_forest_soil_root_disruption_responses
   title: 'Forest soil in the organic layer: measured responses to disruption of tree-root connections'
@@ -220,3 +226,98 @@ causal_graphs:
       supports: SUPPORT
       notes: The estimated Oi nitrogen pool fell from 58.1 to 15.1 kg N/ha, using the litter mass
         and measured nitrogen content. Table 2 marks this decrease significant at P < 0.1.
+- graph_id: michigan_forest_organic_horizon_nitrate_and_enzyme_activity
+  title: Organic-horizon enzyme activities after long-term nitrate addition in Michigan forests
+  description: In 2013 ten forest-floor samples per plot were pooled after removal of the fresh litter.
+    The material assayed comprised the partially and well decomposed organic horizons, Oe and Oa.
+    Cellobiohydrolase potential activity averaged 52% lower in samples from the nitrate-addition
+    plots than in the ambient plots (P = 0.02). This assay concerns the capacity to hydrolyze a cellulose-derived
+    substrate. Peroxidase potential activity was 50% lower under long-term nitrate addition (P =
+    0.01). The activity was measured in material from the same organic horizons.
+  nodes:
+  - node_id: michn_owner
+    label: forest soil organic horizon
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.037e9fd186
+  - node_id: michn_plots
+    label: Experimental nitrate addition in four Michigan hardwood stands
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: michn_organic
+    label: Composite Oe/Oa material after removal of fresh surface litter
+    node_type: HABITAT
+  - node_id: michn_cell
+    label: Cellobiohydrolase potential activity in Oe/Oa material
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: michn_per
+    label: Peroxidase potential activity in Oe/Oa material
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: michn_phen
+    label: Phenol oxidase potential activity in Oe/Oa material
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: michn_nag
+    label: N-acetylglucosaminidase potential activity in Oe/Oa material
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: michn_plots_edge
+    subject: michn_owner
+    predicate: was studied under
+    object: michn_plots
+    evidence:
+    - reference: DOI:10.3389/fmicb.2016.00259
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At four sugar maple stands across Michigan the investigators compared three plots receiving
+        ambient deposition with three receiving added nitrate per stand. Annual additions supplied
+        30 kg nitrogen per hectare beginning in 1994.
+  - edge_id: michn_organic_edge
+    subject: michn_plots
+    predicate: was evaluated using
+    object: michn_organic
+    evidence:
+    - reference: DOI:10.3389/fmicb.2016.00259
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In 2013 ten forest-floor samples per plot were pooled after removal of the fresh litter.
+        The material assayed comprised the partially and well decomposed organic horizons, Oe and
+        Oa.
+  - edge_id: michn_cell_edge
+    subject: michn_plots
+    predicate: reduced
+    object: michn_cell
+    evidence:
+    - reference: DOI:10.3389/fmicb.2016.00259
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Cellobiohydrolase potential activity averaged 52% lower in samples from the nitrate-addition
+        plots than in the ambient plots (P = 0.02). This assay concerns the capacity to hydrolyze
+        a cellulose-derived substrate.
+  - edge_id: michn_per_edge
+    subject: michn_plots
+    predicate: reduced
+    object: michn_per
+    evidence:
+    - reference: DOI:10.3389/fmicb.2016.00259
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Peroxidase potential activity was 50% lower under long-term nitrate addition (P = 0.01).
+        The activity was measured in material from the same organic horizons.
+  - edge_id: michn_phen_edge
+    subject: michn_plots
+    predicate: gave a nonsignificant contrast in
+    object: michn_phen
+    evidence:
+    - reference: DOI:10.3389/fmicb.2016.00259
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The estimated change in phenol oxidase activity was a 21% decrease (P = 0.10). The study
+        did not detect a significant treatment effect on this enzyme at the 0.05 level.
+  - edge_id: michn_nag_edge
+    subject: michn_plots
+    predicate: gave a nonsignificant contrast in
+    object: michn_nag
+    evidence:
+    - reference: DOI:10.3389/fmicb.2016.00259
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The mean potential activity of N-acetylglucosaminidase was 61% higher in treated samples.
+        This contrast was nonsignificant (P = 0.37).
