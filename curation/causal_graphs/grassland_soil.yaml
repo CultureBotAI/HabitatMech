@@ -164,6 +164,77 @@ causal_graphs:
       notes: The archived stocks_data.csv provides the corrected carbon stock, warming, plot, year and
         depth. The usable observations within the study range include 78 topsoil records and 40 subsoil
         records. The subsoil observations are all from the long-term warmed grassland.
+- graph_id: san_jose_grassland_soil_trampling_and_urea
+  title: Topsoil bulk density after simulated trampling and mineral nitrogen after fertilization
+    in a Uruguayan grassland
+  description: In one Uruguayan grassland exclosure, three years of simulated trampling increased
+    bulk density in the upper 5 cm relative to untrampled plots. In the same factorial experiment,
+    urea-fertilized plots had more mineral nitrogen in the upper 10 cm than unfertilized plots. The
+    authors sampled both soil outcomes at the end of the trial.
+  nodes:
+  - node_id: san_jose_owner
+    label: grassland soil
+    node_type: HABITAT
+    grounding: ENVO:00005750
+  - node_id: san_jose_trampling
+    label: Assigned simulated trampling versus no trampling
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: san_jose_density
+    label: Bulk density of soil at 0–5 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: san_jose_urea
+    label: Assigned urea fertilization versus no urea addition
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: san_jose_nitrogen
+    label: Mineral nitrogen concentration in soil at 0–10 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: san_jose_trampling_design_edge
+    subject: san_jose_owner
+    predicate: was subjected to
+    object: san_jose_trampling
+    evidence:
+    - reference: DOI:10.1111/avsc.12250
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In one natural grassland grazing exclosure on an Argiudoll in San José, Uruguay, researchers
+        randomly assigned 68 plots to 16 factorial combinations plus an unmanipulated reference,
+        four plots per treatment. The factorial design varied simulated hoof trampling, urea application,
+        and the intensity and selectivity of defoliation.
+  - edge_id: san_jose_density_edge
+    subject: san_jose_trampling
+    predicate: increased
+    object: san_jose_density
+    evidence:
+    - reference: DOI:10.1111/avsc.12250
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: After three years, mean bulk density in the upper 5 cm was 0.7198 g/cm³ without simulated
+        trampling and 0.7862 g/cm³ with it (9.2% higher, t₆₂ = −3.574, P < 0.01). Three cores from
+        each plot were measured separately and averaged. These are simultaneous endpoint groups.
+  - edge_id: san_jose_urea_design_edge
+    subject: san_jose_owner
+    predicate: was subjected to
+    object: san_jose_urea
+    evidence:
+    - reference: DOI:10.1111/avsc.12250
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Plots in the factorial experiment were independently assigned the presence or absence
+        of urea fertilization crossed with trampling and defoliation. The authors used urea to represent
+        the nitrogen input associated with urine deposition.
+  - edge_id: san_jose_nitrogen_edge
+    subject: san_jose_urea
+    predicate: increased
+    object: san_jose_nitrogen
+    evidence:
+    - reference: DOI:10.1111/avsc.12250
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: After three years the upper 10 cm contained 7.61 mg mineral N/kg soil without urea and
+        14.72 mg/kg with urea (93.4% higher, t₂₆ = −5.359, P < 0.001). Three subsamples per plot
+        were taken for ammonium and nitrate assays. The reported comparison is for combined mineral
+        N.
 curation_history:
 - timestamp: '2026-09-04T00:00:00Z'
   curator: codex
@@ -214,4 +285,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the depth-specific field association between geothermal warming and mass-corrected topsoil
     carbon at the ForHot grasslands in Iceland. DOI:10.5194/bg-19-3381-2022. Scientific review 20261215T152117Z-hengill-grassland-soil-carbon-stocks.
+  llm_assisted: true
+- timestamp: '2026-12-17T08:15:55Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the San José grassland field comparisons for upper-soil bulk density under simulated
+    trampling and mineral nitrogen under urea addition. Scientific review 20261217T081539Z-san-jose-grassland-trampling.
   llm_assisted: true
