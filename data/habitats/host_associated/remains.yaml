@@ -27,6 +27,109 @@ source_attestations:
   assertion_count: 60
   assertion_unit: ORGANISM
   notes: 3 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: aiken_forest_floor_avian_carcass_scavenging
+  title: Forest-floor placement increases vertebrate scavenging of chicken carcasses
+    at Aiken
+  description: Vertebrates scavenged a higher proportion of chicken carcasses on the
+    forest floor than in tree nests. The camera-classified invertebrate share was
+    lower on the ground. Across placements, vertebrates took longer to remove chicken
+    than quail carcasses.
+  nodes:
+  - node_id: smith_owner
+    label: avian carcass
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.07c6babcdb
+  - node_id: smith_spec
+    label: Whole chick carcasses in the Aiken forest experiment
+    node_type: HABITAT
+  - node_id: smith_location
+    label: Forest-floor placement compared with placement in a tree nest
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: smith_verts
+    label: Scavenging by vertebrates
+    node_type: BIOLOGICAL_PROCESS
+  - node_id: smith_inverts
+    label: Scavenging by invertebrates
+    node_type: BIOLOGICAL_PROCESS
+  - node_id: smith_size
+    label: Comparison of chicken and quail carcasses taken by vertebrates
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: smith_removal
+    label: Complete removal of a carcass by a vertebrate
+    node_type: BIOLOGICAL_PROCESS
+  edges:
+  - edge_id: smith_material_edge
+    subject: smith_owner
+    predicate: was represented by
+    object: smith_spec
+    evidence:
+    - reference: DOI:10.1038/s41598-017-10046-1
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Across nine mixed pine and hardwood stands in South Carolina, Smith et
+        al. followed 214 single-carcass field placements during two summers. They
+        retained 213 trials after wind displaced one quail. These included 107 chicken
+        carcasses.
+  - edge_id: smith_design_edge
+    subject: smith_spec
+    predicate: were assigned to
+    object: smith_location
+    evidence:
+    - reference: DOI:10.1038/s41598-017-10046-1
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The field team compared 53 chicken carcasses placed on the forest floor
+        beneath tree canopies with 54 placed in artificial tree nests. Sets of four
+        trials covered each bird type and placement, beginning with a randomly selected
+        combination.
+  - edge_id: smith_verts_edge
+    subject: smith_location
+    predicate: increased the observed proportion of chicken carcasses subject to
+    object: smith_verts
+    evidence:
+    - reference: DOI:10.1038/s41598-017-10046-1
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Camera records assigned vertebrate scavenging to 14 of 53 ground-placed
+        chicken carcasses (26.4%) and five of 54 nest-placed chicken carcasses (9.3%).
+        The percentages use all placements in each group. Three chicken carcasses
+        on the ground had unknown fates.
+  - edge_id: smith_inverts_edge
+    subject: smith_location
+    predicate: decreased the observed proportion of chicken carcasses assigned to
+    object: smith_inverts
+    evidence:
+    - reference: DOI:10.1038/s41598-017-10046-1
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Investigators assigned 36 of 53 chicken carcasses on the ground and 49
+        of 54 in tree nests to invertebrate scavenging from time-lapse images. They
+        scored disappearance from view or visible removal of edible tissue. The images
+        did not quantify microbial decomposition.
+  - edge_id: smith_size_edge
+    subject: smith_spec
+    predicate: also supplied a
+    object: smith_size
+    evidence:
+    - reference: DOI:10.1038/s41598-017-10046-1
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In a separate comparison across both placement heights, cameras recorded
+        complete vertebrate removal in the subset of trials with a vertebrate take.
+        Table 1 gives 19 chicken and 16 quail carcasses scavenged by vertebrates.
+  - edge_id: smith_removal_edge
+    subject: smith_size
+    predicate: found longer times for chicken than for quail until
+    object: smith_removal
+    evidence:
+    - reference: DOI:10.1038/s41598-017-10046-1
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Among vertebrate takes, mean time to complete removal was 44.0 ± 7.3
+        hours for chicken and 22.5 ± 4.5 hours for quail (SE). Species and body size
+        varied together. These elapsed times apply only to the observed vertebrate
+        takes.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -56,3 +159,10 @@ curation_history:
     > Remains' is context-dependent, ambiguous, or names a host/disease/process rather
     than the defined habitat 'avian carcass'; suppress automatic exact-synonym retention
     while preserving verbatim source provenance.
+- timestamp: '2026-12-17T18:04:17Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the experimental location contrast for chicken carcass fate and the
+    separate camera-recorded time to vertebrate removal across the two bird types.
+    Scientific review 20261217T180357Z-aiken-forest-floor-avian-carcass-fate.
+  llm_assisted: true
