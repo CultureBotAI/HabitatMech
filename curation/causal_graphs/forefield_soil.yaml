@@ -93,6 +93,59 @@ causal_graphs:
       notes: Across the six weeks after clipping, the average reductions were 68% for intermediate-age
         sites and 46% for old sites (Figure 5). Clipped soil was warmer, so the comparison used the
         authors' fitted control respiration rates at matched temperatures.
+- graph_id: morteratsch_forefield_soil_carbon_stock_and_density_fractions
+  title: Organic carbon accumulation and density fractions in Morteratsch glacier forefield soil
+  description: Soils on roughly 140-year-old surfaces at Morteratsch contained about 1–5.5 kg organic
+    carbon per square metre. Material denser than 2 g/cm³ held about 15% of the carbon and 35–40%
+    of the nitrogen in those soils.
+  nodes:
+  - node_id: morteratsch_forefield_owner
+    label: proglacial forefield soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.c5545d6102
+  - node_id: morteratsch_forefield_age
+    label: Time since ice retreat at sampled soil surfaces
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: morteratsch_forefield_stock
+    label: Estimated soil organic carbon accumulation and areal stock
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: morteratsch_forefield_density
+    label: Distribution of organic matter, carbon and nitrogen among soil density fractions
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: morteratsch_forefield_setting_edge
+    subject: morteratsch_forefield_owner
+    predicate: was sampled across a gradient in
+    object: morteratsch_forefield_age
+    evidence:
+    - reference: DOI:10.1016/j.catena.2010.05.001
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The sampled soils lay in the Morteratsch glacier forefield inside the terminal moraines
+        left in the 1850s. The chronosequence extended from newly exposed surfaces to soils about
+        140 years old.
+  - edge_id: morteratsch_forefield_carbon_edge
+    subject: morteratsch_forefield_age
+    predicate: was associated with carbon accumulation reflected in
+    object: morteratsch_forefield_stock
+    evidence:
+    - reference: DOI:10.1016/j.catena.2010.05.001
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Egli and colleagues estimated carbon accumulation at 7–36 g C/m²/year across the forefield.
+        Soils on surfaces exposed for about 140 years held roughly 1–5.5 kg C/m². The rates derive
+        from a comparison of soils of different ages.
+  - edge_id: morteratsch_forefield_density_edge
+    subject: morteratsch_forefield_age
+    predicate: was associated with a change in
+    object: morteratsch_forefield_density
+    evidence:
+    - reference: DOI:10.1016/j.catena.2010.05.001
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Organic matter in the youngest soils was concentrated in material lighter than 1.6 g/cm³.
+        At about 140 years, the fraction denser than 2 g/cm³ held about 15% of total soil organic
+        carbon and 35–40% of total soil nitrogen.
 curation_history:
 - timestamp: '2026-12-10T08:28:22Z'
   curator: codex-gpt-6
@@ -104,4 +157,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the clipping treatment and its site-age-specific response using the temperature-adjusted
     control. Scientific review 20261215T221344Z-damma-forefield-soil-clipping.
+  llm_assisted: true
+- timestamp: '2026-12-17T06:03:04Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the dated soil comparison, estimated stock and rate ranges and dense-fraction carbon
+    and nitrogen shares. Scientific review 20261217T060201Z-morteratsch-forefield-soil-organic-matter.
   llm_assisted: true
