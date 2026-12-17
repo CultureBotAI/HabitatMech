@@ -41,6 +41,12 @@ curation_history:
     pumping intervals. Preserve both measured maxima and the archived 48-hour mean values. Scientific
     review 20261216T010555Z-tempest-flood-window-independent-readback.
   llm_assisted: true
+- timestamp: '2026-12-17T02:19:33Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the field comparisons of seabird colony, isotope and seasonal nutrient observations
+    on the three islands. Scientific review 20261217T021751Z-farquhar-atoll-coastal-soil-seabird-nutrients.
+  llm_assisted: true
 causal_graphs:
 - graph_id: coastal_soil_hopple2022_monolith_relocation
   title: Relocation of coastal forest soil monoliths reduces measured carbon dioxide efflux
@@ -175,3 +181,67 @@ causal_graphs:
         for brackish water. The maxima at 13:30 and 14:15 EST, respectively, are unfilled.
         Percentage increases calculated from these series differ from the paper’s rounded
         estimates.
+- graph_id: farquhar_atoll_seabird_colonies_and_coastal_surface_soil_nutrients
+  title: Seabird colonies and seasonal nutrient differences in coastal soil on Farquhar Atoll
+  description: The upper 5 cm of coastal soil in the red-footed booby and tern colonies was enriched
+    in nitrogen-15 relative to the reference island in both seasons. The soil nutrient profile differed
+    among islands and between the sampled wet and dry seasons.
+  nodes:
+  - node_id: farquhar_coastal_soil_owner
+    label: coastal soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.b7fb94216a
+  - node_id: farquhar_coastal_soil_groups
+    label: Atoll transects by island, seabird colony and season
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: farquhar_coastal_soil_isotope
+    label: Nitrogen-15 enrichment in coastal surface soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: farquhar_coastal_soil_nutrients
+    label: Multivariate soil nutrient and physicochemical profile
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: farquhar_coastal_soil_sampling_edge
+    subject: farquhar_coastal_soil_owner
+    predicate: was sampled across
+    object: farquhar_coastal_soil_groups
+    evidence:
+    - reference: DOI:10.1111/btp.13354
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: On Farquhar Atoll, the investigators sampled the upper 5 cm of coastal soil along lagoon-shore
+        transects in March and August 2022. They compared South Island red-footed booby colonies
+        and the Goëlettes tern colony with North Island, which had few breeding seabirds.
+  - edge_id: farquhar_coastal_soil_isotopes_edge
+    subject: farquhar_coastal_soil_groups
+    predicate: were associated on the colony islands with greater
+    object: farquhar_coastal_soil_isotope
+    evidence:
+    - reference: DOI:10.1111/btp.13354
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Surface soil was more enriched in nitrogen-15 in the booby colonies than at the reference
+        site in both the wet and dry seasons (adjusted P = 0.04 in each season). The tern colony
+        also had higher soil δ¹⁵N than the reference in both seasons (adjusted P = 0.008 and 0.01,
+        respectively).
+  - edge_id: farquhar_coastal_soil_colonies_edge
+    subject: farquhar_coastal_soil_groups
+    predicate: differed by island in
+    object: farquhar_coastal_soil_nutrients
+    evidence:
+    - reference: DOI:10.1111/btp.13354
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The tern-colony soil had higher nutrient content in the multivariate comparison of soil
+        properties with the reference island (adjusted P = 0.05) and with the booby island (adjusted
+        P = 0.03).
+  - edge_id: farquhar_coastal_soil_season_edge
+    subject: farquhar_coastal_soil_groups
+    predicate: differed by season in
+    object: farquhar_coastal_soil_nutrients
+    evidence:
+    - reference: DOI:10.1111/btp.13354
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Across the island groups, the wet-season soil had lower nutrient content than the dry-season
+        soil in the multivariate analysis of soil properties (PERMANOVA F₁,₃₅ = 7.01, P = 0.002).
