@@ -33,6 +33,12 @@ curation_history:
   changes: Append the winter field treatments with the measured frost depth and summer soil-water
     DOC response qualified by sampling depth. Scientific review 20261215T230103Z-krycklan-boreal-soil-snow.
   llm_assisted: true
+- timestamp: '2026-12-17T04:21:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the nongirdled Flakaliden comparison of total soil-surface carbon dioxide efflux and
+    its growing-season integral. Scientific review 20261217T042106Z-flakaliden-boreal-soil-surface-respiration.
+  llm_assisted: true
 causal_graphs:
 - description: Gaimaro et al. 2026 collected author-designated bulk mineral soil from the upper
     30 cm at four nearby locations in a Scots pine forest near Sodankyla, Finland. Equal aliquots
@@ -243,3 +249,83 @@ causal_graphs:
       notes: In repeated summer samples at 10 cm, mean concentrations were 106 ± 44 mg/L after winter
         snow interception and 64 ± 23 mg/L in controls (mean ± SD, section 3.1.1). The study found
         no significant treatment effect deeper in the soil.
+- graph_id: flakaliden_boreal_soil_fertilization_and_surface_carbon_dioxide_efflux
+  title: Soil-surface carbon dioxide efflux under long-term nutrient addition in the Flakaliden spruce
+    forest
+  description: Two GOLD paths identify soil from a boreal forest or taiga. At Flakaliden in northern
+    Sweden, Olsson and colleagues measured carbon dioxide leaving the surface of a Haplic Podzol
+    beneath a Norway spruce stand.
+  nodes:
+  - node_id: flakaliden_field_soil
+    label: boreal forest soil
+    node_type: HABITAT
+    description: Two GOLD paths identify soil from a boreal forest or taiga. At Flakaliden in northern
+      Sweden, Olsson and colleagues measured carbon dioxide leaving the surface of a Haplic Podzol
+      beneath a Norway spruce stand.
+    grounding: habitatmech:GOLD.a653b66a73
+  - node_id: flakaliden_field_nutrients
+    label: Annual solid mineral nutrient addition
+    node_type: ENVIRONMENTAL_FACTOR
+    description: Beginning in 1987, researchers applied a solid mineral nutrient mixture annually
+      and maintained unfertilized plots. In 2002 they selected six subplots from each regime. Three
+      per regime retained intact stems. These nongirdled subplots provide the comparison here. The
+      original nutrient trial had four replicate double plots per regime.
+  - node_id: flakaliden_field_flux
+    label: Total soil-surface carbon dioxide efflux
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Five permanent chamber collars per subplot reached about 1 cm into the organic mor
+      layer. A closed chamber and infrared gas analyzer measured the rise in carbon dioxide above
+      the soil. Ten sampling visits from June 3 through September 19, 2002 covered the same field
+      subplots.
+  - node_id: flakaliden_field_cumulative
+    label: Cumulative growing-season soil carbon dioxide efflux
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: By September 19, Figure 2 shows approximately 680 g C m⁻² of cumulative efflux in
+      the unfertilized plots and 400 g C m⁻² in the fertilized plots. These growing-season quantities
+      integrate the repeated field flux measurements.
+  edges:
+  - edge_id: flakaliden_field_study
+    subject: flakaliden_field_soil
+    predicate: received
+    object: flakaliden_field_nutrients
+    description: Beginning in 1987, researchers applied a solid mineral nutrient mixture annually
+      and maintained unfertilized plots. In 2002 they selected six subplots from each regime. Three
+      per regime retained intact stems. These nongirdled subplots provide the comparison here. The
+      original nutrient trial had four replicate double plots per regime.
+    evidence:
+    - reference: DOI:10.1111/j.1365-2486.2005.001033.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Two GOLD paths identify soil from a boreal forest or taiga. At Flakaliden in northern
+        Sweden, Olsson and colleagues measured carbon dioxide leaving the surface of a Haplic Podzol
+        beneath a Norway spruce stand.
+  - edge_id: flakaliden_field_peak
+    subject: flakaliden_field_nutrients
+    predicate: reduced the late-July peak in
+    object: flakaliden_field_flux
+    description: At the late-July 2002 peak, mean total soil-surface carbon dioxide efflux was 0.35
+      g C m⁻² h⁻¹ in the unfertilized plots and 0.22 g C m⁻² h⁻¹ in the fertilized plots. The authors
+      report a 36% reduction in Results and round it to 40% in the abstract. Figure 1a plots means
+      and standard errors for three subplots per arm.
+    evidence:
+    - reference: DOI:10.1111/j.1365-2486.2005.001033.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Five permanent chamber collars per subplot reached about 1 cm into the organic mor layer.
+        A closed chamber and infrared gas analyzer measured the rise in carbon dioxide above the
+        soil. Ten sampling visits from June 3 through September 19, 2002 covered the same field subplots.
+  - edge_id: flakaliden_field_integral
+    subject: flakaliden_field_flux
+    predicate: was integrated across sampling visits to estimate
+    object: flakaliden_field_cumulative
+    description: By September 19, Figure 2 shows approximately 680 g C m⁻² of cumulative efflux in
+      the unfertilized plots and 400 g C m⁻² in the fertilized plots. These growing-season quantities
+      integrate the repeated field flux measurements.
+    evidence:
+    - reference: DOI:10.1111/j.1365-2486.2005.001033.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The chamber measured total carbon dioxide crossing the soil surface, including root-associated
+        and heterotrophic respiration. Partitioning those sources required additional girdled plots
+        and assumptions about root reserves. The significance test reported for the cumulative contrast
+        covers the observation period.
