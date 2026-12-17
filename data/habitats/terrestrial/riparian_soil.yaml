@@ -91,6 +91,89 @@ causal_graphs:
       notes: Soil redox potential averaged 66.8 mV lower along tranquil reaches across
         the five July dates in Figure 6. The reach difference was significant on three
         dates. Reach type also varied with substrate and channel geometry.
+- graph_id: champlain_riparian_soil_drying_and_floodwater_chemistry
+  title: Riparian soil drying before flooding and subsequent iron, oxygen and phosphorus
+    concentrations
+  description: Flooding two air-dried Vermont riparian soils yielded more porewater
+    ferrous iron and less dissolved oxygen in the overlying water than flooding the
+    same soils while field-moist. Both phosphorus measures tended to rise, with considerable
+    uncertainty across the two soils.
+  nodes:
+  - node_id: champlain_riparian_owner
+    label: unclassified riparian soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.0a25c948fa
+  - node_id: champlain_riparian_treatment
+    label: Prior air-drying versus field-moist storage before flooding
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: champlain_riparian_iron
+    label: Ferrous iron concentration in soil porewater
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: champlain_riparian_oxygen
+    label: Dissolved oxygen in overlying floodwater
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: champlain_riparian_pore_p
+    label: Soluble reactive phosphorus concentration in soil porewater
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: champlain_riparian_flood_p
+    label: Soluble reactive phosphorus concentration in overlying floodwater
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: champlain_riparian_comparison_edge
+    subject: champlain_riparian_owner
+    predicate: contributed paired subsamples to
+    object: champlain_riparian_treatment
+    evidence:
+    - reference: DOI:10.3389/fenvs.2018.00120
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Young and Ross compared field-moist and previously air-dried subsamples
+        of two Vermont riparian buffer soils, sites 2 and 5. Both treatments were
+        flooded in duplicate microcosms during a 75-day laboratory study.
+  - edge_id: champlain_riparian_iron_edge
+    subject: champlain_riparian_treatment
+    predicate: increased
+    object: champlain_riparian_iron
+    evidence:
+    - reference: DOI:10.3389/fenvs.2018.00120
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Over the experiment, porewater ferrous iron was 1.4 to 1.8 times as high
+        in previously dried soils as in field-moist soils. The authors reported a
+        mean increase of 60% across the two sites (P = 0.05).
+  - edge_id: champlain_riparian_oxygen_edge
+    subject: champlain_riparian_treatment
+    predicate: decreased
+    object: champlain_riparian_oxygen
+    evidence:
+    - reference: DOI:10.3389/fenvs.2018.00120
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In water overlying the two previously dried soils, mean dissolved oxygen
+        was 32–41% lower than over their field-moist counterparts. The combined comparison
+        gave P = 0.01.
+  - edge_id: champlain_riparian_pore_p_edge
+    subject: champlain_riparian_treatment
+    predicate: was associated with a descriptive increase in
+    object: champlain_riparian_pore_p
+    evidence:
+    - reference: DOI:10.3389/fenvs.2018.00120
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Mean soluble reactive phosphorus in soil porewater was 1.2 to 6.1 times
+        as high after prior drying at the two sites. The combined contrast was a descriptive
+        trend (P = 0.36).
+  - edge_id: champlain_riparian_flood_p_edge
+    subject: champlain_riparian_treatment
+    predicate: was associated with a descriptive increase in
+    object: champlain_riparian_flood_p
+    evidence:
+    - reference: DOI:10.3389/fenvs.2018.00120
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Mean soluble reactive phosphorus in the water above the soil was 3 to
+        4 times as high after prior drying. The combined contrast across sites fell
+        short of the authors’ significance criterion (P = 0.10).
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -156,4 +239,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the observed soil redox comparison for the two Vindel River reach types.
     Scientific review 20261215T222905Z-vindel-riparian-soil.
+  llm_assisted: true
+- timestamp: '2026-12-17T03:52:07Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the paired drying comparison and retain the uncertainty in both phosphorus
+    contrasts. Scientific review 20261217T034946Z-lake-champlain-riparian-soil-phosphorus.
   llm_assisted: true
