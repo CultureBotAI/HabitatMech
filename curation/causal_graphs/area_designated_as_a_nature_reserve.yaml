@@ -89,6 +89,72 @@ causal_graphs:
         assay. The separate High-N contrast was P = 0.06 and does not establish a significant
         decline. This edge concerns a laboratory endpoint after a randomized field treatment,
         not a direct measurement of microbial biomass or mediation of field CO2 efflux.
+- graph_id: hard_hill_nature_reserve_peat_accumulation_across_burn_histories
+  title: Peat accumulation across burn histories at Moor House National Nature Reserve
+  description: At Hard Hill, dated shallow peat retained less mass and carbon from 1963–2016 in the
+    six-burn plots than in the adjacent reference plots. The study detected no difference in vertical
+    growth across the burn histories.
+  nodes:
+  - node_id: hard_hill_owner
+    label: area designated as a nature reserve
+    node_type: HABITAT
+    grounding: ENVO:00000363
+  - node_id: hard_hill_histories
+    label: Peat plots with contrasting recorded burn histories
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: hard_hill_peat
+    label: Apparent peat-mass accumulation in dated layers
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: hard_hill_carbon
+    label: Apparent carbon accumulation in dated peat
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: hard_hill_height
+    label: Vertical peat growth
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: hard_hill_context_edge
+    subject: hard_hill_owner
+    predicate: contains
+    object: hard_hill_histories
+    evidence:
+    - reference: DOI:10.1038/s41561-018-0266-6
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At Hard Hill in the Moor House–Upper Teesdale National Nature Reserve, investigators
+        took 32 shallow peat cores in June 2016 from four blocks. They compared plots with one, three
+        or six recorded burns with adjacent reference plots without a recorded burn since about 1923.
+  - edge_id: hard_hill_peat_edge
+    subject: hard_hill_histories
+    predicate: differed in
+    object: hard_hill_peat
+    evidence:
+    - reference: DOI:10.17638/datacat.liverpool.ac.uk/531
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: For 1963–2016, mean apparent peat-mass accumulation was 124.4 g per square metre per
+        year in the reference plots and 93.4 in the six-burn plots. These means were calculated by
+        averaging subsamples within each of four blocks before averaging the blocks.
+  - edge_id: hard_hill_carbon_edge
+    subject: hard_hill_histories
+    predicate: differed in
+    object: hard_hill_carbon
+    evidence:
+    - reference: DOI:10.17638/datacat.liverpool.ac.uk/531
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Apparent carbon accumulation over the same period averaged 48.1 g C per square metre
+        per year in the reference plots and 36.1 in the six-burn plots. The endpoint is carbon retained
+        in dated layers of shallow peat.
+  - edge_id: hard_hill_height_edge
+    subject: hard_hill_histories
+    predicate: showed no detectable difference in
+    object: hard_hill_height
+    evidence:
+    - reference: DOI:10.1038/s41561-018-0266-6
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors detected no significant difference in vertical peat growth across the four
+        burn histories, even though the extremes differed in apparent mass accumulation.
 curation_history:
 - timestamp: '2026-12-11T23:53:41Z'
   curator: codex-gpt-6
@@ -116,4 +182,10 @@ curation_history:
   changes: 'Issue2475: replace stale preparation-status wording in graph nature_reserve_wang2019_field_soil_responses
     with a stable reference to the shared experimental example. Preserve the non-independence
     qualification, graph/node/edge identifiers, all scientific claims, evidence and prior events.'
+  llm_assisted: true
+- timestamp: '2026-12-17T08:11:11Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the four-block comparison, identifying adjacent reference plots and the interval represented
+    in each core. Scientific review 20261217T081054Z-hard-hill-reserve-peat.
   llm_assisted: true
