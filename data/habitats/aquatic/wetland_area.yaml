@@ -530,6 +530,89 @@ causal_graphs:
         P = 0.06 and does not establish a significant decline. This edge concerns
         a laboratory endpoint after a randomized field treatment, not a direct measurement
         of microbial biomass or mediation of field CO2 efflux.
+- graph_id: everglades_wetland_release_and_organic_sediment_transport
+  title: Managed flow and organic sediment transport in an Everglades wetland
+  description: Controlled releases increased water velocity and produced an early
+    concentration pulse. Traps collected sediment with a slough-like organic signature.
+    A model fitted to 2015 field measurements estimated higher deposition on ridges
+    than in sloughs.
+  nodes:
+  - node_id: everglades_flow_owner
+    label: wetland area
+    node_type: HABITAT
+    grounding: ENVO:00000043
+  - node_id: everglades_flow_release
+    label: Managed high-flow releases across ridges and sloughs
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: everglades_flow_velocity
+    label: Near-field water velocity
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: everglades_flow_pulse
+    label: Early pulse in suspended sediment or total phosphorus concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: everglades_flow_trap
+    label: Slough-like organic composition in sediment traps
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: everglades_flow_deposition
+    label: Higher estimated sediment deposition on ridges than in sloughs
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: everglades_flow_setting_edge
+    subject: everglades_flow_owner
+    predicate: was the site of
+    object: everglades_flow_release
+    evidence:
+    - reference: DOI:10.3133/ofr20241063
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: USGS measured a vegetated freshwater wetland between central Everglades
+        conservation areas 3A and 3B. Investigators sampled sloughs and sawgrass ridges
+        before, during and after managed releases.
+  - edge_id: everglades_flow_speed_edge
+    subject: everglades_flow_release
+    predicate: increased
+    object: everglades_flow_velocity
+    evidence:
+    - reference: DOI:10.3133/ofr20241063
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: USGS reported water velocities approximately two to ten times higher
+        during high flow within one kilometre of the culverts. The multiplier varied
+        with location.
+  - edge_id: everglades_flow_pulse_edge
+    subject: everglades_flow_release
+    predicate: produced
+    object: everglades_flow_pulse
+    evidence:
+    - reference: DOI:10.3133/ofr20241063
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: During the first six hours, suspended sediment or total phosphorus concentrations
+        rose sharply. Concentrations generally subsided while flow remained high.
+  - edge_id: everglades_flow_source_edge
+    subject: everglades_flow_release
+    predicate: was associated with
+    object: everglades_flow_trap
+    evidence:
+    - reference: DOI:10.1029/2018JG004648
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Over four years, Regier and colleagues compared organic markers in benthic
+        floc and transported sediments. Material in marsh traps resembled slough material
+        more closely than ridge material, supporting slough contributions to transported
+        sediment.
+  - edge_id: everglades_flow_deposition_edge
+    subject: everglades_flow_release
+    predicate: was predicted to produce
+    object: everglades_flow_deposition
+    evidence:
+    - reference: DOI:10.3133/ofr20241063
+      evidence_source: COMPUTATIONAL
+      supports: SUPPORT
+      notes: A transport model fitted to 2015 field data estimated sediment deposition
+        during the first pulse at 0.00070 g m⁻² s⁻¹ on ridges and 0.00025 in sloughs.
+        Respective estimates during steady high flow were 0.00060 and 0.00010 g m⁻²
+        s⁻¹.
 curation_history:
 - timestamp: '2026-08-12T00:00:00Z'
   curator: claude-opus-5
@@ -628,4 +711,10 @@ curation_history:
     with a stable reference to the shared experimental example. Preserve the non-independence
     qualification, graph/node/edge identifiers, all scientific claims, evidence and
     prior events.'
+  llm_assisted: true
+- timestamp: '2026-12-17T08:18:32Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the observed flow and sediment responses and distinguish field measurements
+    from fitted deposition rates. Scientific review 20261217T081820Z-everglades-wetland-flow-and-sediment.
   llm_assisted: true
