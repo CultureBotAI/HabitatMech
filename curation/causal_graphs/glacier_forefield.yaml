@@ -174,6 +174,136 @@ causal_graphs:
         b) indicate a within-site difference at P < 0.05. Each age corresponds to one moraine. Table
         3 reports n = 6 per moraine. Methods, p. 445, define the zero-to-one scale. Vegetation and
         soil properties also vary between the two sites.
+- graph_id: alpine_forefield_soil_nitrogen_tracer_retention_and_mapped_age
+  title: Short-term nitrogen retention in glacier forefield soil cores from the European Alps
+  description: After 48 h, soil microbial biomass retained 34.0% of the applied isotope in available
+    forefield cores. Whole vegetated cores retained 76.0%, and 7.1% was collected in drainage after
+    simulated rainfall. The three forefields showed no detectable soil-age effect on microbial tracer
+    recovery or whole-core retention.
+  nodes:
+  - node_id: alpine_forefield_soil_owner
+    label: glacier forefield soil
+    node_type: HABITAT
+    description: Soil exposed by the retreat of a glacier.
+    grounding: habitatmech:GOLD.fa0932d6fe
+  - node_id: alpine_forefield_soil_dose
+    label: Labelled nitrogen applied to intact vegetated forefield soil cores
+    node_type: EXPERIMENTAL_FACTOR
+    description: A common laboratory tracer dose applied to field-collected soil.
+  - node_id: alpine_forefield_soil_microbial
+    label: Added nitrogen retained in soil microbial biomass
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Tracer mass in the microbial biomass pool per unit core area.
+  - node_id: alpine_forefield_soil_drainage
+    label: Added nitrogen recovered in drainage
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Tracer exported in drainage after the simulated rainfall.
+  - node_id: alpine_forefield_soil_retention
+    label: Added nitrogen retained in the whole vegetated soil core
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Sum of added tracer in microbial biomass, other soil, roots and shoots.
+  - node_id: alpine_forefield_soil_age
+    label: Time since forefield soil exposure
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Mapped age at the source location in the glacier valley.
+  - node_id: alpine_forefield_soil_biomass_n
+    label: Soil microbial biomass nitrogen per unit area
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Estimated size of the existing microbial nitrogen pool in the soil.
+  edges:
+  - edge_id: alpine_forefield_soil_source
+    subject: alpine_forefield_soil_owner
+    predicate: provided_intact_cores_for
+    object: alpine_forefield_soil_dose
+    evidence:
+    - reference: DOI:10.1111/1365-2745.13748
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In September 2012 the investigators collected intact, vegetated soil cores 15 cm deep
+        in the Damma forefield in Switzerland and the Ödenwinkelkees and Rotmoosferner forefields
+        in Austria. Five cores came from each of five stages per forefield (75 cores). Fifteen comparison
+        cores came from older sites outside the three forefields. The native GOLD path records two
+        organism assertions for glacier forefield soil. The article independently identifies the
+        sampled habitat. All 90 cores received 2 g ¹⁵N m⁻² in growth chambers. At 48 h the investigators
+        simulated 30 mm of rain, collected drainage and harvested the cores. They used excess isotope
+        abundance relative to paired field material and the N mass of each pool to estimate g tracer
+        m⁻². The fraction of the applied dose uses 2 g ¹⁵N m⁻² as its denominator. Soil age was assigned
+        from the location relative to the glacier front.
+  - edge_id: alpine_forefield_soil_microbial_recovery
+    subject: alpine_forefield_soil_dose
+    predicate: was_recovered_in
+    object: alpine_forefield_soil_microbial
+    evidence:
+    - reference: DOI:10.1111/1365-2745.13748
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Within the 75 forefield cores, microbial biomass contained a mean 0.680 g added ¹⁵N
+        m⁻² (34.0% of applied, 73 available observations). Roots contained 0.542 g m⁻² (27.1%, 75).
+        Across the full study including the outside references, the measured isotope and pool sizes
+        yielded 0.623 and 0.559 g m⁻², respectively, reproducing the published 31% and 28% of the
+        application. Archive DOI 10.6084/m9.figshare.13913024.v3, Micr15Nm2 and Root15Nm2.
+  - edge_id: alpine_forefield_soil_drainage_recovery
+    subject: alpine_forefield_soil_dose
+    predicate: was_recovered_in
+    object: alpine_forefield_soil_drainage
+    evidence:
+    - reference: DOI:10.1111/1365-2745.13748
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: After the simulated rainfall, forefield leachates carried a mean 0.142 g ¹⁵N m⁻² (7.1%
+        of applied, 71 available cores). Including the older outside references gives 0.128 g m⁻²
+        (86), reported as 6% of the application in the article. The label was assayed in the collected
+        drainage.
+  - edge_id: alpine_forefield_soil_core_recovery
+    subject: alpine_forefield_soil_dose
+    predicate: was_recovered_in
+    object: alpine_forefield_soil_retention
+    evidence:
+    - reference: DOI:10.1111/1365-2745.13748
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Forefield cores retained a mean 1.520 g added ¹⁵N m⁻² (76.0% of applied, 72 complete
+        cores). Whole-core retention adds tracer in microbial biomass, the remaining soil, roots
+        and shoots. Leachate is counted separately. Across the full study the archive gives 1.474
+        g m⁻² retained in 86 cores and 1.567 g m⁻² recovered when the leachate is included in 82
+        complete cases.
+  - edge_id: alpine_forefield_soil_age_microbial
+    subject: alpine_forefield_soil_age
+    predicate: had_no_detected_association_with
+    object: alpine_forefield_soil_microbial
+    evidence:
+    - reference: DOI:10.1111/1365-2745.13748
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The five mean mapped times since exposure were 16, 38, 60, 112 and 157 years. Fig. 3
+        reports soil-age P=.906 for microbial tracer recovery and P=.434 for whole-core tracer retention.
+        Each foreland contributed one location per mapped stage and five nearby cores. These age
+        comparisons use a spatial sequence.
+  - edge_id: alpine_forefield_soil_age_core
+    subject: alpine_forefield_soil_age
+    predicate: had_no_detected_association_with
+    object: alpine_forefield_soil_retention
+    evidence:
+    - reference: DOI:10.1111/1365-2745.13748
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The five mean mapped times since exposure were 16, 38, 60, 112 and 157 years. Fig. 3
+        reports soil-age P=.906 for microbial tracer recovery and P=.434 for whole-core tracer retention.
+        Each foreland contributed one location per mapped stage and five nearby cores. These age
+        comparisons use a spatial sequence.
+  - edge_id: alpine_forefield_soil_biomass_microbial
+    subject: alpine_forefield_soil_biomass_n
+    predicate: was_positively_associated_with
+    object: alpine_forefield_soil_microbial
+    evidence:
+    - reference: DOI:10.1111/1365-2745.13748
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Microbial biomass N (g N m⁻²) was positively associated with tracer recovery in that
+        biomass in the selected mixed model (Table 2, coefficient +0.053 on its log response scale,
+        P<.0001). Its association with whole-core retention was also positive (+0.080, P<.0001).
+        Biomass N was observed in sampled soils, and the recovery calculation itself uses pool N
+        mass.
 curation_history:
 - timestamp: '2026-11-06T06:30:00Z'
   curator: antigravity-claude-opus-4-6
@@ -215,4 +345,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the Stein Glacier comparison of water-stable soil aggregates between the 30-year and
     160-year moraines. Scientific review 20261216T122349Z-stein-forefield-aggregate-stability.
+  llm_assisted: true
+- timestamp: '2026-12-17T22:02:21Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the Alpine tracer study and report the observed soil-age null alongside microbial
+    nitrogen retention. Scientific review 20261217T220106Z-alpine-glacier-forefield-soil-nitrogen-retention.
   llm_assisted: true
