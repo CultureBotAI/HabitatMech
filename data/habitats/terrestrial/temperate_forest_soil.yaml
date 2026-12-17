@@ -158,6 +158,100 @@ causal_graphs:
       notes: In the 0–10 cm mineral soil, mean pH measured in water fell from 3.96
         in 1998 to 3.79 in 2000 and 3.73 in 2002, then reached 4.04 in 2006 and 4.16
         in 2010 (Table 2).
+- graph_id: harvard_forest_soil_nitrogen_addition_and_methane_uptake
+  title: Nitrogen addition and net methane uptake by soil in two temperate forest
+    stands
+  description: Steudler and colleagues measured net uptake of atmospheric methane
+    by field soils in a red pine plantation and a mixed hardwood stand at Harvard
+    Forest in 1988. Each stand had three unfertilized plots, three low-nitrogen plots
+    and three high-nitrogen plots.
+  nodes:
+  - node_id: steudler_soil
+    label: temperate forest soil
+    node_type: HABITAT
+    description: Steudler and colleagues measured net uptake of atmospheric methane
+      by field soils in a red pine plantation and a mixed hardwood stand at Harvard
+      Forest in 1988. Each stand had three unfertilized plots, three low-nitrogen
+      plots and three high-nitrogen plots.
+    grounding: habitatmech:GOLD.fa541933af
+  - node_id: steudler_fertilizer
+    label: Nitrogen additions to the forest floor
+    node_type: EXPERIMENTAL_FACTOR
+    description: Each 25-m² plot contained one permanent chamber base. Ammonium nitrate
+      was applied in six installments from April through September. The low and high
+      rates supplied 37 and 120 kg N per hectare per year, respectively. Flux was
+      estimated from the change in chamber headspace methane concentration with time.
+  - node_id: steudler_uptake
+    label: Net soil uptake of atmospheric methane
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: After four months, uptake was up to 15% lower in the fertilized hardwood
+      soil and 24% lower in the fertilized pine soil. The authors reported approximately
+      33% lower uptake in high-nitrogen plots after six months, without separate end-period
+      percentages for the two stands. Across May through October, the fertilized plots
+      had lower uptake than controls in both stands (ANOVA P < 0.005).
+  - node_id: steudler_rain
+    label: Rainfall between the July field measurements
+    node_type: ENVIRONMENTAL_FACTOR
+    description: A 6-cm rain event occurred between the July 11 and July 25 surveys.
+      Measured soil moisture was higher and net methane uptake was lower following
+      the rain. The paired comparison across dates had P < 0.001 for uptake. Temperatures
+      also differed between dates.
+  edges:
+  - edge_id: steudler_treatment
+    subject: steudler_soil
+    predicate: was studied under
+    object: steudler_fertilizer
+    description: Steudler and colleagues measured net uptake of atmospheric methane
+      by field soils in a red pine plantation and a mixed hardwood stand at Harvard
+      Forest in 1988. Each stand had three unfertilized plots, three low-nitrogen
+      plots and three high-nitrogen plots.
+    evidence:
+    - reference: DOI:10.1038/341314a0
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Each 25-m² plot contained one permanent chamber base. Ammonium nitrate
+        was applied in six installments from April through September. The low and
+        high rates supplied 37 and 120 kg N per hectare per year, respectively. Flux
+        was estimated from the change in chamber headspace methane concentration with
+        time.
+  - edge_id: steudler_n_uptake
+    subject: steudler_fertilizer
+    predicate: reduced
+    object: steudler_uptake
+    description: After four months, uptake was up to 15% lower in the fertilized hardwood
+      soil and 24% lower in the fertilized pine soil. The authors reported approximately
+      33% lower uptake in high-nitrogen plots after six months, without separate end-period
+      percentages for the two stands. Across May through October, the fertilized plots
+      had lower uptake than controls in both stands (ANOVA P < 0.005).
+    evidence:
+    - reference: DOI:10.1038/341314a0
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: On July 11 in the pine stand, the control and high-nitrogen plots took
+        up approximately 0.122 and 0.094 mg methane-C per square metre per hour, respectively.
+        On July 25 the corresponding rates were approximately 0.108 and 0.082. These
+        rates were read from Figure 2. The across-date test does not give a pairwise
+        P value for July 11.
+  - edge_id: steudler_rain_uptake
+    subject: steudler_rain
+    predicate: was followed by lower
+    object: steudler_uptake
+    description: A 6-cm rain event occurred between the July 11 and July 25 surveys.
+      Measured soil moisture was higher and net methane uptake was lower following
+      the rain. The paired comparison across dates had P < 0.001 for uptake. Temperatures
+      also differed between dates.
+    evidence:
+    - reference: DOI:10.1038/341314a0
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: On July 11 in the pine stand, the control and high-nitrogen plots took
+        up approximately 0.122 and 0.094 mg methane-C per square metre per hour, respectively.
+        On July 25 the corresponding rates were approximately 0.108 and 0.082. These
+        rates were read from Figure 2. Figure 2 compares conditions on two dates.
+        The stands were observed at one site. The authors did not specify randomized
+        assignment of the nine plots per stand. Repeated chamber measurements support
+        net soil-atmosphere exchange. They do not partition methane production from
+        oxidation or identify a microbial mechanism.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -229,4 +323,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Append the Hubbard Brook soil pH and exchangeable calcium comparisons by
     horizon. Scientific review 20261216T000248Z-hubbard-brook-forest-soil-calcium.
+  llm_assisted: true
+- timestamp: '2026-12-17T02:32:48Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add net field methane uptake under nitrogen addition and the separate coincident
+    rain and soil moisture comparison. Scientific review 20261217T023043Z-harvard-forest-soil-nitrogen-and-methane-uptake.
   llm_assisted: true
