@@ -166,6 +166,86 @@ causal_graphs:
         Lakes Park. Their geometric mean conductivity ratio was 5.7 in summer 2009 and 5.5 in spring
         2010. The comparison describes the whole management treatment. Storm runoff and pore connectivity
         were not measured endpoints of this comparison.
+- graph_id: helsinki_lahti_city_park_soil_microbe_lipids
+  title: Microbial lipid concentrations across park ages under deciduous trees in Finland
+  description: Soil beneath deciduous trees had the lowest microbial lipid concentrations among vegetation
+    types in young Finnish parks and the highest in old parks. The comparison uses separately sampled
+    parks.
+  nodes:
+  - node_id: finnish_park_owner
+    label: city park soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.046cccd783
+  - node_id: finnish_park_soil
+    label: Soil in Helsinki and Lahti urban parks
+    node_type: HABITAT
+  - node_id: finnish_park_comparison
+    label: Park age and vegetation at the sampled soil locations
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: finnish_park_all
+    label: Total microbial phospholipid fatty acid concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: finnish_park_bacteria
+    label: Bacterial phospholipid fatty acid concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: finnish_park_fungi
+    label: Predominantly fungal lipid marker 18:2ω6
+    node_type: CHEMICAL
+  edges:
+  - edge_id: finnish_park_site_edge
+    subject: finnish_park_owner
+    predicate: has a studied example in
+    object: finnish_park_soil
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2017.11.019
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In October 2014 the investigators sampled 41 constructed city parks in Helsinki and
+        Lahti. At each sampling point they pooled three soil cores taken at the canopy edge or in
+        an open lawn.
+  - edge_id: finnish_park_comparison_edge
+    subject: finnish_park_soil
+    predicate: varied in
+    object: finnish_park_comparison
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2017.11.019
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The cross-sectional survey compared 7–15-year-old, approximately 50-year-old and over-100-year-old
+        parks. Lawn vegetation also extended beneath the tree canopies.
+  - edge_id: finnish_park_total_edge
+    subject: finnish_park_comparison
+    predicate: was associated with differences in
+    object: finnish_park_all
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2017.11.019
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Under deciduous trees, the mean total microbial lipid concentration was 271.04 ± 93.78
+        µg/g dry soil in young parks and 616.97 ± 347.73 µg/g in old parks (mean ± SD). The corresponding
+        open-lawn means were 460.25 and 473.87 µg/g.
+  - edge_id: finnish_park_bacterial_edge
+    subject: finnish_park_comparison
+    predicate: was associated with differences in
+    object: finnish_park_bacteria
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2017.11.019
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The bacterial lipid markers beneath deciduous canopies averaged 116.54 µg/g dry soil
+        in young parks and 241.89 µg/g in old parks. Across the vegetation types the deciduous plots
+        ranked lowest in young parks and highest in old parks.
+  - edge_id: finnish_park_fungal_edge
+    subject: finnish_park_comparison
+    predicate: was associated with differences in the concentration of
+    object: finnish_park_fungi
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2017.11.019
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The predominantly fungal lipid marker 18:2ω6 averaged 24.65 µg/g dry soil under deciduous
+        trees in young parks and 111.03 µg/g in old parks. This chemical marker does not distinguish
+        fungal species.
 curation_history:
 - timestamp: '2026-12-11T23:53:41Z'
   curator: codex-gpt-6
@@ -185,4 +265,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the Maple Lakes Park turf plot comparison in Olson et al. (2013), Table 5. Scientific
     review 20261215T132425Z-city-park-turf-hydraulic-conductivity.
+  llm_assisted: true
+- timestamp: '2026-12-17T10:36:22Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the stratified field comparisons and the measured denominators. Scientific review
+    20261217T103526Z-helsinki-lahti-city-park-microbial-biomass.
   llm_assisted: true
