@@ -193,6 +193,78 @@ causal_graphs:
       notes: Figure 1c marks a lower dissolved organic carbon pool for the seven-event
         treatment in severely degraded soil. The lightly and moderately degraded comparisons
         in this panel lack a significance mark.
+- graph_id: swiss_jura_downslope_transplant_and_mesocosm_soil_carbon
+  title: Downslope transplant changed moisture and carbon in Swiss Jura grassland
+    mesocosm soils
+  description: Soils transplanted downslope experienced warmer and drier summers.
+    In the fourth year, mineral-associated carbon was lower at the intermediate site
+    in both seasons and at the lowest site in summer. Depth-specific comparisons in
+    2014 identified a difference at both downslope sites in the 15–30 cm layer.
+  nodes:
+  - node_id: swiss_jura_mesocosm_owner
+    label: mesocosm soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.3e86b794ef
+  - node_id: swiss_jura_mesocosm_site
+    label: Placement at a control or downslope site
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: swiss_jura_mesocosm_summer
+    label: Summer soil temperature and volumetric water content
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: swiss_jura_mesocosm_mineral
+    label: Carbon in the mineral-associated fraction per unit dry topsoil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: swiss_jura_mesocosm_deep
+    label: Organic carbon concentration in the 15–30 cm layer in summer 2014
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: swiss_jura_mesocosm_transplant_edge
+    subject: swiss_jura_mesocosm_owner
+    predicate: was subjected to
+    object: swiss_jura_mesocosm_site
+    evidence:
+    - reference: DOI:10.1007/s10533-016-0291-8
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Puissant and colleagues transplanted intact 30 cm grassland turf monoliths
+        from Les Amburnex to a local 1,350 m control, a 1,010 m site and a 570 m site.
+        Five mesocosms occupied each of the three sites.
+  - edge_id: swiss_jura_mesocosm_microclimate_edge
+    subject: swiss_jura_mesocosm_site
+    predicate: changed
+    object: swiss_jura_mesocosm_summer
+    evidence:
+    - reference: DOI:10.1007/s10533-016-0291-8
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: For summer periods during 2009–2013, mean daily soil temperatures were
+        13.2, 16.1 and 18.4 °C at 1,350, 1,010 and 570 m. Corresponding volumetric
+        water contents were 33%, 26% and 21%. The lower sites were both warmer and
+        drier.
+  - edge_id: swiss_jura_mesocosm_fraction_edge
+    subject: swiss_jura_mesocosm_site
+    predicate: changed
+    object: swiss_jura_mesocosm_mineral
+    evidence:
+    - reference: DOI:10.1007/s10533-016-0291-8
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In 2013 the amount of mineral-associated carbon per unit dry topsoil
+        was significantly lower at 1,010 m than at the control in winter and summer.
+        At 570 m the decrease relative to the control was significant only in summer.
+        The topsoil cores spanned 0–10 cm.
+  - edge_id: swiss_jura_mesocosm_depth_edge
+    subject: swiss_jura_mesocosm_site
+    predicate: lowered carbon at both downslope sites in
+    object: swiss_jura_mesocosm_deep
+    evidence:
+    - reference: DOI:10.1007/s10533-016-0291-8
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In summer 2014 the soil organic carbon concentration in the 15–30 cm
+        layer was significantly lower at both downslope sites than at the control.
+        Differences at 0–5 cm and 5–10 cm were not statistically significant in that
+        survey.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -279,4 +351,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the randomized rainfall comparison to the mesocosm soil record. Scientific
     review 20261216T054005Z-horqin-mesocosm-rainfall.
+  llm_assisted: true
+- timestamp: '2026-12-17T04:18:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Record the combined site effect and distinguish samples by season, depth
+    and year. Scientific review 20261217T041553Z-swiss-jura-grassland-mesocosm-soil-carbon.
   llm_assisted: true
