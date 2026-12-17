@@ -34,6 +34,12 @@ curation_history:
   changes: Add the three field soil observations from the Phoenix surface-mulch trial. Scientific
     review 20261217T141303Z-phoenix-botanical-garden-soil-mulch.
   llm_assisted: true
+- timestamp: '2026-12-17T21:27:35Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the Bayreuth botanical garden soil phosphate study, documenting measured pools
+    and tracer-derived residence times. Scientific review 20261217T212705Z-bayreuth-botanical-garden-soil-phosphorus.
+  llm_assisted: true
 causal_graphs:
 - description: A growth-chamber experiment used sandy soil collected from the Utrecht University
     Botanical Garden, sieved at 2 mm, gamma irradiated above 25 kGray, and reinoculated with
@@ -229,3 +235,112 @@ causal_graphs:
         2005, following a wet winter, and about 6% in the hot, dry summer months. Those two seasonal
         values are aggregated across covers. The paper supplies no moisture means by treatment and
         no exact P value.
+- graph_id: bayreuth_garden_soil_phosphate_and_microbial_residence_time
+  title: Phosphate availability and microbial nutrient residence in Bayreuth botanical garden soil
+  description: In incubated garden soil, the highest phosphate addition increased water-extractable
+    inorganic phosphorus 4.6-fold relative to the control. Estimated phosphorus residence time declined
+    from 39.0 to 18.1 days. Microbial biomass carbon and phosphorus and estimated carbon residence
+    time showed no significant treatment effect.
+  nodes:
+  - node_id: bayreuth_garden_soil_owner
+    label: botanical garden soil
+    node_type: HABITAT
+    description: Soil located in a botanical garden.
+    grounding: habitatmech:GOLD.d47196cd59
+  - node_id: bayreuth_garden_soil_site
+    label: Grassland Cambisol A horizon at Bayreuth Botanical Garden
+    node_type: HABITAT
+    description: Field source of the incubated soil.
+  - node_id: bayreuth_garden_soil_addition
+    label: Phosphate addition to sampled surface soil
+    node_type: EXPERIMENTAL_FACTOR
+    description: Five laboratory phosphate levels, with three bottles per level.
+  - node_id: bayreuth_garden_soil_extractable
+    label: Water-extractable inorganic phosphorus
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Inorganic phosphate concentration recovered by water extraction.
+  - node_id: bayreuth_garden_soil_biomass
+    label: Soil microbial biomass carbon and phosphorus
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Pool estimates by fumigation and extraction.
+  - node_id: bayreuth_garden_soil_p_time
+    label: Estimated phosphorus residence time in microbial biomass
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Days inferred from DNA phosphorus tracer incorporation and pool size.
+  - node_id: bayreuth_garden_soil_c_time
+    label: Estimated carbon residence time in microbial biomass
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Days inferred from DNA carbon tracer incorporation under specified carbon-availability
+      assumptions.
+  edges:
+  - edge_id: bayreuth_garden_soil_source
+    subject: bayreuth_garden_soil_owner
+    predicate: was_sampled_in
+    object: bayreuth_garden_soil_site
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2017.05.017
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Spohn and Widdig collected mineral soil from the A horizon of a mesic grassland within
+        the University of Bayreuth Botanical Garden, Germany. They classified the soil as a Cambisol.
+        The frozen GOLD path identifies botanical garden soil independently of this field study.
+  - edge_id: bayreuth_garden_soil_experiment
+    subject: bayreuth_garden_soil_site
+    predicate: provided_soil_for
+    object: bayreuth_garden_soil_addition
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2017.05.017
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The laboratory experiment used root-removed field soil in 15 bottles. Each of five phosphate
+        additions (0, 20, 40, 60 or 80 µg P per g dry soil) had three bottles. After 19 days, subsamples
+        from each bottle supplied separate 24 h phosphorus and carbon tracer assays. The bottles
+        are the experimental units. The source gives one field location.
+  - edge_id: bayreuth_garden_soil_phosphate
+    subject: bayreuth_garden_soil_addition
+    predicate: increased
+    object: bayreuth_garden_soil_extractable
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2017.05.017
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The mean water-extractable inorganic P concentration at the highest phosphate addition
+        was 4.6 times the control mean. Table 1 labels these two groups separately at P<0.05 (three
+        bottles per level, means and SD). The published Results give the highest addition as 80 µg
+        P per g soil.
+  - edge_id: bayreuth_garden_soil_biomass_pools
+    subject: bayreuth_garden_soil_addition
+    predicate: had_no_detected_effect_on
+    object: bayreuth_garden_soil_biomass
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2017.05.017
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Treatment effects on soil microbial biomass carbon and phosphorus were nonsignificant
+        across the five additions (P>0.05, published Results and Table 1). The high-dose to control
+        ratios of the displayed means were 1.18 for biomass C and 1.02 for biomass P. These biomass
+        estimates came from fumigation and extraction.
+  - edge_id: bayreuth_garden_soil_phosphorus_residence
+    subject: bayreuth_garden_soil_addition
+    predicate: shortened
+    object: bayreuth_garden_soil_p_time
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2017.05.017
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Mean phosphorus residence time estimated from phosphate tracer incorporation into microbial
+        DNA decreased from 39.0 days in control soil to 18.1 days at the highest P addition (Fig.
+        1B, three bottles per level, P<0.05). The authors used the DNA-derived estimate to represent
+        the soil microbial biomass pool.
+  - edge_id: bayreuth_garden_soil_carbon_residence
+    subject: bayreuth_garden_soil_addition
+    predicate: had_no_detected_effect_on
+    object: bayreuth_garden_soil_c_time
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2017.05.017
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Estimated carbon residence time showed no significant treatment effect (P>0.05). The
+        estimates depended on the proportion of water-extractable organic carbon assumed as available
+        as the glucose tracer. Assuming 5%, 10% or 15% gave across-treatment means of 149.2, 74.6
+        or 49.7 days, respectively (Fig. 2 and Results).
