@@ -20,6 +20,12 @@ curation_history:
   changes: Add the replicated field comparison of wheel compaction and steady-state surface infiltration
     at Zürich-Reckenholz. Scientific review 20261215T190542Z-reckenholz-loam-surface-infiltration.
   llm_assisted: true
+- timestamp: '2026-12-17T15:24:12Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured rye-residue effects and the within-aggregate isotope comparison in Kalamazoo
+    agricultural loam. Scientific review 20261217T152349Z-kalamazoo-agricultural-loam-rye-nitrogen.
+  llm_assisted: true
 causal_graphs:
 - graph_id: agricultural_loam_zhang2012_dcd_response
   title: Dicyandiamide responses in an acidic agricultural-loam incubation
@@ -192,3 +198,99 @@ causal_graphs:
         from the logarithmic plot. The authors summarize the decline as roughly three orders of magnitude
         (P < 0.05). The same field trial supplied the ley and bare-soil series. The three replicate
         blocks support the comparison. Measurements within plots are subsamples.
+- graph_id: kalamazoo_agricultural_loam_rye_residues_and_aggregate_nitrogen
+  title: Rye residues, nitrogen and carbon in Kalamazoo loam aggregates
+  description: Returning rye roots and shoots increased carbon and nitrogen concentrations in large
+    soil aggregates in July 1999. Rye root nitrogen was more concentrated as a share of local nitrogen
+    in exterior layers than in aggregate interiors at that sampling.
+  nodes:
+  - node_id: kbs_loam_owner
+    label: agricultural loam soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.842c30e44d
+  - node_id: kbs_loam_sample
+    label: Surface aggregates from cultivated Kalamazoo loam
+    node_type: HABITAT
+  - node_id: kbs_loam_residues
+    label: Rye roots and shoots returned versus the no-cover-crop control
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: kbs_loam_n
+    label: Whole-aggregate total nitrogen concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: kbs_loam_c
+    label: Whole-aggregate total carbon concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: kbs_loam_layer
+    label: Exterior layer compared with the interior of a large aggregate in July
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: kbs_loam_tracer
+    label: Fraction of local aggregate nitrogen derived from rye roots
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: kbs_loam_sample_edge
+    subject: kbs_loam_owner
+    predicate: was represented by
+    object: kbs_loam_sample
+    evidence:
+    - reference: DOI:10.1007/s11104-004-5294-x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Kavdır and Smucker used four replicates of each of four rye residue treatments in a
+        randomized block field experiment on Kalamazoo loam. Open-ended cylinders in the cultivated
+        surface horizon received the assigned residue treatments. Maize followed the rye.
+  - edge_id: kbs_loam_trial_edge
+    subject: kbs_loam_sample
+    predicate: was studied under
+    object: kbs_loam_residues
+    evidence:
+    - reference: DOI:10.1007/s11104-004-5294-x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Both rye roots remaining in place and cut shoots placed on the surface were compared
+        with the no-cover-crop control.
+  - edge_id: kbs_loam_totaln_edge
+    subject: kbs_loam_residues
+    predicate: increased
+    object: kbs_loam_n
+    evidence:
+    - reference: DOI:10.1007/s11104-004-5294-x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: On 7 July 1999 the whole 6.3–9.5 mm aggregates from the upper 5 cm contained 1.30 g
+        total nitrogen per kg with roots and shoots, compared with 0.80 g/kg in controls. The two
+        treatments have different grouping letters in Table 1.
+  - edge_id: kbs_loam_totalc_edge
+    subject: kbs_loam_residues
+    predicate: increased
+    object: kbs_loam_c
+    evidence:
+    - reference: DOI:10.1007/s11104-004-5294-x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The same whole aggregates had total carbon concentrations of 18.80 g/kg with rye roots
+        and shoots and 12.20 g/kg in controls. Table 1 assigns these treatments different statistical
+        groups.
+  - edge_id: kbs_loam_layers_edge
+    subject: kbs_loam_sample
+    predicate: provided the comparison by
+    object: kbs_loam_layer
+    evidence:
+    - reference: DOI:10.1007/s11104-004-5294-x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The investigators removed concentric layers of 6.3–9.5 mm aggregates from surface soil.
+        Figure 10 follows their nitrogen isotope composition over time.
+  - edge_id: kbs_loam_isotope_edge
+    subject: kbs_loam_layer
+    predicate: had a higher
+    object: kbs_loam_tracer
+    evidence:
+    - reference: DOI:10.1007/s11104-004-5294-x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In July 1999 about 1.6% of exterior-layer nitrogen in the large aggregates was derived
+        from labeled rye roots. This proportion was about three times that of the interiors. The
+        denominator is nitrogen in the sampled layer. One month later the authors described similar
+        percentages of root-derived and shoot-derived nitrogen in outer and inner regions of the
+        large aggregates. Their interpretation of the changing gradient allows both internal redistribution
+        and uptake by maize.
