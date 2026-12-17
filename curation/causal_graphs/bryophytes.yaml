@@ -63,10 +63,82 @@ causal_graphs:
       supports: SUPPORT
       notes: The microhabitat worksheet contains 120 readings per treatment over three dates, drawn
         from 20 plots per treatment. The raw mean water contents round to the values in the article.
+- graph_id: antarctic_moss_turf_topography_water_and_temperature
+  title: Microtopography, temperature and water content in Antarctic moss canopies
+  description: Within East Antarctic moss beds, ridge moss experienced a broader temperature range
+    than valley moss. Which positions were warmest on average changed between the February 2022 and
+    January 2023 observations. Water measurements also varied with the orientation of the moss surface.
+  nodes:
+  - node_id: antarctic_moss_canopy_owner
+    label: bryophyte-associated environment
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.35beb98884
+  - node_id: antarctic_moss_canopy_position
+    label: Position within the moss canopy at centimetre scale
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: antarctic_moss_canopy_range
+    label: Broader canopy temperature range on ridges than in valleys
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: antarctic_moss_canopy_ordering
+    label: Reversal in mean ridge temperature rank between observation periods
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: antarctic_moss_canopy_water
+    label: Higher relative turf water content on east- and south-facing positions
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: antarctic_moss_canopy_position_edge
+    subject: antarctic_moss_canopy_owner
+    predicate: contains moss surfaces distinguished by
+    object: antarctic_moss_canopy_position
+    evidence:
+    - reference: DOI:10.1111/geb.70155
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Randall and colleagues placed thermocouples in continuous moss beds on Robert Island,
+        Bailey Peninsula and Robinson Ridge. They resolved centimetre-scale positions within one-square-metre
+        plots. The analysis retained 101 sensor positions across the study periods.
+  - edge_id: antarctic_moss_canopy_range_edge
+    subject: antarctic_moss_canopy_position
+    predicate: was associated in East Antarctica with
+    object: antarctic_moss_canopy_range
+    evidence:
+    - reference: DOI:10.1111/geb.70155
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At the two East Antarctic sites, moss on small ridges experienced a wider temperature
+        range than moss in small valleys. Valley positions had the highest minimum canopy temperatures
+        in every East Antarctic study period.
+  - edge_id: antarctic_moss_canopy_means_edge
+    subject: antarctic_moss_canopy_position
+    predicate: showed a season-specific pattern in
+    object: antarctic_moss_canopy_ordering
+    evidence:
+    - reference: DOI:10.1111/geb.70155
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the East Antarctic observations, ridges had the lowest mean canopy temperature in
+        February 2022 and the highest in January 2023. Month and year both differed between the observations.
+  - edge_id: antarctic_moss_canopy_wetness_edge
+    subject: antarctic_moss_canopy_position
+    predicate: was associated across observations with
+    object: antarctic_moss_canopy_water
+    evidence:
+    - reference: DOI:10.1111/geb.70155
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Across 288 relative turf-water measurements, mosses on east- and south-facing microslopes
+        had higher relative water content than mosses on ridges and north- or west-facing slopes.
+        The water measure came from sponges equilibrated in the turf.
 curation_history:
 - timestamp: '2026-12-15T17:58:21Z'
   curator: codex-gpt-6
   action: ADD_CAUSAL_GRAPH
   changes: Add the paired clipping experiment and its summer volumetric water-content contrast under
     Betula and Salix shrubs in the Ruby Range. Scientific review 20261215T175608Z-alpine-moss-soil-moisture.
+  llm_assisted: true
+- timestamp: '2026-12-17T03:32:32Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the observed moisture and temperature differences within intact moss canopies. Scientific
+    review 20261217T033110Z-antarctic-moss-bed-canopy-microclimates.
   llm_assisted: true
