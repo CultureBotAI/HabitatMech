@@ -23,6 +23,80 @@ source_attestations:
   source_label: Paleofeces
   source_path: 'Host-associated > Mammals: Human > Remains > Fossilized remains >
     Paleofeces'
+causal_graphs:
+- graph_id: paisley_cave_human_paleofeces_and_underlying_sediment
+  title: Volatile compounds in a dated human paleofeces specimen and its underlying
+    sediment at Paisley Cave 2
+  description: A buried human-attributed specimen from Paisley Cave 2 had a lower
+    camphor signal and a higher furanone signal than the sediment collected directly
+    beneath it. Each material was analyzed in triplicate.
+  nodes:
+  - node_id: paisley_owner
+    label: human paleofeces
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.45106d469c
+  - node_id: paisley_sediment
+    label: Burial sediment directly beneath specimen 98
+    node_type: HABITAT
+  - node_id: paisley_material
+    label: Paleofeces versus underlying sediment in the paired headspace comparison
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: paisley_camphor
+    label: (+)-2-Bornanone (camphor)
+    node_type: CHEMICAL
+  - node_id: paisley_furanone
+    label: 5-Hexyldihydro-2(3H)-furanone
+    node_type: CHEMICAL
+  edges:
+  - edge_id: paisley_sediment_edge
+    subject: paisley_owner
+    predicate: was represented by a dated specimen excavated immediately above
+    object: paisley_sediment
+    evidence:
+    - reference: DOI:10.1016/j.isci.2023.106806
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 1 identifies specimen 98 as 1896-PC-2/6D-51-12a, recovered in unit
+        LU3 of Paisley Cave 2 and directly dated to 12,515–12,087 calibrated years
+        BP. Zhao and colleagues assigned it a human source from its fecal lipid biomarkers.
+        The excavators collected a sediment control immediately below it. This is
+        one specimen and its underlying sediment from a series of twelve such pairs.
+  - edge_id: paisley_material_edge
+    subject: paisley_sediment
+    predicate: supplied the environmental control for
+    object: paisley_material
+    evidence:
+    - reference: DOI:10.1016/j.isci.2023.106806
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors measured headspace compounds in recovered materials. Table
+        S2 lists Hu_S98_R1–R3 for the specimen and Hu_C98_R1–R3 for its sediment.
+        These are three analytical replicates of each material. Intensities were log₂-transformed
+        and mean-centered. The resulting values describe relative assay signals.
+  - edge_id: paisley_camphor_edge
+    subject: paisley_material
+    predicate: showed lower normalized signal in the paleofeces for
+    object: paisley_camphor
+    evidence:
+    - reference: DOI:10.1016/j.isci.2023.106806
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The mean (+)-2-bornanone (camphor) signal was 1.802 in specimen 98 and
+        2.774 in its sediment (Table S2). These means summarize three analytical readings
+        per material on the transformed scale. Table 2 identifies the compound among
+        the group discriminators; its statistical test pools sample groups.
+  - edge_id: paisley_furanone_edge
+    subject: paisley_material
+    predicate: showed higher normalized signal in the paleofeces for
+    object: paisley_furanone
+    evidence:
+    - reference: DOI:10.1016/j.isci.2023.106806
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The mean signal for 5-hexyldihydro-2(3H)-furanone was 2.430 in specimen
+        98 and 1.724 in its sediment (Table S2), with three analytical readings per
+        material on the same transformed scale. It was higher in the specimen while
+        camphor was lower.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -45,3 +119,9 @@ curation_history:
     denotes ancient desiccated human feces. Define under UBERON:0001988 (feces) (PMID
     22575917; DOI:10.1371/journal.pone.0036407; PMID 34001891; DOI:10.1038/s41586-021-03532-0).
     Path: Host-associated > Mammals: Human > Remains > Fossilized remains > Paleofeces'
+- timestamp: '2026-12-17T16:56:16Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the matched archaeological specimen and sediment measurements. Scientific
+    review 20261217T165554Z-paisley-cave-paleofeces-and-burial-sediment.
+  llm_assisted: true
