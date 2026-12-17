@@ -230,6 +230,90 @@ causal_graphs:
       notes: Yanai combined modeled drainage with measured concentrations to estimate phosphorus
         delivery from Oa to B soil. The estimated annual flux was 1.02 kg/ha in the harvested watershed
         and 0.34 kg/ha in the reference watershed.
+- graph_id: bavarian_forest_bw1_carbon_dioxide_concentration_and_dark_carbon_fixation
+  title: Dark carbon dioxide fixation in Bw1 soils from three Bavarian forests
+  description: Higher headspace carbon dioxide increased tracer incorporation into soil organic carbon
+    and microbial biomass in 30–40 cm Bw1 soil at all three forest sites. The authors measured these
+    responses in dark incubations of material from a single profile per site.
+  nodes:
+  - node_id: bavarian_bw1_owner
+    label: temperate forest soil B horizon
+    node_type: HABITAT
+    description: Mineral subsoil of a temperate forest profile.
+    grounding: habitatmech:GOLD.711a362a45
+  - node_id: bavarian_bw1_soil
+    label: Upper Bw soil from three Bavarian forest profiles
+    node_type: HABITAT
+    description: The separately sampled 30–40 cm Bw1 horizon in each forest.
+  - node_id: bavarian_bw1_exposure
+    label: Carbon dioxide concentration in dark soil incubations
+    node_type: EXPERIMENTAL_FACTOR
+    description: Four carbon dioxide concentrations applied to aliquots of each Bw1 soil.
+  - node_id: bavarian_bw1_soil_fixation
+    label: Dark carbon dioxide fixation in Bw1 soil
+    node_type: COMMUNITY_PROCESS
+    description: Carbon dioxide incorporation in the soil organic carbon pool, estimated by end-point
+      isotope recovery.
+  - node_id: bavarian_bw1_biomass_fixation
+    label: Dark carbon dioxide incorporation into soil microbial biomass
+    node_type: COMMUNITY_PROCESS
+    description: Tracer carbon recovered in extractable microbial biomass carbon per unit microbial
+      biomass carbon and day.
+  edges:
+  - edge_id: bavarian_bw1_source
+    subject: bavarian_bw1_owner
+    predicate: has_field_example
+    object: bavarian_bw1_soil
+    evidence:
+    - reference: DOI:10.1111/gcb.14937
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In September 2018 Spohn and colleagues sampled the 30–40 cm Bw1 horizon of one soil
+        profile in each of three Bavarian temperate forests. Bad Brueckenau and Mitterfels were mature
+        beech stands on basalt and paragneiss, respectively. Rothenkirch was a mature spruce stand
+        on greywacke. Soil was sieved and roots removed before incubation.
+  - edge_id: bavarian_bw1_treatment
+    subject: bavarian_bw1_soil
+    predicate: was_incubated_under
+    object: bavarian_bw1_exposure
+    evidence:
+    - reference: DOI:10.1111/gcb.14937
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: For each of the three Bw1 soils the authors allocated four jars to each of four initial
+        headspace CO₂ concentrations, 1.00%, 2.50%, 4.70% and 6.10% by volume. Incubations lasted
+        165 hours in darkness. Four additional jars per horizon provided natural-abundance isotope
+        references. The Ah and lower Bw2 samples received only the 2.50% tracer concentration.
+  - edge_id: bavarian_bw1_soil_response
+    subject: bavarian_bw1_exposure
+    predicate: increased
+    object: bavarian_bw1_soil_fixation
+    evidence:
+    - reference: DOI:10.1111/gcb.14937
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Raising headspace CO₂ from 1.00% to 6.10% increased the authors’ reported bulk-soil
+        dark fixation rate by factors of 1.74, 1.73 and 1.73 in Bad Brueckenau, Mitterfels and Rothenkirch.
+        Site-specific linear fits had R² = 0.79, 0.87 and 0.87, each P < 0.001. The authors did not
+        specify whether the factors use group means or fitted endpoints. Individual Rothenkirch points
+        span approximately 32–39 and 60–66 µg CO₂-derived C kg⁻¹ soil d⁻¹ at the lowest and highest
+        concentrations (Figure 2a). Rates were calculated from final isotope enrichment relative
+        to natural abundance, carbon pool size and incubation duration. Each set of jars came from
+        one field profile per forest. Field fixation flux and the contributions of specific carboxylation
+        pathways were unmeasured.
+  - edge_id: bavarian_bw1_biomass_response
+    subject: bavarian_bw1_exposure
+    predicate: increased
+    object: bavarian_bw1_biomass_fixation
+    evidence:
+    - reference: DOI:10.1111/gcb.14937
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Incorporation of tracer carbon into the microbial biomass carbon pool, normalized to
+        the size of that pool, also increased with CO₂ in each Bw1 soil. Figure 2b gives R² = 0.51,
+        0.43 and 0.56 for Bad Brueckenau, Mitterfels and Rothenkirch. Individual Rothenkirch points
+        span approximately 125–165 and 200–265 µg CO₂-derived C g⁻¹ microbial biomass C d⁻¹ at 1.00%
+        and 6.10% CO₂. Symbols overlap in the plot.
 curation_history:
 - timestamp: '2026-12-10T16:04:50Z'
   curator: codex-gpt-6
@@ -245,4 +329,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add field lysimeter evidence and label the modeled phosphorus input. Scientific review
     20261216T232457Z-hubbard-brook-forest-b-horizon-phosphorus.
+  llm_assisted: true
+- timestamp: '2026-12-17T18:06:30Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Bw1-specific treatment contrast for tracer incorporation into soil organic carbon
+    and microbial biomass. Scientific review 20261217T180602Z-bavarian-bw1-soil-dark-carbon-fixation.
   llm_assisted: true
