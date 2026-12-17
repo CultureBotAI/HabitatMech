@@ -18,6 +18,12 @@ curation_history:
   changes: Add the Finnish paired-mound comparison and retain the separate litter-incubation graph.
     Scientific review 20261215T194259Z-vaisjeaggi-palsa-peat.
   llm_assisted: true
+- timestamp: '2026-12-17T11:39:30Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the concentration response of potential methane oxidation in Stordalen active-layer
+    palsa peat. Scientific review 20261217T113848Z-stordalen-palsa-peat-methane-oxidation.
+  llm_assisted: true
 causal_graphs:
 - graph_id: palsa_peat_ayala2025_litter_co2_response
   title: Litter addition increases CO2 production in active-layer palsa peat incubations
@@ -159,3 +165,72 @@ causal_graphs:
       notes: Table 2 gives individual probe depths by date. On 28 September 2001 the author reports
         means of 52.6 cm inside and 50.8 cm outside. Measurement points within a mound share one
         treatment assignment.
+- graph_id: stordalen_palsa_peat_methane_oxidation_potential
+  title: Methane supply and potential methane oxidation in active-layer peat from a Stordalen palsa
+  description: Peat collected above the frozen core of a thawing palsa at Stordalen oxidized methane
+    faster when more methane was available in the incubation headspace. The response was measured
+    in peat from 5–12 cm depth.
+  nodes:
+  - node_id: stordalen_palsa_owner
+    label: peat palsa soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.4ea90c256b
+  - node_id: stordalen_palsa_peat
+    label: Active-layer peat from the thawing P2 palsa at Stordalen Mire
+    node_type: HABITAT
+  - node_id: stordalen_palsa_depth
+    label: July depth to frozen ground at the sampled palsa
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: stordalen_palsa_supply
+    label: Initial methane concentration imposed in the incubation headspace
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: stordalen_palsa_oxidation
+    label: Methane oxidation by the peat microbial community under assay conditions
+    node_type: COMMUNITY_PROCESS
+  edges:
+  - edge_id: stordalen_palsa_material_edge
+    subject: stordalen_palsa_owner
+    predicate: has_studied_example
+    object: stordalen_palsa_peat
+    evidence:
+    - reference: DOI:10.1029/2019JG005526
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Perryman and colleagues sampled active-layer peat at 5–12 cm in a thawing palsa (P2)
+        at Stordalen Mire near Abisko in northern Sweden in July 2017. They collected an additional
+        set of three cores for the variable-methane experiment.
+  - edge_id: stordalen_palsa_depth_edge
+    subject: stordalen_palsa_peat
+    predicate: was_characterized_by
+    object: stordalen_palsa_depth
+    evidence:
+    - reference: DOI:10.1029/2019JG005526
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At P2, July thaw depth averaged 35 ± 2.4 cm across three observations, and temperature
+        at 10 cm averaged 9.6 ± 0.4 °C (mean ± SD). At the separate intact palsa P1 the corresponding
+        values were 24 ± 2.7 cm and 5.6 ± 0.7 °C. P2 supplied the peat for the concentration-response
+        experiment.
+  - edge_id: stordalen_palsa_test_edge
+    subject: stordalen_palsa_peat
+    predicate: was_studied_with
+    object: stordalen_palsa_supply
+    evidence:
+    - reference: DOI:10.1029/2019JG005526
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The authors varied initial headspace methane over six nominal concentrations at 10 °C.
+        Each point in Figure 2A is a rate calculated from the decrease in headspace methane over
+        12 hours, per gram dry peat. The archive contains 23 individual palsa rate estimates.
+  - edge_id: stordalen_palsa_response_edge
+    subject: stordalen_palsa_supply
+    predicate: increased_potential_rate_of
+    object: stordalen_palsa_oxidation
+    evidence:
+    - reference: DOI:10.1029/2019JG005526
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: For the six P2 observations starting between 180 and 233 ppm methane, potential oxidation
+        ranged from 0.0024 to 0.0185 µg methane per g dry peat per hour. For the three highest starting
+        concentrations, 6,190–7,349 ppm, rates were 0.637–1.101 in the same units. The full concentration
+        series showed a positive relationship (P < 0.05).
