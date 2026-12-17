@@ -114,6 +114,94 @@ causal_graphs:
       notes: Patel et al. COMPASS-FME data release. Source fields site=OWC, horizon=A, transect=upland/transition/wetland
         and gwc_perc; n=9/9/8. No pairwise test was calculated. The sampling-day percentages use
         dry mass; the 2023 sensors report volumes.
+- graph_id: olentangy_marsh_edge_soil_flood_pulse_and_nitrous_oxide
+  title: Flood-pulse timing and nitrous oxide exchange in Olentangy freshwater marsh-edge soil
+  description: Water levels rose briefly above the soil surface at the usually dry marsh edges. One
+    week after the pulses subsided, mean nitrous oxide emissions remained higher than one week before
+    the pulses. The separate seasonal comparison detected no difference between a pulsed year and
+    a steady-flow year.
+  nodes:
+  - node_id: olentangy_owner
+    label: wetland-upland transition freshwater marsh soil
+    node_type: HABITAT
+    description: Soil at the boundary of a freshwater marsh and adjacent upland.
+    grounding: habitatmech:GOLD.04d1069c2d
+  - node_id: olentangy_edge
+    label: Usually dry Olentangy floodplain marsh-edge soil
+    node_type: HABITAT
+    description: The landward plots along the seasonally flooded slopes of two experimental freshwater
+      marshes.
+  - node_id: olentangy_pulse
+    label: Timing of flood pulses and sustained steady inflow
+    node_type: EXPERIMENTAL_FACTOR
+    description: River water was delivered to both marshes under a common pulsed and later steady
+      inflow schedule.
+  - node_id: olentangy_water
+    label: Water level relative to the edge soil surface
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Signed height of standing water or depth to groundwater in metres.
+  - node_id: olentangy_flux
+    label: Soil-surface nitrous oxide nitrogen flux
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Field chamber estimate of net N₂O exchange per unit surface area and time.
+  edges:
+  - edge_id: olentangy_material
+    subject: olentangy_owner
+    predicate: has_studied_example
+    object: olentangy_edge
+    evidence:
+    - reference: DOI:10.1672/0277-5212(2006)26[862:iohpff]2.0.co;2
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Hernandez and Mitsch sampled hydric alluvial soil along the landward slopes of two 1
+        ha freshwater marshes created beside the Olentangy River in Columbus, Ohio. Each basin had
+        three edge plots at 0.18 m above its mean water level, at the upper end of transects extending
+        to permanently flooded areas. The edge was usually dry and intermittently flooded. Figure
+        1 maps the plots on the slopes of the basins.
+  - edge_id: olentangy_exposure
+    subject: olentangy_edge
+    predicate: was_studied_under
+    object: olentangy_pulse
+    evidence:
+    - reference: DOI:10.1672/0277-5212(2006)26[862:iohpff]2.0.co;2
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Water pumped from the river supplied both basins with scheduled winter and spring pulses
+        in 2003 and 2004, followed by steady pumping in 2005. Both basins received the same schedule.
+        The investigators grouped repeat visits at the same edge plots by the week before, during
+        and one week after pulses. Three naturally occurring floods also reached the basins during
+        the 2.5-year study.
+  - edge_id: olentangy_water
+    subject: olentangy_pulse
+    predicate: temporarily_increased
+    object: olentangy_water
+    evidence:
+    - reference: DOI:10.1672/0277-5212(2006)26[862:iohpff]2.0.co;2
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The original Fig. 5a edge panel shows mean water levels of approximately −0.36 m before,
+        +0.08 m during and −0.25 m after the flood pulses, relative to the soil surface. The study
+        recorded standing water at flooded plots and groundwater using one edge well per basin when
+        the surface was exposed. Bars are means with standard errors.
+  - edge_id: olentangy_flux
+    subject: olentangy_pulse
+    predicate: was_associated_with_higher_postpulse
+    object: olentangy_flux
+    evidence:
+    - reference: DOI:10.1672/0277-5212(2006)26[862:iohpff]2.0.co;2
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Results on p. 868 give edge N₂O–N emissions of 4.1 ± 1.8 µg N m⁻² h⁻¹ one week before
+        a pulse and 7.25 ± 3.3 one week after (means ± SE). The before–after comparison gave P =
+        0.02, and Fig. 5b shows distinct letters. Chamber estimates represent net exchange over the
+        field soil. The during-pulse mean is 11.3 ± 3.1 µg N m⁻² h⁻¹ in the main Results and about
+        8.7 in the original Fig. 5b. Both exhibits place it above the before-pulse mean (P = 0.01
+        in Results). The abstract prints 11.3 ± 3.2 and rounds the after-pulse mean to 7.3. The before
+        and after values agree across the figure and text. The separate seasonal comparison in Fig.
+        6a found no significant difference in edge-soil N₂O emissions between the pulsed year (2004)
+        and the steady-flow year (2005). The authors excluded 2003 and the two January periods from
+        that analysis. The seasonal comparisons average observations over longer intervals than Fig.
+        5.
 curation_history:
 - timestamp: '2026-12-13T06:54:59Z'
   curator: codex-gpt-6
@@ -128,4 +216,10 @@ curation_history:
   changes: Add the December 2021 Old Woman Creek surface-soil comparison of water-extractable organic
     carbon and water content, using the adjacent upland and marsh as local references. Scientific
     review 20261216T094212Z-old-woman-creek-transition-carbon.
+  llm_assisted: true
+- timestamp: '2026-12-17T14:52:47Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the field edge water-level change and before–after N₂O flux observations. Scientific
+    review 20261217T145157Z-olentangy-freshwater-marsh-edge-soil.
   llm_assisted: true
