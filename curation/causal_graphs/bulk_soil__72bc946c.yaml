@@ -113,6 +113,73 @@ causal_graphs:
         (Figure 1, black bars). Four chamber visits contributed to the reported rates. Error bars
         represent between-plot standard deviations. The full factorial test does not provide a pairwise
         P value for these bars.
+- graph_id: hongshixia_botanical_garden_bulk_soil_moisture_and_enzyme_activities
+  title: Bulk-soil moisture and enzyme activity across five pine stands at Hongshixia Sandy Botanical
+    Garden
+  description: Bulk soil in the three older pine stands was wetter than in the two younger stands.
+    Across samples, wetter soil had higher measured carbon-acquiring enzyme activity. The pattern
+    comes from a chronosequence with differences in canopy cover and planting density.
+  nodes:
+  - node_id: hongshixia_bulk_owner
+    label: botanical garden bulk soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.4a93adc46e
+  - node_id: hongshixia_bulk_stands
+    label: Five pine stands aged 15, 30, 41, 49 and 59 years
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: hongshixia_bulk_water
+    label: Water content of bulk soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: hongshixia_bulk_enzymes
+    label: Log of summed β-glucosidase and β-cellobiosidase activities
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: hongshixia_bulk_ratios
+    label: Relative log-transformed carbon-, nitrogen- and phosphorus-acquiring enzyme activities
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: hongshixia_bulk_sampling_edge
+    subject: hongshixia_bulk_owner
+    predicate: was sampled under
+    object: hongshixia_bulk_stands
+    evidence:
+    - reference: DOI:10.1016/j.jenvman.2021.114215
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Bi and colleagues compared bulk soil and rhizosphere soil under Mongolian Scots pine
+        at Hongshixia Sandy Botanical Garden. The five stands spanned 15 to 59 years. Table S2 reports
+        four soil samples per group.
+  - edge_id: hongshixia_bulk_water_edge
+    subject: hongshixia_bulk_stands
+    predicate: differed in
+    object: hongshixia_bulk_water
+    evidence:
+    - reference: DOI:10.1016/j.jenvman.2021.114215
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Mean bulk-soil moisture was 4.76% and 4.72% in the 15- and 30-year stands. The 41-,
+        49- and 59-year stands had higher means (7.12%, 6.22% and 7.30%), all in the other significance
+        group.
+  - edge_id: hongshixia_bulk_enzymes_edge
+    subject: hongshixia_bulk_water
+    predicate: was positively correlated with
+    object: hongshixia_bulk_enzymes
+    evidence:
+    - reference: DOI:10.1016/j.jenvman.2021.114215
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Bulk-soil moisture was positively correlated with the logarithm of the summed β-glucosidase
+        and β-cellobiosidase activities (Pearson r = 0.776).
+  - edge_id: hongshixia_bulk_ratios_edge
+    subject: hongshixia_bulk_stands
+    predicate: differed in measured
+    object: hongshixia_bulk_ratios
+    evidence:
+    - reference: DOI:10.1016/j.jenvman.2021.114215
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: With the carbon term scaled to one, the nitrogen and phosphorus terms were 2.53 and
+        1.83 in the 15-year stand, and 1.66 and 1.24 in the 59-year stand. These are ratios of log-transformed
+        activities.
 curation_history:
 - timestamp: '2026-12-11T21:41:23Z'
   curator: codex-gpt-6
@@ -142,4 +209,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the Xishuangbanna rainforest litter-input comparison and the measured CO₂ efflux of
     root-excluded botanical garden soil. Scientific review 20261216T114757Z-xishuangbanna-botanical-bulk-soil.
+  llm_assisted: true
+- timestamp: '2026-12-17T00:56:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Represent the observed stand moisture contrast, bulk-soil enzyme association and relative
+    enzyme activities. Scientific review 20261217T005528Z-hongshixia-botanical-bulk-soil-enzymes.
   llm_assisted: true
