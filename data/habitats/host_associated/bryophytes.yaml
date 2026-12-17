@@ -154,6 +154,81 @@ causal_graphs:
         microslopes had higher relative water content than mosses on ridges and north-
         or west-facing slopes. The water measure came from sponges equilibrated in
         the turf.
+- graph_id: tornetrask_moss_warming_and_nitrogen_fixation
+  title: Warming and precipitation alter moss-associated nitrogen fixation at Torneträsk
+  description: A seasonal warming experiment in northern Sweden found different nitrogen-fixation
+    responses across moss groups and the natural precipitation gradient. Eight pairs
+    per moss group also preserve the directly measured ethylene-production contrast
+    for early August.
+  nodes:
+  - node_id: tornetrask_owner
+    label: bryophyte-associated environment
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.35beb98884
+  - node_id: tornetrask_colonies
+    label: Intact tundra moss colonies at Torneträsk
+    node_type: HABITAT
+  - node_id: tornetrask_warming
+    label: Seasonal warming and ambient comparisons across eight tundra sites
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: tornetrask_ethylene
+    label: Measured ethylene production per area and time in field moss cores
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: tornetrask_fixation
+    label: Estimated rate of moss-associated nitrogen fixation across the season
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: tornetrask_material_edge
+    subject: tornetrask_owner
+    predicate: has_studied_example
+    object: tornetrask_colonies
+    evidence:
+    - reference: DOI:10.1111/gcb.17401
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Lett and colleagues studied Hylocomium splendens, Pleurozium schreberi
+        and Sphagnum colonies at eight tundra sites in the Torneträsk catchment, northern
+        Sweden. Whole feather-moss cores generally contained 1–2 cm of organic soil
+        at their base. Sphagnum cores generally contained living moss throughout.
+  - edge_id: tornetrask_factor_edge
+    subject: tornetrask_colonies
+    predicate: was_studied_under
+    object: tornetrask_warming
+    evidence:
+    - reference: DOI:10.1111/gcb.17401
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At each site, each moss group had one plot under seasonal open-top warming
+        and one ambient plot. Five field campaigns in 2018 sampled the intact moss
+        halves after eight years of seasonal treatment. Gridded mean annual precipitation
+        ranged from 571 to 1,155 mm across the sites.
+  - edge_id: tornetrask_observed_edge
+    subject: tornetrask_warming
+    predicate: showed_the_following_early_august_contrast_in
+    object: tornetrask_ethylene
+    evidence:
+    - reference: DOI:10.5061/dryad.6wwpzgn6m
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: For 4–8 August, the archive contains eight complete ambient–warmed site
+        pairs per moss group. Mean background-corrected ethylene production in µmol
+        m⁻² h⁻¹ was 11.32 versus 3.69 for Hylocomium, 8.58 versus 8.22 for Pleurozium,
+        and 34.53 versus 29.05 for Sphagnum. These descriptive means retain all signed
+        measurements. No date-specific treatment test was reported.
+  - edge_id: tornetrask_estimated_edge
+    subject: tornetrask_warming
+    predicate: had_a_precipitation_and_moss_dependent_effect_on
+    object: tornetrask_fixation
+    evidence:
+    - reference: DOI:10.1111/gcb.17401
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors estimated field nitrogen fixation from ethylene production
+        with a separate laboratory ¹⁵N uptake calibration (R² = 0.75). In the seasonal
+        mixed model, the warming response became negative toward the wet end of the
+        precipitation gradient for the feather mosses and slightly positive for Sphagnum.
+        Table 4 gives χ² = 6.3, df = 2, P = 0.044 for the warming × precipitation
+        × moss interaction and P = 0.41 for the warming main effect.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -197,4 +272,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the observed moisture and temperature differences within intact moss
     canopies. Scientific review 20261217T033110Z-antarctic-moss-bed-canopy-microclimates.
+  llm_assisted: true
+- timestamp: '2026-12-17T13:18:21Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the field assay comparison and the seasonal response of estimated nitrogen
+    fixation. Scientific review 20261217T131637Z-tornetrask-moss-associated-nitrogen-fixation.
   llm_assisted: true
