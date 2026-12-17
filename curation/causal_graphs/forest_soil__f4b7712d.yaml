@@ -178,6 +178,93 @@ causal_graphs:
       evidence_source: FIELD_STUDY
       notes: Table 2, Site 1, 10–20 cm. Values are means ± SD. The undisturbed reference and tracked
         H+F groups carry letters a and bc respectively. Table 1 gives the nested core counts.
+- graph_id: dutch_sandy_pine_forest_soil_root_exclusion_and_harvest
+  title: Root exclusion and shelterwood harvest in sandy Scots pine forest soils
+  description: Root-excluded soil released less CO₂ on average than untrenched soil in unharvested
+    and shelterwood stands at all three Dutch sites. The shelterwood comparison in root-excluded
+    soil varied among sites.
+  nodes:
+  - node_id: dutch_pine_soil
+    label: sandy forest soil
+    node_type: HABITAT
+    description: Scots pine forest soil on sand at three sites in the Netherlands.
+    grounding: habitatmech:GOLD.81558d23af
+  - node_id: dutch_pine_canopy
+    label: Unharvested and shelterwood stands
+    node_type: EXPERIMENTAL_FACTOR
+    description: Standing canopy versus a forestry treatment removing approximately four fifths of
+      stand basal area.
+  - node_id: dutch_pine_trench
+    label: Root exclusion by trenching
+    node_type: EXPERIMENTAL_FACTOR
+    description: Four root-excluded and six untrenched chamber points in each observed stand.
+  - node_id: dutch_pine_flux
+    label: Soil surface carbon dioxide efflux
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: CO₂ flux estimated from chamber concentration change and expressed per square metre
+      of soil per hour.
+  edges:
+  - edge_id: dutch_pine_stand_design
+    subject: dutch_pine_soil
+    object: dutch_pine_canopy
+    predicate: was_studied_under
+    evidence:
+    - reference: DOI:10.5281/zenodo.17519671
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Lehtonen and colleagues followed 2019 forest-management treatments in Scots pine on
+        sandy soils at Kroondomein, National Park Hoge Veluwe and Zwolse Bos. The soil-respiration
+        archive dates felling to February–March 2019 and identifies approximately 76–83% basal-area
+        removal in the shelterwood plots. D4.1, an earlier project protocol, gives 2018. Nearby control
+        stands had no harvest. These are three forest sites with one identified control and one shelterwood
+        area per site.
+  - edge_id: dutch_pine_exclusion_design
+    subject: dutch_pine_soil
+    object: dutch_pine_trench
+    predicate: was_sampled_under
+    evidence:
+    - reference: DOI:10.5281/zenodo.17519671
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The field team measured surface CO₂ flux in root-exclusion and untrenched areas using
+        a portable chamber. The 2023 records distinguish four fixed trenched and six fixed untrenched
+        measurement points in each selected stand. Repeat visits sample the same areas. Root exclusion
+        reduces the contribution from living tree roots, but other live roots, fungal hyphae and
+        decomposition of severed roots can contribute to the measured flux. The archive does not
+        identify a microorganism-specific rate, a randomized allocation or an instantaneous fraction
+        of flux from microbes.
+  - edge_id: dutch_pine_management_flux
+    subject: dutch_pine_canopy
+    object: dutch_pine_flux
+    predicate: was_associated_with_site_specific_differences_in
+    evidence:
+    - reference: DOI:10.5281/zenodo.17519671
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At Kroondomein, Hoge Veluwe and Zwolse Bos, respectively, mean CO₂ flux in root-excluded
+        points of unharvested versus shelterwood soil was 0.647 versus 0.897, 0.578 versus 0.628
+        and 0.616 versus 0.570 g CO₂ m⁻² h⁻¹. On those same dates, means at untrenched points in
+        the two management areas were 1.034 versus 1.036, 0.719 versus 0.733 and 0.775 versus 0.706.
+        The shelterwood comparison changed direction among sites. We selected calendar 2023, the
+        complete middle year of the measurement series, and compared survey dates with measurements
+        from all ten points in both the control and shelterwood area at a given site. Rates were
+        averaged over points within each root treatment and date, then over dates within each site.
+        This yielded 6 matched dates at Kroondomein, 21 at Hoge Veluwe and 23 at Zwolse Bos. The
+        values are means of survey measurements in g CO₂ m⁻² h⁻¹. They do not estimate annual cumulative
+        emissions.
+  - edge_id: dutch_pine_root_flux
+    subject: dutch_pine_trench
+    object: dutch_pine_flux
+    predicate: was_associated_with_lower_mean
+    evidence:
+    - reference: DOI:10.5281/zenodo.17519671
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Mean CO₂ flux was lower at trenched points in each of the six stands. At the unharvested
+        sites in the order Kroondomein, Hoge Veluwe and Zwolse Bos, untrenched and trenched means
+        were 1.034 and 0.647, 0.719 and 0.578, and 0.775 and 0.616 g CO₂ m⁻² h⁻¹. In the shelterwood
+        areas they were 1.036 and 0.897, 0.733 and 0.628, and 0.706 and 0.570. These within-site
+        differences are descriptive. Points and dates are subsamples of their field treatment areas.
 curation_history:
 - timestamp: '2026-12-10T16:04:50Z'
   curator: codex-gpt-6
@@ -192,4 +279,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the Putte Site 1 comparison of mineral-soil dry bulk density in wheel tracks and undisturbed
     ground at two depths. Scientific review 20261216T023824Z-putte-sandy-forest-soil.
+  llm_assisted: true
+- timestamp: '2026-12-17T11:38:07Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the HoliSoils Dutch field respiration study to sandy forest soil. Scientific review
+    20261217T113724Z-dutch-pine-sandy-forest-soil-respiration.
   llm_assisted: true
