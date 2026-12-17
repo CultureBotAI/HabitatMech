@@ -143,6 +143,79 @@ causal_graphs:
       notes: At the pine site, mean soil respiration was 15.4% higher in the added-precipitation
         plots than in controls. The within-stand differences in the mixed and broadleaf
         sites were not statistically significant (Table 3).
+- graph_id: ailao_subtropical_forest_floor_removal_microbial_carbon
+  title: Forest-floor removal lowered microbial biomass carbon in Ailao subtropical
+    forest soil
+  description: Removing the forest-floor organic layer and intercepting incoming litter
+    lowered microbial biomass carbon and water content in mineral soil at Ailao. The
+    microbial carbon response was larger under ungirdled trees.
+  nodes:
+  - node_id: ailao_mineral_soil_owner
+    label: subtropical forest soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.5276c32abd
+  - node_id: ailao_mineral_soil_soil
+    label: Upper mineral soil of the Ailao subtropical evergreen forest
+    node_type: HABITAT
+  - node_id: ailao_mineral_soil_removal
+    label: Removal of forest-floor organic layers and exclusion of fresh litter
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: ailao_mineral_soil_biomass
+    label: Microbial biomass carbon per gram of mineral soil
+    node_type: COMMUNITY_PROCESS
+  - node_id: ailao_mineral_soil_water
+    label: Gravimetric mineral-soil water content
+    node_type: ENVIRONMENTAL_FACTOR
+  edges:
+  - edge_id: ailao_mineral_soil_material_edge
+    subject: ailao_mineral_soil_owner
+    predicate: has_studied_example
+    object: ailao_mineral_soil_soil
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2008.10.002
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Feng and colleagues sampled the upper 10 cm of mineral soil beneath subtropical
+        evergreen forest at the Ailao field station in Yunnan, China. Two cores from
+        each subplot were combined at each monthly visit from July 2006 through April
+        2007.
+  - edge_id: ailao_mineral_soil_exposure_edge
+    subject: ailao_mineral_soil_soil
+    predicate: was_subject_to
+    object: ailao_mineral_soil_removal
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2008.10.002
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The experiment randomly assigned four of eight main plots to tree girdling.
+        Within each main plot, randomly assigned subplots received litter removal,
+        root trenching, both or neither. Litter removal stripped the existing organic
+        layer and intercepted new litter. The ungirdled, untrenched comparison had
+        four subplots per arm.
+  - edge_id: ailao_mineral_soil_microbial_edge
+    subject: ailao_mineral_soil_removal
+    predicate: reduced
+    object: ailao_mineral_soil_biomass
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2008.10.002
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors report that litter removal reduced mineral-soil microbial
+        biomass carbon by 19.0% in ungirdled plots and by 4.0% in girdled plots. At
+        the fourth monthly sampling in Figure 2B, ungirdled, untrenched controls averaged
+        about 3.2 mg microbial C per g soil, compared with 1.6 under litter removal.
+        The error bars indicate one standard error for four subplots.
+  - edge_id: ailao_mineral_soil_water_edge
+    subject: ailao_mineral_soil_removal
+    predicate: reduced
+    object: ailao_mineral_soil_water
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2008.10.002
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Litter removal also decreased gravimetric water content in the 0–10 cm
+        mineral layer. Table 1 gives P = 0.003 for the litter-removal effect on water
+        content and P = 0.475 for its interaction with girdling.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -201,4 +274,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the distinct throughfall, soil moisture and respiration comparisons
     at Dinghushan. Scientific review 20261216T012532Z-dinghushan-subtropical-forest-soil.
+  llm_assisted: true
+- timestamp: '2026-12-17T10:53:37Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Ailao split-plot field experiment to the subtropical forest soil
+    record. Scientific review 20261217T105301Z-ailao-subtropical-forest-soil-litter-removal.
   llm_assisted: true
