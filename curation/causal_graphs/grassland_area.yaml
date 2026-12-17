@@ -14,6 +14,12 @@ curation_history:
     the cited intervention, measured endpoint and inference limits; this example does not establish
     comprehensive mechanism coverage for the habitat.
   llm_assisted: true
+- timestamp: '2026-12-17T04:54:24Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured Konza grassland soil responses to less frequent, larger rain events.
+    Scientific review 20261217T045408Z-konza-grassland-soil-rainfall-timing.
+  llm_assisted: true
 causal_graphs:
 - graph_id: grassland_area_ryals2013_field_compost_responses
   title: Compost addition increases growing-season soil CO2 efflux and aboveground production
@@ -107,3 +113,82 @@ causal_graphs:
         concerns a separate belowground endpoint and is not generalized from the aboveground
         result. No arrow links plant production to the CO2 response, and no net ecosystem carbon-storage
         claim is assigned.
+- graph_id: konza_grassland_soil_water_and_carbon_dioxide_flux_under_altered_rainfall_timing
+  title: Soil water and surface carbon dioxide efflux under less frequent rain in Kansas tallgrass
+    prairie
+  description: Knapp and colleagues studied intact tallgrass prairie at the Konza Prairie Biological
+    Station in northeastern Kansas. They measured soil water content and surface carbon dioxide efflux
+    in field plots under contrasting patterns of rain delivery.
+  nodes:
+  - node_id: konza_prairie
+    label: grassland area
+    node_type: HABITAT
+    description: Knapp and colleagues studied intact tallgrass prairie at the Konza Prairie Biological
+      Station in northeastern Kansas. They measured soil water content and surface carbon dioxide
+      efflux in field plots under contrasting patterns of rain delivery.
+    grounding: ENVO:00000106
+  - node_id: konza_rain_timing
+    label: Experimental rainfall timing
+    node_type: ENVIRONMENTAL_FACTOR
+    description: From 1998 to 2001, twelve sheltered plots received four combinations of rainfall
+      timing and quantity, with three plots per combination. For the timing manipulation, the investigators
+      extended intervals between natural events by 50% and applied the accumulated rain in larger
+      events. Rainfall totals were matched between timing treatments at each quantity level. The
+      same experimental plots were followed over four growing seasons.
+  - node_id: konza_water
+    label: Upper-soil volumetric water content
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: During the 2000 growing season, mean volumetric water content in the upper 30 cm
+      was 29.5 ± 1.7% under ambient timing and 27.1 ± 2.0% under altered timing (mean ± SE, Figure
+      1). The year-specific timing comparison gave F(1,8) = 42.34, P = 0.0002.
+  - node_id: konza_surface_efflux
+    label: Soil surface carbon dioxide efflux
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Across the four growing seasons, mean soil surface CO₂ efflux was 16% lower under
+      altered rainfall timing (Figure 2A, P = 0.007). The plotted ambient and altered means are approximately
+      11.3 and 9.5 µmol CO₂ m⁻² s⁻¹, respectively.
+  edges:
+  - edge_id: konza_site
+    subject: konza_prairie
+    predicate: contained plots subject to
+    object: konza_rain_timing
+    description: From 1998 to 2001, twelve sheltered plots received four combinations of rainfall
+      timing and quantity, with three plots per combination. For the timing manipulation, the investigators
+      extended intervals between natural events by 50% and applied the accumulated rain in larger
+      events. Rainfall totals were matched between timing treatments at each quantity level. The
+      same experimental plots were followed over four growing seasons.
+    evidence:
+    - reference: DOI:10.1126/science.1076347
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Knapp and colleagues studied intact tallgrass prairie at the Konza Prairie Biological
+        Station in northeastern Kansas. They measured soil water content and surface carbon dioxide
+        efflux in field plots under contrasting patterns of rain delivery.
+  - edge_id: konza_profile
+    subject: konza_rain_timing
+    predicate: reduced mean
+    object: konza_water
+    description: During the 2000 growing season, mean volumetric water content in the upper 30 cm
+      was 29.5 ± 1.7% under ambient timing and 27.1 ± 2.0% under altered timing (mean ± SE, Figure
+      1). The year-specific timing comparison gave F(1,8) = 42.34, P = 0.0002.
+    evidence:
+    - reference: DOI:10.1126/science.1076347
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Across all four growing seasons, altered timing reduced average upper-30-cm soil water
+        content by 11.6% relative to ambient timing (P = 0.0005). The mean absolute difference in
+        water content between consecutive observations increased by 27% (P = 0.002).
+  - edge_id: konza_efflux
+    subject: konza_rain_timing
+    predicate: reduced mean
+    object: konza_surface_efflux
+    description: Across the four growing seasons, mean soil surface CO₂ efflux was 16% lower under
+      altered rainfall timing (Figure 2A, P = 0.007). The plotted ambient and altered means are approximately
+      11.3 and 9.5 µmol CO₂ m⁻² s⁻¹, respectively.
+    evidence:
+    - reference: DOI:10.1126/science.1076347
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Surface efflux includes root and microbial respiration. The field measurements do not
+        partition their contributions or quantify a change in soil carbon storage. Replicated plots
+        support this prairie-site comparison. Repeated seasons do not supply independent sites.
