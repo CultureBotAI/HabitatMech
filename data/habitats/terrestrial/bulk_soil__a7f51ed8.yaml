@@ -191,6 +191,93 @@ causal_graphs:
       notes: Across all 14 pairs, the difference in nitrogen stock to 0.1 m was statistically
         inconclusive. After exclusion of pair F11-35, irrigated soil averaged 4.73
         t N/ha and non-irrigated soil 4.97 t N/ha at equivalent soil mass (P = 0.04).
+- graph_id: inner_mongolia_pasture_bulk_soil_grazing_and_field_microbial_composition
+  title: Grazing intensity and microbial composition in non-adhering soil of an Inner
+    Mongolia pasture
+  description: Heavy grazing plots had larger Actinobacteria and Ascomycota read shares
+    than ungrazed plots. The authors found no significant difference in bacterial
+    or fungal richness across the four stocking intensities in the non-adhering soil.
+  nodes:
+  - node_id: mongolian_pasture_bulk_owner
+    label: pasture bulk soil
+    node_type: HABITAT
+    description: Pasture soil collected as bulk material.
+    grounding: habitatmech:GOLD.3f7014837a
+  - node_id: mongolian_pasture_bulk_soil
+    label: Non-adhering soil from Inner Mongolia sheep pasture plots
+    node_type: HABITAT
+    description: Loose soil separated from sampled grass roots and composited within
+      each paddock.
+  - node_id: mongolian_pasture_bulk_exposure
+    label: Field sheep grazing intensity
+    node_type: EXPERIMENTAL_FACTOR
+    description: Four field stocking intensities assigned to separate paddocks in
+      randomized blocks.
+  - node_id: mongolian_pasture_bulk_bacteria
+    label: Bacterial community in non-adhering pasture soil
+    node_type: COMMUNITY
+    description: Bacterial marker reads assigned to the phylum Actinobacteria as a
+      proportion of all bacterial reads.
+  - node_id: mongolian_pasture_bulk_fungi
+    label: Fungal community in non-adhering pasture soil
+    node_type: COMMUNITY
+    description: Fungal marker reads assigned to the phylum Ascomycota as a proportion
+      of all fungal reads.
+  edges:
+  - edge_id: mongolian_pasture_bulk_site
+    subject: mongolian_pasture_bulk_owner
+    predicate: has_field_example
+    object: mongolian_pasture_bulk_soil
+    evidence:
+    - reference: DOI:10.1002/ece3.10300
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Yang and colleagues sampled sheep-grazing paddocks on the Inner Mongolia
+        Plateau. At each of 30 grass bunches per plot, from the surface to 15 cm,
+        they separated the loose non-rhizosphere soil by shaking. The soil that still
+        adhered to the roots was brushed off and analyzed separately. Loose material
+        was composited once per plot.
+  - edge_id: mongolian_pasture_bulk_allocation
+    subject: mongolian_pasture_bulk_soil
+    predicate: was_examined_under
+    object: mongolian_pasture_bulk_exposure
+    evidence:
+    - reference: DOI:10.1002/ece3.10300
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In a randomized complete block experiment starting in 2004, twelve fenced
+        4.4 ha paddocks received zero, light, moderate or heavy sheep grazing, three
+        plots per intensity. Surface soil was sampled in late August 2018. The stocking
+        intensities were 0, 0.15, 0.30 and 0.45 sheep units ha⁻¹ month⁻¹.
+  - edge_id: mongolian_pasture_bulk_bacterial
+    subject: mongolian_pasture_bulk_exposure
+    predicate: changed_actinobacterial_read_share_in
+    object: mongolian_pasture_bulk_bacteria
+    evidence:
+    - reference: DOI:10.1002/ece3.10300
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Actinobacteria accounted for 22.95%, 26.73%, 24.58% and 32.40% of bacterial
+        reads in the non-adhering fraction from zero through heavy grazing. The four-treatment
+        ANOVA was F = 36.88, P < 0.001 (Tables A2 and A4). Figure 2 reports no significant
+        grazing-intensity effect on bacterial or fungal OTU richness in this soil
+        fraction. Using the three non-rhizosphere samples per arm in Table A1, the
+        arithmetic means for ungrazed and heavily grazed soil were 3,132.3 and 2,984.3
+        bacterial OTUs and 1,517 and 1,368 fungal OTUs.
+  - edge_id: mongolian_pasture_bulk_fungal
+    subject: mongolian_pasture_bulk_exposure
+    predicate: changed_ascomycete_read_share_in
+    object: mongolian_pasture_bulk_fungi
+    evidence:
+    - reference: DOI:10.1002/ece3.10300
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Ascomycota accounted for 31.07%, 33.75%, 38.07% and 51.60% of fungal
+        reads in the same four groups. The four-treatment ANOVA was F = 68.73, P <
+        0.001 (Tables A2 and A4). The read percentages have separate bacterial and
+        fungal denominators. They measure relative composition at one sampling date.
+        Cell densities, absolute fungal mass and the causal contribution of trampling,
+        plant turnover or soil nutrients were unresolved.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -258,4 +345,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the two depth-specific stock comparisons with their paired sample sizes
     and the nitrogen sensitivity analysis. Scientific review 20261217T055037Z-reporoa-pasture-bulk-soil-carbon-and-irrigation.
+  llm_assisted: true
+- timestamp: '2026-12-17T18:01:00Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the randomized grazing treatment and the measured non-adhering soil
+    microbial community contrasts. Scientific review 20261217T180029Z-mongolian-plateau-pasture-bulk-soil-grazing.
   llm_assisted: true
