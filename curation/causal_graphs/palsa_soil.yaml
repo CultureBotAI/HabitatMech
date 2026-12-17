@@ -21,6 +21,12 @@ curation_history:
   changes: Append the progressively thawed palsa peat cores and their cover-specific surface nitrous
     oxide flux contrasts. Scientific review 20261215T233654Z-kilpisjarvi-palsa-soil-thaw.
   llm_assisted: true
+- timestamp: '2026-12-17T00:56:17Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Stordalen intact-palsa soil profile, with measured volumetric water content and
+    three-depth porewater pH, electrical conductivity and iron. Scientific review 20261217T005605Z-stordalen-palsa-soil-porewater.
+  llm_assisted: true
 causal_graphs:
 - graph_id: palsa_soil_ayala2025_litter_co2_response
   title: Litter addition increases CO2 production in a sampled palsa peat-soil context
@@ -143,3 +149,87 @@ causal_graphs:
       notes: Mean flux from the four vegetated cores at the natural water table rose from 0.14 to
         0.20 mg N₂O m⁻² d⁻¹. The authors measured emissions at the core surface through successive
         thaw phases.
+- graph_id: stordalen_intact_palsa_soil_depth_water_and_iron
+  title: Water content and porewater chemistry with depth in intact palsa soil
+  description: At one intact palsa in Stordalen Mire, the organic active layer held more water at
+    30 cm than at 10 cm. Deeper pore water had lower electrical conductivity, higher pH and a higher
+    mean iron concentration across the sampled depths.
+  nodes:
+  - node_id: stord_palsa_owner
+    label: palsa soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.a369c928f0
+  - node_id: stord_palsa_depth
+    label: Depth in the seasonally thawed organic soil of the intact palsa
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: stord_palsa_swc
+    label: Volumetric soil water content
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: stord_palsa_ec
+    label: Electrical conductivity of sampled soil pore water
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: stord_palsa_ph
+    label: pH of sampled soil pore water
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: stord_palsa_iron
+    label: Elemental iron concentration of sampled soil pore water
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: stord_palsa_site_edge
+    subject: stord_palsa_owner
+    predicate: was measured across
+    object: stord_palsa_depth
+    evidence:
+    - reference: DOI:10.1002/ppp.70018
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In 2021 two described profiles in the intact lichen-covered palsa at Stordalen Mire,
+        Sweden, consisted of organic soil down to 45 cm. The mean probed thaw depth was 49 cm. Water-content
+        sensors lay at 10 and 30 cm; pore water was drawn at 10, 30 and 45 cm from three locations
+        within the same site.
+  - edge_id: stord_palsa_water_edge
+    subject: stord_palsa_depth
+    predicate: was associated with higher mean
+    object: stord_palsa_swc
+    evidence:
+    - reference: DOI:10.14428/DVN/9F4TND
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At the intact palsa, mean volumetric water contents at 10 and 30 cm were 0.404 and 0.496
+        m³/m³ (pooled SD 0.047 and 0.086). These are means of readings from three sensors per depth
+        every ten minutes from September 20 through October 7, 2021. Each depth had 7,776 readings
+        across 2,592 time points.
+  - edge_id: stord_palsa_conductivity_edge
+    subject: stord_palsa_depth
+    predicate: was associated with lower mean
+    object: stord_palsa_ec
+    evidence:
+    - reference: DOI:10.14428/DVN/9F4TND
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Porewater electrical conductivity averaged about 73, 57 and 39 µS/cm at 10, 30 and 45
+        cm. The archived chemistry sheet has 18 determinations at each depth, across three locations
+        on six collection rounds. Section 3.2 prints 17 at 10 cm and 18 at 45 cm, with the same rounded
+        endpoint means.
+  - edge_id: stord_palsa_acidity_edge
+    subject: stord_palsa_depth
+    predicate: was associated with higher mean
+    object: stord_palsa_ph
+    evidence:
+    - reference: DOI:10.14428/DVN/9F4TND
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Mean porewater pH increased from 3.83 at 10 cm to 3.99 at 30 cm and 4.24 at 45 cm in
+        the deposited intact-site samples. The means summarize 18 measurements per depth across three
+        locations and six sampling rounds.
+  - edge_id: stord_palsa_fe_edge
+    subject: stord_palsa_depth
+    predicate: was associated with higher mean
+    object: stord_palsa_iron
+    evidence:
+    - reference: DOI:10.14428/DVN/9F4TND
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Measured Fe in recovered pore water averaged 0.028, 1.14 and 1.82 mg/L at 10, 30 and
+        45 cm. The three means use 15, 18 and 18 reported concentrations from the same three locations
+        and six rounds. The elemental analysis did not separate Fe oxidation states.
