@@ -29,6 +29,12 @@ curation_history:
   changes: Add the field comparison of extractable ammonium-N and nitrate-N in a boreal spruce forest
     A horizon after nitrogen fertilization. Scientific review 20261216T091453Z-finnish-boreal-a-horizon-nitrogen.
   llm_assisted: true
+- timestamp: '2026-12-17T18:11:35Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the paired field evidence for A-horizon fungal marker abundance, organic carbon, total
+    nitrogen and extractable phosphorus. Scientific review 20261217T181053Z-greater-khingan-boreal-a-horizon-wildfire.
+  llm_assisted: true
 causal_graphs:
 - graph_id: boreal_a_klimek2016_substrate_respiration
   title: 'Boreal forest A horizon: respiration response to D-malic acid addition'
@@ -161,3 +167,119 @@ causal_graphs:
       notes: Table 2, A-horizon nitrate-N column, N alone and C. The caption reports pooling ten
         random subsamples and gives treatment means. Block-specific values, errors and a treatment
         significance test for these A-horizon concentrations are unreported.
+- graph_id: greater_khingan_boreal_a_horizon_fire_history_fungal_marker_and_soil_nutrients
+  title: Fungal marker abundance and soil nutrients after severe wildfires in the Greater Khingan
+    boreal forest
+  description: Across paired burned and unburned stands, fungal ITS marker abundance in mineral A
+    soil was lower at recently burned sites and higher at sites burned 16–30 years before sampling.
+    Recently burned soils contained less organic carbon and total nitrogen, while extractable phosphorus
+    was higher in every postfire group.
+  nodes:
+  - node_id: greater_khingan_a_owner
+    label: boreal forest soil A horizon
+    node_type: HABITAT
+    description: Surface mineral A horizon of a boreal forest profile.
+    grounding: habitatmech:GOLD.43959eab56
+  - node_id: greater_khingan_a_soil
+    label: Greater Khingan boreal forest A-horizon soil
+    node_type: HABITAT
+    description: Upper 15 cm of mineral soil from paired burned and unburned boreal forests.
+  - node_id: greater_khingan_a_fire
+    label: Time since high-severity wildfire
+    node_type: ENVIRONMENTAL_FACTOR
+    description: Wildfire history of each burned site paired with a nearby unburned forest reference.
+  - node_id: greater_khingan_a_fungi
+    label: Fungal assemblage in the A horizon
+    node_type: COMMUNITY
+    description: Fungal ITS marker copy abundance in the sampled soil.
+  - node_id: greater_khingan_a_carbon
+    label: A-horizon soil organic carbon concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Soil organic carbon concentration expressed relative to that in the paired unburned
+      stand.
+  - node_id: greater_khingan_a_nitrogen
+    label: A-horizon total nitrogen concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Soil total nitrogen concentration expressed relative to that in the paired unburned
+      stand.
+  - node_id: greater_khingan_a_phosphorus
+    label: A-horizon extractable phosphorus
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Available phosphorus in soil expressed relative to the paired unburned stand.
+  edges:
+  - edge_id: greater_khingan_a_site
+    subject: greater_khingan_a_owner
+    predicate: has_field_example
+    object: greater_khingan_a_soil
+    evidence:
+    - reference: DOI:10.1021/acs.est.4c08790
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Shen and colleagues sampled the 0–15 cm mineral A horizon in July 2015 in the Greater
+        Khingan Mountains, China. Sixteen locations supplied paired A-horizon soils from a high-severity
+        wildfire footprint and a nearby unburned forest. A seventeenth pair supplied organic horizon
+        data only. The unburned forests were dominated by larch and had no known fire in the previous
+        century.
+  - edge_id: greater_khingan_a_history
+    subject: greater_khingan_a_soil
+    predicate: was_compared_across
+    object: greater_khingan_a_fire
+    evidence:
+    - reference: DOI:10.1021/acs.est.4c08790
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The unburned comparison lay 0.2–2.0 km from each burned site. Each condition at each
+        location contributed three 50 × 50 m plots more than 100 m apart. Each plot sample combined
+        50 cores. The 0–7, 7–16 and 16–30 year postfire groups comprised five, six and five A-horizon
+        site pairs, with 15, 18 and 15 plot samples per condition (supplemental Figure S1d–f). Different
+        sites represent different times since fire.
+  - edge_id: greater_khingan_a_fungal
+    subject: greater_khingan_a_fire
+    predicate: was_associated_with_marker_abundance_in
+    object: greater_khingan_a_fungi
+    evidence:
+    - reference: DOI:10.1021/acs.est.4c08790
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: 'Relative to the matched unburned forest, fungal ITS marker abundance in burned A-horizon
+        soil was 33% lower in the 0–7 year group and 224% higher in the 16–30 year group. Section
+        Results reports these means and Figure 3 gives the paired response ratios. Marker abundance
+        estimates DNA copy number. The trend in the bacterial marker over time had P = 0.07. Response
+        ratios use the local unburned value as their denominator: (burned − unburned)/unburned. This
+        survey compared different wildfire locations on one sampling campaign. The data resolve neither
+        the trajectory of any single plot since its fire nor a direct effect of fungal abundance
+        on soil nutrients. Carbon and nitrogen are concentrations rather than area-based stocks.'
+  - edge_id: greater_khingan_a_soil_carbon
+    subject: greater_khingan_a_fire
+    predicate: was_associated_with_lower_early
+    object: greater_khingan_a_carbon
+    evidence:
+    - reference: DOI:10.1021/acs.est.4c08790
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Organic carbon concentration in the burned A horizon was on average 40% lower than at
+        the matched unburned sites in the first 0–7 years. Its response ratio increased with years
+        since fire across the chronosequence (slope 0.0149 per year, P < 0.05).
+  - edge_id: greater_khingan_a_soil_nitrogen
+    subject: greater_khingan_a_fire
+    predicate: was_associated_with_lower_early
+    object: greater_khingan_a_nitrogen
+    evidence:
+    - reference: DOI:10.1021/acs.est.4c08790
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Total nitrogen concentration in burned A-horizon soil was on average 49% lower in the
+        0–7 year group. Its fitted response ratio over time had P = 0.08. The published comparison
+        concerns concentrations in sampled soil.
+  - edge_id: greater_khingan_a_available_p
+    subject: greater_khingan_a_fire
+    predicate: was_associated_with_higher
+    object: greater_khingan_a_phosphorus
+    evidence:
+    - reference: DOI:10.1021/acs.est.4c08790
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Extractable phosphorus in burned A-horizon soil exceeded the paired unburned reference
+        in all three groups. Supplemental Figure S1d–f gives mean response ratios of approximately
+        2.31, 1.27 and 1.8 for 0–7, 7–16 and 16–30 years. Whiskers show 95% confidence intervals,
+        and all three contrasts are marked P < 0.05.
