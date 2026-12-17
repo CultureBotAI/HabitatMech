@@ -211,6 +211,84 @@ causal_graphs:
         soil strength was lower in the creek bank zone than in the other two zones
         across the study groups (zone by depth interaction, P = 0.02; Table 1 and
         Results).
+- graph_id: akita_streambank_subsoil_sulfur_and_denitrification
+  title: Thiosulfate, nitrogen transformations and bacterial community composition
+    in Akita creek bank soil
+  description: In subsoil from an Akita headwater bank, added thiosulfate increased
+    estimated nitrate consumption and peak nitrous oxide accumulation. The sequence
+    share assigned to sulfur-oxidizing bacteria rose early and declined later in the
+    added-thiosulfate treatment.
+  nodes:
+  - node_id: akita_bank_owner
+    label: creek bank soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.59cb2c0cce
+  - node_id: akita_bank_soil
+    label: I2 subsoil from the exposed right creek bank at Akita
+    node_type: HABITAT
+  - node_id: akita_bank_sulfur
+    label: Thiosulfate addition to nitrate-amended bank soil
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: akita_bank_denitrification
+    label: Soil community denitrification supported by nitrite, nitric oxide and nitrous
+      oxide accumulation
+    node_type: COMMUNITY_PROCESS
+  - node_id: akita_bank_community
+    label: Soil bacterial community characterized by relative sequence abundance of
+      sulfur oxidizers
+    node_type: COMMUNITY
+  edges:
+  - edge_id: akita_bank_material_edge
+    subject: akita_bank_owner
+    predicate: has_studied_example
+    object: akita_bank_soil
+    evidence:
+    - reference: DOI:10.3389/fenvs.2021.664488
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In April 2016, the researchers sampled fine sandy and silty subsoil 1.7–2.0
+        m below ground in the exposed right bank of a headwater stream. The sampled
+        I2 layer lay about 15 cm inside the bank face.
+  - edge_id: akita_bank_study_edge
+    subject: akita_bank_soil
+    predicate: was_studied_with
+    object: akita_bank_sulfur
+    evidence:
+    - reference: DOI:10.3389/fenvs.2021.664488
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Three vessels per treatment held subsoil from the same I2 layer. Nitrate-amended
+        soil received either added thiosulfate or nitrate alone. The investigators
+        measured solution and headspace chemistry repeatedly over 40 days.
+  - edge_id: akita_bank_nitrogen_edge
+    subject: akita_bank_sulfur
+    predicate: strengthened_chemical_evidence_for
+    object: akita_bank_denitrification
+    evidence:
+    - reference: DOI:10.3389/fenvs.2021.664488
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In the nitrate-only and added-thiosulfate treatments, respectively, dissolved
+        nitrate was 6.59 ± 1.7 and 1.94 ± 3.0 mg nitrate-N/L on day 14, and 1.13 ±
+        0.73 and 0.22 ± 0.20 on day 40 (means ± SD). Nitrite and nitric oxide accumulated
+        before nitrous oxide peaked on day 26 at 337 and 743 ppmv. Table 2 gives estimated
+        nitrate consumption of 0.049 and 0.15 mmol per bottle in days 1–14, with distinct
+        Bonferroni groups (P < 0.05). Taken together with sulfate production, these
+        changes support a contribution from sulfur-coupled denitrification.
+  - edge_id: akita_bank_community_edge
+    subject: akita_bank_sulfur
+    predicate: was_followed_by_a_change_in
+    object: akita_bank_community
+    evidence:
+    - reference: DOI:10.3389/fenvs.2021.664488
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In Figure 8, sequences assigned to sulfur-oxidizing bacteria accounted
+        for about 0.1% of prokaryotic sequences with nitrate alone versus 3.4% with
+        added thiosulfate on day 10. At day 30 the corresponding shares were about
+        0.6% and 0.1%. For two constituent groups the overall tests were significant,
+        but adjustment for multiple comparisons identified no significant individual
+        pairs.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -263,4 +341,10 @@ curation_history:
   changes: Add the bank-specific field carbon dioxide response to long-term nutrient
     enrichment and the depth-specific soil strength comparison. Scientific review
     20261216T102027Z-plum-island-creek-bank-soil-strength.
+  llm_assisted: true
+- timestamp: '2026-12-17T11:23:53Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the I2 creek bank subsoil experiment with its measured nitrogen chemistry
+    and bacterial community response. Scientific review 20261217T112253Z-akita-creek-bank-soil-denitrification.
   llm_assisted: true
