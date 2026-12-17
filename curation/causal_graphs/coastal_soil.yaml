@@ -47,6 +47,12 @@ curation_history:
   changes: Add the field comparisons of seabird colony, isotope and seasonal nutrient observations
     on the three islands. Scientific review 20261217T021751Z-farquhar-atoll-coastal-soil-seabird-nutrients.
   llm_assisted: true
+- timestamp: '2026-12-17T22:49:04Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Record the nitrogen and gas responses with their individual water-level and chemistry
+    comparisons. Scientific review 20261217T224846Z-timberlake-coastal-soil-hydrology-and-saltwater-gas-flux.
+  llm_assisted: true
 causal_graphs:
 - graph_id: coastal_soil_hopple2022_monolith_relocation
   title: Relocation of coastal forest soil monoliths reduces measured carbon dioxide efflux
@@ -245,3 +251,113 @@ causal_graphs:
       supports: SUPPORT
       notes: Across the island groups, the wet-season soil had lower nutrient content than the dry-season
         soil in the multivariate analysis of soil properties (PERMANOVA F₁,₃₅ = 7.01, P = 0.002).
+- graph_id: timberlake_coastal_wetland_soil_water_level_salts_and_gas_fluxes
+  title: Water level and salt additions altered greenhouse gas fluxes in coastal wetland soil cores
+  description: Ardón and colleagues collected intact organic soil cores from a restored coastal wetland.
+    Forty cores were divided among eight combinations of water chemistry and water level. Net gas
+    fluxes were measured over 112 days. Flooded cores receiving sulfate-free artificial seawater
+    emitted about 52% less total carbon dioxide than flooded cores receiving deionized water. Mean
+    methane flux under flooding was 17.5 ± 2.6 mg per square metre per hour across water chemistries.
+    Drained cores averaged 0.06 ± 0.02 in the same units. Many measurements in drained cores fell
+    below detection.
+  nodes:
+  - node_id: tlake_owner
+    label: coastal soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.b7fb94216a
+  - node_id: tlake_factor
+    label: Water level and water chemistry in coastal soil cores
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: tlake_co2
+    label: Total carbon dioxide flux with sulfate-free saltwater in flooded cores
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: tlake_waterch4
+    label: Mean methane flux in flooded and drained cores
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: tlake_saltch4
+    label: Total methane flux across water chemistries in flooded cores
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: tlake_sir
+    label: Substrate-induced respiration as a microbial biomass indicator in flooded soil
+    node_type: BIOLOGICAL_PROCESS
+  - node_id: tlake_nitrate
+    label: Extractable soil nitrate nitrogen at harvest
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: tlake_n2o
+    label: Total nitrous oxide flux
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: tlake_site_edge
+    subject: tlake_owner
+    predicate: was studied under
+    object: tlake_factor
+    evidence:
+    - reference: DOI:10.1007/s10533-018-0486-2
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Ardón and colleagues collected intact organic soil cores from a restored coastal wetland.
+        Forty cores were divided among eight combinations of water chemistry and water level. Net
+        gas fluxes were measured over 112 days.
+  - edge_id: tlake_co2_edge
+    subject: tlake_factor
+    predicate: reduced relative to flooded freshwater controls
+    object: tlake_co2
+    evidence:
+    - reference: DOI:10.1007/s10533-018-0486-2
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Flooded cores receiving sulfate-free artificial seawater emitted about 52% less total
+        carbon dioxide than flooded cores receiving deionized water.
+  - edge_id: tlake_waterch4_edge
+    subject: tlake_factor
+    predicate: yielded a greater flooded than drained mean for
+    object: tlake_waterch4
+    evidence:
+    - reference: DOI:10.1007/s10533-018-0486-2
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Mean methane flux under flooding was 17.5 ± 2.6 mg per square metre per hour across
+        water chemistries. Drained cores averaged 0.06 ± 0.02 in the same units. Many measurements
+        in drained cores fell below detection.
+  - edge_id: tlake_saltch4_edge
+    subject: tlake_factor
+    predicate: altered
+    object: tlake_saltch4
+    evidence:
+    - reference: DOI:10.1007/s10533-018-0486-2
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In flooded cores, sulfate alone yielded an 88% lower total methane flux than the deionized-water
+        control. Artificial seawater with sulfate yielded a higher total methane flux than that control.
+        Table 3 reports a hydrology by salt interaction (P = 0.005).
+  - edge_id: tlake_sir_edge
+    subject: tlake_factor
+    predicate: lowered under salt addition
+    object: tlake_sir
+    evidence:
+    - reference: DOI:10.1007/s10533-018-0486-2
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In flooded cores the deionized-water and sulfate-only groups had about twice the substrate-induced
+        respiration used as a microbial biomass indicator in the two salt treatments.
+  - edge_id: tlake_nitrate_edge
+    subject: tlake_factor
+    predicate: increased under drainage
+    object: tlake_nitrate
+    evidence:
+    - reference: DOI:10.1007/s10533-018-0486-2
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At harvest extractable nitrate nitrogen was more than tenfold higher in drained than
+        in flooded soil. The salt treatments had no detectable effect on this soil nitrate measurement.
+  - edge_id: tlake_n2o_edge
+    subject: tlake_factor
+    predicate: showed a salt by hydrology interaction for
+    object: tlake_n2o
+    evidence:
+    - reference: DOI:10.1007/s10533-018-0486-2
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Table 3 reports an interaction between hydrology and salt for cumulative nitrous oxide
+        flux (P = 0.01). The comparisons of sulfate-containing artificial seawater with the corresponding
+        deionized controls did not reach significance within either water level.
