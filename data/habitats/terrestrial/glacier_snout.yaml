@@ -95,6 +95,89 @@ causal_graphs:
         temperature effect is inferred. The sealed headspace was not replenished with
         oxygen. No specific organism, enzyme, medium ingredient or field-scale carbon-cycle
         mechanism is assigned.
+- graph_id: scottbreen_terminus_retreat_and_ice_surface_lowering
+  title: Scottbreen terminus retreat and surface lowering in summer 2013
+  description: Kociuba, Gajek and Franczak surveyed Scottbreen, a valley glacier on
+    Spitsbergen, from the same five fixed laser-scanning positions on 28 July and
+    18 August 2013. The two surveys cover one glacier over 21 days.
+  nodes:
+  - node_id: scottbreen_snout
+    label: glacier snout
+    node_type: HABITAT
+    description: Kociuba, Gajek and Franczak surveyed Scottbreen, a valley glacier
+      on Spitsbergen, from the same five fixed laser-scanning positions on 28 July
+      and 18 August 2013. The two surveys cover one glacier over 21 days.
+    grounding: ENVO:01001529
+  - node_id: scottbreen_retreat
+    label: Horizontal retreat of the Scottbreen ice margin
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Across the observed front, the ice margin retreated 3–9 m, averaging
+      about 5 m over the survey interval. These distances describe variation along
+      one glacier front.
+  - node_id: scottbreen_ground
+    label: Area newly exposed at the glacier margin
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Retreat exposed a strip along the ice margin. Table A3 gives its
+      mapped area as 4,851 m². Within that strip, 4,549 m² had detectable surface
+      elevation change after thresholding, the area also quoted in the abstract.
+  - node_id: scottbreen_height
+    label: Change in ice surface elevation
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: In the clear-ice terminus zone, 62,250 m² showed detectable lowering,
+      averaging 0.86 ± 0.03 m on the lowering area. A further 731 m² showed detectable
+      surface rise. Net thickness change across the full 63,469 m² mapped ice zone
+      was −0.84 ± 0.02 m.
+  edges:
+  - edge_id: scottbreen_margin
+    subject: scottbreen_snout
+    predicate: underwent
+    object: scottbreen_retreat
+    description: Across the observed front, the ice margin retreated 3–9 m, averaging
+      about 5 m over the survey interval. These distances describe variation along
+      one glacier front.
+    evidence:
+    - reference: DOI:10.3390/resources10010002
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Kociuba, Gajek and Franczak surveyed Scottbreen, a valley glacier on
+        Spitsbergen, from the same five fixed laser-scanning positions on 28 July
+        and 18 August 2013. The two surveys cover one glacier over 21 days. Abstract
+        and §4.3.2. The authors also give local widths of the newly deglaciated strip;
+        those widths are a separate measurement.
+  - edge_id: scottbreen_exposure
+    subject: scottbreen_retreat
+    predicate: exposed
+    object: scottbreen_ground
+    description: Retreat exposed a strip along the ice margin. Table A3 gives its
+      mapped area as 4,851 m². Within that strip, 4,549 m² had detectable surface
+      elevation change after thresholding, the area also quoted in the abstract.
+    evidence:
+    - reference: DOI:10.3390/resources10010002
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Figure 4 and Table A3 delineate the recently deglaciated strip. Area
+        of detectable change is a subset of the mapped strip.
+  - edge_id: scottbreen_height_change
+    subject: scottbreen_snout
+    predicate: showed
+    object: scottbreen_height
+    description: In the clear-ice terminus zone, 62,250 m² showed detectable lowering,
+      averaging 0.86 ± 0.03 m on the lowering area. A further 731 m² showed detectable
+      surface rise. Net thickness change across the full 63,469 m² mapped ice zone
+      was −0.84 ± 0.02 m.
+    evidence:
+    - reference: DOI:10.3390/resources10010002
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Figure 5, §4.3.1 and Table A2. The authors compared elevation models
+        on a 0.1-m grid, applied a 0.02-m minimum level of detection to each model,
+        and propagated survey error when differencing them. The reported uncertainties
+        describe the survey estimates. Scanning positions and grid cells sample the
+        same terminus. Snow and ice ablation, ice motion and channel erosion can each
+        affect the surface. The two surveys establish geometric change. They do not
+        separate the influence of rain and air temperature or directly measure meltwater
+        discharge. Sediment redistribution in the downstream forefield was assessed
+        in a separate zone.
 curation_history:
 - timestamp: '2026-08-16T00:00:00Z'
   curator: claude-opus-5
@@ -148,4 +231,10 @@ curation_history:
     as carbon dioxide was higher in amended glacier-ice material than in the unamended
     comparator at the final measurement. Both preparations underwent the same temperature
     course. Scientific review reviews/structured/20261215T125839Z-glacier-snout-experimental-evidence-design/review.yaml.
+  llm_assisted: true
+- timestamp: '2026-12-17T01:45:55Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add measured summer ice-front retreat, newly exposed terrain and elevation
+    differences for the Scottbreen terminus. Scientific review 20261217T014529Z-scottbreen-glacier-snout-retreat.
   llm_assisted: true
