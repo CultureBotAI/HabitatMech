@@ -146,6 +146,114 @@ causal_graphs:
         ± 10 µg N/g in the uncovered plot (Table S1, means ± SD, three sampled cores
         per plot in 2019). Figure 3 and Results report a greater increase in the uncovered
         plot. These concentrations describe the repacked surface soil at this site.
+- graph_id: mendenhall_deglaciated_soil_nitrogenase_and_enzyme_activity
+  title: Nitrogenase and extracellular enzyme activity across plant-free Mendenhall
+    Glacier forefield soils
+  description: At one Alaska glacier forefield, soils exposed for eight years had
+    greater urease activity and a higher nitrogen fixation estimate from acetylene
+    reduction than soils exposed for about a month. The endpoint samples showed no
+    significant difference in N-acetylglucosaminidase activity or in the assayed bacterial
+    community profiles.
+  nodes:
+  - node_id: mendenhall_soil
+    label: deglaciated soil
+    node_type: HABITAT
+    description: Unvegetated surface soil recently exposed by Mendenhall Glacier near
+      Juneau.
+    grounding: habitatmech:GOLD.8fb6349ffa
+  - node_id: mendenhall_age
+    label: Field transects differing in time since ice retreat
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: One transect per field age, nominally 0, 1, 4 and 8 years.
+  - node_id: mendenhall_fix
+    label: Soil nitrogen fixation estimated from acetylene reduction
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Nitrogenase response converted to an estimated nitrogen rate per
+      soil surface area.
+  - node_id: mendenhall_urease
+    label: Potential whole-soil urease activity
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Laboratory soil enzyme activity per gram per hour.
+  - node_id: mendenhall_nag
+    label: Potential whole-soil N-acetylglucosaminidase activity
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Laboratory soil enzyme activity per gram per hour.
+  - node_id: mendenhall_community
+    label: Bacterial assemblages surveyed in the youngest and oldest surface soils
+    node_type: COMMUNITY
+    description: Bacterial community profiles of the two endpoint transects, with
+      two pooled samples per transect.
+  edges:
+  - edge_id: mendenhall_transects
+    subject: mendenhall_soil
+    predicate: was_sampled_across
+    object: mendenhall_age
+    evidence:
+    - reference: DOI:10.1007/s12275-009-0194-7
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In early June 2006 the investigators sampled one transect per exposure
+        age of approximately one month (called year 0), one year, four years and eight
+        years. For soil chemistry and enzyme activity, they selected five plant-free
+        positions roughly 1–2 m apart on each transect and sampled the top 10 cm.
+        They used ten additional soil cores per transect for the field nitrogenase
+        assay. These four places were surveyed during one visit; the individual cores
+        do not replicate a glacier or follow one soil through time.
+  - edge_id: mendenhall_nitrogenase
+    subject: mendenhall_age
+    predicate: was_associated_with_higher_estimated
+    object: mendenhall_fix
+    evidence:
+    - reference: DOI:10.1007/s12275-009-0194-7
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The field cores produced ethylene in an acetylene-reduction assay. The
+        authors converted that response to estimated nitrogen fixation using a 3:1
+        ratio. Figure 2 gives approximately 0.5 versus 5.3 ng N cm⁻² h⁻¹ in the nominal
+        year-0 and year-8 soils, with different letters at P < 0.05 and SE bars. The
+        four exposure groups supplied ten cores each. This is an assay-based estimate
+        per area and time; there was no direct measurement of nitrogen addition to
+        the whole forefield.
+  - edge_id: mendenhall_urease
+    subject: mendenhall_age
+    predicate: was_associated_with_higher
+    object: mendenhall_urease
+    evidence:
+    - reference: DOI:10.1007/s12275-009-0194-7
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Table 1 gives mean potential urease activities of 0.00 ± 0.000 and 87.96
+        ± 39.38 µmol product g⁻¹ soil h⁻¹ in the year-0 and year-8 soils, respectively
+        (means ± SE, different letters, P < 0.05). These are bulk soil enzyme activities
+        measured after collection. The one- and four-year values were 23.69 and 4.24,
+        each sharing a letter with both endpoint groups.
+  - edge_id: mendenhall_nag
+    subject: mendenhall_age
+    predicate: showed_no_significant_endpoint_difference_in
+    object: mendenhall_nag
+    evidence:
+    - reference: DOI:10.1007/s12275-009-0194-7
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The same Table 1 gives potential β-1,4-N-acetylglucosaminidase activity
+        of 0.07 ± 0.034 and 0.40 ± 0.200 nmol product g⁻¹ soil h⁻¹ at year 0 and year
+        8. Those two groups share a statistical letter. The eight-year soil differed
+        from the one- and four-year groups. This endpoint uses nmol product; the urease
+        column uses µmol.
+  - edge_id: mendenhall_profiles
+    subject: mendenhall_age
+    predicate: showed_no_significant_compositional_difference_in
+    object: mendenhall_community
+    evidence:
+    - reference: DOI:10.1007/s12275-009-0194-7
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At the two endpoint transects, the investigators compared two bacterial
+        community libraries per age, each pooling soil from two locations. Neither
+        phylogenetic distance test detected a difference among libraries after correction
+        for multiple comparisons. The limited sampling did not capture all species-level
+        diversity, and the assays did not identify which organisms supplied the measured
+        activities.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -197,4 +305,11 @@ curation_history:
   changes: Add the Austre Brøggerbreen chamber comparisons for soil temperature, water
     content and Site 2 surface total nitrogen while retaining the earlier tracer graph.
     Scientific review 20261215T235049Z-austre-broggerbreen-deglaciated-soil.
+  llm_assisted: true
+- timestamp: '2026-12-17T13:39:49Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the independently sampled Mendenhall forefield age gradient, its field-assay
+    estimated nitrogen fixation, soil enzyme activities and the community comparison.
+    Scientific review 20261217T133858Z-mendenhall-deglaciated-soil-nitrogen.
   llm_assisted: true
