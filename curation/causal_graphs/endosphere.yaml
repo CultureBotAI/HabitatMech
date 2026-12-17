@@ -1,0 +1,93 @@
+identifier: habitatmech:BACDIVE.3e4680f074
+causal_graphs:
+- graph_id: noccaea_endosphere_soil_origin_and_bacterial_diversity
+  title: Field-soil origin and bacterial diversity inside Noccaea roots and leaves
+  description: In an experiment crossing two seed populations with two field soils, Noccaea roots
+    had greater bacterial evenness on Chenavari soil, while leaves had greater inverse Simpson diversity
+    on Largentière soil. Observed bacterial richness did not differ detectably between soils within
+    either tissue.
+  nodes:
+  - node_id: noccaea_endosphere_owner
+    label: endosphere environment
+    node_type: HABITAT
+    grounding: habitatmech:BACDIVE.3e4680f074
+  - node_id: noccaea_endosphere_plant
+    label: Root and leaf endospheres of Noccaea caerulescens
+    node_type: HABITAT
+  - node_id: noccaea_endosphere_soil
+    label: Plant growth on Chenavari or Largentière field soil
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: noccaea_endosphere_evenness
+    label: Bacterial Shannon evenness in root tissue
+    node_type: QUALITY
+  - node_id: noccaea_endosphere_leaf_diversity
+    label: Bacterial inverse Simpson diversity in leaf tissue
+    node_type: QUALITY
+  - node_id: noccaea_endosphere_richness
+    label: Observed bacterial OTU richness in each plant organ
+    node_type: QUALITY
+  edges:
+  - edge_id: noccaea_endosphere_material_edge
+    subject: noccaea_endosphere_owner
+    predicate: has_studied_example
+    object: noccaea_endosphere_plant
+    evidence:
+    - reference: DOI:10.1007/s11104-021-05226-y
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Durand and colleagues analysed bacterial communities inside surface-decontaminated roots
+        and leaves of Noccaea caerulescens at harvest, 29 weeks after sowing. They recovered the
+        root-adhering soil separately.
+  - edge_id: noccaea_endosphere_soil_edge
+    subject: noccaea_endosphere_plant
+    predicate: was_studied_under
+    object: noccaea_endosphere_soil
+    evidence:
+    - reference: DOI:10.1007/s11104-021-05226-y
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The researchers grew plants from each of two seed populations in both field soils, with
+        one plant per pot and seven pots initially assigned to each of the four combinations in a
+        randomized block design. Chenavari supplied the nonmetalliferous soil and Largentière supplied
+        the calamine soil.
+  - edge_id: noccaea_endosphere_root_edge
+    subject: noccaea_endosphere_soil
+    predicate: affected
+    object: noccaea_endosphere_evenness
+    evidence:
+    - reference: DOI:10.1007/s11104-021-05226-y
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Mean bacterial Shannon evenness in the root endosphere was 0.78 ± 0.007 on Chenavari
+        soil (14 plants) and 0.69 ± 0.061 on Largentière soil (seven plants). Table 6 assigns different
+        letters to the two means at P < 0.05. Values are means ± SD across samples pooled by soil
+        of growth.
+  - edge_id: noccaea_endosphere_leaf_edge
+    subject: noccaea_endosphere_soil
+    predicate: affected
+    object: noccaea_endosphere_leaf_diversity
+    evidence:
+    - reference: DOI:10.1007/s11104-021-05226-y
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Leaf bacterial inverse Simpson diversity averaged 41.54 ± 8.29 on Chenavari soil (14
+        plants) and 71.79 ± 13.67 on Largentière soil (eight plants). The Table 6 groups share no
+        letter at P < 0.05. Values are means ± SD.
+  - edge_id: noccaea_endosphere_richness_edge
+    subject: noccaea_endosphere_soil
+    predicate: showed_no_detected_within_tissue_difference_in
+    object: noccaea_endosphere_richness
+    evidence:
+    - reference: DOI:10.1007/s11104-021-05226-y
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Table 6 shows no detected between-soil difference in the number of observed bacterial
+        OTUs within either organ at 3,000 reads per sample. Chenavari and Largentière root means
+        were 307 ± 27 and 327 ± 96 OTUs, and leaf means were 459 ± 18 and 503 ± 42 (mean ± SD).
+curation_history:
+- timestamp: '2026-12-17T12:58:09Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the controlled comparison of endosphere diversity and retain the observed-richness
+    results for both plant organs. Scientific review 20261217T125745Z-chenavari-largentiere-plant-endosphere.
+  llm_assisted: true
