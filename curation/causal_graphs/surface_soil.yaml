@@ -111,6 +111,73 @@ causal_graphs:
       notes: Weekly temperature readings started at noon. At the soil surface the means over 19 weeks
         were 28.37 °C with maize residue and 36.97 °C in unamended plots, in different Tukey groups
         at the 0.05 level (Table 3).
+- graph_id: butterwick_surface_soil_rainfall_pore_volume_and_seal_formation
+  title: Surface sealing under simulated rainfall in Butterwick silty clay loam
+  description: Longer rainfall produced a thicker surface seal in repacked Butterwick soil. The uppermost
+    layer lost pore volume relative to the deeper reference, and slow-penetrating drops became more
+    frequent on the wet surface.
+  nodes:
+  - node_id: butterwick_surface_owner
+    label: surface soil
+    node_type: HABITAT
+    grounding: ENVO:02000059
+  - node_id: butterwick_surface_rain
+    label: Increasing duration of simulated rain at a fixed intensity
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: butterwick_surface_seal
+    label: CT-derived thickness of the soil surface seal
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: butterwick_surface_pores
+    label: Pore volume of the uppermost soil layer relative to a deeper reference
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: butterwick_surface_drops
+    label: Fraction of wet-surface drops taking 15–20 seconds to penetrate
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: butterwick_surface_rain_edge
+    subject: butterwick_surface_owner
+    predicate: was_tested_under
+    object: butterwick_surface_rain
+    evidence:
+    - reference: DOI:10.1016/j.jhydrol.2017.10.073
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Armenise and colleagues sampled the top 30 cm of a horticultural field at Butterwick,
+        Lincolnshire. They sieved the composite silty clay loam and repacked it. Each rainfall duration
+        had three replicate cores per measurement method. Rainfall lasted 2, 5, 9 or 14 minutes at
+        60 mm per hour. The treatments therefore differed in total water and impact energy.
+  - edge_id: butterwick_surface_thickness_edge
+    subject: butterwick_surface_rain
+    predicate: increased
+    object: butterwick_surface_seal
+    evidence:
+    - reference: DOI:10.1016/j.jhydrol.2017.10.073
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Seal thickness from the CT profiles rose from 1.08 to 1.80, 2.28 and 5.40 mm over the
+        four durations. The authors derived one thickness per duration from the depth where the pore
+        volume returned to the deeper reference range.
+  - edge_id: butterwick_surface_pores_edge
+    subject: butterwick_surface_rain
+    predicate: reduced
+    object: butterwick_surface_pores
+    evidence:
+    - reference: DOI:10.1016/j.jhydrol.2017.10.073
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Pore volume in the uppermost layer was 40%, 73%, 87% and 87% lower than the reference
+        at the four successive durations. Reference porosity was measured 36.3 mm below the surface.
+  - edge_id: butterwick_surface_drops_edge
+    subject: butterwick_surface_rain
+    predicate: increased
+    object: butterwick_surface_drops
+    evidence:
+    - reference: DOI:10.1016/j.jhydrol.2017.10.073
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: On wet Butterwick soil surfaces, 0%, 22%, 44% and 67% of drops took 15–20 seconds to
+        penetrate after 2, 5, 9 and 14 minutes of rain. The percentages describe tested drops on
+        three replicate cores per duration.
 curation_history:
 - timestamp: '2026-11-04T00:00:00Z'
   curator: antigravity-claude-opus-4-6
@@ -150,4 +217,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the within-undisturbed-arm maize comparison while retaining the original Antarctic
     graph. Scientific review 20261216T002907Z-santa-teresa-surface-soil-residues.
+  llm_assisted: true
+- timestamp: '2026-12-17T13:35:48Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured response of the Butterwick soil surface to rainfall duration. Scientific
+    review 20261217T133526Z-butterwick-surface-soil-rainfall-and-sealing.
   llm_assisted: true
