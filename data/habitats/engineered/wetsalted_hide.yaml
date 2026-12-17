@@ -26,6 +26,64 @@ source_attestations:
   assertion_count: 3
   assertion_unit: ORGANISM
   notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: bovine_hide_brining_layer_salt_and_moisture
+  title: Brining changed salt and moisture at different rates across cow-hide layers
+  description: During brining, cow-hide ash increased faster on the flesh side than
+    on the outer grain side. Tissue moisture declined, with different amounts of water
+    remaining in the three sampled layers at 24 hours.
+  nodes:
+  - node_id: hide_brine_owner
+    label: wet-salted animal hide
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.ccd148a035
+  - node_id: hide_brine_exposure
+    label: Duration of sodium chloride brining
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: hide_brine_salt
+    label: Ash content of the flesh, middle and grain layers
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: hide_brine_water
+    label: Moisture content of the flesh, middle and grain layers
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: hide_brine_exposure_edge
+    subject: hide_brine_owner
+    predicate: was_subject_to
+    object: hide_brine_exposure
+    evidence:
+    - reference: https://journals.uc.edu/index.php/JALCA/article/view/3190
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The investigators studied fleshed cow hide in sodium chloride brine.
+        At successive times they measured moisture and ash separately in the flesh-side
+        layer, middle corium and outer grain layer. The study used two fresh hides
+        from a local abattoir. Figure 1 gives means of three measurements per point.
+  - edge_id: hide_brine_salt_uptake_edge
+    subject: hide_brine_exposure
+    predicate: increased
+    object: hide_brine_salt
+    evidence:
+    - reference: https://journals.uc.edu/index.php/JALCA/article/view/3190
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The investigators used ash as an estimate of salt content in each layer.
+        Raw hide contained less than 0.5% salt. At 30 minutes and one hour the flesh
+        layer contained 6.7% and 7.1%, respectively, versus 1.6% and 1.9% in the grain
+        layer. At 24 hours the plotted flesh, middle and grain ash measurements were
+        approximately 18%, 14% and 13%.
+  - edge_id: hide_brine_water_loss_edge
+    subject: hide_brine_exposure
+    predicate: decreased
+    object: hide_brine_water
+    evidence:
+    - reference: https://journals.uc.edu/index.php/JALCA/article/view/3190
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Moisture in the flesh layer reached about 54% by two hours and remained
+        near that level at 24 hours. At 24 hours the Figure 1A observations give approximately
+        54%, 48% and 45% moisture in the flesh, middle and grain layers, respectively.
+        Moisture was measured by drying the weighed material.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -48,3 +106,9 @@ curation_history:
     product > Wetsalted hide'' denotes salt-cured animal hides used in leather manufacturing.
     Define under ENVO:00003074 (manufactured product) (PMID 22983967; DOI:10.1128/AEM.01856-12).
     Path: Engineered > Industrial production > Engineered product > Wetsalted hide'
+- timestamp: '2026-12-17T08:38:36Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the salt and moisture responses across the flesh, middle and grain
+    layers during brining of cow hide. Scientific review 20261217T083820Z-bovine-hide-brine-uptake.
+  llm_assisted: true
