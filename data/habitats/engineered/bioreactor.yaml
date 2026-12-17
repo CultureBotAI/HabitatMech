@@ -601,6 +601,105 @@ causal_graphs:
       notes: The anaerobic digester community study used methanogenic archaea as a
         key guild when relating community composition to methane-producing reactor
         function.
+- graph_id: iowa_agricultural_drainage_bioreactors_nitrate_and_hydraulic_retention
+  title: Nitrate removal and tracer retention in Iowa bioreactors treating farm drainage
+  description: All ten installations showed positive median concentration-based removal.
+    Two sites with high efficiencies differed markedly in the mass removed per unit
+    reactor volume and time. Tracer measurements also showed that actual and theoretical
+    retention times could differ.
+  nodes:
+  - node_id: iowa_tile_owner
+    label: bioreactor
+    node_type: HABITAT
+    grounding: ENVO:00002123
+  - node_id: iowa_tile_beds
+    label: Ten woodchip bioreactors in Iowa farm drainage systems
+    node_type: HABITAT
+  - node_id: iowa_tile_passage
+    label: Passage of subsurface agricultural drainage through a woodchip bed
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: iowa_tile_fraction
+    label: Positive median paired nitrate-N concentration reduction at each site
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: iowa_tile_rate
+    label: Volume-normalized nitrate-N mass removal in the latest monitored year
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: iowa_tile_trend
+    label: Site-level trends in annual median concentration-based removal
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: iowa_tile_tracer
+    label: Mean tracer retention and theoretical hydraulic retention time
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: iowa_tile_site_edge
+    subject: iowa_tile_owner
+    predicate: was represented by
+    object: iowa_tile_beds
+    evidence:
+    - reference: DOI:10.1002/jeq2.70206
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Buseman et al. compared inlet and outlet water at ten woodchip bioreactors
+        receiving subsurface agricultural drainage in Iowa. The field series included
+        1,395 paired water samples over 59 reported site-years. One reactor, NERF,
+        contributed 990 pairs.
+  - edge_id: iowa_tile_flow_edge
+    subject: iowa_tile_beds
+    predicate: were studied during
+    object: iowa_tile_passage
+    evidence:
+    - reference: DOI:10.1002/jeq2.70206
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Buseman et al. compared inlet and outlet water at ten woodchip bioreactors
+        receiving subsurface agricultural drainage in Iowa. The field series included
+        1,395 paired water samples over 59 reported site-years. One reactor, NERF,
+        contributed 990 pairs.
+  - edge_id: iowa_tile_fraction_edge
+    subject: iowa_tile_passage
+    predicate: was associated with
+    object: iowa_tile_fraction
+    evidence:
+    - reference: DOI:10.1002/jeq2.70206
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At each installation the median of paired concentration-based nitrate-N
+        removal efficiencies was positive. Those medians ranged from 13.94% at DV
+        to 99.66% at SC. These fractions describe the water routed through each reactor.
+  - edge_id: iowa_tile_mass_edge
+    subject: iowa_tile_passage
+    predicate: was evaluated for
+    object: iowa_tile_rate
+    evidence:
+    - reference: DOI:10.1002/jeq2.70206
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the latest sampled year, WDV01 had median concentration-based removal
+        of 95.20% and a flow-based removal rate of 0.01 g nitrate-N per cubic metre
+        of reactor per day. At CC the corresponding values were 91.69% and 4.47 g
+        per cubic metre per day.
+  - edge_id: iowa_tile_years_edge
+    subject: iowa_tile_beds
+    predicate: were monitored for
+    object: iowa_tile_trend
+    evidence:
+    - reference: DOI:10.1002/jeq2.70206
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Of ten annual efficiency series, only NERF showed a statistically detectable
+        monotonic trend (increasing). Table 3 has no flow-based rate for NERF, and
+        tracer did not emerge there during testing.
+  - edge_id: iowa_tile_tracer_edge
+    subject: iowa_tile_beds
+    predicate: were examined for
+    object: iowa_tile_tracer
+    evidence:
+    - reference: DOI:10.1002/jeq2.70206
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Of five tracer tests, four yielded a retention-time estimate. At DV the
+        mean tracer retention time was 9.2 hours against a theoretical 13.3 hours.
+        Corresponding values at SC were 53.8 and 52.8 hours.
 curation_history:
 - timestamp: '2026-08-13T00:00:00Z'
   curator: claude-opus-5
@@ -639,4 +738,10 @@ curation_history:
     and distinguished hydrogen electron donation from carbon substrates (#1638). Detailed
     claim-level evidence follow-up remains open; no source attestation, taxon association,
     native status or habitat identity was changed.
+  llm_assisted: true
+- timestamp: '2026-12-17T16:29:49Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add paired nitrate measurements, flow-based removal rates and observed
+    tracer retention for Iowa farm drainage bioreactors. Scientific review 20261217T162931Z-iowa-farm-drainage-bioreactor-hydraulics-and-nitrate.
   llm_assisted: true
