@@ -224,6 +224,75 @@ causal_graphs:
       notes: The direct stock measurements reported with Figure S1 distinguish the organic forest
         floor from the underlying mineral soil. The upper 30 cm of mineral soil showed no statistically
         significant stock change in those measurements.
+- graph_id: hubbard_brook_forest_soil_frost_nitrogen_uptake_and_export
+  title: Early-winter snow removal altered forest-soil freezing and nitrogen retention at Hubbard
+    Brook
+  description: Early-winter snow removal allowed frost to reach greater depths. Fine roots took up
+    less ammonium the following growing seasons, while estimated dissolved inorganic nitrogen export
+    rose in two soil horizons.
+  nodes:
+  - node_id: hubbard_snow_n_owner
+    label: forest soil
+    node_type: HABITAT
+    grounding: ENVO:00002261
+  - node_id: hubbard_snow_n_treatment
+    label: Early-winter snow removal from paired forest plots
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: hubbard_snow_n_frost
+    label: Maximum seasonal soil frost depth
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: hubbard_snow_n_uptake
+    label: Ammonium uptake by attached fine roots
+    node_type: BIOLOGICAL_PROCESS
+  - node_id: hubbard_snow_n_export
+    label: Estimated excess dissolved inorganic nitrogen export
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: hubbard_snow_n_trial_edge
+    subject: hubbard_snow_n_owner
+    predicate: was exposed to
+    object: hubbard_snow_n_treatment
+    evidence:
+    - reference: DOI:10.1111/gcb.12532
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Investigators removed snow during the first half of two winters in four paired treatment
+        and reference plots at Hubbard Brook Experimental Forest, New Hampshire. They measured soil
+        frost and nutrient uptake by sugar maple roots still attached to the trees.
+  - edge_id: hubbard_snow_n_freeze_edge
+    subject: hubbard_snow_n_treatment
+    predicate: increased
+    object: hubbard_snow_n_frost
+    evidence:
+    - reference: DOI:10.1111/gcb.12532
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Mean maximum frost depths under snow removal and reference cover were 37.2 and 6.5 cm
+        in 2008–09, and 39.5 and 6.7 cm in 2009–10 (P < 0.001 for each winter). These values are
+        the depths reached in each treatment.
+  - edge_id: hubbard_snow_n_ammonium_edge
+    subject: hubbard_snow_n_treatment
+    predicate: reduced subsequent
+    object: hubbard_snow_n_uptake
+    evidence:
+    - reference: DOI:10.1111/gcb.12532
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The following growing seasons, fine roots took up less ammonium under snow removal than
+        in reference plots (P = 0.023 in 2009 and 0.005 in 2010). The authors found no significant
+        treatment difference for nitrate uptake.
+  - edge_id: hubbard_snow_n_loss_edge
+    subject: hubbard_snow_n_treatment
+    predicate: increased estimated
+    object: hubbard_snow_n_export
+    evidence:
+    - reference: DOI:10.1111/gcb.12532
+      evidence_source: COMPUTATIONAL
+      supports: SUPPORT
+      notes: Using measured lysimeter concentrations and Brook90 estimates of water movement, the
+        authors calculated excess dissolved inorganic nitrogen export from snow-removal plots. The
+        Oa-horizon excess was 7.0 and 2.8 kg N/ha in the 2009 and 2010 growing seasons, respectively.
+        B-horizon estimates were 1.7 and 0.7 kg N/ha.
 curation_history:
 - timestamp: '2026-09-04T00:00:00Z'
   curator: codex
@@ -296,4 +365,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the four reported periods of soil respiration response and the directly measured change
     in forest-floor carbon stocks, using the unpowered-cable controls. Scientific review 20261215T181326Z-prospect-hill-forest-soil.
+  llm_assisted: true
+- timestamp: '2026-12-17T02:58:19Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add frost depth, root uptake and horizon-specific nutrient export from the paired forest
+    plots. Scientific review 20261217T025714Z-hubbard-brook-forest-soil-snow-and-nitrogen.
   llm_assisted: true
