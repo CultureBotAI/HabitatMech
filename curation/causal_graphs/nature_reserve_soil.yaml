@@ -31,6 +31,12 @@ curation_history:
   changes: Add the Jasper Ridge field warming and atmospheric CO₂ comparisons with measured 0–15
     cm soil water content. Scientific review 20261216T074003Z-jasper-ridge-reserve-soil-warming.
   llm_assisted: true
+- timestamp: '2026-12-17T00:56:47Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the directly measured Dinghushan nitrogen-addition flux response alongside the
+    existing laboratory and field results. Scientific review 20261217T005623Z-dinghushan-reserve-soil-nitrogen-respiration.
+  llm_assisted: true
 causal_graphs:
 - description: Qiao et al. 2014 compared equal total glucose-carbon inputs delivered once, in
     six monthly portions, or in 24 weekly portions during a 170-day laboratory incubation. This
@@ -174,3 +180,65 @@ causal_graphs:
         CO₂ increased mean spring volumetric soil moisture by 1.6 percentage points. The annual CO₂
         tests gave P = 0.011 in 1999 and P = 0.004 in 2000. The plotted annual means summarize repeated
         dates in the same field plots.
+- graph_id: dinghushan_reserve_soil_nitrogen_efflux
+  title: Soil carbon dioxide efflux after nitrogen addition in Dinghushan Biosphere Reserve
+  description: Field nitrogen additions to mature forest plots in Dinghushan reduced measured soil-surface
+    carbon dioxide efflux at the highest addition. Repeated chamber measurements covered a full year
+    and showed a larger difference during the growing season.
+  nodes:
+  - node_id: dinghushan_reserve_soil_nitrogen_soil
+    label: nature reserve soil
+    node_type: HABITAT
+    description: Soil under a mature broadleaf forest in Dinghushan Biosphere Reserve.
+    grounding: habitatmech:GOLD.576e16fca0
+  - node_id: dinghushan_reserve_soil_nitrogen_addition
+    label: Field additions of nitrogen to soil in forest plots
+    node_type: EXPERIMENTAL_FACTOR
+    description: Water-only control and three nitrogen addition rates assigned to separate field
+      plots.
+  - node_id: dinghushan_reserve_soil_nitrogen_annual
+    label: Annual mean soil-surface carbon dioxide efflux
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Area-based carbon flux inferred from the change in chamber carbon dioxide concentration
+      with time.
+  - node_id: dinghushan_reserve_soil_nitrogen_season
+    label: Growing-season soil-surface carbon dioxide efflux
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Mean flux during the warm, wet growing season in the same field plots.
+  edges:
+  - edge_id: dinghushan_reserve_soil_nitrogen_design
+    subject: dinghushan_reserve_soil_nitrogen_soil
+    object: dinghushan_reserve_soil_nitrogen_addition
+    predicate: received_experimental_nitrogen_additions
+    evidence:
+    - reference: DOI:10.1111/j.1365-2486.2007.01503.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The researchers randomly allocated twelve 20 × 10 m plots among water-only control and
+        three nitrogen additions (5, 10 or 15 g N/m²/year), with three plots per arm. The nitrogen
+        treatments began in 2003 and continued during flux monitoring from October 2005 through September
+        2006. Two chambers per plot supplied repeated measurements of soil-surface carbon dioxide
+        efflux.
+  - edge_id: dinghushan_reserve_soil_nitrogen_year
+    subject: dinghushan_reserve_soil_nitrogen_addition
+    object: dinghushan_reserve_soil_nitrogen_annual
+    predicate: reduced_annual_efflux_at_the_highest_rate
+    evidence:
+    - reference: DOI:10.1111/j.1365-2486.2007.01503.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The annual mean soil-surface fluxes were 69 ± 3, 72 ± 3, 63 ± 1 and 59 ± 1 mg CO₂-C/m²/hour
+        in the control, low, medium and high nitrogen plots, respectively (Results and Figure 2a,
+        means ± SE, three plots per treatment). The annual treatment test gave P = 0.013. Only the
+        high addition differed significantly from the control in the annual comparison.
+  - edge_id: dinghushan_reserve_soil_nitrogen_summer
+    subject: dinghushan_reserve_soil_nitrogen_addition
+    object: dinghushan_reserve_soil_nitrogen_season
+    predicate: reduced_growing_season_efflux_at_the_highest_rate
+    evidence:
+    - reference: DOI:10.1111/j.1365-2486.2007.01503.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the April–September growing season, mean efflux was 95 ± 6 mg CO₂-C/m²/hour in the
+        control and 76 ± 2 under high nitrogen. The treatment test for the dry season gave P = 0.87.
+        The warm-season means describe the same trial and are included in the annual values.
