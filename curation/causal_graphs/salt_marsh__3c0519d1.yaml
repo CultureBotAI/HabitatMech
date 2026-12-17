@@ -36,6 +36,12 @@ curation_history:
   changes: Add the two site-specific storm salinity responses to the intertidal salt marsh soil graph
     overlay. Scientific review 20261216T032044Z-massachusetts-intertidal-soil-storm-salinity.
   llm_assisted: true
+- timestamp: '2026-12-17T00:31:29Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the 2010 low-marsh soil water and live root biomass contrasts from the whole-creek
+    enrichment experiment, including the uncertain fine-detritus contrast. Scientific review 20261217T003111Z-plum-island-low-marsh-soil-water.
+  llm_assisted: true
 causal_graphs:
 - graph_id: intertidal_saltmarsh_king1980_glucose_carbon_fate
   title: 'Intertidal salt marsh soil: glucose carbon recovered in carbon dioxide and methane'
@@ -178,3 +184,77 @@ causal_graphs:
       notes: On 22 August 2015, during rainfall at the peaty site (45 mm in the preceding 24 hours),
         mean salinity was 21.2 in doubled-rainfall plots versus 23.3 in ambient plots (Table 2; wet
         versus ambient p = 0.03).
+- graph_id: plum_island_low_marsh_soil_water_and_live_roots
+  title: Water content and live root biomass in Plum Island low-marsh bank soil after seven growing
+    seasons of tidal nutrient enrichment
+  description: Deegan and colleagues measured soil water content and live root and rhizome biomass
+    in the low-marsh banks of tidal creeks at Plum Island Estuary, Massachusetts.
+  nodes:
+  - node_id: plum_island_2010_soil
+    label: intertidal salt marsh soil
+    node_type: HABITAT
+    description: Deegan and colleagues measured soil water content and live root and rhizome biomass
+      in the low-marsh banks of tidal creeks at Plum Island Estuary, Massachusetts.
+    grounding: habitatmech:GOLD.22385a9b81
+  - node_id: plum_island_2010_nutrients
+    label: Growing-season tidal nitrate and phosphate enrichment
+    node_type: EXPERIMENTAL_FACTOR
+    description: Two creek systems received nitrate and phosphate together on flooding tides during
+      the growing seasons beginning in 2004. Two reference creeks received ambient tidal water. In
+      the seventh treatment year (2010), the authors collected ten cores per creek from the banks
+      vegetated by tall smooth cordgrass (Spartina alterniflora).
+  - node_id: plum_island_2010_water
+    label: Water content of the upper 20 cm of low-marsh bank soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Water content measured from mass lost on drying subsamples of soil cores.
+  - node_id: plum_island_2010_roots
+    label: Live root and rhizome biomass per area of the upper 20 cm of bank soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Mass of live smooth cordgrass roots and rhizomes recovered per unit area of the
+      sampled bank.
+  edges:
+  - edge_id: plum_island_2010_trial
+    subject: plum_island_2010_soil
+    predicate: was studied under
+    object: plum_island_2010_nutrients
+    description: Two creek systems received nitrate and phosphate together on flooding tides during
+      the growing seasons beginning in 2004. Two reference creeks received ambient tidal water. In
+      the seventh treatment year (2010), the authors collected ten cores per creek from the banks
+      vegetated by tall smooth cordgrass (Spartina alterniflora).
+    evidence:
+    - reference: PMID:23075989
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods, nutrient-enrichment experiment and below-ground responses. The cores reached
+        about 50 cm in depth. The authors based their statistical comparisons on the upper 20 cm.
+        They measured water from the mass lost on drying subsamples and separated live roots and
+        rhizomes from dead organic material in the remaining core material.
+  - edge_id: plum_island_2010_water_response
+    subject: plum_island_2010_nutrients
+    predicate: increased
+    object: plum_island_2010_water
+    description: Soil water content averaged 56.2 ± 0.4% in reference creeks and 58.5 ± 0.1% in nutrient-enriched
+      creeks, a difference of 2.3 percentage points. Table 1 gives means ± SEM across two creeks
+      per treatment. The one-tailed test of transformed water percentages gave P = 0.02.
+    evidence:
+    - reference: PMID:23075989
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Table 1 and Figure 2d. The four creeks were the experimental units. The ten cores per
+        creek provided within-creek samples. Nitrate and phosphate were co-applied. The survey of
+        soil properties in 2010 gives a treatment comparison for that year. The proposed pathway
+        through pore pressure and shear strength remains an interpretation.
+  - edge_id: plum_island_2010_root_response
+    subject: plum_island_2010_nutrients
+    predicate: was associated with lower
+    object: plum_island_2010_roots
+    description: Live root and rhizome biomass averaged 579 ± 60 g/m² in reference creeks and 387
+      ± 64 g/m² in enriched creeks (mean ± SEM). The one-tailed test gave P = 0.08, which met the
+      authors’ stated α = 0.10.
+    evidence:
+    - reference: PMID:23075989
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Table 1 and Figure 2b. The field contrast used two creeks per treatment. Fine dead organic
+        material (1–3 mm) averaged 16.1 ± 1.9% in reference creeks and 26.7 ± 4.5% in enriched creeks.
+        Its one-tailed P = 0.17 exceeded the study threshold.
