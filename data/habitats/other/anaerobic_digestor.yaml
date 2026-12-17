@@ -168,6 +168,84 @@ characteristic_taxa:
   association_count: 1
   rank: 25
   candidate_pool: 82
+causal_graphs:
+- graph_id: congo_cassava_digester_methanogen_inorganic_carbon
+  title: Dissolved inorganic carbon and methane production by a cassava-peel digester
+    isolate
+  description: A cassava-peel digester in Congo yielded Methanobacterium congolense
+    strain CT. In a later experiment, the deposited strain grew faster and produced
+    methane faster per cell at 4.13 mM dissolved inorganic carbon than at 0.44 mM.
+  nodes:
+  - node_id: cassava_owner
+    label: anaerobic digester
+    node_type: HABITAT
+    grounding: habitatmech:BACDIVE.0180300130
+  - node_id: cassava_digester
+    label: Anaerobic digester treating cassava peel in Congo
+    node_type: HABITAT
+  - node_id: cassava_strain
+    label: Methanobacterium congolense strain CT (DSM 7095)
+    node_type: TAXON
+  - node_id: cassava_dic
+    label: Batch-culture comparison at 0.44 and 4.13 mM dissolved inorganic carbon
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: cassava_methane
+    label: Maximum cell-specific methane production rate
+    node_type: QUALITY
+  - node_id: cassava_growth
+    label: Specific growth rate of cultured DSM 7095
+    node_type: QUALITY
+  edges:
+  - edge_id: cassava_site_edge
+    subject: cassava_owner
+    predicate: has a studied example in
+    object: cassava_digester
+    evidence:
+    - reference: DOI:10.1099/00207713-51-2-489
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Cuzin and colleagues isolated Methanobacterium congolense strain CT from
+        a cassava-peel digester in Congo and deposited the type strain as DSM 7095.
+  - edge_id: cassava_isolate_edge
+    subject: cassava_digester
+    predicate: yielded
+    object: cassava_strain
+    evidence:
+    - reference: DOI:10.1099/00207713-51-2-489
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Cuzin and colleagues isolated Methanobacterium congolense strain CT from
+        a cassava-peel digester in Congo and deposited the type strain as DSM 7095.
+  - edge_id: cassava_assay_edge
+    subject: cassava_strain
+    predicate: was tested in the
+    object: cassava_dic
+    evidence:
+    - reference: DOI:10.3389/fbioe.2019.00034
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: Chen and colleagues used the deposited type strain DSM 7095 to measure
+        its responses to dissolved inorganic carbon in batch culture.
+  - edge_id: cassava_methane_edge
+    subject: cassava_dic
+    predicate: yielded a higher value at 4.13 mM for
+    object: cassava_methane
+    evidence:
+    - reference: DOI:10.3389/fbioe.2019.00034
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: The maximum measured methane production rate was 0.26 fmol per cell per
+        day at 0.44 mM equilibrium dissolved inorganic carbon and 43.94 at 4.13 mM.
+  - edge_id: cassava_growth_edge
+    subject: cassava_dic
+    predicate: yielded a higher value at 4.13 mM for
+    object: cassava_growth
+    evidence:
+    - reference: DOI:10.3389/fbioe.2019.00034
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: The reported growth rates at 0.44 and 4.13 mM equilibrium dissolved inorganic
+        carbon were less than 0.02 and 0.47 per day, respectively.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -198,3 +276,9 @@ curation_history:
     in path 'Anaerobic-digestor' is context-dependent, ambiguous, or names a host/disease/process
     rather than the defined habitat 'anaerobic digester'; suppress automatic exact-synonym
     retention while preserving verbatim source provenance.
+- timestamp: '2026-12-17T10:43:02Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Document the source digester and quantify the strain-level responses at
+    the two stated batch conditions. Scientific review 20261217T104243Z-congo-cassava-peel-digester-methanogen.
+  llm_assisted: true
