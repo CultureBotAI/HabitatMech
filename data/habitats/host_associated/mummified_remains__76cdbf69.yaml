@@ -18,6 +18,94 @@ source_attestations:
   source_label: Mummified remains
   source_path: Host-associated > Birds > Remains > Mummified remains
   notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: cape_irizar_snow_retreat_and_mummified_penguins
+  title: Snow retreat and the exposure of mummified Adélie chicks at Cape Irizar
+  description: Snow cover retreated on Cape Irizar, where two mummified Adélie chicks
+    were found on exposed ground in 2016. The calibrated ages of both skins and a
+    separate, older tail feather show that material on this surface differs in age.
+  nodes:
+  - node_id: irizar_owner
+    label: mummified avian remains
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.b933f64ea6
+  - node_id: irizar_chicks
+    label: Two intact surface chick mummies at Cape Irizar sites 4 and 5
+    node_type: HABITAT
+  - node_id: irizar_snow
+    label: Retreat of snow cover at Cape Irizar
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: irizar_ground
+    label: Exposed terrain on northeastern Cape Irizar
+    node_type: HABITAT
+  - node_id: irizar_skins
+    label: Skin of the two surface chick mummies
+    node_type: HABITAT
+  - node_id: irizar_feather
+    label: Loose tail feather on the surface of Cape Irizar
+    node_type: HABITAT
+  edges:
+  - edge_id: irizar_material_edge
+    subject: irizar_owner
+    predicate: was represented in the January 2016 survey by
+    object: irizar_chicks
+    evidence:
+    - reference: DOI:10.1130/G48230.1
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In January 2016 Emslie collected two intact mummified Adélie penguin
+        chicks on the ground surface at sites 4 and 5 of an abandoned colony at Cape
+        Irizar. Figure 2C shows the chick at site 5. Bones and eggshells excavated
+        from soil at sites 1–3 were separate material.
+  - edge_id: irizar_terrain_edge
+    subject: irizar_snow
+    predicate: increased the visible area of
+    object: irizar_ground
+    evidence:
+    - reference: DOI:10.1130/G48230.1
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: End-of-year Landsat observations beginning in 1984 showed persistent
+        snow cover at Cape Irizar. Approximately 0.5 km² of terrain became more visible
+        on its northeastern side in 2013. Smaller patches appeared along the eastern
+        and southeastern shores. The images resolve terrain at the scale of the cape.
+  - edge_id: irizar_exposure_edge
+    subject: irizar_snow
+    predicate: was inferred to have recently uncovered
+    object: irizar_chicks
+    evidence:
+    - reference: DOI:10.1130/G48230.1
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Emslie inferred that snow retreat had recently exposed the mummies at
+        sites 4 and 5. The January 2016 survey placed both intact chicks on exposed
+        ground, while independent dates established that their skins were centuries
+        old. The author estimated roughly three years of exposure from the change
+        in terrain visible in the satellite series.
+  - edge_id: irizar_dated_edge
+    subject: irizar_chicks
+    predicate: retained directly dated tissue in the form of
+    object: irizar_skins
+    evidence:
+    - reference: DOI:10.1130/G48230.1
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 1 reports uncorrected radiocarbon ages of 2000 ± 20 and 2050 ±
+        15 years BP for skin from the site 4 and 5 mummies, samples OS-125730 and
+        OS-125729. Their calibrated two-sigma calendar ranges were 905–685 and 945–720
+        years BP, respectively. Each determination refers to one chick.
+  - edge_id: irizar_ages_edge
+    subject: irizar_feather
+    predicate: yielded an older calibrated radiocarbon range than
+    object: irizar_skins
+    evidence:
+    - reference: DOI:10.1130/G48230.1
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: A separate surface tail feather (OS-125727) yielded an uncorrected radiocarbon
+        age of 2710 ± 20 years BP and a calibrated two-sigma range of 1660–1375 years
+        BP. Its calendar range predates both dated mummy skins. The source bird for
+        this loose feather was unidentified.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -45,3 +133,9 @@ curation_history:
     ambiguous, or names a host/disease/process rather than the defined habitat 'mummified
     avian remains'; suppress automatic exact-synonym retention while preserving verbatim
     source provenance.
+- timestamp: '2026-12-17T19:38:00Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the observed change in snow cover, its proposed connection to the exposed
+    mummies and directly dated surface materials. Scientific review 20261217T193731Z-cape-irizar-mummified-penguin-remains.
+  llm_assisted: true
