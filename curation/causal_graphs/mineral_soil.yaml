@@ -144,6 +144,87 @@ causal_graphs:
       notes: Figure 2b. After the first two weeks of incubation, carbon dioxide efflux from the addition-plot
         soil fell below the control-plot soil over the remainder of the experiment (χ² = 24.0, P
         < 0.001). This is respiration by the collected soil under common incubation conditions.
+- graph_id: dinghushan_tropical_mineral_soil_nutrient_addition_and_microbial_biomass
+  title: Dinghushan mineral soil microbial biomass and extractable phosphorus after field fertilization
+  description: Phosphate addition increased microbial biomass carbon in the old-growth stand and
+    extractable phosphorus in all three stands. The younger stands had no significant microbial biomass
+    response.
+  nodes:
+  - node_id: dinghushan_mineral_owner
+    label: tropical forest mineral soil
+    node_type: HABITAT
+    description: Mineral soil underlying litter in tropical forest.
+    grounding: habitatmech:GOLD.6b897bb191
+  - node_id: dinghushan_mineral_soil
+    label: Field mineral soil in three Dinghushan forests
+    node_type: HABITAT
+    description: Sampled 0–10 cm mineral layer in three forest stands.
+  - node_id: dinghushan_mineral_exposure
+    label: Field phosphate and nitrogen treatments
+    node_type: EXPERIMENTAL_FACTOR
+    description: Randomized field plots within each stand.
+  - node_id: dinghushan_mineral_microbes
+    label: Mineral-soil microbial community
+    node_type: COMMUNITY
+    description: Fumigation-based estimate of microbial biomass carbon.
+  - node_id: dinghushan_mineral_available_p
+    label: Extractable phosphorus in mineral soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Concentration of chemically extractable soil P by forest and treatment.
+  edges:
+  - edge_id: dinghushan_mineral_site
+    subject: dinghushan_mineral_owner
+    predicate: has_field_example
+    object: dinghushan_mineral_soil
+    evidence:
+    - reference: DOI:10.1038/srep07923
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Zhu and colleagues sampled the upper 0–10 cm of mineral soil in an old-growth broadleaf
+        forest, a younger mixed pine–broadleaf forest and a younger pine forest in the Dinghushan
+        Biosphere Reserve in Guangdong, China. Three randomly placed cores contributed to each plot
+        composite.
+  - edge_id: dinghushan_mineral_allocation
+    subject: dinghushan_mineral_soil
+    predicate: was_examined_under
+    object: dinghushan_mineral_exposure
+    evidence:
+    - reference: DOI:10.1038/srep07923
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Starting in February 2007, the investigators randomly allocated 5 × 5 m plots within
+        each forest to water only, nitrogen, phosphate or both additions. Each arm had five plots
+        per forest. The P treatments supplied 150 kg P ha⁻¹ yr⁻¹. Mineral soil was collected once
+        after 2.5 years in August 2009.
+  - edge_id: dinghushan_mineral_biomass
+    subject: dinghushan_mineral_exposure
+    predicate: increased_old_growth_biomass_carbon_of
+    object: dinghushan_mineral_microbes
+    evidence:
+    - reference: DOI:10.1038/srep07923
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the old-growth stand, phosphate alone raised microbial biomass carbon by 33.1% over
+        the water control. Mean concentrations in Fig. 3a are approximately 730 and 970 mg C kg⁻¹
+        soil, control and phosphate respectively (bars show +1 SE, five plots per arm). Lowercase
+        Tukey’s b groups b and a differ at P < 0.05. The full factorial test in Table 2 detected
+        a P main effect in this stand (P < 0.05). In the younger mixed and pine stands, phosphate-only/control
+        ratios of microbial biomass carbon were 1.32 and 0.93, respectively. Neither stand had a
+        significant P effect on microbial biomass carbon. The study estimated biomass by fumigation
+        extraction in a composite from each plot.
+  - edge_id: dinghushan_mineral_available
+    subject: dinghushan_mineral_exposure
+    predicate: increased
+    object: dinghushan_mineral_available_p
+    evidence:
+    - reference: DOI:10.1038/srep07923
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Phosphate-only/control ratios of extractable soil phosphorus were 2.47 in the old-growth
+        stand, 1.60 in the mixed stand and 1.53 in the pine stand. Table 2 gives within-stand P main
+        effects of P < 0.001, P < 0.01 and P < 0.01, respectively. Figure 1b separates phosphate
+        and control within all three stands by Tukey’s b groups. The authors report 1.76 mg P kg⁻¹
+        in the old-growth control.
 curation_history:
 - timestamp: '2026-12-10T11:13:45Z'
   curator: codex-gpt-6
@@ -164,4 +245,10 @@ curation_history:
   action: CORRECT_CAUSAL_GRAPH
   changes: Cite the 2020 author correction alongside the original study on the mineral-soil carbon
     comparison. Scientific review 20261217T131234Z-gigante-mineral-soil-corrected-carbon-figure.
+  llm_assisted: true
+- timestamp: '2026-12-17T17:55:10Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the field phosphorus treatment and its measured mineral soil microbial biomass and
+    extractable P responses. Scientific review 20261217T175427Z-dinghushan-tropical-mineral-soil-phosphate.
   llm_assisted: true
