@@ -59,6 +59,86 @@ causal_graphs:
         it does not isolate sulfate from every accompanying treatment change. The microbial
         co-occurrence networks elsewhere in the paper do not establish causal partners, and
         this graph makes no taxon, gene or protein claim.
+- graph_id: yangtze_south_passage_fluid_mud_thickness_and_duration
+  title: Transient fluid-mud layers at high slack water in the South Passage of the Yangtze estuary
+  description: At a station near the South Passage mouth bar in the Yangtze estuary, Wu and colleagues
+    observed layers of suspended fine sediment dense enough to qualify as fluid mud by the study
+    criterion.
+  nodes:
+  - node_id: yangtze_mud
+    label: mud
+    node_type: HABITAT
+    description: At a station near the South Passage mouth bar in the Yangtze estuary, Wu and colleagues
+      observed layers of suspended fine sediment dense enough to qualify as fluid mud by the study
+      criterion.
+    grounding: ENVO:01000001
+  - node_id: yangtze_events
+    label: Fluid-mud events near high slack water
+    node_type: ENVIRONMENTAL_FACTOR
+    description: A seabed tripod recorded near-bed profiles from December 22 to 31, 2018. Six fluid-mud
+      events appeared at high slack water and dissipated during the ensuing ebb. All observations
+      came from this single deployment.
+  - node_id: yangtze_geometry
+    label: Fluid-mud layer thickness and duration
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The investigators located the upper boundary at a suspended sediment concentration
+      of 10 kg/m³ in acoustic profiles and measured its height above the acoustic bed. The first
+      event (F1) reached a maximum thickness of 0.18 m and lasted 70 minutes. The third (F3) reached
+      0.32 m and lasted 130 minutes. Table 3 reports event duration separately from maximum thickness.
+  - node_id: yangtze_suspended_sediment
+    label: Near-bed suspended sediment concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: At a nominal height of 0.27 m above the bed, maximum suspended sediment concentration
+      reached 34.50 kg/m³ during F3 and 34.13 kg/m³ during F5. Each exceeded the 10 kg/m³ fluid-mud
+      criterion at that sensor. By comparison, the 6.01 kg/m³ maximum at the same height during F1
+      was above the thinner mud layer.
+  edges:
+  - edge_id: yangtze_occurrence
+    subject: yangtze_mud
+    predicate: was observed during
+    object: yangtze_events
+    description: A seabed tripod recorded near-bed profiles from December 22 to 31, 2018. Six fluid-mud
+      events appeared at high slack water and dissipated during the ensuing ebb. All observations
+      came from this single deployment.
+    evidence:
+    - reference: DOI:10.3389/fmars.2023.1323692
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At a station near the South Passage mouth bar in the Yangtze estuary, Wu and colleagues
+        observed layers of suspended fine sediment dense enough to qualify as fluid mud by the study
+        criterion.
+  - edge_id: yangtze_thickness
+    subject: yangtze_events
+    predicate: differed in
+    object: yangtze_geometry
+    description: The investigators located the upper boundary at a suspended sediment concentration
+      of 10 kg/m³ in acoustic profiles and measured its height above the acoustic bed. The first
+      event (F1) reached a maximum thickness of 0.18 m and lasted 70 minutes. The third (F3) reached
+      0.32 m and lasted 130 minutes. Table 3 reports event duration separately from maximum thickness.
+    evidence:
+    - reference: DOI:10.3389/fmars.2023.1323692
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The optical turbidity record was calibrated to suspended sediment concentration. Acoustic
+        profiles were calibrated against the optical record at 0.02 m vertical resolution. Fixed-height
+        optical samples and acoustic thickness estimates represent different observations. Event-level
+        maxima need not coincide in time.
+  - edge_id: yangtze_concentration
+    subject: yangtze_events
+    predicate: had measured maxima in
+    object: yangtze_suspended_sediment
+    description: At a nominal height of 0.27 m above the bed, maximum suspended sediment concentration
+      reached 34.50 kg/m³ during F3 and 34.13 kg/m³ during F5. Each exceeded the 10 kg/m³ fluid-mud
+      criterion at that sensor. By comparison, the 6.01 kg/m³ maximum at the same height during F1
+      was above the thinner mud layer.
+    evidence:
+    - reference: DOI:10.3389/fmars.2023.1323692
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The optical turbidity record was calibrated to suspended sediment concentration. Acoustic
+        profiles were calibrated against the optical record at 0.02 m vertical resolution. Fixed-height
+        optical samples and acoustic thickness estimates represent different observations. Event-level
+        maxima need not coincide in time.
 curation_history:
 - timestamp: '2026-12-12T13:17:53Z'
   curator: codex-gpt-6
@@ -72,4 +152,10 @@ curation_history:
     enzyme or gene as the mediator, or a universal response across mud habitats. Retain the
     intervention, measurement and inference limits in the reviewed overlay. This example does
     not establish comprehensive habitat mechanism coverage.
+  llm_assisted: true
+- timestamp: '2026-12-17T05:03:34Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured Yangtze South Passage fluid-mud thickness, duration and near-bed sediment
+    concentration. Scientific review 20261217T050310Z-yangtze-south-passage-fluid-mud.
   llm_assisted: true
