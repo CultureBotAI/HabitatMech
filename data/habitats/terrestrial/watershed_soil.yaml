@@ -165,6 +165,77 @@ causal_graphs:
       supports: SUPPORT
       notes: Average volumetric water content was 21.5 ± 0.6% at shutoff, 16.6 ± 0.5%
         after five days and 14.4 ± 0.4% after ten days. The upper layers drained fastest.
+- graph_id: fernow_watershed_soil_acidification
+  title: Surface mineral soil chemistry after long-term ammonium sulfate addition
+    at Fernow
+  description: In July 2015, the 0–5 cm mineral soil of the Fernow catchment receiving
+    ammonium sulfate had lower pH and less extractable Mg than soils in both reference
+    catchments. Extractable Al was higher than in the reference catchment of similar
+    stand age. The plots sampled one treated watershed.
+  nodes:
+  - node_id: fernow_soil_owner
+    label: watershed soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.2b005cd432
+  - node_id: fernow_soil_treatment
+    label: Long-term ammonium sulfate addition in WS3 and unfertilized reference watersheds
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: fernow_soil_ph
+    label: Water pH of surface mineral soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: fernow_soil_magnesium
+    label: Extractable magnesium per gram of surface mineral soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: fernow_soil_aluminum
+    label: Extractable aluminum per gram of surface mineral soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: fernow_soil_experiment_edge
+    subject: fernow_soil_owner
+    predicate: was sampled across
+    object: fernow_soil_treatment
+    evidence:
+    - reference: DOI:10.1002/jeq2.20113
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: WS3 received aerial ammonium sulfate additions beginning in 1989. WS4
+        and WS7 served as unfertilized reference catchments. In July 2015 the investigators
+        combined five samples of surface mineral soil (0–5 cm) in each of seven 0.04-ha
+        plots per catchment. The treatment was applied to one watershed.
+  - edge_id: fernow_soil_ph_edge
+    subject: fernow_soil_treatment
+    predicate: showed a lower value in WS3 than both reference watersheds for
+    object: fernow_soil_ph
+    evidence:
+    - reference: DOI:10.1002/jeq2.20113
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Soil pH measured in water was 4.03 ± 0.09 in treated WS3, 4.41 ± 0.05
+        in WS4 and 4.39 ± 0.05 in WS7. Both references differed from WS3 in the reported
+        plot-based LSD comparison at α = 0.10. Values are watershed means ± one SE.
+  - edge_id: fernow_soil_magnesium_edge
+    subject: fernow_soil_treatment
+    predicate: showed less in WS3 than both reference watersheds for
+    object: fernow_soil_magnesium
+    evidence:
+    - reference: DOI:10.1002/jeq2.20113
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Ammonium-chloride-extractable Mg was 18.0 ± 0.8, 24.6 ± 2.3 and 28.4
+        ± 3.1 µg per g of soil in WS3, WS4 and WS7 respectively (mean ± one SE). Both
+        references differed from WS3 at the authors’ α = 0.10.
+  - edge_id: fernow_soil_aluminum_edge
+    subject: fernow_soil_treatment
+    predicate: showed more in WS3 than in the age-matched reference WS7 for
+    object: fernow_soil_aluminum
+    evidence:
+    - reference: DOI:10.1002/jeq2.20113
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Ammonium-chloride-extractable Al was 513.4 ± 81.7, 398.0 ± 42.9 and 330.4
+        ± 35.9 µg per g of soil in WS3, WS4 and WS7 respectively (mean ± one SE).
+        The plot-based LSD groups a, ab and b distinguish WS3 from WS7. WS4 shared
+        a group with each.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -248,4 +319,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add measured soil wetting by depth and the post-irrigation soil-moisture
     recession to watershed soil. Scientific review 20261216T015520Z-andrews-watershed-soil-irrigation.
+  llm_assisted: true
+- timestamp: '2026-12-17T07:44:36Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Fernow surface mineral soil pH, extractable magnesium and extractable
+    aluminum contrasts among WS3, WS4 and WS7. Scientific review 20261217T074423Z-fernow-watershed-soil-acidification.
   llm_assisted: true
