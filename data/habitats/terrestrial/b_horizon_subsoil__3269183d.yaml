@@ -217,6 +217,99 @@ causal_graphs:
       notes: Table 3 classifies the CO₂ from Bh, Bhsg and Bw/Bs incubations as modern.
         This directly distinguishes the emitted carbon from the older bulk carbon
         in the two deeper horizons.
+- graph_id: alto_rio_negro_bh_material_dissolved_carbon_and_aluminium
+  title: Dissolved carbon and aluminium after percolation through Amazonian Bh horizon
+    material
+  description: Dissolved organic carbon concentrations decreased and dissolved aluminium
+    concentrations increased in water passed through columns containing two Amazonian
+    Bh materials. Including an underlying kaolinitic layer further lowered effluent
+    carbon.
+  nodes:
+  - node_id: amzbh_owner
+    label: tropical forest soil B horizon
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.8f75400740
+  - node_id: amzbh_material
+    label: Sandy Bh materials from two equatorial podzol profiles
+    node_type: HABITAT
+  - node_id: amzbh_column
+    label: Percolation of perched water through quartz and Bh material
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: amzbh_carbon
+    label: Dissolved organic carbon in composite effluent
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: amzbh_al
+    label: Dissolved aluminium in composite effluent
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: amzbh_layer
+    label: Inclusion of an underlying kaolinitic layer
+    node_type: EXPERIMENTAL_FACTOR
+  edges:
+  - edge_id: amzbh_material_edge
+    subject: amzbh_owner
+    predicate: had field-collected examples in
+    object: amzbh_material
+    evidence:
+    - reference: DOI:10.5194/soil-7-585-2021
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Merdy et al. collected two sandy Bh materials from Amazonian podzol profiles
+        near São Gabriel da Cachoeira. The materials contained 4.5% and 1.7% soil
+        organic carbon. Lucas et al. report campinarana forest on hydromorphic podzols
+        in this sampling area.
+  - edge_id: amzbh_column_edge
+    subject: amzbh_material
+    predicate: was tested by
+    object: amzbh_column
+    evidence:
+    - reference: DOI:10.5194/soil-7-585-2021
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: All six packed columns received water from a perched water table in the
+        eluvial horizon. Two columns combined quartz sand with either Bh1 or Bh2.
+        The Bh material came from soil profiles. Commercial quartz represented the
+        eluvial layer.
+  - edge_id: amzbh_carbon_edge
+    subject: amzbh_column
+    predicate: lowered the concentration of
+    object: amzbh_carbon
+    evidence:
+    - reference: DOI:10.5194/soil-7-585-2021
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: With 31.4 mg/L dissolved organic carbon in the input, composite effluent
+        contained 17.1 mg/L for quartz plus Bh1 and 11.5 mg/L for quartz plus Bh2.
+  - edge_id: amzbh_al_edge
+    subject: amzbh_column
+    predicate: increased the concentration of
+    object: amzbh_al
+    evidence:
+    - reference: DOI:10.5194/soil-7-585-2021
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Dissolved aluminium rose from 22 µg/L in the input to 658 µg/L after
+        quartz plus Bh1 and 490 µg/L after quartz plus Bh2.
+  - edge_id: amzbh_layer_edge
+    subject: amzbh_column
+    predicate: was also tested with
+    object: amzbh_layer
+    evidence:
+    - reference: DOI:10.5194/soil-7-585-2021
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Three additional columns contained kaolinitic material beneath Bh1 or
+        Bh2.
+  - edge_id: amzbh_retention_edge
+    subject: amzbh_layer
+    predicate: further reduced
+    object: amzbh_carbon
+    evidence:
+    - reference: DOI:10.5194/soil-7-585-2021
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: When kaolinitic material was included beneath Bh1, composite effluents
+        contained 8.4 and 3.9 mg/L dissolved organic carbon in two separately packed
+        columns. The corresponding column with Bh2 yielded 3.9 mg/L.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -303,4 +396,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the horizon-specific comparison of bulk soil and respired carbon to
     the tropical forest B-horizon record. Scientific review 20261216T021713Z-hawaiian-tropical-b-horizon-carbon.
+  llm_assisted: true
+- timestamp: '2026-12-17T17:53:22Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the Amazonian Bh column observations and retain the three published
+    studies on this record. Scientific review 20261217T175216Z-alto-rio-negro-forest-bh-horizon-carbon-retention.
   llm_assisted: true
