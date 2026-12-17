@@ -209,6 +209,105 @@ causal_graphs:
         versus uncompacted comparison also differed in plot placement, snow thickness
         and snow density. Gross mineralization, taxon contributions and a daily flux
         were not measured by this endpoint.
+- graph_id: scheyern_cambisol_oat_plant_carbon_in_soil_microbial_biomass
+  title: Plant carbon in microbial biomass inside and outside the rooting compartment
+    of a Cambisol
+  description: Between tillering and earing, microbial biomass became more enriched
+    in carbon-13 in both compartments of the planted Cambisol. The microbial share
+    of recovered label declined numerically within both compartments over the same
+    interval.
+  nodes:
+  - node_id: scheyern_oat_owner
+    label: cambisol
+    node_type: HABITAT
+    description: Cambisol field soil.
+    grounding: ENVO:00002235
+  - node_id: scheyern_oat_material
+    label: Scheyern agricultural Eutric Cambisol
+    node_type: HABITAT
+    description: Soil collected at one experimental farm in Germany.
+  - node_id: scheyern_oat_label
+    label: Oat shoots exposed to carbon-13 over two growth stages
+    node_type: EXPERIMENTAL_FACTOR
+    description: The same soil filled the compartments inside and outside the mesh.
+  - node_id: scheyern_oat_inside
+    label: Carbon isotope ratio of rhizosphere microbial biomass
+    node_type: CHEMICAL
+    description: Delta carbon-13 in the microbial biomass carbon pool.
+  - node_id: scheyern_oat_outside
+    label: Carbon isotope ratio of microbial biomass outside the mesh
+    node_type: CHEMICAL
+    description: Delta carbon-13 in microbial biomass of soil surrounding the oat
+      rooting compartment.
+  - node_id: scheyern_oat_share
+    label: Recovered soil label apportioned to microbial biomass
+    node_type: CHEMICAL
+    description: Percentage of recovered labelled carbon present in microbial biomass
+      per compartment.
+  edges:
+  - edge_id: scheyern_oat_field
+    subject: scheyern_oat_owner
+    predicate: has_field_example
+    object: scheyern_oat_material
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2005.10.004
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Yevdokimov and colleagues collected agricultural Eutric Cambisol at the
+        Scheyern experimental farm, about 40 km northeast of Munich. The soil contained
+        42% sand, 30% silt and 28% clay. The laboratory used sieved, air-dried and
+        rewetted field soil.
+  - edge_id: scheyern_oat_design
+    subject: scheyern_oat_material
+    predicate: provided_soil_for
+    object: scheyern_oat_label
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2005.10.004
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Oats grew in pots of Scheyern soil with the rooting compartment enclosed
+        by 16 µm mesh. The investigators exposed the shoots to carbon-13-enriched
+        air beginning on day 8 after emergence. The inside and outside soils came
+        from the same planted pots. Five pots supplied material at each selected harvest,
+        day 34 and day 55. The investigators pooled samples separately by compartment
+        and analyzed each composite five times.
+  - edge_id: scheyern_oat_inside
+    subject: scheyern_oat_label
+    predicate: yielded_higher_later
+    object: scheyern_oat_inside
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2005.10.004
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Microbial biomass carbon in the root-containing compartment had δ¹³C
+        of −12.8 ± 1.1‰ at tillering (day 34) and +9.6 ± 3.6‰ at earing (day 55),
+        relative to VPDB. Table 1 gives 95% confidence limits for five analyses of
+        the pooled material at each time. Different pots supplied the two harvests.
+  - edge_id: scheyern_oat_outside
+    subject: scheyern_oat_label
+    predicate: yielded_higher_later
+    object: scheyern_oat_outside
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2005.10.004
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In the soil outside the mesh, microbial biomass δ¹³C was −23.4 ± 0.3‰
+        at day 34 and −16.2 ± 0.5‰ at day 55 (VPDB, 95% confidence limits). The authors
+        estimated the microbial pool using soil extracts and measured isotope ratios.
+        The outside soil could receive plant-derived carbon across the mesh.
+  - edge_id: scheyern_oat_share
+    subject: scheyern_oat_label
+    predicate: showed_compartment_specific
+    object: scheyern_oat_share
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2005.10.004
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Table 3 apportions the label recovered in each soil compartment. Microbial
+        biomass accounted for 27 ± 3% and 22 ± 3% of the recovered rhizosphere label
+        at days 34 and 55. In the outside soil the corresponding values were 24 ±
+        2% and 19 ± 1% of that compartment’s recovered label. The tabulated intervals
+        are 95% confidence limits on five analyses per composite.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -239,4 +338,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the Davos in situ winter net ammonification comparison beneath compacted
     and uncompacted natural snow. Scientific review 20261216T101719Z-davos-cambisol-snow-ammonification.
+  llm_assisted: true
+- timestamp: '2026-12-17T16:52:00Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the greenhouse tracer evidence for microbial biomass in two compartments.
+    Scientific review 20261217T165128Z-scheyern-cambisol-oat-carbon-tracer.
   llm_assisted: true
