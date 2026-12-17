@@ -171,6 +171,112 @@ causal_graphs:
         in the A horizon was 18.3 cmol of charge per kg in limed plots and 1.9 in
         unlimed plots (P < 0.001). These values are concentrations, distinct from
         the calcium mass per area in Table 2.
+- graph_id: chippewa_hardwood_a_horizon_earthworm_invasion_fronts
+  title: Mineral A-horizon thickness, density and organic matter across four earthworm
+    invasion fronts
+  description: A horizons were generally thicker where local earthworm biomass was
+    greater. Dry bulk density tracked biomass at two stands. Organic matter percentage
+    declined across the biomass gradient, while the estimated amount per ground area
+    increased. The predictor is local, two-year mean biomass along four natural invasion
+    fronts. Core sampling coverage varied by year. The observational design cannot
+    isolate a treatment effect, a specific earthworm species or direct carbon transfer.
+  nodes:
+  - node_id: chippewa_owner
+    label: temperate forest soil A horizon
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.673a4b9b7b
+  - node_id: chippewa_site
+    label: Mineral A horizon at four Chippewa hardwood stands
+    node_type: HABITAT
+  - node_id: chippewa_biomass
+    label: Local two-year mean earthworm biomass per ground area
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: chippewa_thickness
+    label: Field A-horizon thickness
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: chippewa_density
+    label: A-horizon dry bulk density
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: chippewa_fraction
+    label: Organic matter as a percentage of A-horizon soil mass
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: chippewa_stock
+    label: Calculated A-horizon organic matter per ground area
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: chippewa_example
+    subject: chippewa_owner
+    predicate: has_studied_example
+    object: chippewa_site
+    evidence:
+    - reference: DOI:10.1007/s10021-005-0066-x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Four cold-temperate, sugar-maple-dominated hardwood stands on silty clay
+        loam near Leech Lake in Chippewa National Forest, Minnesota, each contained
+        a natural earthworm invasion front. The investigators identified the mineral
+        A horizon in field cores.
+  - edge_id: chippewa_exposure
+    subject: chippewa_site
+    predicate: was_surveyed_along_gradient_of
+    object: chippewa_biomass
+    evidence:
+    - reference: DOI:10.1007/s10021-005-0066-x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Three transects of 15 locations ran across a selected forest-floor transition
+        in each stand. The exposure was local mean total earthworm biomass from surveys
+        in autumn 1999 and 2000, in grams ash-free dry mass per square metre. Positions
+        and stands supplied an observational comparison.
+  - edge_id: chippewa_thicker
+    subject: chippewa_biomass
+    predicate: positively_associated_with
+    object: chippewa_thickness
+    evidence:
+    - reference: DOI:10.1007/s10021-005-0066-x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: A horizons were generally thicker at positions with greater local earthworm
+        biomass in both years. Cores provided 96 thickness observations in 1999 and
+        179 in 2000. The biomass term had P<0.0001 in each year. Both full models
+        had R²=0.53 and a significant site-by-biomass interaction (Table 2). Figure
+        4 shows the 1999 relationships.
+  - edge_id: chippewa_denser
+    subject: chippewa_biomass
+    predicate: positively_associated_with_at_two_stands
+    object: chippewa_density
+    evidence:
+    - reference: DOI:10.1007/s10021-005-0066-x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: A-horizon dry bulk density ranged from 0.15 to 1.1 g/cm³ in 105 samples
+        in 2000. Density increased with earthworm biomass overall (P<0.0001, full-model
+        R²=0.45). Figure 3 shows positive associations at Ottertail (n=24, R²=0.58,
+        P<0.0001) and Section 19 (n=27, R²=0.17, P=0.03). No association was detected
+        at Blackduck or Two Points (n=27 each).
+  - edge_id: chippewa_lower_fraction
+    subject: chippewa_biomass
+    predicate: negatively_associated_with
+    object: chippewa_fraction
+    evidence:
+    - reference: DOI:10.1007/s10021-005-0066-x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The 93 A-horizon samples analyzed by loss on ignition in 1999 contained
+        11–54% organic matter by mass. This percentage declined with increasing local
+        earthworm biomass (P=0.01, full-model R²=0.23).
+  - edge_id: chippewa_higher_stock
+    subject: chippewa_biomass
+    predicate: positively_associated_with
+    object: chippewa_stock
+    evidence:
+    - reference: DOI:10.1007/s10021-005-0066-x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The calculated amount of organic matter per ground area in the A horizon
+        increased with local earthworm biomass (P=0.007, full-model R²=0.40). It combines
+        horizon thickness, dry bulk density and organic matter percentage. The paper
+        prints an anomalous areal mass unit, so only the direction and model are reported.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -241,4 +347,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the long-term A-horizon plot contrasts in thickness, pH and exchangeable
     calcium at the four Pennsylvania stands. Scientific review 20261216T094812Z-allegheny-temperate-a-horizon-liming.
+  llm_assisted: true
+- timestamp: '2026-12-17T21:50:19Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append spatial A-horizon comparisons from the four forest stands. Scientific
+    review 20261217T215003Z-chippewa-hardwood-a-horizon-and-earthworm-invasion.
   llm_assisted: true
