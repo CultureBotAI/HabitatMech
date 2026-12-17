@@ -172,6 +172,86 @@ causal_graphs:
         over the initial incubation to estimate cumulative mineralization. There was
         one jar at 5 °C per layer and one or four at 14 °C; the 180 and 587 cm examples
         each had one jar per temperature. These layers provide within-core comparisons.
+- graph_id: tavvavuoma_deep_peat_permafrost_temperature_time_series
+  title: Temperature change in frozen peat at Tavvavuoma, 2006–2013
+  description: At Tavvavuoma in northern Sweden, a thermistor cable recorded temperatures
+    inside a perennially frozen peat plateau from 2006 through 2013. Borehole T2 penetrated
+    2.05 m of peat over fine sand.
+  nodes:
+  - node_id: tavvavuoma_peat
+    label: peat permafrost
+    node_type: HABITAT
+    description: At Tavvavuoma in northern Sweden, a thermistor cable recorded temperatures
+      inside a perennially frozen peat plateau from 2006 through 2013. Borehole T2
+      penetrated 2.05 m of peat over fine sand.
+    grounding: habitatmech:GOLD.dd598a891d
+  - node_id: tavvavuoma_t2
+    label: Perennially frozen peat at the T2 monitoring borehole
+    node_type: HABITAT
+    description: At T2, all readings from both selected sensors were below 0 °C throughout
+      the eight years. The annual late-season thaw-depth series ranged from 51 to
+      61 cm. Table 1 of Sannel (2020) identifies the thickness of the peat specifically
+      at T2.
+  - node_id: tavvavuoma_shallow
+    label: Annual mean peat temperature near 1 m depth
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Temperature of the shallower thermistor, 100 cm below the surface
+      in 2006 and 94 cm in 2013.
+  - node_id: tavvavuoma_deep
+    label: Annual mean peat temperature near 2 m depth
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Temperature of the deeper thermistor, 200 cm below the surface in
+      2006 and 194 cm in 2013.
+  edges:
+  - edge_id: tavvavuoma_context
+    subject: tavvavuoma_peat
+    predicate: was monitored in
+    object: tavvavuoma_t2
+    description: At Tavvavuoma in northern Sweden, a thermistor cable recorded temperatures
+      inside a perennially frozen peat plateau from 2006 through 2013. Borehole T2
+      penetrated 2.05 m of peat over fine sand.
+    evidence:
+    - reference: DOI:10.1002/ppp.2045
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Tables 1 and 2 in Sannel (2020) give peat thickness and cable-specific
+        2007 temperature means. At 1.0, 1.5 and 2.0 m, the means were −0.44, −0.39
+        and −0.35 °C.
+  - edge_id: tavvavuoma_shallow_change
+    subject: tavvavuoma_t2
+    predicate: had a higher 2013 than 2006 value for
+    object: tavvavuoma_shallow
+    description: The annual mean at the shallower sensor was −0.86 °C in 2006, −1.00
+      °C in 2009 and −0.44 °C in 2013. Its 2013 mean was 0.42 °C warmer than its 2006
+      mean.
+    evidence:
+    - reference: DOI:10.1002/ppp.1862
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Annual means were recalculated from the dated three-hourly observations
+        in the eight annual worksheets of the study dataset (DOI:10.17043/sannel-2018-temperature-1).
+        There are 2,920 readings per sensor per ordinary year and 2,928 in leap years.
+        These are repeated field observations at one borehole. The time series includes
+        intervening declines. The temperature observations alone do not isolate the
+        effect of any meteorological driver.
+  - edge_id: tavvavuoma_deep_change
+    subject: tavvavuoma_t2
+    predicate: had a higher 2013 than 2006 value for
+    object: tavvavuoma_deep
+    description: The annual mean at the deeper sensor was −0.63 °C in 2006, −0.67
+      °C in 2009 and −0.26 °C in 2013. Its 2013 mean was 0.38 °C warmer than its 2006
+      mean.
+    evidence:
+    - reference: DOI:10.1002/ppp.1862
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Annual means were recalculated from the dated three-hourly observations
+        in the eight annual worksheets of the study dataset (DOI:10.17043/sannel-2018-temperature-1).
+        There are 2,920 readings per sensor per ordinary year and 2,928 in leap years.
+        The study followed two sensors on the same cable at three-hour intervals for
+        eight calendar years. In the annual data sheets, the shallower sensor depth
+        changes from 100 to 94 cm below the surface and the deeper one from 200 to
+        194 cm. The authors report calibrated temperature accuracy of ±0.05 °C.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -215,4 +295,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the paired 5 and 14 °C comparison of cumulative gas carbon for the
     11 permafrost peat layers of the Lutose plateau core. Scientific review 20261216T102606Z-lutose-peat-soil-permafrost.
+  llm_assisted: true
+- timestamp: '2026-12-17T01:23:05Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured multiyear temperature changes at the two Tavvavuoma sensors
+    in frozen peat. Scientific review 20261217T012236Z-tavvavuoma-frozen-peat-temperature.
   llm_assisted: true
