@@ -166,6 +166,82 @@ causal_graphs:
         measurements including the surface mat were 6.6 on 11-1a and 3.5 on 11-1d, matching the 1984
         column of van Bergen et al., Table 2. On 11-1d the archive separately records 3.4 when the
         mat was excluded.
+- graph_id: jena_meadow_planted_richness_soil_microbial_responses
+  title: Planted species richness and microbial respiration and biomass in Jena meadow topsoil
+  description: Meadow soils sampled across the Jena planted-richness gradient showed greater basal
+    oxygen consumption and higher respiration-derived microbial biomass C with increasing plant species
+    richness. The observations came from fertilized and unfertilized halves of the same plots.
+  nodes:
+  - node_id: jena_meadow_soil
+    label: meadow soil
+    node_type: HABITAT
+    description: Surface 0–15 cm soil sampled from the mown Jena experimental plots.
+    grounding: ENVO:00005761
+  - node_id: jena_meadow_richness
+    label: Planted species richness in the field plots
+    node_type: EXPERIMENTAL_FACTOR
+    description: Number of meadow plant species sown per field plot.
+  - node_id: jena_meadow_respiration
+    label: Basal respiration of the sampled soil community
+    node_type: COMMUNITY_PROCESS
+    description: Oxygen consumption in a laboratory assay of soil.
+  - node_id: jena_meadow_biomass
+    label: Microbial biomass carbon concentration in meadow soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Microbial biomass C estimated from soil substrate-induced respiration, expressed
+      per gram of dry soil.
+  edges:
+  - edge_id: jena_meadow_design
+    subject: jena_meadow_soil
+    object: jena_meadow_richness
+    predicate: was_studied_under
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0125678
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The Jena Experiment established mown experimental hay-meadow communities on former arable
+        land in the Saale floodplain in May 2002. Planted richness ranged from one to 60 species.
+        Plots were mown twice a year and the cut material removed. Researchers sampled 40 plots in
+        two of the four blocks in June 2008. Each plot had one unfertilized and one NPK-fertilized
+        subplot. Eight 0–15 cm cores per subplot were pooled. Visible roots and soil animals were
+        removed before the soil assays. The 80 soil composites represent two paired subplots in each
+        of 40 planted plots. The arithmetic means below were calculated after reversing the base-10
+        transformation of each observation in S1 Dataset. The one-species and 16-species groups comprised
+        eight and seven different plots. The whole-gradient tests in Table 1 used log planted richness
+        and accounted for plot-level replication.
+  - edge_id: jena_meadow_oxygen
+    subject: jena_meadow_richness
+    object: jena_meadow_respiration
+    predicate: increased
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0125678
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Unfertilized subplots at one and 16 planted species averaged 1.801 and 1.955 µL O₂ per
+        gram dry soil per hour in the postcollection basal respiration assay. The corresponding fertilized
+        means were 1.085 and 1.485. Basal respiration was measured from oxygen consumption. Table
+        1 reports a positive richness effect across the full gradient (F₁,₃₂ = 12.0, P = 0.0015)
+        and a richness-by-fertilizer interaction P = 0.1073. Fig. 1 displays individual subplot measurements
+        on logarithmic axes and fitted regressions. Table 1 tests the full planted-richness gradient.
+        It supplies no pairwise test for these two selected richness levels within either fertilizer
+        group. Basal respiration is soil oxygen use during a laboratory measurement. The estimates
+        of microbial biomass C use substrate-induced respiration. The distinct fumigation-based estimate
+        was used for the C:N analysis. Co-varying plant composition, biomass and soil moisture limit
+        interpretation of the pathway.
+  - edge_id: jena_meadow_carbon
+    subject: jena_meadow_richness
+    object: jena_meadow_biomass
+    predicate: increased
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0125678
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Microbial biomass C estimated from substrate-induced respiration in unfertilized soil
+        averaged 609.4 and 729.1 µg C per gram dry soil at one and 16 planted species. In the corresponding
+        fertilized subplots the means were 532.6 and 763.0. Table 1 gives a positive full-gradient
+        richness effect (F₁,₃₂ = 8.21, P = 0.0073) and P = 0.1152 for richness by fertilizer. Richness
+        effects on microbial biomass N and the biomass C:N ratio were nonsignificant (P = 0.122 and
+        0.8984).
 curation_history:
 - timestamp: '2026-12-10T17:44:18Z'
   curator: codex-gpt-6
@@ -179,4 +255,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the measured 0–23 cm soil pH comparison between chalk-managed and comparison subplots
     of Park Grass plot 11/1. Scientific review 20261215T163334Z-park-grass-meadow-soil-liming.
+  llm_assisted: true
+- timestamp: '2026-12-17T12:22:10Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add distinct edges for the field treatment, basal respiration and respiration-based microbial
+    biomass C. Scientific review 20261217T122116Z-jena-meadow-soil-richness-and-respiration.
   llm_assisted: true
