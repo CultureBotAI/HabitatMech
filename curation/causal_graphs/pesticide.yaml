@@ -109,6 +109,102 @@ causal_graphs:
       notes: The product that Table 7 labels ‘5- or 5a-hydroCLD’ was below 0.03 mg/kg at day zero
         and measured at 0.11 mg/kg on day nine. This observation supports partial transformation
         of the parent pesticide.
+- graph_id: krauthausen_field_soil_atrazine_residues_and_depth
+  title: Depth profiles of legacy atrazine in Krauthausen field soil
+  description: Three soil cores from a previously treated field retained measurable atrazine 21 years
+    after the ban. Concentrations declined with depth, and the metabolite varied more across cores
+    than the parent compound. Regional groundwater concentrations were estimated by a separate mixing
+    calculation.
+  nodes:
+  - node_id: krauthausen_owner
+    label: pesticide-contaminated soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.8ebd2ee3c5
+  - node_id: krauthausen_field
+    label: Previously treated Krauthausen field soil
+    node_type: HABITAT
+  - node_id: krauthausen_depth
+    label: Soil depth within the three field cores
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: krauthausen_parent
+    label: Extractable parent atrazine concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: krauthausen_variation
+    label: Between-core variation in parent and metabolite concentrations
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: krauthausen_stock
+    label: Estimated extractable fraction of historically applied parent atrazine
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: krauthausen_scenario
+    label: Calculated local and regional groundwater concentrations under complete release and mixing
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: krauthausen_field_edge
+    subject: krauthausen_owner
+    predicate: was represented by
+    object: krauthausen_field
+    evidence:
+    - reference: DOI:10.2134/jeq2013.12.0497
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Three cores from one 1.98 ha field at Krauthausen were divided into eight depth intervals
+        reaching 3 m. The farmer recalled two or three atrazine applications before the 1991 ban.
+        The field was sampled 21 years after the ban.
+  - edge_id: krauthausen_depth_edge
+    subject: krauthausen_field
+    predicate: was sampled across
+    object: krauthausen_depth
+    evidence:
+    - reference: DOI:10.2134/jeq2013.12.0497
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Three cores from one 1.98 ha field at Krauthausen were divided into eight depth intervals
+        reaching 3 m. The farmer recalled two or three atrazine applications before the 1991 ban.
+        The field was sampled 21 years after the ban.
+  - edge_id: krauthausen_parent_edge
+    subject: krauthausen_depth
+    predicate: was associated with lower
+    object: krauthausen_parent
+    evidence:
+    - reference: DOI:10.2134/jeq2013.12.0497
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 3. Extractable parent atrazine was 0.15–0.20 µg/kg in the top layer and 0.01–0.02
+        µg/kg in the deepest layer. Topsoil concentrations were 2.3–3 times those in the comparison
+        samples from Selhausen, which the authors considered possible regional background.
+  - edge_id: krauthausen_variation_edge
+    subject: krauthausen_field
+    predicate: showed
+    object: krauthausen_variation
+    evidence:
+    - reference: DOI:10.2134/jeq2013.12.0497
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 3. Across the three cores, coefficients of variation within a depth interval ranged
+        from 0.07 to 0.36 for atrazine and from 0.24 to 0.65 for 2-hydroxy-atrazine. At 250–300 cm
+        the corresponding coefficients were 0.15 and 0.65.
+  - edge_id: krauthausen_stock_edge
+    subject: krauthausen_parent
+    predicate: contributed to the calculation of
+    object: krauthausen_stock
+    evidence:
+    - reference: DOI:10.2134/jeq2013.12.0497
+      evidence_source: COMPUTATIONAL
+      supports: SUPPORT
+      notes: With three assumed historical applications, the authors estimated that extractable parent
+        atrazine represented 0.01% of applied mass in the surface layer and 0.07% across the entire
+        profile. The number of applications was based on farmer recall.
+  - edge_id: krauthausen_scenario_edge
+    subject: krauthausen_stock
+    predicate: was used to estimate
+    object: krauthausen_scenario
+    evidence:
+    - reference: DOI:10.2134/jeq2013.12.0497
+      evidence_source: COMPUTATIONAL
+      supports: SUPPORT
+      notes: Assuming complete instantaneous release and mixing, the authors calculated 0.068 µg/L
+        beneath a representative treated hectare. Scaling by the 2.8% potential treatment area gave
+        about 0.002 µg/L across the aquifer. These are scenario outputs.
 curation_history:
 - timestamp: '2026-12-11T23:53:41Z'
   curator: codex-gpt-6
@@ -126,4 +222,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the plot-specific pesticide concentration and transformation evidence from Martinique.
     Scientific review 20261216T024448Z-martinique-pesticide-soil-field-trial.
+  llm_assisted: true
+- timestamp: '2026-12-17T16:46:11Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the observed soil profiles and distinguish the authors’ historical mass and groundwater
+    calculations from direct measurements. Scientific review 20261217T164546Z-zwischenscholle-field-soil-atrazine-depth-profile.
   llm_assisted: true
