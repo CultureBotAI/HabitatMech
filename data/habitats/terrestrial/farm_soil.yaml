@@ -395,6 +395,80 @@ causal_graphs:
       notes: Mean field penetration resistance over 10–20 cm depth increased with
         the number of passive wheel passes. The fitted slope was 0.090 MPa per pass
         (R² = 0.80, P = 0.039).
+- graph_id: urbana_farm_soil_fertility_treatment_density_porosity_and_water_infiltration
+  title: Organic amendments, bulk density and infiltration in in-ground vegetable
+    plots at Urbana
+  description: In a four-block experiment at Urbana, the organic amendment treatment
+    reduced bulk density and increased presaturated water infiltration in native farm
+    soil compared with mineral fertilizer. The investigators calculated porosity from
+    the measured bulk densities.
+  nodes:
+  - node_id: urbana_farm_owner
+    label: farm soil
+    node_type: HABITAT
+    grounding: ENVO:00005749
+  - node_id: urbana_farm_treatment
+    label: Organic fertility management or mineral fertilizer in native farm soil
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: urbana_farm_density
+    label: Bulk density of shallow farm-soil cores
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: urbana_farm_porosity
+    label: Soil porosity calculated from bulk density
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: urbana_farm_infiltration
+    label: Presaturated water infiltration rate in pepper and kale plots
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: urbana_farm_design_edge
+    subject: urbana_farm_owner
+    predicate: was managed under
+    object: urbana_farm_treatment
+    evidence:
+    - reference: DOI:10.2134/urbanag2018.06.0002
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In 2015 and 2016, Miernicki and colleagues compared vegetable plots on
+        the University of Illinois Sustainable Student Farm at Urbana. The two in-ground
+        treatments in the four-block randomized experiment were native soil with mineral
+        fertilizer and native soil with incorporated municipal compost and organic
+        amendments.
+  - edge_id: urbana_farm_density_edge
+    subject: urbana_farm_treatment
+    predicate: lowered the organic-treatment mean for
+    object: urbana_farm_density
+    evidence:
+    - reference: DOI:10.2134/urbanag2018.06.0002
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Across the two seasons, mean bulk density was 1.30 g/cm³ with mineral
+        fertilizer and 0.87 g/cm³ with the organic amendment treatment. Soil cores
+        extended to 7.6 cm. Table 7 reports different Tukey–Kramer groups for these
+        two treatments.
+  - edge_id: urbana_farm_porosity_edge
+    subject: urbana_farm_density
+    predicate: was used to calculate
+    object: urbana_farm_porosity
+    evidence:
+    - reference: DOI:10.2134/urbanag2018.06.0002
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Using the core bulk densities and an assumed particle density of 2.7
+        g/cm³, the authors calculated mean soil porosities of 52% with mineral fertilizer
+        and 67% with the organic amendment treatment.
+  - edge_id: urbana_farm_infiltration_edge
+    subject: urbana_farm_treatment
+    predicate: raised the organic-treatment mean for
+    object: urbana_farm_infiltration
+    evidence:
+    - reference: DOI:10.2134/urbanag2018.06.0002
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: After presaturating the soil, investigators measured water entry with
+        a modified double-ring infiltrometer in the pepper and kale quadrants. Pooled
+        infiltration rates averaged 226 mm/h with mineral fertilizer and 2,017 mm/h
+        in the organically amended plots. The two treatment means were in different
+        Tukey–Kramer groups.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -450,4 +524,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add field traffic comparisons in arable soil, distinguishing intact-core
     measurements from field penetration tests. Scientific review 20261217T022657Z-foulum-farm-soil-traction-and-pore-space.
+  llm_assisted: true
+- timestamp: '2026-12-17T06:09:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Record the randomized in-ground comparison and distinguish the core and
+    infiltration measurements from calculated porosity. Scientific review 20261217T060706Z-urbana-farm-soil-amendment-and-infiltration.
   llm_assisted: true
