@@ -138,6 +138,76 @@ causal_graphs:
       notes: Methods §2.3 and Table 2, slough. The authors marked the high-P concentration as significantly
         different from the control at the 0.05 criterion. The samples came from the field plots and
         were fractionated after collection.
+- graph_id: oostvaardersplassen_wetland_soil_nutrients_by_drawdown_history
+  title: Freshwater marsh soil nutrients three decades after drawdown at Oostvaardersplassen
+  description: In November 2021, marsh soils in the western sector of Oostvaardersplassen had lower
+    extractable ammonium and potassium than soils in the eastern sector. Only the western area had
+    undergone the managed 1987–1991 drawdown. The comparison spans two depths and one area per history.
+    The nitrate comparison was inconclusive.
+  nodes:
+  - node_id: ovp_wetland_owner
+    label: freshwater wetland soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.fc35741739
+  - node_id: ovp_wetland_history
+    label: Drawdown history of the western and eastern marsh soils
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: ovp_wetland_ammonium
+    label: Soil-extractable ammonium per litre of fresh soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: ovp_wetland_potassium
+    label: Potassium in the soil extract per litre of fresh soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: ovp_wetland_nitrate
+    label: Soil-extractable nitrate per litre of fresh soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: ovp_wetland_survey_edge
+    subject: ovp_wetland_owner
+    predicate: was sampled across
+    object: ovp_wetland_history
+    evidence:
+    - reference: DOI:10.1016/j.scitotenv.2024.172531
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the rain-fed Oostvaardersplassen freshwater marsh, a low dike separated the western
+        area drawn down from 1987 to 1991 from the eastern comparison area. In November 2021, two
+        transects per area each supplied five sampling positions in duplicate. The authors analyzed
+        the 0–10 and 20–30 cm soil intervals. The two histories each occurred in one part of the
+        same marsh.
+  - edge_id: ovp_wetland_ammonium_edge
+    subject: ovp_wetland_history
+    predicate: was associated with lower western-sector
+    object: ovp_wetland_ammonium
+    evidence:
+    - reference: DOI:10.1016/j.scitotenv.2024.172531
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Soil-extractable ammonium averaged 1,560 ± 1,594 µmol/L fresh soil in the western area
+        with a drawdown history and 3,467 ± 2,924 µmol/L fresh soil in the eastern area. Table S4
+        reports means ± SD across the sampled depths and locations and a mixed-model P < 0.001.
+  - edge_id: ovp_wetland_potassium_edge
+    subject: ovp_wetland_history
+    predicate: was associated with lower western-sector
+    object: ovp_wetland_potassium
+    evidence:
+    - reference: DOI:10.1016/j.scitotenv.2024.172531
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Potassium in the analyzed soil fraction averaged 7,648 ± 2,905 µmol/L fresh soil in
+        the former drawdown area and 12,324 ± 6,028 µmol/L fresh soil in the comparison area (mean
+        ± SD, Table S4, P = 0.002).
+  - edge_id: ovp_wetland_nitrate_edge
+    subject: ovp_wetland_history
+    predicate: had no statistically resolved difference in
+    object: ovp_wetland_nitrate
+    evidence:
+    - reference: DOI:10.1016/j.scitotenv.2024.172531
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Soil-extractable nitrate averaged 59.7 ± 110.6 µmol/L fresh soil in the former drawdown
+        area and 63.8 ± 278.0 µmol/L fresh soil in the comparison area (mean ± SD). The reported
+        drawdown-history comparison gave P = 0.131.
 curation_history:
 - timestamp: '2026-12-11T21:41:23Z'
   curator: codex-gpt-6
@@ -157,4 +227,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the Water Conservation Area 2B slough field treatment and the calcium-bound and easily
     exchangeable inorganic phosphorus contrasts. Scientific review 20261216T005519Z-everglades-wetland-soil-phosphorus.
+  llm_assisted: true
+- timestamp: '2026-12-17T02:14:34Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the November 2021 site comparison with both soil intervals, the two areas and the
+    exact Table S4 measurements. Scientific review 20261217T021410Z-oostvaardersplassen-wetland-soil-drawdown.
   llm_assisted: true
