@@ -141,6 +141,94 @@ causal_graphs:
         plots had mean redox potentials of 322.5 and 431.2 mV. At 10 cm the means were 271.4 and
         416.1 mV. The contrasts at both depths were significant in the organic field. The sandy field
         showed no significant redox contrast at either depth (Table 1).
+- graph_id: gahai_reserve_meadow_rainfall_and_soil_nitrogen
+  title: Rainfall supplementation, microbial biomass nitrogen and mineral nitrogen in Gahai reserve
+    meadow soil
+  description: At Gahai, plots receiving 25 mm of supplemental rain each week had a higher microbial
+    biomass nitrogen assay index and a smaller mineral nitrogen stock than ambient plots. On 30 June
+    the covered cores showed a net gain of mineral nitrogen in ambient plots and a net loss in the
+    weekly plots.
+  nodes:
+  - node_id: gahai_soil
+    label: nature reserve meadow soil
+    node_type: HABITAT
+    description: Sandy loam meadow soil from the experimental field at Gahai.
+    grounding: habitatmech:GOLD.c2022a596f
+  - node_id: gahai_weekly
+    label: Weekly supplemental rainfall in the Gahai meadow plots
+    node_type: EXPERIMENTAL_FACTOR
+    description: Weekly additions of 25 mm compared with ambient rainfall through the 2019 growing
+      season.
+  - node_id: gahai_mbn
+    label: Soil microbial biomass nitrogen assay index
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Aggregate fumigation-extraction estimate expressed in the unit printed in Table
+      1.
+  - node_id: gahai_stock
+    label: Soil mineral nitrogen stock per unit area
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Sum of the estimated ammonium-N and nitrate-N stocks per unit land area.
+  - node_id: gahai_net
+    label: Late-June net mineral nitrogen change in buried field cores
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Sign of the change in the combined ammonium-N and nitrate-N pools during the 15-day
+      field incubation.
+  edges:
+  - edge_id: gahai_plots
+    subject: gahai_soil
+    predicate: was_sampled_across
+    object: gahai_weekly
+    evidence:
+    - reference: DOI:10.1038/s41598-023-39267-3
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In 2019 the investigators established fifteen 2 × 2 m plots in one reserve meadow, three
+        per watering regime, with 2 m between plots. The ambient controls received natural rainfall.
+        From 27 May to early October the weekly treatment received 19 additional 25 mm events, totalling
+        475 mm. The other schedules added 225, 150 and 100 mm every two, three and four weeks, respectively.
+        The selected comparison combines total added water and event frequency. Treatment randomization
+        was unspecified.
+  - edge_id: gahai_biomass
+    subject: gahai_weekly
+    predicate: increased
+    object: gahai_mbn
+    evidence:
+    - reference: DOI:10.1038/s41598-023-39267-3
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 1 reports the microbial biomass nitrogen assay index as 0.08 ± 0.00 under ambient
+        rain and 0.10 ± 0.00 with weekly supplementation, in the published unit abs·g⁻¹. The values
+        are means and standard errors rounded to two decimals. The B and A groups differ at P < 0.05.
+        The paper describes a fumigation-extraction estimate but gives no mass conversion for this
+        table unit. The other schedules do not follow a monotonic trend.
+  - edge_id: gahai_stock
+    subject: gahai_weekly
+    predicate: decreased
+    object: gahai_stock
+    evidence:
+    - reference: DOI:10.1038/s41598-023-39267-3
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 3 gives an estimated mineral nitrogen stock of approximately 12.7 g N m⁻² under
+        ambient rain and 8.5 g N m⁻² under weekly watering. The figure shows the combined mineral
+        stock and its ammonium-N and nitrate-N components. The mineral nitrogen bars carry distinct
+        letters A and D and plot means with SD across three plots. The figure gives one soil stock
+        per treatment.
+  - edge_id: gahai_late_june
+    subject: gahai_weekly
+    predicate: changed_from_positive_to_negative
+    object: gahai_net
+    evidence:
+    - reference: DOI:10.1038/s41598-023-39267-3
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In both bottom panels of Figure 4 on 30 June, the 15-day net mineralization rate was
+        positive in ambient plots and negative in weekly watered plots. This is the change in summed
+        extractable ammonium-N and nitrate-N during field incubation, with roots and direct rainfall
+        excluded from the covered cores. The article labels the panels 0–10 and 10–20 cm but the
+        caption describes averaging across depths. The panel axes and Methods also disagree between
+        g and mg N kg⁻¹ d⁻¹. Both panels support the direction of the difference. Table 3 gives F
+        = 6.713, P < 0.01 for the overall treatment-by-depth term.
 curation_history:
 - timestamp: '2026-12-11T23:53:41Z'
   curator: codex-gpt-6
@@ -169,4 +257,10 @@ curation_history:
   action: REVISE_CAUSAL_GRAPH
   changes: Classify drentsche_aa_meadow_pores and drentsche_aa_meadow_redox as measured environmental
     parameters in the Drentsche Aa meadow soil study. Scientific review 20261216T111830Z-drentsche-meadow-measurement-types.
+  llm_assisted: true
+- timestamp: '2026-12-17T13:28:29Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the soil microbial biomass nitrogen index, areal mineral nitrogen stock and sign of
+    late-June net mineralization after weekly rain supplementation. Scientific review 20261217T132752Z-gahai-reserve-meadow-soil-rainfall.
   llm_assisted: true
