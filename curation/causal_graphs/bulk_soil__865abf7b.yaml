@@ -119,6 +119,104 @@ causal_graphs:
       notes: Base saturation in root-free soil was 58.6% in the fertilised plot versus 28.4% in the
         unfertilised plot at 0–3 cm. The corresponding values at 3–10 cm were 26.0% and 8.1%. Table
         2 marks both between-plot bulk-soil comparisons as significant.
+- graph_id: panama_forest_bulk_soil_throughfall_and_microbial_community_composition
+  title: Partial throughfall exclusion and microbial community composition in Panamanian forest bulk
+    soils
+  description: After 12–18 months of partial throughfall exclusion, bacterial and archaeal communities
+    in three nutrient-poor forest soils diverged from paired controls. The nutrient-rich Buena Vista
+    forest showed no comparable separation. Bulk soil water content at collection and total topsoil
+    microbial lipid biomass showed no detectable treatment effect.
+  nodes:
+  - node_id: panama_forest_bulk_owner
+    label: forest bulk soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.bcf29a5536
+  - node_id: panama_forest_bulk_shelter
+    label: Partial throughfall exclusion in paired forest plots
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: panama_forest_bulk_poor
+    label: Bacterial and archaeal communities at three nutrient-poor sites
+    node_type: COMMUNITY
+  - node_id: panama_forest_bulk_rich
+    label: Bacterial and archaeal community at nutrient-rich Buena Vista P13
+    node_type: COMMUNITY
+  - node_id: panama_forest_bulk_water
+    label: Bulk-soil volumetric water content at late sampling
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: panama_forest_bulk_total
+    label: Total microbial phospholipid fatty acids per unit topsoil organic carbon
+    node_type: CHEMICAL
+  - node_id: panama_forest_bulk_lipids
+    label: Gram-positive and Gram-negative bacterial lipid markers in topsoil
+    node_type: CHEMICAL
+  edges:
+  - edge_id: panama_forest_bulk_design_edge
+    subject: panama_forest_bulk_owner
+    predicate: was sampled under
+    object: panama_forest_bulk_shelter
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2022.108924
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Each of four Panamanian forests had four blocks, each pairing an exclusion plot with
+        a control. Shelters diverted about half the throughfall. Six cores per depth and plot were
+        pooled into two composite bulk-soil samples.
+  - edge_id: panama_forest_bulk_poor_sites_edge
+    subject: panama_forest_bulk_shelter
+    predicate: was associated with late divergence in the composition of
+    object: panama_forest_bulk_poor
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2022.108924
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At the early sampling the authors found no treatment–control difference in community
+        composition within sites. At the late sampling, prokaryotic communities in sheltered plots
+        diverged from paired controls at the three nutrient-poor forests. Buena Vista P12 showed
+        the clearest separation.
+  - edge_id: panama_forest_bulk_rich_site_edge
+    subject: panama_forest_bulk_shelter
+    predicate: showed no detectable late separation in the composition of
+    object: panama_forest_bulk_rich
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2022.108924
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At the late sampling, the nutrient-rich Buena Vista P13 forest showed no comparable
+        separation of its prokaryotic community from paired controls. P12 and P13 received similar
+        mean annual precipitation.
+  - edge_id: panama_forest_bulk_water_comparison_edge
+    subject: panama_forest_bulk_shelter
+    predicate: had no detectable effect on
+    object: panama_forest_bulk_water
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2022.108924
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Bulk-soil volumetric water content did not differ significantly between sheltered and
+        control plots when sampled after prolonged exclusion. This result applies to the sampling
+        occasion.
+  - edge_id: panama_forest_bulk_total_biomass_edge
+    subject: panama_forest_bulk_shelter
+    predicate: had no detectable effect on
+    object: panama_forest_bulk_total
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2022.108924
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the upper 10 cm after prolonged exclusion, the authors detected no significant treatment
+        effect on total microbial biomass estimated from phospholipid fatty acids and normalized
+        to soil organic carbon.
+  - edge_id: panama_forest_bulk_bacterial_markers_edge
+    subject: panama_forest_bulk_shelter
+    predicate: was associated with site-dependent trends in
+    object: panama_forest_bulk_lipids
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2022.108924
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Following prolonged exclusion, Gram-positive and Gram-negative lipid biomass estimates
+        in the upper 10 cm trended higher at Sherman Crane and Gigante and lower at both Buena Vista
+        sites relative to their controls. The study describes these as site-specific trends.
 curation_history:
 - timestamp: '2026-12-10T16:58:27Z'
   curator: codex-gpt-6
@@ -149,4 +247,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the Breuil-Chenue comparison of bulk-soil pH and base saturation under Douglas-fir.
     Scientific review 20261216T134212Z-breuil-chenue-forest-bulk-soil.
+  llm_assisted: true
+- timestamp: '2026-12-17T14:13:49Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the four-site Panamanian throughfall exclusion study to forest bulk soil. Scientific
+    review 20261217T141322Z-panama-forest-bulk-soil-throughfall.
   llm_assisted: true
