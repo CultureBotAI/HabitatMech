@@ -27,6 +27,12 @@ curation_history:
   changes: Append the Schuylkill County field comparison of mine-soil pH and total carbon under Compost
     1 and limestone plus fertilizer. Scientific review 20261216T031625Z-schuylkill-mine-soil.
   llm_assisted: true
+- timestamp: '2026-12-17T03:39:26Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add field measurements of bulk density, loss on ignition and clay-mode particle diameter.
+    Scientific review 20261217T033752Z-huff-run-mine-soil-spoil-chronosequence.
+  llm_assisted: true
 causal_graphs:
 - graph_id: mine_soil_moreira_grez2019_inoculum_response
   title: Commercial inoculum amendment increases the soil rewetting carbon dioxide response
@@ -168,3 +174,67 @@ causal_graphs:
       notes: Methods, p. 1191 and Table 2, p. 1192. The reported concentrations are in distinct statistical
         groups at α = 0.05. The combustion measurement includes carbon from multiple sources in the
         mine soil.
+- graph_id: huff_run_spoil_age_and_soil_physical_properties
+  title: Soil density, ignition loss and particle size along a coal-spoil hillside in Ohio
+  description: Soils on younger uphill spoil were denser and lost less mass on ignition than those
+    on older downhill spoil. Particle diameter within the clay-sized fraction also increased uphill.
+  nodes:
+  - node_id: huff_run_soil_owner
+    label: mine soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.17a7055549
+  - node_id: huff_run_soil_position
+    label: Hillside position and inferred spoil emplacement order
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: huff_run_soil_density
+    label: Greater dry bulk density uphill
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: huff_run_soil_loss
+    label: Lower ignition loss uphill
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: huff_run_soil_grain
+    label: Greater particle diameter within the clay-sized fraction uphill
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: huff_run_soil_transect_edge
+    subject: huff_run_soil_owner
+    predicate: was sampled along
+    object: huff_run_soil_position
+    evidence:
+    - reference: DOI:10.3390/soilsystems7020059
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Eleven soils on unreclaimed coal-spoil piles were sampled along one hillside in the
+        Huff Run watershed, Ohio. Historical mining progressed uphill, placing the older spoil downslope.
+  - edge_id: huff_run_soil_density_edge
+    subject: huff_run_soil_position
+    predicate: was associated with
+    object: huff_run_soil_density
+    evidence:
+    - reference: DOI:10.3390/soilsystems7020059
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Bulk dry density ranged from 0.96 to 1.50 g/cm³ and increased toward the higher, younger
+        piles (Spearman ρ = 0.864, P = 0.0006). The authors noted that the core at pile 9 did not
+        retain its integrity.
+  - edge_id: huff_run_soil_loss_edge
+    subject: huff_run_soil_position
+    predicate: was associated with
+    object: huff_run_soil_loss
+    evidence:
+    - reference: DOI:10.3390/soilsystems7020059
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Loss on ignition ranged from 5.93% to 21.55% by mass and decreased toward the higher,
+        younger piles (ρ = −0.809, P = 0.003). This measure approximates organic matter and can include
+        mass lost from minerals during heating.
+  - edge_id: huff_run_soil_diameter_edge
+    subject: huff_run_soil_position
+    predicate: was associated with
+    object: huff_run_soil_grain
+    evidence:
+    - reference: DOI:10.3390/soilsystems7020059
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Mean diameter within the clay-sized particle mode increased uphill (ρ = 0.845, P = 0.001).
+        The clay-sized proportion of the sample showed no significant overall trend (P = 0.5892).
