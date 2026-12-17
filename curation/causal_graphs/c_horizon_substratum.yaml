@@ -120,6 +120,104 @@ causal_graphs:
       notes: The 24 June 1998 means were 0.06 at the exposed C surface and 0.47 in the uncut forest
         (g CO₂ m⁻² h⁻¹, p < 0.05, Table 3). Across eight dates the means were 0.13 and 0.49 (Table
         4). These are chamber fluxes from the soil profile.
+- graph_id: finnish_boreal_c_horizon_mafic_minerals_and_buried_rock_weathering
+  title: Parent-material chemistry and buried-rock weathering in Finnish boreal C horizons
+  description: The 2023 study compared parent-material mineralogy with total calcium and magnesium
+    reported as oxides in the fine earth. The four granitic plots had mafic mineral proportions of
+    7–17%. Calcium oxide increased in rank with the mafic mineral fraction among the four granitic
+    sites with tabulated C horizons. Figure 6 displays the same ordering when its fifth, gabbro-site
+    point is included. Magnesium oxide also increased in rank with the mafic mineral fraction across
+    the four granitic sites with tabulated C horizons. Both series in Figure 6 share this ordering.
+    The authors reported a tendency for inserted rock in C horizons to weather faster at fertile
+    sites than at poor sites.
+  nodes:
+  - node_id: fincsoil_owner
+    label: boreal forest soil C horizon
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.3bbb8de388
+  - node_id: fincsoil_profiles
+    label: Four granitic forest plots with explicitly identified C horizons
+    node_type: HABITAT
+  - node_id: fincsoil_mafic
+    label: Proportion of mafic minerals in parent material
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: fincsoil_ca
+    label: Total calcium oxide concentration in C-horizon fine earth
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: fincsoil_mg
+    label: Total magnesium oxide concentration in C-horizon fine earth
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: fincsoil_bags
+    label: Crushed spectrolite buried in C horizons in the separate field experiment
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: fincsoil_trend
+    label: Weathering of buried rock at fertile versus poor sites
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: fincsoil_profiles_edge
+    subject: fincsoil_owner
+    predicate: was sampled in
+    object: fincsoil_profiles
+    evidence:
+    - reference: DOI:10.14214/sf.10648
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In four southern Finnish forest plots, Table 2 explicitly identifies the start of the
+        C horizon at 24 cm in Evo, 35 cm in Lapinjärvi, 36 cm in Tammela and 44 cm in Utti. A composite
+        sample represented each sampled horizon per plot.
+  - edge_id: fincsoil_mafic_edge
+    subject: fincsoil_profiles
+    predicate: differed in
+    object: fincsoil_mafic
+    evidence:
+    - reference: DOI:10.14214/sf.10648
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The 2023 study compared parent-material mineralogy with total calcium and magnesium
+        reported as oxides in the fine earth. The four granitic plots had mafic mineral proportions
+        of 7–17%.
+  - edge_id: fincsoil_ca_edge
+    subject: fincsoil_mafic
+    predicate: was positively associated with
+    object: fincsoil_ca
+    evidence:
+    - reference: DOI:10.14214/sf.10648
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Calcium oxide increased in rank with the mafic mineral fraction among the four granitic
+        sites with tabulated C horizons. Figure 6 displays the same ordering when its fifth, gabbro-site
+        point is included.
+  - edge_id: fincsoil_mg_edge
+    subject: fincsoil_mafic
+    predicate: was positively associated with
+    object: fincsoil_mg
+    evidence:
+    - reference: DOI:10.14214/sf.10648
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Magnesium oxide also increased in rank with the mafic mineral fraction across the four
+        granitic sites with tabulated C horizons. Both series in Figure 6 share this ordering.
+  - edge_id: fincsoil_bag_edge
+    subject: fincsoil_owner
+    predicate: was used for a field comparison with
+    object: fincsoil_bags
+    evidence:
+    - reference: DOI:10.1016/j.geoderma.2012.03.018
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: A separate Finnish experiment buried porous bags of crushed spectrolite in E, B and
+        C horizons. Study intervals were 10, 11 or 16 years. The response was weathering of the inserted
+        rock.
+  - edge_id: fincsoil_trend_edge
+    subject: fincsoil_bags
+    predicate: showed a reported tendency toward faster
+    object: fincsoil_trend
+    evidence:
+    - reference: DOI:10.1016/j.geoderma.2012.03.018
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors reported a tendency for inserted rock in C horizons to weather faster at
+        fertile sites than at poor sites.
 curation_history:
 - timestamp: '2026-12-11T02:27:42Z'
   curator: codex-gpt-6
@@ -134,4 +232,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the Hyytiälä exposed C-horizon versus uncut forest surface comparison. Scientific
     review 20261215T215745Z-boreal-c-horizon-field.
+  llm_assisted: true
+- timestamp: '2026-12-17T19:44:19Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the native C-horizon mineral comparisons and the reported fertility trend for separately
+    buried test rock. Scientific review 20261217T194302Z-finnish-boreal-c-horizon-parent-material-and-rock-weathering.
   llm_assisted: true
