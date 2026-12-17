@@ -1,0 +1,93 @@
+identifier: habitatmech:BACDIVE.27fe5ab8fb
+causal_graphs:
+- graph_id: zhao_maize_root_nitrogen_and_bacterial_composition
+  title: Nitrogen supply and bacterial communities in surface-sterilized maize roots
+  description: Field nitrogen supply accounted for 6% of variation in bacterial community composition
+    on analysis of surface-sterilized maize roots from Zhao County. The same samples showed no detectable
+    nitrogen effect on Shannon diversity. Host genotype also explained variation after the researchers
+    excluded sequences assigned to plant organelles.
+  nodes:
+  - node_id: zhao_maize_owner
+    label: Sterilized-plant-part
+    node_type: HABITAT
+    grounding: habitatmech:BACDIVE.27fe5ab8fb
+  - node_id: zhao_maize_roots
+    label: Surface-sterilized roots of flowering maize in Zhao County
+    node_type: HABITAT
+  - node_id: zhao_maize_nitrogen
+    label: Field nitrogen supply at zero added N or 240 kg N per hectare
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: zhao_maize_line
+    label: Four maize inbred lines grown in the trial
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: zhao_maize_composition
+    label: Relative bacterial community composition in maize root samples
+    node_type: QUALITY
+  - node_id: zhao_maize_shannon
+    label: Bacterial Shannon diversity within each root sample
+    node_type: QUALITY
+  edges:
+  - edge_id: zhao_maize_material_edge
+    subject: zhao_maize_owner
+    predicate: has_studied_example
+    object: zhao_maize_roots
+    evidence:
+    - reference: DOI:10.32604/phyton.2026.090808
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In summer 2024 in Zhao County, Hebei, Ren and colleagues sampled flowering maize roots
+        after removing the surrounding soil and surface-sterilizing the tissue. Three multi-plant
+        root composites per nitrogen regime and genotype gave 24 intended samples across four inbred
+        lines. Twenty-three root composites passed quality control.
+  - edge_id: zhao_maize_profile_edge
+    subject: zhao_maize_roots
+    predicate: had_measured_bacterial_composition
+    object: zhao_maize_composition
+    evidence:
+    - reference: DOI:10.32604/phyton.2026.090808
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Across the root samples, the reported mean relative abundances of Proteobacteria, Actinobacteriota
+        and Bacteroidota were 57.5%, 17.4% and 6.8%, respectively. These values describe the community
+        profiled in the root material by 16S rRNA gene sequencing.
+  - edge_id: zhao_maize_nitrogen_edge
+    subject: zhao_maize_nitrogen
+    predicate: accounted_for_variation_in
+    object: zhao_maize_composition
+    evidence:
+    - reference: DOI:10.32604/phyton.2026.090808
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Roots from plots receiving no added nitrogen or 240 kg N per hectare as urea differed
+        in bacterial community composition at flowering. After excluding sequences assigned to plant
+        organelles, nitrogen accounted for 6% of Bray–Curtis variation (PERMANOVA pseudo-F = 1.59,
+        P = 0.011). The analyses used relative sequence abundances.
+  - edge_id: zhao_maize_line_edge
+    subject: zhao_maize_line
+    predicate: accounted_for_variation_in
+    object: zhao_maize_composition
+    evidence:
+    - reference: DOI:10.32604/phyton.2026.090808
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: After excluding organelle sequences, maize inbred line accounted for 18% of Bray–Curtis
+        variation in root bacterial composition (pseudo-F = 1.50, P = 0.002). The genotype result
+        was sensitive to this filtering step. The nitrogen-by-genotype interaction had R² = 0.14,
+        pseudo-F = 1.14 and P = 0.127.
+  - edge_id: zhao_maize_shannon_edge
+    subject: zhao_maize_nitrogen
+    predicate: showed_no_detectable_main_effect_on
+    object: zhao_maize_shannon
+    evidence:
+    - reference: DOI:10.32604/phyton.2026.090808
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Shannon diversity in the root samples ranged from about 1.0 to 5.5. The two-way ANOVA
+        on the organelle-filtered root dataset detected no nitrogen main effect (F = 0.266, P = 0.613).
+curation_history:
+- timestamp: '2026-12-17T13:57:43Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Represent the observed root community responses and the within-sample diversity result,
+    with the sample counts and limits of the material assignment. Scientific review 20261217T135730Z-zhao-maize-root-nitrogen-and-community.
+  llm_assisted: true
