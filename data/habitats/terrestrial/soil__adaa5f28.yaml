@@ -153,6 +153,74 @@ causal_graphs:
       notes: Each of the three Bromélias interior soil composites had more extractable
         phosphorus than each of the three forest composites in Table 2. The preprint
         describes a field comparison.
+- graph_id: pindal_bare_cave_soil_carbon_gas_exchange
+  title: Carbon dioxide emission and methane uptake by bare soil in Pindal Cave
+  description: Bare alluvial soil inside Pindal Cave emitted carbon dioxide and took
+    up methane over the sampled daily cycles. Methane uptake was stronger in March
+    2019 than in two June surveys, when the cave air contained less methane.
+  nodes:
+  - node_id: pindal_soil_owner
+    label: cave soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.5aba47d0e6
+  - node_id: pindal_soil_surveys
+    label: Field surveys at the bare-soil collar
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: pindal_soil_carbon
+    label: Carbon dioxide
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: pindal_soil_methane
+    label: Methane
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: pindal_soil_ambient
+    label: Higher methane concentration in cave air
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: pindal_soil_design_edge
+    subject: pindal_soil_owner
+    predicate: was monitored during
+    object: pindal_soil_surveys
+    evidence:
+    - reference: DOI:10.1016/j.scitotenv.2022.154921
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: One fixed collar sampled bare soil inside Pindal Cave in Asturias. A
+        separate collar sampled a moonmilk deposit. The measurements below come from
+        the bare collar in zone C.
+  - edge_id: pindal_soil_co2_edge
+    subject: pindal_soil_surveys
+    predicate: showed net emission of
+    object: pindal_soil_carbon
+    evidence:
+    - reference: DOI:10.1016/j.scitotenv.2022.154921
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Mean carbon dioxide flux was +0.17 and +0.26 µmol m⁻² s⁻¹ in November
+        2017 and March 2019 during cave ventilation. Two June 2019 surveys during
+        stagnation yielded +0.16 and +0.15 µmol m⁻² s⁻¹. Positive values denote emission
+        to the cave air.
+  - edge_id: pindal_soil_ch4_edge
+    subject: pindal_soil_surveys
+    predicate: showed net uptake of
+    object: pindal_soil_methane
+    evidence:
+    - reference: DOI:10.1016/j.scitotenv.2022.154921
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Mean methane flux was −1.52 nmol m⁻² s⁻¹ in March 2019 and −0.82 and
+        −0.63 in the two June 2019 surveys. The negative means indicate net uptake
+        by the soil. Some individual readings in June were positive.
+  - edge_id: pindal_soil_covariation_edge
+    subject: pindal_soil_ambient
+    predicate: coincided with stronger uptake of
+    object: pindal_soil_methane
+    evidence:
+    - reference: DOI:10.1016/j.scitotenv.2022.154921
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Methane concentration in cave air averaged 1.71 ppm in the March survey,
+        when the soil took up more methane. Concentrations averaged 0.37 and 0.44
+        ppm in the two June surveys. Ventilation, date and air composition covaried.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -210,4 +278,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the Bromélias interior and elfin forest soil comparison with field
     evidence for both chemical measurements. Scientific review 20261215T214653Z-ibitipoca-cave-soil.
+  llm_assisted: true
+- timestamp: '2026-12-17T06:58:12Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Record the two measured gas fluxes and their sampling context. Scientific
+    review 20261217T065700Z-pindal-cave-soil-gas-exchange.
   llm_assisted: true
