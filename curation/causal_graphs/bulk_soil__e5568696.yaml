@@ -166,6 +166,91 @@ causal_graphs:
       supports: SUPPORT
       notes: In Figure 4a the 1–2 mm aggregates from retained grass and grass-to-arable plots share
         a significance group. Both size classes were rewetted to −100 hPa before the dispersion assay.
+- graph_id: therwil_agricultural_bulk_soil_community_rain_exclusion
+  title: Rain exclusion and microbial community composition in agricultural bulk soil at Therwil
+  description: Under complete spring and summer rain exclusion, between-row wheat soil was drier
+    and its fungal community composition differed from rainfed controls. The corresponding growing-season
+    test for prokaryotic composition was non-significant.
+  nodes:
+  - node_id: therwil_bulk_soil
+    label: agricultural bulk soil
+    node_type: HABITAT
+    description: Wheat inter-row topsoil in the DOK field trial.
+    grounding: habitatmech:GOLD.041f853bab
+  - node_id: therwil_bulk_shelter
+    label: Rain exclusion during wheat growth
+    node_type: EXPERIMENTAL_FACTOR
+    description: Paired shelter and rainfed subplots in three long-term farming systems.
+  - node_id: therwil_bulk_water
+    label: Bulk soil water content
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Water mass relative to dry soil mass at 0–15 cm.
+  - node_id: therwil_bulk_fungi
+    label: Fungal community in inter-row soil
+    node_type: COMMUNITY
+    description: Fungi in wheat-field bulk soil, compared using marker-based community dissimilarity.
+  - node_id: therwil_bulk_prok
+    label: Prokaryotic community in inter-row soil
+    node_type: COMMUNITY
+    description: Prokaryotes in the same bulk soil, compared using marker-based community dissimilarity.
+  edges:
+  - edge_id: therwil_bulk_field_design
+    subject: therwil_bulk_soil
+    object: therwil_bulk_shelter
+    predicate: was_studied_under
+    evidence:
+    - reference: DOI:10.1016/j.ejsobi.2024.103690
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Kost and colleagues paired rainfed and rain-sheltered subplots on opposite sides of
+        winter-wheat plots at the DOK long-term trial in Therwil, Switzerland. There were four replicate
+        plots in each of three farming systems and two water regimes, for 24 subplots. The shelters
+        were installed in November 2021 and received limited watering over winter. From 1 April through
+        14 July 2022, the sheltered subplots received no rain or irrigation. Both arms received 36
+        mm of water after harvest and shelter removal. At stem elongation, flowering and grain ripening,
+        the researchers collected three soil cores per subplot between wheat rows, to 15 cm depth.
+        Roots and their adhering soil were sampled separately. The same plots were observed over
+        time. Independent field replicates are the four paired plots per farming system. The paper
+        gives no random placement of the shelter within its plot.
+  - edge_id: therwil_bulk_water_response
+    subject: therwil_bulk_shelter
+    object: therwil_bulk_water
+    predicate: reduced
+    evidence:
+    - reference: DOI:10.1016/j.ejsobi.2024.103690
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The original Results summarize gravimetric soil water during the drought as 26% in controls
+        versus 9% under shelters. Figure 2 gives water mass per dry soil mass. The shelters also
+        warmed soil at 5 cm by 1.6 ± 0.4 °C and reduced photosynthetically active radiation by 28
+        ± 2%. Moisture had converged between treatments at the second post-rewetting survey, eleven
+        weeks after harvest.
+  - edge_id: therwil_bulk_fungal_response
+    subject: therwil_bulk_shelter
+    object: therwil_bulk_fungi
+    predicate: shifted_observed_composition_of
+    evidence:
+    - reference: DOI:10.1016/j.ejsobi.2024.103690
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: For the inter-row bulk soil during the three wheat growth stages, the fungal community
+        composition differed between water regimes (Table 1, Bray–Curtis PERMANOVA, F = 5.4, R² =
+        0.057, P = 0.0001). The water-by-farming-system and water-by-date interactions had P = 0.3042
+        and 0.0550. These statistics describe variation in relative community composition across
+        the season. They do not quantify a loss of fungal individuals.
+  - edge_id: therwil_bulk_prokaryote_test
+    subject: therwil_bulk_shelter
+    object: therwil_bulk_prok
+    predicate: showed_no_significant_overall_composition_effect_on
+    evidence:
+    - reference: DOI:10.1016/j.ejsobi.2024.103690
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The corresponding bulk-soil prokaryotic composition test gave F = 1.4, R² = 0.015, P
+        = 0.1297. The water-by-farming-system and water-by-date interactions gave P = 0.5698 and
+        0.6629. This is the prespecified compartment-specific PERMANOVA. A separate constrained discriminant
+        analysis separated samples by water regime, so the non-significant PERMANOVA does not exclude
+        differences under other analyses.
 curation_history:
 - timestamp: '2026-12-10T19:51:23Z'
   curator: codex-gpt-6
@@ -180,4 +265,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the measured six-year responses of the two aggregate-size classes to the agricultural
     bulk-soil record. Scientific review 20261216T070408Z-highfield-agricultural-aggregate-stability.
+  llm_assisted: true
+- timestamp: '2026-12-17T11:57:08Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add field rain-exclusion effects on gravimetric water and microbial community composition
+    in inter-row soil. Scientific review 20261217T115620Z-therwil-agricultural-bulk-soil-community.
   llm_assisted: true
