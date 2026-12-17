@@ -133,6 +133,58 @@ causal_graphs:
       notes: At 7 °C the wettest treatment, −8 kPa, showed lower stabilized respiration. The within-temperature
         test across all four matric potentials gave P = 0.0002. At 1 °C the authors detected no effect
         of matric potential on stabilized respiration.
+- graph_id: ontario_boreal_bulk_soil_disturbance_and_community_succession
+  title: Soil community succession in jack pine stands following wildfire and clearcut harvest
+  description: Bacterial composition differed between full-tree clearcut and wildfire stands at establishment.
+    From crown closure through late self-thinning, stage-matched tests did not detect a difference.
+    Fungal composition differed between clearcut and wildfire stands at all four comparable stages,
+    from establishment through late self-thinning (adjusted P < 0.05).
+  nodes:
+  - node_id: ontario_boreal_soil_owner
+    label: boreal forest bulk soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.a964ef903a
+  - node_id: ontario_boreal_soil_history
+    label: Stage-matched clearcut and wildfire-origin jack pine stands
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: ontario_boreal_soil_bacteria
+    label: Bacterial soil communities in full-tree clearcut and wildfire-origin stands
+    node_type: COMMUNITY
+  - node_id: ontario_boreal_soil_fungi
+    label: Fungal soil communities in full-tree clearcut and wildfire-origin stands
+    node_type: COMMUNITY
+  edges:
+  - edge_id: ontario_boreal_soil_sampling_edge
+    subject: ontario_boreal_soil_owner
+    predicate: was sampled across
+    object: ontario_boreal_soil_history
+    evidence:
+    - reference: DOI:10.1038/s41598-025-16373-y
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In 2017, investigators sampled jack pine stands in northwestern Ontario. They pooled
+        three bulk-soil replicates per site within each layer and combined sequence data across bryophyte,
+        organic and upper mineral layers to compare communities.
+  - edge_id: ontario_boreal_soil_bacterial_composition_edge
+    subject: ontario_boreal_soil_history
+    predicate: was associated at establishment with different composition of
+    object: ontario_boreal_soil_bacteria
+    evidence:
+    - reference: DOI:10.1038/s41598-025-16373-y
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Bacterial composition differed between full-tree clearcut and wildfire stands at establishment.
+        From crown closure through late self-thinning, stage-matched tests did not detect a difference.
+  - edge_id: ontario_boreal_soil_fungal_composition_edge
+    subject: ontario_boreal_soil_history
+    predicate: was associated at four stand stages with different composition of
+    object: ontario_boreal_soil_fungi
+    evidence:
+    - reference: DOI:10.1038/s41598-025-16373-y
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Fungal composition differed between clearcut and wildfire stands at all four comparable
+        stages, from establishment through late self-thinning (adjusted P < 0.05).
 curation_history:
 - timestamp: '2026-12-10T17:16:27Z'
   curator: codex-gpt-6
@@ -154,4 +206,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the measured laboratory responses to temperature and the wettest treatment at 7 °C.
     Scientific review 20261216T125026Z-sodankyla-boreal-bulk-soil-respiration.
+  llm_assisted: true
+- timestamp: '2026-12-17T01:57:22Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add stage-matched field comparisons of bacterial and fungal community composition after
+    wildfire and clearcut harvest. Scientific review 20261217T015604Z-ontario-boreal-forest-bulk-soil-disturbance.
   llm_assisted: true
