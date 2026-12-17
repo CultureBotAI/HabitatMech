@@ -25,6 +25,77 @@ source_attestations:
   source_label: Microbial fuel cells/MFC
   source_path: Engineered > Bioreactor > Microbial fuel cells/MFC
   notes: 3 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: jiaxing_paddy_soil_fuel_cell_cathode_position_and_voltage
+  title: Voltage at buried and air-facing cathodes in rice-paddy soil fuel cells
+  description: In planted paddy-soil fuel cells, the voltage with a buried rhizosphere
+    cathode briefly exceeded that with an air-facing cathode. Oxygenated and deoxygenated
+    additions produced different short-lived voltage responses.
+  nodes:
+  - node_id: jiaxing_rice_cell_owner
+    label: microbial fuel cell
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.cdf0160423
+  - node_id: jiaxing_rice_cell_setup
+    label: Planted and unplanted sediment fuel cells with buried and air-facing cathodes
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: jiaxing_rice_cell_load
+    label: Voltage across the two loaded circuits as the rice seedlings developed
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: jiaxing_rice_cell_pulse
+    label: Voltage transients after sequential additions near the buried cathode
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: jiaxing_rice_cell_root
+    label: Root-surface oxygen uptake and release measured in a separate chamber
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: jiaxing_rice_cell_design_edge
+    subject: jiaxing_rice_cell_owner
+    predicate: was_studied_in
+    object: jiaxing_rice_cell_setup
+    evidence:
+    - reference: DOI:10.1016/j.biortech.2011.10.040
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The authors ran planted and unplanted sediment microbial fuel cells containing
+        fresh paddy soil from Jiaxing, China. A common buried anode could be paired
+        with a cathode beside rice roots or with one at the air–water interface.
+  - edge_id: jiaxing_rice_cell_voltage_edge
+    subject: jiaxing_rice_cell_setup
+    predicate: showed_time_dependent_differences_in
+    object: jiaxing_rice_cell_load
+    evidence:
+    - reference: DOI:10.1016/j.biortech.2011.10.040
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In the activated-anode trial, voltage measured across the external resistor
+        in the planted device rose as the seedlings developed. During days 11–17 the
+        buried soil-cathode circuit exceeded the air-cathode circuit. The maxima in
+        that phase were 201 and 191 mV, respectively. The soil-cathode signal declined
+        after day 17.
+  - edge_id: jiaxing_rice_cell_pulse_edge
+    subject: jiaxing_rice_cell_setup
+    predicate: exhibited
+    object: jiaxing_rice_cell_pulse
+    evidence:
+    - reference: DOI:10.1016/j.biortech.2011.10.040
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: On day 20, addition of nutrient solution near the soil cathode produced
+        a 167 mV peak. A deoxygenated addition later the same day briefly brought
+        the measured voltage to −9 mV. These observations come from sequential additions.
+  - edge_id: jiaxing_rice_cell_oxygen_edge
+    subject: jiaxing_rice_cell_setup
+    predicate: was_interpreted_alongside
+    object: jiaxing_rice_cell_root
+    evidence:
+    - reference: DOI:10.1016/j.biortech.2011.10.040
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Separate microelectrode measurements near rice roots in a low-oxygen
+        solution showed oxygen uptake near the root tip and oxygen release farther
+        along the root. Those measurements characterized root surfaces outside the
+        fuel cells.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -46,3 +117,9 @@ curation_history:
     microbial fuel cell under ENVO:00002123 'bioreactor' (parent_mode ADD) for GOLD
     path 'Engineered > Bioreactor > Microbial fuel cells/MFC'; supported by microbial
     ecology literature (PMID 19246984; DOI:10.1038/nrmicro2113).
+- timestamp: '2026-12-17T14:03:35Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the source-scoped voltage comparison and distinguish it from the parallel
+    root oxygen measurements. Scientific review 20261217T140323Z-rice-root-oxygen-and-sediment-fuel-cell-voltage.
+  llm_assisted: true
