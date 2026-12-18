@@ -65,11 +65,13 @@ causal_graphs:
         is not marked significant for this crust type. Scraping changes several surface properties,
         so no isolated mediator is assigned.
 - graph_id: ansai_physical_crust_rainfall_simulation
-  title: Infiltration and sheet erosion after physical crust formation on Ansai silt loam
-  description: Silt loam from the cultivated 0–25 cm layer in Ansai County on the Loess Plateau
-    was repacked in laboratory plots. Antecedent rain at 0.5 mm/min struck one surface directly
-    and reached the reference through a 3-mm mesh. Both antecedent runs stopped at runoff onset.
-    About 20 h later the authors applied a common 45-minute, 1.5 mm/min storm at 15°.
+  title: Antecedent rainfall, crust properties and sheet flow on Ansai silt loam
+  description: Silt loam from the cultivated 0–25 cm layer in Ansai County on the Loess Plateau was
+    repacked in laboratory plots. Antecedent rain at 0.5 mm/min struck one surface directly and reached
+    the reference through a 3-mm mesh. Both antecedent runs stopped at runoff onset. About 20 h later
+    the authors applied a common 45-minute, 1.5 mm/min storm at 15°. Five direct-rain intensity levels,
+    including the 0.5 mm/min treatment, supplied the crust-density and thickness series. Subsequent
+    storm-average velocity and stream power were compared with the screened reference.
   nodes:
   - node_id: ansai_rainfall_physical_crust
     label: physical soil crust
@@ -91,6 +93,21 @@ causal_graphs:
     label: Sheet erosion rate from sediment in runoff
     node_type: ENVIRONMENTAL_PARAMETER
     description: Dried sediment mass in sampled plot runoff per unit area and time.
+  - node_id: ansai_antecedent_intensity
+    label: Five antecedent rain intensities on repacked silt loam
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: ansai_crust_density
+    label: Bulk density of the antecedent physical crust
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: ansai_crust_thickness
+    label: Thickness of the antecedent physical crust
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: ansai_mean_flow_velocity
+    label: Mean sheet-flow velocity during the common storm
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: ansai_calculated_stream_power
+    label: Calculated mean stream power during the common storm
+    node_type: ENVIRONMENTAL_PARAMETER
   edges:
   - edge_id: ansai_crust_tested_against_screened_reference
     subject: ansai_rainfall_physical_crust
@@ -127,6 +144,66 @@ causal_graphs:
       notes: Figure 2, right panel, final observations. Dry sediment carried in plot runoff gave
         an erosion rate of approximately 0.04 kg m⁻² min⁻¹ with the antecedent crust and 0.12 kg
         m⁻² min⁻¹ for the reference.
+  - edge_id: ansai_series_design
+    subject: ansai_rainfall_physical_crust
+    predicate: was_studied_across
+    object: ansai_antecedent_intensity
+    evidence:
+    - reference: DOI:10.3389/fenvs.2022.905045
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Methods, Figure 1 and Table 1 (pp. 3–4). Simulated antecedent rain struck repacked Ansai
+        silt loam at 0.5, 1.0, 1.5, 2.0 or 2.5 mm/min on a 5° slope. Rain stopped at runoff onset.
+        A separate 0.5 mm/min treatment used a screen. Crust properties and subsequent runoff were
+        measured on different plots.
+  - edge_id: ansai_series_density
+    subject: ansai_antecedent_intensity
+    predicate: showed_a_positive_fitted_trend_in
+    object: ansai_crust_density
+    evidence:
+    - reference: DOI:10.3389/fenvs.2022.905045
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Tables 1 and 2, density and significance letters (p. 4). Table 1 reports bulk densities
+        of 1.522, 1.528, 1.530, 1.532 and 1.540 g/cm³ in intensity order. All five carry the same pairwise
+        significance letter. The fitted slope across those treatments was positive (Table 2, R² = 0.9207,
+        P < 0.05). The screened reference was 1.200 g/cm³.
+  - edge_id: ansai_series_thickness
+    subject: ansai_antecedent_intensity
+    predicate: reduced
+    object: ansai_crust_thickness
+    evidence:
+    - reference: DOI:10.3389/fenvs.2022.905045
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Tables 1 and 2, thickness (p. 4). Crust thickness declined from 2.640 mm at 0.5 mm/min
+        to 2.284 mm at 2.5 mm/min. The endpoint groups have different significance letters. The linear
+        fit across all five treatments had R² = 0.8775 and P < 0.05.
+  - edge_id: ansai_series_speed
+    subject: ansai_crust_density
+    predicate: was_positively_associated_with
+    object: ansai_mean_flow_velocity
+    evidence:
+    - reference: DOI:10.3389/fenvs.2022.905045
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Methods and Figure 4 lower-left panel (pp. 4 and 6). Dye travel at two locations supplied
+        the velocity measurements during the common storm. The authors report average flow velocities
+        8–29% above the screened reference for the five antecedent-crust treatments. Figure 4 gives
+        R² = 0.7944 for the regression against the relative increase in crust bulk density.
+  - edge_id: ansai_series_power
+    subject: ansai_crust_density
+    predicate: was_positively_associated_with
+    object: ansai_calculated_stream_power
+    evidence:
+    - reference: DOI:10.3389/fenvs.2022.905045
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Equation 1, Figure 4 lower-right panel and adjoining Results (pp. 4 and 6). The authors
+        calculated stream power from the specific weight of water, hydraulic radius, slope gradient
+        and flow velocity. Figure 4 gives R² = 0.8276 for the relation between percentage increases
+        in bulk density and average stream power. The text gives a 15–70% increase in stream power.
+        The lowest plotted central estimate in Figure 4 is about 23% and the highest about 70%.
 - graph_id: marsala_vineyard_surface_crusting_and_field_infiltration
   title: Rainfall-associated surface crusting and soil water entry in a Marsala vineyard
   description: A physical crust developed between vine rows after September rainfall. Field ring
@@ -324,4 +401,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the crust–soil interface enzyme comparisons for physical and lichen-covered soil in
     the Incheh Borun field plot. Scientific review 20261217T210819Z-incheh-borun-physical-crust-soil-enzyme-activities.
+  llm_assisted: true
+- timestamp: '2026-12-18T13:58:02Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Extend the Ansai graph with the five-level rainfall series, its crust dimensions, measured
+    velocity and calculated stream power. Scientific review 20261218T135616Z-ansai-rainfall-intensity-crust-density-and-sheet-flow.
   llm_assisted: true
