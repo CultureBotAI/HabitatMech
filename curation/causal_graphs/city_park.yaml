@@ -246,6 +246,77 @@ causal_graphs:
       notes: The predominantly fungal lipid marker 18:2ω6 averaged 24.65 µg/g dry soil under deciduous
         trees in young parks and 111.03 µg/g in old parks. This chemical marker does not distinguish
         fungal species.
+- graph_id: krakow_park_trail_distance_and_soil_compaction
+  title: Path distance and the depth of compacted soil in ten Kraków city parks
+  description: Kostrakiewicz-Gierałt et al. sampled one path in each of ten Kraków parks during July
+    2021. Each path contributed ten pairs of plots. The near plot began 10 cm from the path edge
+    and its partner was 2 m farther from the near plot. The study also sampled ten urban forests.
+    The penetrometer reached compacted soil at a mean depth of 16.9 cm in near-path park plots and
+    24.8 cm in the paired farther plots. The analysis of both parks and forests identified an interaction
+    between distance and site type (F = 4.23, P ≤ 0.05). In the parks, the near and farther plots
+    both averaged 0.12 mS/cm. The distance main effect in the joint analysis of parks and forests
+    had P = 0.44.
+  nodes:
+  - node_id: kps_owner
+    label: city park soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.046cccd783
+  - node_id: kps_factor
+    label: Distance of a park soil plot from the edge of a path
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: kps_depth
+    label: Depth at which compacted park soil began
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: kps_conductivity
+    label: Field electrical conductivity of park soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: kps_ph
+    label: Park topsoil pH
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: kps_design_edge
+    subject: kps_owner
+    predicate: was studied under
+    object: kps_factor
+    evidence:
+    - reference: DOI:10.3390/ijerph19095621
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Kostrakiewicz-Gierałt et al. sampled one path in each of ten Kraków parks during July
+        2021. Each path contributed ten pairs of plots. The near plot began 10 cm from the path edge
+        and its partner was 2 m farther from the near plot. The study also sampled ten urban forests.
+  - edge_id: kps_depth_edge
+    subject: kps_factor
+    predicate: was associated with a deeper compacted layer farther from the path for
+    object: kps_depth
+    evidence:
+    - reference: DOI:10.3390/ijerph19095621
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The penetrometer reached compacted soil at a mean depth of 16.9 cm in near-path park
+        plots and 24.8 cm in the paired farther plots. The analysis of both parks and forests identified
+        an interaction between distance and site type (F = 4.23, P ≤ 0.05).
+  - edge_id: kps_conductivity_edge
+    subject: kps_factor
+    predicate: gave the same reported mean at both distances for
+    object: kps_conductivity
+    evidence:
+    - reference: DOI:10.3390/ijerph19095621
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the parks, the near and farther plots both averaged 0.12 mS/cm. The distance main
+        effect in the joint analysis of parks and forests had P = 0.44.
+  - edge_id: kps_ph_edge
+    subject: kps_factor
+    predicate: showed no statistically detectable near-to-far change in
+    object: kps_ph
+    evidence:
+    - reference: DOI:10.3390/ijerph19095621
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Soil from the upper 10 cm was collected in two of the ten plot pairs per park for chemical
+        analysis. Mean pH was 6.2 near the path and 6.4 farther away. The reported park-specific
+        comparison had P = 0.71.
 curation_history:
 - timestamp: '2026-12-11T23:53:41Z'
   curator: codex-gpt-6
@@ -271,4 +342,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the stratified field comparisons and the measured denominators. Scientific review
     20261217T103526Z-helsinki-lahti-city-park-microbial-biomass.
+  llm_assisted: true
+- timestamp: '2026-12-18T00:07:32Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the study-specific comparisons and reference each measured endpoint. Scientific review
+    20261218T000714Z-krakow-park-path-distance-and-soil-compaction.
   llm_assisted: true
