@@ -31,6 +31,12 @@ curation_history:
   changes: Append the Valtorto before–after and three-treatment contrasts with their field and analytical
     sampling units and dates. Scientific review 20261216T235258Z-valtorto-shrubland-soil-repellency.
   llm_assisted: true
+- timestamp: '2026-12-18T00:01:13Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add heather-soil warming and prior summer drought comparisons for the measured microbial
+    N, P and C pools. Scientific review 20261217T235935Z-brandbjerg-heather-shrub-soil-nutrients.
+  llm_assisted: true
 causal_graphs:
 - description: A laboratory rewetting pulse in root-removed shrubland soil was followed by increased
     carbon dioxide release during the first hours. The graph represents the measured intervention
@@ -218,3 +224,126 @@ causal_graphs:
         67% in burned plots (group a), 27% in undisturbed unburned plots and 20% in clipped unburned
         plots (both group b). Read from Fig. 6.5; three plots per condition with five within-plot
         readings. A reading was positive when a water drop had still to infiltrate within five seconds.
+- graph_id: brandbjerg_heather_soil_winter_microbial_nutrient_changes
+  title: Winter changes in microbial nutrient pools of heather soil after field climate treatments
+    at Brandbjerg
+  description: Nighttime warming lowered the net winter change in microbial nitrogen and phosphorus
+    in soil from heather patches. Soil from plots exposed to drought in the preceding summer lost
+    less microbial carbon over the same winter.
+  nodes:
+  - node_id: brandbjerg_heather_soil_owner
+    label: shrubland soil
+    node_type: HABITAT
+    description: Topsoil collected directly below the heather shrubs at Brandbjerg.
+    grounding: habitatmech:GOLD.d4baa2c1f1
+  - node_id: brandbjerg_heather_soil_warming
+    label: Nighttime warming of the heather plots
+    node_type: EXPERIMENTAL_FACTOR
+    description: Passive nighttime field warming and an ambient comparison in the factorial experiment.
+  - node_id: brandbjerg_heather_soil_drought
+    label: Summer drought history of the heather plots
+    node_type: EXPERIMENTAL_FACTOR
+    description: Five weeks of summer rain exclusion before removal of intact heather-soil blocks
+      in November.
+  - node_id: brandbjerg_heather_soil_nitrogen
+    label: Net change in microbial biomass nitrogen
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Final minus initial microbial N normalized by soil organic matter and incubation
+      duration.
+  - node_id: brandbjerg_heather_soil_phosphorus
+    label: Net change in microbial biomass phosphorus
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Final minus initial microbial P normalized by soil organic matter and incubation
+      duration.
+  - node_id: brandbjerg_heather_soil_carbon
+    label: Net change in microbial biomass carbon
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Final minus initial microbial C normalized by soil organic matter and incubation
+      duration.
+  edges:
+  - edge_id: brandbjerg_heather_soil_warming_setup
+    subject: brandbjerg_heather_soil_owner
+    predicate: was_studied_under
+    object: brandbjerg_heather_soil_warming
+    evidence:
+    - reference: DOI:10.1007/s11104-009-0118-7
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At Brandbjerg, Denmark, the field team collected intact 0–5 cm topsoil below Calluna
+        vulgaris shrubs in each experimental plot. The heather and the adjoining Deschampsia grass
+        grew in a mixed temperate heath. Their soils were sampled and analyzed separately. The heather
+        patches supply the shrubland soil here. The eight combinations of nighttime warming, summer
+        drought and elevated atmospheric CO₂ were laid out in six blocks. Each block held two CO₂
+        octagons with four warming-by-drought plots each, giving 48 field plots. Each plot provided
+        one initial heather-soil subsample and one unplanted heather-soil pot. The two additional
+        planted pots served the separate plant experiment. The soil blocks included the existing
+        litter and roots at collection. The investigators sorted out roots and litter for analysis.
+        Treatments began in October 2005. The drought lasted five weeks from late June to early August
+        2006, when the top 20 cm contained about 5% water by volume in drought plots and 17% in other
+        plots. The unplanted soil pots were buried level with the field soil from November 2006 to
+        May 2007. The drought contrast during this winter incubation therefore concerns the preceding
+        summer treatment. Passive warming raised temperature at 2 cm depth by approximately 1 °C.
+  - edge_id: brandbjerg_heather_soil_drought_setup
+    subject: brandbjerg_heather_soil_owner
+    predicate: was_sampled_after
+    object: brandbjerg_heather_soil_drought
+    evidence:
+    - reference: DOI:10.1007/s11104-009-0118-7
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At Brandbjerg, Denmark, the field team collected intact 0–5 cm topsoil below Calluna
+        vulgaris shrubs in each experimental plot. The heather and the adjoining Deschampsia grass
+        grew in a mixed temperate heath. Their soils were sampled and analyzed separately. The heather
+        patches supply the shrubland soil here. Treatments began in October 2005. The drought lasted
+        five weeks from late June to early August 2006, when the top 20 cm contained about 5% water
+        by volume in drought plots and 17% in other plots. The unplanted soil pots were buried level
+        with the field soil from November 2006 to May 2007. The drought contrast during this winter
+        incubation therefore concerns the preceding summer treatment. Passive warming raised temperature
+        at 2 cm depth by approximately 1 °C. The factorial comparison included unsheltered plots
+        in the same experimental blocks.
+  - edge_id: brandbjerg_heather_soil_n_warming
+    subject: brandbjerg_heather_soil_warming
+    predicate: decreased
+    object: brandbjerg_heather_soil_nitrogen
+    evidence:
+    - reference: DOI:10.1007/s11104-009-0118-7
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 2e gives approximately +1.2 and −2.5 µg microbial N g⁻¹ soil organic matter d⁻¹
+        for ambient and warmed-only heather soil, respectively. The main effect of warming on the
+        soil-only rate in the factorial model had P=0.0156. The investigators estimated microbial
+        N, P and C by fumigation and extraction. They divided the final minus initial microbial pool
+        per g soil organic matter by 187 days. A negative rate denotes a net loss from the measured
+        microbial pool over that interval. The study did not separate gross production, uptake and
+        turnover.
+  - edge_id: brandbjerg_heather_soil_p_warming
+    subject: brandbjerg_heather_soil_warming
+    predicate: decreased
+    object: brandbjerg_heather_soil_phosphorus
+    evidence:
+    - reference: DOI:10.1007/s11104-009-0118-7
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 2g gives approximately −0.55 and −2.5 µg microbial P g⁻¹ soil organic matter
+        d⁻¹ for ambient and warmed-only heather soil, respectively. The main warming effect had P=0.0122.
+        The figure also marks a drought-by-CO₂ tendency (P<0.10). The investigators estimated microbial
+        N, P and C by fumigation and extraction. They divided the final minus initial microbial pool
+        per g soil organic matter by 187 days. A negative rate denotes a net loss from the measured
+        microbial pool over that interval. The study did not separate gross production, uptake and
+        turnover.
+  - edge_id: brandbjerg_heather_soil_c_drought
+    subject: brandbjerg_heather_soil_drought
+    predicate: increased
+    object: brandbjerg_heather_soil_carbon
+    evidence:
+    - reference: DOI:10.1007/s11104-009-0118-7
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In Figure 2h the ambient and drought-only means are approximately −47 and −37 µg microbial
+        C g⁻¹ soil organic matter d⁻¹. All eight treatment combinations had negative mean net rates.
+        The drought main effect across the factorial experiment (P=0.0189) indicates a smaller winter
+        loss of microbial C after summer drought. The summer rain exclusion preceded both endpoint
+        samples. The investigators estimated microbial N, P and C by fumigation and extraction. They
+        divided the final minus initial microbial pool per g soil organic matter by 187 days. A negative
+        rate denotes a net loss from the measured microbial pool over that interval. The study did
+        not separate gross production, uptake and turnover.
