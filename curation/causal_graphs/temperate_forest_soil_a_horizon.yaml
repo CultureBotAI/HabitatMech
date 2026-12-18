@@ -48,6 +48,12 @@ curation_history:
   changes: Point the assay and inhibitor relationships to the residual gas percentage; bind the fitted
     constant to its year and horizon. Scientific review 20261218T051813Z-steigerwald-ah-residual-headspace-chloromethane.
   llm_assisted: true
+- timestamp: '2026-12-18T10:10:17Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Add the measured soil mass, carbon concentration and exchangeable aluminium contrasts
+    and the calculated per-area carbon stock to the existing field study. Scientific review 20261218T100911Z-allegheny-hardwood-a-horizon-liming-carbon-and-aluminium.
+  llm_assisted: true
 causal_graphs:
 - description: On 12 July 2016 Chaignaud et al. sampled Ah soil at three locations in the beech-dominated
     Steigerwald forest, Germany, and pooled the material for laboratory microcosms. Gas chromatography
@@ -122,11 +128,13 @@ causal_graphs:
     node_type: ENVIRONMENTAL_PARAMETER
   title: Headspace chloromethane remaining over pooled Steigerwald Ah soil
 - graph_id: allegheny_hardwoods_a_horizon_long_term_liming
-  title: A single limestone application increased A-horizon thickness, pH and exchangeable calcium
-    in northern hardwood stands
+  title: Long-term effects of dolomitic lime on mass, carbon and exchangeable ions in Allegheny hardwood
+    A horizons
   description: In 2016, approximately three decades after plots received dolomitic limestone, their
     A horizons were thicker and had higher pH and exchangeable calcium than unlimed plots in the
-    same northern hardwood stands.
+    same northern hardwood stands. Limed plots had more dry A-horizon soil and a larger calculated
+    carbon stock per unit of ground area. Carbon concentration had no significant treatment difference.
+    Exchangeable aluminium concentration was lower in the limed plots.
   nodes:
   - node_id: allegheny_ah_owner
     label: temperate forest soil A horizon
@@ -144,6 +152,18 @@ causal_graphs:
   - node_id: allegheny_ah_ca
     label: Exchangeable calcium concentration in the mineral A horizon in 2016
     node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: allegheny_ah_mass
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Dry A-horizon soil mass per sampled ground area
+  - node_id: allegheny_ah_carbon_concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Total carbon concentration per dry mass of A-horizon soil
+  - node_id: allegheny_ah_carbon_stock
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Calculated total carbon stock of the A horizon per ground area
+  - node_id: allegheny_ah_aluminium
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Exchangeable aluminium concentration in A-horizon soil
   edges:
   - edge_id: allegheny_ah_study_edge
     subject: allegheny_ah_owner
@@ -190,6 +210,53 @@ causal_graphs:
       notes: Table 1 and its unit footnote. Least-squares mean exchangeable calcium in the A horizon
         was 18.3 cmol of charge per kg in limed plots and 1.9 in unlimed plots (P < 0.001). These
         values are concentrations, distinct from the calcium mass per area in Table 2.
+  - edge_id: allegheny_ah_mass_contrast
+    subject: allegheny_ah_lime
+    predicate: increased
+    object: allegheny_ah_mass
+    evidence:
+    - reference: DOI:10.1139/cjfr-2021-0246
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 1 gives mean dry A-horizon soil mass of 96.3 ± 18.6 g per 100 cm² in unlimed plots
+        and 182.1 ± 35.5 in limed plots (least-squares means ± SE, P = 0.016). Each of four forest
+        stands supplied four plots per treatment. The genetic-horizon comparison was made in 2016,
+        31 years after treatment.
+  - edge_id: allegheny_ah_carbon_concentration_contrast
+    subject: allegheny_ah_lime
+    predicate: had_no_significant_effect_on
+    object: allegheny_ah_carbon_concentration
+    evidence:
+    - reference: DOI:10.1139/cjfr-2021-0246
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: A-horizon carbon concentrations were 11.9 ± 1.6% in unlimed plots and 10.5 ± 1.6% in
+        limed plots in 2016 (Table 1, least-squares means ± SE, P = 0.242). These concentrations
+        describe carbon per unit of soil mass.
+  - edge_id: allegheny_ah_carbon_stock_contrast
+    subject: allegheny_ah_lime
+    predicate: increased
+    object: allegheny_ah_carbon_stock
+    evidence:
+    - reference: DOI:10.1139/cjfr-2021-0246
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 2 gives calculated total carbon stocks of 759.8 ± 110.2 g C/m² in unlimed plots
+        and 1,741.8 ± 246.1 g C/m² in limed plots (least-squares means ± SE, P < 0.001). The investigators
+        multiplied measured concentrations by the corresponding sampled horizon mass per area. The
+        2016 comparison covers the full genetic A horizon, which was thicker on limed plots.
+  - edge_id: allegheny_ah_aluminium_contrast
+    subject: allegheny_ah_lime
+    predicate: decreased
+    object: allegheny_ah_aluminium
+    evidence:
+    - reference: DOI:10.1139/cjfr-2021-0246
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Exchangeable aluminium concentration was 1.42 ± 0.34 cmol of charge/kg in unlimed A
+        horizons and 0.03 ± 0.01 in limed A horizons (Table 1, least-squares means ± SE, P < 0.001).
+        The corresponding area-based estimates were 0.86 ± 0.27 and 0.05 ± 0.02 g Al/m² (Table 2,
+        P < 0.001).
 - graph_id: chippewa_hardwood_a_horizon_earthworm_invasion_fronts
   title: Mineral A-horizon thickness, density and organic matter across four earthworm invasion fronts
   description: A horizons were generally thicker where local earthworm biomass was greater. Dry bulk
