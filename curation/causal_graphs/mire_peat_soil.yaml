@@ -43,6 +43,12 @@ curation_history:
   changes: Represent bulk CO₂ production as a measured gas rate and restrict the Victor Fen headspace
     comparison to the site-resolved 4 °C measurements. Scientific review 20261218T033604Z-victor-mire-peat-surface-headspace-carbon-dioxide.
   llm_assisted: true
+- timestamp: '2026-12-18T12:10:59Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the year-17 field chemistry and its seasonal comparisons, with the probe limit and
+    stock assumptions. Scientific review 20261218T121022Z-storflaket-mire-peat-snow-and-mercury-stocks.
+  llm_assisted: true
 causal_graphs:
 - graph_id: mire_peat_preston2012_surface_co2_response
   title: 'Mire peat soil: surface-peat CO2 responses to temperature and headspace treatment'
@@ -306,3 +312,115 @@ causal_graphs:
         of the bog. The within-type comparisons gave P < 0.001, P = 0.004 and P = 0.526, respectively.
         The bog therefore showed the enzyme and phenolic differences in the absence of a detectable
         pH difference.
+- graph_id: storflaket_17year_snow_experiment_peat_mercury_stocks
+  title: Peat mercury concentrations and stocks after 17 years of experimental snow accumulation
+    at Storflaket
+  description: In 2022, soil beneath all six snow-fenced plots at Storflaket had thawed beyond a
+    metre by September. Across the two sampling visits, neither the total mercury stock nor the methylmercury
+    stock in the overlying peat showed a statistically resolved treatment difference. The study reports
+    separate seasonal contrasts.
+  nodes:
+  - node_id: storflaket_hg_owner
+    label: mire peat soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.3839b46c20
+  - node_id: storflaket_hg_cores
+    label: Peat profiles sampled at Storflaket in 2022
+    node_type: HABITAT
+  - node_id: storflaket_hg_snow
+    label: Seventeen winters of fenced snow accumulation or ambient snow
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: storflaket_hg_thaw
+    label: Depth to frozen ground beneath the plots in 2022
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: storflaket_hg_concs
+    label: Total mercury and methylmercury concentrations in the top 30 cm of dry peat
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: storflaket_hg_total
+    label: Estimated total mercury stock per square metre of mire peat
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: storflaket_hg_methyl
+    label: Estimated methylmercury stock per square metre of mire peat
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: storflaket_hg_example_edge
+    subject: storflaket_hg_owner
+    predicate: is exemplified by
+    object: storflaket_hg_cores
+    evidence:
+    - reference: DOI:10.3389/fenvc.2025.1715512
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Haugk et al. sampled peat at the Storflaket mire in northern Sweden. In June and September
+        2022, they took one core per plot in each of the same 12 plots. Peat samples were collected
+        at 5 cm intervals and analyzed by dry mass. The underlying mineral soil and the water of
+        local ponds were separate materials.
+  - edge_id: storflaket_hg_experiment_edge
+    subject: storflaket_hg_cores
+    predicate: were sampled under
+    object: storflaket_hg_snow
+    evidence:
+    - reference: DOI:10.3389/fenvc.2025.1715512
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Starting in 2005, six of twelve field plots received seasonal snow fences to accumulate
+        additional winter snow. The other six had ambient snow. Each of the 12 plots supplied one
+        core on June 11–12 and another on September 3, 2022. These 24 profiles represent two visits
+        to the same plots. Peat metal stocks were estimated from depth-specific concentrations, dry
+        bulk density and depth to mineral material. Where that interface was unreached, the calculation
+        assumed a 0.90 m peat layer.
+  - edge_id: storflaket_hg_thaw_edge
+    subject: storflaket_hg_snow
+    predicate: led to deeper September thaw observed in
+    object: storflaket_hg_thaw
+    evidence:
+    - reference: DOI:10.3389/fenvc.2025.1715512
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 1 and Figure 2. The spring depth to frozen ground ranged from 0.22 to 0.36 m in
+        controls and from 0.28 to 0.72 m in snow-fenced plots. In September all six fenced plots
+        had thawed beyond the 1 m probe. Five controls reached frozen ground at 0.59–0.63 m. Additional
+        probing in the pit gave 1.05 m in the sixth control. Thaw could extend below the peat into
+        the underlying mineral material.
+  - edge_id: storflaket_hg_surface_edge
+    subject: storflaket_hg_snow
+    predicate: yielded no statistically resolved combined-visit difference in
+    object: storflaket_hg_concs
+    evidence:
+    - reference: DOI:10.3389/fenvc.2025.1715512
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Supplementary Tables S4 and S5. For the top 0–30 cm of dry peat, total mercury averaged
+        66 ± 17 ng/g in controls and 71 ± 33 ng/g in snow-fenced plots (mean ± SD, P = 0.67). Methylmercury
+        averaged 0.24 ± 0.067 and 0.35 ± 0.19 ng/g, respectively (P = 0.051). These comparisons group
+        the two 2022 sampling visits. They found no statistically resolved treatment difference at
+        the stated 0.05 level.
+  - edge_id: storflaket_hg_total_edge
+    subject: storflaket_hg_snow
+    predicate: yielded no statistically resolved combined-visit difference in
+    object: storflaket_hg_total
+    evidence:
+    - reference: DOI:10.3389/fenvc.2025.1715512
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 1 and Supplementary Table S5. The mean estimated total mercury stock in peat was
+        7.9 ± 3.4 mg/m² under ambient snow and 7.4 ± 2.7 mg/m² under snow fencing (mean ± SD, both
+        visits, P = 0.74). In September alone the groups differed (P = 0.037). The six rounded Table
+        1 entries per arm average approximately 10.1 and 7.2 mg/m², respectively. The Discussion
+        describes the reverse direction for this seasonal contrast. The combined result does not
+        distinguish treatment means.
+  - edge_id: storflaket_hg_methyl_edge
+    subject: storflaket_hg_snow
+    predicate: yielded a June difference and no statistically resolved combined-visit difference
+      in
+    object: storflaket_hg_methyl
+    evidence:
+    - reference: DOI:10.3389/fenvc.2025.1715512
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 1 and Supplementary Table S5. Mean estimated methylmercury stocks were 0.029 ±
+        0.012 mg/m² in control peat and 0.059 ± 0.048 mg/m² in fenced peat (mean ± SD, both visits,
+        P = 0.057). The June-only comparison yielded P = 0.032. The six rounded stock values per
+        group average approximately 0.023 and 0.053 mg/m², respectively. The September-only comparison
+        yielded P = 0.32. The chemical measurements establish concentrations and derived stocks,
+        without measuring a methylation rate.
