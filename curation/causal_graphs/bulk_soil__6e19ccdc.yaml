@@ -184,6 +184,87 @@ causal_graphs:
       supports: SUPPORT
       notes: Fungal composition differed between clearcut and wildfire stands at all four comparable
         stages, from establishment through late self-thinning (adjusted P < 0.05).
+- graph_id: aheden_pine_girdling_and_root_free_soil_carbon
+  title: Tree girdling and carbon in root-free boreal forest soil at Åheden
+  description: Girdling pines reduced extractable dissolved organic carbon and microbial biomass
+    C:N in both treatments. The August treatment also showed a significant decline in microbial biomass
+    carbon by September.
+  nodes:
+  - node_id: ahg_owner
+    label: boreal forest bulk soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.a964ef903a
+  - node_id: ahg_mor
+    label: Root-free organic F and H horizon material from the Åheden pine plots
+    node_type: HABITAT
+  - node_id: ahg_girdle
+    label: June or August tree girdling compared with intact control plots
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: ahg_carbon
+    label: Estimated microbial biomass carbon in root-free soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: ahg_extract
+    label: Salt-extractable dissolved organic carbon in unfumigated soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: ahg_ratio
+    label: Microbial biomass carbon-to-nitrogen ratio in sampled soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: ahg_sample_edge
+    subject: ahg_owner
+    predicate: was represented by
+    object: ahg_mor
+    evidence:
+    - reference: DOI:10.1046/j.1469-8137.2002.00417.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The investigators collected five composites of ten cores per plot in the organic F and
+        H horizons of a Scots pine stand. They removed roots by hand. The sampling unit for treatment
+        comparisons was the plot.
+  - edge_id: ahg_allocation_edge
+    subject: ahg_mor
+    predicate: was sampled after experimental
+    object: ahg_girdle
+    evidence:
+    - reference: DOI:10.1046/j.1469-8137.2002.00417.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Nine 900 m² plots were divided among three blocks. Three plots were girdled in early
+        June, three in mid-August and three retained intact trees. All soil samples were collected
+        on 12 September 2000.
+  - edge_id: ahg_biomass_edge
+    subject: ahg_girdle
+    predicate: reduced late-treatment
+    object: ahg_carbon
+    evidence:
+    - reference: DOI:10.1046/j.1469-8137.2002.00417.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Compared with controls, fumigation–extraction estimates of microbial biomass carbon
+        were 41% lower one month after August girdling (P < 0.05). The June treatment was 23% lower
+        after three months and did not differ significantly from controls.
+  - edge_id: ahg_doc_edge
+    subject: ahg_girdle
+    predicate: lowered
+    object: ahg_extract
+    evidence:
+    - reference: DOI:10.1046/j.1469-8137.2002.00417.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Extractable dissolved organic carbon in unfumigated soil was 49% lower after June girdling
+        and 41% lower after August girdling than in control plots. The endpoint was a salt-extractable
+        pool in sampled soil.
+  - edge_id: ahg_ratio_edge
+    subject: ahg_girdle
+    predicate: lowered
+    object: ahg_ratio
+    evidence:
+    - reference: DOI:10.1046/j.1469-8137.2002.00417.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Microbial biomass C:N was lower in both girdling treatments than in controls (P < 0.05),
+        with a significant block effect. Microbial biomass nitrogen did not differ significantly
+        among treatments.
 curation_history:
 - timestamp: '2026-12-10T17:16:27Z'
   curator: codex-gpt-6
@@ -217,4 +298,10 @@ curation_history:
   action: REVISE_CAUSAL_GRAPH
   changes: Record the three numerical contrasts and distinguish the archive count from the count
     printed in Figure 2. Scientific review 20261218T053632Z-hyytiala-boreal-soil-bag-nitrogen.
+  llm_assisted: true
+- timestamp: '2026-12-18T19:51:04Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add experimental girdling contrasts for microbial biomass carbon, extractable dissolved
+    carbon and microbial C:N in the root-free mor horizon. Scientific review 20261218T194947Z-aheden-boreal-bulk-soil-carbon-after-pine-girdling.
   llm_assisted: true
