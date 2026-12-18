@@ -115,6 +115,15 @@ causal_graphs:
   - node_id: hubbard_brook_mineral_soil_ph
     label: Time course of pH in the top 10 cm of mineral soil
     node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: hubbard_brook_exchangeable_al
+    label: Exchangeable aluminum pools across three soil horizons
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: hubbard_brook_mineral_ca
+    label: Exchangeable calcium pool and base saturation in the upper mineral soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: hubbard_brook_exchange_capacity
+    label: Effective cation exchange capacity of upper and lower organic horizons
+    node_type: ENVIRONMENTAL_PARAMETER
   edges:
   - edge_id: hubbard_brook_calcium_silicate_field_treatment
     subject: hubbard_brook_temperate_soil
@@ -161,6 +170,45 @@ causal_graphs:
       notes: In the 0–10 cm mineral soil, mean pH measured in water fell from 3.96
         in 1998 to 3.79 in 2000 and 3.73 in 2002, then reached 4.04 in 2006 and 4.16
         in 2010 (Table 2).
+  - edge_id: hubbard_brook_exchangeable_al_trajectory
+    subject: hubbard_brook_calcium_silicate
+    predicate: was followed by horizon-specific changes in
+    object: hubbard_brook_exchangeable_al
+    evidence:
+    - reference: DOI:10.2136/sssaj2014.03.0114
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 2. Between 1998 and 2010, mean exchangeable aluminum declined from
+        9.6 to 3.4 kmol of charge per hectare in the Oa horizon and from 30.5 to 22.2
+        in the top 10 cm of mineral soil. The baseline and final means differed within
+        each of these horizons (P < 0.05). In the combined Oi and Oe horizons, all
+        five survey means shared the same significance letter.
+  - edge_id: hubbard_brook_mineral_ca_trajectory
+    subject: hubbard_brook_calcium_silicate
+    predicate: was followed by a transient rise in
+    object: hubbard_brook_mineral_ca
+    evidence:
+    - reference: DOI:10.2136/sssaj2014.03.0114
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 2. In 0–10 cm mineral soil, mean exchangeable calcium increased
+        from 3.2 kmol of charge per hectare in 1998 to 8.6 in 2006. The 2010 mean
+        of 3.7 shared the baseline significance letter. Mean base saturation was 12%,
+        28% and 19% in the same three years, respectively. Each of those base-saturation
+        means differed from the other two (P < 0.05).
+  - edge_id: hubbard_brook_exchange_capacity_trajectory
+    subject: hubbard_brook_calcium_silicate
+    predicate: was followed by opposing changes in
+    object: hubbard_brook_exchange_capacity
+    evidence:
+    - reference: DOI:10.2136/sssaj2014.03.0114
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 2. From 1998 to 2010 the mean effective cation exchange capacity
+        increased from 6.3 to 13.0 kmol of charge per hectare in the combined Oi and
+        Oe horizons, while the Oa horizon declined from 21.0 to 10.1. The two years
+        differed within each horizon (P < 0.05). The reported tests compare years
+        separately within each horizon.
 - graph_id: harvard_forest_soil_nitrogen_addition_and_methane_uptake
   title: Nitrogen addition and net methane uptake by soil in two temperate forest
     stands
@@ -477,4 +525,10 @@ curation_history:
   changes: Add the experimentally applied rainfall sequence and the measured runoff
     and sediment export from the forest plots and comparison surfaces. Scientific
     review 20261218T092734Z-hunsruck-laacher-see-temperate-forest-soil-runoff-and-erosion.
+  llm_assisted: true
+- timestamp: '2026-12-18T22:46:22Z'
+  curator: codex-gpt-6
+  action: UPDATE_CAUSAL_GRAPH
+  changes: Extend the field graph with the horizon-specific aluminum, mineral calcium
+    and exchange-capacity comparisons in Table 2. Scientific review 20261218T224422Z-hubbard-brook-forest-soil-base-saturation-and-exchangeable-acidity.
   llm_assisted: true
