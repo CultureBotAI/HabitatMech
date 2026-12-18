@@ -299,6 +299,101 @@ causal_graphs:
       supports: SUPPORT
       notes: Across the four post-wetting intervals, the fraction of weekly CO₂ released was positively
         related to community bacterial growth estimated in parallel incubations.
+- graph_id: sedgwick_grassland_soil_rewetting_and_carbon14_pulse
+  title: Grassland surface soil releases a short pulse of tracer-enriched carbon dioxide after rewetting
+  description: Rewetting briefly increased respiration and the carbon-14 enrichment of respired CO₂.
+    Unfumigated soil yielded more extractable organic carbon while measured microbial biomass carbon
+    showed no significant change.
+  nodes:
+  - node_id: sgrw_owner
+    label: grassland soil
+    node_type: HABITAT
+    grounding: ENVO:00005750
+  - node_id: sgrw_rewet
+    label: Drying and rewetting of Sedgwick grassland surface soil
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: sgrw_rate
+    label: Peak soil respiration rate
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: sgrw_amount
+    label: Carbon respired over six days
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: sgrw_label
+    label: Release of carbon-14 in respired carbon dioxide
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: sgrw_extract
+    label: Salt-extractable organic carbon in unfumigated soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: sgrw_biomass
+    label: Extractable microbial biomass carbon and its tracer enrichment
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: sgrw_material_edge
+    subject: sgrw_owner
+    predicate: was sampled for
+    object: sgrw_rewet
+    evidence:
+    - reference: DOI:10.2136/sssaj2003.7980
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The study used the upper 0–10 cm of annual grassland at Sedgwick Reserve. This clay
+        loam had pH 6.5 in water, 2% total carbon and 0.2% total nitrogen. Four replicate soil samples
+        were monitored through drying and rewetting in the laboratory.
+  - edge_id: sgrw_peak_edge
+    subject: sgrw_rewet
+    predicate: transiently increased
+    object: sgrw_rate
+    evidence:
+    - reference: DOI:10.2136/sssaj2003.7980
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Grassland soil respiration rose by up to 370% relative to its rate before drying. Respiration
+        returned to the earlier rate after approximately 5–6 days in both soil types.
+  - edge_id: sgrw_amount_edge
+    subject: sgrw_rewet
+    predicate: increased
+    object: sgrw_amount
+    evidence:
+    - reference: DOI:10.2136/sssaj2003.7980
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Grassland samples released 36 µg CO₂-C per gram of soil in the six days after rewetting,
+        compared with 29 µg per gram across an equivalent predrying interval. The authors estimated
+        the excess by subtraction at 7 µg per gram.
+  - edge_id: sgrw_label_edge
+    subject: sgrw_rewet
+    predicate: transiently increased
+    object: sgrw_label
+    evidence:
+    - reference: DOI:10.2136/sssaj2003.7980
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Radiolabelled carbon release returned to its predrying rate in approximately 1–3 days.
+        Immediately after rewetting, the carbon-14 enrichment of respired CO₂ was 2–3 times its predrying
+        value. These reported ranges cover the grassland and oak soils.
+  - edge_id: sgrw_extract_edge
+    subject: sgrw_rewet
+    predicate: increased
+    object: sgrw_extract
+    evidence:
+    - reference: DOI:10.2136/sssaj2003.7980
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In grassland soil, organic carbon in unfumigated extracts rose from about 20 µg C per
+        gram of soil one day before drying to about 45 µg C per gram immediately after rewetting
+        (Fig. 5a, approximate bar heights). Extractable carbon-14 enrichment showed no significant
+        change across the three harvests (Fig. 5b).
+  - edge_id: sgrw_biomass_edge
+    subject: sgrw_rewet
+    predicate: yielded no detectable difference in
+    object: sgrw_biomass
+    evidence:
+    - reference: DOI:10.2136/sssaj2003.7980
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In both soils, the extractable microbial biomass carbon and its tracer enrichment showed
+        no significant difference between the day before drying and immediately after rewetting.
+        This comparison measures the extractable pool.
 curation_history:
 - timestamp: '2026-09-04T00:00:00Z'
   curator: codex
@@ -361,4 +456,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Record the response to rewetting and the observed association between measurements from
     the parallel assays. Scientific review 20261218T024130Z-california-grassland-soil-wetting-growth-and-respiration.
+  llm_assisted: true
+- timestamp: '2026-12-18T17:46:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add gas flux, radiotracer and carbon pool measurements from the Sedgwick annual grassland
+    soil experiment. Scientific review 20261218T174436Z-sedgwick-grassland-soil-rewetting-and-carbon-isotope-pulse.
   llm_assisted: true
