@@ -268,6 +268,65 @@ causal_graphs:
         Al and Si in the coatings, with an approximate atomic ratio of two to one. The spectrum and
         image pertain to the coating. The separately reported bulk extract at 70 cm in H4 contained
         13 g Al/kg and 7 g Si/kg by oxalate extraction.
+- graph_id: san_gerardo_cloud_forest_c_horizon_suction_and_water_retention
+  title: Water retained by tropical forest C-horizon soil under imposed suction
+  description: Increasing suction reduced the water remaining in intact samples from the gravelly
+    cloud-forest C horizon. The C material retained less water than neighboring forest Bw and buried
+    Ab material at the same imposed suctions.
+  nodes:
+  - node_id: gerardo_retention_owner
+    label: tropical forest soil C horizon
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.c1dd680dc7
+  - node_id: gerardo_retention_suction
+    label: Increasing suction applied to intact cloud-forest soil
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: gerardo_retention_water
+    label: Water content at equilibrium in the gravelly C horizon
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: gerardo_retention_contrast
+    label: Horizon differences in water retained at common suctions
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: gerardo_retention_suction
+    subject: gerardo_retention_owner
+    predicate: was_tested_under
+    object: gerardo_retention_suction
+    evidence:
+    - reference: DOI:10.1017/CBO9780511778384.054
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Tobón and colleagues sampled the gravelly sand C horizon beneath mature montane cloud
+        forest near San Gerardo, Costa Rica. They saturated intact samples and weighed them after
+        equilibration at successive levels of suction. The Methods describe three samples per site
+        and depth, with 392 samples across the forest. Figure 52.3a gives no separate count or error
+        bars for the forest C series.
+  - edge_id: gerardo_retention_water
+    subject: gerardo_retention_suction
+    predicate: decreased
+    object: gerardo_retention_water
+    evidence:
+    - reference: DOI:10.1017/CBO9780511778384.054
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: On the forest C-horizon curve in Figure 52.3a (cross symbols), volumetric water content
+        was about 0.71 cm³/cm³ at the initial plotted point and 0.47–0.48, 0.38, 0.29 and 0.23–0.24
+        cm³/cm³ after equilibration at approximately 1, 10, 100 and 1500 kPa of suction. Applied
+        suctions come from the Methods and the plotted horizontal axis is log₁₀ pressure head in
+        cm. The symbols represent measurements. The continuous line is a fitted function.
+  - edge_id: gerardo_retention_contrast
+    subject: gerardo_retention_suction
+    predicate: revealed
+    object: gerardo_retention_contrast
+    evidence:
+    - reference: DOI:10.1017/CBO9780511778384.054
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At approximately 1 and 100 kPa, the forest C horizon retained about 0.47–0.48 and 0.29
+        cm³/cm³. The corresponding measured symbols for the forest Bw horizon read about 0.71 and
+        0.47 cm³/cm³, and for the buried Ab horizon about 0.73 and 0.55 cm³/cm³ (Figure 52.3a). These
+        are descriptive comparisons among separately collected horizons at common laboratory suctions.
+        The figure gives no test for the contrasts.
 curation_history:
 - timestamp: '2026-12-15T10:40:53Z'
   curator: codex-gpt-6
@@ -293,4 +352,10 @@ curation_history:
   changes: Retain both disc-infiltration observations and incorporate the independently monitored
     soil-water series, field conductivity profile and catchment-level association. Scientific review
     20261218T094657Z-san-gerardo-forest-c-horizon-hydraulic-conductivity.
+  llm_assisted: true
+- timestamp: '2026-12-18T11:54:07Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add soil water content after equilibration at four imposed suctions and the comparison
+    with neighboring forest horizons. Scientific review 20261218T115318Z-san-gerardo-forest-c-horizon-pressure-and-retained-water.
   llm_assisted: true
