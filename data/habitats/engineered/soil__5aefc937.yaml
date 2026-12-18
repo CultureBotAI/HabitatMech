@@ -76,9 +76,11 @@ causal_graphs:
 - graph_id: kleve_growth_chamber_grassland_soil_nitrogen_addition
   title: Nitrogen addition increased extractable soil nitrogen and nitrous oxide emissions
     from planted pots
-  description: After 100 days, grassland soil in the highest fertilizer treatment
-    contained more extractable inorganic and organic nitrogen than the control. The
-    planted pots also released more nitrous oxide over the experiment.
+  description: At 100 days, pots receiving 340 kg N ha⁻¹ had higher extractable inorganic
+    N and a higher calculated extractable organic N concentration than unfertilized
+    pots. Cumulative N₂O–N efflux over the experiment was higher at 340 than at 0
+    or 85 kg N ha⁻¹. All pots contained ryegrass sod and Ah soil from one grassland
+    plot.
   nodes:
   - node_id: kleve_chamber_soil_owner
     label: plant growth chamber soil
@@ -89,13 +91,20 @@ causal_graphs:
       soil
     node_type: EXPERIMENTAL_FACTOR
   - node_id: kleve_chamber_soil_pools
-    label: Higher concentrations of extractable inorganic and organic nitrogen in
-      soil at final harvest
+    label: Extractable inorganic nitrogen in pot soil at day 100
     node_type: ENVIRONMENTAL_PARAMETER
+    description: Sum of nitrate-N, nitrite-N and ammonium-N measured in an unfumigated
+      soil extract, expressed as µg N per g soil.
   - node_id: kleve_chamber_soil_flux
-    label: Higher cumulative nitrous oxide emissions from planted soil pots over 100
-      days
+    label: Cumulative soil–air nitrous oxide nitrogen efflux over 100 days
     node_type: ENVIRONMENTAL_PARAMETER
+    description: Area-normalized N₂O–N efflux for the planted pots, derived from the
+      chamber time series and reported as µmol m⁻² per 100 days.
+  - node_id: kleve_chamber_soil_organic_n
+    label: Calculated extractable organic nitrogen in pot soil at day 100
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Total extractable nitrogen minus extractable inorganic nitrogen,
+      expressed as µg N per g soil.
   edges:
   - edge_id: kleve_chamber_soil_setting_edge
     subject: kleve_chamber_soil_owner
@@ -113,29 +122,45 @@ causal_graphs:
         over 100 days.
   - edge_id: kleve_chamber_soil_pool_edge
     subject: kleve_chamber_soil_treatment
-    predicate: increased at the highest addition
+    predicate: increased_at_340_versus_zero_kg_N_per_ha
     object: kleve_chamber_soil_pools
     evidence:
     - reference: DOI:10.3390/s17071483
       evidence_source: LABORATORY
       supports: SUPPORT
-      notes: At the final harvest, the soil in the highest nitrogen treatment contained
-        a mean of 12.8 micrograms of extractable inorganic N per gram, compared with
-        8.9 in the control. Extractable organic N averaged 34.5 and 22.8 micrograms
-        per gram, respectively. The control and highest treatment differed significantly
-        for both measurements (Table 2, seven replicates).
+      notes: Table 2 gives mean inorganic N concentrations of 8.9 ± 1.9, 10.0 ± 1.2,
+        9.6 ± 2.1 and 12.8 ± 3.1 µg N g⁻¹ soil under 0, 85, 170 and 340 kg applied
+        N ha⁻¹, respectively (mean ± SD, seven pots per arm). Methods §2.4 identifies
+        the measured constituents as nitrate, nitrite and ammonium. The four Tukey
+        groups are b, ab, ab and a (P ≤ 0.05).
   - edge_id: kleve_chamber_soil_emission_edge
     subject: kleve_chamber_soil_treatment
-    predicate: increased at the highest addition
+    predicate: increased_at_340_versus_zero_and_85_kg_N_per_ha
     object: kleve_chamber_soil_flux
     evidence:
     - reference: DOI:10.3390/s17071483
       evidence_source: LABORATORY
       supports: SUPPORT
-      notes: Over 100 days the pots receiving the largest addition emitted significantly
-        more cumulative nitrous oxide than the unfertilized pots and those receiving
-        85 kg N per hectare (Figure 4A, Results section 3.3). The authors note that
-        the gas measurements could have missed short peaks just after fertilization.
+      notes: Figure 4A gives approximate medians of 4.8, 4.8, 7.4 and 8.5 × 10³ µmol
+        N₂O–N m⁻² per 100 days under 0, 85, 170 and 340 kg applied N ha⁻¹. Each of
+        seven planted pots per treatment contributed a cumulative estimate from the
+        31 noon measurement occasions. Results §3.3 reports that the 340 treatment
+        exceeded the control and 85 treatments. The 170 treatment had no reported
+        significant pairwise difference. Short-lived emission peaks between measurements
+        could affect the estimated totals.
+  - edge_id: kleve_chamber_soil_extractable_organic_n_edge
+    subject: kleve_chamber_soil_treatment
+    predicate: increased_at_340_versus_zero_kg_N_per_ha
+    object: kleve_chamber_soil_organic_n
+    evidence:
+    - reference: DOI:10.3390/s17071483
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The authors subtracted inorganic N from total extractable N in unfumigated
+        soil extracts (Methods §2.4). Table 2 gives 22.8 ± 4.3, 25.8 ± 4.2, 25.6 ±
+        4.7 and 34.5 ± 9.4 µg N g⁻¹ soil under 0, 85, 170 and 340 kg applied N ha⁻¹,
+        respectively (mean ± SD, seven pots per arm). The four Tukey groups are b,
+        ab, ab and a (P ≤ 0.05).
 - graph_id: ingleborough_growth_chamber_soil_drought_and_recovery
   title: Drought and recovery alter microbial biomass and lipid markers in root-adhering
     growth chamber soil
@@ -338,4 +363,11 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the planted soil and moisture treatment, the measured soil microbial
     C pool, and the soil community lipid pool and ratio. Scientific review 20261217T142002Z-holcus-rumex-growth-chamber-soil-drought.
+  llm_assisted: true
+- timestamp: '2026-12-18T01:41:00Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Represent extractable inorganic N and calculated extractable organic N
+    separately, and specify cumulative nitrous oxide nitrogen loss per soil area and
+    time interval. Scientific review 20261218T013940Z-kleve-growth-chamber-soil-nitrogen-pools-and-efflux.
   llm_assisted: true
