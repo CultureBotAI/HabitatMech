@@ -17,56 +17,81 @@ source_attestations:
   source_path: Environmental > Terrestrial > Soil > Coastal area > Acid sulfate soil
 causal_graphs:
 - graph_id: coastal_acid_sulfate_soil_microbial_leaching
-  title: Microbial acceleration of coastal acid sulfate soil leaching
-  description: Aerated reactor experiments with partially oxidized coastal soil from
-    Risofladan, Finland, at 22 +/- 1 degrees C and initial pH 4.2. Community-level
-    effects do not identify a responsible species or enzyme.
+  title: Iron concentrations and pH in slurries of partially oxidized Risöfladan coastal
+    soil
+  description: Wu et al. compared three aerated laboratory treatments of partially
+    oxidized material from 130 cm at the Risöfladan coastal acid sulfate soil field,
+    Finland. Table 1 experiments 3–5 and Figure 2 use the same eight-day series. Each
+    arm began at measured pH 4.2 ± 0.1. Figure 2 and the Methods give 4.2, although
+    the Table 1 caption gives an initial setting of 3. Means and SDs are from replicate
+    reactors, with n = 2–5 across treatments. The individual reactor counts per arm
+    are unspecified.
   nodes:
   - node_id: acidophile_enrichment
     label: addition of soil-derived acidophile enrichment cultures
     node_type: EXPERIMENTAL_FACTOR
   - node_id: iron_release
-    label: iron released from sulfide minerals
-    node_type: BIOLOGICAL_PROCESS
-    description: Total leached iron includes soluble and secondary precipitated iron.
+    label: Acid-extractable iron concentration in the soil slurry
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The acid-extracted slurry contained dissolved iron and previously
+      precipitated iron that the analytical extraction redissolved. The method excludes
+      iron remaining in unoxidized pyrite. Table 1 reports concentrations in mM. It
+      does not give a mineral-specific dissolution rate, an exported field mass or
+      the amount of iron present in solution alone.
   - node_id: acidification
-    label: soil slurry acidification
-    node_type: BIOLOGICAL_PROCESS
+    label: Measured soil slurry pH
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: A time series of pH measurements over eight days in the three partially
+      oxidized soil arms.
   - node_id: microbial_inhibition
-    label: thymol inhibition of soil microbial activity
+    label: Addition of thymol to the uninoculated soil slurry
     node_type: EXPERIMENTAL_FACTOR
   edges:
   - edge_id: enrichment_accelerates_iron_release
     subject: acidophile_enrichment
-    predicate: increases
+    predicate: had_a_higher_day_eight_mean_for
     object: iron_release
     evidence:
     - reference: DOI:10.1111/1574-6941.12084
       supports: SUPPORT
       evidence_source: LABORATORY
-      notes: Wu et al. 2013, Results, Fig. 2a. Inoculation increased total leached
-        iron at day 8 relative to both uninoculated treatments (P = 0.02).
+      notes: Table 1 and Figure 2a give mean ± SD initial and day-eight acid-extractable
+        iron of 27.1 ± 2.7 and 39.1 ± 3.6 mM with enrichment, 21.9 ± 1.9 and 26.6
+        ± 3.5 mM without addition, and 18.6 ± 4.4 and 23.9 ± 3.4 mM with thymol. The
+        Results report day-eight ANOVA P = 0.02. The starting concentrations differ.
+        The paper gives no pairwise P values or baseline-adjusted test. Day-eight
+        supernatant Fe means in the same order were 0.4 ± 0.0, 0.5 ± 0.3 and 0.1 ±
+        0.1 mM. The acid-extracted slurry contained dissolved iron and previously
+        precipitated iron that the analytical extraction redissolved. The method excludes
+        iron remaining in unoxidized pyrite. Table 1 reports concentrations in mM.
+        It does not give a mineral-specific dissolution rate, an exported field mass
+        or the amount of iron present in solution alone.
   - edge_id: enrichment_accelerates_acidification
     subject: acidophile_enrichment
-    predicate: accelerates
+    predicate: showed_an_earlier_decline_in
     object: acidification
     evidence:
     - reference: DOI:10.1111/1574-6941.12084
       supports: SUPPORT
       evidence_source: LABORATORY
-      notes: Results, Fig. 2b. Enriched cultures accelerated the pH decline in partially
-        oxidized soil.
+      notes: The enriched soil showed an earlier pH decline in Figure 2b. Around day
+        one the plotted means were approximately 3.8 with enrichment and 4.45 without
+        addition. Both conditions reached the same mean pH at day eight (3.0 ± 0.1
+        and 3.0 ± 0.2, respectively). No point-specific significance test is reported
+        for the plotted pH means.
   - edge_id: microbial_inhibition_suppresses_acidification
     subject: microbial_inhibition
-    predicate: suppresses
+    predicate: retained_a_higher_day_eight_mean_for
     object: acidification
     evidence:
     - reference: DOI:10.1111/1574-6941.12084
       supports: SUPPORT
       evidence_source: LABORATORY
-      notes: Results, experiment 3, Fig. 2b. Thymol-treated slurry lacked the acidification
-        seen with indigenous microbes. Initial abiotic oxidation still occurred; microbial
-        activity is not required for every oxidation step.
+      notes: Table 1 reports pH 4.2 ± 0.1 at both day zero and day eight with thymol,
+        while the unenriched comparison declined from 4.2 ± 0.1 to 3.0 ± 0.2. The
+        corresponding acid-extractable Fe in thymol-treated slurry increased from
+        18.6 ± 4.4 to 23.9 ± 3.4 mM. The pH result does not establish the source of
+        that iron change or complete suppression of chemical oxidation.
 - graph_id: soderfjarden_coastal_acid_sulfate_soil_groundwater
   title: Groundwater under three drainage regimes in coastal acid sulfate soil at
     Söderfjärden
@@ -289,4 +314,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the measured pH, titratable acidity and reduced inorganic sulfur responses
     from East Trinity. Scientific review 20261216T173302Z-east-trinity-coastal-soil-acidity.
+  llm_assisted: true
+- timestamp: '2026-12-18T05:09:08Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Represent acid-extractable slurry iron and pH as measured parameters, preserving
+    their observed time-specific treatment comparisons. Scientific review 20261218T050739Z-risofladan-coastal-soil-slurry-iron-ph.
   llm_assisted: true
