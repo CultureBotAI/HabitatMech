@@ -15,16 +15,15 @@ source_attestations:
   notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
 causal_graphs:
 - graph_id: palsa_soil_ayala2025_litter_co2_response
-  title: Litter addition increases CO2 production in a sampled palsa peat-soil context
-  description: Controlled addition of ground Eriophorum vaginatum litter to active-layer
-    palsa peat from Stordalen Mire, Sweden. The graph represents the bulk CO2 production
-    response measured during an oxic 40-day incubation. Native-peat priming, metabolic
-    mediation, responsible organisms and field greenhouse-gas effects are not resolved
-    by this graph. The gas data are credited to Hough (2020) in the selected 2025
-    article and are not counted as independent replication. This particular peat material
-    illustrates the broader native palsa-soil class; it does not characterize mineral
-    palsa soil. This graph and the separately prepared peat-palsa-soil graph reuse
-    one experiment, not independent studies.
+  title: Ground sedge litter and total carbon dioxide production in active-layer palsa
+    peat
+  description: Researchers homogenized the upper 5 cm of active-layer peat collected
+    at Stordalen Mire, Sweden, and compared laboratory jars containing ground Eriophorum
+    vaginatum litter and peat with unamended peat. The jars replicate the laboratory
+    treatment within the field-derived peat. The observed endpoint is total headspace-derived
+    CO₂ production. Peat-derived and litter-derived quantities were separately estimated
+    by isotopic partitioning. Field gas flux and specific biological pathways remain
+    unresolved.
   nodes:
   - node_id: palsa_soil_ayala2025_habitat
     label: palsa soil
@@ -38,21 +37,19 @@ causal_graphs:
   - node_id: palsa_soil_ayala2025_litter
     label: Ground Eriophorum vaginatum litter addition versus peat-only control
     node_type: EXPERIMENTAL_FACTOR
-    description: Approximately 38 mL of homogenized active-layer peat received 0.58
-      g dry ground litter, equivalent to 0.2 g litter per g dry peat, or remained
-      unamended. Litter was either 13C-labeled or unlabeled. Incubations were held
-      at 10 C with an aerobic headspace and reported field water content of 81% w/v.
-      Two flasks per treatment were destructively harvested at each of days 7, 18
-      and 40, giving 18 flasks overall; these are not independent field sites or a
-      constant gas-sampling replicate count.
+    description: The active-layer peat received 0.2 g ground sedge litter per g dry
+      peat equivalent or remained unamended. Hough (2020), Appendix 3 p. 104, gives
+      nine jars initially per treatment, with three removed on each of days 7, 18
+      and 40. The plotted gas visits were days 1, 3, 5 and then roughly every five
+      days through day 40. Ayala-Ortiz et al. (2025) describe two jars per treatment/time
+      for destructive harvesting (18 total). The related Hough et al. (2022) Methods
+      describe three-day spacing after day 5. The numbers belong to their respective
+      analyses.
   - node_id: palsa_soil_ayala2025_co2
-    label: Measured bulk CO2 production from peat incubations
-    node_type: COMMUNITY_PROCESS
-    description: Total and isotopic headspace CO2 were measured with cavity ring-down
-      spectroscopy on days 1, 3 and 5 and then every five days through day 40. Figure
-      3B expresses the mean production endpoint per g soil per day. This bulk response
-      does not separately identify native-peat decomposition, litter respiration,
-      abiotic contributions or the organisms responsible.
+    label: total carbon dioxide production rate per gram of incubated peat soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Total headspace-derived CO₂–C release in µg C per g soil per day,
+      summarized across the jars present at each visit.
   edges:
   - edge_id: palsa_soil_ayala2025_context
     subject: palsa_soil_ayala2025_habitat
@@ -75,15 +72,23 @@ causal_graphs:
     - reference: PMID:40919573
       supports: SUPPORT
       evidence_source: LABORATORY
-      notes: 'Original Results 3.2 and visually inspected Figure 3B: both labeled-
-        and unlabeled-litter treatments show higher mean CO2 production than peat-only
-        controls. The largest separation occurs early, on days 1-5; smaller separation
-        remains visible through day 40. No exact effect size, gas-response P value
-        or interpretation of the unspecified error bars is asserted. Figure 3B credits
-        Hough (2020), whose dissertation was not inspected. The selected edge is a
-        total-CO2 perturbation response, not a native-peat priming estimate or a metabolite-mediated
-        causal chain. Figure 4 was inspected for these scope limits; its carbon-source
-        partition and putative metabolite pathways are not additional graph edges.'
+      notes: Ayala-Ortiz et al. Fig. 3B credits Hough (2020) and shows three palsa
+        trajectories matching the magnitudes in the dissertation’s Appendix 3 Fig.
+        3a, including day-one litter treatments near 6,300–6,700 and the control near
+        2,600. The 2025 panel labels its axis µg C per g soil per day, while the original
+        Fig. 3a labels the quantity µg per incubation per day. Hough Fig. 2a separately
+        provides the per-gram data.
+    - reference: https://hdl.handle.net/10150/641681
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Hough (2020), Appendix 3 Fig. 2a (p. 119). Approximate mean total CO₂–C
+        in palsa jars with unlabeled litter versus peat alone was 2,200 versus 800
+        at day 1, 380 versus 150 at day 10, and 330 versus 120 at day 40, in µg CO₂–C
+        per g soil per day. Error bars show SD across jars remaining at each visit.
+        The cumulative comparison in Fig. 2c uses only jars retained through day 40.
+        The observed endpoint is total headspace-derived CO₂ production. Peat-derived
+        and litter-derived quantities were separately estimated by isotopic partitioning.
+        Field gas flux and specific biological pathways remain unresolved.
 - graph_id: finnish_palsa_peat_thaw_depth_and_nitrous_oxide_flux
   title: Surface nitrous oxide flux increased as thaw entered previously frozen palsa
     peat
@@ -283,4 +288,11 @@ curation_history:
   changes: Add the Stordalen intact-palsa soil profile, with measured volumetric water
     content and three-depth porewater pH, electrical conductivity and iron. Scientific
     review 20261217T005605Z-stordalen-palsa-soil-porewater.
+  llm_assisted: true
+- timestamp: '2026-12-18T02:55:42Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Correct the soil-mass basis of the palsa peat gas response, identify the
+    litter and control data and classify the measured total gas rate as a quantitative
+    environmental endpoint. Scientific review 20261218T025320Z-stordalen-litter-and-palsa-peat-derived-carbon.
   llm_assisted: true
