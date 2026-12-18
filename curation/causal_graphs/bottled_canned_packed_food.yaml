@@ -1,0 +1,102 @@
+identifier: habitatmech:BACDIVE.2acf2810c5
+causal_graphs:
+- graph_id: packed_crop_physical_properties
+  title: Drained mass of canned field peas and firmness of packaged green olives
+  description: Seed maturity affected the drained mass of canned southern peas from one field. A
+    separate packaging experiment compared fruit firmness and cover-brine pH across salt mixtures
+    in one lot of Spanish-style green olives.
+  nodes:
+  - node_id: packed_crop_owner
+    label: Bottled,-canned,-packed-food
+    node_type: HABITAT
+    grounding: habitatmech:BACDIVE.2acf2810c5
+  - node_id: packed_crop_maturity
+    label: Green immature and white mature southern peas from one field
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: packed_crop_mass
+    label: Drained pea mass per can after three months
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: packed_crop_salts
+    label: Assigned salt mixtures in packaged Spanish-style Manzanilla olives
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: packed_crop_firmness
+    label: Shear force per gram of packed olive pulp
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: packed_crop_brine
+    label: pH of the olive covering liquid
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: packed_crop_peas
+    subject: packed_crop_owner
+    predicate: included the tested canned product made from
+    object: packed_crop_maturity
+    evidence:
+    - reference: https://www.subplantsci.org/wp-content/uploads/2016/02/v17-1963.pdf#page=88
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: BacDive accession 1417 names canned peas without specifying the pea species. Stephens
+        and Griffiths studied California Blackeye No. 5 southern peas harvested from the same one-acre
+        planting on 13, 16 and 23 May 1955. They compared green immature and white mature seed fractions
+        at matched initial fill masses after three months in cans. The six cans per cell came from
+        the same harvest. The paper gives no field soil chemistry.
+  - edge_id: packed_crop_drained_mass
+    subject: packed_crop_maturity
+    predicate: yielded greater drained mass for the mature fraction at matched fill weight
+    object: packed_crop_mass
+    evidence:
+    - reference: https://www.subplantsci.org/wp-content/uploads/2016/02/v17-1963.pdf#page=88
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Table 1 reports actual drained pea mass. At an initial 210 g per can, the green immature
+        and white mature fractions yielded 224 and 246 g on 13 May, 240 and 267 g on 16 May, and
+        241 and 271 g on 23 May. At an initial 240 g the corresponding pairs were 268 and 284, 273
+        and 300, and 272 and 312 g. Each cell contains six cans. The paper gives no dispersion or
+        significance test for these contrasts. The separate prediction from tenderometer readings
+        has its own denominator.
+  - edge_id: packed_crop_olives
+    subject: packed_crop_owner
+    predicate: included green olives compared under
+    object: packed_crop_salts
+    evidence:
+    - reference: DOI:10.3390/foods12193561
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: BacDive accessions 130544 and 130545 describe spoiled packaged Spanish-style green olives.
+        López-López and colleagues independently obtained one 20-kg lot of Spanish-style Manzanilla
+        olives from a supplier in Huévar, Seville, from the 2018/19 season. They compared 14 salt-mixture
+        packaging runs and a conventional control in glass containers after two months. The authors
+        identify the supplier and season but give no individual orchard or soil analysis. They did
+        not describe the experimental fruit as spoiled.
+  - edge_id: packed_crop_shear
+    subject: packed_crop_salts
+    predicate: were compared for their effect on
+    object: packed_crop_firmness
+    evidence:
+    - reference: DOI:10.3390/foods12193561
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Table 3 gives shear force per gram of olive pulp, based on 20 pitted fruits per firmness
+        mean. At the same nominal KCl level, calcium-containing runs 2 and 9 gave 19.14 ± 1.26 and
+        18.64 ± 0.09 N/g. Magnesium replaced the calcium in runs 3 and 8, which gave 15.89 ± 0.27
+        and 15.39 ± 0.16 N/g. The conventional control gave 15.96 ± 0.10 N/g (mean ± SE). The overall
+        linear mixture test gave P = 0.0691. The paper supplies no pairwise test for these runs,
+        and the fruit subsamples originated from one lot.
+  - edge_id: packed_crop_ph
+    subject: packed_crop_salts
+    predicate: affected the measured
+    object: packed_crop_brine
+    evidence:
+    - reference: DOI:10.3390/foods12193561
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The measured pH of the covering liquid was 3.46 ± 0.03 and 3.40 ± 0.01 in runs 2 and
+        9, and 3.89 ± 0.01 and 3.44 ± 0.02 in runs 3 and 8. The conventional control was 3.61 ± 0.05
+        (mean ± SE). The reported P = 0.0384 applies to the fitted linear mixture model across the
+        assigned combinations. The pH values refer to the cover brine.
+curation_history:
+- timestamp: '2026-12-18T22:07:51Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the first study graph for physically measured packaged plant foods. Scientific review
+    20261218T220659Z-packed-food-soil-grown-product-and-container-source.
+  llm_assisted: true
