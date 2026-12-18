@@ -106,6 +106,121 @@ causal_graphs:
         in the afternoon at approximately 0.46 mm/h on fine sand and 0.42 mm/h on coarse sand in
         both sets. These rounded values describe the peaks of the time-averaged curves. Each set
         had one column of each texture.
+- graph_id: quartz_sand_ostrich_foot_orientation_static_friction
+  title: Effect of drag direction and plantar papillae on friction against loose quartz sand
+  description: On loose quartz sand, static friction against excised ostrich feet depended on pull
+    direction and the presence of plantar papillae. In a separate fixed-grain experiment friction
+    increased between the two sand-size treatments.
+  nodes:
+  - node_id: qsf_owner
+    label: sand
+    node_type: HABITAT
+    grounding: ENVO:01000017
+  - node_id: qsf_bed
+    label: Loose bed of 0.5–1 mm quartz sand, 200 mm deep
+    node_type: HABITAT
+  - node_id: qsf_rotation
+    label: Orientation of an excised ostrich foot relative to the drag direction
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: qsf_friction
+    label: Peak static friction coefficient at the foot–sand contact
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: qsf_trim
+    label: Removal of plantar papillae from two of the three feet
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: qsf_contrast
+    label: Difference in friction between intact and trimmed feet
+    node_type: STATE
+  - node_id: qsf_board
+    label: Fixed single layers of quartz grains on boards
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: qsf_roughness
+    label: Friction contrast between 0.5–1 and 1–2 mm grains on fixed boards
+    node_type: STATE
+  edges:
+  - edge_id: qsf_bed_edge
+    subject: qsf_owner
+    predicate: was used as
+    object: qsf_bed
+    evidence:
+    - reference: DOI:10.1007/s10237-020-01409-1
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: Zhang et al. leveled and loosened a 200 mm bed of 0.5–1 mm quartz sand between tests.
+        They measured the peak force before sliding and divided it by the 353.78 N normal load.
+  - edge_id: qsf_drag_edge
+    subject: qsf_bed
+    predicate: was tested under
+    object: qsf_rotation
+    evidence:
+    - reference: DOI:10.1007/s10237-020-01409-1
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: Three excised left feet from female ostriches were dragged over loose sand in 36 directions
+        at 10° intervals. Five pulls per foot and direction were technical repeats.
+  - edge_id: qsf_angle_edge
+    subject: qsf_rotation
+    predicate: changed
+    object: qsf_friction
+    evidence:
+    - reference: DOI:10.1007/s10237-020-01409-1
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: With papillae intact, mean friction coefficients on loose sand were 0.30 at 0°, 0.41
+        at 90°, 0.61 at 180° and 0.33 at 270°. Each angle identifies the orientation of the foot
+        relative to the pull.
+  - edge_id: qsf_trimdesign_edge
+    subject: qsf_bed
+    predicate: was tested before and after
+    object: qsf_trim
+    evidence:
+    - reference: DOI:10.1007/s10237-020-01409-1
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: Two of the original feet were retested on the same type of loose sand after their plantar
+        papillae were removed.
+  - edge_id: qsf_trimeffect_edge
+    subject: qsf_trim
+    predicate: reduced
+    object: qsf_friction
+    evidence:
+    - reference: DOI:10.1007/s10237-020-01409-1
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: At 180°, the pooled intact-foot mean was 0.61 and the mean after papilla removal was
+        0.54. Both sets reached their maximum at this angle.
+  - edge_id: qsf_interaction_edge
+    subject: qsf_rotation
+    predicate: modified
+    object: qsf_contrast
+    evidence:
+    - reference: DOI:10.1007/s10237-020-01409-1
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: The orientation-by-foot-condition interaction had F = 6.62 (P < 0.001). Figure 7 shows
+        detectable differences at 10°–40°, 90° and 120°–350°. These repeated pulls used three intact
+        feet and two retested feet.
+  - edge_id: qsf_board_edge
+    subject: qsf_owner
+    predicate: was tested separately as
+    object: qsf_board
+    evidence:
+    - reference: DOI:10.1007/s10237-020-01409-1
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: In a separate comparison the authors fixed single layers of grains to boards. The two
+        sand-size treatments used 0.5–1 and 1–2 mm quartz and had surface roughness of 0.24 and 0.52
+        mm, respectively.
+  - edge_id: qsf_size_edge
+    subject: qsf_board
+    predicate: showed increased friction with larger grains in
+    object: qsf_roughness
+    evidence:
+    - reference: DOI:10.1007/s10237-020-01409-1
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: In the fixed-board assay, the friction coefficient increased 12% from the finer to the
+        coarser sand-size treatment when the feet were pulled along their axes.
 curation_history:
 - timestamp: '2026-12-11T23:53:41Z'
   curator: codex-gpt-6
@@ -121,4 +236,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Append the seasonal evaporative losses and repeated warm-season hourly comparison for
     saturated sand at Guanzhong. Scientific review 20261216T162234Z-guanzhong-sand-lysimeters.
+  llm_assisted: true
+- timestamp: '2026-12-18T14:40:36Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the controlled loose-sand friction measurements and the separate fixed-grain comparison.
+    Scientific review 20261218T143929Z-quartz-sand-particle-size-and-ostrich-foot-friction.
   llm_assisted: true
