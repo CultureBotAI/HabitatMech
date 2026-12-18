@@ -194,6 +194,116 @@ causal_graphs:
         in shale plots and 5.37 ± 0.44% in brown sandstone plots (means ± SE, different Tukey groups
         at P < 0.05). Texture was determined by the micropipette method. This 2017 contrast describes
         particle size at sampling.
+- graph_id: touro_surface_mine_soil_seed_bank_and_seedling_establishment
+  title: Seedling emergence and plant growth in bare and amended Touro copper mine soils
+  description: Bare mine samples yielded few seedlings in emergence trays. In a separate pot experiment,
+    adding garden soil increased mixed-species aboveground biomass. Liming raised pH and the mean
+    biomass stayed below 0.5 g per pot.
+  nodes:
+  - node_id: touro_mine_owner
+    label: surface mine soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.6dcf5c1705
+  - node_id: touro_mine_site
+    label: Touro open-pit waste-heap soil and its cover soils
+    node_type: HABITAT
+  - node_id: touro_mine_chem
+    label: Soil composite pH and organic matter
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: touro_mine_counts
+    label: Standing seedling counts in emergence trays
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: touro_mine_pots
+    label: Substrate treatments in the greenhouse pot experiment
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: touro_mine_ph
+    label: Soil suspension pH in each treatment
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: touro_mine_survival
+    label: Survival at harvest in unamended soil by sowing design
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: touro_mine_mass
+    label: Combined aboveground biomass in four-species pots
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: touro_mine_mine_edge
+    subject: touro_mine_owner
+    predicate: was represented by
+    object: touro_mine_site
+    evidence:
+    - reference: DOI:10.5194/we-13-69-2013
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At the Touro open-pit copper mine, investigators collected the upper 20 cm of bare waste-heap
+        soil and six soil covers. A eucalypt plantation 2 km outside the mine supplied reference
+        soil. Four samples per soil type supplied the emergence trays.
+  - edge_id: touro_mine_profiles_edge
+    subject: touro_mine_site
+    predicate: had measured
+    object: touro_mine_chem
+    evidence:
+    - reference: DOI:10.5194/we-13-69-2013
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The bare mine soils had pH 4.0 and 4.31% organic matter. The six cover-soil composites
+        ranged from pH 7.5 to 8.1 and 7.44% to 16.38% organic matter. The covers differed in materials
+        and establishment history.
+  - edge_id: touro_mine_bank_edge
+    subject: touro_mine_site
+    predicate: yielded different
+    object: touro_mine_counts
+    evidence:
+    - reference: DOI:10.5194/we-13-69-2013
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: During 115 days in 800 cm³ trays, bare slope soil averaged at most 6.25 emerged plants,
+        on day 94. Bare heap-top soil averaged 0.25 plants on days 73 and 80, the only days with
+        plants. The Tec-2 cover soil reached about 100 individuals per tray and the off-mine reference
+        about 70. These standing counts peaked at different times.
+  - edge_id: touro_mine_design_edge
+    subject: touro_mine_site
+    predicate: supplied pooled waste-heap material for
+    object: touro_mine_pots
+    evidence:
+    - reference: DOI:10.5194/we-13-69-2013
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: For the greenhouse experiment the authors pooled soil from six locations on top of the
+        waste heap. They compared unamended soil, limed soil, an equal-volume mixture of mine and
+        garden soil, and garden soil alone. Each treatment had ten pots in each sowing design.
+  - edge_id: touro_mine_ph_edge
+    subject: touro_mine_pots
+    predicate: produced different values of
+    object: touro_mine_ph
+    evidence:
+    - reference: DOI:10.5194/we-13-69-2013
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Suspension pH was 3.70 for unamended mine soil, 6.5 with calcium carbonate, 7.07 for
+        the mine–garden mixture and 7.74 for garden soil. The addition of garden soil also changed
+        nutrient content and texture.
+  - edge_id: touro_mine_survive_edge
+    subject: touro_mine_pots
+    predicate: showed differences in
+    object: touro_mine_survival
+    evidence:
+    - reference: DOI:10.5194/we-13-69-2013
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: At 12 weeks no individually sown plants survived in unamended mine soil, although perennial
+        ryegrass germinated and grew there for several weeks. In four-species pots, perennial ryegrass
+        was the only species surviving to harvest on unamended soil.
+  - edge_id: touro_mine_biomass_edge
+    subject: touro_mine_pots
+    predicate: affected
+    object: touro_mine_mass
+    evidence:
+    - reference: DOI:10.5194/we-13-69-2013
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: After 12 weeks the combined aboveground biomass of plants in four-species pots was about
+        3 g per pot in garden soil and in the mine–garden mixture. It was below 0.5 g per pot in
+        both unamended and limed mine soil. The authors report P < 0.001 for the contrast.
 curation_history:
 - timestamp: '2026-12-11T00:07:36Z'
   curator: codex-gpt-6
@@ -219,4 +329,10 @@ curation_history:
   action: CORRECT_CAUSAL_GRAPH
   changes: Represent the microbial biomass carbon measurement as a soil parameter and specify estimated
     richness as the response of the sampled bacterial community. Scientific review 20261217T112607Z-qilian-mine-soil-biomass-and-bacterial-richness-measurements.
+  llm_assisted: true
+- timestamp: '2026-12-18T07:20:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the field soil properties, emergence trays and controlled pot experiments with their
+    distinct sampling units. Scientific review 20261218T071805Z-touro-surface-mine-soil-seed-bank-and-grass-establishment.
   llm_assisted: true
