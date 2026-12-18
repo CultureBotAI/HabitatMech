@@ -201,6 +201,100 @@ causal_graphs:
       notes: Reduced inorganic sulfur in the former sulfuric horizons increased by about 60 µmol
         per gram of soil. Electron microscopy and elemental analysis of soil from these horizons
         corroborated formation of new pyrite.
+- graph_id: aire_river_coastal_acid_sulfate_soil_water_regime_and_sulfur
+  title: Brackish flooding, redox potential and reduced sulfur in Aire River floodplain soil
+  description: Cores flooded with brackish Aire River water had lower redox potentials than dry cores.
+    At the common-reed site, flooding yielded higher acid-volatile sulfide and chromium-reducible
+    sulfur than drying in the top 5 cm. The flooded and initial chromium-reducible sulfur measurements
+    belonged to the same statistical group.
+  nodes:
+  - node_id: aire_soil_owner
+    label: coastal acid sulfate soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.6d518b2c16
+  - node_id: aire_soil_cores
+    label: Intact coastal soil cores from four Aire River floodplain sites
+    node_type: HABITAT
+  - node_id: aire_soil_water
+    label: Dry, brackish-flooded and alternating water regimes
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: aire_soil_redox
+    label: Measured soil redox potential
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: aire_soil_avs
+    label: Acid-volatile sulfide in the surface soil beneath common reed
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: aire_soil_crs
+    label: Chromium-reducible sulfur in the same surface soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: aire_soil_acidity
+    label: Titratable actual acidity in the Apium-site soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: aire_soil_site_edge
+    subject: aire_soil_owner
+    predicate: was sampled as
+    object: aire_soil_cores
+    evidence:
+    - reference: DOI:10.1111/ejss.70008
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The investigators collected surface soil to 20 cm at four sites beside the intermittently
+        open estuary of the Aire River in south-western Victoria.
+  - edge_id: aire_soil_design_edge
+    subject: aire_soil_cores
+    predicate: were exposed to
+    object: aire_soil_water
+    evidence:
+    - reference: DOI:10.1111/ejss.70008
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Four replicates per treatment were used in a 56-day trial. The treatments were drying,
+        continuous flooding with brackish river water and four cycles of seven days flooded followed
+        by seven days drained.
+  - edge_id: aire_soil_redox_edge
+    subject: aire_soil_water
+    predicate: altered
+    object: aire_soil_redox
+    evidence:
+    - reference: DOI:10.1111/ejss.70008
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Soil redox potential ranged from about +100 to +210 mV in dry cores and generally stayed
+        below −170 mV during continuous flooding. Cycled soils fluctuated between approximately −200
+        and +100 mV.
+  - edge_id: aire_soil_avs_edge
+    subject: aire_soil_water
+    predicate: altered
+    object: aire_soil_avs
+    evidence:
+    - reference: DOI:10.1111/ejss.70008
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Mean acid-volatile sulfide was 240.6 mg/kg with flooding, 27.9 mg/kg with drying and
+        76.9 mg/kg with cycling. Flooded cores differed from the other two treatments by the reported
+        Tukey test.
+  - edge_id: aire_soil_crs_edge
+    subject: aire_soil_water
+    predicate: altered
+    object: aire_soil_crs
+    evidence:
+    - reference: DOI:10.1111/ejss.70008
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Chromium-reducible sulfur averaged 1528.1 mg/kg with flooding, 209.3 mg/kg with drying
+        and 588.5 mg/kg with cycling. All three treatments differed by the reported Tukey test. The
+        initial mean of 1785.9 mg/kg shared the flooded group.
+  - edge_id: aire_soil_acidity_edge
+    subject: aire_soil_water
+    predicate: altered
+    object: aire_soil_acidity
+    evidence:
+    - reference: DOI:10.1111/ejss.70008
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At the Apium site, titratable actual acidity rose by 74–88% across depths during drying
+        and fell by 90–100% during flooding, relative to the initial values.
 curation_history:
 - timestamp: '2026-12-10T08:28:22Z'
   curator: codex-gpt-6
@@ -234,4 +328,10 @@ curation_history:
   action: REVISE_CAUSAL_GRAPH
   changes: Represent acid-extractable slurry iron and pH as measured parameters, preserving their
     observed time-specific treatment comparisons. Scientific review 20261218T050739Z-risofladan-coastal-soil-slurry-iron-ph.
+  llm_assisted: true
+- timestamp: '2026-12-18T11:13:47Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Aire River core experiment with treatment-specific redox potential and depth-specific
+    sulfur fractions. Scientific review 20261218T111122Z-aire-river-coastal-acid-sulfate-soil-flooding-and-redox.
   llm_assisted: true
