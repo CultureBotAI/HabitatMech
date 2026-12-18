@@ -450,6 +450,101 @@ causal_graphs:
       notes: Intact class 1 and class 2 crusts lost fragments at 88 and 148 cm/s,
         respectively. No fragment broke away from the class 3 crust at the instrument
         limit of 573 cm/s, leaving the threshold above that value.
+- graph_id: mallee_biocrust_disturbance_and_wind_sediment_flux
+  title: Soil biocrust disturbance and wind erosion at Mallee Cliffs and Tapio
+  description: Severe disturbance increased sediment flux at both sites. Moderate
+    disturbance produced little change in flux on the loam and a larger change on
+    the sand. Reported threshold friction velocities declined at both sites.
+  nodes:
+  - node_id: mallee_owner
+    label: soil biocrust
+    node_type: HABITAT
+    grounding: ENVO:01000910
+  - node_id: mallee_sites
+    label: Loam and sand field plots in the New South Wales Mallee
+    node_type: HABITAT
+  - node_id: mallee_treat
+    label: Three imposed levels of soil surface disturbance
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: mallee_cover
+    label: Soil surface covered by cryptogamic crust
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: mallee_loam_flux
+    label: Sediment flux from Mallee Cliffs loam at an equivalent 65 km/h wind
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: mallee_sand_flux
+    label: Sediment flux from Tapio sand at an equivalent 65 km/h wind
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: mallee_friction
+    label: Threshold friction velocity for onset of sediment transport
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: mallee_sites_edge
+    subject: mallee_owner
+    predicate: was tested at
+    object: mallee_sites
+    evidence:
+    - reference: https://onlinelibrary.wiley.com/doi/10.1002/%28sici%291096-9837%281998110%2923%3A11%3C963%3A%3Aaid-esp914%3E3.0.co%3B2-x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Mallee Cliffs National Park supplied the loamy soil and Tapio Station
+        the sandy soil. Both had biological surface crusts. Investigators tested dry
+        soils with less than 1% moisture.
+  - edge_id: mallee_treatments_edge
+    subject: mallee_sites
+    predicate: received
+    object: mallee_treat
+    evidence:
+    - reference: https://onlinelibrary.wiley.com/doi/10.1002/%28sici%291096-9837%281998110%2923%3A11%3C963%3A%3Aaid-esp914%3E3.0.co%3B2-x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At each site the authors randomly allocated ten plots to each of three
+        disturbance levels. They simulated livestock disturbance mechanically and
+        measured sediment transport in a field wind tunnel.
+  - edge_id: mallee_cover_edge
+    subject: mallee_treat
+    predicate: reduced
+    object: mallee_cover
+    evidence:
+    - reference: https://onlinelibrary.wiley.com/doi/10.1002/%28sici%291096-9837%281998110%2923%3A11%3C963%3A%3Aaid-esp914%3E3.0.co%3B2-x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Across nil, moderate and high disturbance, biological crust cover averaged
+        55.3%, 30.0% and 4.5% on the loam and 36.6%, 24.0% and 13.5% on the sand.
+  - edge_id: mallee_loam_flux_edge
+    subject: mallee_treat
+    predicate: increased under severe disturbance
+    object: mallee_loam_flux
+    evidence:
+    - reference: https://onlinelibrary.wiley.com/doi/10.1002/%28sici%291096-9837%281998110%2923%3A11%3C963%3A%3Aaid-esp914%3E3.0.co%3B2-x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At an equivalent 10 m wind speed of 65 km/h, flux from the loam was 0.30,
+        0.40 and 8.00 g per metre per second under nil, moderate and severe disturbance.
+        The values were read from the plotted wind-response curves.
+  - edge_id: mallee_sand_flux_edge
+    subject: mallee_treat
+    predicate: increased across treatments
+    object: mallee_sand_flux
+    evidence:
+    - reference: https://onlinelibrary.wiley.com/doi/10.1002/%28sici%291096-9837%281998110%2923%3A11%3C963%3A%3Aaid-esp914%3E3.0.co%3B2-x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At the same equivalent wind speed, flux from the sand was 8.20, 12.50
+        and 33.70 g per metre per second under nil, moderate and severe disturbance.
+        Each texture was tested at one site.
+  - edge_id: mallee_friction_edge
+    subject: mallee_treat
+    predicate: lowered the reported
+    object: mallee_friction
+    evidence:
+    - reference: https://onlinelibrary.wiley.com/doi/10.1002/%28sici%291096-9837%281998110%2923%3A11%3C963%3A%3Aaid-esp914%3E3.0.co%3B2-x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Threshold friction velocities for nil, moderate and high disturbance
+        were 0.62, 0.54 and 0.25 m/s on loam and 0.30, 0.24 and 0.18 m/s on sand.
+        The Results define onset at a sediment flux of 0.1 g per metre per second
+        and the table footnote gives 0.01. These are the published velocity estimates.
 curation_history:
 - timestamp: '2026-08-16T00:00:00Z'
   curator: claude-opus-5
@@ -516,4 +611,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the field comparisons of grain movement and fragment breakage on intact
     and disturbed soil biocrusts. Scientific review 20261217T225848Z-moab-soil-biocrust-and-wind-erosion.
+  llm_assisted: true
+- timestamp: '2026-12-18T15:46:28Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured effects of experimental crust disturbance on flux and
+    erosion thresholds at the two Australian field sites. Scientific review 20261218T154501Z-mallee-cliffs-and-tapio-soil-biocrust-wind-erosion.
   llm_assisted: true
