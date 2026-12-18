@@ -223,6 +223,82 @@ causal_graphs:
         Pink field (pairwise P = 0.0425). The comparison between tuber and bulk soil
         gave P = 0.215. In the Rooster field, the tuber–root comparison gave P = 0.292
         and the tuber–bulk comparison gave P = 0.0425.
+- graph_id: maragheh_final_irrigation_and_soil_adhering_to_tubers
+  title: Final irrigation, soil water content and soil adhering to harvested tubers
+    at Maragheh
+  description: At one sandy loam field, irrigation five days before harvest left wetter
+    soil and more dry mineral material per tonne of harvested tubers than irrigation
+    fifteen days before harvest. The corresponding area-specific losses were calculated
+    using tuber yield.
+  nodes:
+  - node_id: maragheh_soil
+    label: stem-tuber-associated soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.61fa6361ee
+  - node_id: maragheh_schedule
+    label: Time between final irrigation and manual tuber harvest
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: maragheh_water
+    label: Gravimetric water content of the upper 30 cm at harvest
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: maragheh_ratio
+    label: Dry adhering mineral material per tonne of net harvested tubers
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: maragheh_area
+    label: Estimated adhering material removed per hectare per harvest
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: maragheh_irrigation_field
+    subject: maragheh_soil
+    predicate: has field experiment with
+    object: maragheh_schedule
+    evidence:
+    - reference: DOI:10.34734/FZJ-2024-03379
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At one sandy loam field at the University of Maragheh, the investigators
+        recovered material adhering to manually harvested tubers in September 2017.
+        Ten potato varieties occupied separate subplots within each main plot (Table
+        1 and §§2.2–2.5).
+  - edge_id: maragheh_irrigation_water
+    subject: maragheh_schedule
+    predicate: changed soil water content at harvest
+    object: maragheh_water
+    evidence:
+    - reference: DOI:10.34734/FZJ-2024-03379
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Gravimetric water contents at 0–30 cm were 11.05, 5.85 and 4.68 g per
+        100 g at harvest, respectively five, ten and fifteen days after final irrigation
+        (§§2.4.5, 2.5 and 3.1). The paper describes a randomized split-plot design
+        with three replications, and also assigns the three schedules to plots 1–3.
+        The number of independently irrigated plots per schedule is unclear.
+  - edge_id: maragheh_irrigation_ratio
+    subject: maragheh_schedule
+    predicate: changed adhering material per tonne of harvested tubers
+    object: maragheh_ratio
+    evidence:
+    - reference: DOI:10.34734/FZJ-2024-03379
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Results §3.1 reports 254 and 22 kg per tonne of net harvested tubers
+        for the five- and fifteen-day schedules. Equation 1 includes dry adhering
+        soil and rock fragments in the numerator. Manual harvest excluded separately
+        lifted clods. The three-schedule omnibus test gave P < 0.01. Cultivar and
+        the cultivar-by-schedule interaction had no detected effect on the ratio.
+  - edge_id: maragheh_irrigation_area
+    subject: maragheh_schedule
+    predicate: changed estimated material removal per harvested area
+    object: maragheh_area
+    evidence:
+    - reference: DOI:10.34734/FZJ-2024-03379
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Results §3.1 reports estimated losses of 2.6 and 0.23 tonnes per hectare
+        per harvest for the five- and fifteen-day schedules. Equation 2 scales the
+        recovered mineral material per tonne of tubers by net tuber yield. The overall
+        irrigation effect had P < 0.01 and the cultivar effect had P < 0.05. The interaction
+        was nonsignificant.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -289,4 +365,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the measured arylsulfatase activity and bacterial community comparisons
     in soil adhering to potato tubers. Scientific review 20261217T113245Z-castletownroche-potato-tuber-soil-sulfur.
+  llm_assisted: true
+- timestamp: '2026-12-18T14:42:53Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Maragheh irrigation, soil water and adhering soil comparison with
+    its mass and area denominators. Scientific review 20261218T144046Z-maragheh-irrigation-and-soil-adhering-to-potato-tubers.
   llm_assisted: true
