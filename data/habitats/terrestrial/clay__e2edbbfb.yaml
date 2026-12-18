@@ -138,6 +138,84 @@ causal_graphs:
         and 152.8 MPa. The corresponding dimensionless void ratios were about 0.51–0.52,
         0.46–0.49 and 0.38–0.40. The prose describes 15% shrinkage at the highest
         suction. The plotted range comes from the individual specimen symbols.
+- graph_id: mol_deep_boom_clay_bedding_and_thermal_conductivity
+  title: Bedding orientation and thermal conductivity of natural Boom Clay from Mol
+  description: Changing the orientation of the thermal probe relative to the clay
+    bedding changed its apparent conductivity reading. Conductivity parallel to bedding
+    was obtained from one orientation. The perpendicular component was calculated
+    from two orientations.
+  nodes:
+  - node_id: mol_thermal_clay
+    label: deep subsurface clay-rich material
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.74550d0576
+  - node_id: mol_thermal_direction
+    label: Thermal-probe angle to the normal of bedding in natural Boom Clay
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: mol_thermal_parallel
+    label: Thermal conductivity parallel to bedding at sampled and corrected saturation
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: mol_thermal_apparent
+    label: Apparent thermal conductivity at each probe orientation
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: mol_thermal_perp
+    label: Calculated conductivity perpendicular to bedding
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: mol_bedding_field
+    subject: mol_thermal_clay
+    predicate: was sampled for comparisons by
+    object: mol_thermal_direction
+    evidence:
+    - reference: DOI:10.1016/j.clay.2014.09.003
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In July 2012 one horizontal borehole in the natural Boom Clay formation
+        at 223 m depth near Mol supplied nine laboratory specimens. Table 1 gives
+        degrees of saturation of 95.2–98.4%. The authors took five successive thermal-probe
+        readings for each of three orientations in each specimen. These are technical
+        replicates within the one sampled formation.
+  - edge_id: mol_bedding_parallel
+    subject: mol_thermal_direction
+    predicate: set the orientation used to measure
+    object: mol_thermal_parallel
+    evidence:
+    - reference: DOI:10.1016/j.clay.2014.09.003
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: With its axis normal to bedding, the probe measured heat conduction parallel
+        to bedding. For specimens TH6, TH12 and TH11 respectively, Table 2 gives 1.33,
+        1.56 and 1.58 W m⁻¹ K⁻¹ at the sampled saturations of 97.9%, 95.2% and 96.3%.
+        A separate correction to full saturation yielded 1.34, 1.59 and 1.61 W m⁻¹
+        K⁻¹. These are modeled corrections to the same readings.
+  - edge_id: mol_bedding_apparent
+    subject: mol_thermal_direction
+    predicate: changed the measured
+    object: mol_thermal_apparent
+    evidence:
+    - reference: DOI:10.1016/j.clay.2014.09.003
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Figure 4 distinguishes the apparent thermal conductivities measured at
+        probe angles of 0°, 45° and 90° to the normal of bedding. The filled symbols
+        for TH12 give approximately 1.59, 1.43 and 1.30 W m⁻¹ K⁻¹. The corresponding
+        TH11 values are about 1.60, 1.48 and 1.23 W m⁻¹ K⁻¹. The values are plotted
+        on the saturation-corrected scale. The bars span the five successive readings.
+        A probe parallel to bedding at 90° samples conduction in more than one direction.
+  - edge_id: mol_bedding_perp
+    subject: mol_thermal_apparent
+    predicate: provided measurements used to estimate
+    object: mol_thermal_perp
+    evidence:
+    - reference: DOI:10.1016/j.clay.2014.09.003
+      evidence_source: COMPUTATIONAL
+      supports: SUPPORT
+      notes: From the 0° and 90° measurements the authors calculated the thermal conductivity
+        perpendicular to bedding. Figure 4 shows about 1.05 W m⁻¹ K⁻¹ for TH12 and
+        0.94 W m⁻¹ K⁻¹ for TH11. Across the nine specimens they report saturation-corrected
+        values of 1.34–1.61 W m⁻¹ K⁻¹ parallel to bedding and 0.82–1.06 W m⁻¹ K⁻¹
+        perpendicular to bedding. These comparisons assume transverse isotropy, with
+        the perpendicular values calculated from the directional measurements.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -183,4 +261,11 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add two measured physical responses to controlled suction in recovered
     deep Boom Clay. Scientific review 20261218T120440Z-mol-deep-boom-clay-suction-and-shrinkage.
+  llm_assisted: true
+- timestamp: '2026-12-18T16:43:54Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured orientation-dependent thermal conductivity with separate
+    saturation corrections and calculated perpendicular values. Scientific review
+    20261218T164226Z-mol-deep-clay-bedding-and-thermal-conductivity.
   llm_assisted: true
