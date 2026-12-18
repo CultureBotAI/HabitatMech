@@ -233,6 +233,63 @@ causal_graphs:
         between the pulsed year (2004) and the steady-flow year (2005). The authors
         excluded 2003 and the two January periods from that analysis. The seasonal
         comparisons average observations over longer intervals than Fig. 5.
+- graph_id: old_woman_creek_marsh_edge_drying_curve
+  title: Water loss and soil water tension during laboratory drying of freshwater
+    marsh-edge soil
+  description: As intact transition soil dried in the laboratory, it held less water
+    and measured suction increased. The authors also recorded two dry-end points.
+  nodes:
+  - node_id: owcw_owner
+    label: wetland-upland transition freshwater marsh soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.04d1069c2d
+  - node_id: owcw_dry
+    label: Air-drying of initially saturated intact soil
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: owcw_water
+    label: Volumetric soil water content
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: owcw_suction
+    label: Soil water suction magnitude
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: owcw_material_edge
+    subject: owcw_owner
+    predicate: supplied soil for
+    object: owcw_dry
+    evidence:
+    - reference: DOI:10.1029/2025JG008978
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Patel and colleagues saturated intact soil rings before air-drying them
+        at room temperature. They recorded weight and water tension with a HYPROP
+        apparatus and measured the dry end of the curve separately with a WP4C water-potential
+        sensor.
+  - edge_id: owcw_loss_edge
+    subject: owcw_dry
+    predicate: reduced
+    object: owcw_water
+    evidence:
+    - reference: DOI:10.15485/2583150
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Volumetric water content fell during drying. The measured transition-soil
+        curve includes 66.16%, 53.87% and 52.61% at the wetter end and values below
+        2% at the dry end.
+  - edge_id: owcw_relation_edge
+    subject: owcw_dry
+    predicate: increased
+    object: owcw_suction
+    evidence:
+    - reference: DOI:10.15485/2583150
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The measured transition curve paired 66.16% volumetric water content
+        with 1.01 kPa of suction, 53.87% with 10.72 kPa, and 52.61% with 15.49 kPa.
+        Suction is the positive magnitude reported in the data table. Two dry-end
+        observations have volumetric water contents of 1.83% and 1.77%, paired with
+        suction magnitudes of 79,432.82 and 74,131.02 kPa, respectively. Individual
+        adjacent readings fluctuated along the drying curve.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -292,4 +349,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the field edge water-level change and before–after N₂O flux observations.
     Scientific review 20261217T145157Z-olentangy-freshwater-marsh-edge-soil.
+  llm_assisted: true
+- timestamp: '2026-12-18T02:30:29Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured drying curve and distinguish the readings from fitted
+    parameters. Scientific review 20261218T022800Z-old-woman-creek-marsh-edge-soil-water-retention.
   llm_assisted: true
