@@ -339,6 +339,94 @@ causal_graphs:
         material was in the 0.5–2.0 mm sieve fraction, compared with 12–22% in the
         comparison sand. The authors did not experimentally establish when the coatings
         formed.
+- graph_id: yangling_sandy_soil_petroleum_loading_water_infiltration_and_cumulative_evaporation
+  title: Petroleum loading, water infiltration and cumulative evaporation in Dingbian
+    sandy soil
+  description: Adding petroleum to Dingbian sandy soil increased its measured water
+    repellency. The soil columns admitted water more slowly and lost less water by
+    evaporation as the petroleum loading increased. The verified published results
+    report the loading series and endpoints. The accessible primary text does not
+    specify independent column counts, endpoint variability or elapsed evaporation
+    time. Cumulative evaporation is a water depth. These measurements do not individually
+    establish a mediating effect of repellency or quantify field runoff.
+  nodes:
+  - node_id: yangling_sandy_owner
+    label: oil-contaminated sandy soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.b689001db7
+  - node_id: yangling_sandy_material
+    label: Dingbian sandy soil with experimentally added Jingbian petroleum
+    node_type: HABITAT
+  - node_id: yangling_sandy_treatment
+    label: Assigned petroleum loading in the Yangling sandy-soil experiment
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: yangling_sandy_repellency
+    label: Soil water repellency in the water-drop penetration assay
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: yangling_sandy_infiltration
+    label: Mean water infiltration rate in laboratory soil columns
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: yangling_sandy_evaporation
+    label: Cumulative water evaporation from laboratory soil columns
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: yangling_sandy_edge_material
+    subject: yangling_sandy_owner
+    predicate: has_studied_example
+    object: yangling_sandy_material
+    evidence:
+    - reference: DOI:10.1016/j.jhydrol.2024.131990
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Li et al. collected uncontaminated sandy soil in Dingbian County and
+        petroleum in Jingbian County, Shaanxi, China. The petroleum-treated portions
+        of that soil supplied the laboratory material at Yangling.
+  - edge_id: yangling_sandy_edge_treatment
+    subject: yangling_sandy_material
+    predicate: was_subject_to
+    object: yangling_sandy_treatment
+    evidence:
+    - reference: DOI:10.1016/j.jhydrol.2024.131990
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The laboratory comparison used nominal additions of 0, 5, 10, 20 and
+        40 g petroleum per kg soil. The zero-addition arm used uncontaminated sandy
+        soil from the same source. Water infiltration and evaporation were measured
+        in soil columns.
+  - edge_id: yangling_sandy_edge_repellency
+    subject: yangling_sandy_treatment
+    predicate: increased
+    object: yangling_sandy_repellency
+    evidence:
+    - reference: DOI:10.1016/j.jhydrol.2024.131990
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The water-drop penetration test classified the 0 g/kg soil as hydrophilic
+        (penetration in less than 5 s). At 5 and 10 g/kg the soil was slightly and
+        strongly hydrophobic, respectively. At 20 and 40 g/kg both soils were extremely
+        hydrophobic.
+  - edge_id: yangling_sandy_edge_infiltration
+    subject: yangling_sandy_treatment
+    predicate: decreased
+    object: yangling_sandy_infiltration
+    evidence:
+    - reference: DOI:10.1016/j.jhydrol.2024.131990
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At petroleum loadings of 0, 5, 10, 20 and 40 g/kg, the average water
+        infiltration rates were 5.65, 2.88, 1.17, 0.24 and 0.13 mm/min, respectively.
+        These are laboratory soil-column rates.
+  - edge_id: yangling_sandy_edge_evaporation
+    subject: yangling_sandy_treatment
+    predicate: decreased
+    object: yangling_sandy_evaporation
+    evidence:
+    - reference: DOI:10.1016/j.jhydrol.2024.131990
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At petroleum loadings of 0, 5, 10, 20 and 40 g/kg, cumulative evaporation
+        was 59.62, 55.26, 53.91, 45.03 and 37.76 mm of water, respectively. These
+        values express accumulated water loss over the laboratory observation period.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -432,4 +520,11 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Append the soil packing experiment and distinguish the prior field contamination
     contrast from the imposed packing. Scientific review 20261218T002823Z-field-oil-sandy-soil-packing-and-permeability.
+  llm_assisted: true
+- timestamp: '2026-12-18T07:57:24Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the independent laboratory study of oil loading and water loss with
+    its controls, soil origin, units and cumulative evaporation series. Scientific
+    review 20261218T075653Z-yangling-oil-sandy-soil-evaporation-and-infiltration.
   llm_assisted: true
