@@ -235,6 +235,107 @@ causal_graphs:
         respiration estimate or independent field-site replication is asserted. The
         source cannot distinguish bulk organic-carbon supply limitation from microscale
         diffusion limitation, so neither is encoded as an established mediator.
+- graph_id: german_bight_sandy_sediment_advection_and_total_oxygen_uptake
+  title: Porewater advection and oxygen uptake by three intact German Bight shelf
+    sands
+  description: Switching off chamber-driven advection lowered total oxygen uptake
+    at the medium- and coarse-sand stations. The fine-sand station showed no detectable
+    change. Ammonium flux was measured over whole deployments.
+  nodes:
+  - node_id: bight_sand_owner
+    label: sandy sediment
+    node_type: HABITAT
+    grounding: ENVO:01000118
+  - node_id: bight_sand_stations
+    label: Intact fine, medium and coarse German Bight shelf sands
+    node_type: HABITAT
+  - node_id: bight_sand_switch
+    label: Paired advective then nonadvective chamber settings
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: bight_sand_fine
+    label: Total benthic oxygen uptake in fine sand
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: bight_sand_med
+    label: Total benthic oxygen uptake in medium sand
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: bight_sand_coarse
+    label: Total benthic oxygen uptake in coarse sand
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: bight_sand_ammonium
+    label: Whole-deployment ammonium efflux by station
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: bight_sand_field_edge
+    subject: bight_sand_owner
+    predicate: was represented by
+    object: bight_sand_stations
+    evidence:
+    - reference: DOI:10.4319/lo.2005.50.3.0779
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Janssen and colleagues enclosed intact seabed sediment in benthic chambers
+        at three North Sea shelf stations. Median grain diameters were 163 µm at the
+        fine station, 299 µm at the medium station and 672 µm at the coarse station.
+        Nineteen deployments met the oxygen time-series criteria.
+  - edge_id: bight_sand_settings_edge
+    subject: bight_sand_stations
+    predicate: were measured under
+    object: bight_sand_switch
+    evidence:
+    - reference: DOI:10.4319/lo.2005.50.3.0779
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Each deployment began with a chamber setting that drove porewater advection.
+        During the second half the investigators switched to a setting without that
+        advective pressure gradient while maintaining mixing. They calculated total
+        oxygen uptake from the decline in chamber-water oxygen at each setting.
+  - edge_id: bight_sand_fine_edge
+    subject: bight_sand_switch
+    predicate: yielded similar values of
+    object: bight_sand_fine
+    evidence:
+    - reference: DOI:10.4319/lo.2005.50.3.0779
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At the fine-sand station, uptake averaged 29.2 mmol O₂ m⁻² d⁻¹ with advection
+        and 28.8 without (eight paired deployments). The geometric mean of the within-deployment
+        ratios was 1.02 (95% CI 0.88–1.19). An increase was not resolved there.
+  - edge_id: bight_sand_medium_edge
+    subject: bight_sand_switch
+    predicate: yielded a decrease in
+    object: bight_sand_med
+    evidence:
+    - reference: DOI:10.4319/lo.2005.50.3.0779
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At the medium-sand station, mean uptake was 37.3 mmol O₂ m⁻² d⁻¹ in the
+        advective phase and 26.1 in the nonadvective phase (six deployments). The
+        geometric mean of the individual ratios was 1.38 (95% CI 1.17–1.64).
+  - edge_id: bight_sand_coarse_edge
+    subject: bight_sand_switch
+    predicate: yielded a decrease in
+    object: bight_sand_coarse
+    evidence:
+    - reference: DOI:10.4319/lo.2005.50.3.0779
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At the coarse-sand station, mean uptake was 27.7 mmol O₂ m⁻² d⁻¹ with
+        advection and 17.0 without (five deployments). The geometric mean of the individual
+        ratios was 1.91 (95% CI 1.39–2.63). Differences in normalized response separated
+        the fine station from both coarser stations, but did not distinguish the medium
+        and coarse stations.
+  - edge_id: bight_sand_nutrient_edge
+    subject: bight_sand_stations
+    predicate: differed in
+    object: bight_sand_ammonium
+    evidence:
+    - reference: DOI:10.4319/lo.2005.50.3.0779
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Ammonium efflux averaged 1.89, 0.41 and 0.07 mmol m⁻² d⁻¹ at the fine,
+        medium and coarse stations, respectively. Nutrient measurements represent
+        whole deployments. The investigators did not estimate ammonium efflux separately
+        for the two stirrer settings.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -255,4 +356,10 @@ curation_history:
     biological sink, formal treatment significance or field flux. Work by Codex GPT-6
     using the native causal-overlay and history tooling; actual checks must be recorded
     when applied. Scientific proposal: reviews/structured/20261212T232922Z-sandy-sediment-flow-response-proposal/review.yaml.'
+  llm_assisted: true
+- timestamp: '2026-12-18T07:05:20Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the in situ field study alongside the prior laboratory reactor graph,
+    with sample counts and station-specific results. Scientific review 20261218T070458Z-german-bight-sandy-sediment-advection-and-oxygen-uptake.
   llm_assisted: true
