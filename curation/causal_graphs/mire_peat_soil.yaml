@@ -37,28 +37,23 @@ curation_history:
   changes: Add measured phenol oxidase activity, soluble phenolics and pH in surface mire peat across
     Lakkasuo drainage histories. Scientific review 20261217T130423Z-lakkasuo-mire-peat-drainage-and-phenol-oxidase.
   llm_assisted: true
+- timestamp: '2026-12-18T03:37:14Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Represent bulk CO₂ production as a measured gas rate and restrict the Victor Fen headspace
+    comparison to the site-resolved 4 °C measurements. Scientific review 20261218T033604Z-victor-mire-peat-surface-headspace-carbon-dioxide.
+  llm_assisted: true
 causal_graphs:
 - graph_id: mire_peat_preston2012_surface_co2_response
   title: 'Mire peat soil: surface-peat CO2 responses to temperature and headspace treatment'
-  description: Preston et al. (2012) collected one peat core from each of three James Bay Lowlands
-    peatlands in summer 2009. This graph selects only Victor Fen surface peat from 0-10 cm,
-    above the water table; Victor Fen is explicitly described as a minerotrophic fen. Cores
-    were frozen at -18 C, thawed at 21 C and gently homogenized. Five grams of wet peat per
-    20 mL serum vial were randomly allocated to a 2-by-2 experiment at 4 or 14 C with oxic or
-    nitrogen-exchanged anoxic headspace, with three microcosm replicates per treatment from
-    that single core. Gas chromatography with a flame-ionization detector and methanizer measured
-    CO2. Figure 4 presents average potential CO2 production after 270 hours per gram dry peat
-    per day, in mass of CO2 rather than CO2-carbon. The graphs record qualitative within-material
-    treatment responses, not statistical contrasts between independently replicated field sites.
-    The two response edges are confined to this surface material. Kinoje Bog did not show the
-    same temperature or aeration responses, and deeper Victor samples did not show the same
-    warming response. No methane stimulation, specific microbial taxon, enzyme-mediated chain,
-    sterile-control partition or field emission factor is inferred. The paper has inconsistent
-    intermediate sampling times and some CART observation-count labels; the graphs use the explicit
-    experimental design and 270-hour qualitative endpoint, without reconstructing raw sample
-    counts or exact effect sizes. The mire-soil graph reuses this same Victor Fen experiment
-    as an example of the broader peat-forming-wetland material class; it is not an independent
-    study.
+  description: The Victor Fen comparison uses the 0–10 cm layer of one peat core sampled in the James
+    Bay Lowlands in summer 2009. The investigators assigned replicate vials of homogenized peat to
+    two temperatures and two headspace conditions, with three laboratory vials per treatment. Gas
+    chromatography measured headspace CO₂ concentrations. Figure 4 reports average potential CO₂
+    production rates after 270 hours as mg CO₂ per g dry peat per day. The time refers to the experiment’s
+    elapsed duration. The paper does not specify an endpoint rate formula that distinguishes an interval
+    estimate from a cumulative average. The bulk gas measurement leaves its biological and abiotic
+    contributors unresolved.
   nodes:
   - node_id: mire_peat_preston2012_habitat
     label: mire peat soil
@@ -72,17 +67,14 @@ causal_graphs:
     description: Controlled temperature contrast within the selected surface peat. The temperature-response
       edge selects oxic headspace at both temperatures.
   - node_id: mire_peat_preston2012_aeration
-    label: Oxic versus nitrogen-exchanged anoxic headspace
+    label: Oxic versus anoxic vial headspace at 4 °C
     node_type: EXPERIMENTAL_FACTOR
-    description: Anoxic conditions were established by repeated evacuation and nitrogen back-flushing
-      to atmospheric pressure. Comparisons hold temperature within the experimental design;
-      no field drainage treatment was performed.
+    description: The site-specific comparison for surface peat from Victor Fen holds temperature
+      at 4 °C.
   - node_id: mire_peat_preston2012_co2
-    label: Measured potential CO2 production from surface peat
-    node_type: COMMUNITY_PROCESS
-    description: The 270-hour microcosm endpoint is expressed as mg CO2 per g dry peat per day.
-      It measures bulk gas production, without separating organisms, biochemical pathways or
-      abiotic contributions.
+    label: Headspace CO₂ production rate per gram of dry peat
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Average potential rate reported after 270 hours, in mg CO₂ g⁻¹ dry peat d⁻¹.
   edges:
   - edge_id: mire_peat_preston2012_temperature_context
     subject: mire_peat_preston2012_habitat
@@ -92,8 +84,8 @@ causal_graphs:
     - reference: PMID:22393328
       supports: SUPPORT
       evidence_source: LABORATORY
-      notes: Original sampling and temperature/aeration Methods identify Victor Fen surface
-        peat and randomly allocated 4/14 C microcosms. One source core and three microcosm replicates
+      notes: Original sampling and temperature/aeration Methods identify Victor Fen surface peat
+        and randomly allocated 4/14 C microcosms. One source core and three microcosm replicates
         per treatment do not constitute three field sites.
   - edge_id: mire_peat_preston2012_aeration_context
     subject: mire_peat_preston2012_habitat
@@ -113,12 +105,9 @@ causal_graphs:
     - reference: PMID:22393328
       supports: SUPPORT
       evidence_source: LABORATORY
-      notes: Original Results, Influence of temperature and aeration on microbial activities,
-        and visually inspected Figure 4 show higher CO2 production at 14 versus 4 C in oxic
-        Victor Fen surface peat. The corresponding CART leaves report 0.19 at 4 C and 0.29 at
-        14 C mg CO2 per g dry peat per day. These source values support the qualitative direction;
-        no new effect-size estimate, significance claim or interpretation of Q10 error terms
-        is made. This direction is not generalized to Kinoje Bog or deeper peat.
+      notes: For 0–10 cm Victor Fen peat with oxic headspace, Figure 4 gives 0.19 at 4 °C and 0.29
+        at 14 °C in mg CO₂ g⁻¹ dry peat d⁻¹. Each terminal group contains three observations from
+        the one field core. The plotted values are means from the regression tree.
   - edge_id: mire_peat_preston2012_aeration_response
     subject: mire_peat_preston2012_aeration
     predicate: increases
@@ -127,11 +116,11 @@ causal_graphs:
     - reference: PMID:22393328
       supports: SUPPORT
       evidence_source: LABORATORY
-      notes: Original Results, Figure 4 and Discussion Environmental change show higher potential
-        CO2 production under oxic than anoxic conditions in Victor Fen surface peat. This is
-        a controlled headspace contrast, not evidence that field drainage caused an ecosystem
-        carbon loss. Enzyme activities did not explain the gas response; no enzyme-mediated
-        edge is added.
+      notes: At 4 °C the site-specific anoxic and oxic terminal means for 0–10 cm Victor Fen peat
+        are 0.09 and 0.19 mg CO₂ g⁻¹ dry peat d⁻¹, respectively. Figure 4 prints six observations
+        for each site’s anoxic 4 °C group, although the methods give three vials per treatment. At
+        14 °C a single anoxic mean of 0.12 pools Victor Bog and Victor Fen (six observations). This
+        pooled mean does not establish a site-specific 14 °C headspace contrast.
 - graph_id: mire_peat_storflaket_snow_fence_field_response
   title: Snow accumulation warmed shallow peat and deepened seasonal thaw at the Storflaket mire
   description: Johansson et al. (2013) compared six randomly assigned snow-fenced plots with six open
