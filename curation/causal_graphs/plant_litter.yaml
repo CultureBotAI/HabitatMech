@@ -191,6 +191,111 @@ causal_graphs:
         endpoint supports leaching from this combined litter-community preparation; it does
         not identify direct cellulose-hydrolysis products or demonstrate that this DOM causes
         bacterial growth.
+- graph_id: gobabeb_rainfall_sand_burial_and_litter_moisture
+  title: Rainfall and sand burial alter water retention by grass litter at Gobabeb
+  description: At Gobabeb, grass litter retained more water when buried in sand after simulated rain.
+    The moisture response depended on burial depth, rainfall amount and time after watering.
+  nodes:
+  - node_id: gobabeb_owner
+    label: plant litter
+    node_type: HABITAT
+    grounding: ENVO:01000628
+  - node_id: gobabeb_material
+    label: Bundles of dead grass stems on and within Gobabeb sand
+    node_type: HABITAT
+  - node_id: gobabeb_rain
+    label: Assigned rainfall addition of 0, 5 or 10 mm
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: gobabeb_depth
+    label: Assigned litter position at the surface or under 1 or 3 cm of sand
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: gobabeb_early
+    label: Litter water mass per unit dry litter mass after 6 hours
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: gobabeb_late
+    label: Litter water mass per unit dry litter mass after 42 hours
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: gobabeb_response
+    label: Time dependence of the rainfall and burial effects on litter moisture
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: gobabeb_source_edge
+    subject: gobabeb_owner
+    predicate: was represented by
+    object: gobabeb_material
+    evidence:
+    - reference: DOI:10.1017/dry.2026.10049
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Bundles consisted of brown, senesced Stipagrostis sabulicola grass stems. They were
+        placed at a site where windblown sand accumulated between the gravel plain and Kuiseb River
+        floodplain. The plant litter was retrieved for weighing.
+  - edge_id: gobabeb_rainfall_edge
+    subject: gobabeb_material
+    predicate: received
+    object: gobabeb_rain
+    evidence:
+    - reference: DOI:10.1017/dry.2026.10049
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At noon on 30 July 2022, the investigators imposed a single rainfall treatment on each
+        of 15 one-square-metre plots, five plots per amount. Every plot contained all three litter
+        positions.
+  - edge_id: gobabeb_placement_edge
+    subject: gobabeb_material
+    predicate: was placed at
+    object: gobabeb_depth
+    evidence:
+    - reference: DOI:10.1017/dry.2026.10049
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Each plot contained seven bundles at each of three depths. A separate bundle was collected
+        from each position at each six-hour visit for 42 hours. This gave 315 bundles across all
+        plots and times and five independent plots per rainfall amount.
+  - edge_id: gobabeb_earlydepth_edge
+    subject: gobabeb_depth
+    predicate: altered
+    object: gobabeb_early
+    evidence:
+    - reference: DOI:10.1017/dry.2026.10049
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: After 10 mm of rain, the first plotted means at the surface, 1 cm and 3 cm were about
+        16%, 45% and 39% water relative to dry litter mass. The figure shows means and standard errors
+        over five plots per depth and water treatment.
+  - edge_id: gobabeb_latedepth_edge
+    subject: gobabeb_depth
+    predicate: altered
+    object: gobabeb_late
+    evidence:
+    - reference: DOI:10.1017/dry.2026.10049
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Under 10 mm of rain, mean litter moisture after 42 hours was about 15% at the surface,
+        32% under 1 cm and 46% under 3 cm. The field comparison has a different retrieved bundle
+        at each time within a given plot.
+  - edge_id: gobabeb_latewater_edge
+    subject: gobabeb_rain
+    predicate: altered
+    object: gobabeb_late
+    evidence:
+    - reference: DOI:10.1017/dry.2026.10049
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At 3 cm burial, the final means for 0, 5 and 10 mm of rain were approximately 6%, 39%
+        and 46%. Corresponding means at the surface were about 6%, 9% and 15%. Each point represents
+        five plots and the error bars are standard errors.
+  - edge_id: gobabeb_interaction_edge
+    subject: gobabeb_rain
+    predicate: interacted with burial depth in
+    object: gobabeb_response
+    evidence:
+    - reference: DOI:10.1017/dry.2026.10049
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Separate analyses at 6, 18, 30 and 42 hours identified a rainfall-by-depth interaction
+        at 6 and 30 hours. The burial-depth effect met the authors’ significance criterion at 6,
+        30 and 42 hours. At 18 hours it did not. These tests used all three depths and water treatments.
 curation_history:
 - timestamp: '2026-09-04T00:00:00Z'
   curator: codex
@@ -234,3 +339,9 @@ curation_history:
     not directly establish the former polymer-depolymerization edge. The unused succession/review
     claims are not all disproved; their broader mechanisms remain outside this bounded replacement.
     No protein examples are removed or invented. See issue #2397.'
+- timestamp: '2026-12-18T08:45:12Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the field effects of assigned rain and sand burial on measured grass litter moisture
+    at Gobabeb. Scientific review 20261218T084437Z-gobabeb-sand-burial-and-grass-litter-moisture.
+  llm_assisted: true
