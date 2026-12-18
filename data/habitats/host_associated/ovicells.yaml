@@ -15,6 +15,106 @@ source_attestations:
   source_label: Ovicells
   source_path: Host-associated > Bryozoa > Reproductive system > Ovicells
   notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: bryozoan_shell_grain_ovicells_and_field_neighbor_experiment
+  title: Brood chambers on shell grains and chamber counts in neighboring bryozoan
+    colonies
+  description: Brood chambers on bryozoans encrusting shell grains in Brazilian shelf
+    sediment and the effect of adding a neighboring colony on brood-chamber counts
+    in an Australian field experiment.
+  nodes:
+  - node_id: bryozoan_ovicell_habitat
+    label: bryozoan ovicell
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.adcef5e4bd
+  - node_id: bryozoan_ovicell_grain
+    label: Hollows of shell grains in São Paulo shelf sediment
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: bryozoan_ovicell_dimensions
+    label: Length and width of the Puellina caraguata brood chamber
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: bryozoan_ovicell_neighbor
+    label: Presence of a second Bugula neritina colony at 1 cm on the same plate
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: bryozoan_ovicell_cumulative
+    label: Cumulative ovicell counts per colony over 24 weeks
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: bryozoan_ovicell_per_visit
+    label: Ovicell counts per colony at two-week intervals
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: bryozoan_ovicell_shell_grain_attachment
+    subject: bryozoan_ovicell_grain
+    predicate: supported colonies bearing a
+    object: bryozoan_ovicell_habitat
+    evidence:
+    - reference: PMID:26106679
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Winston and Vieira examined Puellina caraguata colonies on shell grains
+        from the São Paulo shelf. Figure 11A shows a colony in the hollow of a grain.
+        Panels B and C show the station 205 holotype growing from a cavity and a central
+        zooid bearing an ovicell. The authors attribute formation of the chamber to
+        the distal zooid. The specimens show the physical attachment to shell sediment.
+        The study did not assign a substrate treatment or compare the frequency of
+        brood chambers between types of grain.
+  - edge_id: bryozoan_ovicell_chamber_measurements
+    subject: bryozoan_ovicell_habitat
+    predicate: in Puellina caraguata had measured
+    object: bryozoan_ovicell_dimensions
+    evidence:
+    - reference: PMID:26106679
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 9 reports length 0.117 ± 0.010 mm and width 0.156 ± 0.007 mm for
+        six Puellina caraguata ovicells (mean ± SD). The ranges were 0.108–0.126 and
+        0.144–0.162 mm. The listed measured specimens are MZUSP 724 from station 205
+        and MZUSP 725 and VMNH 70016 from station 211. The table does not give the
+        allocation of the six chambers among colonies. Two additional colonies near
+        station 205 were listed separately. The description rounds the chamber to
+        about 0.15 mm long and 0.2 mm wide, both above the respective Table 9 maxima.
+  - edge_id: bryozoan_ovicell_neighbor_and_cumulative_counts
+    subject: bryozoan_ovicell_neighbor
+    predicate: reduced on two panels
+    object: bryozoan_ovicell_cumulative
+    evidence:
+    - reference: PMID:35003649
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Schuster et al. placed Bugula neritina colonies either beside another
+        colony or beside blank material at 1 cm in Port Phillip Bay. Five backing
+        panels at one field site carried 162 plates. Both members of each pair were
+        followed, giving 206 colonies on 103 paired plates and 59 colonies on single-colony
+        plates. The investigators counted ovicells every two weeks from April to October
+        2019. These were suspended plates. The study did not expose the colonies to
+        the shell grains from the Brazilian survey. Table 2 gives 24-week sums of
+        repeated ovicell counts per focal colony (mean ± SE, alone then with a neighbor).
+        Panel 3 fell from 2,795.67 ± 667.78 to 1,402.11 ± 197.74 (P = 0.009). Panel
+        4 fell from 3,744.75 ± 1,250.82 to 1,615.39 ± 254.73 (P = 0.01). Panel 5 means
+        were 1,004.73 and 1,696.83 (P = 0.15). The other two panel comparisons gave
+        P = 0.11 and 0.31. The overall panel by neighbor interaction for the cumulative
+        outcome gave P = 0.06. The sums count chambers across visits without tracking
+        individual larvae to release.
+  - edge_id: bryozoan_ovicell_neighbor_and_census_counts
+    subject: bryozoan_ovicell_neighbor
+    predicate: had a panel-dependent effect on
+    object: bryozoan_ovicell_per_visit
+    evidence:
+    - reference: PMID:35003649
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Schuster et al. placed Bugula neritina colonies either beside another
+        colony or beside blank material at 1 cm in Port Phillip Bay. Five backing
+        panels at one field site carried 162 plates. Both members of each pair were
+        followed, giving 206 colonies on 103 paired plates and 59 colonies on single-colony
+        plates. The investigators counted ovicells every two weeks from April to October
+        2019. These were suspended plates. The study did not expose the colonies to
+        the shell grains from the Brazilian survey. Figure 4a shows the mean per-census
+        ovicell counts with standard errors. Isolated colonies generally had higher
+        counts on panels 1–4. Colonies with a neighbor generally had higher counts
+        on panel 5. The repeated-measures panel by neighbor by time test gave F(36,
+        1975) = 1.42, P = 0.05. Measurements recurred on the same colonies. The five
+        panels were located at one field site and each neighbor pair shared a plate.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -45,3 +145,10 @@ curation_history:
     > Bryozoa > Reproductive system > Ovicells' is context-dependent, ambiguous, or
     names a host/disease/process rather than the defined habitat 'bryozoan ovicell';
     suppress automatic exact-synonym retention while preserving verbatim source provenance.
+- timestamp: '2026-12-18T23:47:54Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Document the brood chambers of shell-grain colonies and the separate field
+    neighbor treatment in the species independently identified in the archive. Scientific
+    review 20261218T234727Z-sao-paulo-shell-grains-and-bryozoan-brood-chambers.
+  llm_assisted: true
