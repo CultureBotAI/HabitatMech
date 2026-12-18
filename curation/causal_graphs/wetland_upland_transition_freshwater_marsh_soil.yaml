@@ -1,25 +1,46 @@
 identifier: habitatmech:GOLD.04d1069c2d
 causal_graphs:
 - graph_id: freshwater_marsh_transition_ward2024_oxygen_protocol
-  title: Oxygen protocol alters gas accumulation in freshwater wetland-edge soil
-  description: Old Woman Creek freshwater wetland-upland edge soil from one homogenized pit,
-    sampled at approximately 30 cm depth. Triplicate slurries were incubated for 21 days in
-    darkness at 19–21 C. Replication was within this collected soil, not across field sites.
+  title: Net carbon dioxide and methane accumulation and filtrate ammonium in Old Woman Creek marsh-edge
+    soil
+  description: Ward et al. collected soil at about 30 cm depth on 9 December 2021 from one pit at
+    the periodically flooded marsh–forest boundary of Old Woman Creek, Ohio (FW-E). The three bottles
+    per treatment drew on the same homogenized soil. The wetland center and the saline site were
+    separate materials. After four days of anaerobic conditioning, triplicate slurries of the edge
+    soil were incubated at a 1:16.5 soil:water mass ratio in the dark for about 21 days at 19–21
+    °C. The aerobic treatment used oxygenated water and air headspace. The anaerobic treatment used
+    deoxygenated water and nitrogen headspace.
   nodes:
   - node_id: freshwater_marsh_transition_ward2024_anaerobic_protocol
-    label: Anaerobic incubation protocol
+    label: Anaerobic versus aerobic treatment of the marsh-edge soil slurry
     node_type: EXPERIMENTAL_FACTOR
-    description: Deoxygenated water and nitrogen headspace, compared with oxygenated water and
-      air headspace. Both used soil:water mass ratio 1:16.5 after four days of anaerobic conditioning.
-      Headspaces were renewed after gas sampling.
+    description: After four days of anaerobic conditioning, triplicate slurries of the edge soil
+      were incubated at a 1:16.5 soil:water mass ratio in the dark for about 21 days at 19–21 °C.
+      The aerobic treatment used oxygenated water and air headspace. The anaerobic treatment used
+      deoxygenated water and nitrogen headspace.
   - node_id: freshwater_marsh_transition_ward2024_carbon_dioxide
-    label: Accumulated carbon dioxide
-    node_type: CHEMICAL
-    description: Net system CO2 at day 21, corrected for sampling and purging.
+    label: Cumulative net CO₂-C per kg of dry marsh-edge soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Calculated headspace plus dissolved CO₂-C inventory, corrected for sampling and
+      purging (mmol C per kg dry soil).
   - node_id: freshwater_marsh_transition_ward2024_methane
-    label: Accumulated methane
-    node_type: CHEMICAL
-    description: Net system CH4 at day 21, corrected for sampling and purging.
+    label: Cumulative net CH₄-C per kg of dry marsh-edge soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Calculated headspace plus dissolved CH₄-C inventory, corrected for sampling and
+      purging (µmol C per kg dry soil).
+  - node_id: ward_owc_fwe_field_soil
+    label: Old Woman Creek wetland–upland transition soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.04d1069c2d
+    description: Ward et al. collected soil at about 30 cm depth on 9 December 2021 from one pit
+      at the periodically flooded marsh–forest boundary of Old Woman Creek, Ohio (FW-E). The three
+      bottles per treatment drew on the same homogenized soil. The wetland center and the saline
+      site were separate materials.
+  - node_id: ward_owc_fwe_filtrate_ammonium
+    label: Ammonium concentration in the final filtered soil slurry
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Dissolved ammonium in the <0.2-µm filtrate after the incubation, expressed as mg
+      ammonium/L.
   edges:
   - edge_id: freshwater_marsh_transition_ward2024_lowers_co2
     subject: freshwater_marsh_transition_ward2024_anaerobic_protocol
@@ -29,9 +50,22 @@ causal_graphs:
     - reference: DOI:10.1371/journal.pone.0316341
       evidence_source: LABORATORY
       supports: SUPPORT
-      notes: 'Ward et al. (2024), gas-production Results and Figure 7, freshwater wetland-edge
-        panels: anaerobic vessels ended below aerobic vessels. This is the within-soil protocol
-        comparison, not a field flux or an isolated microbial-respiration measurement.'
+      notes: At the last visit (20.85–21.08 days), FW-E aerobic and anaerobic bottles accumulated
+        13.77 ± 2.14 and 8.92 ± 0.85 mmol CO₂-C per kg dry soil, respectively (mean ± sample SD,
+        three bottles per arm). Figure 7 and Results report a 1.5-fold within-soil aerobic excess
+        and P < 0.05. The archived amounts reproduce the published rounded CO₂ values. The direct
+        gas observations were headspace partial pressures. The investigators estimated both headspace
+        and dissolved inventories with the ideal gas and Henry laws, corrected for sampling and purging,
+        and normalized the cumulative amounts to dry soil mass. These net inventories cannot isolate
+        gross microbial production.
+    - reference: DOI:10.6084/m9.figshare.24112953.v3
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: GHG Data, terminal OWC_WTE_OXINC1–3 and OWC_WTE_ANINC1–3, column O. At the last visit
+        (20.85–21.08 days), FW-E aerobic and anaerobic bottles accumulated 13.77 ± 2.14 and 8.92
+        ± 0.85 mmol CO₂-C per kg dry soil, respectively (mean ± sample SD, three bottles per arm).
+        Figure 7 and Results report a 1.5-fold within-soil aerobic excess and P < 0.05. The archived
+        amounts reproduce the published rounded CO₂ values.
   - edge_id: freshwater_marsh_transition_ward2024_raises_ch4
     subject: freshwater_marsh_transition_ward2024_anaerobic_protocol
     predicate: increases
@@ -40,10 +74,62 @@ causal_graphs:
     - reference: DOI:10.1371/journal.pone.0316341
       evidence_source: LABORATORY
       supports: SUPPORT
-      notes: 'Gas-production Results and Figure 8, freshwater wetland-edge panels: anaerobic
-        vessels ended above aerobic vessels. Net accumulation does not separate methane production
-        from consumption. No specific organism, enzyme, competing electron acceptor or general
-        field response is assigned.'
+      notes: The CH₄-C means were 49.77 and 1,845.71 µmol per kg dry soil in the aerobic and anaerobic
+        bottles, respectively. Sample SDs from the three bottles per arm are 19.05 and 1,185.89 µmol/kg.
+        The Results print 49.7 ± 47.0 and 1,845 ± 1,186. The aerobic spread differs from the deposited
+        sample SD. Its three final values are 63.97, 28.13 and 57.22 µmol/kg. The workbook reports
+        mmol/kg for both gases, requiring multiplication by 1,000 to express methane in µmol/kg.
+        The Results describe the anaerobic FW-E methane value as higher with P < 0.05 and separately
+        compare soil types. The aerobic among-soil sentence calls the differences significant while
+        printing P > 0.05. Those among-soil statements do not give a separate test for these six
+        FW-E values.
+    - reference: DOI:10.6084/m9.figshare.24112953.v3
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: GHG Data, terminal OWC_WTE_OXINC1–3 and OWC_WTE_ANINC1–3, column P. The CH₄-C means
+        were 49.77 and 1,845.71 µmol per kg dry soil in the aerobic and anaerobic bottles, respectively.
+        Sample SDs from the three bottles per arm are 19.05 and 1,185.89 µmol/kg. The Results print
+        49.7 ± 47.0 and 1,845 ± 1,186. The aerobic spread differs from the deposited sample SD. Its
+        three final values are 63.97, 28.13 and 57.22 µmol/kg. The workbook reports mmol/kg for both
+        gases, requiring multiplication by 1,000 to express methane in µmol/kg.
+  - edge_id: ward_owc_soil_used_for_incubation
+    subject: ward_owc_fwe_field_soil
+    predicate: was sampled for
+    object: freshwater_marsh_transition_ward2024_anaerobic_protocol
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0316341
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Ward et al. collected soil at about 30 cm depth on 9 December 2021 from one pit at the
+        periodically flooded marsh–forest boundary of Old Woman Creek, Ohio (FW-E). The three bottles
+        per treatment drew on the same homogenized soil. The wetland center and the saline site were
+        separate materials. After four days of anaerobic conditioning, triplicate slurries of the
+        edge soil were incubated at a 1:16.5 soil:water mass ratio in the dark for about 21 days
+        at 19–21 °C. The aerobic treatment used oxygenated water and air headspace. The anaerobic
+        treatment used deoxygenated water and nitrogen headspace.
+  - edge_id: ward_owc_anaerobic_soil_filtrate_ammonium
+    subject: freshwater_marsh_transition_ward2024_anaerobic_protocol
+    predicate: increases
+    object: ward_owc_fwe_filtrate_ammonium
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0316341
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The three final <0.2-µm filtrates from the aerobic and anaerobic edge-soil bottles contained
+        0.725 ± 0.393 and 2.791 ± 0.154 mg ammonium per L, respectively (mean ± sample SD). The three
+        initial extract entries were recorded as zero, described in the paper as below detection.
+        The authors report an increase from initial samples in both treatments (P < 0.05). The final
+        between-treatment difference is descriptive. This concentration applies to the filtrate and
+        has no soil-mass or time divisor.
+    - reference: DOI:10.6084/m9.figshare.24112953.v3
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Chemistry Data, OWC_WTE t1_0.2, Ammonium (mg/L). The three final <0.2-µm filtrates from
+        the aerobic and anaerobic edge-soil bottles contained 0.725 ± 0.393 and 2.791 ± 0.154 mg
+        ammonium per L, respectively (mean ± sample SD). The three initial extract entries were recorded
+        as zero, described in the paper as below detection. The authors report an increase from initial
+        samples in both treatments (P < 0.05). The final between-treatment difference is descriptive.
+        This concentration applies to the filtrate and has no soil-mass or time divisor.
 - graph_id: old_woman_creek_transition_surface_soil_water_carbon
   title: Soil water and extractable organic carbon across the Old Woman Creek freshwater marsh boundary
   description: Field samples from three positions at the freshwater marsh–forest boundary document
@@ -281,4 +367,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the measured drying curve and distinguish the readings from fitted parameters. Scientific
     review 20261218T022800Z-old-woman-creek-marsh-edge-soil-water-retention.
+  llm_assisted: true
+- timestamp: '2026-12-18T09:03:00Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Reclassify both net inventory measurements, report the two methane spreads with provenance,
+    and link the original field material and its aqueous ammonium values. Scientific review 20261218T090228Z-old-woman-creek-transition-soil-and-net-gas-carbon.
   llm_assisted: true
