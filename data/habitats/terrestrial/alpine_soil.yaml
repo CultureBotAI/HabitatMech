@@ -452,6 +452,83 @@ causal_graphs:
       supports: SUPPORT
       notes: The archive records an ammonium concentration and days relative to melt-out
         for all fifteen plots sampled on 1 June.
+- graph_id: beiluhe_alpine_meadow_soil_rainfall_and_sediment
+  title: Simulated rainfall and sediment loss from alpine meadow soil blocks in the
+    Beiluhe basin
+  description: Simulated rainfall detached sediment from alpine meadow soil blocks.
+    Between 5 and 40 minutes, cumulative sediment mass rose from approximately 23
+    to 96 g in surface soil from bare patches and from 7 to 42 g in surface soil from
+    vegetated patches.
+  nodes:
+  - node_id: beiluhe_soil
+    label: alpine soil
+    node_type: HABITAT
+    grounding: ENVO:00005741
+  - node_id: beiluhe_rain
+    label: Imposed rainfall on alpine meadow soil blocks
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: beiluhe_yield
+    label: Cumulative dry sediment mass during rainfall
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: beiluhe_cover
+    label: Field patch cover of the sampled soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: beiluhe_depth
+    label: Source depth of the alpine meadow soil block
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: beiluhe_sediment_assay
+    subject: beiluhe_soil
+    predicate: was exposed to
+    object: beiluhe_rain
+    evidence:
+    - reference: DOI:10.1016/j.scitotenv.2020.142338
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Three field plots in one alpine meadow contained pre-existing bare and
+        vegetated patches. The authors collected three intact blocks per patch, plot
+        and depth at 5, 15, 30 and 50 cm. They exposed 100-g sub-blocks to one laboratory
+        rain intensity of 10 mm per minute for 40 minutes. Field dye infiltration
+        and modeled subsurface flow were separate analyses.
+  - edge_id: beiluhe_sediment_yield
+    subject: beiluhe_rain
+    predicate: detached material measured as
+    object: beiluhe_yield
+    evidence:
+    - reference: DOI:10.1016/j.scitotenv.2020.142338
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The investigators collected sediment every five minutes and weighed its
+        dry mass. Figure 6 shows cumulative grams. At 5, 35 and 40 minutes, the 0–10
+        cm blocks yielded approximately 23, 91 and 96 g from bare patches, versus
+        7, 38 and 42 g from vegetated patches. Successive readings share the same
+        blocks.
+  - edge_id: beiluhe_sediment_surface
+    subject: beiluhe_cover
+    predicate: distinguished the upper-layer groups compared for
+    object: beiluhe_yield
+    evidence:
+    - reference: DOI:10.1016/j.scitotenv.2020.142338
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: For the first five minutes the Results report 3.4 times as much surface-layer
+        sediment from bare as from vegetated patches and a 3.1-fold ratio at 10–20
+        cm. The latter ratio disagrees with Figure 6, whose open circles show approximately
+        21–22 versus 9 g. Patch cover was observed in the field and all blocks received
+        the same imposed rainfall.
+  - edge_id: beiluhe_sediment_depth
+    subject: beiluhe_depth
+    predicate: stratified the observed patch comparisons of
+    object: beiluhe_yield
+    evidence:
+    - reference: DOI:10.1016/j.scitotenv.2020.142338
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The authors report lower cumulative sediment yields from vegetated patches
+        than from bare patches in the upper three layers. At 40–60 cm the 40-minute
+        curves reach approximately 88 and 73 g in bare and vegetated soil, respectively.
+        The reported comparison detected no patch difference at this depth. Methods
+        describe a t test between patch types and give no P value for this time point.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -532,4 +609,10 @@ curation_history:
   changes: Record the plot-level field treatment, measured lipid and ammonium concentrations,
     seasonal comparisons and June associations with observed snowmelt timing. Scientific
     review 20261218T070301Z-hohe-mut-alpine-field-soil-lipids-and-ammonium.
+  llm_assisted: true
+- timestamp: '2026-12-18T15:10:21Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add laboratory rainfall and directly weighed sediment from bare and vegetated
+    alpine meadow soil blocks. Scientific review 20261218T150918Z-beiluhe-alpine-meadow-soil-rainfall-and-sediment.
   llm_assisted: true
