@@ -55,6 +55,13 @@ curation_history:
   changes: Represent bulk CO₂ production as a measured gas rate and restrict the Victor Bog headspace
     comparison to the site-resolved 4 °C measurements. Scientific review 20261218T033709Z-victor-bog-peat-surface-headspace-carbon-dioxide.
   llm_assisted: true
+- timestamp: '2026-12-18T06:45:02Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Represent the assigned warming, measured deep peat temperature and near-local incubation
+    conditions separately. Bind the observed surface fluxes and incubation gas rates to their own
+    measured data, sampling counts and statistical comparisons. Scientific review 20261218T064339Z-marcell-peat-warming-field-and-incubated-methane.
+  llm_assisted: true
 causal_graphs:
 - graph_id: bog_peat_preston2012_surface_co2_response
   title: 'Bog peat soil: surface-peat CO2 responses to temperature and headspace treatment'
@@ -372,11 +379,14 @@ causal_graphs:
         shared letter b (Table 2, groups a, b, b).
 - graph_id: marcell_bog_peat_heating_and_depth_specific_methane_production
   title: Peat warming and depth-specific methane production in the Marcell S1 bog
-  description: Wilson and colleagues warmed peat in ten plots at the S1 bog. Two plots had each target
-    temperature increment, from ambient to +9 °C in 2.25 °C steps. The reported phase applied heat
-    below ground. Methane flux measured over the bog surface rose exponentially with deep peat temperature
-    in the snow- and ice-free season. Winter chamber measurements under snow and ice showed no detectable
-    methane flux response to warming.
+  description: At the S1 bog in Minnesota, ten 12 m plots received five belowground heating targets
+    from ambient to +9 °C in 2.25 °C steps, with two plots per target. The field flux model used
+    each observation’s mean peat temperature from 1 to 2 m below the hollow surface. The deep heating
+    period included September 2014 and June 2015 peat collections, roughly four and thirteen months
+    after heating began. The chamber flux integrates net exchange and transport through an intact
+    peat surface. The 10-day peat incubations measure gas accumulation under their assigned conditions.
+    Repeated collar readings and peat depths do not increase the number of independent plots. The
+    experiment provides two field replicates per heating target in one bog.
   nodes:
   - node_id: s1dph_owner
     label: bog peat soil
@@ -384,7 +394,7 @@ causal_graphs:
     grounding: habitatmech:GOLD.cdd860b392
   - node_id: s1dph_heat
     label: Deep peat heating in ten S1 bog plots
-    node_type: ENVIRONMENTAL_PARAMETER
+    node_type: EXPERIMENTAL_FACTOR
   - node_id: s1dph_flux
     label: Snow-free surface methane flux
     node_type: ENVIRONMENTAL_PARAMETER
@@ -395,14 +405,23 @@ causal_graphs:
     label: Surface carbon dioxide flux measured in darkness
     node_type: ENVIRONMENTAL_PARAMETER
   - node_id: s1dph_surface
-    label: Anaerobic methane and carbon dioxide production in peat from 20–30 cm
-    node_type: BIOLOGICAL_PROCESS
+    label: CH₄-C and CO₂-C accumulation rates in 20–30 cm peat incubated at local field temperatures
+    node_type: ENVIRONMENTAL_PARAMETER
   - node_id: s1dph_deep
-    label: Anaerobic gas production in four deeper peat intervals
-    node_type: BIOLOGICAL_PROCESS
+    label: CH₄-C and CO₂-C accumulation rates in four deeper peat intervals incubated at local field
+      temperatures
+    node_type: ENVIRONMENTAL_PARAMETER
   - node_id: s1dph_legacy
-    label: Gas production at a common incubation temperature after thirteen months
-    node_type: BIOLOGICAL_PROCESS
+    label: CH₄-C and CO₂-C accumulation rates in peat incubated at 20 °C after thirteen months of
+      field heating
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: s1dph_field_temperature
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Measured mean field peat temperature at 1–2 m depth
+  - node_id: s1dph_incubation_temperature
+    node_type: EXPERIMENTAL_FACTOR
+    label: Laboratory incubation within 1 °C of the peat temperature at the collection depth
+    description: The incubation used peat and porewater from the same field plot and depth.
   edges:
   - edge_id: s1dph_site_edge
     subject: s1dph_owner
@@ -412,61 +431,104 @@ causal_graphs:
     - reference: DOI:10.1038/ncomms13723
       evidence_source: FIELD_STUDY
       supports: SUPPORT
-      notes: Wilson and colleagues warmed peat in ten plots at the S1 bog. Two plots had each target
-        temperature increment, from ambient to +9 °C in 2.25 °C steps. The reported phase applied
-        heat below ground.
+      notes: At the S1 bog in Minnesota, ten 12 m plots received five belowground heating targets
+        from ambient to +9 °C in 2.25 °C steps, with two plots per target. The field flux model used
+        each observation’s mean peat temperature from 1 to 2 m below the hollow surface. The deep
+        heating period included September 2014 and June 2015 peat collections, roughly four and thirteen
+        months after heating began.
   - edge_id: s1dph_summer_edge
-    subject: s1dph_heat
-    predicate: increased
+    subject: s1dph_field_temperature
+    predicate: was positively associated with
     object: s1dph_flux
     evidence:
     - reference: DOI:10.1038/ncomms13723
       evidence_source: FIELD_STUDY
       supports: SUPPORT
-      notes: Methane flux measured over the bog surface rose exponentially with deep peat temperature
-        in the snow- and ice-free season.
+      notes: Figure 3 and the investigators’ field CSV report net CH₄ flux in µmol CH₄ m⁻² s⁻¹ from
+        1.2 m collars under an opaque dome. On 18 June 2015, four readings at a deep peat temperature
+        of 1.80 °C averaged 0.01725, and four at 11.95 °C averaged 0.16320 in the same units. The
+        file contains 41 nonmissing readings across ten distinct temperatures that day and provides
+        no plot or collar IDs. The authors fit separate exponential regressions for the snow-free
+        visits. The selected means describe measurements at the two recorded temperatures.
+    - reference: DOI:10.3334/CDIAC/spruce.026
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Fig_3_CH4_Flux.csv, 18 June 2015. The source files accompany the same Wilson et al.
+        experiment.
   - edge_id: s1dph_winter_edge
-    subject: s1dph_heat
-    predicate: had no detectable effect on
+    subject: s1dph_field_temperature
+    predicate: showed no detectable relationship with
     object: s1dph_winter
     evidence:
     - reference: DOI:10.1038/ncomms13723
       evidence_source: FIELD_STUDY
       supports: SUPPORT
-      notes: Winter chamber measurements under snow and ice showed no detectable methane flux response
-        to warming.
+      notes: On 8 April 2015 the 18 nonmissing chamber readings cover ten distinct deep peat temperatures.
+        Mean archived CH₄ flux at 2.56 and 10.81 °C was 0.010 and 0.0185 µmol CH₄ m⁻² s⁻¹. The investigators
+        found no significant temperature relationship during the December and April snow- and ice-covered
+        visits.
+    - reference: DOI:10.3334/CDIAC/spruce.026
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Fig_3_CH4_Flux.csv, 8 April 2015. The source files accompany the same Wilson et al.
+        experiment.
   - edge_id: s1dph_dark_edge
-    subject: s1dph_heat
+    subject: s1dph_field_temperature
     predicate: showed no detectable relationship with
     object: s1dph_dark
     evidence:
     - reference: DOI:10.1038/ncomms13723
       evidence_source: FIELD_STUDY
       supports: SUPPORT
-      notes: During dark chamber measurements, surface carbon dioxide flux showed no detectable relationship
-        to deep peat temperature at any measurement time.
+      notes: The dark CO₂ flux showed no detectable regression on the mean deep-peat temperature
+        at any of the sampling times. The June 18 source table contains 20 numerical CO₂ fluxes.
+        At 1.80 and 11.95 °C the two readings in each group averaged 4.57 and 3.63 µmol CO₂ m⁻² s⁻¹,
+        respectively. Flux reflects surface exchange over an intact collar.
+    - reference: DOI:10.3334/CDIAC/spruce.026
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Sup_Fig_1_CO2_Flux.csv, CO2_Jun_18_2015. The source files accompany the same Wilson
+        et al. experiment.
   - edge_id: s1dph_shallow_edge
-    subject: s1dph_heat
-    predicate: was associated at treatment temperatures with greater
+    subject: s1dph_incubation_temperature
+    predicate: was positively associated with
     object: s1dph_surface
     evidence:
     - reference: DOI:10.1038/ncomms13723
       evidence_source: LABORATORY
       supports: SUPPORT
-      notes: In anaerobic incubations near the field temperature, methane and carbon dioxide production
-        increased with temperature in peat from 20–30 cm below hollows (P < 0.001). The two campaigns
-        followed about four and thirteen months of warming.
+      notes: For 20–30 cm peat, ambient plots 6 and 19 and +9 °C plots 10 and 17 provide two plot
+        values per arm and month. September mean CH₄-C rates were 0.850 and 1.085 µmol C g⁻¹ soil
+        d⁻¹ at local assay temperatures of 12.5 and 16.5 °C. In June the corresponding means were
+        0.010 and 0.635 with ambient samples at 2 and 4 °C and warmed samples at 12 °C. CO₂-C means
+        were 5.475 and 7.405 in September, then 3.58 and 10.66 in June, in the same units. The P
+        < 0.001 temperature relationships cover the fitted shallow-peat series. The two selected
+        field groups have no reported pairwise P value.
+    - reference: DOI:10.3334/CDIAC/spruce.026
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Fig_4_CH4_Production.csv and Sup_Fig_2_CO2_Production.csv, 25 cm. The source files accompany
+        the same Wilson et al. experiment.
   - edge_id: s1dph_deep_edge
-    subject: s1dph_heat
+    subject: s1dph_incubation_temperature
     predicate: showed no detectable temperature response in
     object: s1dph_deep
     evidence:
     - reference: DOI:10.1038/ncomms13723
       evidence_source: LABORATORY
       supports: SUPPORT
-      notes: Across the four deeper sampled intervals, spanning 50–200 cm below hollows with gaps,
-        neither methane nor carbon dioxide production showed a temperature response in the near-field-temperature
-        incubations (P ≥ 0.97).
+      notes: In the 175–200 cm interval, September ambient and +9 °C plots averaged 0.130 and 0.215
+        µmol CH₄-C g⁻¹ soil d⁻¹, and 3.645 and 5.840 µmol CO₂-C g⁻¹ soil d⁻¹. For June, ambient plot
+        6 supplied 0.010 and 0.510; the +9 °C pair averaged 0.010 and 0.715 for CH₄-C and CO₂-C respectively.
+        Ambient plot 19 was frozen at both 125–150 and 175–200 cm and lacks a June value. The deep
+        series had 39 and 38 usable plot–depth records in September and June. Figure 4b tested the
+        deep seasonal methane series separately. The reported null over deep peat does not provide
+        a test of either selected depth pair.
+    - reference: DOI:10.3334/CDIAC/spruce.026
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Fig_4_CH4_Production.csv and Sup_Fig_2_CO2_Production.csv, 200 cm. The source files
+        accompany the same Wilson et al. experiment.
   - edge_id: s1dph_legacy_edge
     subject: s1dph_heat
     predicate: left no detectable correlation with
@@ -475,6 +537,39 @@ causal_graphs:
     - reference: DOI:10.1038/ncomms13723
       evidence_source: LABORATORY
       supports: SUPPORT
-      notes: After thirteen months of field treatment, samples incubated at a common 20 °C showed
-        no correlation between their previous treatment temperature and production rates of methane
-        or carbon dioxide.
+      notes: At a common 20 °C after thirteen months of field heating, the 20–30 cm samples from
+        the two ambient and two +9 °C plots averaged 0.350 and 0.285 µmol CH₄-C g⁻¹ dry peat d⁻¹
+        and 14.245 and 17.065 µmol CO₂-C g⁻¹ dry peat d⁻¹. The authors reported no correlation of
+        those rates with earlier field warming across the gradient. The legacy dataset contains 47
+        numerical plot–depth records out of 50 listed, including ten at 20–30 cm.
+    - reference: DOI:10.3334/CDIAC/spruce.026
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Sup_Fig_3_Legacy_effect.csv, 25 cm. The source files accompany the same Wilson et al.
+        experiment.
+  - edge_id: s1dph_heating_established_field_temperature_gradient
+    subject: s1dph_heat
+    predicate: increased
+    object: s1dph_field_temperature
+    evidence:
+    - reference: DOI:10.1038/ncomms13723
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: The target was defined at 2 m. Temperature differences between plots were greatest below
+        50 cm and diminished toward the surface. The investigators reported that temperatures in
+        the pair of plots assigned each target were typically within 0.5 °C of target differentials.
+        In June 2015 the mean 1–2 m temperatures in the field-flux file ranged from 1.80 to 11.95
+        °C.
+  - edge_id: s1dph_soil_near_field_temperature_incubation
+    subject: s1dph_owner
+    predicate: was studied under
+    object: s1dph_incubation_temperature
+    evidence:
+    - reference: DOI:10.1038/ncomms13723
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: In September 2014 and June 2015 the investigators collected peat at 20–30, 50–75, 100–125,
+        125–150 and 175–200 cm below hollows in each field plot. Ten-day anaerobic incubations contained
+        peat and porewater from the same plot and depth. Incubation temperatures were within 1 °C
+        of the collection temperature at that depth. The treatment contrast therefore combines field
+        history with the temperature maintained during incubation.
