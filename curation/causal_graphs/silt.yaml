@@ -128,6 +128,105 @@ causal_graphs:
       notes: At −0.70 °C, peak tensile strength fell from 900 kPa at a loading-head displacement
         rate of 0.08 mm/min to 484 kPa at 8.0 mm/min. The authors also found the direction of the
         rate response changed in a colder comparison at −5.45 °C.
+- graph_id: versailles_bare_fallow_soil_silt_carbon
+  title: Carbon in fine and coarse soil silt during the Versailles bare-fallow experiment
+  description: Soil from four repeatedly sampled bare-fallow plots yielded fine silt with less organic
+    carbon at every successive collection from 1929 to 2008. Coarse silt had much less carbon per
+    unit mass and rose slightly between 1981 and 2008. Its contribution to bulk soil organic carbon
+    increased over the full interval as the contribution from fine silt declined.
+  nodes:
+  - node_id: versailles_silt_owner
+    label: silt
+    node_type: HABITAT
+    grounding: ENVO:01000016
+  - node_id: versailles_silt_fractions
+    label: Fine and coarse silt separated from Versailles bare-fallow plot soils
+    node_type: HABITAT
+  - node_id: versailles_silt_fine
+    label: Organic carbon concentration in the 2–20 µm silt fraction
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: versailles_silt_coarse
+    label: Organic carbon concentration in the 20–50 µm silt fraction
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: versailles_silt_chn
+    label: Organic carbon concentrations determined by CHN analysis in the two silt fractions
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: versailles_silt_share
+    label: Share of bulk soil organic carbon assigned to each silt fraction
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: versailles_silt_hydrogen
+    label: Rock-Eval hydrogen index in fine and coarse silt
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: versailles_silt_material_edge
+    subject: versailles_silt_owner
+    predicate: was sampled as
+    object: versailles_silt_fractions
+    evidence:
+    - reference: DOI:10.5194/bg-18-1703-2021
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The Versailles bare-fallow experiment began in 1928. Soil archived from plots 13, 21,
+        22 and 32 was sampled to 25 cm in 1929, 1939, 1951, 1981 and 2008. Physical fractionation
+        separated fine silt (2–20 µm) from coarse silt (20–50 µm) at each date.
+  - edge_id: versailles_silt_fine_edge
+    subject: versailles_silt_fractions
+    predicate: showed a decline at each collection in
+    object: versailles_silt_fine
+    evidence:
+    - reference: DOI:10.5194/bg-18-1703-2021
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The five Rock-Eval means were 44.950, 34.450, 27.050, 16.325 and 12.175 g C/kg fine
+        silt in chronological order. The first and last between-plot SDs were 2.913 and 2.911 g/kg,
+        each from the same four plots. Figure 1a overlays a fitted decay on the observed means.
+  - edge_id: versailles_silt_coarse_edge
+    subject: versailles_silt_fractions
+    predicate: showed a decline followed by a late increase in
+    object: versailles_silt_coarse
+    evidence:
+    - reference: DOI:10.5194/bg-18-1703-2021
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Means were 1.80, 1.50, 1.25, 1.05 and 1.25 g C/kg coarse silt. The first and last between-plot
+        SDs were 0.440 and 0.129 g/kg. Figure 1a multiplies the coarse-silt concentration by five
+        for display. The workbook gives the values on the original mass basis.
+  - edge_id: versailles_silt_chn_edge
+    subject: versailles_silt_fractions
+    predicate: showed lower final values by a second measurement of
+    object: versailles_silt_chn
+    evidence:
+    - reference: DOI:10.5194/bg-18-1703-2021
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: CHN measurements in 1929 and 2008 averaged 42.073 ± 1.368 and 12.528 ± 2.798 g C/kg
+        fine silt. The corresponding coarse-silt values were 1.739 ± 0.386 and 1.203 ± 0.303 g C/kg
+        coarse silt (between-plot SD). Each determination used material from the same field series
+        as the Rock-Eval measurements.
+  - edge_id: versailles_silt_share_edge
+    subject: versailles_silt_fractions
+    predicate: showed opposite changes by particle size in
+    object: versailles_silt_share
+    evidence:
+    - reference: DOI:10.5194/bg-18-1703-2021
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors combined each fraction’s mass proportion with its measured carbon concentration.
+        The share of bulk soil organic carbon increased in coarse silt (paired initial–final P =
+        0.04) and decreased in fine silt (P = 0.01). Those comparisons use bulk organic carbon as
+        the denominator.
+  - edge_id: versailles_silt_hydrogen_edge
+    subject: versailles_silt_fractions
+    predicate: showed lower final values in both size classes for
+    object: versailles_silt_hydrogen
+    evidence:
+    - reference: DOI:10.5194/bg-18-1703-2021
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Across four plots, the hydrogen index in fine silt averaged 194.75 ± 4.86 in 1929 and
+        88.75 ± 4.86 in 2008, in g pyrolysis hydrocarbons per kg organic C. In coarse silt the corresponding
+        means ± SD were 117.75 ± 2.87 and 75.00 ± 4.08. This laboratory index characterizes organic
+        matter from the field samples.
 curation_history:
 - timestamp: '2026-12-12T13:17:53Z'
   curator: codex-gpt-6
@@ -154,4 +253,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the separate near-freezing temperature and deformation-rate comparisons for Devon
     silt. Scientific review 20261216T163511Z-devon-silt-freezing-strength.
+  llm_assisted: true
+- timestamp: '2026-12-18T06:22:53Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Versailles bare-fallow carbon series for the physically separated soil silt fractions.
+    Scientific review 20261218T062105Z-versailles-bare-fallow-soil-silt-and-organic-carbon.
   llm_assisted: true
