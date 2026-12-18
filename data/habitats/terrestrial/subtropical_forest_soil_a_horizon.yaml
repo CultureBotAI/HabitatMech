@@ -129,11 +129,14 @@ causal_graphs:
         rate for sample 12. Neither the chemical identity or persistence of this conceptual
         pool nor a uniquely microbial assimilation pathway is established.
 - graph_id: subtropical_a_zhou2019_high_n_total_plfa
-  title: High nitrogen addition lowered total phospholipid fatty acid concentration
-    in a subtropical forest A horizon
+  title: Nitrogen addition, soil chemistry and phospholipid fatty acids in a Fujian
+    forest A horizon
   description: Zhou et al. compared nitrogen additions in a natural mixed forest in
     Fujian, China. This graph describes the high-nitrogen treatment and the measured
-    soil lipid response at the end of the field experiment.
+    soil lipid response at the end of the field experiment. Low N increased water-extractable
+    organic carbon. High N increased water-extractable organic nitrogen and reduced
+    soil pH. The January A-horizon samples showed no significant treatment differences
+    in extractable ammonium-N or nitrate-N.
   nodes:
   - node_id: subtropical_a_zhou2019_horizon
     label: subtropical forest soil A horizon
@@ -158,6 +161,24 @@ causal_graphs:
     description: Sum of the 23 consistently detected phospholipid fatty acid biomarkers
       in the soil extract, measured by gas chromatography and reported in nmol per
       gram of soil.
+  - node_id: fujian_zhou_low
+    node_type: EXPERIMENTAL_FACTOR
+    label: Monthly low nitrogen addition versus the water control
+  - node_id: fujian_zhou_doc
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Water-extractable dissolved organic carbon per mass of A-horizon soil
+  - node_id: fujian_zhou_don
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Water-extractable dissolved organic nitrogen per mass of A-horizon soil
+  - node_id: fujian_zhou_ph
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: A-horizon soil pH measured in water
+  - node_id: fujian_zhou_ammonium
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Salt-extractable ammonium nitrogen per mass of A-horizon soil
+  - node_id: fujian_zhou_nitrate
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Salt-extractable nitrate nitrogen per mass of A-horizon soil
   edges:
   - edge_id: subtropical_a_zhou2019_habitat_example
     subject: subtropical_a_zhou2019_horizon
@@ -192,6 +213,80 @@ causal_graphs:
         PLFA averaged 32.01 ± 2.33 nmol/g soil in the high-nitrogen arm and 48.37
         ± 4.09 nmol/g soil in the water controls (mean ± SD, four plots per arm).
         The groups differed at p < 0.05 by one-way ANOVA with Tukey’s HSD.
+  - edge_id: fujian_zhou_low_design
+    subject: subtropical_a_zhou2019_site
+    predicate: was_studied_under
+    object: fujian_zhou_low
+    evidence:
+    - reference: DOI:10.3390/f10050435
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At the Castanopsis kawakamii Nature Reserve, twelve field plots were
+        assigned at random to control, low and high nitrogen additions, four plots
+        per arm. The authors sampled five 0–10 cm A-horizon cores per subplot after
+        removing litter in January 2016. Treatments began in November 2012. The four
+        plots per arm provided treatment replication.
+  - edge_id: fujian_zhou_low_doc
+    subject: fujian_zhou_low
+    predicate: increased
+    object: fujian_zhou_doc
+    evidence:
+    - reference: DOI:10.3390/f10050435
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 1 gives water-extractable dissolved organic carbon of 41.93 ± 12.36,
+        66.80 ± 3.43 and 39.88 ± 8.03 mg/kg soil in controls, low N and high N (mean
+        ± SD, n = 4). Low N differed from both other arms by Tukey’s test, and control
+        and high N shared a letter. The N-treatments-versus-control contrast was P
+        = 0.003.
+  - edge_id: fujian_zhou_high_don
+    subject: subtropical_a_zhou2019_treatment
+    predicate: increased
+    object: fujian_zhou_don
+    evidence:
+    - reference: DOI:10.3390/f10050435
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In control, low-N and high-N plots, Table 1 reports water-extractable
+        dissolved organic nitrogen of 49.95 ± 5.32, 58.66 ± 6.98 and 132.32 ± 12.93
+        mg/kg soil. Only the high-N treatment had a distinct Tukey group. The contrast
+        comparing the N treatments with controls had P < 0.001.
+  - edge_id: fujian_zhou_high_ph
+    subject: subtropical_a_zhou2019_treatment
+    predicate: decreased
+    object: fujian_zhou_ph
+    evidence:
+    - reference: DOI:10.3390/f10050435
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 1 gives soil pH in water of 4.08 ± 0.06 (a), 3.97 ± 0.09 (ab) and
+        3.95 ± 0.09 (b) in control, low-N and high-N plots. The Tukey comparison between
+        control and high N met P < 0.05. The separate contrast of the N treatments
+        with control gave P = 0.096. These are means ± SD for four plots per arm.
+  - edge_id: fujian_zhou_high_ammonium
+    subject: subtropical_a_zhou2019_treatment
+    predicate: had_no_significant_effect_on
+    object: fujian_zhou_ammonium
+    evidence:
+    - reference: DOI:10.3390/f10050435
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The January samples contained 10.79 ± 2.50, 7.21 ± 0.96 and 9.57 ± 4.21
+        mg extractable ammonium-N/kg soil in control, low-N and high-N plots. Table
+        1 and Results §3.1 report no significant treatment difference. The separate
+        N-treatments-versus-control contrast had P = 0.053.
+  - edge_id: fujian_zhou_high_nitrate
+    subject: subtropical_a_zhou2019_treatment
+    predicate: had_no_significant_effect_on
+    object: fujian_zhou_nitrate
+    evidence:
+    - reference: DOI:10.3390/f10050435
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 1 gives 1.37 ± 0.32, 1.62 ± 0.53 and 1.59 ± 0.57 mg extractable
+        nitrate-N/kg soil in control, low-N and high-N plots. Results §3.1 reports
+        no significant treatment difference, and the contrast of the N treatments
+        with controls gave P = 0.070.
 - graph_id: zhejiang_forest_ah_and_adjacent_tea_ap_soil_properties
   title: Surface horizon chemistry in three paired forests and tea plantations in
     Zhejiang
@@ -356,4 +451,11 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the three site-paired surface-horizon comparisons for pH, soil organic
     matter and total potassium. Scientific review 20261217T195503Z-zhejiang-subtropical-forest-a-horizon-and-adjacent-tea-soil.
+  llm_assisted: true
+- timestamp: '2026-12-18T10:04:48Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Add the low-N comparison and the measured organic carbon, organic nitrogen,
+    pH and inorganic nitrogen contrasts. Preserve the earlier lipid evidence. Scientific
+    review 20261218T100338Z-fujian-forest-a-horizon-nitrogen-and-soluble-carbon.
   llm_assisted: true
