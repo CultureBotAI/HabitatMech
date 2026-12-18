@@ -163,9 +163,10 @@ causal_graphs:
         P < 0.05). The bars estimate total microbial biomass C in each treatment.
 - graph_id: luquillo_tropical_soil_warming_respiration_fine_roots
   title: Soil respiration and live fine roots under forest understory warming in Puerto Rico
-  description: Soil CO₂ flux was higher in each warmed plot than in its paired control, with increases
-    of 42% at mid slope, 59% at lower slope and 204% at upper slope. Six months into treatment, live
-    fine-root biomass was 32% lower in the warmed plots.
+  description: Three warmed plots had higher total surface CO₂ flux than their local controls. During
+    treatment the lower and middle heated plots were drier and the upper heated plot was wetter.
+    The middle and upper plot pairs already showed those differences before warming. After six months,
+    live fine-root biomass averaged 32% less across warmed plots.
   nodes:
   - node_id: luquillo_soil_owner
     label: tropical soil
@@ -180,6 +181,15 @@ causal_graphs:
   - node_id: luquillo_soil_root
     label: Live fine-root biomass in the sampled soil
     node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: luquillo_soil_lower_water
+    label: Volumetric soil water content in the lower slope plot pair
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: luquillo_soil_mid_water
+    label: Volumetric soil water content in the mid slope plot pair
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: luquillo_soil_upper_water
+    label: Volumetric soil water content in the upper slope plot pair
+    node_type: ENVIRONMENTAL_PARAMETER
   edges:
   - edge_id: luquillo_soil_heat_edge
     subject: luquillo_soil_owner
@@ -189,9 +199,11 @@ causal_graphs:
     - reference: DOI:10.1038/s41467-025-62065-6
       evidence_source: FIELD_STUDY
       supports: SUPPORT
-      notes: Three 12 m² plots were warmed and paired by slope position with three unheated plots
-        fitted with the same infrastructure. At 10 cm depth, average achieved warming was 3.69–4.02
-        °C.
+      notes: Wood et al., study site and Fig. 3. Three 12 m² warmed plots and three unheated plots
+        with the same infrastructure formed one field pair at each of three slope positions. The
+        infrared treatment warmed understory and soil. Its feedback reference was the mean ambient
+        temperature across the three controls. The authors report 3.69–4.02 °C warming above ambient
+        at 10 cm.
   - edge_id: luquillo_soil_flux_edge
     subject: luquillo_soil_heat
     predicate: increases
@@ -200,8 +212,19 @@ causal_graphs:
     - reference: DOI:10.1038/s41467-025-62065-6
       evidence_source: FIELD_STUDY
       supports: SUPPORT
-      notes: Half-hourly chambers recorded total soil efflux. Warmed plots exceeded their paired
-        controls by 42% at mid slope, 59% at lower slope and 204% at upper slope.
+      notes: Wood et al., Figs. 1–3. The reported warmed-versus-control increase in total soil-surface
+        CO₂ efflux was 59% at lower slope, 42% at mid slope and 204% at upper slope. There was one
+        chamber per plot and one plot pair per slope. The reported paired tests use repeated observations.
+        The paper describes 57,450 readings from September 2016 to September 2017.
+    - reference: DOI:10.15485/2568416
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In trace_standata2.csv, averaging all available chamber rates equally within each plot
+        yields 3.57/4.65, 6.14/10.22 and 10.23/31.79 µmol CO₂ m⁻² s⁻¹ for control/warmed plots at
+        lower, mid and upper slope. The six record counts are 9,094/8,703, 9,086/9,044 and 8,538/6,614
+        (51,079 total). This calculation includes observations at times that lack a counterpart in
+        the other chamber. The paper reports a separate paired-time comparison. The chambers measured
+        combined surface efflux.
   - edge_id: luquillo_soil_root_edge
     subject: luquillo_soil_heat
     predicate: decreases
@@ -212,6 +235,78 @@ causal_graphs:
       supports: SUPPORT
       notes: The plots began with similar live fine-root biomass. After six months of warming, live
         fine-root biomass was 32% lower in the warmed plots than in controls.
+  - edge_id: luquillo_soil_lower_water_edge
+    subject: luquillo_soil_heat
+    predicate: had_lower_warmed_plot_water_content_during_treatment_in
+    object: luquillo_soil_lower_water
+    evidence:
+    - reference: DOI:10.1038/s41467-025-62065-6
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Wood et al., Fig. 3. Soil water content at 10 cm was 6.8% lower in the warmed plot than
+        its control at the lower slope station during the experiment (P < 0.001 across repeated observations).
+        There was one control and one heated plot at each position. These time series describe the
+        plots. Pre-existing differences also contribute to the slope-specific comparisons. The Results
+        print g water per g soil while the Methods and deposit identify a volumetric measurement.
+    - reference: DOI:10.15485/2568416
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Equal-weight hourly means of volumetric water content (cm³/cm³) in Surface_Soil_Data.csv,
+        with probe positions first averaged within each plot. Values are given in control/warmed
+        order. At lower slope the final 720 hourly timestamps before warming (29 August–27 September
+        2016) averaged 0.4330/0.4483. The 8,203 common hourly readings during the chamber series
+        (28 September 2016–5 September 2017) averaged 0.4124/0.3676. Over the full preceding archive
+        from August 2015 the means were 0.4064/0.3916 (8,985 paired timestamps). The warmed plot
+        was wetter than its control in the final pre-treatment month, but drier when all preceding
+        dates were averaged.
+  - edge_id: luquillo_soil_mid_water_edge
+    subject: luquillo_soil_heat
+    predicate: had_lower_warmed_plot_water_content_during_treatment_in
+    object: luquillo_soil_mid_water
+    evidence:
+    - reference: DOI:10.1038/s41467-025-62065-6
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Wood et al., Fig. 3. Soil water content at 10 cm was 16% lower in the warmed plot than
+        its control at the mid slope station during the experiment (P < 0.001 across repeated observations).
+        There was one control and one heated plot at each position. These time series describe the
+        plots. Pre-existing differences also contribute to the slope-specific comparisons. The Results
+        print g water per g soil while the Methods and deposit identify a volumetric measurement.
+    - reference: DOI:10.15485/2568416
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Equal-weight hourly means of volumetric water content (cm³/cm³) in Surface_Soil_Data.csv,
+        with probe positions first averaged within each plot. Values are given in control/warmed
+        order. At mid slope the final 720 hourly timestamps before warming (29 August–27 September
+        2016) averaged 0.3565/0.3450. The 8,203 common hourly readings during the chamber series
+        (28 September 2016–5 September 2017) averaged 0.3612/0.2917. Over the full preceding archive
+        from August 2015 the means were 0.3531/0.2991 (8,985 paired timestamps). The future warmed
+        plot was already drier in both pre-treatment summaries.
+  - edge_id: luquillo_soil_upper_water_edge
+    subject: luquillo_soil_heat
+    predicate: had_higher_warmed_plot_water_content_during_treatment_in
+    object: luquillo_soil_upper_water
+    evidence:
+    - reference: DOI:10.1038/s41467-025-62065-6
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Wood et al., Fig. 3. Soil water content at 10 cm was 18% higher in the warmed plot than
+        its control at the upper slope station during the experiment (P < 0.001 across repeated observations).
+        There was one control and one heated plot at each position. These time series describe the
+        plots. Pre-existing differences also contribute to the slope-specific comparisons. The Results
+        print g water per g soil while the Methods and deposit identify a volumetric measurement.
+    - reference: DOI:10.15485/2568416
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Equal-weight hourly means of volumetric water content (cm³/cm³) in Surface_Soil_Data.csv,
+        with probe positions first averaged within each plot. Values are given in control/warmed
+        order. At upper slope the final 720 hourly timestamps before warming (29 August–27 September
+        2016) averaged 0.3072/0.3838. The 8,203 common hourly readings during the chamber series
+        (28 September 2016–5 September 2017) averaged 0.2854/0.3383. Over the full preceding archive
+        from August 2015 the means were 0.2824/0.3498 (8,983 paired timestamps). The future warmed
+        plot was already wetter. Two impossible center-probe readings in April 2016 were excluded
+        from the full pre-treatment comparison. The upper control water mean uses its mid and edge
+        probes as in the original analysis.
 - graph_id: gigante_tropical_soil_phosphorus_addition_and_phosphomonoesterase
   title: Phosphorus addition, microbial biomass phosphorus and phosphomonoesterase in tropical soil
     at Gigante
@@ -316,4 +411,11 @@ curation_history:
   changes: Point the weekly-versus-single comparison to the numeric carbon-balance endpoint, classify
     the isotope-partitioned outcomes by their measured or calculated quantities, and include the
     independent terminal soil-extract comparisons. Scientific review 20261218T074929Z-xishuangbanna-tropical-soil-glucose-carbon-balance.
+  llm_assisted: true
+- timestamp: '2026-12-18T17:52:57Z'
+  curator: codex-gpt-6
+  action: UPDATE_CAUSAL_GRAPH
+  changes: Record each soil-water plot comparison before and during warming. Identify the feedback
+    reference, field replication and observation denominators of the published and archived efflux
+    summaries. Scientific review 20261218T175226Z-luquillo-slope-water-before-and-during-soil-warming.
   llm_assisted: true
