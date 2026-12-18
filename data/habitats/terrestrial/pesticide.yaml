@@ -79,11 +79,13 @@ causal_graphs:
         mineralization, toxicity endpoint, microbial interaction network or universal
         pesticide response is asserted.'
 - graph_id: martinique_nitisol_field_chlordecone_change
-  title: Chlordecone concentrations declined during a field remediation trial in Martinique
+  title: Field soil redox measurements and chlordecone changes in a Martinique Nitisol
   description: During iron-based field remediation, parent chlordecone in plot PA
     declined from 1.50 mg/kg at treatment start to 0.39 mg/kg on day 37 in the Table
     7 time series. An assayed transformation product rose above its reporting limit
-    during the same period.
+    during the same period. In a separate first-phase field comparison, the iron-amended
+    P5 plot had lower near-surface soil redox potential on day two than the contemporary
+    control P2.
   nodes:
   - node_id: mtq_cld_owner
     label: pesticide-contaminated soil
@@ -97,6 +99,15 @@ causal_graphs:
     node_type: ENVIRONMENTAL_PARAMETER
   - node_id: mtq_cld_product
     label: Detection of a monitored hydrochlordecone product in the treated soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: mtq_phase_one
+    label: First-phase fine-iron plot P5 and concurrent control P2
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: mtq_field_redox
+    label: Redox potential of the upper 20 cm in the field plots
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: mtq_subzero_readings
+    label: Fraction of post-treatment Nitisol redox readings below a threshold
     node_type: ENVIRONMENTAL_PARAMETER
   edges:
   - edge_id: mtq_cld_material_edge
@@ -131,6 +142,49 @@ causal_graphs:
       notes: The product that Table 7 labels ‘5- or 5a-hydroCLD’ was below 0.03 mg/kg
         at day zero and measured at 0.11 mg/kg on day nine. This observation supports
         partial transformation of the parent pesticide.
+  - edge_id: mtq_phase_one_comparison
+    subject: mtq_cld_owner
+    predicate: was examined in
+    object: mtq_phase_one
+    evidence:
+    - reference: DOI:10.1007/s11356-020-07603-z
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Mouvet et al. compared six 105 m² plots in the first phase on contaminated
+        Nitisol near Fort-de-France. P5 received fine zero-valent iron and P2 was
+        the concurrent control. The six plots received irrigation. There was one plot
+        per treatment. In each plot, the authors selected four points in each of three
+        zones and took several redox readings per point and depth. The phase-two PA
+        concentration series used a separate plot.
+  - edge_id: mtq_day_two_redox
+    subject: mtq_phase_one
+    predicate: showed lower day-two readings in P5 for
+    object: mtq_field_redox
+    evidence:
+    - reference: DOI:10.1007/s11356-020-07603-z
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the upper 0–20 cm, the day-before means were 540 ± 59 mV for P5 and
+        563 ± 39 mV for P2 (relative to the standard hydrogen electrode). They did
+        not differ in Figure 2. Two days after the treatment, P5 averaged −255 ± 132
+        mV and P2 averaged +628 ± 52 mV. Figure 3 separates them by Tukey groups at
+        the 0.05 level. Its caption calls day two T1, while the Results once label
+        it T2. The spatial measurements describe the individual field plots.
+  - edge_id: mtq_pooled_redox
+    subject: mtq_phase_one
+    predicate: showed a larger value in P5 for
+    object: mtq_subzero_readings
+    evidence:
+    - reference: DOI:10.1007/s11356-020-07603-z
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 3 pools the post-treatment readings from the upper 0–20 and lower
+        20–40 cm intervals across sampling dates. In P5, 42% of measurements were
+        below 0 mV and 23.8% below −250 mV. Both percentages were zero in P2. Each
+        percentage uses the number of electrode readings as its denominator. The article
+        gives a range of 337–468 readings per treatment across the six plots. P5 was
+        the exception to the reported absence of a depth difference in the other five
+        plots.
 - graph_id: krauthausen_field_soil_atrazine_residues_and_depth
   title: Depth profiles of legacy atrazine in Krauthausen field soil
   description: Three soil cores from a previously treated field retained measurable
@@ -307,4 +361,10 @@ curation_history:
   changes: Add the observed soil profiles and distinguish the authors’ historical
     mass and groundwater calculations from direct measurements. Scientific review
     20261217T164546Z-zwischenscholle-field-soil-atrazine-depth-profile.
+  llm_assisted: true
+- timestamp: '2026-12-18T14:11:53Z'
+  curator: codex-gpt-6
+  action: UPDATE_CAUSAL_GRAPH
+  changes: Add the contemporaneous first-phase field redox comparison and distinguish
+    it from the existing second-phase PA time series. Scientific review 20261218T141115Z-martinique-nitisol-field-redox-contrast.
   llm_assisted: true
