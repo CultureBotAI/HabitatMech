@@ -24,6 +24,118 @@ source_attestations:
     surface'
   assertion_count: 1
   assertion_unit: ORGANISM
+causal_graphs:
+- graph_id: field_soil_contact_and_recovered_particulate_loading_on_human_skin
+  title: Field soil contact and particulate loading on the human skin surface
+  description: Soil-contact activities left measurable particles on the human skin
+    surface. After wet-field rugby, hand and lower-leg geometric mean loadings were
+    similar in magnitude. In both groups of farmers, geometric mean loading was higher
+    on hands than on lower legs.
+  nodes:
+  - node_id: ksdl_owner
+    label: human skin surface environment
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.b40f9c3903
+  - node_id: ksdl_rugby
+    label: Rugby practice on a wet grass and bare-earth field
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: ksdl_farm
+    label: Field work by two groups of produce farmers
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: ksdl_wash
+    label: Particulate mass per estimated skin area recovered after soil contact
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: ksdl_paired
+    label: Paired skin loading before and after the sampled activities
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: ksdl_hands
+    label: Hand and forearm loading after rugby practice
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: ksdl_legs
+    label: Lower-leg and face loading after rugby practice
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: ksdl_farmload
+    label: Hand and lower-leg loading after work by the May and July farmer groups
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: ksdl_surface_edge
+    subject: ksdl_owner
+    predicate: retained soil particles quantified as
+    object: ksdl_wash
+    evidence:
+    - reference: DOI:10.1111/j.1539-6924.1996.tb01441.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The researchers washed volunteers’ skin, weighed dried particles and
+        divided recovered mass by estimated skin area. Paired hands, forearms or lower
+        legs were pooled within each sampled region.
+  - edge_id: ksdl_paired_edge
+    subject: ksdl_wash
+    predicate: was generally higher after activity in
+    object: ksdl_paired
+    evidence:
+    - reference: DOI:10.1111/j.1539-6924.1996.tb01441.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Across sampled activities, paired pre- and post-activity measurements
+        generally showed higher loading after activity. Wilcoxon signed-rank tests
+        gave P < 0.0001 for hands (87 pairs), forearms (87), lower legs (83) and faces
+        (73). The test for feet gave P = 0.055 (17 pairs).
+  - edge_id: ksdl_rugby_edge
+    subject: ksdl_rugby
+    predicate: exposed participants to soil contact measured on the
+    object: ksdl_owner
+    evidence:
+    - reference: DOI:10.1111/j.1539-6924.1996.tb01441.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Eight adult men practised rugby for 105 minutes on a wet field with patches
+        of grass and bare earth. They wore shorts and short sleeves. Investigators
+        washed each sampled skin region before and after practice.
+  - edge_id: ksdl_hand_edge
+    subject: ksdl_rugby
+    predicate: left measurable particles on the upper limbs, recorded as
+    object: ksdl_hands
+    evidence:
+    - reference: DOI:10.1111/j.1539-6924.1996.tb01441.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Post-practice geometric mean loadings were 0.40 mg/cm² on hands (95%
+        CI 0.26–0.62) and 0.27 mg/cm² on forearms (0.18–0.40).
+  - edge_id: ksdl_leg_edge
+    subject: ksdl_rugby
+    predicate: left measurable particles on additional skin surfaces, recorded as
+    object: ksdl_legs
+    evidence:
+    - reference: DOI:10.1111/j.1539-6924.1996.tb01441.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Post-practice geometric mean loading was 0.36 mg/cm² on lower legs (95%
+        CI 0.23–0.55) and 0.059 on faces (0.026–0.13). Facial area was estimated as
+        one third of head area.
+  - edge_id: ksdl_farm_edge
+    subject: ksdl_farm
+    predicate: brought participants into field contact sampled at the
+    object: ksdl_owner
+    evidence:
+    - reference: DOI:10.1111/j.1539-6924.1996.tb01441.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The study sampled four farmers in May and six in July after two hours
+        of field work. All of the first group wore long trousers. Two participants
+        in the second group wore shorts.
+  - edge_id: ksdl_farmload_edge
+    subject: ksdl_farm
+    predicate: left different measured amounts on hands and lower legs, reported as
+    object: ksdl_farmload
+    evidence:
+    - reference: DOI:10.1111/j.1539-6924.1996.tb01441.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: After two hours of weeding, cultivating or related work, the May and
+        July farmer groups had geometric mean hand loadings of 0.41 and 0.47 mg soil/cm².
+        Their corresponding lower-leg means were 0.0059 and 0.037 mg/cm². The groups
+        wore different clothing.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -46,3 +158,10 @@ curation_history:
     system > Skin > Skin surface'' denotes the superficial human skin surface habitat.
     Define under ENVO:2100003 (skin environment) (PMID 29340590; DOI:10.1038/nrmicro.2017.157).
     Path: Host-associated > Mammals: Human > Integumentary system > Skin > Skin surface'
+- timestamp: '2026-12-18T03:44:09Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the field measurements of skin surface loading, preserving the sampled
+    region, study group and distinction between post-activity means and paired comparisons.
+    Scientific review 20261218T034400Z-field-soil-contact-and-human-skin-surface-loading.
+  llm_assisted: true
