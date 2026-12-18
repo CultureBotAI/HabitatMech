@@ -15,14 +15,18 @@ source_attestations:
   source_path: Environmental > Terrestrial > Soil > Tundra > Bulk soil
 causal_graphs:
 - graph_id: tundra_bulk_diakova2016_bare_peat_temperature
-  title: Higher incubation temperature increases carbon dioxide production from bare
-    tundra peat soil
-  description: Diakova et al. compared aerobic incubations of homogenized bulk soil
-    from bare peat circles in the East-European subarctic tundra at 4, 12 and 20 degrees
-    C. The selected graph represents the higher cumulative carbon dioxide production
-    at 20 versus 4 degrees C. It is restricted to the prepared organic soil from unvegetated
-    peat circles and does not describe a field warming treatment or a universal response
-    of all tundra soils.
+  title: Carbon dioxide and extractable nitrogen in bare tundra peat at three incubation
+    temperatures
+  description: At Seida near Vorkuta, Russia, the investigators sampled the 2–15 cm
+    layer of old bare peat circles at three field locations within a 10,000 m² area.
+    They homogenized the bulk material before allocating the aerobic incubations to
+    4, 12 and 20 °C, at 80% water-holding capacity for 23 weeks. Each temperature
+    had four soil vessels and a soil-free control. The four vessels per temperature
+    are laboratory replicates of the prepared material. The paper gives no map connecting
+    vessels to the three field collections. Sampling was confined to old peat from
+    one bare tundra habitat near Seida. The cumulative gas and extractable ion measurements
+    use separate carbon and dry-soil denominators. The ion measurements integrate
+    the net outcome of several processes over the incubation.
   nodes:
   - node_id: tundra_bulk_diakova2016_material
     label: tundra bulk soil
@@ -36,24 +40,26 @@ causal_graphs:
       setting and prepared root-separated material support this bounded bulk-soil
       assignment. Residual historical root carbon is not asserted absent.
   - node_id: tundra_bulk_diakova2016_temperature
-    label: Aerobic incubation at 20 versus 4 degrees C
+    label: Aerobic incubation at 4, 12 and 20 °C
     node_type: EXPERIMENTAL_FACTOR
-    description: Fifty-gram soil portions were incubated for 23 weeks in gastight
-      one-liter vessels at 80% water-holding capacity. The study used four incubation
-      replicates per treatment and soil-free controls at each temperature. Aerobic
-      vessels were flushed with ambient air after gas sampling. A 12-degree treatment
-      was also measured; anaerobic treatments used a different water content and are
-      outside this contrast. The paper reports three field collections per habitat
-      but does not fully resolve their allocation to the four incubation replicates.
+    description: At Seida near Vorkuta, Russia, the investigators sampled the 2–15
+      cm layer of old bare peat circles at three field locations within a 10,000 m²
+      area. They homogenized the bulk material before allocating the aerobic incubations
+      to 4, 12 and 20 °C, at 80% water-holding capacity for 23 weeks. Each temperature
+      had four soil vessels and a soil-free control. The four vessels per temperature
+      are laboratory replicates of the prepared material. The paper gives no map connecting
+      vessels to the three field collections.
   - node_id: tundra_bulk_diakova2016_co2_production
-    label: Carbon dioxide production during organic-soil mineralization
-    node_type: BIOLOGICAL_PROCESS
-    description: Headspace gas chromatography measured carbon dioxide at the beginning
-      and end of each sampling period, weekly during the first month and then biweekly,
-      for 13 sampling occasions. Production was integrated across the 23-week incubation.
-      In the selected aerobic treatment, the reported carbon-loss metric comprises
-      carbon dioxide production, rather than the carbon dioxide plus methane sum used
-      for anaerobic treatments. It is not a whole-ecosystem carbon balance.
+    label: Cumulative CO₂-C per gram of initial soil organic carbon
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Headspace CO₂ production was integrated across 23 weeks. The starting
+      soil organic carbon supplies the denominator.
+  - node_id: seida_nitrate
+    label: Extractable nitrate per gram of dry soil after 23 weeks
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: seida_ammonium
+    label: Extractable ammonium per gram of dry soil after 23 weeks
+    node_type: ENVIRONMENTAL_PARAMETER
   edges:
   - edge_id: tundra_bulk_diakova2016_has_temperature_comparison
     subject: tundra_bulk_diakova2016_material
@@ -63,11 +69,13 @@ causal_graphs:
     - reference: DOI:10.1093/femsec/fiw140
       supports: SUPPORT
       evidence_source: LABORATORY
-      notes: Original Methods, Study site and soil sampling and Experimental setup,
-        identify bare peat-circle organic soil, root separation, four-month cold storage,
-        homogenized bulk material and controlled aerobic incubations. Only the old
-        bare-peat soil is selected; neither the vegetated recent peat nor the mineral-tundra
-        material is used to infer root-free field sampling.
+      notes: At Seida near Vorkuta, Russia, the investigators sampled the 2–15 cm
+        layer of old bare peat circles at three field locations within a 10,000 m²
+        area. They homogenized the bulk material before allocating the aerobic incubations
+        to 4, 12 and 20 °C, at 80% water-holding capacity for 23 weeks. Each temperature
+        had four soil vessels and a soil-free control. The four vessels per temperature
+        are laboratory replicates of the prepared material. The paper gives no map
+        connecting vessels to the three field collections.
   - edge_id: tundra_bulk_diakova2016_warming_increases_co2_production
     subject: tundra_bulk_diakova2016_temperature
     predicate: increases
@@ -76,14 +84,41 @@ causal_graphs:
     - reference: DOI:10.1093/femsec/fiw140
       supports: SUPPORT
       evidence_source: LABORATORY
-      notes: Original Results, Aerobic incubations, Soil carbon loss, state that carbon
-        loss increased with temperature. Visually inspected Figure 2 shows higher
-        cumulative aerobic production at 20 than at 4 degrees C in the old-peat panel,
-        with four incubation replicates and standard-deviation bars. The graph records
-        direction without digitizing a magnitude or asserting an unreported pairwise
-        P value. Regressions linking microbial biomass or enzyme pools to carbon loss
-        do not identify a necessary causal mediator and are not converted to additional
-        edges.
+      notes: Headspace CO₂ production integrated over 23 weeks was normalized to the
+        initial organic C in the soil. In Figure 2, the aerobic old-peat means are
+        approximately 0.1, 0.2 and 0.6 mmol CO₂-C per g organic C at 4, 12 and 20
+        °C. The Results report 0.7% of the old peat organic C at 20 °C. Figure 2 uses
+        µmol C per g organic C on the left axis and percent of total soil organic
+        C on the right, with mean ± SD of four vessels. The paper reports a temperature
+        response across treatments and supplies no pairwise P for these plotted means.
+  - edge_id: seida_nitrate_soil_pool_at_harvest
+    subject: tundra_bulk_diakova2016_temperature
+    predicate: yielded temperature-specific net decreases and an increase in
+    object: seida_nitrate
+    evidence:
+    - reference: DOI:10.1093/femsec/fiw140
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Table 3 reports endpoint extractable nitrate of 8.36 ± 0.39, 9.65 ± 0.52
+        and 19.35 ± 1.50 µmol per g dry soil after 23 weeks at 4, 12 and 20 °C, respectively.
+        These represent changes of −36.1%, −26.1% and +48.0% from the initial concentration,
+        each marked P < 0.001 against the starting soil. The error is SD for four
+        vessels per temperature. The authors provide no pairwise P value between the
+        three temperatures for this table.
+  - edge_id: seida_ammonium_soil_pool_at_harvest
+    subject: tundra_bulk_diakova2016_temperature
+    predicate: yielded increases from the pre-incubation level in
+    object: seida_ammonium
+    evidence:
+    - reference: DOI:10.1093/femsec/fiw140
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: For the same aerobic 4, 12 and 20 °C arms, Table 3 gives final extractable
+        ammonium of 0.10 ± 0.03, 0.09 ± 0.01 and 0.17 ± 0.04 µmol per g dry soil (mean
+        ± SD, four vessels per temperature). Starting from a small initial pool, the
+        reported changes were +518%, +444% and +936%, with P < 0.01, P < 0.01 and
+        P < 0.001 in the respective initial-to-final tests. The concentrations are
+        pool sizes measured on extracted dry-soil equivalents.
 - graph_id: north_slope_root_free_tundra_soil_litter_respiration
   title: Respiration of root-free tundra soil after additions of leaf or root litter
   description: Leaf litter in organic soil and fine-root litter in mineral soil each
@@ -326,4 +361,11 @@ curation_history:
   changes: Identify combined soil and litter carbon as the denominator and source
     pool for the measured North Slope respiration rates, and record the printed time-unit
     discrepancy. Scientific review 20261218T041937Z-north-slope-soil-and-litter-carbon-normalization.
+  llm_assisted: true
+- timestamp: '2026-12-18T06:53:23Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Record the measured cumulative gas yield and both extractable soil nitrogen
+    pools at three incubation temperatures. Identify the initial comparator, separate
+    units and field and assay replication. Scientific review 20261218T065203Z-seida-bare-peat-carbon-and-nitrate.
   llm_assisted: true
