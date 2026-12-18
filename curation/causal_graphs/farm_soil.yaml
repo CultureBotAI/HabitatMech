@@ -273,6 +273,87 @@ causal_graphs:
         infiltrometer in the pepper and kale quadrants. Pooled infiltration rates averaged 226 mm/h
         with mineral fertilizer and 2,017 mm/h in the organically amended plots. The two treatment
         means were in different Tukey–Kramer groups.
+- graph_id: woburn_stackyard_farm_soil_chalk_ph_calcium_and_aluminium
+  title: Ground chalk changes pH and exchangeable calcium and aluminium in Woburn farm topsoil
+  description: Ground chalk raised the measured pH and exchangeable calcium of arable topsoil at
+    Woburn. At the two higher chalk rates, none of the eight plot samples in either group had exchangeable
+    aluminium at or above the archive’s detection limit.
+  nodes:
+  - node_id: woburn_owner
+    label: farm soil
+    node_type: HABITAT
+    grounding: ENVO:00005749
+  - node_id: woburn_site
+    label: Stackyard Field plough-layer soil at Woburn Experimental Farm
+    node_type: HABITAT
+  - node_id: woburn_chalk
+    label: assigned cumulative application of ground chalk
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: woburn_ph
+    label: topsoil pH measured in water
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: woburn_ca
+    label: ammonium-nitrate-extractable calcium per dry soil mass
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: woburn_al
+    label: plot samples with exchangeable aluminium at or above the detection limit
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: woburn_example_edge
+    subject: woburn_owner
+    predicate: has_studied_example
+    object: woburn_site
+    evidence:
+    - reference: DOI:10.23637/wcs10-soil-02
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In Stackyard Field at Woburn Experimental Farm, England, the investigators sampled the
+        0–23 cm plough layer of sandy arable soil under spring barley on 15 September 1967.
+  - edge_id: woburn_design_edge
+    subject: woburn_site
+    predicate: was_studied_under
+    object: woburn_chalk
+    evidence:
+    - reference: DOI:10.23637/wcs10-soil-02
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The 32 whole plots formed a randomized 4 × 2 × 2 factorial in two blocks, with four
+        chalk levels, two phosphate levels and two potassium levels. Cumulative chalk by sampling
+        was 0, 5, 12 or 19 t CaCO₃/ha. Each lime mean summarizes eight plots, two per P × K combination.
+        Twelve to twenty cores per plot supplied one composite sample.
+  - edge_id: woburn_ph_edge
+    subject: woburn_chalk
+    predicate: increased
+    object: woburn_ph
+    evidence:
+    - reference: DOI:10.23637/wcs10-soil-02
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At 0, 5, 12 and 19 t CaCO₃/ha the arithmetic means of the eight plot pH readings were
+        5.025, 6.2625, 7.2125 and 7.525. Soil pH was measured in a 1:2.5 soil-to-water suspension.
+  - edge_id: woburn_ca_edge
+    subject: woburn_chalk
+    predicate: increased
+    object: woburn_ca
+    evidence:
+    - reference: DOI:10.23637/wsc10-wltlcation-01
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Using the same four lime levels and plot identities, the 2019 ammonium-nitrate reanalysis
+        of archived topsoil gave mean exchangeable calcium of 836.5, 1,224.9, 1,529.6 and 1,819.0
+        mg/kg dry soil. The original archive also contains a separate ammonium-acetate assay.
+  - edge_id: woburn_al_edge
+    subject: woburn_chalk
+    predicate: reduced_the_number_of
+    object: woburn_al
+    evidence:
+    - reference: DOI:10.23637/wsc10-wltlcation-01
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At or above the 0.330 mg Al/kg dry soil detection limit, the counts from the ammonium-nitrate
+        extracts were 8, 7, 0 and 0 plots out of eight at the four respective chalk levels. Unlimed
+        values ranged from 13.818 to 31.311 mg/kg. The archive replaces negative instrumental estimates
+        with zero.
 curation_history:
 - timestamp: '2026-12-10T17:44:18Z'
   curator: codex-gpt-6
@@ -306,4 +387,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Record the randomized in-ground comparison and distinguish the core and infiltration measurements
     from calculated porosity. Scientific review 20261217T060706Z-urbana-farm-soil-amendment-and-infiltration.
+  llm_assisted: true
+- timestamp: '2026-12-18T02:46:21Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the Woburn field experiment with separate descriptions of field sampling and archived
+    cation reanalysis. Scientific review 20261218T024605Z-woburn-farm-soil-chalk-and-cations.
   llm_assisted: true
