@@ -170,6 +170,161 @@ causal_graphs:
       notes: The authors weighed the specimens repeatedly and estimated their volumes
         from scans. Each group 4 specimen had a different number of covered faces.
         The phase means summarize these same three specimens.
+- graph_id: ashley_dene_lignite_sorption_and_pasture_soil_nitrogen_losses
+  title: New Zealand lignites, nitrogen sorption and leaching from pasture-soil lysimeters
+  description: New Vale lignite sorbed ammonium in a pH-dependent batch assay and
+    reduced ammonium loss from biosolids–sand columns. In transported pasture-soil
+    monoliths it reduced nitrate loss in unfertilized soil, with no detectable reduction
+    within either fertilizer group. The urea-plus-lignite arm had higher cumulative
+    nitrous oxide loss than the urea-only arm.
+  nodes:
+  - node_id: ashley_owner
+    label: lignite
+    node_type: HABITAT
+    grounding: ENVO:2000008
+  - node_id: ashley_samples
+    label: Powdered lignites from three New Zealand mines
+    node_type: HABITAT
+  - node_id: ashley_cec
+    label: Lignite cation exchange capacity and pH
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: ashley_sorption
+    label: New Vale lignite ammonium sorption across solution pH
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: ashley_column
+    label: Addition of New Vale lignite to biosolids and quartz-sand columns
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: ashley_columnloss
+    label: Nitrogen leached from biosolids and quartz-sand columns
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: ashley_trial
+    label: New Vale lignite amendment of Ashley Dene pasture-soil monoliths
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: ashley_soil
+    label: Lismore stony silt loam in transferred outdoor lysimeters
+    node_type: HABITAT
+  - node_id: ashley_nitrate
+    label: Cumulative lysimeter nitrate-nitrogen loss by fertilizer treatment
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: ashley_gas
+    label: Chamber-based nitrous oxide loss over 28 days
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: ashley_edge_mine
+    subject: ashley_owner
+    predicate: has_studied_example
+    object: ashley_samples
+    evidence:
+    - reference: https://doi.org/10.1016/j.scitotenv.2015.11.075
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Section 2.3 identifies New Vale lignite from Southland and Charleston
+        and Millerton lignites from the West Coast. These New Zealand specimens are
+        independent examples of the lignite rock class.
+  - edge_id: ashley_edge_cec
+    subject: ashley_samples
+    predicate: had_measured
+    object: ashley_cec
+    evidence:
+    - reference: https://doi.org/10.1016/j.scitotenv.2015.11.075
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Table 1 gives New Vale, Charleston and Millerton cation exchange capacities
+        of 43.6 ± 0.8, 14.7 ± 0.2 and 2.1 ± 0.3 cmol charge/kg, respectively (mean
+        ± SE of three determinations). All three lignite means differed by Fisher’s
+        test at 5%. Median pH in water was 4.5, 4.1 and 3.4. The receiving soil had
+        12.6 ± 0.2 cmol charge/kg and pH 6.3.
+  - edge_id: ashley_edge_sorption
+    subject: ashley_samples
+    predicate: differed_in
+    object: ashley_sorption
+    evidence:
+    - reference: https://doi.org/10.1016/j.scitotenv.2015.11.075
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Section 3 describes negligible ammonium sorption by the Charleston and
+        Millerton materials under the tested conditions. New Vale Figure 2 means rose
+        from about 50 mg ammonium/kg lignite near solution pH 4.1 to about 265 mg/kg
+        near 6.7 (three replicates, SE). The batch assay found no nitrate sorption.
+  - edge_id: ashley_edge_columns
+    subject: ashley_samples
+    predicate: supplied_material_for
+    object: ashley_column
+    evidence:
+    - reference: https://doi.org/10.1016/j.scitotenv.2015.11.075
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: The authors selected New Vale for the column comparison. Three replicate
+        columns per treatment combined 5 g of biosolids with 0–5 g lignite and quartz
+        sand to a common total dry mass of 30 g. This laboratory test used no pasture
+        soil.
+  - edge_id: ashley_edge_columnloss
+    subject: ashley_column
+    predicate: altered_ammonium_loss_in
+    object: ashley_columnloss
+    evidence:
+    - reference: https://doi.org/10.1016/j.scitotenv.2015.11.075
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Figures 3–4 report nitrogen leached as a percentage of total N applied.
+        With 0, 1 and 2 g of lignite per 5 g biosolids, ammonium-N losses were approximately
+        0.98%, 0.46% and 0.33% (distinct Fisher groups at 5%). Additions from 2 to
+        5 g shared one group. Nitrate-N means ranged approximately from 5% to 6% of
+        applied N and all six shared one group.
+  - edge_id: ashley_edge_amendment
+    subject: ashley_samples
+    predicate: supplied_material_for
+    object: ashley_trial
+    evidence:
+    - reference: https://doi.org/10.1016/j.scitotenv.2015.11.075
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Section 2.6.1 identifies New Vale as the only lignite used in the soil-monolith
+        trial. Six treatment arms compared adding lignite to unfertilized soil or
+        to soil with separately assigned weathered biosolids or urea.
+  - edge_id: ashley_edge_soil
+    subject: ashley_trial
+    predicate: was_tested_in
+    object: ashley_soil
+    evidence:
+    - reference: https://doi.org/10.1016/j.scitotenv.2015.11.075
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Eighteen 0.7-m-deep monoliths came from one Ashley Dene sheep farm and
+        were transferred to the outdoor field station at Lincoln University. Three
+        monoliths received each of six combinations. The top 10 cm was remixed in
+        all arms. New Vale lignite at 20 t/ha was crossed with no fertilizer, 400
+        kg N/ha equivalent as weathered Kaikōura biosolids or 200 kg N/ha as urea.
+        The investigators repeatedly sampled each monolith.
+  - edge_id: ashley_edge_leachate
+    subject: ashley_trial
+    predicate: had_treatment_dependent_effect_on
+    object: ashley_nitrate
+    evidence:
+    - reference: https://doi.org/10.1016/j.scitotenv.2015.11.075
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Figure 5A ends near 28% without amendment and 22% with New Vale lignite
+        (P < 0.05). The Results define the denominator as total nitrogen in the upper
+        10 cm of soil including amendments. Within the biosolids or urea arms, the
+        matched lignite comparison was nonsignificant. The approximate final means
+        were 25% and 26% for biosolids alone and with lignite, and about 15% for both
+        urea arms. These are cumulative drainage losses, with three outdoor soil lysimeters
+        per arm.
+  - edge_id: ashley_edge_gas
+    subject: ashley_trial
+    predicate: had_treatment_dependent_effect_on
+    object: ashley_gas
+    evidence:
+    - reference: https://doi.org/10.1016/j.scitotenv.2015.11.075
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: The May 2013 chamber series followed three monoliths per arm for 28 days.
+        Figure 8 separates urea alone (group B) from urea plus New Vale lignite (A),
+        with about 90% more cumulative nitrous oxide in the latter. Biosolids with
+        and without lignite shared BC. The axis expresses g N₂O–N/ha, while its caption
+        also divides by day despite describing a cumulative quantity. The daily measurements
+        are separate in Figure 7.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -209,4 +364,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add measured water loss and shrinkage of Fengshuigou lignite. Scientific
     review 20261217T051843Z-fengshuigou-lignite-moisture-and-shrinkage.
+  llm_assisted: true
+- timestamp: '2026-12-18T23:40:45Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add lignite-specific batch measurements, column effluent and pasture-soil
+    lysimeter responses. Scientific review 20261218T233836Z-ashley-dene-pasture-soil-and-new-vale-lignite.
   llm_assisted: true
