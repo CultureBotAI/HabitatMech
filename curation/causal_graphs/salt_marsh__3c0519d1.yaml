@@ -42,6 +42,12 @@ curation_history:
   changes: Add the 2010 low-marsh soil water and live root biomass contrasts from the whole-creek
     enrichment experiment, including the uncertain fine-detritus contrast. Scientific review 20261217T003111Z-plum-island-low-marsh-soil-water.
   llm_assisted: true
+- timestamp: '2026-12-18T07:52:37Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Noord Friesland field trial with soil moisture, air-filled porosity, bulk density
+    and depth-specific redox potential. Scientific review 20261218T074809Z-noord-friesland-salt-marsh-soil-compaction.
+  llm_assisted: true
 causal_graphs:
 - graph_id: intertidal_saltmarsh_king1980_glucose_carbon_fate
   title: 'Intertidal salt marsh soil: glucose carbon recovered in carbon dioxide and methane'
@@ -258,3 +264,119 @@ causal_graphs:
       notes: Table 1 and Figure 2b. The field contrast used two creeks per treatment. Fine dead organic
         material (1–3 mm) averaged 16.1 ± 1.9% in reference creeks and 26.7 ± 4.5% in enriched creeks.
         Its one-tailed P = 0.17 exceeded the study threshold.
+- graph_id: noord_friesland_tidal_clay_soil_compaction
+  title: Seasonal effects of compaction on the clay soil of a Dutch tidal salt marsh
+  description: At Noord Friesland Buitendijks on the Dutch Wadden Sea, investigators assigned soil
+    compaction and vegetation clipping independently within eight patches of tidal marsh. Compaction
+    reduced air-filled pore space and increased soil moisture in the relatively dry June and waterlogged
+    September measurements. The September field electrodes also recorded lower soil redox potential
+    at each of three depths. Eight plots in a nearby long-grazed marsh supplied a separate observational
+    comparison.
+  nodes:
+  - node_id: noord_friesland_owner
+    label: intertidal salt marsh soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.22385a9b81
+  - node_id: noord_friesland_plots
+    label: Marine clay soil plots in eight tidal marsh patches
+    node_type: HABITAT
+  - node_id: noord_friesland_compaction
+    label: Assigned field compaction with and without vegetation clipping
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: noord_friesland_porosity
+    label: Air-filled porosity of intact surface soil samples
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: noord_friesland_moisture
+    label: Soil moisture in June and September
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: noord_friesland_density
+    label: Dry soil bulk density in June and September
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: noord_friesland_redox
+    label: Field soil redox potential at 2, 5 and 10 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: noord_friesland_grazed
+    label: Eight nearby reference plots exposed to long-term cattle grazing
+    node_type: HABITAT
+  edges:
+  - edge_id: noord_friesland_site_edge
+    subject: noord_friesland_owner
+    predicate: was sampled in
+    object: noord_friesland_plots
+    evidence:
+    - reference: DOI:10.1007/s10021-015-9855-z
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The study sampled heavy marine clay at one Dutch salt marsh about 45 cm above mean high
+        tide. The area had been ungrazed for more than 25 years. In each field plot two 100 mL soil
+        samples were taken in June 2011 and one in September. The samples within a plot are subsamples.
+  - edge_id: noord_friesland_treatment_edge
+    subject: noord_friesland_plots
+    predicate: were subjected to
+    object: noord_friesland_compaction
+    evidence:
+    - reference: DOI:10.1007/s10021-015-9855-z
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Within each of eight patches four 1.5–2.0 m² plots were randomly assigned to an untreated
+        control, clipping alone, compaction alone or both. The June 2011 observations followed the
+        first autumn compaction, and the September observations followed the second application.
+        Patch was a random effect in the soil-property models.
+  - edge_id: noord_friesland_pore_edge
+    subject: noord_friesland_compaction
+    predicate: reduced
+    object: noord_friesland_porosity
+    evidence:
+    - reference: DOI:10.1007/s10021-015-9855-z
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The plotted control and compaction-only medians were about 44% and 33% in June and 14%
+        and 7% in September. The investigators estimated initially air-filled volume from the water
+        needed to saturate intact soil samples. The factorial compaction term had P < 0.001 at both
+        visits, with a clipping-by-compaction interaction in June (P = 0.03).
+  - edge_id: noord_friesland_water_edge
+    subject: noord_friesland_compaction
+    predicate: increased
+    object: noord_friesland_moisture
+    evidence:
+    - reference: DOI:10.1007/s10021-015-9855-z
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Control and compaction-only soil moisture medians were approximately 26% and 38% in
+        June, then 60% and 64% in September. Table 2 reports positive compaction effects across the
+        clipping treatments at both visits (June t = 8.76, September t = 3.88, both P < 0.001).
+  - edge_id: noord_friesland_mass_edge
+    subject: noord_friesland_compaction
+    predicate: had a season-dependent effect on
+    object: noord_friesland_density
+    evidence:
+    - reference: DOI:10.1007/s10021-015-9855-z
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The plotted control and compaction-only medians were about 0.55 and 0.60 g/mL in June
+        and 0.65 and 0.74 g/mL in September. In June the retained model contained clipping alone
+        (P = 0.02). In September density increased with compaction (P = 0.01) and with clipping (P
+        = 0.02).
+  - edge_id: noord_friesland_potential_edge
+    subject: noord_friesland_compaction
+    predicate: lowered
+    object: noord_friesland_redox
+    evidence:
+    - reference: DOI:10.1007/s10021-015-9855-z
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At 2 cm the mean soil redox potential was about +260 mV in the control and +90 mV with
+        compaction alone. At 5 cm those groups averaged about +275 and −10 mV, and at 10 cm about
+        +245 and −60 mV. Error bars are standard errors. The models retained a compaction effect
+        at each depth (all P < 0.001) and its interaction with clipping at 2 cm (P = 0.04).
+  - edge_id: noord_friesland_ref_edge
+    subject: noord_friesland_grazed
+    predicate: had higher values than the experimental plots for
+    object: noord_friesland_density
+    evidence:
+    - reference: DOI:10.1007/s10021-015-9855-z
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Eight plots about 1 km away at a comparable elevation represented an established grazed
+        marsh. Its median bulk density was about 1.0 g/mL at both visits and exceeded all four experimental
+        groups (reported P < 0.01). The reference grazing history was pre-existing.
