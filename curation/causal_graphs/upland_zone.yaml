@@ -273,6 +273,84 @@ causal_graphs:
         and 13.3 °C in stable upland tundra (§4.2). Temperatures came from continuous measurements
         in the upper approximately 2.5 cm, with handheld measurements at 2.5 cm used to fill gaps.
         The two means describe the monitored terrestrial zones.
+- graph_id: lake_erie_upland_forest_intact_soil_drying_and_water_retention
+  title: Air-drying and water retention in three Lake Erie upland forest soils
+  description: In soil from three mapped Lake Erie upland forests, controlled air-drying lowered
+    volumetric water content as measured suction rose. Crane Creek soil held the most water of the
+    three at the readings near 1, 10 and 20 kPa. The observations characterize the drying curves
+    of sampled soils.
+  nodes:
+  - node_id: erie_upland_owner
+    label: lakeshore upland zone soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.16ef0500e1
+  - node_id: erie_upland_soil
+    label: Intact soil from three Lake Erie upland forest transects
+    node_type: HABITAT
+  - node_id: erie_upland_dry
+    label: Laboratory air-drying of initially saturated intact soil
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: erie_upland_water
+    label: Volumetric soil water content
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: erie_upland_tension
+    label: Measured soil water suction magnitude
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: erie_upland_example
+    subject: erie_upland_owner
+    predicate: is exemplified by
+    object: erie_upland_soil
+    evidence:
+    - reference: DOI:10.1029/2025JG008978
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: 'Patel et al. designated the forested upland end of each of three Lake Erie transects
+        in Ohio: Crane Creek, Old Woman Creek and Portage River. These soils were sampled in December
+        2021. The field design separated healthy upland forest with relatively deep water tables
+        from transitional forest and marsh.'
+  - edge_id: erie_upland_cores
+    subject: erie_upland_soil
+    predicate: supplied intact cores for
+    object: erie_upland_dry
+    evidence:
+    - reference: DOI:10.1029/2025JG008978
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The researchers saturated intact soil cores and let them air-dry at room temperature,
+        recording weight and tension with the HYPROP apparatus. Separate dry-end readings used a
+        WP4C sensor. Their archive distinguishes measured water-potential magnitudes (kpa_eval) from
+        fitted values (kpa_fit).
+  - edge_id: erie_upland_water_loss
+    subject: erie_upland_dry
+    predicate: reduced
+    object: erie_upland_water
+    evidence:
+    - reference: DOI:10.15485/2583150
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: As drying progressed between the measured points nearest 1 and 10 kPa suction, volumetric
+        water content fell from 42.83% to 36.75% at Crane Creek, 30.61% to 24.34% at Old Woman Creek
+        and 33.70% to 27.16% at Portage River. The repository provides 89, 103 and 102 measured points
+        in the Crane Creek, Old Woman Creek and Portage River curves. Its retention table gives no
+        core identifiers or count of independent cores. The 8–9 locations per transect zone describe
+        the wider field collection. These laboratory measurements cannot establish a site-level texture
+        effect or seasonal field drying rate.
+  - edge_id: erie_upland_suction_increase
+    subject: erie_upland_dry
+    predicate: increased
+    object: erie_upland_tension
+    evidence:
+    - reference: DOI:10.15485/2583150
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The suction magnitudes at those two observations were 1.03 and 9.89 kPa at Crane Creek,
+        1.04 and 10.16 kPa at Old Woman Creek, and 1.04 and 10.07 kPa at Portage River. At the measured
+        points nearest 20 kPa the corresponding water contents were 34.37% at 20.18 kPa, 22.43% at
+        19.45 kPa and 25.63% at 18.97 kPa. The Old Woman Creek upland table contains an anomalous
+        −1.06% water content at 879.02 kPa. The reported contrasts use positive water contents in
+        the approximately 1–20 kPa range. Relative wetness at comparable suction is a descriptive
+        site comparison.
 curation_history:
 - timestamp: '2026-12-15T10:29:02Z'
   curator: codex-gpt-6
@@ -306,4 +384,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Append the independently documented lakeshore-upland soil moisture, frost-table and near-surface
     temperature comparisons at three named western Arctic lakes. Scientific review 20261216T143631Z-tuktoyaktuk-lakeshore-upland-soil.
+  llm_assisted: true
+- timestamp: '2026-12-18T11:41:50Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the laboratory drying response from mapped Ohio upland forest soils. Scientific
+    review 20261218T114105Z-lake-erie-upland-forest-soil-drying-curves.
   llm_assisted: true
