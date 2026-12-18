@@ -391,6 +391,117 @@ causal_graphs:
       notes: In each year the fruit from three trees per treatment was processed separately. The
         laboratory yield percentage is extracted oil mass divided by centrifuged paste mass, multiplied
         by 100.
+- graph_id: canals_orchard_soil_straw_mulch_runoff_and_sediment
+  title: Straw mulch delayed runoff and reduced sediment loss in two Valencian orchards
+  description: Straw delayed ponding and runoff initiation and reduced runoff sediment concentrations
+    in both orchard experiments. In persimmon plots the investigators also measured a lower event
+    sediment yield.
+  nodes:
+  - node_id: canals_orchard_owner
+    label: orchard soil
+    node_type: HABITAT
+    grounding: ENVO:00005772
+  - node_id: canals_orchard_c
+    label: Clementine orchard soil plots with and without straw cover
+    node_type: HABITAT
+  - node_id: canals_orchard_p
+    label: Persimmon orchard soil plots with and without barley straw
+    node_type: HABITAT
+  - node_id: canals_orchard_ctime
+    label: Clementine plot ponding, runoff initiation and outlet arrival times
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: canals_orchard_csed
+    label: Clementine runoff sediment concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: canals_orchard_ptime
+    label: Persimmon plot ponding, runoff initiation and outlet arrival times
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: canals_orchard_prun
+    label: Persimmon runoff coefficient and sediment concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: canals_orchard_ploss
+    label: Sediment mass exported from a 2 m² persimmon soil plot in one hour
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: canals_orchard_c_field_edge
+    subject: canals_orchard_owner
+    predicate: was represented by
+    object: canals_orchard_c
+    evidence:
+    - reference: DOI:10.1016/j.catena.2018.11.007
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In Canals, Valencia, Keesstra and colleagues compared 20 neighboring pairs of bare and
+        straw-covered soil plots in a clementine orchard. Mean straw cover in treated plots was 50.1%
+        (Table 1). They applied 38.8 mm/h for one hour over circular 0.28 m² plots.
+  - edge_id: canals_orchard_c_delay_edge
+    subject: canals_orchard_c
+    predicate: showed a mulch-induced delay in
+    object: canals_orchard_ctime
+    evidence:
+    - reference: DOI:10.1016/j.catena.2018.11.007
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the clementine plots, Table 2 gives mean ponding times of 32 and 51.7 seconds for
+        bare and mulched soil, respectively. Runoff began at 59 and 127.5 seconds and reached the
+        outlet at 98.1 and 194 seconds. The abstract gives slightly different runoff-onset values.
+        These means come from the table.
+  - edge_id: canals_orchard_c_load_edge
+    subject: canals_orchard_c
+    predicate: showed a mulch-induced reduction in
+    object: canals_orchard_csed
+    evidence:
+    - reference: DOI:10.1016/j.catena.2018.11.007
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Clementine runoff sediment concentrations averaged 16.7 g/L on bare soil and 3.6 g/L
+        on straw-covered soil. Bare plot values ranged from 12.3 to 20.1 g/L and straw plot values
+        from 2.3 to 4.8 g/L.
+  - edge_id: canals_orchard_p_field_edge
+    subject: canals_orchard_owner
+    predicate: was represented by
+    object: canals_orchard_p
+    evidence:
+    - reference: DOI:10.1071/SR15092
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In a 15-year-old persimmon orchard in Canals, Cerdà and colleagues ran 40 one-hour simulations
+        in July 2014. Twenty adjacent pairs of 2 m² plots received 78 mm/h. Barley straw was added
+        to one plot per pair three days beforehand at 75 g/m². Mean cover was 61.6% on mulched plots
+        and 2.5% on bare plots.
+  - edge_id: canals_orchard_p_delay_edge
+    subject: canals_orchard_p
+    predicate: showed a mulch-induced delay in
+    object: canals_orchard_ptime
+    evidence:
+    - reference: DOI:10.1071/SR15092
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 1 gives persimmon mean ponding time as 64.0 seconds on bare soil and 309.1 seconds
+        with barley straw. Runoff began at 262.3 and 815.3 seconds and reached the outlet at 418.6
+        and 1,221.6 seconds, respectively.
+  - edge_id: canals_orchard_p_runoff_edge
+    subject: canals_orchard_p
+    predicate: showed a mulch-induced reduction in
+    object: canals_orchard_prun
+    evidence:
+    - reference: DOI:10.1071/SR15092
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the persimmon experiment the proportion of applied water recovered as runoff averaged
+        about 60% on bare soil and 29% with straw. Runoff contained about 10.9 and 1.0 g/L of sediment,
+        respectively.
+  - edge_id: canals_orchard_p_loss_edge
+    subject: canals_orchard_p
+    predicate: showed a mulch-induced reduction in
+    object: canals_orchard_ploss
+    evidence:
+    - reference: DOI:10.1071/SR15092
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The persimmon authors report roughly 1,014 g of dry sediment per bare plot and 47 g
+        per straw-covered plot over the one-hour event. Each plot covered 2 m². This is exported
+        sediment collected at a plot outlet.
 curation_history:
 - timestamp: '2026-12-10T11:13:45Z'
   curator: codex-gpt-6
@@ -432,4 +543,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the site profile, soil water properties, metered irrigation and year-specific extraction
     yields. Scientific review 20261218T042326Z-dugi-otok-karst-orchard-soil-and-olive-oil-yield.
+  llm_assisted: true
+- timestamp: '2026-12-18T06:47:09Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the two paired field experiments with the orchard, event and plot denominators on
+    their respective comparisons. Scientific review 20261218T064508Z-valencia-orchard-soil-straw-mulch-runoff-and-sediment-loss.
   llm_assisted: true
