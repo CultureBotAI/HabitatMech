@@ -188,12 +188,14 @@ characteristic_taxa:
 causal_graphs:
 - graph_id: paddy_field_soil_rhizosphere_methanogenesis_and_methane_oxidation
   title: Rice genotype effects on methane emissions from submerged paddy soil
-  description: Greenhouse experiments using homogenized Capay-series rice-field soil
-    from Davis, California, with 2000 g soil per pot kept submerged. Cumulative methane
-    flux was measured over 70 days and compared with wild-type Kitaake rice. These
-    results concern net emissions, which integrate production, consumption and transport.
-    They do not establish a particular microbial hydrogen pathway, exudate compound
-    or methane-oxidation fraction as the causal mediator.
+  description: Shi et al. compared net methane emissions from pots containing 2 kg
+    of submerged Capay-series rice-field soil collected in Davis, California. In the
+    spring–summer 2024 greenhouse experiment, the researchers measured pots planted
+    with Kitaake, PSY1-17 or PSY2-34 and unplanted soil controls. Individual plants
+    were removed at successive visits. The authors integrated the emission-rate series
+    by tub. The chamber measured net gas release from the whole planted pot. The flux
+    alone does not separate methane production, oxidation or transport through rice
+    plants. The paper’s July 2026 correction adds a funding acknowledgement.
   nodes:
   - node_id: paddy_field_soil
     label: paddy field soil
@@ -212,24 +214,36 @@ causal_graphs:
     description: Plant genotype in the Kitaake background; not a microbial protein
       example.
   - node_id: cumulative_soil_methane_emission
-    label: cumulative methane emission from the planted paddy-soil system
-    node_type: COMMUNITY_PROCESS
-    description: Area under the methane-flux curve, evaluated by tub across the growth
-      period.
+    label: Integrated net methane emission from the greenhouse pots
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Area under the emission-rate curve for each tub, reported in arbitrary
+      units. Individual pots supplied measurements at successive times. The comparison
+      includes unplanted soil.
   edges:
   - edge_id: paddy_soil_has_measured_methane_emission
     subject: paddy_field_soil
-    predicate: has_measured_process
+    predicate: had_measured_net_methane_emission
     object: cumulative_soil_methane_emission
     evidence:
     - reference: DOI:10.1038/s41467-026-68640-9
       supports: SUPPORT
       evidence_source: MESOCOSM
-      notes: 'Methods and Supplementary Fig. 3b: the planted greenhouse system used
-        rice-field soil and produced measured net methane emissions integrated over
-        70 days. This edge attaches the measured process to its experimental habitat
-        as context; it does not establish a universal emission rate or a particular
-        biochemical mediator.'
+      notes: Shi et al. compared net methane emissions from pots containing 2 kg of
+        submerged Capay-series rice-field soil collected in Davis, California. In
+        the spring–summer 2024 greenhouse experiment, the researchers measured pots
+        planted with Kitaake, PSY1-17 or PSY2-34 and unplanted soil controls. Individual
+        plants were removed at successive visits. The authors integrated the emission-rate
+        series by tub. Supplementary Figure 3a and its Source Data sheet report emission
+        rates in mg CH₄ m⁻² h⁻¹. At the final listed observation, day 73 after transplanting,
+        the means ± SEM were 2.3125 ± 0.3499 for Kitaake, 1.9920 ± 0.3964 for PSY1-17,
+        1.4267 ± 0.3389 for PSY2-34 and 0.3150 ± 0.1850 for unplanted soil. This sheet
+        gives group summaries for each visit. It has 13 dated rows from day 10 to
+        day 73. The Methods describe 12 visits in 2024 and the Results describe a
+        70-day growth period. The four-group analysis gave F(3,14) = 38.38, P < 0.0001.
+        The supplementary figure assigns each group a different letter under Tukey
+        comparisons at P < 0.05. The separate 2022 experiment sampled a different
+        combination of lines at four visits. No tub integral for PSY1-9 appears in
+        the archived 2024 comparison.
   - edge_id: psy1_17_reduces_cumulative_methane_emission
     subject: psy1_17_rice_genotype
     predicate: decreases
@@ -238,11 +252,17 @@ causal_graphs:
     - reference: DOI:10.1038/s41467-026-68640-9
       supports: SUPPORT
       evidence_source: MESOCOSM
-      notes: Shi et al. 2026, Results and Supplementary Fig. 3b, inspected as a rendered
-        figure. The PSY1-17 cumulative-flux group was lower than Kitaake; the article
-        reports approximately 38% reduction for PSY1. Fig. 3b uses ANOVA with Tukey
-        comparisons (P < 0.05). Methods integrate flux by tub because different plants
-        were destructively sampled over time. This is not a field-trial result.
+      notes: Supplementary Figure 3b and the Source Data workbook give 140.24 ± 11.84
+        arbitrary units for PSY1-17 and 222.94 ± 19.19 for the Kitaake control (mean
+        ± SEM, five tub integrals per group). This is a 37.10% reduction relative
+        to the same-experiment Kitaake mean. The prose summarizes the reduction as
+        approximately 38%. The four-group analysis gave F(3,14) = 38.38, P < 0.0001.
+        The supplementary figure assigns each group a different letter under Tukey
+        comparisons at P < 0.05. The separate 2022 experiment sampled a different
+        combination of lines at four visits. No tub integral for PSY1-9 appears in
+        the archived 2024 comparison. The chamber measured net gas release from the
+        whole planted pot. The flux alone does not separate methane production, oxidation
+        or transport through rice plants.
   - edge_id: psy2_34_reduces_cumulative_methane_emission
     subject: psy2_34_rice_genotype
     predicate: decreases
@@ -251,10 +271,17 @@ causal_graphs:
     - reference: DOI:10.1038/s41467-026-68640-9
       supports: SUPPORT
       evidence_source: MESOCOSM
-      notes: Results and Supplementary Fig. 3b. PSY2-34 had lower cumulative methane
-        emission than Kitaake, reported as approximately 58% reduction over 70 days.
-        The figure's significant group differences support this comparison; they do
-        not establish identical responses across field soils or growth conditions.
+      notes: Supplementary Figure 3b and the Source Data workbook give 92.61 ± 9.11
+        arbitrary units for PSY2-34 and 222.94 ± 19.19 for the Kitaake control (mean
+        ± SEM, five tub integrals per group). This is a 58.46% reduction relative
+        to the same-experiment Kitaake mean. The prose summarizes the reduction as
+        approximately 58%. The four-group analysis gave F(3,14) = 38.38, P < 0.0001.
+        The supplementary figure assigns each group a different letter under Tukey
+        comparisons at P < 0.05. The separate 2022 experiment sampled a different
+        combination of lines at four visits. No tub integral for PSY1-9 appears in
+        the archived 2024 comparison. The chamber measured net gas release from the
+        whole planted pot. The flux alone does not separate methane production, oxidation
+        or transport through rice plants.
 - graph_id: prachin_buri_paddy_soil_dry_season_water_levels
   title: Days with water below the paddy soil surface under two reflooding regimes
     at Prachin Buri
@@ -537,4 +564,11 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the measured planted and unplanted porewater Fe(II) comparisons across
     the three groups of Lombardy paddy soils. Scientific review 20261217T232318Z-lombardy-paddy-field-soil-porewater-iron.
+  llm_assisted: true
+- timestamp: '2026-12-18T04:49:06Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Represent net methane emission as a measured environmental parameter and
+    record the two tested line contrasts using the published tub-level integrals.
+    Scientific review 20261218T044746Z-capay-rice-soil-whole-pot-methane.
   llm_assisted: true
