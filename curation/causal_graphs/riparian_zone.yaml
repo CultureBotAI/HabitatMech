@@ -190,6 +190,109 @@ causal_graphs:
         water contents of 0.30 ± 0.04 beneath maple, 0.39 ± 0.03 beneath the cool-season grass filter
         and 0.40 ± 0.02 beneath switchgrass. Table 2 gives means ± SD for 0–7 cm cores. These gravimetric
         mass ratios were measured before the infiltration tests.
+- graph_id: stormyrbacken_riparian_soil_drying_rewetting_and_porewater_solutes
+  title: Drying and rewetting altered dissolved organic carbon and sulfate in Stormyrbäcken riparian
+    soil
+  description: After rewetting, previously dried riparian soil cores initially had lower porewater
+    DOC and higher sulfate than cores kept at field moisture. The DOC difference reversed later,
+    while sulfate returned to pre-drought levels. Ammonium showed no detectable treatment effect.
+  nodes:
+  - node_id: stormyr_owner
+    label: riparian zone soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.e87336ed95
+  - node_id: stormyr_soil
+    label: Intact riparian organic soil at Stormyrbäcken
+    node_type: HABITAT
+  - node_id: stormyr_drought
+    label: Drying and rewetting relative to maintaining field moisture
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: stormyr_early_doc
+    label: Soil-solution dissolved organic carbon on day 1
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: stormyr_late_doc
+    label: Soil-solution dissolved organic carbon in the later rewetting period
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: stormyr_sulfate
+    label: Early post-rewetting porewater sulfate concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: stormyr_ammonium
+    label: Post-rewetting porewater ammonium concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: stormyr_example
+    subject: stormyr_owner
+    predicate: is exemplified by
+    object: stormyr_soil
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2025.110012
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In November 2022 the researchers collected intact 23–26 cm cores from saturated soil
+        about 5 m from Stormyrbäcken, a headwater stream in the Krycklan catchment, Sweden. They
+        removed moss and fresh litter before coring. The sampled soil consisted mainly of the decomposed
+        organic Oa horizon, with a shallower Oe layer. All cores came from one 3 × 3 m area.
+  - edge_id: stormyr_core_assignment
+    subject: stormyr_soil
+    predicate: supplied intact cores for
+    object: stormyr_drought
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2025.110012
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Fifteen randomly selected cores were divided into three groups of five. Dry cores lost
+        75 ± 3% of their original water mass in 43 days, semi-dry cores lost 36 ± 1% in 14 days,
+        and controls were kept at their initial field moisture. Water was then replaced to the original
+        core weight. The researchers repeatedly sampled porewater on eight dates over 57 days. Duration
+        and extent of drying varied together.
+  - edge_id: stormyr_initial_doc
+    subject: stormyr_drought
+    predicate: lowered
+    object: stormyr_early_doc
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2025.110012
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: On day 1 after rewetting, soil-solution DOC concentrations were 44 mg C/L in the dry
+        group and 47 mg C/L in the semi-dry group. Both were lower than the field-moist controls
+        (adjusted P < 0.05). By day 9 the dried groups were comparable to the controls. These concentrations
+        describe water within the experimental soil cores.
+  - edge_id: stormyr_later_doc
+    subject: stormyr_drought
+    predicate: increased
+    object: stormyr_late_doc
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2025.110012
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: From day 34, DOC was higher in the two rewet groups than in field-moist controls (adjusted
+        P < 0.01). Figure 1 shows day-57 medians of about 140 mg C/L (dry), 146 mg C/L (semi-dry),
+        and 90 mg C/L (control), with five cores per group. The dry and semi-dry groups did not differ
+        significantly at any date. Controls showed no significant time effect across the experiment.
+  - edge_id: stormyr_sulfate_pulse
+    subject: stormyr_drought
+    predicate: increased
+    object: stormyr_sulfate
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2025.110012
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Pre-drought porewater sulfate was below 1.2 mg/L in all three groups. Three days after
+        rewetting, it averaged 21 mg sulfate/L in dry cores and 17 mg/L in semi-dry cores. Both were
+        elevated relative to controls during the first nine days (adjusted P < 0.001). Values were
+        comparable to pre-drought levels by day 21 (adjusted P > 0.05), while controls stayed low.
+  - edge_id: stormyr_ammonium_comparison
+    subject: stormyr_drought
+    predicate: had no detectable effect on
+    object: stormyr_ammonium
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2025.110012
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Ammonium in soil solution gradually increased across the experiment in all groups. No
+        sampling date showed a significant treatment effect on ammonium concentration. Section 3.2
+        gives a pooled mean of 3.5 mg/L (SD 1.8) in its account of post-rewetting observations. These
+        observations do not measure an ammonium-production rate.
 curation_history:
 - timestamp: '2026-12-10T20:28:52Z'
   curator: codex-gpt-6
@@ -228,4 +331,10 @@ curation_history:
   action: REVISE_CAUSAL_GRAPH
   changes: Record the two base-flow soil comparisons with their units, uncertainty and within-date
     test in the existing evidence note. Scientific review 20261218T052229Z-shatto-riparian-soil-water-and-nitrogen-assays.
+  llm_assisted: true
+- timestamp: '2026-12-18T11:50:30Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the controlled riparian soil drying and rewetting results for porewater carbon,
+    sulfate and ammonium. Scientific review 20261218T114910Z-stormyrbacken-riparian-soil-drying-and-solute-recovery.
   llm_assisted: true
