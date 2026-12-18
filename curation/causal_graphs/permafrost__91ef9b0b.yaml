@@ -179,7 +179,8 @@ causal_graphs:
   title: Temperature change in frozen peat at Tavvavuoma, 2006–2013
   description: At Tavvavuoma in northern Sweden, a thermistor cable recorded temperatures inside
     a perennially frozen peat plateau from 2006 through 2013. Borehole T2 penetrated 2.05 m of peat
-    over fine sand.
+    over fine sand. At the deeper sensor, the temperature range was smaller in all eight calendar
+    years.
   nodes:
   - node_id: tavvavuoma_peat
     label: peat permafrost
@@ -204,6 +205,15 @@ causal_graphs:
     node_type: ENVIRONMENTAL_PARAMETER
     description: Temperature of the deeper thermistor, 200 cm below the surface in 2006 and 194 cm
       in 2013.
+  - node_id: tavvavuoma_depth_pair
+    label: Three-hourly temperatures from the same cable near 1 and 2 m depth
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: tavvavuoma_annual_range
+    label: Annual maximum minus minimum peat temperature
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: tavvavuoma_coldest_month
+    label: Calendar month with the lowest mean peat temperature
+    node_type: ENVIRONMENTAL_PARAMETER
   edges:
   - edge_id: tavvavuoma_context
     subject: tavvavuoma_peat
@@ -250,6 +260,40 @@ causal_graphs:
         data sheets, the shallower sensor depth changes from 100 to 94 cm below the surface and the
         deeper one from 200 to 194 cm. The authors report calibrated temperature accuracy of ±0.05
         °C.
+  - edge_id: tavvavuoma_pair_edge
+    subject: tavvavuoma_t2
+    predicate: supplied measurements for
+    object: tavvavuoma_depth_pair
+    evidence:
+    - reference: DOI:10.17043/sannel-2018-temperature-1
+      evidence_source: LONG_TERM_MONITORING
+      supports: SUPPORT
+      notes: Ground-temperature workbook, column labels and timestamps in the 2006–2013 worksheets.
+        Each thermistor supplied 23,376 three-hourly readings across the same eight years. The depths
+        printed in the workbooks changed from 100 and 200 cm in 2006 to 94 and 194 cm in 2013.
+  - edge_id: tavvavuoma_range_edge
+    subject: tavvavuoma_depth_pair
+    predicate: showed a smaller range at the deeper sensor for
+    object: tavvavuoma_annual_range
+    evidence:
+    - reference: DOI:10.17043/sannel-2018-temperature-1
+      evidence_source: LONG_TERM_MONITORING
+      supports: SUPPORT
+      notes: Ground-temperature workbook, annual minimum and maximum in each T2 sensor column. The
+        deeper sensor had a smaller annual maximum-minus-minimum range in every year from 2006 to 2013.
+        The shallow and deep ranges were 4.24 and 1.89 °C in 2006 and 2.10 and 0.69 °C in 2013.
+  - edge_id: tavvavuoma_timing_edge
+    subject: tavvavuoma_depth_pair
+    predicate: showed later or coincident timing at depth for
+    object: tavvavuoma_coldest_month
+    evidence:
+    - reference: DOI:10.17043/sannel-2018-temperature-1
+      evidence_source: LONG_TERM_MONITORING
+      supports: SUPPORT
+      notes: Ground-temperature workbook, monthly arithmetic means of three-hourly values within each
+        calendar year. The coldest monthly mean occurred one calendar month later at the deeper sensor
+        in five of eight years. In 2009, 2012 and 2013 it occurred in April at both depths. This comparison
+        uses monthly averages and does not estimate the exact lag in days.
 curation_history:
 - timestamp: '2026-12-10T12:16:24Z'
   curator: codex-gpt-6
@@ -275,4 +319,10 @@ curation_history:
   action: REVISE_CAUSAL_GRAPH
   changes: Identify the pond-water methane yield, quantify the two cumulative gas responses and add
     the final-interval methane rate with its temporal denominator. Scientific review 20261218T022650Z-peera-palsa-pond-water-and-carbon-gas-yields.
+  llm_assisted: true
+- timestamp: '2026-12-18T14:49:23Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Add measured depth contrasts for annual temperature range and the coldest monthly mean.
+    Scientific review 20261218T144650Z-tavvavuoma-peat-permafrost-seasonal-temperature-range.
   llm_assisted: true
