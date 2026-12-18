@@ -279,6 +279,111 @@ causal_graphs:
       supports: SUPPORT
       notes: Reed-soil composites came from eight shore-parallel quadrats at 0–10, 10–20 and 20–30
         cm. The depths were sampled in the field before laboratory assays.
+- graph_id: wubin_green_lake_shore_soil_sulfide_and_net_acid_generation_potential
+  title: Stored sulfur and potential acidity in the shoreline soil of Green Lake near Wubin
+  description: Chromium-reducible sulfur was greater at 5–15 cm than at 1–5 cm in the shoreline soil.
+    The resulting acid-base calculation predicted a positive net acid generation potential in the
+    deeper layer. Both layers had a KCl pH of 7.5 at analysis.
+  nodes:
+  - node_id: wubin_shore_owner
+    label: lakeshore soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.64aa5bc441
+  - node_id: wubin_shore_shore
+    label: Green Lake shoreline soil profile near Wubin
+    node_type: HABITAT
+  - node_id: wubin_shore_layers
+    label: Adjacent 1–5 cm and 5–15 cm shoreline soil layers
+    node_type: HABITAT
+  - node_id: wubin_shore_sulfur
+    label: Measured chromium-reducible sulfur content
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: wubin_shore_capacity
+    label: Acid-neutralising capacity, KCl pH and total actual acidity
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: wubin_shore_agp
+    label: Calculated acid generation potential on complete oxidation
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: wubin_shore_net
+    label: Calculated net acid generation potential at the two depths
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: wubin_shore_dune
+    label: Separately sampled dune soil with low field pH and jarosite mottles
+    node_type: HABITAT
+  edges:
+  - edge_id: wubin_shore_site_edge
+    subject: wubin_shore_owner
+    predicate: was sampled at
+    object: wubin_shore_shore
+    evidence:
+    - reference: https://www.wa.gov.au/system/files/2023-03/Assessment-of-acidic-saline-groundwater-hazard-in-the-WA-Wheatbelt.PDF
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The soil survey distinguished a shoreline profile, a lake-margin dune and the lake bed.
+        The shoreline profile had a shallow water table around 15 cm.
+  - edge_id: wubin_shore_depth_edge
+    subject: wubin_shore_shore
+    predicate: contained
+    object: wubin_shore_layers
+    evidence:
+    - reference: https://www.wa.gov.au/system/files/2023-03/Assessment-of-acidic-saline-groundwater-hazard-in-the-WA-Wheatbelt.PDF
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The 1–5 cm shoreline interval was a pale, sticky silt gel. The 5–15 cm interval was
+        black, sulfidic silt containing organic fibers and gypsum crystals.
+  - edge_id: wubin_shore_sulfur_edge
+    subject: wubin_shore_layers
+    predicate: differed in
+    object: wubin_shore_sulfur
+    evidence:
+    - reference: https://www.wa.gov.au/system/files/2023-03/Assessment-of-acidic-saline-groundwater-hazard-in-the-WA-Wheatbelt.PDF
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Chromium-reducible sulfur rose from 0.130% at 1–5 cm to 0.719% at 5–15 cm. These are
+        measurements on adjacent layers of one profile.
+  - edge_id: wubin_shore_capacity_edge
+    subject: wubin_shore_layers
+    predicate: had measured
+    object: wubin_shore_capacity
+    evidence:
+    - reference: https://www.wa.gov.au/system/files/2023-03/Assessment-of-acidic-saline-groundwater-hazard-in-the-WA-Wheatbelt.PDF
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The upper and lower layers had acid-neutralising capacities of 150 and 194 mol H⁺ per
+        tonne, respectively. In both, the authors reported KCl pH 7.5 and total actual acidity of
+        0.0 mol H⁺ per tonne.
+  - edge_id: wubin_shore_agp_edge
+    subject: wubin_shore_sulfur
+    predicate: contributed to the estimate of
+    object: wubin_shore_agp
+    evidence:
+    - reference: https://www.wa.gov.au/system/files/2023-03/Assessment-of-acidic-saline-groundwater-hazard-in-the-WA-Wheatbelt.PDF
+      evidence_source: COMPUTATIONAL
+      supports: SUPPORT
+      notes: Calculated acid generation potentials were 81 and 448 mol H⁺ per tonne at 1–5 and 5–15
+        cm, respectively. The calculation includes acidity potentially produced by sulfide oxidation.
+  - edge_id: wubin_shore_nagp_edge
+    subject: wubin_shore_agp
+    predicate: after subtraction of measured neutralising capacity yielded
+    object: wubin_shore_net
+    evidence:
+    - reference: https://www.wa.gov.au/system/files/2023-03/Assessment-of-acidic-saline-groundwater-hazard-in-the-WA-Wheatbelt.PDF
+      evidence_source: COMPUTATIONAL
+      supports: SUPPORT
+      notes: Subtracting capacities of 150 and 194 from potentials of 81 and 448 gave net values
+        of −69 and +254 mol H⁺ per tonne. Positive potential describes possible acid generation if
+        the sulfidic material oxidizes.
+  - edge_id: wubin_shore_dune_edge
+    subject: wubin_shore_shore
+    predicate: adjoined
+    object: wubin_shore_dune
+    evidence:
+    - reference: https://www.wa.gov.au/system/files/2023-03/Assessment-of-acidic-saline-groundwater-hazard-in-the-WA-Wheatbelt.PDF
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The separate dune profile included a 2–7 cm sandy clay loam with jarosite and orange
+        mottles and field pH 3.5. That pH belongs to the dune, whereas the reported KCl pH values
+        of 7.5 belong to shoreline samples.
 curation_history:
 - timestamp: '2026-12-11T23:53:41Z'
   curator: codex-gpt-6
@@ -308,4 +413,10 @@ curation_history:
   action: REVISE_CAUSAL_GRAPH
   changes: Add the calculated stock for the same soil layer, separating the nitrogen and combined
     treatment contrasts by visit and the physical pool from the gas exchange. Scientific review 20261218T053649Z-daihai-lakeshore-soil-carbon-stock-and-nitrous-oxide.
+  llm_assisted: true
+- timestamp: '2026-12-18T10:28:46Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add shoreline soil measurements and show how the authors calculated net acid generation
+    potential for adjacent layers. Scientific review 20261218T102739Z-wubin-lakeshore-soil-sulfide-and-acid-potential.
   llm_assisted: true
