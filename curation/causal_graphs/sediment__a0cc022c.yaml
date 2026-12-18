@@ -43,6 +43,106 @@ causal_graphs:
         dermal scores in wet than drier containers after three months. No isolated oxygen, moisture,
         taxon or enzyme mediation is established. Random allocation and blinded scoring are
         not reported in the inspected Methods.
+- graph_id: ganni_gravesite_sediment_carbon_and_mineral_distribution
+  title: Carbonate depletion and iron-rich patches in Gannì burial sediment
+  description: At Gannì Tomb II in Sardinia, sediment from the upper resting platform contained calcium-poor
+    patches and local accumulations of hematite. The sampled vault marl and the deeper grey matrix
+    contained more calcium than the depleted patches. Carbon measurements on loose sediment also
+    varied among positions in this single chamber.
+  nodes:
+  - node_id: ganni_grave_owner
+    label: gravesite sediment
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.f2b3898665
+  - node_id: ganni_grave_chamber
+    label: Resting-platform sediment and control marl sampled in Gannì Tomb II
+    node_type: HABITAT
+  - node_id: ganni_grave_section
+    label: Upper platform sediment and adjacent deeper grey matrix in contexts 32 and 38
+    node_type: HABITAT
+  - node_id: ganni_grave_coverage
+    label: Area occupied by the calcium-depleted fabric in sediment thin sections
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: ganni_grave_calcium
+    label: Relative calcium concentration in selected sediment fabrics
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: ganni_grave_hematite
+    label: Hematite-rich red patches in the upper platform sediment
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: ganni_grave_carbon
+    label: Organic and inorganic carbon mass fractions in the sampled sediment
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: ganni_grave_context_edge
+    subject: ganni_grave_owner
+    predicate: was sampled at
+    object: ganni_grave_chamber
+    evidence:
+    - reference: DOI:10.1016/j.jas.2018.10.008
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The side wall C1α and a vault bed corresponding to the platform C1β supplied control
+        marl. C4 was a separate debris layer over the remains. Contexts 32 and 38 sampled the platform
+        near the thigh and beneath pelvic fragments. Each undisturbed field sample had a loose counterpart.
+        These positions came from one tomb.
+  - edge_id: ganni_grave_sections_edge
+    subject: ganni_grave_chamber
+    predicate: included adjacent sample positions in
+    object: ganni_grave_section
+    evidence:
+    - reference: DOI:10.1016/j.jas.2018.10.008
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Investigators distinguished debris on the surface from grey marl deeper in the platform.
+        The section from context 38 was taken below pelvic fragments. The calcium-depleted fabric
+        T also occurred at context 32, where the disturbed upper sediment contained red fragments.
+  - edge_id: ganni_grave_depth_edge
+    subject: ganni_grave_section
+    predicate: showed a sharp depth change in
+    object: ganni_grave_coverage
+    evidence:
+    - reference: DOI:10.1016/j.jas.2018.10.008
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Fabric T occupied at least half the examined section area in the upper 8 mm. Its area
+        declined to nearly zero at about 8 mm, with occasional patches extending to 20 mm. These
+        are within-section area and depth measurements.
+  - edge_id: ganni_grave_calcium_edge
+    subject: ganni_grave_section
+    predicate: contained fabrics with contrasting
+    object: ganni_grave_calcium
+    evidence:
+    - reference: DOI:10.1016/j.jas.2018.10.008
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Mean calcium in selected upper fabric T from contexts 32 and 38 was 0.42 ± 0.79 wt%,
+        versus 8.89 ± 4.48 in their deeper grey matrix and 18.50 ± 5.29 in vault marl C1β. Table
+        S3 gives means and standard deviations across analytical observations of selected features.
+        Figure 6 separately normalizes elemental results to silicon.
+  - edge_id: ganni_grave_iron_edge
+    subject: ganni_grave_section
+    predicate: contained
+    object: ganni_grave_hematite
+    evidence:
+    - reference: DOI:10.1016/j.jas.2018.10.008
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In context 32, red fabric R occupied about 10% of the section in the upper 7–11 mm and
+        occurred occasionally at greater depth. Selected red particles contained 13.40 ± 7.53 wt%
+        iron. The authors identified hematite by X-ray diffraction. The area estimate and the elemental
+        percentage have different denominators.
+  - edge_id: ganni_grave_carbon_edge
+    subject: ganni_grave_chamber
+    predicate: had spatial differences in
+    object: ganni_grave_carbon
+    evidence:
+    - reference: DOI:10.1016/j.jas.2018.10.008
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Organic and inorganic carbon were respectively 0.13% and 4.47% in side-wall marl, 0.07%
+        and 7.31% in vault marl, 0.28% and 3.25% in the red deposit at context 32, and 0.17% and
+        6.50% at context 38. The percentages are carbon per mass of analyzed sediment. Table S4 gives
+        one pair per named sample.
 curation_history:
 - timestamp: '2026-12-11T23:53:41Z'
   curator: codex-gpt-6
@@ -52,4 +152,10 @@ curation_history:
     a combined rain-exposure and covering intervention, not isolated moisture or a demonstrated
     microbial mechanism. Preserve the cited intervention, measured endpoint and inference limits;
     this example does not establish comprehensive mechanism coverage for the habitat.
+  llm_assisted: true
+- timestamp: '2026-12-18T06:39:19Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add field and thin-section comparisons of Gannì burial sediment with surrounding marl.
+    Scientific review 20261218T063857Z-ganni-gravesite-sediment-and-marl-carbonate.
   llm_assisted: true
