@@ -70,26 +70,26 @@ causal_graphs:
         methanogenesis, taxon-specific growth or in situ stimulation claim follows from this
         DNA-marker response.'
 - graph_id: kidd_creek_deep_fracture_fluid_tracers
-  title: Noble gases distinguish deep fracture waters at Kidd Creek
-  description: Argon isotope ratios differed between fracture waters at 2.4 and 2.9 km at Kidd Creek.
-    Repeat sampling at the shallower level found a lower radiogenic argon signature. Residence times
-    inferred from the noble gases also differed between the sampled fluids.
+  title: Gas-phase argon isotope ratios in two deep fracture systems at Kidd Creek
+  description: The investigators measured argon isotope ratios in gas from two levels of the mine.
+    Water discharged from the shallower boreholes and stood in the deeper ones. The team used the
+    gas measurements to model residence times of the associated waters.
   nodes:
   - node_id: kidd_fracture_owner
     label: deep terrestrial subsurface environment
     node_type: HABITAT
     grounding: habitatmech:GOLD.151ba43519
   - node_id: kidd_fracture_water
-    label: Fracture waters sampled at 2.4 and 2.9 km
+    label: Fracture systems sampled for gas at 2.4 and 2.9 km
     node_type: HABITAT
   - node_id: kidd_fracture_ratio
-    label: Argon isotope ratio in samples from each level
+    label: Argon isotope ratio in gas from each level
     node_type: ENVIRONMENTAL_PARAMETER
   - node_id: kidd_fracture_repeat
     label: Lower argon isotope ratio at the resampled 2.4 km level
     node_type: ENVIRONMENTAL_PARAMETER
   - node_id: kidd_fracture_residence
-    label: Modelled mean residence times of the sampled waters
+    label: Modelled mean residence times of the associated fracture waters
     node_type: ENVIRONMENTAL_PARAMETER
   edges:
   - edge_id: kidd_fracture_site_edge
@@ -100,9 +100,11 @@ causal_graphs:
     - reference: DOI:10.1016/j.gca.2017.10.022
       evidence_source: FIELD_STUDY
       supports: SUPPORT
-      notes: Warr and colleagues sampled fracture fluids through boreholes at 2.4 and 2.9 km depth
-        in the Canadian Shield at Kidd Creek. They sampled two boreholes per level, with two collections
-        from each of the deeper boreholes.
+      notes: At 2.4 km the investigators collected gas separating from discharging fracture water
+        in boreholes 12287 on 20 September 2013 and 12299 on 3 April 2014. At 2.9 km they collected
+        free gas from borehole 13684 on 1 March and 14 June 2012 and from BH2 on 29 November 2012
+        and 16 January 2013. The deeper boreholes contained standing water without artesian discharge,
+        so the team could obtain only gas samples there (section 2.3 and Table 1).
   - edge_id: kidd_fracture_argon_edge
     subject: kidd_fracture_water
     predicate: differed in
@@ -111,8 +113,10 @@ causal_graphs:
     - reference: DOI:10.1016/j.gca.2017.10.022
       evidence_source: FIELD_STUDY
       supports: SUPPORT
-      notes: The gas samples had mean ⁴⁰Ar/³⁶Ar ratios of 15,100 at 2.4 km and 102,000 at 2.9 km.
-        The two levels intersected different fracture systems. Depth was not manipulated.
+      notes: Table 4 gives measured gas-phase ⁴⁰Ar/³⁶Ar ratios of 16,300 and 13,800 at 2.4 km and
+        77,500, 91,000, 116,000 and 125,000 at 2.9 km. The authors report level means ± SD of 15,100
+        ± 1,780 and 102,000 ± 22,000. Each level intersected a different fracture system. The four
+        deeper observations include two dates per borehole.
   - edge_id: kidd_fracture_repeat_edge
     subject: kidd_fracture_water
     predicate: showed
@@ -121,9 +125,10 @@ causal_graphs:
     - reference: DOI:10.1016/j.gca.2017.10.022
       evidence_source: FIELD_STUDY
       supports: SUPPORT
-      notes: At the 2.4 km level, the average ⁴⁰Ar/³⁶Ar ratio fell from 31,100 in the earlier sampling
-        to 15,100 in the follow-up. The team interprets the change during continued discharge as
-        a change in the mixture of fluids reaching the boreholes.
+      notes: The earlier 2.4-km study reported a mean gas ⁴⁰Ar/³⁶Ar ratio of 31,100. Warr and colleagues
+        report a mean of 15,100 for collections at that level in 2013 and 2014. They interpreted
+        this difference during continued discharge as evidence consistent with a changing mixture
+        of water sources. The two means summarize sampling campaigns (section 4.5 and Table 4).
   - edge_id: kidd_fracture_residence_edge
     subject: kidd_fracture_water
     predicate: yielded distinct estimates of
@@ -132,10 +137,11 @@ causal_graphs:
     - reference: DOI:10.1016/j.gca.2017.10.022
       evidence_source: COMPUTATIONAL
       supports: SUPPORT
-      notes: At 2.4 km the authors’ recalculated mean residence time for the earlier fluid was 1,240
-        Ma and the value for the later sampling was 387 Ma. At 2.9 km they estimated 1,741 Ma. These
-        averages combine radiogenic noble gas systems under production and porosity assumptions;
-        they describe mixtures of fracture water.
+      notes: Table 9 reports mean model residence times of 1,240 ± 218 Ma for the earlier 2.4-km
+        samples, 387 ± 229 Ma for the later 2.4-km samples and 1,741 ± 543 Ma at 2.9 km. The estimates
+        combine four radiogenic noble-gas systems and depend on reconstructed dissolved inventories,
+        gas–water equilibration, local production and rock porosity. Estimating the deeper water
+        inventory required a correction for gas fractionation. The reported ages apply to mixtures.
 curation_history:
 - timestamp: '2026-12-12T13:17:53Z'
   curator: codex-gpt-6
@@ -155,4 +161,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the two-level field comparison, the resampling result and the model-dependent fluid
     residence times. Scientific review 20261217T083154Z-kidd-creek-deep-fracture-fluids.
+  llm_assisted: true
+- timestamp: '2026-12-18T14:13:01Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Identify the gas phase on the three field edges and describe the inferred dissolved inventories
+    on the computational edge. Scientific review 20261218T141229Z-kidd-creek-gas-and-standing-fracture-water.
   llm_assisted: true
