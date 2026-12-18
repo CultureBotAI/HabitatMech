@@ -335,21 +335,18 @@ characteristic_taxa:
   candidate_pool: 2139
 causal_graphs:
 - graph_id: forest_soil_root_litter_fungal_cycling
-  title: 'forest soil: measured responses to disruption of tree-root connections'
-  description: Sterkenburg et al. 2018 studied a mixed Scots-pine/Norway-spruce forest
-    near Sala, Sweden. The podzol had an approximately 10-cm organic horizon over
-    mineral soil. Eight 1-by-1-m trenched plots and eight controls were distributed
-    within one hectare. This is one forest experiment, not eight independent forest
-    sites; the Methods do not state randomized treatment allocation. This is a bounded
-    forest-soil example, not a response claimed for all forests. In October 2009,
-    root connections around each treatment plot were severed and steel barriers inserted
-    to 0.7 m. The intervention disrupts tree-root carbon supply and associated fungi
-    together; it does not isolate nitrogen competition, a named fungal taxon or a
-    single enzyme. Understory vegetation and its associated roots/fungi were not wholly
-    eliminated, so the treated plots are not evidence of universally root-free bulk
-    soil. Field treatment responses are separate endpoints. No edge asserts measured
-    nitrogen competition, overall mor decomposition, net carbon storage, universal
-    fungal-guild behavior or a direct protein-specific mechanism.
+  title: Pine-needle litter and organic forest-floor responses to root trenching near
+    Sala
+  description: At one mixed pine and spruce forest near Sala in Sweden, the investigators
+    compared eight trenched plots and eight controls in one hectare. Four soil cores
+    per plot were collected at each visit, one and four years after the October 2009
+    intervention. Material was composited by layer within each plot and year. The
+    frozen forest soil owner includes GOLD forest-soil members, an environmental parameter
+    row, and Madin and PREGO forest-soil rows. The organic horizon of the Swedish
+    forest podzol is a single directly sampled example. Field inference is confined
+    to a single stand. Root trenching disrupted several belowground connections. The
+    measurements alone do not assign a fungal producer to an enzyme, an origin to
+    needle nitrogen, or a field carbon loss to the change in activity.
   nodes:
   - node_id: forest_soil
     label: forest soil
@@ -371,27 +368,25 @@ causal_graphs:
       roots/fungi were not wholly eliminated, so the treated plots are not evidence
       of universally root-free bulk soil.
   - node_id: litter_decomposition
-    label: Mass loss of introduced pine needles in litter bags
-    node_type: BIOLOGICAL_PROCESS
-    description: Freeze-dried needle mass loss after 4 or 16 months in 50-micrometre
-      mesh bags at the forest floor. This early-litter endpoint is separate from decomposition
-      of deeper mor material.
+    label: Dry needle mass lost as a percentage of initial bag contents
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Initial dry needles were weighed against freeze-dried material remaining
+      after four and 16 months.
   - node_id: forest_soil_needle_litter_delta15n
-    label: Delta15N of introduced pine-needle litter
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Stable-isotope composition of the harvested litter bags; this is
-      not a direct tracer measurement of nitrogen transfer from a particular fungus.
+    label: Natural δ¹⁵N of the remaining bagged needles
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Isotope ratio relative to atmospheric nitrogen in the recovered litter.
   - node_id: forest_soil_mor_potential_mn_peroxidase_activity
-    label: Potential manganese-peroxidase activity in mor material
-    node_type: COMMUNITY_PROCESS
-    description: Activity in soil extracts four years after treatment, assayed with
-      DMAB/MBTH and manganese/peroxide. This community assay does not identify a particular
-      protein, producer or field carbon flux.
+    label: Potential Mn-dependent peroxidase activity per gram of organic matter per
+      second
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Potential activity in extracts of sampled organic material. The assay
+      measures the manganese-dependent component.
   - node_id: forest_soil_mor_ergosterol_concentration
-    label: Ergosterol concentration in the mor layer
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Measured fungal biomarker four years after trenching; used as a fungal-biomass
-      proxy, not an absolute count of ectomycorrhizal cells.
+    label: Ergosterol concentration per gram of soil organic matter
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The concentration of the extracted biomarker was used to estimate
+      fungal biomass.
   - node_id: forest_soil_ectomycorrhizal_its2_fraction
     label: Fraction of fungal ITS2 reads assigned to ectomycorrhizal taxa
     node_type: COMMUNITY
@@ -403,6 +398,12 @@ causal_graphs:
     node_type: HABITAT
     description: Roots of the surrounding pine and spruce trees whose connections
       were disrupted in the studied plots.
+  - node_id: sala_forest_soil_stock
+    label: Four-year mor organic matter stock per square metre
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: sala_forest_soil_profile
+    label: One-year natural δ¹⁵N of native organic soil by layer
+    node_type: ENVIRONMENTAL_PARAMETER
   edges:
   - edge_id: forest_soil_contains_tree_roots
     subject: forest_soil
@@ -438,12 +439,14 @@ causal_graphs:
     - reference: PMID:29880913
       supports: SUPPORT
       evidence_source: FIELD_STUDY
-      notes: Methods, Litter decomposition assay; Results; original Figure 4a visually
-        inspected; Table 4. Four 2-g bags per plot were installed in June 2011, with
-        two harvested after 4 months and two after 16 months. The source reports 11%
-        greater mass loss across the treatment comparison, not 11 percentage points
-        at each harvest. The treatment main-effect P is 0.007; no separate harvest-specific
-        P is assigned. Figure 4 gives n=8 except 16-month controls n=6.
+      notes: Figure 4a shows mean mass lost from the original dried brown pine needles.
+        At four months the control and trenched means were approximately 27% and 30%
+        of initial mass. At 16 months they were approximately 59% and 63%. Two bags
+        per plot were harvested at each time. The plotted errors are SE over eight
+        plots per group except the 16-month controls (six plots). The reported 11%
+        increase is a relative treatment contrast across harvests. Table 4 gives P
+        = 0.007 for trenching, P < 0.0001 for incubation time and P = 0.53 for the
+        interaction.
   - edge_id: forest_soil_root_disruption_increases_needle_delta15n
     subject: forest_soil_root_connection_disruption
     predicate: increases
@@ -452,11 +455,12 @@ causal_graphs:
     - reference: PMID:29880913
       supports: SUPPORT
       evidence_source: FIELD_STUDY
-      notes: Original Figure 4b, visually inspected, and Table 4 show more positive
-        litter delta15N with trenching, averaging 1.2 per mille across harvests, treatment
-        P < 0.0001. This supports an isotopic response; release and upward redistribution
-        of nitrogen from dead mycelium are proposed interpretations, not independently
-        isolated causal steps.
+      notes: Figure 4b gives the natural δ¹⁵N of the remaining needles relative to
+        atmospheric nitrogen. The approximate control and trenched means were −5.6
+        and −4.4‰ at four months and −5.35 and −4.25‰ at 16 months. Table 4 gives
+        P < 0.0001 for trenching, P = 0.13 for time and P = 0.75 for their interaction.
+        The published difference across harvests was 1.2‰. The source of the nitrogen
+        in the needles was unresolved.
   - edge_id: forest_soil_root_disruption_decreases_mor_mn_peroxidase
     subject: forest_soil_root_connection_disruption
     predicate: decreases
@@ -465,13 +469,13 @@ causal_graphs:
     - reference: PMID:29880913
       supports: SUPPORT
       evidence_source: FIELD_STUDY
-      notes: Methods, Enzyme activity analyses; Results; original Figure 3f visually
-        inspected. Four-year mor extracts had sharply lower manganese-dependent potential
-        peroxidase activity. The assay subtracts the manganese-independent response
-        using an EDTA comparison. Table 3 tests the depth-dependent response; no whole-soil
-        carbon-stock effect or specific fungal producer is inferred. The paper explicitly
-        leaves the extent of consequent nitrogen release or carbon solubilization
-        unresolved.
+      notes: Figure 3f gives the four-year potential manganese-dependent peroxidase
+        activity per gram of organic matter per second in extracts. In lower humus
+        the control and trenched means were approximately 1.4 and 0.04 nmol g⁻¹ s⁻¹.
+        The authors report 91% lower activity in the mor overall. Table 3 gives P
+        < 0.0001 for treatment and P = 0.003 for the treatment-by-layer interaction.
+        The figure uses means ± SE from seven to eight plots per point. The treatment
+        test spans the full profile.
   - edge_id: forest_soil_root_disruption_decreases_mor_ergosterol
     subject: forest_soil_root_connection_disruption
     predicate: decreases
@@ -480,10 +484,11 @@ causal_graphs:
     - reference: PMID:29880913
       supports: SUPPORT
       evidence_source: FIELD_STUDY
-      notes: 'Results and original Figure 3h, visually inspected: four-year mor ergosterol
-        was reported 62% lower after trenching. Figure 3g and Table 3 show no significant
-        fungal-biomarker response after one year, so this edge is restricted to four
-        years. Biomarker concentration is distinct from gene-marker fractions.'
+      notes: The authors report 62% lower ergosterol in the mor after four years and
+        no detected first-year treatment response. In Figure 3h the four-year lower-humus
+        means are approximately 32 and 10 µg ergosterol per g organic matter for control
+        and trenched plots. The figure shows mean ± SE from three to eight plots per
+        layer and arm. Ergosterol concentration served as a fungal biomass proxy.
   - edge_id: forest_soil_root_disruption_decreases_ecm_read_fraction
     subject: forest_soil_root_connection_disruption
     predicate: decreases
@@ -498,6 +503,33 @@ causal_graphs:
         The relative abundance and vertical distribution of saprotrophic Agaricomycetes
         did not significantly change, so no compensating saprotroph-proliferation
         edge is asserted.
+  - edge_id: sala_forest_soil_stock_measurement
+    subject: forest_soil_root_connection_disruption
+    predicate: yielded no statistically resolved difference in
+    object: sala_forest_soil_stock
+    evidence:
+    - reference: PMID:29880913
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: The four-year Results report 3.0 ± 0.3 kg organic matter m⁻² in the mor
+        of trenched plots and 3.8 ± 0.4 kg m⁻² in controls (P = 0.1). This is bulk
+        organic matter assessed by loss on ignition. The Results give the spread without
+        defining its statistic for this comparison. The field data did not resolve
+        a trenching effect on this stock.
+  - edge_id: sala_forest_soil_profile_measurement
+    subject: forest_soil
+    predicate: showed a depth gradient in
+    object: sala_forest_soil_profile
+    evidence:
+    - reference: PMID:29880913
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Figure 3i shows the depth profile of natural δ¹⁵N of native soil material
+        sampled one year after trenching. The authors pooled both arms in this panel
+        (n = 16). Mean values range from about −5‰ in needle and moss litter to about
+        −0.2‰ in lower humus. Table 3 gives P < 0.0001 for layer, P = 0.59 for treatment
+        and P = 0.13 for their interaction. The profile and the bagged-needle isotope
+        measurements concern different materials and collection dates.
 - graph_id: prospect_hill_forest_soil_warming_and_carbon
   title: Forest soil respiration and forest-floor carbon under long-term warming
   description: At Prospect Hill in Massachusetts, buried cables warmed the soil of
@@ -780,4 +812,11 @@ curation_history:
   action: CORRECT_CAUSAL_GRAPH
   changes: Name the measured forest-floor carbon stock and retain the direction on
     the warming edge. Scientific review 20261218T012053Z-prospect-hill-forest-floor-carbon-stock-measurement.
+  llm_assisted: true
+- timestamp: '2026-12-18T07:19:01Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Type the four litter and soil outcomes as measured environmental parameters.
+    Record both litter harvests, the separate four-year stock comparison and the one-year
+    soil isotope profile. Scientific review 20261218T071620Z-sala-forest-soil-litter-and-mor-measurements.
   llm_assisted: true
