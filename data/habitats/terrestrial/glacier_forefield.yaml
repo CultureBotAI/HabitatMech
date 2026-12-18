@@ -327,6 +327,108 @@ causal_graphs:
         its log response scale, P<.0001). Its association with whole-core retention
         was also positive (+0.080, P<.0001). Biomass N was observed in sampled soils,
         and the recovery calculation itself uses pool N mass.
+- graph_id: griessfirn_damma_soil_disturbance_and_methane_release
+  title: Release of stored methane after soil disturbance in two Swiss glacier forefields
+  description: Disturbing the same cores released methane from both glacier forefields.
+    Subsequent acidification produced a much larger increase in the Griessfirn samples,
+    while air blanks showed little change.
+  nodes:
+  - node_id: swiss_forefield_ch4_owner
+    label: glacier forefield soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.fa0932d6fe
+  - node_id: swiss_forefield_ch4_soil
+    label: Soil profiles in the Griessfirn and Damma glacier forefields
+    node_type: HABITAT
+  - node_id: swiss_forefield_ch4_field
+    label: Transient soil-air methane following insertion of a gas-sampling rod
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: swiss_forefield_ch4_treatment
+    label: Successive physical disturbance and acidification of individual soil cores
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: swiss_forefield_ch4_gas
+    label: Cumulative methane in each vial after disturbance
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: swiss_forefield_ch4_core
+    label: Methane released per gram of dry glacier forefield soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: swiss_forefield_ch4_material_edge
+    subject: swiss_forefield_ch4_owner
+    predicate: included the sampled
+    object: swiss_forefield_ch4_soil
+    evidence:
+    - reference: DOI:10.5194/bg-11-613-2014
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Field sites and Fig. 3. Nauer and colleagues sampled sand- and gravel-rich
+        soil from the Damma and Griessfirn glacier forefields in the Swiss Alps. Parent
+        rock was siliceous at Damma and calcareous at Griessfirn. Each forefield supplied
+        three profiles (A, B and C) in ground exposed by ice retreat. The profiles
+        represent three locations in each of two forefields. The design therefore
+        has one forefield per bedrock type.
+  - edge_id: swiss_forefield_ch4_profiles_edge
+    subject: swiss_forefield_ch4_soil
+    predicate: showed
+    object: swiss_forefield_ch4_field
+    evidence:
+    - reference: DOI:10.5194/bg-11-613-2014
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Fig. 1 and Results 3.1–3.2. With preinstalled gas samplers, July and
+        September profiles had below-atmospheric methane at both forefields. At Griessfirn
+        A, successive samples after rod insertion at 60 cm depth fell from approximately
+        130 µL CH₄/L at minute 1 to 35 µL/L at minute 7. The preinstalled sampler
+        at approximately that depth gave about 1–1.5 µL/L. Damma showed no comparable
+        large transient. The instrument comparison measured gas concentration in sampled
+        soil air. It did not measure a field production or emission rate.
+  - edge_id: swiss_forefield_ch4_experiment_edge
+    subject: swiss_forefield_ch4_soil
+    predicate: supplied individual cores for
+    object: swiss_forefield_ch4_treatment
+    evidence:
+    - reference: DOI:10.5194/bg-11-613-2014
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Methods 2.3 and Fig. 2. The authors followed the same individual soil
+        cores from initial measurement in the laboratory through water addition with
+        sonication and then acidification. Griessfirn supplied 30 cores at each of
+        three locations; Damma supplied 26, 24 and 26. Five air-only and five air-plus-acetylene
+        vials underwent the same sequence without soil. The original field zero was
+        estimated from enclosed air; the initial laboratory determination includes
+        release during transport and storage.
+  - edge_id: swiss_forefield_ch4_vials_edge
+    subject: swiss_forefield_ch4_treatment
+    predicate: released
+    object: swiss_forefield_ch4_gas
+    evidence:
+    - reference: DOI:10.5194/bg-11-613-2014
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Fig. 2 and Results 3.3. Suspending and sonicating cores raised headspace
+        methane at both sites. At Griessfirn A, B and C the approximate cumulative
+        means after this step were 0.25, 0.25 and 0.32 µg CH₄ per vial. After the
+        same cores were acidified the means were about 1.0, 1.6 and 6.2 µg per vial.
+        The acid step had little further effect at Damma, with final means near 0.14,
+        0.08 and 0.15 µg per vial. Air blanks showed little change. The figure includes
+        the initial air mass in the stacked total and gives uncertainty for the total.
+        This sequence supports disturbance-induced release of stored methane without
+        identifying a particular host mineral.
+  - edge_id: swiss_forefield_ch4_mass_edge
+    subject: swiss_forefield_ch4_treatment
+    predicate: yielded
+    object: swiss_forefield_ch4_core
+    evidence:
+    - reference: DOI:10.5194/bg-11-613-2014
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Fig. 3 and Results 3.3. Location means for cumulative methane released
+        per gram of dry core ranged from 0.3 to 1.8 µg CH₄/g at Griessfirn and 0.02
+        to 0.03 µg/g at Damma. Individual core ranges were 0.12–7.5 and 0.002–0.16
+        µg/g, respectively. The largest releases at Griessfirn B and C occurred at
+        about 30–40 cm. The authors found no consistent depth pattern across all locations
+        or correspondence with bulk-density class. These gas amounts use dry soil
+        mass as the denominator.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -420,4 +522,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Append the Alpine tracer study and report the observed soil-age null alongside
     microbial nitrogen retention. Scientific review 20261217T220106Z-alpine-glacier-forefield-soil-nitrogen-retention.
+  llm_assisted: true
+- timestamp: '2026-12-18T21:28:50Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the field gas transient and separately measured methane release in
+    paired soil core treatments. Scientific review 20261218T212704Z-griessfirn-damma-forefield-soil-disturbance-and-methane-release.
   llm_assisted: true
