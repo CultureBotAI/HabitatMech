@@ -92,11 +92,11 @@ causal_graphs:
         observed biochemical mechanism. No unreported point-specific significance
         or numerical effect is assigned.
 - graph_id: gigante_forest_soil_litter_transfer_respiration
-  title: Mineral-soil respiration after litter transfers in a tropical forest
-  description: At Gigante Peninsula, Panama, Sayer and colleagues raked litter monthly
-    from five forest plots and spread it over five others. Five additional plots retained
-    natural inputs. Surface chambers measured CO₂ release from soil on which the litter
-    layer had been cleared for measurement.
+  title: Surface CO₂ efflux and soil microbial biomass after litter transfers in a
+    tropical forest
+  description: At Gigante Peninsula in Panama, monthly litter transfers changed the
+    CO₂ efflux measured at the mineral-soil surface. Separate soil cores provided
+    estimates of microbial biomass carbon and nitrogen.
   nodes:
   - node_id: gigante_forest_soil
     node_type: HABITAT
@@ -109,8 +109,20 @@ causal_graphs:
     node_type: EXPERIMENTAL_FACTOR
     label: Monthly raking and removal of litter
   - node_id: gigante_soil_respiration
-    node_type: BIOLOGICAL_PROCESS
-    label: Mineral-soil respiration measured as surface CO₂ efflux
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Total CO₂–C efflux at the exposed mineral-soil surface
+    description: The chamber measured CO₂ exchange per unit ground area and time.
+      The contributions from roots and microorganisms remained unresolved.
+  - node_id: gigante_soil_microbial_biomass_c
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Microbial biomass carbon concentration in 0–10 cm mineral soil
+    description: The authors estimated biomass carbon from paired soil extracts and
+      expressed it as µg C per g oven-dry soil.
+  - node_id: gigante_soil_microbial_biomass_n
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Microbial biomass nitrogen concentration in 0–10 cm mineral soil
+    description: The authors estimated biomass nitrogen from paired soil extracts
+      and expressed it as µg N per g oven-dry soil.
   edges:
   - edge_id: gigante_addition_design
     subject: gigante_forest_soil
@@ -141,9 +153,20 @@ causal_graphs:
     - reference: PMID:18074023
       evidence_source: FIELD_STUDY
       supports: SUPPORT
-      notes: During treatment years two through five, mean soil respiration was 43%
-        higher in addition plots than in controls. Figure 1 tracks chamber measurements
-        over bare soil. The first treatment year showed no detectable response.
+      notes: The authors detected no litter-treatment response during 2003. From May
+        2004 through July 2007, litter addition plots averaged 43% above ambient controls.
+        In May 2004 the addition and control flux means were approximately 340 and
+        200 mg CO₂–C m⁻² h⁻¹; in May 2007 they were approximately 343 and 210. In
+        Figure 2 each month uses its own mean control flux. The authors reported increases
+        of 69% and 64%, both marked P < 0.05 in those two months. Four collars per
+        plot measured surface CO₂ efflux over exposed mineral soil; leaf litter was
+        briefly lifted and replaced. The measurements retained respiration from roots
+        and microorganisms and exchange of CO₂ from the soil profile. The first series
+        used one chamber system and the later series used larger adjacent collars
+        and another chamber system. Visits took place during the day on 1–3 days in
+        selected months. The plot mean is the replicate. The graph reports the measured
+        flux in mg CO₂–C m⁻² h⁻¹. Annual seasonal extrapolations and proposed priming
+        of older soil carbon are separate calculations.
   - edge_id: gigante_lower_soil_respiration
     subject: gigante_litter_removal
     predicate: decreases
@@ -152,9 +175,61 @@ causal_graphs:
     - reference: PMID:18074023
       evidence_source: FIELD_STUDY
       supports: SUPPORT
-      notes: From May 2004, about 17 months after treatment started, respiration averaged
-        20% lower than in controls. Only two of the twelve month-specific contrasts
-        in Figure 2 were significantly lower.
+      notes: The removal treatment averaged 20% below the controls from May 2004 through
+        July 2007. In May 2004 the removal and control means were approximately 169
+        and 200 mg CO₂–C m⁻² h⁻¹. In May 2007 they were approximately 151 and 210.
+        Figure 2 marks the removal difference in May 2007 and June 2006 (P < 0.05).
+        The May 2004 removal contrast has no significance mark. Four collars per plot
+        measured surface CO₂ efflux over exposed mineral soil; leaf litter was briefly
+        lifted and replaced. The measurements retained respiration from roots and
+        microorganisms and exchange of CO₂ from the soil profile. The first series
+        used one chamber system and the later series used larger adjacent collars
+        and another chamber system. Visits took place during the day on 1–3 days in
+        selected months. The plot mean is the replicate. The graph reports the measured
+        flux in mg CO₂–C m⁻² h⁻¹. Annual seasonal extrapolations and proposed priming
+        of older soil carbon are separate calculations.
+  - edge_id: gigante_litter_removal_decreases_august_2004_biomass_c
+    subject: gigante_litter_removal
+    predicate: decreases
+    object: gigante_soil_microbial_biomass_c
+    evidence:
+    - reference: PMID:18074023
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In ambient, added and removed litter treatments, Figure 4a shows approximately
+        910, 840 and 700 µg microbial biomass C per g dry soil in August 2004. The
+        removal treatment has a different letter from the two other groups (a, a,
+        b), and Results report P = 0.011. In June 2006 the same order gives approximately
+        1,240, 1,260 and 1,120 µg C/g. Figure 4b shows no significance letters for
+        microbial C at that visit. The authors found no significant addition effect
+        on C in either year. Four additional 0–10 cm cores were combined per plot
+        at each sampling date. The authors estimated microbial biomass C and N from
+        the difference between fumigated and unfumigated extracts and reported the
+        concentrations per gram of oven-dry mineral soil. The two soil collections
+        were August 2004 and June 2006. Figure 4 bars are means ± SE from five plots
+        per treatment. The authors applied one-way ANOVA separately by year and used
+        Fisher’s LSD for treatment comparisons.
+  - edge_id: gigante_litter_removal_decreases_biomass_n_in_both_collections
+    subject: gigante_litter_removal
+    predicate: decreases
+    object: gigante_soil_microbial_biomass_n
+    evidence:
+    - reference: PMID:18074023
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The right-hand axis of Figure 4 gives approximately 182, 164 and 128
+        µg microbial biomass N per g dry soil in August 2004, and 185, 181 and 164
+        in June 2006, in ambient, addition and removal order. In both years the letters
+        are a, a, b and the addition treatment had no detected effect. Results report
+        removal P = 0.003 in 2004 and P = 0.006 in 2006. The printed percentage decreases
+        for removal, 23% and 18%, differ from the roughly 30% and 11% calculated from
+        the plotted N means. Four additional 0–10 cm cores were combined per plot
+        at each sampling date. The authors estimated microbial biomass C and N from
+        the difference between fumigated and unfumigated extracts and reported the
+        concentrations per gram of oven-dry mineral soil. The two soil collections
+        were August 2004 and June 2006. Figure 4 bars are means ± SE from five plots
+        per treatment. The authors applied one-way ANOVA separately by year and used
+        Fisher’s LSD for treatment comparisons.
 - graph_id: cordillera_tropical_forest_soil_drought
   title: Rainfall exclusion, soil fungal richness and litter mass loss in Dominican
     montane forests
@@ -322,4 +397,11 @@ curation_history:
   changes: Classify the rainfall manipulation as an experimental factor, represent
     the sampled fungal community with its observed richness, and classify the fractional
     litterbag dry-mass loss as an environmental parameter. Scientific review 20261217T111726Z-cordillera-field-measurement-types.
+  llm_assisted: true
+- timestamp: '2026-12-18T06:37:21Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Represent total chamber CO₂–C efflux as a measured soil-surface flux and
+    add the directly supported responses of August 2004 biomass C and both dates of
+    biomass N to litter removal. Scientific review 20261218T063559Z-gigante-litter-transfer-soil-flux-and-biomass.
   llm_assisted: true
