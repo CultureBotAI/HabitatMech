@@ -221,6 +221,105 @@ causal_graphs:
         and 37.04 µg N/g soil in June 2002, then 104.70 and 51.80 µg N/g soil in June
         2003. Both comparisons used ten quadrat composites per arm. Table 1 marks
         P ≤ 0.05 and P ≤ 0.01, respectively.
+- graph_id: browns_valley_and_nicasio_compost_field_soil_respiration
+  title: Field soil respiration after compost application in two California cattle
+    rangelands
+  description: Compost-treated plots had higher growing-season soil CO₂ efflux at
+    both cattle rangelands. Integrated annual contrasts were significant in the first
+    and third water years at each site. The study reports separate three-year estimates
+    and their uncertainty.
+  nodes:
+  - node_id: ryals_field_owner
+    label: ranch soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.b102e734ce
+  - node_id: ryals_field_amend
+    label: One-time compost surface application versus untreated field plots
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: ryals_field_rate
+    label: Growing-season total soil CO₂ efflux
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: ryals_field_water
+    label: Volumetric soil moisture in the paired plots
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: ryals_field_annual
+    label: Annual soil respiration differences in water years one through three
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: ryals_field_total
+    label: Estimated three-year increase in cumulative soil respiration
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: ryals_field_sites_edge
+    subject: ryals_field_owner
+    predicate: was studied in paired field plots with
+    object: ryals_field_amend
+    evidence:
+    - reference: DOI:10.1890/12-0620.1
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Ryals and Silver compared surface compost with untreated plots in three
+        randomized blocks at each of two California cattle-grazed rangelands, Browns
+        Valley and Nicasio. They measured soil carbon dioxide efflux with an infrared
+        analyzer and opaque chamber through three growing seasons. The investigators
+        monitored volumetric soil moisture in field plots.
+  - edge_id: ryals_field_efflux_edge
+    subject: ryals_field_amend
+    predicate: increased
+    object: ryals_field_rate
+    evidence:
+    - reference: DOI:10.1890/12-0620.1
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Growing-season chamber measurements showed higher total soil respiration
+        with compost at each site (P < 0.0001 at both). These measurements combine
+        root and microbial contributions.
+  - edge_id: ryals_field_moisture_edge
+    subject: ryals_field_owner
+    predicate: was monitored for
+    object: ryals_field_water
+    evidence:
+    - reference: DOI:10.1890/12-0620.1
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Ryals and Silver compared surface compost with untreated plots in three
+        randomized blocks at each of two California cattle-grazed rangelands, Browns
+        Valley and Nicasio. They measured soil carbon dioxide efflux with an infrared
+        analyzer and opaque chamber through three growing seasons. The investigators
+        monitored volumetric soil moisture in field plots.
+  - edge_id: ryals_field_relation_edge
+    subject: ryals_field_water
+    predicate: was positively associated with
+    object: ryals_field_rate
+    evidence:
+    - reference: DOI:10.1890/12-0620.1
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The site-level linear regressions of soil respiration on volumetric soil
+        moisture gave R² = 0.51 in the valley and R² = 0.65 at the coast (P < 0.001
+        at each). Soil moisture and efflux covaried in the field.
+  - edge_id: ryals_field_annual_edge
+    subject: ryals_field_amend
+    predicate: produced year-specific differences in
+    object: ryals_field_annual
+    evidence:
+    - reference: DOI:10.1890/12-0620.1
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 2 shows greater interpolated annual soil CO₂-C loss from amended
+        plots in water years one and three at both sites (P < 0.05). Both year-two
+        means were positive, but neither paired contrast reached significance.
+  - edge_id: ryals_field_cumulative_edge
+    subject: ryals_field_amend
+    predicate: yielded the reported site-specific estimates of
+    object: ryals_field_total
+    evidence:
+    - reference: DOI:10.1890/12-0620.1
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Across all three water years the estimated cumulative soil respiration
+        was 18 ± 2% higher in amended valley plots (P = 0.06) and 19 ± 2% higher in
+        amended coastal plots (P = 0.10). Uncertainty is SE. The authors integrated
+        intermittent chamber measurements by linear interpolation.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -277,4 +376,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the repeated Buck Island Ranch comparison of soil microbial carbon
     and nitrogen pools. Scientific review 20261217T114723Z-buck-island-ranch-soil-microbial-biomass.
+  llm_assisted: true
+- timestamp: '2026-12-18T05:25:56Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the field results alongside the existing laboratory wetting and independent
+    ranch studies. Scientific review 20261218T052253Z-browns-valley-and-nicasio-field-soil-respiration.
   llm_assisted: true
