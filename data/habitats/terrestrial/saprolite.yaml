@@ -270,6 +270,98 @@ causal_graphs:
       notes: The separated red iron oxide aggregates were 1–4 µm in size. Comparison
         of their X-ray diffraction pattern with a hematite standard showed that this
         fraction was rich in hematite.
+- graph_id: watkinsville_saprolite_pressure_response_to_surface_water_pulses
+  title: Depth and timing of the pressure response to surface water pulses in intact
+    saprolite
+  description: A surface water pulse raised matric pressure throughout an intact unsaturated
+    saprolite column. The pressure rise diminished and peaked later with depth. In
+    two other columns, bulk water content remained steady during individual pulses
+    and chloride breakthrough took days.
+  nodes:
+  - node_id: watkinsville_owner
+    label: saprolite
+    node_type: HABITAT
+    grounding: ENVO:03600016
+  - node_id: watkinsville_pulse
+    label: Surface water pulses on intact unsaturated saprolite columns
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: watkinsville_head
+    label: Peak increase in matric pressure head at four depths
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: watkinsville_timing
+    label: Elapsed time to the matric pressure peak at each depth
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: watkinsville_water
+    label: Bulk volumetric water content in the two tracer columns
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: watkinsville_chloride
+    label: Time for half the observed chloride mass to cross each depth
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: watkinsville_pulse
+    subject: watkinsville_owner
+    predicate: was_tested_under
+    object: watkinsville_pulse
+    evidence:
+    - reference: DOI:10.2136/sssaj2000.64175x
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Rasmussen and colleagues applied repeated surface water pulses to three
+        intact sandy-loam saprolite columns from a single pit near Watkinsville, Georgia.
+        The material came from weathered Athens Gneiss at 1.6–2.0 m beneath Cecil
+        soil. The columns were unsaturated during the experiment. The authors did
+        not report the field water-table depth.
+  - edge_id: watkinsville_head
+    subject: watkinsville_pulse
+    predicate: raised
+    object: watkinsville_head
+    evidence:
+    - reference: DOI:10.2136/sssaj2000.64175x
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In column 3, a surface irrigation pulse during cycle B5 raised water
+        pressure head by a maximum of 15.28, 9.91, 5.94 and 2.35 cm of water at 7,
+        17, 24 and 34 cm depth, respectively (Figure 5 and Table 6). The four depths
+        are positions within one intact column.
+  - edge_id: watkinsville_timing
+    subject: watkinsville_pulse
+    predicate: produced_peaks_progressively_later_with_depth
+    object: watkinsville_timing
+    evidence:
+    - reference: DOI:10.2136/sssaj2000.64175x
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: After the cycle B5 pulse in column 3, pressure peaks at 7, 17, 24 and
+        34 cm occurred at 5.08, 6.75, 9.42 and 18.17 min, respectively (Figure 5 and
+        Table 6). These are elapsed times of maximum pressure response. The authors
+        separately calculated wave velocity from depth divided by that time.
+  - edge_id: watkinsville_water
+    subject: watkinsville_pulse
+    predicate: produced_no_substantial_change_in
+    object: watkinsville_water
+    evidence:
+    - reference: DOI:10.2136/sssaj2000.64175x
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In columns 1 and 2, time-domain reflectometry showed a steady volumetric
+        water content of 0.44 ± 0.01 cm³/cm³ during periodic irrigation. The investigators
+        reported no substantial change after individual pulses (Table 2 and Results,
+        pp. 80–81). The paper gives no significance test for this observation or definition
+        of the reported spread.
+  - edge_id: watkinsville_chloride
+    subject: watkinsville_pulse
+    predicate: with_a_chloride_tracer_yielded
+    object: watkinsville_chloride
+    evidence:
+    - reference: DOI:10.2136/sssaj2000.64175x
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In the two columns that received a chloride tracer, half the observed
+        chloride mass passed 13 and 25 cm after 2.17 and 7.99 days in column 1 and
+        after 3.50 and 9.89 days in column 2. At 38 cm the corresponding time was
+        18.64 days in column 2 (Figure 2 and Table 5). The denominator is the chloride
+        mass observed at each depth. Column 3 supplied the separate pressure-peak
+        series.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -317,4 +409,11 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the mineralogical evidence for weathering and clay translocation in
     the measured saprolite exposure. Scientific review 20261218T095313Z-lich-saprolite-alteration-and-clay-illuviation.
+  llm_assisted: true
+- timestamp: '2026-12-18T11:48:58Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured depth-dependent pressure rise and delay under imposed
+    wetting, with the separate water-content and chloride observations. Scientific
+    review 20261218T114806Z-watkinsville-saprolite-irrigation-and-pressure-response.
   llm_assisted: true
