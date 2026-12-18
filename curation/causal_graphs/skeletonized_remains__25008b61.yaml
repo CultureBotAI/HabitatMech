@@ -1,10 +1,9 @@
 identifier: habitatmech:GOLD.ab6354f42c
 causal_graphs:
 - graph_id: avian_dirrigl2022_dove_radius_burial_damage
-  title: Soil burial treatment changes damage frequency in prepared dove radii
-  description: Dirrigl and colleagues buried intact, cleaned Zenaida asiatica wing bones in
-    three local soils during the same outdoor experiment. The comparison concerns the physical
-    condition of the retrieved radii.
+  title: Burial soil and damage to prepared dove long bones in the Lower Rio Grande Valley
+  description: Prepared dove long bones were buried for 60 days in three local soils exposed to eight
+    wetting and drying cycles. The frequency of damage varied among soils and skeletal elements.
   nodes:
   - node_id: avian_dirrigl2022_owner
     label: Skeletonized avian remains
@@ -13,18 +12,24 @@ causal_graphs:
   - node_id: avian_dirrigl2022_material
     label: Excised dove radii stripped of muscle and tendon
     node_type: HABITAT
-    description: The researchers dried the bones and selected visibly undamaged specimens for
-      burial. They prepared these bones as an analogue of exposed skeletal material.
+    description: The researchers dried the bones and selected visibly undamaged specimens for burial.
+      They prepared these bones as an analogue of exposed skeletal material.
   - node_id: avian_dirrigl2022_burial
     label: Burial in Benito sandy clay compared with Falfurrias loamy sand
     node_type: EXPERIMENTAL_FACTOR
-    description: Both treatments lasted 60 days and underwent eight wetting and drying cycles.
-      The field-collected soils differed in texture, permeability and elemental composition.
+    description: Both treatments lasted 60 days and underwent eight wetting and drying cycles. The
+      field-collected soils differed in texture, permeability and elemental composition.
   - node_id: avian_dirrigl2022_damaged
     label: Fraction of recovered dove radii scored as damaged
     node_type: ENVIRONMENTAL_PARAMETER
-    description: The researchers inspected each recovered radius under a stereomicroscope. The
-      denominator is the number of radii buried in the specified soil.
+    description: The researchers inspected each recovered radius under a stereomicroscope. The denominator
+      is the number of radii buried in the specified soil.
+  - node_id: avian_dirrigl2022_ulna_damage
+    label: Fraction of recovered dove ulnae scored as damaged
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: avian_dirrigl2022_all_bone_damage
+    label: Fraction of all recovered dove long bones scored as damaged
+    node_type: ENVIRONMENTAL_PARAMETER
   edges:
   - edge_id: avian_dirrigl2022_analogue
     subject: avian_dirrigl2022_owner
@@ -44,9 +49,9 @@ causal_graphs:
     - reference: DOI:10.1016/j.quaint.2021.01.014
       supports: SUPPORT
       evidence_source: MESOCOSM
-      notes: Sections 3.2 and 4.1 and Tables 1–2. Like bone elements were paired in soil-filled
-        containers outdoors. Each of the three soil groups included five radii. Table 1 reports
-        43% clay for Benito, 19% for Hidalgo and 10% for Falfurrias.
+      notes: Sections 3.2 and 4.1 and Tables 1–2. Like bone elements were paired in soil-filled containers
+        outdoors. Each of the three soil groups included five radii. Table 1 reports 43% clay for
+        Benito, 19% for Hidalgo and 10% for Falfurrias.
   - edge_id: avian_dirrigl2022_soil_response
     subject: avian_dirrigl2022_burial
     predicate: increases
@@ -55,15 +60,44 @@ causal_graphs:
     - reference: DOI:10.1016/j.quaint.2021.01.014
       supports: SUPPORT
       evidence_source: MESOCOSM
-      notes: Sections 3.3 and 4.2 and Table 2, radius row. Five of five radii in Benito soil
-        were damaged, compared with one of five in Falfurrias soil. Three of five were damaged
-        in the intermediate Hidalgo soil. The contrasts apply to these whole-soil treatments.
-        Bones shared containers, and the study did not independently vary clay content or test
-        microbial mediation.
+      notes: Sections 3.3 and 4.2 and Table 2, radius row. Five of five radii in Benito soil were
+        damaged, compared with one of five in Falfurrias soil. Three of five were damaged in the
+        intermediate Hidalgo soil. The contrasts apply to these whole-soil treatments. Bones shared
+        containers, and the study did not independently vary clay content or test microbial mediation.
+  - edge_id: avian_dirrigl2022_ulna_damage_contrast
+    subject: avian_dirrigl2022_burial
+    predicate: had a higher observed value in Benito than in Falfurrias for
+    object: avian_dirrigl2022_ulna_damage
+    evidence:
+    - reference: DOI:10.1016/j.quaint.2021.01.014
+      supports: SUPPORT
+      evidence_source: MESOCOSM
+      notes: Table 2, ulna row. After burial, 5 of 5 ulnae were damaged in Benito sandy clay, 1 of
+        6 in Hidalgo sandy clay loam and 2 of 6 in Falfurrias loamy sand. Counts refer to individual
+        bones. Bones could share a donor or container.
+  - edge_id: avian_dirrigl2022_all_bone_damage_contrast
+    subject: avian_dirrigl2022_burial
+    predicate: had a higher observed value in Benito than in Falfurrias for
+    object: avian_dirrigl2022_all_bone_damage
+    evidence:
+    - reference: DOI:10.1016/j.quaint.2021.01.014
+      supports: SUPPORT
+      evidence_source: MESOCOSM
+      notes: Table 2 gives 25/25 damaged long bones in Benito, 15/23 in Hidalgo and 14/22 in Falfurrias
+        when the five element rows are summed. Section 4.2 assigns 14/22 to Hidalgo and 15/23 to
+        Falfurrias. Both give 54/70 overall and complete damage in Benito. The element mix and several
+        soil properties differed among treatments.
 curation_history:
 - timestamp: '2026-12-15T10:40:53Z'
   curator: codex-gpt-6
   action: ADD_CAUSAL_GRAPH
   changes: 'avian_dirrigl2022_dove_radius_burial_damage: Record the burial-soil effect on damage
     in prepared dove radii. Scientific proposal: reviews/structured/20261215T103554Z-skeletonized-remains--25008b61-post-seven-proposal/review.yaml.'
+  llm_assisted: true
+- timestamp: '2026-12-18T19:32:45Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Extend the existing burial comparison with the ulna counts and the pooled damage outcome.
+    Preserve both published assignments of the pooled counts and the original radius edges. Scientific
+    review 20261218T193223Z-lower-rio-grande-valley-soil-burial-and-dove-bone-damage.
   llm_assisted: true
