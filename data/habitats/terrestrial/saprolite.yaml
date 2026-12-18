@@ -163,6 +163,113 @@ causal_graphs:
         the degree of infill and conductivity. Lithology logged on the pit face was
         about 1.5 m from the middle conductivity profile. The study did not determine
         the connectivity of individual imaged pores.
+- graph_id: lich_basaltic_saprolite_weathering_and_red_clay_illuviation
+  title: Clay formation and pore infilling in basaltic saprolite at Lich
+  description: Thin sections from the western wall of the Eiserne Hose pit preserved
+    former mineral outlines in a kaolinite-rich matrix. Fine clay lined and filled
+    pores where the pale saprolite grades into red loam. Electron microprobe measurements
+    distinguished the iron-rich coating from the whitish matrix.
+  nodes:
+  - node_id: lich_saprolite_owner
+    label: saprolite
+    node_type: HABITAT
+    grounding: ENVO:03600016
+  - node_id: lich_saprolite_west
+    label: Pale basaltic saprolite in the western pit at Lich
+    node_type: HABITAT
+  - node_id: lich_saprolite_weather
+    label: Chemical alteration of the parent rock
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: lich_saprolite_clay
+    label: Porous kaolinitic groundmass preserving former mineral outlines
+    node_type: HABITAT
+  - node_id: lich_saprolite_transition
+    label: Upper saprolite transition into red loam
+    node_type: HABITAT
+  - node_id: lich_saprolite_infill
+    label: Fine red clay coatings and pore fillings
+    node_type: HABITAT
+  - node_id: lich_saprolite_iron
+    label: Iron oxide contents in selected clay microprobe spots
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: lich_saprolite_hematite
+    label: Hematite in the 1–4 µm iron oxide aggregate fraction
+    node_type: CHEMICAL
+  edges:
+  - edge_id: lich_saprolite_site_edge
+    subject: lich_saprolite_owner
+    predicate: was examined in
+    object: lich_saprolite_west
+    evidence:
+    - reference: https://geolines.gli.cas.cz/fileadmin/volumes/volume15/G15-120.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The western wall exposed pale grey saprolite to a thickness of up to
+        3.5 m. The paper also reports 30 m of decomposed basalt encountered by drilling.
+  - edge_id: lich_saprolite_weather_edge
+    subject: lich_saprolite_west
+    predicate: preserves evidence of
+    object: lich_saprolite_weather
+    evidence:
+    - reference: https://geolines.gli.cas.cz/fileadmin/volumes/volume15/G15-120.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In undisturbed samples, the investigators recognized former plagioclase
+        and pyroxene from their outlines despite loss of the primary silicates.
+  - edge_id: lich_saprolite_ground_edge
+    subject: lich_saprolite_weather
+    predicate: produced a matrix interpreted as
+    object: lich_saprolite_clay
+    evidence:
+    - reference: https://geolines.gli.cas.cz/fileadmin/volumes/volume15/G15-120.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The pale matrix was porous and showed very weak birefringence, 0.003–0.006.
+        Its layered structure, optical properties and mineral outlines supported the
+        interpretation of kaolinitic material derived from weathered basalt.
+  - edge_id: lich_saprolite_up_edge
+    subject: lich_saprolite_west
+    predicate: graded upward into
+    object: lich_saprolite_transition
+    evidence:
+    - reference: https://geolines.gli.cas.cz/fileadmin/volumes/volume15/G15-120.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Where mining had spared the contact, the pale saprolite graded into red
+        loamy material. Parts of the original saprolite structure persisted within
+        the transition.
+  - edge_id: lich_saprolite_coat_edge
+    subject: lich_saprolite_transition
+    predicate: contained
+    object: lich_saprolite_infill
+    evidence:
+    - reference: https://geolines.gli.cas.cz/fileadmin/volumes/volume15/G15-120.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Thin sections showed fine reddish clay coating pore walls and filling
+        cavities. The authors interpreted the pattern as movement and deposition of
+        clay from above.
+  - edge_id: lich_saprolite_micro_edge
+    subject: lich_saprolite_infill
+    predicate: differed from adjacent pale matrix in
+    object: lich_saprolite_iron
+    evidence:
+    - reference: https://geolines.gli.cas.cz/fileadmin/volumes/volume15/G15-120.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The clay coating contained 8.35 wt% Fe₂O₃ at spot 01. The whitish clay
+        matrix contained 1.63 wt% Fe₂O₃ at spot 06. These are individual spot measurements.
+  - edge_id: lich_saprolite_oxide_edge
+    subject: lich_saprolite_transition
+    predicate: yielded an iron-rich fraction containing
+    object: lich_saprolite_hematite
+    evidence:
+    - reference: https://geolines.gli.cas.cz/fileadmin/volumes/volume15/G15-120.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The separated red iron oxide aggregates were 1–4 µm in size. Comparison
+        of their X-ray diffraction pattern with a hematite standard showed that this
+        fraction was rich in hematite.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -204,4 +311,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the KS-1 field conductivity profiles and observations of pore infilling
     in saprolite. Scientific review 20261218T063053Z-east-tennessee-saprolite-macropores-and-conductivity.
+  llm_assisted: true
+- timestamp: '2026-12-18T09:53:57Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the mineralogical evidence for weathering and clay translocation in
+    the measured saprolite exposure. Scientific review 20261218T095313Z-lich-saprolite-alteration-and-clay-illuviation.
   llm_assisted: true
