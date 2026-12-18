@@ -235,6 +235,70 @@ causal_graphs:
         14.72 mg/kg with urea (93.4% higher, t₂₆ = −5.359, P < 0.001). Three subsamples per plot
         were taken for ammonium and nitrate assays. The reported comparison is for combined mineral
         N.
+- graph_id: hopland_grassland_rewetting_bacterial_growth_and_soil_respiration
+  title: Bacterial growth and the timing of carbon dioxide release after rewetting dry Hopland grassland
+    soil
+  description: Rewetting summer-dry grassland soil was followed by bacterial growth within three
+    hours. About half the weekly carbon dioxide release occurred within one day.
+  nodes:
+  - node_id: hopwet_owner
+    label: grassland soil
+    node_type: HABITAT
+    grounding: ENVO:00005750
+  - node_id: hopwet_wet
+    label: Laboratory wetting of summer-dry Hopland grassland soil
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: hopwet_growth
+    label: Bacterial community growth rate inferred from new 16S rRNA gene copies
+    node_type: COMMUNITY_PROCESS
+  - node_id: hopwet_co2
+    label: Interval share of total seven-day soil carbon dioxide release
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: hopwet_material_edge
+    subject: hopwet_owner
+    predicate: supplied soil for
+    object: hopwet_wet
+    evidence:
+    - reference: DOI:10.1038/s41396-020-0617-3
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Annual grassland topsoil collected at Hopland Research and Extension Center in northern
+        California after five months without measurable rainfall. The investigators pooled cores
+        within five field transects. In the laboratory they followed incorporation of oxygen-18 from
+        water into bacterial DNA. They measured headspace CO₂ separately in three parallel soil incubations.
+  - edge_id: hopwet_growth_edge
+    subject: hopwet_wet
+    predicate: was followed by
+    object: hopwet_growth
+    evidence:
+    - reference: DOI:10.1038/s41396-020-0617-3
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: New bacterial DNA was detectable during the first three hours after wetting. The community
+        growth rate inferred from bacterial 16S rRNA gene copies rose 275% between the intervals
+        ending at 3 and 24 hours, stayed at a similar rate through 72 hours, and at 168 hours was
+        still 181% above the initial rate.
+  - edge_id: hopwet_release_edge
+    subject: hopwet_wet
+    predicate: was followed by
+    object: hopwet_co2
+    evidence:
+    - reference: DOI:10.1038/s41396-020-0617-3
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Approximately half the CO₂ produced during the seven-day observation was released within
+        the first 24 hours after water addition. This is a fraction of the weekly cumulative release.
+  - edge_id: hopwet_association_edge
+    subject: hopwet_growth
+    predicate: was positively associated with
+    object: hopwet_co2
+    evidence:
+    - reference: DOI:10.1038/s41396-020-0617-3
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Across the four post-wetting intervals, the fraction of weekly CO₂ released was positively
+        related to community bacterial growth estimated in parallel incubations.
 curation_history:
 - timestamp: '2026-09-04T00:00:00Z'
   curator: codex
@@ -291,4 +355,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the San José grassland field comparisons for upper-soil bulk density under simulated
     trampling and mineral nitrogen under urea addition. Scientific review 20261217T081539Z-san-jose-grassland-trampling.
+  llm_assisted: true
+- timestamp: '2026-12-18T02:42:49Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Record the response to rewetting and the observed association between measurements from
+    the parallel assays. Scientific review 20261218T024130Z-california-grassland-soil-wetting-growth-and-respiration.
   llm_assisted: true
