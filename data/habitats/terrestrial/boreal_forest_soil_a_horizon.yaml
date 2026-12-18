@@ -19,26 +19,22 @@ source_attestations:
   source_path: Environmental > Terrestrial > Soil > Boreal forest/Taiga > A horizon/Topsoil
 causal_graphs:
 - graph_id: boreal_a_klimek2016_substrate_respiration
-  title: 'Boreal forest A horizon: respiration response to D-malic acid addition'
-  description: Klimek et al. 2016 explicitly sampled A horizons of five natural or
-    minimally managed boreal Scots pine forest stands near Oulanka National Park,
-    Finland. The podzol A horizons averaged 4.5 cm in thickness and were sampled separately
-    from O horizons in July 2013. Five cores per plot were pooled, sieved at 2 mm
-    and stored field-moist at about 4 C; microbial analysis began about one month
-    after sampling. The MicroResp assay used about 0.35 g dry-equivalent A-horizon
-    soil per well, initially at 40% water-holding capacity, preincubated five days
-    at 22 C. Separate substrate additions, each in eight technical wells per sample,
-    raised moisture to about 60% water-holding capacity. The selected D-malic acid
-    treatment was 8 mg substrate per gram dry soil, followed by four hours at 25 C.
-    Colorimetric CO2 detection was calibrated against known gas concentrations, and
-    the distilled-water basal response was subtracted. The positive mean substrate-induced
-    respiration is an operational whole-soil response. No isotope partition identifies
-    added-substrate versus native-soil carbon, and no matched sterilized or pH-only
-    control establishes the microbial fraction or separates substrate supply from
-    other effects of the acid addition. The authors warn that this short assay mainly
-    represents organisms capable of rapid response. No field carbon loss, priming,
-    specific taxon or enzyme, or causal effect of climate, nutrient status or forest
-    type is asserted.
+  title: Water-extractable carbon and short-term CO₂ responses in Scots pine forest
+    A horizons
+  description: The GOLD path identifies boreal forest or taiga A-horizon soil. The
+    primary study sampled the A and O horizons separately. The present observations
+    use the A horizon of five Scots pine stands near Oulanka, with separately sampled
+    A horizons from Polish dry and mesic temperate pine stands as geographic comparisons.
+    One five-core composite was collected per A horizon at each of five stands per
+    forest type, in June 2013 in Poland and July in Finland. Each substrate was applied
+    separately, with eight technical wells per sample and a distilled-water basal
+    measurement. The assay lasted four hours at 25 °C. Technical wells measured the
+    same field composite. The geographic groups were observed in existing forests.
+    Site characteristics and sampling season varied with location. Respiration includes
+    all CO₂ in the assay, and the water subtraction alone cannot establish how much
+    carbon came from the added substrate. The relative physiological profile is derived
+    from the 22 substrate responses. Table 3 concerns the whole profile and does not
+    test individual substrates.
   nodes:
   - node_id: boreal_a_klimek2016_horizon
     label: boreal forest soil A horizon
@@ -52,10 +48,20 @@ causal_graphs:
     description: The complete aqueous substrate treatment in the four-hour MicroResp
       assay, compared with the distilled-water basal response.
   - node_id: boreal_a_klimek2016_excess_respiration
-    label: Positive basal-corrected CO2 respiration response
-    node_type: COMMUNITY_PROCESS
-    description: Operational substrate-induced whole-soil respiration; biological
-      and carbon-source attribution remain limited by the assay.
+    label: CO₂-C release above the water blank per gram of dry A-horizon soil per
+      hour
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Four-hour substrate-amended well response minus the water-only basal
+      respiration rate, normalized to dry-soil mass.
+  - node_id: oulanka_boreal_a_amino_acid_arms
+    label: Separate L-arginine and L-lysine additions to boreal A-horizon soil
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: oulanka_boreal_a_amino_net
+    label: Arginine- and lysine-amended soil CO₂-C rates above the water blank
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: oulanka_boreal_a_water_extractable_carbon
+    label: Water-extractable dissolved organic carbon per gram of dry A-horizon soil
+    node_type: ENVIRONMENTAL_PARAMETER
   edges:
   - edge_id: boreal_a_klimek2016_context
     subject: boreal_a_klimek2016_horizon
@@ -65,25 +71,70 @@ causal_graphs:
     - reference: DOI:10.1007/s10342-016-0968-5
       supports: SUPPORT
       evidence_source: LABORATORY
-      notes: Original Study sites, Soil sampling and MicroResp Methods explicitly
-        distinguish the boreal A-horizon samples, five independent stands, pooled
-        cores and eight technical wells per substrate/sample. Only the D-malic acid
-        arm is selected; the 22 substrates were tested separately, not as a mixture.
+      notes: One five-core composite was collected per A horizon at each of five stands
+        per forest type, in June 2013 in Poland and July in Finland. Each substrate
+        was applied separately, with eight technical wells per sample and a distilled-water
+        basal measurement. The assay lasted four hours at 25 °C. Technical wells measured
+        the same field composite. The boreal A horizons averaged 4.5 cm in thickness.
+        D-malic acid was tested alone.
   - edge_id: boreal_a_klimek2016_response
     subject: boreal_a_klimek2016_malic_acid_addition
-    predicate: increases
+    predicate: gave a positive mean change in
     object: boreal_a_klimek2016_excess_respiration
     evidence:
     - reference: DOI:10.1007/s10342-016-0968-5
       supports: SUPPORT
       evidence_source: LABORATORY
-      notes: Original Table 4 on page 739 reports a basal-respiration-corrected D-malic
-        acid response of 1.55 plus or minus 0.61 micrograms CO2-C per gram dry soil
-        per hour for boreal A horizons (mean plus or minus standard deviation, n=5
-        stands). The original PDF table was visually inspected. This is a positive
-        average contrast with the water blank, not a reported significance test against
-        zero. Relative substrate-use percentages and between-forest differences are
-        not causal effects.
+      notes: Table 4 gives the D-malic-acid rate above the water blank as 1.55 ± 0.61
+        µg CO₂-C g⁻¹ dry soil h⁻¹ in the boreal A horizon. The dry and mesic temperate
+        A-horizon means were 1.21 ± 0.27 and 1.64 ± 0.47 in the same units (means
+        ± SD, five stands per group). D-malic acid contributed 17.8%, 8.3% and 7.5%
+        of summed substrate responses in those groups, respectively. The relative
+        share and the dry-soil-mass rate have different denominators. The table supplies
+        descriptive means and SDs for each substrate.
+  - edge_id: oulanka_boreal_a_separate_amino_acid_comparisons
+    subject: boreal_a_klimek2016_horizon
+    predicate: has_studied_treatment
+    object: oulanka_boreal_a_amino_acid_arms
+    evidence:
+    - reference: DOI:10.1007/s10342-016-0968-5
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: One five-core composite was collected per A horizon at each of five stands
+        per forest type, in June 2013 in Poland and July in Finland. Each substrate
+        was applied separately, with eight technical wells per sample and a distilled-water
+        basal measurement. The assay lasted four hours at 25 °C. Technical wells measured
+        the same field composite. L-arginine and L-lysine were given in separate arms,
+        each at 8 mg substrate per gram dry soil.
+  - edge_id: oulanka_boreal_a_rounded_amino_acid_responses
+    subject: oulanka_boreal_a_amino_acid_arms
+    predicate: gave zero mean excess at the reported precision in
+    object: oulanka_boreal_a_amino_net
+    evidence:
+    - reference: DOI:10.1007/s10342-016-0968-5
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: In Table 4 the boreal A-horizon response to L-arginine and to L-lysine
+        was 0.00 ± 0.00 µg CO₂-C g⁻¹ dry soil h⁻¹ after subtracting the water blank,
+        at the reported precision. In dry and mesic temperate A-horizon samples, L-arginine
+        gave 0.26 ± 0.33 and 0.65 ± 0.26, and L-lysine gave 0.24 ± 0.27 and 0.66 ±
+        0.25 in the same units. Values are means ± SD (five stand composites each).
+        No single-substrate pairwise test is printed in this table.
+  - edge_id: oulanka_boreal_a_field_soil_carbon_comparison
+    subject: boreal_a_klimek2016_horizon
+    predicate: had lower mean concentration than both temperate A-horizon groups for
+    object: oulanka_boreal_a_water_extractable_carbon
+    evidence:
+    - reference: DOI:10.1007/s10342-016-0968-5
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Table 2 gives water-extractable dissolved organic carbon of 0.09 ± 0.02,
+        0.53 ± 0.04 and 0.58 ± 0.11 mg C g⁻¹ dry soil in the boreal, dry temperate
+        and mesic temperate A horizons, respectively. The means ± SD across five stands
+        have Tukey groups a, b and b (one-way ANOVA within the horizon, α = 0.05).
+        Three technical determinations were averaged per field composite. The extraction
+        used ten parts water per part dry-equivalent soil. These concentrations characterize
+        the source soils.
 - graph_id: maljanen_boreal_forest_a_horizon_field_fertilization
   title: Extractable nitrogen in a boreal spruce forest A horizon after field fertilization
   description: Extractable inorganic nitrogen in the sampled A horizon after field
@@ -355,4 +406,11 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the paired field evidence for A-horizon fungal marker abundance, organic
     carbon, total nitrogen and extractable phosphorus. Scientific review 20261217T181053Z-greater-khingan-boreal-a-horizon-wildfire.
+  llm_assisted: true
+- timestamp: '2026-12-18T07:36:12Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Type the measured rate as an environmental parameter and scope the positive
+    malate result to its mean. Add separate arginine and lysine assay results at their
+    reported precision and the field-composite DOC comparison. Scientific review 20261218T073456Z-oulanka-boreal-mineral-a-horizon-carbon-and-respiration.
   llm_assisted: true
