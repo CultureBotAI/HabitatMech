@@ -218,6 +218,64 @@ causal_graphs:
       supports: SUPPORT
       notes: The authors reported a tendency for inserted rock in C horizons to weather faster at
         fertile sites than at poor sites.
+- graph_id: ruovesi_boreal_forest_c_horizon_response_to_phosphate_loading
+  title: Phosphate loading and net phosphorus retention by boreal forest C-horizon soil
+  description: Higher phosphate loading increased the net phosphorus held by all three Ruovesi C-horizon
+    composites. The amount retained per gram and the concentration remaining in solution differed
+    between the silt-rich and sandy samples.
+  nodes:
+  - node_id: ruovesi_c_owner
+    label: boreal forest soil C horizon
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.3bbb8de388
+  - node_id: ruovesi_c_loading
+    label: Phosphate loading of C-horizon soil from three forest sites
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: ruovesi_c_sorption
+    label: Net phosphorus sorbed per gram of dry C-horizon soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: ruovesi_c_water
+    label: Phosphate concentration remaining in the equilibrium solution
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: ruovesi_c_loading
+    subject: ruovesi_c_owner
+    predicate: was_tested_under
+    object: ruovesi_c_loading
+    evidence:
+    - reference: https://www.borenv.net/BER/archive/pdfs/ber13/ber13-553.pdf
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Väänänen and colleagues exposed Ruovesi C-horizon material to solutions containing 0–50
+        mg P/L as phosphate. Five cores collected at 40–50 cm supplied one horizon composite per
+        forest site. The OMT composite was chiefly silt and those from MT and VT were chiefly sand.
+        The study gives no separate vessel count or dispersion for each loading.
+  - edge_id: ruovesi_c_sorption
+    subject: ruovesi_c_loading
+    predicate: increased
+    object: ruovesi_c_sorption
+    evidence:
+    - reference: https://www.borenv.net/BER/archive/pdfs/ber13/ber13-553.pdf
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At the 20 and 50 mg P/L additions, the C-horizon points in Figure 2 give approximately
+        0.23–0.24 and 0.34–0.35 mg P/g for OMT, 0.13 and 0.24–0.25 mg P/g for MT, and 0.16 and 0.22
+        mg P/g for VT. Net sorbed phosphorus was inferred from solution measurements on a dry-soil
+        mass basis. The symbols represent the observations underlying the fitted Langmuir and Freundlich
+        isotherms. At each site the higher phosphate input increased net retention in the soil.
+  - edge_id: ruovesi_c_water
+    subject: ruovesi_c_loading
+    predicate: increased
+    object: ruovesi_c_water
+    evidence:
+    - reference: https://www.borenv.net/BER/archive/pdfs/ber13/ber13-553.pdf
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Figure 2 gives equilibrium phosphate concentrations after the 20 and 50 mg P/L additions
+        of approximately 13 and 39 mg P/L in OMT, 16 and 42 mg P/L in MT, and 15 and 42–43 mg P/L
+        in VT C-horizon material. The investigators measured the phosphate remaining in filtered
+        solution. These paired values are estimates read from the measured points, with one composite
+        for each of three distinct sites.
 curation_history:
 - timestamp: '2026-12-11T02:27:42Z'
   curator: codex-gpt-6
@@ -238,4 +296,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the native C-horizon mineral comparisons and the reported fertility trend for separately
     buried test rock. Scientific review 20261217T194302Z-finnish-boreal-c-horizon-parent-material-and-rock-weathering.
+  llm_assisted: true
+- timestamp: '2026-12-18T11:59:04Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured solution response and estimated net phosphorus retained after phosphate
+    addition to boreal C-horizon soil. Scientific review 20261218T115756Z-ruovesi-boreal-c-horizon-phosphate-loading.
   llm_assisted: true
