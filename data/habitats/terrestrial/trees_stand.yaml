@@ -77,9 +77,11 @@ causal_graphs:
 - graph_id: agali_riparian_alder_soil_flood_methane_and_bacterial_response
   title: Soil moisture, methane exchange and bacterial composition during flooding
     of a riparian alder stand
-  description: In the flooded alder plot the surface soil became wetter and emitted
-    more methane than the adjacent plot during the flood. Two bacterial genera accounted
-    for larger shares of the sequence reads during flooding than before it. The field
+  description: Experimental flooding increased water content in the upper 10 cm of
+    soil under grey alder. Median net methane flux at the soil surface crossed from
+    uptake before flooding to emission during and after flooding. The comparison plot
+    continued to take up methane at its median. Two bacterial genera accounted for
+    larger shares of the sequence reads during flooding than before it. The field
     experiment had one plot per treatment.
   nodes:
   - node_id: agali_owner
@@ -93,11 +95,15 @@ causal_graphs:
     label: Fourteen-day experimental flooding of one forest plot
     node_type: EXPERIMENTAL_FACTOR
   - node_id: agali_wet
-    label: Higher water content in the flooded surface soil
+    label: Volumetric water content of 0–10 cm soil
     node_type: ENVIRONMENTAL_PARAMETER
+    description: Volume of water per unit soil volume (m³/m³) beneath the grey alder
+      stand. Figure 1b summarizes noon sensor readings for each plot and date.
   - node_id: agali_methane
-    label: Higher net methane emission from the soil surface
+    label: Net methane flux across the soil surface
     node_type: ENVIRONMENTAL_PARAMETER
+    description: Chamber-estimated exchange in µg CH₄ m⁻² h⁻¹. Negative flux indicates
+      net soil uptake and positive flux indicates net emission.
   - node_id: agali_composition
     label: Surface-soil bacterial community with higher read shares of Geomonas and
       Pelotalea during flooding
@@ -127,27 +133,37 @@ causal_graphs:
         served as the comparison.
   - edge_id: agali_wet_edge
     subject: agali_flood
-    predicate: increased
+    predicate: was_associated_with_higher_during_and_post_flood
     object: agali_wet
     evidence:
     - reference: DOI:10.1038/s41598-020-60058-7
       evidence_source: FIELD_STUDY
       supports: SUPPORT
-      notes: Soil water content was higher in the flooded plot than in the comparison
-        plot during the flood (p < 0.001). The pretreatment difference was not significant
-        (Figure 1).
+      notes: Figure 1b gives daily noon medians and interquartile ranges for 0–10
+        cm soil. On the last plotted date before flooding, the flooded and control
+        plots measured about 0.35 and 0.42 m³/m³, respectively. On the first plotted
+        flood date they measured about 0.57 and 0.40, and on the last about 0.63 and
+        0.48. Across dates the plots had comparable water content before flooding.
+        The flooded plot was wetter during flooding (P < 0.001) and afterward (P <
+        0.05). Rain also raised water content in the control at the start of the post-flood
+        period.
   - edge_id: agali_methane_edge
     subject: agali_flood
-    predicate: increased
+    predicate: was_followed_by_a_shift_from_uptake_to_emission_in
     object: agali_methane
     evidence:
     - reference: DOI:10.1038/s41598-020-60058-7
       evidence_source: FIELD_STUDY
       supports: SUPPORT
-      notes: The soil chambers measured higher methane emissions in the flooded plot
-        than in the comparison plot during the experiment (p < 0.05). In the flooded
-        plot mean net soil flux went from −0.2 ± 1.7 before the flood to 12.8 ± 2.1
-        µg CH₄ m⁻² h⁻¹ after it (mean ± SE, Figure 4a).
+      notes: Ground chambers measured net methane exchange under grey alder at nine
+        positions in the flooded plot and four in the control plot. Figure 4a medians
+        before, during and after flooding were approximately −3.2, +0.7 and +8.9 µg
+        CH₄ m⁻² h⁻¹ in the flooded plot and −1.9, −2.9 and −1.9 in the control. The
+        flooded plot’s interquartile range included both uptake and emission during
+        flooding and lay above zero afterward. The plots differed during and after
+        flooding (P < 0.05). The reported flooded-plot means changed from −0.2 ± 1.7
+        before flooding to 12.8 ± 2.1 µg CH₄ m⁻² h⁻¹ after flooding (mean ± SE, P
+        < 0.001). Repeated observations from these two plots supplied the comparisons.
   - edge_id: agali_composition_edge
     subject: agali_flood
     predicate: was_associated_with
@@ -281,4 +297,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the measured field response, preserving the earlier flood and nitrous
     oxide studies. Scientific review 20261217T095259Z-rutgers-pinelands-riparian-soil-methane.
+  llm_assisted: true
+- timestamp: '2026-12-18T01:33:14Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Name the measured soil water content and net methane flux, and identify
+    when their values changed at Agali. Scientific review 20261218T013151Z-agali-riparian-alder-soil-water-and-methane-flux.
   llm_assisted: true
