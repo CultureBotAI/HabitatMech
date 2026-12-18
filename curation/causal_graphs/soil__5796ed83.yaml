@@ -191,6 +191,98 @@ causal_graphs:
       notes: Among leaf-amended jars, small macroaggregates accounted for mean mass proportions of
         0.15 with no worms, 0.20 with two and 0.31 with three. The three-worm treatment differed
         significantly from both other groups at P < 0.05.
+- graph_id: hopland_microcosm_sidecar_soil_detritus_ph_carbon_and_water
+  title: Root detritus, soil pH and harvest moisture in Hopland oat microcosms
+  description: Root detritus increased measured carbon concentration and first-harvest pH in the
+    remaining sidecar soil. At the last harvest, both amended and unamended soil had less water than
+    at the three earlier harvests.
+  nodes:
+  - node_id: hss_owner
+    label: microcosm soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.b1d707114a
+  - node_id: hss_sample
+    label: Remaining sidecar soil collected for physical and chemical measurements
+    node_type: HABITAT
+  - node_id: hss_amendment
+    label: Aged oat-root detritus addition
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: hss_carbon
+    label: Total soil carbon concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: hss_ph
+    label: Soil pH by treatment and harvest
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: hss_harvest
+    label: Independent sidecar harvests at four marked-root ages
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: hss_water
+    label: Gravimetric soil moisture at harvest
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: hss_sample_edge
+    subject: hss_owner
+    predicate: was represented by
+    object: hss_sample
+    evidence:
+    - reference: DOI:10.1038/s41396-019-0582-x
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The oat microcosms contained loam collected at Hopland. The authors used the remaining
+        sidecar soil for pH and water measurements after collecting material for the biological analyses.
+        They measured total carbon on a subset.
+  - edge_id: hss_treatment_edge
+    subject: hss_sample
+    predicate: was compared with and without
+    object: hss_amendment
+    evidence:
+    - reference: DOI:10.1038/s41396-019-0582-x
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The sidecars received aged oat-root detritus or were left unamended. The experiment
+        had three biological replicates per treatment and harvest.
+  - edge_id: hss_carbon_edge
+    subject: hss_amendment
+    predicate: increased
+    object: hss_carbon
+    evidence:
+    - reference: DOI:10.1038/s41396-019-0582-x
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Adding root detritus increased measured soil carbon from 2.0% to 2.8% in the analyzed
+        subset. The comparison does not measure carbon mineralization.
+  - edge_id: hss_ph_edge
+    subject: hss_amendment
+    predicate: raised first-harvest
+    object: hss_ph
+    evidence:
+    - reference: DOI:10.1038/s41396-019-0582-x
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At the first harvest, the pH means were 5.318 with detritus and 5.182 without. The paper
+        reports a significant difference of 0.14 pH units. The later differences in plotted means
+        were 0.109, 0.045 and 0.055 at marked-root ages of 6, 12 and 22 days.
+  - edge_id: hss_harvest_edge
+    subject: hss_sample
+    predicate: was collected at
+    object: hss_harvest
+    evidence:
+    - reference: DOI:10.1038/s41396-019-0582-x
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Sidecars were harvested separately at marked-root ages of 3, 6, 12 and 22 days. These
+        ages describe the marked roots at harvest.
+  - edge_id: hss_water_edge
+    subject: hss_harvest
+    predicate: showed lower final-harvest values of
+    object: hss_water
+    evidence:
+    - reference: DOI:10.1038/s41396-019-0582-x
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At root ages of 3 and 22 days, mean water content was 0.391 and 0.104 g water per g
+        dry soil with detritus, and 0.361 and 0.108 without. Both treatments were driest at the final
+        harvest. The comparison uses different microcosms at different times.
 curation_history:
 - timestamp: '2026-12-11T21:41:23Z'
   curator: codex-gpt-6
@@ -235,4 +327,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the leaf-only contrast for large aggregates and the earthworm contrast for small aggregates.
     Scientific review 20261217T041819Z-mayaguez-earthworm-microcosm-soil-aggregates.
+  llm_assisted: true
+- timestamp: '2026-12-18T15:05:03Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the physical and chemical measurements in the remaining microcosm sidecar soil. Scientific
+    review 20261218T150350Z-hopland-sidecar-soil-carbon-ph-and-harvest-moisture.
   llm_assisted: true
