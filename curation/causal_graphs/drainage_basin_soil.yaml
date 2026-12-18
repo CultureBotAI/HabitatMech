@@ -222,6 +222,86 @@ causal_graphs:
         Oie horizon in 2000 (P < 0.001). In the top 10 cm of mineral soil both catchments had pH
         4.33 in that year. Soil pH was measured in water with soil-to-water ratios of 1:4 for Oie
         and 1:2 for mineral soil. Within-horizon pairs share a measurement basis.
+- graph_id: fernow_ammonium_sulfate_and_horizon_soil_leachate
+  title: Horizon-specific soil leachate responses to ammonium sulfate at Fernow
+  description: Soil leachate from the treated Fernow watershed gained nitrate and lost acid-neutralizing
+    capacity relative to the reference. Calcium and magnesium responses depended on soil horizon.
+  nodes:
+  - node_id: ferleach_owner
+    label: drainage basin soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.f3498a50c0
+  - node_id: ferleach_input
+    label: Ammonium sulfate addition to Fernow watershed 3
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: ferleach_ca
+    label: Calcium concentration in soil leachate relative to the reference watershed
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: ferleach_mg
+    label: Magnesium concentration in soil leachate relative to the reference watershed
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: ferleach_no3
+    label: Nitrate concentration in soil leachate relative to the reference watershed
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: ferleach_anc
+    label: Acid-neutralizing capacity of soil leachate relative to the reference watershed
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: ferleach_study_edge
+    subject: ferleach_owner
+    predicate: was studied under
+    object: ferleach_input
+    evidence:
+    - reference: DOI:10.1023/A:1020181800320
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Edwards and colleagues compared a catchment receiving ammonium sulfate (WS3) with an
+        untreated reference catchment (WS4). Zero-tension pans sampled leachate beneath the A, B
+        and, where accessible, C horizons at average depths of 13, 79 and 119 cm.
+  - edge_id: ferleach_ca_edge
+    subject: ferleach_input
+    predicate: was followed by a depth-dependent change in
+    object: ferleach_ca
+    evidence:
+    - reference: DOI:10.1023/A:1020181800320
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Below the C horizon, the treated-minus-reference calcium concentration had a positive
+        Sen slope of 28.50 µeq/L per year over 1989–1997. The A-horizon slope was +28.76 during 1989–1993
+        (P = 0.003). The late A-horizon slope was −9.48 for 1994–1997 (P = 0.621), with no samples
+        collected in 1994.
+  - edge_id: ferleach_mg_edge
+    subject: ferleach_input
+    predicate: was followed by a depth-dependent increase in
+    object: ferleach_mg
+    evidence:
+    - reference: DOI:10.1023/A:1020181800320
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The 1989–1997 slopes of the treated-minus-reference magnesium concentration were +0.003,
+        +4.36 and +9.25 µeq/L per year below A, B and C. The A-horizon trend had P = 1.000, while
+        the B and C trends met the study’s 0.05 significance criterion.
+  - edge_id: ferleach_no3_edge
+    subject: ferleach_input
+    predicate: was followed by an increase in
+    object: ferleach_no3
+    evidence:
+    - reference: DOI:10.1023/A:1020181800320
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The treated-minus-reference nitrate concentration increased at all three depths. Its
+        slopes were +18.22, +39.58 and +40.86 µeq/L per year beneath A, B and C, respectively.
+  - edge_id: ferleach_anc_edge
+    subject: ferleach_input
+    predicate: was followed by a decrease in
+    object: ferleach_anc
+    evidence:
+    - reference: DOI:10.1023/A:1020181800320
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Acid-neutralizing capacity declined relative to the reference at each depth. The slopes
+        of the treated-minus-reference difference were −52.73, −42.31 and −26.08 µeq/L per year beneath
+        A, B and C, respectively.
 curation_history:
 - timestamp: '2026-12-11T23:53:41Z'
   curator: codex-gpt-6
@@ -266,4 +346,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the Hubbard Brook whole-watershed calcium addition and upper organic soil microbial
     N, microbial C and soil pH comparisons. Scientific review 20261217T133320Z-hubbard-brook-watershed-soil-calcium.
+  llm_assisted: true
+- timestamp: '2026-12-18T02:51:53Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured trends in soil leachate from the paired watershed experiment. Scientific
+    review 20261218T025048Z-fernow-watershed-soil-leachate-cations.
   llm_assisted: true
