@@ -49,6 +49,99 @@ causal_graphs:
       supports: SUPPORT
       notes: 'Experiment 1, Table 2: same comparison as the nickel endpoint. No specific organism
         or enzyme is assigned.'
+- graph_id: ks1_sedimentary_saprolite_pore_filling_and_hydraulic_conductivity
+  title: Water transmission and clay-filled pores in eastern Tennessee saprolite
+  description: In one 3.4 m pit, saturated hydraulic conductivity was low through much of the 100–150
+    cm saprolite. At the two bench profiles, conductivity was higher at 300 cm than at 250 cm. Microscopy
+    showed both nearly occluded pores and lightly coated fractures. Below 100 cm the observed variation
+    in conductivity did not consistently track the amount of infilling.
+  nodes:
+  - node_id: ks1_saprolite_owner
+    label: saprolite
+    node_type: HABITAT
+    grounding: ENVO:03600016
+  - node_id: ks1_saprolite_pit
+    label: Weathered limestone and shale sampled beneath the soil at pit KS-1
+    node_type: HABITAT
+  - node_id: ks1_saprolite_permeameter
+    label: Saturated hydraulic conductivity estimated with a constant-head borehole permeameter
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: ks1_saprolite_disc
+    label: Conductivity at zero tension estimated from disk infiltration at the benches
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: ks1_saprolite_pores
+    label: Clay and iron or manganese oxide coatings and infill in saprolite pores
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: ks1_saprolite_pit_edge
+    subject: ks1_saprolite_owner
+    predicate: was sampled in the field at
+    object: ks1_saprolite_pit
+    evidence:
+    - reference: https://trace.tennessee.edu/handle/20.500.14382/46402
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The investigators sampled a single 3.4 m pit through soil and weathered Maryville Limestone.
+        They recognized bedding inherited from the parent rock in the BC and C horizons. The two
+        bench profiles and the middle borehole were positions within the same pit.
+  - edge_id: ks1_saprolite_profile_edge
+    subject: ks1_saprolite_pit
+    predicate: had a low mid-profile interval followed by locally higher values of
+    object: ks1_saprolite_permeameter
+    evidence:
+    - reference: DOI:10.1016/j.geoderma.2004.11.017
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: All but one saturated conductivity estimate from 100–150 cm were below 5 × 10⁻⁷ m/s.
+        Both bench profiles rose between 250 and 300 cm, by factors of 7–30. The three depth profiles
+        sampled different positions at one site.
+  - edge_id: ks1_saprolite_depth_means_edge
+    subject: ks1_saprolite_pit
+    predicate: yielded depth-specific means for
+    object: ks1_saprolite_permeameter
+    evidence:
+    - reference: https://trace.tennessee.edu/handle/20.500.14382/46402
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At nominal depths of 100, 120 and 160 cm, mean constant-head conductivities were 2.10,
+        3.90 and 3.80 × 10⁻⁷ m/s. The corresponding within-pit ranges were 1.90–2.40, 2.90–4.80 and
+        2.80–4.70 × 10⁻⁷ m/s. These estimates use measured steady water discharge and borehole geometry.
+  - edge_id: ks1_saprolite_disk_edge
+    subject: ks1_saprolite_pit
+    predicate: showed a different depth profile for
+    object: ks1_saprolite_disc
+    evidence:
+    - reference: https://trace.tennessee.edu/handle/20.500.14382/46402
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At nominal depths of 100, 120 and 160 cm, the zero-tension disk means were 1.60 × 10⁻⁵,
+        2.60 × 10⁻⁶ and 7.00 × 10⁻⁶ m/s. At 100 cm the individual profile values spanned 3.40 × 10⁻⁶
+        to 2.90 × 10⁻⁵ m/s. These measurements sampled principally vertical infiltration. The borehole
+        method sampled principally horizontal flow and used different positions.
+  - edge_id: ks1_saprolite_sections_edge
+    subject: ks1_saprolite_pit
+    predicate: contained contrasting examples of
+    object: ks1_saprolite_pores
+    evidence:
+    - reference: DOI:10.1016/j.geoderma.2004.11.017
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: A pore in a 115 cm ribbon limestone saprolite section contained layered clay deposits
+        on part of its wall. At 155 cm a siltstone pore was almost filled with clay and iron or manganese
+        oxides, while fractures in a siltstone/shale section at that depth were lightly coated. Drying
+        increased apparent openings in the prepared material.
+  - edge_id: ks1_saprolite_association_edge
+    subject: ks1_saprolite_pores
+    predicate: showed no consistent correspondence below 100 cm with
+    object: ks1_saprolite_permeameter
+    evidence:
+    - reference: DOI:10.1016/j.geoderma.2004.11.017
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The sharp shallow conductivity decline coincided with the onset of substantial pore
+        filling. Below 100 cm, the authors found no apparent correspondence between the degree of
+        infill and conductivity. Lithology logged on the pit face was about 1.5 m from the middle
+        conductivity profile. The study did not determine the connectivity of individual imaged pores.
 curation_history:
 - timestamp: '2026-12-12T18:57:48Z'
   curator: codex-gpt-6
@@ -57,4 +150,10 @@ curation_history:
     Outcomes concern DTPA extraction. Molecular mediation, metal speciation and field rates
     were not determined. Graph identifier: saprolite_amir2003_incubation. The source-specific
     assay is retained without promoting the owner mapping status.'
+  llm_assisted: true
+- timestamp: '2026-12-18T06:31:59Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the KS-1 field conductivity profiles and observations of pore infilling in saprolite.
+    Scientific review 20261218T063053Z-east-tennessee-saprolite-macropores-and-conductivity.
   llm_assisted: true
