@@ -193,6 +193,76 @@ causal_graphs:
       notes: With Lower East Side Ecology Center compost, the same sediment treatment lowered tomato
         aboveground dry biomass by 29% (P = 0.0049). The interaction between compost source and mixing
         was significant for tomato biomass (P = 0.0002).
+- graph_id: ile_de_france_constructed_compost_soil_shrinkage_and_water_storage
+  title: Compost fraction, drying shrinkage and water storage in constructed soils from Île-de-France
+  description: Cores of constructed compost soil contracted during evaporative drying. Increasing
+    the compost fraction from zero to half the mixture volume raised the end-of-drying void ratio
+    and the available water estimated from shrinkage curves.
+  nodes:
+  - node_id: ile_de_france_soil
+    label: compost soil
+    node_type: HABITAT
+    grounding: ENVO:00005747
+  - node_id: ile_de_france_compost_fraction
+    label: Volume fraction of green-waste compost in constructed soil
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: ile_de_france_drying
+    label: Evaporative drying of a constructed soil core
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: ile_de_france_void
+    label: Soil void ratio at the end of evaporative drying
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: ile_de_france_water
+    label: Estimated volumetric available water in the soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: ile_de_france_mixtures
+    subject: ile_de_france_soil
+    predicate: was studied across assigned levels of
+    object: ile_de_france_compost_fraction
+    evidence:
+    - reference: DOI:10.1016/S1002-0160(15)60059-5
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The mineral component was carbonated sandy material composited from eight locations
+        at the Villeneuve-sous-Dammartin depot. The investigators prepared one batch at each of six
+        compost fractions (0, 10, 20, 30, 40 and 50% of total mixture volume), with four containers
+        per batch.
+  - edge_id: ile_de_france_shrinkage
+    subject: ile_de_france_drying
+    predicate: reduced soil volume to the endpoint represented by
+    object: ile_de_france_void
+    evidence:
+    - reference: DOI:10.1016/S1002-0160(15)60059-5
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Figure 2b follows pore volume as the 30% compost soil dried. Repeated core mass, height
+        and diameter readings showed that the soil contracted as it lost water. The resulting shrinkage
+        curves had four phases across the constructed mixtures. Figure 2c shows the separate pure
+        compost material. One core from each container supplied the shrinkage series.
+  - edge_id: ile_de_france_void_ratio
+    subject: ile_de_france_compost_fraction
+    predicate: changed the end-of-drying
+    object: ile_de_france_void
+    evidence:
+    - reference: DOI:10.1016/S1002-0160(15)60059-5
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Table II gives final void ratios of 1.20 ± 0.1, 1.42 ± 0.1 and 2.25 ± 0.1 m³ pore space
+        per m³ solids at 0%, 30% and 50% compost (mean ± SE, four containers each). These are end-of-drying
+        parameters from the fitted shrinkage curves. The six-treatment test gave F = 12.8, P < 0.001.
+  - edge_id: ile_de_france_available_water
+    subject: ile_de_france_compost_fraction
+    predicate: changed the curve-derived amount of
+    object: ile_de_france_water
+    evidence:
+    - reference: DOI:10.1016/S1002-0160(15)60059-5
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Table II gives total available water estimated from the shrinkage curves as 0.19, 0.27
+        and 0.39 m³ per m³ of soil at 0%, 30% and 50% compost. The estimated macro- and micropore
+        contributions were 0.07 and 0.12 at 0%, and 0.15 and 0.24 at 50%. The total-water test compares
+        all six treatments (F = 39.3, P < 0.001).
 curation_history:
 - timestamp: '2026-12-11T23:53:41Z'
   curator: codex-gpt-6
@@ -215,4 +285,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Capture the treatment and its source-dependent soil and plant responses. Scientific review
     20261217T064540Z-new-york-compost-soil-sediment-amendment.
+  llm_assisted: true
+- timestamp: '2026-12-18T14:58:56Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the constructed-soil drying, final void ratio and estimated available water observations.
+    Scientific review 20261218T145738Z-ile-de-france-compost-soil-shrinkage-and-pore-water.
   llm_assisted: true
