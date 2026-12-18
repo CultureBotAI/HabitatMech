@@ -21,11 +21,14 @@ source_attestations:
   source_path: Environmental > Terrestrial > Soil > Tropical forest > C horizon/Substratum
 causal_graphs:
 - graph_id: tropical_c_tobon2021_experimental_infiltration
-  title: Delayed wetting of a gravelly C horizon during surface infiltration
+  title: Water storage, saturated conductivity and delayed wetting in the San Gerardo
+    forest C horizon
   description: Field infiltration experiment in volcanic soil beneath San Gerardo
     tropical montane cloud forest near Monteverde, Costa Rica. The response describes
     the mean trajectory across five experimental locations on the studied hillsides
-    during a short dry spell in March 2004.
+    during a short dry spell in March 2004. The gravelly C horizon had higher saturated
+    hydraulic conductivity than either adjacent layer. Changes in its water storage
+    tracked peak stream discharge at the outlet of the monitored forest catchment.
   nodes:
   - node_id: tropical_c_tobon2021_horizon
     label: Tropical forest soil C horizon
@@ -46,6 +49,15 @@ causal_graphs:
     description: Time-domain reflectometry at 25 cm depth directly below the disc,
       recorded at five-minute intervals. The 18 cm and 35 cm interface measurements
       represent different positions in the profile.
+  - node_id: san_gerardo_conductivity
+    label: Saturated hydraulic conductivity in the forest soil horizons
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: san_gerardo_field_water
+    label: Natural C-horizon volumetric water content at 25 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: san_gerardo_outlet
+    label: Peak discharge rate at the forest catchment outlet
+    node_type: ENVIRONMENTAL_PARAMETER
   edges:
   - edge_id: tropical_c_tobon2021_horizon_endpoint
     subject: tropical_c_tobon2021_horizon
@@ -72,6 +84,59 @@ causal_graphs:
         The paper supplies neither a concurrent unwatered control nor individual response
         times. The endpoint is soil moisture. Lateral transport and microbial responses
         were outside this measurement.
+  - edge_id: san_gerardo_conductivity_observation
+    subject: tropical_c_tobon2021_horizon
+    predicate: was_characterized_by
+    object: san_gerardo_conductivity
+    evidence:
+    - reference: DOI:10.1002/hyp.14426
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 1 reports geometric mean saturated hydraulic conductivity of 502
+        ± 176 mm/h in the C horizon (23–30 cm), 7.5 ± 0.5 in the overlying Bw (15–22
+        cm) and 15.7 ± 2.2 in the buried Ab (31–40 cm). The table attributes the measurements
+        to Tobón and colleagues (2010) and its caption gives SD and n = 7.
+    - reference: DOI:10.1017/CBO9780511778384.054
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 52.2 of the original field study lists five Guelph permeameter
+        measurements in each forest horizon. Geometric means in the Bw, C and buried
+        2Ab were 18.1, 1204 and 37.6 cm/day. The C values ranged from 658.1 to 2563
+        cm/day. Conversion reproduces the later published means. The tabulated field
+        sample count differs between reports. The original table also reports a separate
+        set of 12 C-horizon core measurements.
+  - edge_id: san_gerardo_field_water_observation
+    subject: tropical_c_tobon2021_horizon
+    predicate: was_monitored_for
+    object: san_gerardo_field_water
+    evidence:
+    - reference: DOI:10.1002/hyp.14426
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Tobón and Bruijnzeel followed natural soil moisture in the San Gerardo
+        cloud-forest catchment from July 2003 to June 2004. Daily readings came from
+        one soil pit at each of three positions on a hillslope. A separate midslope
+        pit supplied half-hourly records. One sensor at 25 cm in each pit represented
+        the sandy, gravelly C layer between the Bw and buried Ab horizons. Table 2
+        gives mean volumetric water contents at 25 cm of 0.53 ± 0.03, 0.50 ± 0.02
+        and 0.53 ± 0.01 cm³/cm³ at the upper, middle and lower manual positions. Their
+        respective temporal ranges were 0.49–0.61, 0.41–0.53 and 0.51–0.58. The automated
+        midslope series gave 0.57 ± 0.03 (0.51–0.61). The SDs describe variation across
+        readings of the same sensors.
+  - edge_id: san_gerardo_outlet_observation
+    subject: san_gerardo_field_water
+    predicate: temporal_change_was_positively_correlated_with
+    object: san_gerardo_outlet
+    evidence:
+    - reference: DOI:10.1002/hyp.14426
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 7c reports a Spearman rank correlation of 0.66 between temporal
+        change in C-horizon water storage at 25 cm and peak stream discharge rate.
+        Discharge was calculated from water level at the catchment outlet. The authors
+        inferred lateral redistribution through the coarse layer from moisture, conductivity
+        and stream response. They did not quantify its separate contribution at the
+        outlet.
 - graph_id: cuevas_polylepis_forest_c_horizon_depth_and_strain
   title: Field depth and estimated volumetric strain of C horizons in Ecuadorian Polylepis
     forest
@@ -331,4 +396,11 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Append the field morphology, horizon-specific chemical comparison, and
     observed mineral bridges at four forested profiles. Scientific review 20261217T175348Z-limon-forest-c-horizon-cementation.
+  llm_assisted: true
+- timestamp: '2026-12-18T09:49:05Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Retain both disc-infiltration observations and incorporate the independently
+    monitored soil-water series, field conductivity profile and catchment-level association.
+    Scientific review 20261218T094657Z-san-gerardo-forest-c-horizon-hydraulic-conductivity.
   llm_assisted: true
