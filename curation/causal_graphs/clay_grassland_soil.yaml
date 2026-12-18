@@ -22,38 +22,49 @@ curation_history:
   changes: Add the Temple field exposure and the associated biomass, initial mineralization and total
     field efflux measurements. Scientific review 20261217T123118Z-temple-prairie-clay-soil-carbon-dioxide.
   llm_assisted: true
+- timestamp: '2026-12-18T01:56:10Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Specify cumulative carbon as CO₂–C per kg dry soil over 112 days and represent matched
+    net mineral nitrogen contrasts across drying schedules. Scientific review 20261218T015438Z-riesel-houston-black-clay-grassland-carbon-and-nitrogen.
+  llm_assisted: true
 causal_graphs:
 - graph_id: clay_grassland_soil_jin2013_litter_co2_response
-  title: Grass-litter addition increases cumulative CO2 release from incubated Houston Black
-    clay
-  description: A controlled incubation provides a bounded clay-soil example. The response is
-    total accumulated CO2, without measured partitioning among litter, native organic matter
-    and inorganic carbon. The clay-soil and clay-grassland-soil graphs reuse the same Houston
-    Black soil experiment and are not independent evidence.
+  title: Cumulative carbon dioxide loss and net mineral nitrogen accumulation after litter addition
+    to Houston Black clay
+  description: Jin et al. measured carbon and nitrogen in Houston Black grassland soil incubated
+    for 112 days. Grass litter increased cumulative carbon dioxide release. At 35% mean water-holding
+    capacity, its association with net mineral nitrogen accumulation changed direction with the drying
+    schedule. The clay soil record describes the same Riesel experiment.
   nodes:
   - node_id: clay_grassland_soil_jin2013_habitat
     label: clay grassland soil
     node_type: HABITAT
     grounding: habitatmech:GOLD.2b17b82ecc
     description: The experimental material was topsoil from the Houston Black series, explicitly
-      described as a heavy shrink-swell clay of the Texas Blackland Prairie. Its grassland and
-      clay context supports this example; it does not identify the original GOLD samples or
-      represent every clay soil.
+      described as a heavy shrink-swell clay of the Texas Blackland Prairie. Its grassland and clay
+      context supports this example; it does not identify the original GOLD samples or represent
+      every clay soil.
   - node_id: clay_grassland_soil_jin2013_litter_addition
     label: Surface addition of dried grass litter in a controlled incubation
     node_type: EXPERIMENTAL_FACTOR
-    description: Jin et al. compared 0.25 g dried, cut Bouteloua curtipendula litter on 40 g
-      sieved, air-dried soil with no-litter controls for 112 days at 25 degrees Celsius in darkness.
-      Moisture and drying-rewetting treatments were crossed. Each original treatment had three
-      laboratory replicates; pooling three litter growth-CO2 levels gave nine amended replicates,
-      not nine field sites.
+    description: Jin et al. compared 0.25 g dried, cut Bouteloua curtipendula litter on 40 g sieved,
+      air-dried soil with no-litter controls for 112 days at 25 degrees Celsius in darkness. Moisture
+      and drying-rewetting treatments were crossed. Each original treatment had three laboratory
+      replicates; pooling three litter growth-CO2 levels gave nine amended replicates, not nine field
+      sites.
   - node_id: clay_grassland_soil_jin2013_cumulative_co2
-    label: Higher cumulative total CO2 release
+    label: Cumulative CO₂–C released per kg dry soil over 112 days
     node_type: ENVIRONMENTAL_PARAMETER
-    description: CO2 was collected in alkali traps and quantified by titration, with non-soil
-      jar blanks. Emissions during seven-day drying periods were estimated from measurements
-      on days 2, 4 and 7 using interpolation. This endpoint does not quantify a microbial-only
-      fraction, litter-derived fraction, priming or net carbon sequestration.
+    description: Carbon captured in the incubation gas traps was summed over the experiment. During
+      each seven-day drying period, the authors interpolated unmeasured days from samples on days
+      2, 4 and 7. Total carbon in this endpoint includes all contributing sources.
+  - node_id: clay_grassland_soil_jin2013_net_mineral_n
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Net change in water-extractable soil mineral nitrogen over 112 days
+    description: Final minus initial water-extractable ammonium-N, nitrite-N and nitrate-N combined,
+      reported per kg dry soil. This balance includes both production and consumption of mineral
+      N.
   edges:
   - edge_id: clay_grassland_soil_jin2013_context
     subject: clay_grassland_soil_jin2013_habitat
@@ -74,12 +85,27 @@ causal_graphs:
     - reference: DOI:10.1016/j.soilbio.2012.11.024
       supports: SUPPORT
       evidence_source: LABORATORY
-      notes: Full-text Results 3.2 explicitly reports greater total CO2 production after litter
-        addition in each soil compared with no-litter controls at matched moisture and dry-rewet
-        frequency. This includes Houston Black clay. Controls are not plotted in Figure 2, so
-        this qualitative edge relies on the explicit Results statement. No pooled effect magnitude
-        or universal pairwise significance is assigned. Methods 2.2 and Discussion 4.2 state
-        that carbon-source partitioning assumes no priming; those derived fractions are excluded.
+      notes: Section 3.2 reports that litter increased cumulative CO₂–C compared with no litter at
+        matched moisture and drying frequency. Figure 2a–c plots the amended arms only. At four dry–rewet
+        events, Houston Black means were approximately 6,200 and 9,250 mg CO₂–C per kg dry soil over
+        112 days at 35% and 50% mean water-holding capacity, respectively. Those two numbers compare
+        moisture in litter-amended soil. The reported four-way interaction covers all three soils
+        (F₁₆,₄₈₀ = 2.40, P = 0.002). The carbon sources were not independently traced.
+  - edge_id: clay_grassland_soil_jin2013_net_mineral_n_response
+    subject: clay_grassland_soil_jin2013_litter_addition
+    predicate: had_a_rewetting_schedule_dependent_contrast_in
+    object: clay_grassland_soil_jin2013_net_mineral_n
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2012.11.024
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: At 35% mean water-holding capacity, unamended and litter-amended Houston Black soils
+        accumulated approximately 112 and 85 mg inorganic N per kg dry soil with zero dry–rewet events,
+        and 78 and 86 mg N per kg with two events. In Figure 3h the litter contrasts are approximately
+        −24% and +10% of the matched unamended value. Means and standard errors are plotted for three
+        controls and nine amended vessels per schedule. The soil × litter (P = 0.043) and moisture
+        × litter (P = 0.004) tests span the experiment. The paper gives no separate pairwise inference
+        for the plotted Houston Black means.
 - graph_id: laewest_prairie_clay_crack_area_and_geometry
   title: Surface cracks across a Texas tallgrass prairie clay plot
   description: Repeated mapping found the largest crack area per unit ground area on local highs
