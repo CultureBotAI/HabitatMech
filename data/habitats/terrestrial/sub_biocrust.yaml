@@ -24,10 +24,11 @@ source_attestations:
   notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
 causal_graphs:
 - graph_id: subcrust_witzgall2024_carbon_assays
-  title: Carbon accumulation and tracer incorporation beneath laboratory-grown biocrusts
-  description: Selected ambient-temperature, normal-water responses in reconstructed
-    Chilean soil mesocosms. Light exclusion is part of the bare-soil control. Tracer
-    recovery does not identify an exclusive transport route or fungal mediator.
+  title: Carbon pools and tracer incorporation beneath laboratory-grown biocrusts
+  description: In Chilean soil mesocosms, the light-grown and shaded treatments differed
+    in bulk and fraction-specific soil carbon under specified temperature and watering
+    conditions. Tracer recovery in the upper centimetre also documents incorporation
+    into microbial lipid biomarkers.
   nodes:
   - node_id: subcrust_witzgall2024_soil
     label: sub-biocrust soil
@@ -62,6 +63,18 @@ causal_graphs:
     description: 13C-PLFA recovery in the 0–1 cm mineral layer, corrected against
       unlabeled baseline. This endpoint does not separately exclude direct dark carbon
       fixation or identify the transfer pathway.
+  - node_id: subcrust_witzgall2024_warm_drought
+    label: Light-grown crust and shaded control under warming and drought
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: subcrust_witzgall2024_particulate_c
+    label: Carbon in the particulate organic matter fraction
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: subcrust_witzgall2024_coarse_maom_c
+    label: Carbon in the >63 µm mineral-associated fraction
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: subcrust_witzgall2024_fine_maom_c
+    label: Carbon in the <63 µm mineral-associated fraction
+    node_type: ENVIRONMENTAL_PARAMETER
   edges:
   - edge_id: subcrust_witzgall2024_growth_context
     subject: subcrust_witzgall2024_soil
@@ -109,6 +122,51 @@ causal_graphs:
         PLFA biomarkers. No exact amount, significance contrast, causal fungal transport,
         leaching mechanism or exclusive biocrust origin is assigned; the caption comparison
         labels are inconsistent with the plotted treatment groups.
+  - edge_id: subcrust_witzgall2024_fraction_context
+    subject: subcrust_witzgall2024_soil
+    predicate: was compared beneath
+    object: subcrust_witzgall2024_warm_drought
+    evidence:
+    - reference: DOI:10.1111/gcb.17519
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: After 133 days the investigators removed the crust or its bare-soil counterpart.
+        They separated particulate organic matter and two size fractions of mineral-associated
+        organic matter from the underlying 0–1 cm soil. Each crust was compared with
+        the bare control under the same climate treatment.
+  - edge_id: subcrust_witzgall2024_particulate
+    subject: subcrust_witzgall2024_warm_drought
+    predicate: had lower values under the crust for
+    object: subcrust_witzgall2024_particulate_c
+    evidence:
+    - reference: DOI:10.1111/gcb.17519
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Within the warm drought treatment, particulate organic carbon averaged
+        1.72 ± 0.07 mg C/g soil beneath biocrust and 1.92 ± 0.04 beneath the bare
+        control (mean ± SD, P = 0.026).
+  - edge_id: subcrust_witzgall2024_coarse
+    subject: subcrust_witzgall2024_warm_drought
+    predicate: had lower values under the crust for
+    object: subcrust_witzgall2024_coarse_maom_c
+    evidence:
+    - reference: DOI:10.1111/gcb.17519
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Figure 4 also shows less carbon in the >63 µm mineral-associated fraction
+        beneath the warm drought biocrust than beneath the matched bare control. The
+        figure marks this contrast at P < 0.05.
+  - edge_id: subcrust_witzgall2024_fine
+    subject: subcrust_witzgall2024_light_crust
+    predicate: yielded a nonsignificant contrast at the 0.05 level for
+    object: subcrust_witzgall2024_fine_maom_c
+    evidence:
+    - reference: DOI:10.1111/gcb.17519
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: With ambient temperature and normal watering, the <63 µm mineral-associated
+        fraction averaged 2.12 ± 0.14 versus 1.74 ± 0.16 mg C/g soil beneath the biocrust
+        and bare control, respectively (P = 0.090).
 - graph_id: moab_natural_crust_subsoil_nutrients_and_respiration
   title: Nutrients and respiration of mineral soil beneath Moab biocrusts
   description: Young and colleagues compared natural patches at one semidesert site
@@ -313,4 +371,10 @@ curation_history:
   changes: Represent the bulk carbon endpoint as an environmental parameter, give
     both concentrations and retain the direction on the light-plus-crust comparison.
     Scientific review 20261218T014314Z-chilean-subcrust-soil-bulk-carbon-measurement.
+  llm_assisted: true
+- timestamp: '2026-12-18T05:42:29Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Add the fraction-specific carbon comparisons and their treatment and measurement
+    scope. Scientific review 20261218T054051Z-chilean-subcrust-particulate-and-mineral-associated-carbon.
   llm_assisted: true
