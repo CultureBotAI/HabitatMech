@@ -118,6 +118,137 @@ causal_graphs:
       supports: SUPPORT
       notes: In the same block order, total nitrogen was 0.159%, 0.159% and 0.153% on the arable
         plots and 0.313%, 0.350% and 0.312% on the grass plots, measured by combustion analysis.
+- graph_id: woburn_arable_land_runoff_and_soil_export
+  title: Cultivation direction, runoff and soil loss from the Woburn arable plots
+  description: On the Woburn arable plots, across-slope cultivation reduced mean event runoff and
+    the number of events carrying measurable soil. It reduced mean event soil loss within the minimal-tillage
+    treatment. The later data archive contains a large gully event whose inclusion changes the ten-year
+    across-slope mean.
+  nodes:
+  - node_id: woburn_arable_owner
+    label: arable land
+    node_type: HABITAT
+    grounding: ENVO:01001177
+  - node_id: woburn_arable_direction
+    label: Across-slope compared with up-and-downslope cultivation
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: woburn_arable_minimal
+    label: Cultivation direction within shallow tillage with residues retained
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: woburn_arable_runoff
+    label: Collected runoff depth per event
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: woburn_arable_mass
+    label: Eroded soil mass per unit plot area per event
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: woburn_arable_count
+    label: Events with measurable sediment per plot over the observation series
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: woburn_arable_total
+    label: Cumulative eroded soil mass per unit area over ten years
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: woburn_arable_annual
+    label: Soil loss summed by calendar year and averaged across plots of each cultivation direction
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: woburn_arable_site_edge
+    subject: woburn_arable_owner
+    predicate: had_field_experiment_on
+    object: woburn_arable_direction
+    evidence:
+    - reference: DOI:10.1111/j.1475-2743.2004.tb00379.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Eight Great Hill II/III plots at Woburn, England spanned a 7–13% slope on soils derived
+        from Lower Greensand. Each of two blocks contained one plot per tillage-by-direction combination.
+        Collection tanks at the foot of each enclosed plot received runoff and eroded soil; collectors
+        were in place for 1989–98. Table 3 distinguishes crop years from collection dates.
+  - edge_id: woburn_arable_paired_edge
+    subject: woburn_arable_owner
+    predicate: had_field_experiment_on
+    object: woburn_arable_minimal
+    evidence:
+    - reference: DOI:10.1111/j.1475-2743.2004.tb00379.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The minimally tilled plots retained crop residues; conventionally tilled plots had residues
+        removed. Within each tillage treatment, one plot in each block was cultivated across the
+        slope and one up and down the slope. Thus two independent plots received each combination,
+        with repeated erosion events measured on each plot.
+  - edge_id: woburn_arable_event_runoff_edge
+    subject: woburn_arable_direction
+    predicate: decreased_mean
+    object: woburn_arable_runoff
+    evidence:
+    - reference: DOI:10.1111/j.1475-2743.2004.tb00379.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 4 gives mean ± SD runoff of 0.82 ± 1.26 mm per plot event across the slope and
+        1.32 ± 1.35 mm up and down the slope. Each direction pooled 248 observations from four plots.
+        The published comparison found P < 0.05.
+  - edge_id: woburn_arable_event_erosion_edge
+    subject: woburn_arable_minimal
+    predicate: decreased_mean
+    object: woburn_arable_mass
+    evidence:
+    - reference: DOI:10.1111/j.1475-2743.2004.tb00379.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Under minimal tillage with residues retained, mean event soil loss was 67 ± 202 kg/ha
+        across the slope and 245 ± 571 kg/ha up and down the slope (mean ± SD, 126 measurements on
+        two plots per arm, P < 0.05). Pooled across tillage types, the corresponding 148 versus 262
+        kg/ha direction contrast was nonsignificant.
+  - edge_id: woburn_arable_event_count_edge
+    subject: woburn_arable_direction
+    predicate: reduced
+    object: woburn_arable_count
+    evidence:
+    - reference: DOI:10.1111/j.1475-2743.2004.tb00379.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Over the ten-year collection series, across-slope plots recorded sediment in 33 ± 6
+        events, compared with 52 ± 8 on up-and-downslope plots (mean ± SD across four plots per direction,
+        P < 0.01). Each count records events with measurable sediment.
+  - edge_id: woburn_arable_total_mass_edge
+    subject: woburn_arable_direction
+    predicate: showed_no_significant_difference_in
+    object: woburn_arable_total
+    evidence:
+    - reference: DOI:10.1111/j.1475-2743.2004.tb00379.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Mean cumulative soil loss across four plots per direction was 6.42 ± 5.70 t/ha across
+        slope and 16.48 ± 10.48 t/ha up and down slope (mean ± SD, Table 5). The authors found no
+        significant direction effect on this cumulative quantity. Dividing these ten-year means by
+        ten gives long-term annual averages of 0.642 and 1.648 t/ha/year.
+  - edge_id: woburn_arable_period_archive_edge
+    subject: woburn_arable_direction
+    predicate: had_observed_decade_totals_for
+    object: woburn_arable_total
+    evidence:
+    - reference: DOI:10.23637/wrn20-sed-01
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The public Rothamsted event data yield an across-slope mean of 9.288 t/ha and an up-and-downslope
+        mean of 16.478 t/ha over 1989–98. These are means of four plot sums of reported values per
+        direction (248 and 249 recorded soil-loss cells of 252, respectively). On 3 February 1990
+        plot 2 exported 11.480 t/ha in event 11, which archive note 30 attributes to a gully. Leaving
+        this value out brings the across-slope mean to 6.418 t/ha, reproducing the published 6.42.
+        The article gives no row-level explanation for this discrepancy.
+  - edge_id: woburn_arable_calendar_edge
+    subject: woburn_arable_direction
+    predicate: had_observed_calendar_year_values_for
+    object: woburn_arable_annual
+    evidence:
+    - reference: DOI:10.23637/wrn20-sed-01
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Quinton, Glendining, Coleman and Ostler (2024), Electronic Rothamsted Archive. In 1995
+        the collected sediment summed to 145.2 kg/ha across slope and 869.6 kg/ha up and down the
+        slope. Corresponding means in 1998 were 584.7 and 1,851.1 kg/ha. These are arithmetic means
+        of four plot totals per direction, pooled across cultivation systems. Each selected year
+        had five dated events and complete soil-loss observations for all eight plots. These calendar-year
+        contrasts are descriptive.
 curation_history:
 - timestamp: '2026-12-11T21:41:23Z'
   curator: codex-gpt-6
@@ -143,4 +274,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the block-matched 2008 Highfield concentrations and the two sampling dates to the
     arable-land record. Scientific review 20261216T063358Z-highfield-arable-land-carbon.
+  llm_assisted: true
+- timestamp: '2026-12-18T05:10:20Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the cultivation-direction experiment with measured runoff and soil export on arable
+    land. Scientific review 20261218T050918Z-woburn-arable-land-runoff-and-soil-loss.
   llm_assisted: true
