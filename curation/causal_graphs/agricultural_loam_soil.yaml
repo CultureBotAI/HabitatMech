@@ -26,6 +26,12 @@ curation_history:
   changes: Add the measured rye-residue effects and the within-aggregate isotope comparison in Kalamazoo
     agricultural loam. Scientific review 20261217T152349Z-kalamazoo-agricultural-loam-rye-nitrogen.
   llm_assisted: true
+- timestamp: '2026-12-18T14:24:25Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Add the six-month recovery, the one-year ley and bare-soil comparisons and the second-year
+    time course. Scientific review 20261218T142346Z-reckenholz-loam-surface-infiltration-recovery.
+  llm_assisted: true
 causal_graphs:
 - graph_id: agricultural_loam_zhang2012_dcd_response
   title: Dicyandiamide responses in an acidic agricultural-loam incubation
@@ -150,9 +156,11 @@ causal_graphs:
         carbon incorporation in the assayed population; it does not identify the molecular binding
         target of DCD.'
 - graph_id: agricultural_loam_reckenholz_compaction_infiltration
-  title: Wheel compaction reduced surface infiltration in agricultural loam at Zürich-Reckenholz
-  description: In a replicated field experiment, researchers compared water entry at the soil surface
-    after three vehicle passes with entry in plots that received no experimental traffic.
+  title: Surface infiltration after wheel compaction and during two years of recovery in agricultural
+    loam
+  description: Three vehicle passes sharply reduced water entry at the soil surface in the Zürich-Reckenholz
+    field experiment. Infiltration partially recovered in both compacted treatments over six months.
+    The plots under ley and bare-soil management subsequently followed different trajectories.
   nodes:
   - node_id: reckenholz_agricultural_loam
     label: agricultural loam soil
@@ -172,6 +180,18 @@ causal_graphs:
     node_type: ENVIRONMENTAL_PARAMETER
     description: Water entry into the surface was measured in place with a 20 cm diameter single ring
       and about 5 mm of ponded head, at three positions per plot.
+  - node_id: reckenholz_six_months
+    label: Surface infiltration after six months on compacted ley and bare plots
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: reckenholz_ley_spring
+    label: Compacted and control ley infiltration at one year
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: reckenholz_bare_spring
+    label: Lower spring infiltration under bare soil than under ley
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: reckenholz_second_year
+    label: Surface infiltration during the second year after traffic
+    node_type: ENVIRONMENTAL_PARAMETER
   edges:
   - edge_id: reckenholz_loam_underwent_field_compaction
     subject: reckenholz_agricultural_loam
@@ -198,6 +218,51 @@ causal_graphs:
         from the logarithmic plot. The authors summarize the decline as roughly three orders of magnitude
         (P < 0.05). The same field trial supplied the ley and bare-soil series. The three replicate
         blocks support the comparison. Measurements within plots are subsamples.
+  - edge_id: reckenholz_six_months_edge
+    subject: reckenholz_full_plot_wheel_compaction
+    predicate: was followed by partial recovery in
+    object: reckenholz_six_months
+    evidence:
+    - reference: DOI:10.1002/saj2.20240
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Methods §2.2, Results §3.1 and Fig. 2. The compacted ley and bare-soil plots both reached
+        approximately 1 mm/min six months after traffic, up from approximately 0.01 mm/min immediately
+        after traffic. Steady infiltration was measured at three locations per plot. Figure 2 gives
+        means and standard errors for three blocks.
+  - edge_id: reckenholz_ley_year_one_edge
+    subject: reckenholz_full_plot_wheel_compaction
+    predicate: showed no detectable one-year effect on
+    object: reckenholz_ley_spring
+    evidence:
+    - reference: DOI:10.1002/saj2.20240
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Results §3.1, Fig. 2. In spring 2015, one year after the traffic treatment, surface infiltration
+        in the compacted ley was statistically indistinguishable from its ley control (P > 0.05). This
+        comparison measures water entry through the surface.
+  - edge_id: reckenholz_cover_contrast_edge
+    subject: reckenholz_full_plot_wheel_compaction
+    predicate: was followed by a management difference in
+    object: reckenholz_bare_spring
+    evidence:
+    - reference: DOI:10.1002/saj2.20240
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Results §3.1 and Fig. 2. In spring 2015 the authors found lower infiltration in bare soil
+        than in ley (P < 0.05). The compacted plot means read approximately 1 and 9 mm/min on the logarithmic
+        axis for bare soil and ley, respectively.
+  - edge_id: reckenholz_year_two_edge
+    subject: reckenholz_full_plot_wheel_compaction
+    predicate: was followed by little further change in
+    object: reckenholz_second_year
+    evidence:
+    - reference: DOI:10.1002/saj2.20240
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Results §3.1 and Fig. 2. From spring 2015 to spring 2016 the authors reported little further
+        change. The mean for compacted bare soil trended downward. The figure covers one field with
+        three blocks and repeated sampling dates.
 - graph_id: kalamazoo_agricultural_loam_rye_residues_and_aggregate_nitrogen
   title: Rye residues, nitrogen and carbon in Kalamazoo loam aggregates
   description: Returning rye roots and shoots increased carbon and nitrogen concentrations in large
