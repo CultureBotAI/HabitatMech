@@ -1,82 +1,67 @@
 identifier: habitatmech:GOLD.8f75400740
 causal_graphs:
 - graph_id: tropical_b_horizon_incubation_carbon_mineralization
-  title: 'Tropical forest B horizon: carbon mineralization in root-free soil incubations'
-  description: Schwendenmann and Pendall 2008 sampled the explicitly described B horizon at
-    30–40 cm in an undisturbed tropical moist forest on Barro Colorado Island, Panama. The forest
-    soil was a sandy clay loam Oxisol with B-horizon pH 4.9. Three profiles at upper, middle
-    and toe-slope positions were sampled in January 2004. Duplicate aliquots of 20 g field-moist
-    soil per profile were sieved at 8 mm, had roots removed, and were incubated in darkness
-    at 25 C for 180 days. Soil-filled and blank jars were flushed with compressed air, carbon
-    dioxide was measured repeatedly by infrared gas analysis, and water was added when needed
-    to maintain the initial 30–50% field moisture content. The cumulative endpoint was integrated
-    from the sampled daily rates; the three profiles, rather than the duplicate aliquots, are
-    the reported n = 3. This module records the study authors' interpretation of measured carbon
-    dioxide production as soil-carbon mineralization under the laboratory conditions. Roots
-    were removed, but no matched sterilized-soil control is described; microbial versus abiotic
-    contributions and the responsible organisms or enzymes were not experimentally partitioned.
-    No response to warming, water addition, forest conversion or soil depth is asserted as a
-    causal edge. The adjacent grassland comparison is observational and is excluded from the
-    mechanism. The incubation does not measure an in situ annual flux or a field residence time.
-    Respired-carbon isotope analyses were restricted to 0–5 cm and do not establish the substrate
-    origin of the B-horizon gas. The published erratum, DOI:10.1007/s00374-008-0343-x, corrects
-    Equation 2 by including the pool-specific rate coefficients. This graph uses the measured
-    cumulative CO2 endpoint and does not adopt the two-pool model, inferred residence times
-    or acid-hydrolysis fractions as causal mechanisms.
+  title: CO₂ production over 180 days in Barro Colorado forest B-horizon soil
+  description: Schwendenmann and Pendall sampled forest soil in January 2004 on Barro Colorado Island,
+    Panama. One profile at each of three slope positions supplied B-horizon soil from 30–40 cm. Two
+    aliquots per profile were incubated after root removal. Reported variation is one standard deviation
+    across the three profiles. The gas measurements do not partition microbial and abiotic sources.
+    Respired-carbon isotope measurements covered only the 0–5 cm samples. The authors’ erratum (DOI:10.1007/s00374-008-0343-x)
+    corrected Equation 2 for the fitted carbon pools. The plotted rates and Table 1 cumulative measurements
+    are separate from that fit.
   nodes:
   - node_id: tropical_b_horizon_soil
     label: Tropical forest soil B horizon
     node_type: HABITAT
     grounding: habitatmech:GOLD.8f75400740
-    description: The source-qualified mineral B horizon, illustrated by the separately sampled
-      30–40-cm layer of a Panamanian tropical forest soil.
+    description: The source-qualified mineral B horizon, illustrated by the separately sampled 30–40-cm
+      layer of a Panamanian tropical forest soil.
   - node_id: tropical_b_incubation_carbon_mineralization
-    label: Soil-carbon mineralization inferred in root-free incubations
-    node_type: COMMUNITY_PROCESS
-    description: The authors interpret repeated CO2 production in the air-flushed, root-removed
-      soil as microbial carbon mineralization. A sterilized-soil comparison and taxon-specific
-      functional attribution are unavailable.
+    label: CO₂-C production rate in root-removed forest subsoil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Production rate determined from headspace CO₂ in the forest B-horizon incubation.
+      Figure 1 normalizes the carbon mass to initial soil carbon and elapsed time.
   - node_id: tropical_b_incubation_carbon_dioxide
-    label: Carbon dioxide accumulated during the incubation assay
-    node_type: CHEMICAL
-    description: The measured headspace CO2 endpoint integrated over the 180-day laboratory
-      incubation, expressed as carbon mass per oven-dry soil mass.
+    label: Cumulative CO₂-C production over 180 days
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Integrated carbon production in the incubation, reported relative to dry soil mass
+      and initial soil carbon.
   edges:
   - edge_id: tropical_b_supports_assayed_mineralization
     subject: tropical_b_horizon_soil
-    predicate: supports_observed_process
+    predicate: was_assayed_for
     object: tropical_b_incubation_carbon_mineralization
     evidence:
     - reference: DOI:10.1007/s00374-008-0294-2
       supports: SUPPORT
       evidence_source: LABORATORY
-      notes: Original Methods explicitly distinguish the forest B horizon at 30–40 cm from the
-        two A-horizon samples and the grassland samples. Original Figure 1 shows the forest
-        subsoil incubation time series. Schwendenmann and Pendall 2008 sampled the explicitly
-        described B horizon at 30–40 cm in an undisturbed tropical moist forest on Barro Colorado
-        Island, Panama. The forest soil was a sandy clay loam Oxisol with B-horizon pH 4.9.
-        Three profiles at upper, middle and toe-slope positions were sampled in January 2004.
-        Duplicate aliquots of 20 g field-moist soil per profile were sieved at 8 mm, had roots
-        removed, and were incubated in darkness at 25 C for 180 days. Soil-filled and blank
-        jars were flushed with compressed air, carbon dioxide was measured repeatedly by infrared
-        gas analysis, and water was added when needed to maintain the initial 30–50% field moisture
-        content. The cumulative endpoint was integrated from the sampled daily rates; the three
-        profiles, rather than the duplicate aliquots, are the reported n = 3.
+      notes: Schwendenmann and Pendall sampled forest soil in January 2004 on Barro Colorado Island,
+        Panama. One profile at each of three slope positions supplied B-horizon soil from 30–40 cm.
+        Two aliquots per profile were incubated after root removal. Reported variation is one standard
+        deviation across the three profiles. Figure 1 shows CO₂-C production per gram of initial
+        soil carbon per day. The forest B-horizon filled circles decline from about 0.95 mg C g⁻¹
+        C d⁻¹ at the first plotted visit to about 0.02 at day 180. The authors measured CO₂ in bottle
+        headspace at intervals of 1–20 days. These approximate plot readings describe the time series.
   - edge_id: tropical_b_mineralization_yields_carbon_dioxide
     subject: tropical_b_incubation_carbon_mineralization
-    predicate: produces
+    predicate: was_integrated_to_estimate
     object: tropical_b_incubation_carbon_dioxide
     evidence:
     - reference: DOI:10.1007/s00374-008-0294-2
       supports: SUPPORT
       evidence_source: LABORATORY
-      notes: Original Table 1 reports 84 ± 20 micrograms of C per gram of oven-dry forest B-horizon
-        soil over 180 days, mean ± standard deviation across three profiles. The reported fraction
-        of initial total C is 0.9 ± 0.4%. This is integrated measured CO2 production, interpreted
-        as carbon mineralization; a microbial-versus-abiotic partition was not established with
-        a sterilized-soil control. The graph makes no significant treatment contrast, tracer-derived
-        substrate identification or extrapolation to a field carbon-loss rate. The separately
-        read erratum corrects the model equation, not this reported cumulative measurement.
+      notes: The authors interpolated rates between gas measurements and summed daily amounts. Table
+        1 reports 84 ± 20 µg CO₂-C per g oven-dry forest B-horizon soil over 180 days, 10.2 ± 2.4
+        mg C per g initial soil C, and 0.9 ± 0.4% of initial total C. The measured initial carbon
+        concentration was 8.9 ± 1.6 g C per kg forest soil. The adjacent grassland at 30–40 cm yielded
+        80 ± 20 µg C per g dry soil, 16.0 ± 4.1 mg C per g initial C and 1.5 ± 0.2% of total C. The
+        forest and grassland share the same comparison letter in the dry-soil and per-carbon-mass
+        columns (A/A). Their percentage-of-total-C letters differ (A/B, P < 0.05). These field sites
+        supply an observational comparison. The two carbon-normalized columns have different published
+        tests despite their related units. The gas measurements do not partition microbial and abiotic
+        sources. Respired-carbon isotope measurements covered only the 0–5 cm samples. The authors’
+        erratum (DOI:10.1007/s00374-008-0343-x) corrected Equation 2 for the fitted carbon pools.
+        The plotted rates and Table 1 cumulative measurements are separate from that fit.
 - graph_id: uniao_b_lima2023_forest_horizons
   title: Water-dispersible and total clay in two Bw horizons of a forest Ferralsol in Rondônia
   description: In the forest Ferralsol at profile P3, two adjacent Bw horizons had similar total
@@ -301,4 +286,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Append the Amazonian Bh column observations and retain the three published studies on
     this record. Scientific review 20261217T175216Z-alto-rio-negro-forest-bh-horizon-carbon-retention.
+  llm_assisted: true
+- timestamp: '2026-12-18T04:09:58Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Connect the measured CO₂-C production rate to its 180-day cumulative estimate, retaining
+    all three reported denominators and their same-depth comparison letters. Scientific review 20261218T040835Z-barro-colorado-b-horizon-cumulative-carbon-dioxide.
   llm_assisted: true
