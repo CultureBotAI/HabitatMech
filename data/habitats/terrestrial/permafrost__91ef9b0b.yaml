@@ -20,22 +20,22 @@ source_attestations:
   source_path: Environmental > Terrestrial > Soil > Peat > Permafrost
 causal_graphs:
 - graph_id: peat_soil_permafrost_pond_water_incubation_response
-  title: 'Peat-soil permafrost: response to thermokarst pond water'
-  description: 'The example is the separately sampled permafrost horizon of the Intact
-    Palsa at Peera, Finland. Table 1 places this organic matter-rich frozen horizon
-    below the active layer, about 54-66 cm deep; Table 2 reports about 49% total organic
-    carbon. It is not the palsa landform, its active layer or an already thawed wetland.
-    Methods 2.2-2.5: equal portions from three spatial cores were pooled within each
-    horizon and thaw stage, then the pooled homogenate was split into three laboratory
-    replicates. Each 120 ml vial contained 20 g soil plus water at 1:1 mass ratio.
-    At 20 C under N2, natural unfiltered thermokarst pond water replaced the same
-    amount of autoclaved tap water. Gases were measured by chromatography over 384
-    days, with headspace flushing when CO2 or CH4 reached 10000 ppm. These are three
-    incubation replicates of one pooled material, not three independent field-site
-    treatment replicates. The treatment differs in both chemistry and microbial input.
-    No particular organism, enzyme, iron reduction pathway or microbial immigration
-    mechanism is isolated. The gas outcomes concern thawed experimental material from
-    permafrost, not flux from still-frozen ground or a universal response to thaw.'
+  title: Carbon dioxide and methane yields from Peera permafrost peat with pond water
+    or tap water
+  description: In 2022, three field cores at the intact Peera palsa in Finland supplied
+    frozen peat from the upper 12 cm of the permafrost horizon (54–66 cm in Figure
+    5). Researchers pooled material from the three cores within the horizon before
+    assigning laboratory vials to the two water treatments. Each arm comprised three
+    vials at 20 °C. Repeated gas measurements spanned 384 days. The water addition
+    changed both chemistry and microbial inputs. The archive supplies rounded interval
+    rates. All six initial day-3 rate entries are blank. Later blanks occur for carbon
+    dioxide on days 84 or 96, and vial 7 has no day-292 row. The authors set production
+    increments flagged below their blank-based change criterion to zero for the cumulative
+    calculation. The sums here use reported rates and actual successive dates within
+    each vial, with no interpolated readings. Each arm represents subsamples of one
+    pooled field material. The data quantify gas production in thawed soil vials;
+    a field emission rate or a microbial cause of the water-treatment difference requires
+    separate evidence.
   nodes:
   - node_id: peat_soil_permafrost
     label: peat-soil permafrost
@@ -58,15 +58,21 @@ causal_graphs:
       are three incubation replicates of one pooled material, not three independent
       field-site treatment replicates.'
   - node_id: peat_soil_permafrost_cumulative_co2
-    label: cumulative CO2 production over 384 days
-    node_type: COMMUNITY_PROCESS
-    description: Chromatography-derived CO2-C production normalized to dry soil; not
-      a landscape flux.
+    label: cumulative CO₂–C yield per gram of dry peat
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Chromatography-derived total of retained interval production increments
+      for CO₂–C through day 384, divided by the mass of dry soil.
   - node_id: peat_soil_permafrost_cumulative_methane
-    label: cumulative methane production over 384 days
-    node_type: COMMUNITY_PROCESS
-    description: Chromatography-derived CH4-C production normalized to dry soil; not
-      an mcrA gene-abundance endpoint.
+    label: cumulative CH₄–C yield per gram of dry peat
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Chromatography-derived total of retained interval production increments
+      for CH₄–C through day 384, divided by the mass of dry soil.
+  - node_id: peat_soil_permafrost_terminal_methane_rate
+    label: methane carbon production per gram of dry peat per day from day 326 to
+      384
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Mass of CH₄–C produced per gram of dry soil per day over the final
+      58-day interval in each vial.
   edges:
   - edge_id: peat_soil_permafrost_has_peera_pond_water_example
     subject: peat_soil_permafrost
@@ -96,11 +102,20 @@ causal_graphs:
     - reference: DOI:10.1029/2025JG008847
       supports: SUPPORT
       evidence_source: LABORATORY
-      notes: 'Results 3.3 and Figure 5, visually inspected: pond-water treatment lowered
-        cumulative CO2 from the permafrost horizon relative to autoclaved tap water.
-        The text reports about 60% lower CO2 and P=0.02. Figure bars summarize three
-        laboratory replicates with standard deviations. This contrast does not isolate
-        microbial inoculation from water chemistry.'
+      notes: For the six intact-palsa permafrost vials, the archived interval rates
+        yield 1,116 ± 161 µg CO₂–C per g dry soil with autoclaved tap water and 432
+        ± 12 with thermokarst pond water (means ± sample SD across three vials per
+        arm). The 61% reduction reproduces the rounded 60% in Results §3.3. The authors
+        report P = 0.02 for the cumulative CO₂ comparison. Figure 5 shows a lower
+        permafrost CO₂ bar with pond water. The archive supplies rounded interval
+        rates. All six initial day-3 rate entries are blank. Later blanks occur for
+        carbon dioxide on days 84 or 96, and vial 7 has no day-292 row. The authors
+        set production increments flagged below their blank-based change criterion
+        to zero for the cumulative calculation. The sums here use reported rates and
+        actual successive dates within each vial, with no interpolated readings. Each
+        arm represents subsamples of one pooled field material. The data quantify
+        gas production in thawed soil vials; a field emission rate or a microbial
+        cause of the water-treatment difference requires separate evidence.
   - edge_id: peat_soil_permafrost_pond_water_decreases_cumulative_methane
     subject: peat_soil_permafrost_pond_water_treatment
     predicate: decreases
@@ -109,12 +124,35 @@ causal_graphs:
     - reference: DOI:10.1029/2025JG008847
       supports: SUPPORT
       evidence_source: LABORATORY
-      notes: 'Results 3.3 and Figure 5, visually inspected: cumulative CH4 was lower
-        with pond water after 384 days. The source reports nearly 90% less CH4. No
-        absolute CH4 quantity is adopted because the printed value in the prose differs
-        in scale from Figure 5. The lower cumulative endpoint is distinct from the
-        separately reported shorter lag before detectable CH4 production; no specific
-        methanogen or electron-acceptor mechanism is inferred.'
+      notes: Multiplying each archived methane rate by the days since the preceding
+        row of that vial and summing to day 384 gives 1,677 ± 109 µg CH₄–C per g dry
+        soil in controls (IDs 16–18) and 192 ± 39 in the pond-water vials (IDs 7–9),
+        an 89% decrease. These are means ± sample SD for three laboratory vials per
+        arm. The hatched bars in Figure 5 show the same ordering. Results §3.3 assigns
+        the 192 ± 39 value to sterile water. The archived treatment flags and the
+        independently reported CO₂–C:CH₄–C ratios (0.67 in controls, 2.29 with pond
+        water) place that quantity in the pond-water arm. The archive supplies rounded
+        interval rates. All six initial day-3 rate entries are blank. Later blanks
+        occur for carbon dioxide on days 84 or 96, and vial 7 has no day-292 row.
+        The authors set production increments flagged below their blank-based change
+        criterion to zero for the cumulative calculation. The sums here use reported
+        rates and actual successive dates within each vial, with no interpolated readings.
+        Each arm represents subsamples of one pooled field material. The data quantify
+        gas production in thawed soil vials; a field emission rate or a microbial
+        cause of the water-treatment difference requires separate evidence.
+  - edge_id: peera_permafrost_pond_water_and_terminal_methane_rate
+    subject: peat_soil_permafrost_pond_water_treatment
+    predicate: yielded a lower mean for
+    object: peat_soil_permafrost_terminal_methane_rate
+    evidence:
+    - reference: DOI:10.1594/PANGAEA.972634
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: 'The day-384 entries give the mean over the interval since day 326: 3.1735,
+        3.0947 and 3.1892 µg CH₄–C g⁻¹ dry soil d⁻¹ for control vials 16, 17 and 18,
+        compared with 0.3817, 0.2518 and 0.2559 for pond-water vials 7, 8 and 9. Arm
+        means ± sample SD were 3.1525 ± 0.0506 and 0.2965 ± 0.0738, respectively.
+        This last-interval comparison is descriptive.'
 - graph_id: lutose_plateau_permafrost_peat_temperature_and_gas_carbon
   title: Incubation temperature and carbon mineralization in deep permafrost peat
     from the Lutose plateau
@@ -301,4 +339,11 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the measured multiyear temperature changes at the two Tavvavuoma sensors
     in frozen peat. Scientific review 20261217T012236Z-tavvavuoma-frozen-peat-temperature.
+  llm_assisted: true
+- timestamp: '2026-12-18T02:28:39Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Identify the pond-water methane yield, quantify the two cumulative gas
+    responses and add the final-interval methane rate with its temporal denominator.
+    Scientific review 20261218T022650Z-peera-palsa-pond-water-and-carbon-gas-yields.
   llm_assisted: true
