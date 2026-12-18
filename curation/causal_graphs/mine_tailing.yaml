@@ -144,6 +144,98 @@ causal_graphs:
       supports: SUPPORT
       notes: Section 3.5 reports that conductivity at 8 cm declined after the initial amendment,
         averaging 4.2 mS/cm in the compost treatments across subsequent annual measurements.
+- graph_id: waite_amulet_tailings_cover_oxygen_freezing_and_porewater
+  title: Field tailings oxygen, freezing and pore-water chemistry under soil covers at Waite Amulet
+  description: The soil-covered plots had lower near-surface oxygen and no detected winter freezing
+    in the underlying tailings. Tailings recovered from field lysimeters beneath these covers also
+    had lower pore-water iron and sulfate concentrations than tailings from the uncovered lysimeter.
+    Groundwater entered the lysimeters during the experiment.
+  nodes:
+  - node_id: waite_amulet_tail
+    label: mine tailing
+    node_type: HABITAT
+    grounding: ENVO:00000003
+  - node_id: waite_amulet_cover
+    label: Field soil cover over partially oxidized sulfide tailings
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: waite_amulet_oxygen
+    label: Near-surface oxygen in the field tailings profile
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: waite_amulet_freeze
+    label: Winter freezing of the underlying tailings
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: waite_amulet_iron
+    label: Total iron concentration in recovered field tailings pore water
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: waite_amulet_sulfate
+    label: Sulfate concentration in recovered field tailings pore water
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: waite_amulet_field
+    subject: waite_amulet_tail
+    predicate: was the field material in
+    object: waite_amulet_cover
+    evidence:
+    - reference: DOI:10.21000/JASMR94020138
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At one Québec impoundment, the investigators installed two clay-and-sand soil covers,
+        one sand-and-membrane cover and one uncovered control on partially oxidized mine tailings.
+        Each plot measured 20 × 20 m. The clay covers differed in initial compaction and water content.
+        Each field lysimeter contained fresh tailings from the saturated part of this impoundment.
+        The observations span September 1990 to September 1993.
+  - edge_id: waite_amulet_oxygen
+    subject: waite_amulet_cover
+    predicate: lowered the observed
+    object: waite_amulet_oxygen
+    evidence:
+    - reference: DOI:10.21000/JASMR94020138
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In July 1992 the uncovered tailings surface had 20.9% oxygen. The authors summarized
+        the covered tailings surface as about 2.0%. In Figure 2, the deepest gas observations for
+        the two covered plots lie about 1.05 m below the cover surface in the lower sand, above the
+        1.2 m tailings boundary. The uncovered profile has a reading at its tailings surface. The
+        field oxygen-flux reduction of over 99.9% came from a transport model using the profiles.
+  - edge_id: waite_amulet_freeze
+    subject: waite_amulet_cover
+    predicate: prevented observed
+    object: waite_amulet_freeze
+    evidence:
+    - reference: DOI:10.21000/JASMR94020138
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Water-content and temperature observations indicated that the upper 25 cm of exposed
+        tailings reached subzero temperatures in winter and froze, while the tailings below the soil
+        covers showed no freezing. The clay layer of the covers themselves did freeze. The paper
+        gives no plot-specific minimum temperature, count of freeze events or statistical test for
+        this contrast.
+  - edge_id: waite_amulet_iron
+    subject: waite_amulet_cover
+    predicate: was associated with lower
+    object: waite_amulet_iron
+    evidence:
+    - reference: DOI:10.21000/JASMR94020138
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: After three years, pore water in the tailings recovered from the uncovered field lysimeter
+        contained 5,000–20,000 mg/L total iron. The corresponding range for tailings from the two
+        soil-covered lysimeters was 1,000–1,500 mg/L. Groundwater overtopped the lysimeters in spring
+        1992 and mixed with their pore water. The reported ranges have no sample counts or uncertainty
+        estimates. Water recovered from this system did not isolate field acid production.
+  - edge_id: waite_amulet_sulfate
+    subject: waite_amulet_cover
+    predicate: was associated with lower
+    object: waite_amulet_sulfate
+    evidence:
+    - reference: DOI:10.21000/JASMR94020138
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: After three years, the uncovered field lysimeter tailings had about 16,000–63,000 mg/L
+        sulfate in their pore water, compared with 5,000–5,700 mg/L in the two soil-covered lysimeters.
+        The authors estimated that only about one sixth of the covered tailings pore volume had flushed
+        after groundwater entered. The separate post-test chemistry in Table 2 and the estimated
+        95.4% reduction in acid generation concern laboratory columns.
 curation_history:
 - timestamp: '2026-11-07T22:00:00Z'
   curator: antigravity-claude-opus-4-6
@@ -191,4 +283,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the field measurements of tailings chemistry alongside the existing mesocosm study.
     Scientific review 20261216T062450Z-iron-king-tailings-chemistry.
+  llm_assisted: true
+- timestamp: '2026-12-18T17:27:25Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the study-specific field cover measurements, including their observation depths and
+    the groundwater mixing qualification. Scientific review 20261218T172545Z-waite-amulet-mine-tailings-cover-and-oxygen.
   llm_assisted: true
