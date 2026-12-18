@@ -73,6 +73,85 @@ causal_graphs:
       notes: Methods 2.3 and 2.5; Results 3.2; Figure 1a. Retain the site-specific
         comparison. No microbial taxon, gene, field rate or pH-mediated mechanism
         is assigned.
+- graph_id: shisifenzi_bank_freeze_thaw_strength
+  title: Freeze–thaw effects on the compressive response of Shisifenzi Bend bank soil
+  description: Repeated freezing and thawing lowered the stress sustained by remolded
+    Yellow River bank soil during triaxial loading. Secant modulus and cohesion were
+    calculated from the mechanical tests.
+  nodes:
+  - node_id: shisifenzi_bank_site
+    label: bank
+    node_type: HABITAT
+    grounding: ENVO:00000141
+  - node_id: shisifenzi_bank_cycle
+    label: Assigned freeze–thaw cycles in remolded riverbank silt
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: shisifenzi_bank_stress
+    label: Deviatoric stress at equal axial strain and confining pressure
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: shisifenzi_bank_modulus
+    label: Secant modulus through 1% axial strain
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: shisifenzi_bank_cohesion
+    label: Cohesion calculated from triaxial tests
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: shisifenzi_bank_edge_site
+    subject: shisifenzi_bank_site
+    predicate: supplied soil for
+    object: shisifenzi_bank_cycle
+    evidence:
+    - reference: PMID:38684836
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Yang et al. collected low-liquid-limit silt at 0.1–1.6 m depth on the
+        bank of Shisifenzi Bend of the Yellow River, Inner Mongolia. They tested remolded
+        specimens at the optimum water content of 18.48%. Table 1 gives a liquid limit
+        of 29.14% and a plastic limit of 23.69%. The study identifies one river bend
+        and gives no independent field-site or specimen count for each curve.
+  - edge_id: shisifenzi_bank_edge_stress
+    subject: shisifenzi_bank_cycle
+    predicate: reduced
+    object: shisifenzi_bank_stress
+    evidence:
+    - reference: PMID:38684836
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Figure 5 shows the response to triaxial compression after zero to ten
+        freeze–thaw cycles with a minimum temperature of −10 °C. At about 12% axial
+        strain the zero-cycle and ten-cycle curves show approximately 165 and 145
+        kPa deviatoric stress under 50 kPa confinement, 280 and 245 under 100 kPa,
+        and 375 and 345 under 150 kPa. Each pair is read at the same strain and confining
+        pressure. Successive points follow the loading of a specimen. The authors
+        give no uncertainty or pairwise statistical test for these curves.
+  - edge_id: shisifenzi_bank_edge_modulus
+    subject: shisifenzi_bank_cycle
+    predicate: reduced
+    object: shisifenzi_bank_modulus
+    evidence:
+    - reference: PMID:38684836
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Equation 6 defines the secant modulus from the stress increment between
+        zero and 1% axial strain. After ten cycles the Results report modulus decreases
+        relative to uncycled soil of 40.84%, 47.53%, 35.96% and 68.70% at freezing
+        temperatures of −5, −10, −15 and −20 °C, respectively. Figure 6 also shows
+        the smaller decline at −15 than −10 °C. The abstract’s stated minimum of 40.84%
+        omits that −15 °C value.
+  - edge_id: shisifenzi_bank_edge_cohesion
+    subject: shisifenzi_bank_cycle
+    predicate: reduced
+    object: shisifenzi_bank_cohesion
+    evidence:
+    - reference: PMID:38684836
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The authors derived cohesion from the failure line through results at
+        three confining pressures. For ten cycles versus uncycled soil, the reported
+        cohesion decreases were 41.96%, 45.94%, 49.69% and 56.66% at −5, −10, −15
+        and −20 °C, respectively. The stress–strain measurements came from remolded
+        soil. The subsequent slope-stability calculation used those derived material
+        properties in a separate model.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -124,4 +203,11 @@ curation_history:
     finding F165. The private seventeen-owner composition preserves 3,201 other complete
     concepts. Actual native histories, forced canaries, generated products and acceptance
     remain pending after the authoritative write.'
+  llm_assisted: true
+- timestamp: '2026-12-18T19:00:47Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the tested freeze–thaw effects on remolded Shisifenzi Bend soil, with
+    measured deviatoric stress and calculated stiffness and cohesion. Scientific review
+    20261218T185954Z-shisifenzi-riverbank-soil-freeze-thaw-strength.
   llm_assisted: true
