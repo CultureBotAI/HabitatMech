@@ -99,7 +99,8 @@ causal_graphs:
   title: Warming and elevated CO₂ increased mean spring soil moisture at Jasper Ridge
   description: A two-year field comparison in annual grassland within Jasper Ridge
     Biological Preserve measured volumetric soil water content under two crossed climate
-    treatments.
+    treatments. Warming lowered late-season canopy greenness before the interval of
+    greater shallow soil moisture in two years at Jasper Ridge.
   nodes:
   - node_id: zavaleta_preserve_soil
     label: nature reserve soil
@@ -120,6 +121,11 @@ causal_graphs:
     label: Spring volumetric soil water content in the upper 15 cm
     node_type: ENVIRONMENTAL_PARAMETER
     description: Soil moisture as a volume percentage, measured with time-domain reflectometry.
+  - node_id: zavaleta_late_canopy_ndvi
+    label: Late-season canopy greenness measured by NDVI
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Plot-scale normalized difference vegetation index (NDVI), based on
+      red and near-infrared canopy reflectance.
   edges:
   - edge_id: jasper_ridge_soil_warming_treatment
     subject: zavaleta_preserve_soil
@@ -167,6 +173,29 @@ causal_graphs:
         atmospheric CO₂ increased mean spring volumetric soil moisture by 1.6 percentage
         points. The annual CO₂ tests gave P = 0.011 in 1999 and P = 0.004 in 2000.
         The plotted annual means summarize repeated dates in the same field plots.
+  - edge_id: jasper_ridge_warming_canopy_greenness
+    subject: zavaleta_infrared_warming
+    predicate: reduced late-season values of
+    object: zavaleta_late_canopy_ndvi
+    evidence:
+    - reference: DOI:10.1073/pnas.1732012100
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Warmed plots had canopy NDVI values 11–16% below unwarmed plots from
+        late May to June 1999 and 12–17% below them from late May to mid-July 2000.
+        In 2000 no individual date reached statistical significance.
+  - edge_id: jasper_ridge_canopy_soil_timing
+    subject: zavaleta_late_canopy_ndvi
+    predicate: declined before the warming-associated increase in
+    object: zavaleta_shallow_soil_moisture
+    evidence:
+    - reference: DOI:10.1073/pnas.1732012100
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: In both growing seasons the decline in canopy greenness slightly preceded
+        the interval of higher soil moisture under warming. Figure 2 compares trajectories
+        in the same plots. The authors proposed that earlier senescence reduced transpiration,
+        which they did not measure in these plots.
 - graph_id: dinghushan_reserve_soil_nitrogen_efflux
   title: Soil carbon dioxide efflux after nitrogen addition in Dinghushan Biosphere
     Reserve
@@ -304,4 +333,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Append the directly measured Dinghushan nitrogen-addition flux response
     alongside the existing laboratory and field results. Scientific review 20261217T005623Z-dinghushan-reserve-soil-nitrogen-respiration.
+  llm_assisted: true
+- timestamp: '2026-12-18T04:56:55Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Extend the Jasper Ridge graph with measured canopy greenness and its timing
+    relative to the shallow soil moisture response. Scientific review 20261218T045458Z-jasper-ridge-canopy-senescence-and-soil-moisture.
   llm_assisted: true
