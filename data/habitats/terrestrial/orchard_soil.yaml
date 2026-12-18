@@ -338,6 +338,102 @@ causal_graphs:
         of water per cubic centimetre of soil and six observations per treatment at
         each pressure. The authors found no significant treatment difference in the
         1989 moisture-release test.
+- graph_id: dugi_otok_karst_orchard_soil_irrigation_and_olive_oil_yield
+  title: Karst orchard soil, irrigation and extractable olive oil at Žman
+  description: Fruit from fully irrigated trees in this karst orchard yielded more
+    oil per gram of centrifuged paste than fruit from rainfed trees in both years.
+    The profile and field water capacity describe the soil in which the trees grew.
+  nodes:
+  - node_id: dugi_orch_owner
+    label: orchard soil
+    node_type: HABITAT
+    grounding: ENVO:00005772
+  - node_id: dugi_orch_site
+    label: Improved karst soil of the Žman olive grove
+    node_type: HABITAT
+  - node_id: dugi_orch_texture
+    label: Coarse-fragment percentages in the upper and deeper soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: dugi_orch_storage
+    label: Site bulk density, field water capacity and wilting point
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: dugi_orch_watering
+    label: Full irrigation compared with rainfed Coratina trees
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: dugi_orch_extraction
+    label: Separate laboratory processing of fruit from each tree
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: dugi_orch_yield
+    label: Mass percentage of oil extracted from centrifuged olive paste
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: dugi_orch_site_edge
+    subject: dugi_orch_owner
+    predicate: was represented at Žman by
+    object: dugi_orch_site
+    evidence:
+    - reference: DOI:10.3390/foods11121767
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The trial took place near Žman on Dugi otok in Coratina olive trees growing
+        in improved karst soil. The modified horizon extended to 40 cm. The upper
+        silty clay contained 35.6% coarse fragments and the deeper layer 61.8%.
+  - edge_id: dugi_orch_profile_edge
+    subject: dugi_orch_site
+    predicate: had the observed depth difference in
+    object: dugi_orch_texture
+    evidence:
+    - reference: DOI:10.3390/foods11121767
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The trial took place near Žman on Dugi otok in Coratina olive trees growing
+        in improved karst soil. The modified horizon extended to 40 cm. The upper
+        silty clay contained 35.6% coarse fragments and the deeper layer 61.8%.
+  - edge_id: dugi_orch_water_edge
+    subject: dugi_orch_site
+    predicate: was characterized by the reported
+    object: dugi_orch_storage
+    evidence:
+    - reference: DOI:10.3390/foods11121767
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Site bulk density averaged 1.23 g/cm³. Estimated field water capacity
+        after correction for coarse fragments was 17.8%, and the stated wilting point
+        was 10.2%.
+  - edge_id: dugi_orch_intervention_edge
+    subject: dugi_orch_site
+    predicate: was the soil in which trees received
+    object: dugi_orch_watering
+    evidence:
+    - reference: DOI:10.3390/foods11121767
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The investigators compared four watering groups on twelve trees. Full
+        irrigation supplied 800 L per tree in 2019 and 1,800 L per tree in 2020. The
+        rainfed trees received zero irrigation water.
+  - edge_id: dugi_orch_yield_edge
+    subject: dugi_orch_watering
+    predicate: increased the percentage recovered as
+    object: dugi_orch_yield
+    evidence:
+    - reference: DOI:10.3390/foods11121767
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In 2019 the rainfed and fully irrigated means were 5.55 ± 0.76% and 9.31
+        ± 0.95%. In 2020 the corresponding means were 5.58 ± 0.32% and 10.11 ± 0.50%.
+        The errors are standard deviations. Tukey letters differed between these treatments
+        within each year.
+  - edge_id: dugi_orch_denominator_edge
+    subject: dugi_orch_extraction
+    predicate: defined the mass basis of
+    object: dugi_orch_yield
+    evidence:
+    - reference: DOI:10.3390/foods11121767
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In each year the fruit from three trees per treatment was processed separately.
+        The laboratory yield percentage is extracted oil mass divided by centrifuged
+        paste mass, multiplied by 100.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -397,4 +493,10 @@ curation_history:
   changes: Add the replicated Ithaca comparison of field midday soil temperature and
     laboratory water retention of intact cores under hay-straw mulch and rototillage.
     Scientific review 20261217T052456Z-ithaca-orchard-soil-groundcover-physics.
+  llm_assisted: true
+- timestamp: '2026-12-18T04:25:31Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the site profile, soil water properties, metered irrigation and year-specific
+    extraction yields. Scientific review 20261218T042326Z-dugi-otok-karst-orchard-soil-and-olive-oil-yield.
   llm_assisted: true
