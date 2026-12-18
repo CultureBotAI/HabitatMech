@@ -15,8 +15,8 @@ source_attestations:
   source_path: Environmental > Terrestrial > Soil > Pasture > A horizon/Topsoil
 causal_graphs:
 - graph_id: pasture_a_clough2017_moisture_and_nitrogen_gas
-  title: 'Pasture soil A horizon: moisture effects on nitrogen-gas emissions after
-    urea addition'
+  title: Soil pH, extractable nitrate and nitrogen-gas emissions in a urea-amended
+    pasture A horizon
   description: 'Clough et al. 2017 explicitly sampled the A horizon at 5-20 cm after
     removing the upper 5 cm of permanently grazed dairy-pasture soil at Teagasc Moorepark,
     County Cork, Ireland. Cows had not grazed the pasture for over one month. The
@@ -41,7 +41,10 @@ causal_graphs:
     attributed to codenitrification did not differ significantly with moisture. No
     field emission factor or general effect across pasture soils is asserted. The
     2018 author correction (DOI:10.1038/s41598-018-22645-7) changes the dissolved-carbon
-    figure units from mg to micrograms per gram; it does not alter these gas endpoints.'
+    figure units from mg to micrograms per gram; it does not alter these gas endpoints.
+    In urea-treated pasture A-horizon cores, near-saturated soil had lower pH and
+    more extractable nitrate than field-capacity soil on day 21. Both comparisons
+    reversed by day 63.'
   nodes:
   - node_id: pasture_a_clough2017_horizon
     label: pasture soil A horizon
@@ -64,6 +67,12 @@ causal_graphs:
     node_type: ENVIRONMENTAL_PARAMETER
     description: Operational integrated hybrid-N flux inferred from N2 isotopologues
       under the stated pool assumptions, with possible biological and abiotic contributions.
+  - node_id: pasture_a_clough2017_ph
+    label: Soil pH in urea-amended pasture A-horizon cores
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: pasture_a_clough2017_nitrate
+    label: Extractable nitrate-N in urea-amended pasture A-horizon cores
+    node_type: ENVIRONMENTAL_PARAMETER
   edges:
   - edge_id: pasture_a_clough2017_context
     subject: pasture_a_clough2017_horizon
@@ -108,6 +117,34 @@ causal_graphs:
         Neither a significant moisture effect on the codenitrification fraction nor
         a significant conventional-denitrification N2 contrast is asserted; the latter
         table groups are both A (P = 0.0554).
+  - edge_id: pasture_a_clough2017_ph_time_response
+    subject: pasture_a_clough2017_near_saturation
+    predicate: lowered_at_days_21_and_35_then_raised_at_day_63
+    object: pasture_a_clough2017_ph
+    evidence:
+    - reference: PMID:28526821
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: In Fig. 2, the urea-treated soil at −1/−10 kPa reached pH 8.57/8.78 on
+        day 3. The moisture contrast was nonsignificant at that visit. Near-saturated
+        soil was more acidic on days 21 (about 6.25/7.8) and 35 (about 5.35/6.65),
+        P < 0.001 at both visits. The order reversed on day 63 (about 6.2/5.7, P <
+        0.05). The symbols represent means of four cores with SE. The pooled unamended
+        pH was 5.49 ± 0.11 SD.
+  - edge_id: pasture_a_clough2017_nitrate_time_response
+    subject: pasture_a_clough2017_near_saturation
+    predicate: raised_at_day_21_then_lowered_at_day_63
+    object: pasture_a_clough2017_nitrate
+    evidence:
+    - reference: PMID:28526821
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: In Fig. 4c, near-saturated and field-capacity urea-treated cores at −1/−10
+        kPa had approximately 175/75 µg nitrate-N per gram dry soil on day 21 (P <
+        0.001). At day 35 the plotted means were about 430/335 and the contrast was
+        nonsignificant. At day 63 the order reversed, about 220/375 µg nitrate-N per
+        gram dry soil (P < 0.01). Each plotted mean represents four destructively
+        sampled cores with SE. These are extractable soil nitrate concentrations.
 - graph_id: southland_pasture_a_horizon_winter_grazing_and_pore_properties
   title: Pore volume and permeability of the pasture A horizon under contrasting winter
     sheep grazing in Southland
@@ -360,4 +397,10 @@ curation_history:
   changes: Add the plot-specific horizon comparisons in the fertilized mown cattle
     pastures, with the separate edaphic and community endpoints. Scientific review
     20261217T224640Z-hainich-pasture-a-horizon-microbial-lipids-and-diversity.
+  llm_assisted: true
+- timestamp: '2026-12-18T09:26:37Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Retain the three gas-study edges and add the two temporal responses in
+    the sampled A-horizon soil. Scientific review 20261218T092344Z-moorepark-pasture-a-horizon-ph-and-nitrate.
   llm_assisted: true
