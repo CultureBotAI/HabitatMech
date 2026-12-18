@@ -128,11 +128,13 @@ causal_graphs:
         exceeded control. This conflicts with the plotted first-time value; its pairwise significance
         is unresolved.
 - graph_id: numex_homeier2012_organic_horizon_phosphorus
-  title: Combined nutrient addition increased organic-horizon phosphorus stock in an Ecuadorian montane
-    forest
-  description: Homeier et al. compared the phosphorus stock of the complete forest-floor organic horizon
-    in fertilized and untreated field plots at the San Francisco Reserve in the southern Ecuadorian
-    Andes.
+  title: Nutrient stocks, microbial biomass and respiration in Ecuadorian montane forest organic
+    soil
+  description: Homeier et al. compared the phosphorus stock of the complete forest-floor organic
+    horizon in fertilized and untreated field plots at the San Francisco Reserve in the southern
+    Ecuadorian Andes. In upper organic soil from nitrogen-fertilized plots, estimated microbial biomass
+    C was lower and respiration per unit of microbial biomass was higher. The combined nutrient treatment
+    increased the phosphorus stock across the complete organic horizon.
   nodes:
   - node_id: numex_tropical_forest_organic_horizon
     label: tropical forest soil O horizon
@@ -152,6 +154,21 @@ causal_graphs:
     description: Areal stock in kilograms of phosphorus per hectare for Oi, Oe and Oa together. In
       April 2009, investigators sampled the entire organic layer at five points per plot, measured
       phosphate after digestion and collected additional samples for bulk density.
+  - node_id: numex_andean_fertilizer_n
+    label: Nitrogen addition alone versus untreated control
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: numex_andean_biomass
+    label: Respiration-derived microbial biomass carbon in upper organic soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: numex_andean_specific_respiration
+    label: Basal oxygen consumption per unit of estimated microbial biomass carbon
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: numex_andean_percolate_n_ratio
+    label: Ammonium-to-nitrate ratio in water collected below the organic horizon
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: numex_andean_horizon_n_stock
+    label: Total nitrogen stock of the complete forest-floor organic horizon
+    node_type: ENVIRONMENTAL_PARAMETER
   edges:
   - edge_id: numex_o_horizon_field_treatment
     subject: numex_tropical_forest_organic_horizon
@@ -175,10 +192,94 @@ causal_graphs:
       supports: SUPPORT
       evidence_source: FIELD_STUDY
       notes: Homeier et al. (2012), Figure 1b and original Table S2 (DOI:10.1371/journal.pone.0047128.s003).
-        April 2009 mean organic-layer phosphorus stock was 125.6 kg P/ha in the combined N+P arm (range
-        110.1–142.1) and 98.6 kg P/ha in controls (78.8–109.5). Figure 1b marks the combined treatment
-        versus control at P ≤ 0.05. Treatment was a fixed effect and block a random effect. The contrast
-        concerns the complete organic horizon and the combined nutrient treatment.
+        April 2009 mean organic-layer phosphorus stock was 125.6 kg P/ha in the combined N+P arm
+        (range 110.1–142.1) and 98.6 kg P/ha in controls (78.8–109.5). Figure 1b marks the combined
+        treatment versus control at P ≤ 0.05. Treatment was a fixed effect and block a random effect.
+        The contrast concerns the complete organic horizon and the combined nutrient treatment.
+  - edge_id: numex_andean_n_design
+    subject: numex_tropical_forest_organic_horizon
+    predicate: was_studied_under
+    object: numex_andean_fertilizer_n
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0047128
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Homeier et al. allocated ambient, N, P and N plus P treatments within four blocks at
+        the San Francisco Reserve in southern Ecuador. The N-only treatment received 50 kg N/ha annually.
+        For the May 2009 measurements, three samples of the upper organic layer from each plot were
+        pooled. The sampled depth was 5 cm and the investigators removed the upper 1–2 cm of litter.
+        Plot composites were the four replicates per arm.
+  - edge_id: numex_andean_n_biomass
+    subject: numex_andean_fertilizer_n
+    predicate: decreased
+    object: numex_andean_biomass
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0047128
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In May 2009, microbial biomass C estimated from substrate-induced respiration averaged
+        5881 µg C/g dry soil in controls and 4699 with N alone. The P-alone and N-plus-P means were
+        6178 and 5991. Fig. 2a identifies the N-alone comparison with control as significant (P ≤
+        0.05).
+    - reference: DOI:10.1371/journal.pone.0047128.s003
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table S2 reports a minimum–maximum range of 5826–5930 µg C/g dry soil in controls and
+        3747–5723 with N alone. These are four-plot ranges.
+  - edge_id: numex_andean_n_respiration
+    subject: numex_andean_fertilizer_n
+    predicate: increased
+    object: numex_andean_specific_respiration
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0047128
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Fig. 2b shows higher biomass-specific basal respiration with N alone than in controls
+        (P ≤ 0.05). Oxygen consumption in unamended subsamples of the same organic soils was scaled
+        to the estimated microbial biomass C. It represents a laboratory measurement on soil from
+        the field treatments.
+    - reference: DOI:10.1371/journal.pone.0047128.s003
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table S2 gives 5.07 (4.74–6.14) in controls and 9.25 (7.26–15.2) with N alone, expressed
+        as µL O₂ per mg microbial biomass C per hour. P-alone and combined means were 5.78 and 6.97.
+        Parentheses give the four-plot range.
+  - edge_id: numex_andean_np_percolate
+    subject: numex_combined_nutrient_addition
+    predicate: had_no_significant_effect_on
+    object: numex_andean_percolate_n_ratio
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0047128
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: For February 2008 to January 2009, Table S2 reports mean ammonium-to-nitrate ratios
+        of 15.7, 11.0, 16.5 and 4.8 in the organic-layer percolate of control, N-alone, P-alone and
+        N-plus-P plots. Three litter lysimeters beneath the organic layer fed a pooled sample per
+        plot and collection. Fig. 2e marks no treatment difference from control at P ≤ 0.05. The
+        corresponding combined-treatment comparison in the separately sampled mineral-soil solution
+        was significant in Fig. 2f.
+    - reference: DOI:10.1371/journal.pone.0047128.s003
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table S2 lists ranges of 4.4–28.9 in control organic-layer percolate and 1.5–6.8 with
+        N plus P. These are concentration ratios in drainage collected beneath the forest floor.
+  - edge_id: numex_andean_n_stock
+    subject: numex_andean_fertilizer_n
+    predicate: had_no_significant_effect_on
+    object: numex_andean_horizon_n_stock
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0047128
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: April 2009 mean full-organic-layer N stocks were 3.78, 3.45, 3.51 and 4.29 Mg N/ha in
+        the same four arms. Five samples per plot supplied horizon material and separate samples
+        supplied bulk density. Fig. 1a and the Results report no significant increase in the organic-layer
+        N pool.
+    - reference: DOI:10.1371/journal.pone.0047128.s003
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table S2 reports 2.96–4.40 Mg N/ha for untreated plots and 2.61–4.41 for N-alone plots,
+        with four independent field blocks. This measurement combines Oi, Oe and Oa.
 - graph_id: trocha_union_tropical_o_horizon_substrate_and_native_carbon_respiration
   title: Carbon released from added substrates and native organic matter in Peruvian forest-floor
     soil
@@ -452,4 +553,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add plot-level Oi fertilization measurements, a controlled litter-moisture experiment
     and paired leaf and fine wood field measurements. Scientific review 20261218T083643Z-luquillo-forest-oi-litter-moisture-and-nitrogenase.
+  llm_assisted: true
+- timestamp: '2026-12-18T09:57:57Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Add the upper organic-soil biomass and respiration contrasts, the N-stock and organic-drainage
+    ratio nulls, and the N-only plot design. Scientific review 20261218T095639Z-san-francisco-andean-forest-organic-soil-nutrients-and-respiration.
   llm_assisted: true
