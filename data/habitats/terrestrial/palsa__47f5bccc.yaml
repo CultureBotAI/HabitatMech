@@ -233,6 +233,100 @@ causal_graphs:
         per hour. For the three highest starting concentrations, 6,190–7,349 ppm,
         rates were 0.637–1.101 in the same units. The full concentration series showed
         a positive relationship (P < 0.05).
+- graph_id: vaisjeaggi_surface_palsa_peat_water_and_thermal_conductivity
+  title: Water content, freezing and heat transport in Vaisjeäggi surface palsa peat
+  description: Increasing the water content of two surface peat blocks raised their
+    thermal conductivity. The increase was greater at −12 °C than at +20 °C. A separate
+    frost-heave test on surface peat found no heave or internal ice lenses.
+  nodes:
+  - node_id: vaisj_surf_owner
+    label: peat palsa soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.4ea90c256b
+  - node_id: vaisj_surf_blocks
+    label: Two surface peat blocks from the Vaisjeäggi palsa
+    node_type: HABITAT
+  - node_id: vaisj_surf_conditions
+    label: Laboratory wetting and freezing of the surface blocks
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: vaisj_surf_warm
+    label: Thermal conductivity of unfrozen surface peat
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: vaisj_surf_cold
+    label: Thermal conductivity of frozen surface peat
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: vaisj_surf_gradient
+    label: Controlled vertical temperature gradient in the frost-heave assay
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: vaisj_surf_heave
+    label: Absence of observed heave and internal ice lenses in the assay
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: vaisj_surf_blocks_edge
+    subject: vaisj_surf_owner
+    predicate: supplied
+    object: vaisj_surf_blocks
+    evidence:
+    - reference: DOI:10.1016/j.coldregions.2007.08.002
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: The authors selected two winter surface blocks of sedge peat from a palsa
+        at Vaisjeäggi mire in Utsjoki, Finland. Block I spanned 0–9 cm and block II
+        spanned 0–10 cm.
+  - edge_id: vaisj_surf_conditions_edge
+    subject: vaisj_surf_blocks
+    predicate: were measured under
+    object: vaisj_surf_conditions
+    evidence:
+    - reference: DOI:10.1016/j.coldregions.2007.08.002
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: A thermal needle probe measured both blocks at +20 °C and −12 °C. Table
+        2 gives water content by volume in the unfrozen state. The lower water contents
+        were 44% for I and 56% for II. Both saturated blocks held 65%.
+  - edge_id: vaisj_surf_unfrozen_edge
+    subject: vaisj_surf_conditions
+    predicate: increased conductivity with added water at +20 °C
+    object: vaisj_surf_warm
+    evidence:
+    - reference: DOI:10.1016/j.coldregions.2007.08.002
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: Raising volumetric water content to 65% increased conductivity at +20
+        °C from 0.28 to 0.41 W m⁻¹ K⁻¹ in block I and from 0.23 to 0.50 W m⁻¹ K⁻¹
+        in block II.
+  - edge_id: vaisj_surf_frozen_edge
+    subject: vaisj_surf_conditions
+    predicate: increased conductivity with added water at −12 °C
+    object: vaisj_surf_cold
+    evidence:
+    - reference: DOI:10.1016/j.coldregions.2007.08.002
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: At −12 °C the corresponding conductivities rose from 0.67 to 1.48 W m⁻¹
+        K⁻¹ in block I and from 0.43 to 1.49 W m⁻¹ K⁻¹ in block II. Both saturated
+        blocks conducted more heat per unit thermal gradient when frozen.
+  - edge_id: vaisj_surf_heave_test_edge
+    subject: vaisj_surf_owner
+    predicate: supplied surface peat for
+    object: vaisj_surf_gradient
+    evidence:
+    - reference: DOI:10.1016/j.coldregions.2007.08.002
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: A separate frost-heave assay on surface peat kept the upper face at −3
+        °C and the lower face at +1.5 °C. The authors assessed four-day displacement,
+        rate, heave ratio and segregation potential.
+  - edge_id: vaisj_surf_heave_edge
+    subject: vaisj_surf_gradient
+    predicate: yielded
+    object: vaisj_surf_heave
+    evidence:
+    - reference: DOI:10.1016/j.coldregions.2007.08.002
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: Under the imposed temperature gradient the authors observed no frost
+        heave and no ice lenses within the tested surface peat.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -297,4 +391,11 @@ curation_history:
   changes: Correct the soil-mass basis of the palsa peat gas response, identify the
     litter and control data and classify the measured total gas rate as a quantitative
     environmental endpoint. Scientific review 20261218T025329Z-stordalen-peat-palsa-litter-carbon-dioxide-units.
+  llm_assisted: true
+- timestamp: '2026-12-18T16:09:16Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the thermal conductivity contrasts and frost-heave observations in
+    laboratory specimens of surface palsa peat from Vaisjeäggi. Scientific review
+    20261218T160511Z-vaisjeaggi-surface-palsa-peat-water-and-thermal-conductivity.
   llm_assisted: true
