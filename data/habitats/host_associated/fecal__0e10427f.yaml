@@ -20,6 +20,74 @@ source_attestations:
   source_label: Fecal
   source_path: Host-associated > Cephalochordata > Digestive system > Intestine >
     Fecal
+causal_graphs:
+- graph_id: old_tampa_bay_lancelet_fecal_particle_recovery
+  title: Pollen and tracer particles recovered in Florida lancelet fecal casts
+  description: Corn and pecan pollen and all five coated microsphere sizes appeared
+    in casts. The smallest recovered coated tracer was estimated at 0.062 µm. Native
+    ferritin was undetected by the visual assay.
+  nodes:
+  - node_id: tampa_lancelet_owner
+    label: cephalochordate feces
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.51a8d52cec
+  - node_id: tampa_lancelet_assay
+    label: Examination of casts after individual suspended-particle exposures
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: tampa_lancelet_pollen
+    label: Visible corn and pecan pollen in fecal casts
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: tampa_lancelet_beads
+    label: Coated microspheres recovered in fecal casts
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: tampa_lancelet_ferritin
+    label: Visual detection of ferritin in the cast
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: tampa_lancelet_cast_edge
+    subject: tampa_lancelet_owner
+    predicate: was the sampled material for
+    object: tampa_lancelet_assay
+    evidence:
+    - reference: DOI:10.1017/S0025315499001903
+      evidence_source: IN_VIVO
+      supports: SUPPORT
+      notes: The Florida lancelets were collected from Old Tampa Bay. The investigators
+        examined expelled fecal casts after exposure to suspended tracers and scored
+        the presence of tracer in each cast.
+  - edge_id: tampa_lancelet_pollen_edge
+    subject: tampa_lancelet_assay
+    predicate: showed recovery of
+    object: tampa_lancelet_pollen
+    evidence:
+    - reference: DOI:10.1017/S0025315499001903
+      evidence_source: IN_VIVO
+      supports: SUPPORT
+      notes: The casts contained corn pollen (85–90 µm) and pecan pollen (45–52 µm).
+        Many corn grains were also excluded by the oral cirri. Positive observations
+        establish passage of some pollen.
+  - edge_id: tampa_lancelet_beads_edge
+    subject: tampa_lancelet_assay
+    predicate: showed recovery of
+    object: tampa_lancelet_beads
+    evidence:
+    - reference: DOI:10.1017/S0025315499001903
+      evidence_source: IN_VIVO
+      supports: SUPPORT
+      notes: Each of the five microsphere sizes appeared in fecal casts. Nominal diameters
+        were 25, 1, 0.45, 0.2 and 0.05 µm. The authors estimated that the coating
+        added 0.012 µm to the diameter, making the smallest recovered tracer about
+        0.062 µm.
+  - edge_id: tampa_lancelet_ferritin_edge
+    subject: tampa_lancelet_assay
+    predicate: yielded a negative result for
+    object: tampa_lancelet_ferritin
+    evidence:
+    - reference: DOI:10.1017/S0025315499001903
+      evidence_source: IN_VIVO
+      supports: SUPPORT
+      notes: The 0.012 µm ferritin treatment yielded gray mucus without the reddish-orange
+        color expected for ferritin. This was a visual detection test.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -49,3 +117,9 @@ curation_history:
     ambiguous, or names a host/disease/process rather than the defined habitat 'cephalochordate
     feces'; suppress automatic exact-synonym retention while preserving verbatim source
     provenance.
+- timestamp: '2026-12-18T04:43:24Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Record the positive fecal tracer observations and the separately measured
+    ferritin result. Scientific review 20261218T044308Z-florida-lancelet-fecal-particle-tracer-study.
+  llm_assisted: true
