@@ -200,6 +200,84 @@ causal_graphs:
         in the reported 1998 dryland and 1997 irrigated comparisons. Manure rate had little or no
         effect on unsaturated conductivity measured at four matric potentials between −0.3 and −1.0
         kPa in those two years.
+- graph_id: mead_manure_fertilized_soil_residual_conductivity_and_phosphorus
+  title: Residual soil phosphorus and conductivity after cattle manure application at Mead
+  description: Four years after the last annual application targeting crop nitrogen demand, the surface
+    soil contained 77.5 mg/kg Bray-1 extractable phosphorus, compared with 49.2 mg/kg in untreated
+    plots. The same pair did not differ by the reported least significant difference at 45–60 cm.
+  nodes:
+  - node_id: mead_residual_soil
+    label: manure-fertilized soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.f4b3e65e7c
+  - node_id: mead_residual_history
+    label: Annual cattle manure treatments and untreated field comparator
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: mead_residual_ec
+    label: Electrical conductivity in a 1:1 soil/water suspension
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: mead_residual_ph
+    label: Soil pH after annual manure application stopped
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: mead_residual_phosphorus
+    label: Bray-1 extractable phosphorus in the soil profile in 1999
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: mead_residual_source
+    subject: mead_residual_soil
+    predicate: was followed after
+    object: mead_residual_history
+    evidence:
+    - reference: DOI:10.2134/agronj2004.4420
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The randomized complete-block trial had four field blocks, each with ten treatments.
+        The selected noncomposted manure treatment received annual applications in autumn 1992–1995
+        to meet crop nitrogen demand. A separate annual arm targeted crop phosphorus demand and received
+        supplemental inorganic nitrogen. Untreated check plots received neither. The investigators
+        sampled the same plots after corn harvest in 1997, 1998 and 1999. Years and depths were repeated
+        observations.
+  - edge_id: mead_residual_conductivity
+    subject: mead_residual_history
+    predicate: changed the surface soil value of
+    object: mead_residual_ec
+    evidence:
+    - reference: DOI:10.2134/agronj2004.4420
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Averaged over 1997–1999, electrical conductivity in 1:1 soil/water at 0–15 cm was 0.323
+        dS/m in plots with prior annual nitrogen-based manure, 0.287 with annual phosphorus-based
+        manure and 0.294 in untreated plots. The nitrogen-based minus untreated difference of 0.029
+        dS/m exceeds the reported 5% least significant difference of 0.026. At 15–30 cm the means
+        were 0.272, 0.267 and 0.268 dS/m, with overall treatment P = 0.3151.
+  - edge_id: mead_residual_ph
+    subject: mead_residual_history
+    predicate: was compared across plots for
+    object: mead_residual_ph
+    evidence:
+    - reference: DOI:10.2134/agronj2004.4420
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: For the annual nitrogen-based, annual phosphorus-based and untreated arms, surface soil
+        pH averaged 6.50, 6.34 and 6.43 over the three seasons. The overall treatment test across
+        all ten arms gave P = 0.0001. Neither annual manure arm differed from untreated soil by the
+        5% least significant difference of 0.17. At 15–30 cm, the same arm means were 6.33, 6.40
+        and 6.36, with overall treatment P = 0.2416. The measurements used a 1:1 soil/water ratio.
+  - edge_id: mead_residual_phosphorus
+    subject: mead_residual_history
+    predicate: changed the measured surface concentration of
+    object: mead_residual_phosphorus
+    evidence:
+    - reference: DOI:10.2134/agronj2004.4420
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In autumn 1999, four years after the final annual application, surface Bray-1 phosphorus
+        was 77.5, 50.3 and 49.2 mg/kg in the nitrogen-based, phosphorus-based and untreated arms.
+        At 45–60 cm the means were 10.2, 8.8 and 7.3 mg/kg. The nitrogen-based minus untreated difference
+        of 28.3 mg/kg at 0–15 cm exceeds the least significant difference of 25.9. The 2.9 mg/kg
+        difference at 45–60 cm falls below its 3.1 mg/kg threshold. At 60–90 cm the authors report
+        no significant treatment effect. These measurements quantify extractable P in solid soil.
+        The proposed downward transport was inferred from the profiles.
 curation_history:
 - timestamp: '2026-12-10T19:37:17Z'
   curator: codex-gpt-6
@@ -220,4 +298,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the shallow soil water, ponded infiltration and field conductivity measurements with
     their treatment and year. Scientific review 20261216T170613Z-lethbridge-manured-soil-hydrology.
+  llm_assisted: true
+- timestamp: '2026-12-18T15:54:04Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add depth-specific residual phosphorus, conductivity and pH comparisons from the Mead
+    field trial. Scientific review 20261218T155223Z-mead-manure-fertilized-soil-residual-conductivity-and-phosphorus.
   llm_assisted: true
