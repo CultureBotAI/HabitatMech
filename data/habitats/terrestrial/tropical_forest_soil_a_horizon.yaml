@@ -17,27 +17,16 @@ source_attestations:
   assertion_unit: ORGANISM
 causal_graphs:
 - graph_id: tropical_forest_a_pendall2008_incubation_carbon_mineralization
-  title: 'Tropical forest A horizon: carbon mineralization inferred from root-removed
-    incubations'
-  description: Schwendenmann and Pendall 2008 explicitly sampled the dark reddish
-    brown A horizon at 0-5 and 5-10 cm in an undisturbed tropical moist forest on
-    Barro Colorado Island, Panama. Three profiles at upper, middle and toe-slope positions
-    were sampled in January 2004. The forest soil was a sandy clay loam Oxisol, with
-    surface-soil pH 4.9. Field-moist aliquots of 15 g from 0-5 cm or 20 g from 5-10
-    cm were sieved at 8 mm and roots were removed. Duplicate aliquots per profile
-    were incubated in darkness at 25 C for 180 days, with water added when necessary
-    to maintain initial field moisture of 30-50%. Soil-filled and blank jars were
-    flushed with compressed air; repeated headspace CO2 measurements by infrared gas
-    analysis were integrated by linear interpolation over time. The three field profiles,
-    not the duplicate aliquots, are the reported n=3. The authors interpret measured
-    CO2 production as soil-carbon mineralization. No matched sterilized-soil control
-    partitions microbial from abiotic contributions, and no organism or enzyme is
-    assigned. The two depth intervals remain separate measurements within the explicitly
-    designated A horizon; depth is not asserted as an experimental cause. The forest/grassland
-    contrast is observational and is not encoded as a forest-conversion effect. The
-    erratum DOI:10.1007/s00374-008-0343-x corrects the two-pool model Equation 2.
-    This graph uses measured cumulative CO2 and does not adopt model-derived pool
-    sizes, residence times, acid-hydrolysis fractions or field carbon-loss rates.
+  title: CO₂ production over 180 days in two Barro Colorado forest A-horizon layers
+  description: Schwendenmann and Pendall collected two distinct mineral A-horizon
+    layers, 0–5 and 5–10 cm, from each of three slope-position profiles in a tropical
+    moist forest on Barro Colorado Island in January 2004. They incubated duplicate
+    aliquots of each profile and depth after root removal. Table 1 reports means and
+    standard deviations across the three profiles. Blank jars and removal of roots
+    did not partition the soil CO₂ signal between microbial and abiotic sources. Separate
+    analyses of respired-carbon isotopes used only the upper 0–5 cm layer. The published
+    erratum (DOI:10.1007/s00374-008-0343-x) corrected Equation 2 for the fitted carbon
+    pools.
   nodes:
   - node_id: tropical_forest_a_pendall2008_horizon
     label: tropical forest soil A horizon
@@ -46,48 +35,57 @@ causal_graphs:
     description: The authors explicitly identify the sampled 0-5 and 5-10 cm forest
       intervals as A horizon, separate from their B-horizon and grassland samples.
   - node_id: tropical_forest_a_pendall2008_assayed_mineralization
-    label: Soil-carbon mineralization inferred in root-removed A-horizon incubations
-    node_type: COMMUNITY_PROCESS
-    description: Author interpretation of repeated CO2 production from prepared soil.
-      Microbial and abiotic contributions were not separated by a sterilized-soil
-      comparison.
+    label: CO₂-C production rate in the two root-removed forest topsoil layers
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Production rate determined from headspace CO₂ in the forest A-horizon
+      incubations. Figure 1 normalizes the carbon mass to initial soil carbon and
+      elapsed time.
   - node_id: tropical_forest_a_pendall2008_cumulative_co2
-    label: Carbon dioxide accumulated during 180-day incubation
-    node_type: CHEMICAL
-    description: Integrated measured CO2 production expressed as carbon mass per oven-dry
-      soil mass, separately reported for the two A-horizon intervals.
+    label: Cumulative CO₂-C production over 180 days
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Integrated carbon production in the incubation, reported relative
+      to dry soil mass and initial soil carbon.
   edges:
   - edge_id: tropical_forest_a_pendall2008_context
     subject: tropical_forest_a_pendall2008_horizon
-    predicate: supports_observed_process
+    predicate: was_assayed_for
     object: tropical_forest_a_pendall2008_assayed_mineralization
     evidence:
     - reference: DOI:10.1007/s00374-008-0294-2
       supports: SUPPORT
       evidence_source: LABORATORY
-      notes: Original Methods, Field sampling and soil analyses, explicitly identify
-        the two A-horizon intervals in the tropical forest. Incubation Methods establish
-        the 15 g and 20 g aliquots, three profiles with duplicate subsamples, root
-        removal, 25 C darkness and repeated CO2 assay. Figure 1 separates the two
-        A-horizon series from B-horizon samples. No generic topsoil-to-A-horizon inference
-        is used.
+      notes: Schwendenmann and Pendall collected two distinct mineral A-horizon layers,
+        0–5 and 5–10 cm, from each of three slope-position profiles in a tropical
+        moist forest on Barro Colorado Island in January 2004. They incubated duplicate
+        aliquots of each profile and depth after root removal. Table 1 reports means
+        and standard deviations across the three profiles. The authors measured CO₂
+        in bottle headspace repeatedly over 180 days. In Figure 1, the first forest
+        0–5 cm and 5–10 cm markers are approximately 1.33 and 1.15 mg CO₂-C g⁻¹ initial
+        soil C d⁻¹, respectively. These are readings from the filled square and triangle.
+        The figure gives one standard deviation for three profiles. It gives no test
+        of those specific early rates.
   - edge_id: tropical_forest_a_pendall2008_carbon_dioxide
     subject: tropical_forest_a_pendall2008_assayed_mineralization
-    predicate: produces
+    predicate: was_integrated_to_estimate
     object: tropical_forest_a_pendall2008_cumulative_co2
     evidence:
     - reference: DOI:10.1007/s00374-008-0294-2
       supports: SUPPORT
       evidence_source: LABORATORY
-      notes: Original Table 1 on page 1057, visually inspected with Figure 1, reports
-        cumulative forest A-horizon CO2-C of 1151 plus or minus 479 micrograms per
-        gram oven-dry soil at 0-5 cm and 480 plus or minus 196 at 5-10 cm over 180
-        days (mean plus or minus standard deviation, n=3 profiles). The corresponding
-        fractions of starting C are 2.6 plus or minus 0.8% and 2.0 plus or minus 1.0%.
-        These are separate integrated measurements, not a significant causal depth
-        contrast. The authors interpret them as mineralization; no sterilized-soil
-        partition or exact microbial pathway is established. The inspected erratum
-        corrects a model equation, not these measured endpoints.
+      notes: Linear interpolation between sampled rates and summation of daily amounts
+        yielded cumulative CO₂-C at 180 days. Table 1 gives 1151 ± 479 and 480 ± 196
+        µg C per g oven-dry soil for forest 0–5 and 5–10 cm, respectively. Per gram
+        initial soil C, the corresponding amounts are 28.5 ± 14.4 and 21.3 ± 8.5 mg
+        C. As percentages of initial total C they are 2.6 ± 0.8% and 2.0 ± 1.0%. Both
+        forest A strata share lowercase a in each of the three cumulative columns,
+        so the reported within-forest tests do not distinguish those two layers. Initial
+        total soil C itself differed between depths, at 44.7 ± 14.1 and 23.5 ± 4.7
+        g C per kg soil (lowercase a and b). The two depths came from the same field
+        profiles and were not randomly assigned. Blank jars and removal of roots did
+        not partition the soil CO₂ signal between microbial and abiotic sources. Separate
+        analyses of respired-carbon isotopes used only the upper 0–5 cm layer. The
+        published erratum (DOI:10.1007/s00374-008-0343-x) corrected Equation 2 for
+        the fitted carbon pools.
 - graph_id: uniao_a_lima2023_forest_horizons
   title: Organic carbon and bulk density of two forest A horizons in Rondônia
   description: A forest Plinthosol on the middle slope had a less dense A horizon
@@ -376,4 +374,11 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add measured moisture and carbon mineralization on the Uaupés A horizon.
     Scientific review 20261217T170237Z-uaupes-tropical-a-horizon-respiration.
+  llm_assisted: true
+- timestamp: '2026-12-18T04:16:52Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Connect the measured CO₂-C production rate to its 180-day cumulative estimate,
+    retaining all three reported denominators and their within-forest comparison letters.
+    Scientific review 20261218T041548Z-barro-colorado-a-horizon-cumulative-carbon-dioxide.
   llm_assisted: true
