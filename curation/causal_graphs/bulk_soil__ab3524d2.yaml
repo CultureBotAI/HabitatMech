@@ -39,6 +39,12 @@ curation_history:
   changes: Record the four measured weekly rates and their tested directions in the existing soil
     aggregate graph. Scientific review 20261218T045536Z-haibei-meadow-aggregate-ammonium-and-weekly-nitrate.
   llm_assisted: true
+- timestamp: '2026-12-18T21:44:31Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add a field study of bulk-soil potential enzyme activities and chemistry across four assigned
+    nitrogen rates. Scientific review 20261218T214251Z-sejila-alpine-meadow-bulk-soil-urea-and-enzyme-activities.
+  llm_assisted: true
 causal_graphs:
 - graph_id: meadow_bulk_soil_li2020_ammonium_chloride_response
   title: Ammonium chloride lowered early and increased late net nitrate accumulation in meadow-soil
@@ -237,3 +243,156 @@ causal_graphs:
         partition microbial, residual root or soil-faunal sources, resolve production by depth or
         integrate carbon loss across the growing season. The dataset comprises six morning visits
         to one meadow. Dataset DOI 10.6084/m9.figshare.22357921.v2.
+- graph_id: sejila_field_meadow_bulk_soil_nitrogen_and_potential_enzyme_activities
+  title: Six years of nitrogen addition changed potential enzyme activities and acidity in Mount
+    Sejila meadow bulk soil
+  description: An intermediate addition of nitrogen increased potential β-glucosidase relative to
+    the other three arms, while the highest urease activity occurred at a different nitrogen rate.
+    All added-nitrogen arms had lower pH and lower N-acetylglucosaminidase activity than controls.
+    Two other potential nitrogen-transformation assays had no detectable among-treatment difference
+    within bulk soil. Each treatment had three independently assigned plots at one site. The figures
+    report endpoint means and standard errors in August 2025. The enzyme assays measured potential
+    activity per gram of dry soil. In situ decomposition fluxes and the contribution of any one organism
+    were unmeasured. The illustrated response curves connect four assigned treatment levels.
+  nodes:
+  - node_id: sejila_owner
+    label: meadow bulk soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.0ecf3c076e
+  - node_id: sejila_soil
+    label: Bulk soil sampled in a Mount Sejila alpine meadow
+    node_type: HABITAT
+  - node_id: sejila_treat
+    label: Assigned annual nitrogen addition to field plots
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: sejila_ph
+    label: pH of bulk soil in water
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: sejila_bg
+    label: Potential β-glucosidase activity per gram of dry bulk soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: sejila_ure
+    label: Potential urease activity per gram of dry bulk soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: sejila_nag
+    label: Potential N-acetylglucosaminidase activity per gram of dry bulk soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: sejila_null
+    label: Potential nitrate reductase and denitrifying enzyme activities in bulk soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: sejila_bio
+    label: Fumigation-extraction estimates of microbial biomass carbon and nitrogen in bulk soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: sejila_soc
+    label: Bulk-soil organic carbon concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: sejila_edge_example
+    subject: sejila_owner
+    predicate: has studied example
+    object: sejila_soil
+    evidence:
+    - reference: https://doi.org/10.1186/s40538-026-01025-8
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Methods and Figure 1 locate the field trial in an alpine meadow on Mount Sejila. In
+        August 2025 the investigators collected soil from 0–20 cm at five positions within each plot,
+        separating bulk soil from material tightly adhering to roots. Each plot supplied one bulk-soil
+        composite and one separate rhizosphere composite.
+  - edge_id: sejila_edge_assign
+    subject: sejila_soil
+    predicate: was subject to
+    object: sejila_treat
+    evidence:
+    - reference: https://doi.org/10.1186/s40538-026-01025-8
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: The six-year field experiment began in 2019. In randomized blocks, three 9 m² plots
+        per arm received annual nitrogen additions of 0, 10, 15 or 20 kg N/ha. Water was applied
+        equally to controls. The twelve plots provided twelve bulk-soil composites. Soil figures
+        give means ±SE across the three plots per rate. Lowercase letters compare rates within bulk
+        soil using Tukey tests at P<0.05.
+  - edge_id: sejila_edge_ph
+    subject: sejila_treat
+    predicate: lowered
+    object: sejila_ph
+    evidence:
+    - reference: https://doi.org/10.1186/s40538-026-01025-8
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Figure 2 plots the water-suspension pH means at approximately 5.31, 5.02, 4.94 and 5.02
+        for 0, 10, 15 and 20 kg N/ha/year, respectively. The control has Tukey group a and the three
+        added-nitrogen treatments share b. The compartment × nitrogen interaction for pH was nonsignificant.
+  - edge_id: sejila_edge_bg
+    subject: sejila_treat
+    predicate: changed
+    object: sejila_bg
+    evidence:
+    - reference: https://doi.org/10.1186/s40538-026-01025-8
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: The bulk-soil means in Figure 3 are approximately 340, 670, 400 and 270 nmol/h/g dry
+        soil in the 0, 10, 15 and 20 kg N/ha/year arms, respectively. The Tukey groups b/a/b/b distinguish
+        the intermediate maximum from all other treatments. Nitrogen and compartment main effects
+        were significant and their interaction was nonsignificant. Rhizosphere means shared one group.
+  - edge_id: sejila_edge_ure
+    subject: sejila_treat
+    predicate: changed
+    object: sejila_ure
+    evidence:
+    - reference: https://doi.org/10.1186/s40538-026-01025-8
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Figure 3 gives approximate bulk-soil urease means of 980, 850, 1,220 and 480 µg/day/g
+        dry soil, ordered by increasing N addition. Their b/b/a/c groups distinguish the 15-kg peak
+        and the 20-kg minimum. There was a significant nitrogen × compartment interaction. The rhizosphere
+        maximum was at 10 kg N/ha/year.
+  - edge_id: sejila_edge_nag
+    subject: sejila_treat
+    predicate: lowered
+    object: sejila_nag
+    evidence:
+    - reference: https://doi.org/10.1186/s40538-026-01025-8
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Figure 3 gives approximately 480, 320, 305 and 310 nmol/h/g dry soil for potential N-acetylglucosaminidase
+        across the four rates. The bulk-soil groups are a/b/b/b. The rhizosphere series shared one
+        group. The nitrogen × compartment interaction was significant.
+  - edge_id: sejila_edge_null
+    subject: sejila_treat
+    predicate: showed no detectable within-compartment change in
+    object: sejila_null
+    evidence:
+    - reference: https://doi.org/10.1186/s40538-026-01025-8
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: All four bulk-soil nitrate reductase means share Tukey group a in Figure 3. All four
+        bulk-soil denitrifying enzyme activity means also share a. The same panels give a nitrogen
+        × compartment interaction for each assay. The authors measured potential activity in nmol/h/g
+        dry soil. These assays did not measure a field nitrate-removal rate or gaseous N flux.
+  - edge_id: sejila_edge_bio
+    subject: sejila_treat
+    predicate: affected the measured pools of
+    object: sejila_bio
+    evidence:
+    - reference: https://doi.org/10.1186/s40538-026-01025-8
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Figure 2 gives approximate bulk microbial biomass C means of 760, 1,170, 1,100 and 610
+        mg/kg across increasing rates, with bc/a/ab/c Tukey groups. The 10-kg arm differed from both
+        control and the highest arm. Bulk microbial biomass N means shared a across all four treatments.
+        Both pools were estimated by the difference between fumigated and unfumigated soil extracts,
+        with C and N conversion factors of 0.45 and 0.54.
+  - edge_id: sejila_edge_soc
+    subject: sejila_treat
+    predicate: changed
+    object: sejila_soc
+    evidence:
+    - reference: https://doi.org/10.1186/s40538-026-01025-8
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Figure 2 gives approximately 28, 41, 39 and 19 g organic C/kg bulk soil across increasing
+        nitrogen levels. Groups b/a/a/b distinguish both intermediate rates from control and the
+        highest rate. These dry-soil carbon concentrations are separate from microbial biomass carbon
+        in mg/kg. No field carbon stock or sequestration rate follows directly from the concentration
+        measurements.
