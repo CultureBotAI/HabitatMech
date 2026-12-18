@@ -166,12 +166,14 @@ causal_graphs:
         in the organic field. The sandy field showed no significant redox contrast
         at either depth (Table 1).
 - graph_id: gahai_reserve_meadow_rainfall_and_soil_nitrogen
-  title: Rainfall supplementation, microbial biomass nitrogen and mineral nitrogen
-    in Gahai reserve meadow soil
+  title: Rainfall supplementation, soil water and nitrogen in Gahai reserve meadow
+    soil
   description: At Gahai, plots receiving 25 mm of supplemental rain each week had
     a higher microbial biomass nitrogen assay index and a smaller mineral nitrogen
     stock than ambient plots. On 30 June the covered cores showed a net gain of mineral
-    nitrogen in ambient plots and a net loss in the weekly plots.
+    nitrogen in ambient plots and a net loss in the weekly plots. The weekly rainfall
+    plots also had higher measured soil water content and lower dry bulk density than
+    ambient plots.
   nodes:
   - node_id: gahai_soil
     label: nature reserve meadow soil
@@ -198,6 +200,15 @@ causal_graphs:
     node_type: ENVIRONMENTAL_PARAMETER
     description: Sign of the change in the combined ammonium-N and nitrate-N pools
       during the 15-day field incubation.
+  - node_id: gahai_water
+    label: In situ soil water content in the Gahai wet meadow
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Repeated measurements in the surface soil reported by month on the
+      scale in Figure 1a.
+  - node_id: gahai_density
+    label: Dry bulk density of Gahai meadow soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Dry soil mass per bulk volume of undisturbed ring samples.
   edges:
   - edge_id: gahai_plots
     subject: gahai_soil
@@ -257,6 +268,35 @@ causal_graphs:
         averaging across depths. The panel axes and Methods also disagree between
         g and mg N kg⁻¹ d⁻¹. Both panels support the direction of the difference.
         Table 3 gives F = 6.713, P < 0.01 for the overall treatment-by-depth term.
+  - edge_id: gahai_soil_water_edge
+    subject: gahai_weekly
+    predicate: had higher readings for
+    object: gahai_water
+    evidence:
+    - reference: DOI:10.1038/s41598-023-39267-3
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 1a shows the weekly and ambient schedules in one meadow. In June
+        the plotted weekly/ambient means were about 0.47/0.30 and in October about
+        0.36/0.15 on the published soil-water-content scale. The Methods specify in
+        situ measurements during soil sampling at 0–10 and 10–20 cm. The figure shows
+        one bar per schedule and month, omits the depth breakdown, and prints the
+        unit as m/m³. The Results report an overall increase with rainfall frequency
+        (P < 0.05). They give no June- or October-specific pairwise P values.
+  - edge_id: gahai_soil_density_edge
+    subject: gahai_weekly
+    predicate: decreased
+    object: gahai_density
+    evidence:
+    - reference: DOI:10.1038/s41598-023-39267-3
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: 'Table 1 gives dry bulk density, in g/cm³ (mean ± SE): ambient 1.41 ±
+        0.00 (A), every four weeks 1.38 ± 0.01 (A), every three weeks 1.32 ± 0.02
+        (B), every two weeks 1.19 ± 0.01 (C), and weekly 1.02 ± 0.02 (D). Different
+        letters denote P < 0.05. Ambient and four-weekly plots share a group. The
+        authors oven-dried intact ring samples and reported one value per schedule.
+        They did not give the ring count, collection date or depth for this table.'
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -327,4 +367,10 @@ curation_history:
   changes: Add the soil microbial biomass nitrogen index, areal mineral nitrogen stock
     and sign of late-June net mineralization after weekly rain supplementation. Scientific
     review 20261217T132752Z-gahai-reserve-meadow-soil-rainfall.
+  llm_assisted: true
+- timestamp: '2026-12-18T14:05:00Z'
+  curator: codex-gpt-6
+  action: UPDATE_CAUSAL_GRAPH
+  changes: Add field soil water measurements and ring-core dry bulk density to the
+    Gahai rainfall graph. Scientific review 20261218T140352Z-gahai-wet-meadow-soil-water-and-bulk-density.
   llm_assisted: true
