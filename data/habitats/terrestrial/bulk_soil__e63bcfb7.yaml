@@ -224,6 +224,106 @@ causal_graphs:
       notes: When core material from warmed and control plots was incubated at the
         same temperature and field moisture, the Δ¹⁴C values of carbon dioxide released
         from the two groups were similar. The incubation omitted fresh plant inputs.
+- graph_id: bisley_tropical_forest_bulk_soil_water_and_redox_chemistry
+  title: Water additions, extractable nitrate and ferrous iron in Bisley forest soil
+  description: After 24 days of daily water additions, extractable nitrate was 44%
+    of the concentration in the fluctuating and control treatments. Extractable Fe(II)
+    rose late in the continuously watered plots, while the soil-air oxygen comparison
+    showed no detectable treatment effect.
+  nodes:
+  - node_id: bisley_soil
+    label: tropical forest bulk soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.e2ed60169c
+  - node_id: bisley_water
+    label: Continuous, intermittent and ambient water treatments
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: bisley_moisture
+    label: Volumetric soil water content integrated over 0–20 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: bisley_nitrate
+    label: KCl-extractable nitrate in surface soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: bisley_iron
+    label: Acid-extractable ferrous iron in surface soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: bisley_oxygen
+    label: Oxygen concentration in soil air at 10 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: bisley_water_field
+    subject: bisley_soil
+    predicate: was sampled under
+    object: bisley_water
+    evidence:
+    - reference: DOI:10.1007/s10021-012-9631-2
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In October 2010 the investigators assigned 18 plots within one 20 × 30
+        m area to continuous daily watering, intermittent watering or ambient rainfall.
+        The intermittent treatment had two eight-day watering periods separated by
+        eight days of throughfall exclusion. The experimental units were plots. Three
+        0–20 cm cores formed each plot composite before treatment and at eight-day
+        intervals. The authors did not specify the allocation method or report an
+        arm-specific plot count.
+  - edge_id: bisley_water_moisture
+    subject: bisley_water
+    predicate: changed the time course of
+    object: bisley_moisture
+    evidence:
+    - reference: DOI:10.1007/s10021-012-9631-2
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Volumetric water content integrated over the upper 20 cm was already
+        slightly but significantly higher in the daily-water plots before the experiment.
+        Daily watering kept those soils above field capacity. During the middle eight-day
+        interval Figure 1 shows means of about 0.55 m³/m³ in those plots and near
+        0.40 m³/m³ in the intermittent and ambient plots. The latter two treatments
+        showed a decline and subsequent recovery. The investigators found no increase
+        under intermittent watering relative to the ambient plots.
+  - edge_id: bisley_water_nitrate
+    subject: bisley_water
+    predicate: affected the final concentration of
+    object: bisley_nitrate
+    evidence:
+    - reference: DOI:10.1007/s10021-012-9631-2
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The three treatments had similar initial extractable nitrate. By the
+        final sampling, nitrate approximately doubled in the ambient and intermittent
+        groups. In surface soil from the daily-water plots the final nitrate concentration
+        was 44% of that in the other groups (treatment contrast P < 0.05). Figure
+        2B expresses KCl-extractable nitrate nitrogen relative to pretreatment in
+        µg N/g soil. The 44% refers to final concentrations across treatments.
+  - edge_id: bisley_water_iron
+    subject: bisley_water
+    predicate: affected the late change in
+    object: bisley_iron
+    evidence:
+    - reference: DOI:10.1007/s10021-012-9631-2
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the daily-water plots, HCl-extractable Fe(II) in 0–20 cm soil rose
+        98% in the final sampling interval. The authors identify days 18–25 in the
+        text and report a treatment-by-time interaction (P < 0.05). Figure 2D places
+        the penultimate observation near day 17 and the final one at day 25. The plotted
+        means represent changes from pretreatment, approximately −40 to +260 µg Fe(II)/g
+        soil in these plots. The ambient and intermittent treatments showed little
+        change during that interval.
+  - edge_id: bisley_water_oxygen
+    subject: bisley_water
+    predicate: showed no detectable treatment effect on
+    object: bisley_oxygen
+    evidence:
+    - reference: DOI:10.1007/s10021-012-9631-2
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Soil-air oxygen at 10 cm showed no significant difference attributable
+        to either watering treatment. The fitted nonlinear rise over time was similar
+        across all three groups (P < 0.05). The sensors measured oxygen in the soil
+        atmosphere at 30-minute intervals. Figure 2A plots changes from pretreatment
+        and reports standard errors. These readings leave the oxygen distribution
+        within individual aggregates unresolved.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -285,4 +385,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the depth-resolved bulk-soil study and keep its field response, laboratory
     comparison and inferred carbon source distinct. Scientific review 20261216T231132Z-panama-tropical-bulk-soil-radiocarbon.
+  llm_assisted: true
+- timestamp: '2026-12-18T16:10:58Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add field-tested moisture, nitrate and Fe(II) responses with the measured
+    soil-air oxygen comparison. Scientific review 20261218T160924Z-bisley-tropical-forest-bulk-soil-water-and-redox-chemistry.
   llm_assisted: true
