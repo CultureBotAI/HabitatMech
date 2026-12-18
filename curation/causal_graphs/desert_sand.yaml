@@ -167,6 +167,81 @@ causal_graphs:
       supports: SUPPORT
       notes: The strength of horizontal transport declined with sampling height across the 0–2 m
         layer. The authors report a power-law fit to this profile.
+- graph_id: western_arabian_dune_sand_drying
+  title: Water level, water content and temperature during drying of western Arabian dune sand
+  description: After saturation, the water level stabilized at about 0.97 m below the surface. Water
+    content declined more at 40 cm than at 100 cm, and daily temperature fluctuations were larger
+    near the surface.
+  nodes:
+  - node_id: arabian_sand
+    label: desert sand
+    node_type: HABITAT
+    grounding: ENVO:00005800
+  - node_id: arabian_exposure
+    label: Saturation and subsequent rain-free drying of excavated dune sand
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: arabian_level
+    label: Water level measured in the sand lysimeter
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: arabian_water
+    label: Volumetric water content by depth
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: arabian_temperature
+    label: Sand temperature by depth
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: arabian_dune_field
+    subject: arabian_sand
+    predicate: was studied during
+    object: arabian_exposure
+    evidence:
+    - reference: DOI:10.3390/w7126669
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In summer 2012 the investigators monitored one buried, non-weighing lysimeter filled
+        with excavated and mixed sand from a desert dune in southwestern Saudi Arabia. They wetted
+        the bare sand from below and followed it under natural conditions. The nearby weather station
+        recorded no rainfall. The 14 water-content and temperature sensors between 3 and 100 cm measured
+        positions in this one column.
+  - edge_id: arabian_dune_level
+    subject: arabian_exposure
+    predicate: was followed by a fall and stabilization in
+    object: arabian_level
+    evidence:
+    - reference: DOI:10.3390/w7126669
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Repeated wetting caused seven early fluctuations in the water level recorded by pressure
+        transducers. During subsequent drying the level fell to about 0.85 m below the surface near
+        the end of July and stabilized at about 0.97 m. The authors interpret the final level, reached
+        after about 56 days, as the depth at which evaporation ceased to draw down the water table
+        in this column. Figure 5 depicts water level and includes a gap in August. Evaporation flux
+        was estimated separately.
+  - edge_id: arabian_dune_water
+    subject: arabian_exposure
+    predicate: produced depth-dependent changes in
+    object: arabian_water
+    evidence:
+    - reference: DOI:10.3390/w7126669
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: After wetting, the volumetric water content at 40, 45 and 100 cm was approximately 0.33–0.35
+        m³/m³. At the last plotted visit the sensor readings were approximately 0.17, 0.24 and 0.34
+        m³/m³ at the respective depths (Figure 6C). The 40-cm trace began falling before the 45-cm
+        trace. Values are readings of the measured curves in a single sand column. The paper reports
+        no uncertainty or between-depth test for these endpoints.
+  - edge_id: arabian_dune_temperature
+    subject: arabian_exposure
+    predicate: was accompanied by changes in
+    object: arabian_temperature
+    evidence:
+    - reference: DOI:10.3390/w7126669
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Wetting cooled the initially hot sand. During the subsequent field exposure, the authors
+        report mean diurnal temperature fluctuations of 10–20 °C in the upper 10 cm and 3–7 °C at
+        12–35 cm. Figure 7C shows temperatures close to 35–37 °C at 100 cm after the initial cooling.
+        These measurements describe one depth profile through time.
 curation_history:
 - timestamp: '2026-12-10T21:22:00Z'
   curator: codex-gpt-6
@@ -190,4 +265,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Append the Tazhong field graph and preserve the existing desert-sand study. Scientific
     review 20261216T154124Z-tazhong-desert-sand-field-campaigns.
+  llm_assisted: true
+- timestamp: '2026-12-18T16:27:18Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured water level, moisture and temperature of the dune sand with their respective
+    times and depth scales. Scientific review 20261218T162459Z-western-arabian-dune-sand-water-and-temperature-profiles.
   llm_assisted: true
