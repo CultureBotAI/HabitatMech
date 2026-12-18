@@ -252,6 +252,110 @@ causal_graphs:
       notes: The fungal-to-bacterial PLFA ratio averaged 0.31 ± 0.01 in burned stands
         and 0.34 ± 0.04 in unburned stands (mean ± SE). The field comparison did not
         detect a difference in the ratio (P = 0.285).
+- graph_id: rotflakamyran_tragalidsberget_mineral_soil_traffic_pores_and_conductivity
+  title: Soil pores and saturated hydraulic conductivity in wheel tracks at two Swedish
+    forest clear-cuts
+  description: After six passes by a loaded forestry forwarder, upper mineral soil
+    in the wheel tracks had greater bulk density and lower saturated hydraulic conductivity
+    than soil alongside the tracks. X-ray images showed a smaller and less connected
+    network of large pores. The field team recorded different porosity losses at the
+    two sites.
+  nodes:
+  - node_id: boreal_till_owner
+    label: boreal forest mineral soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.cf61f100c6
+  - node_id: boreal_till_sites
+    label: Upper mineral soil at the Rotflakamyran and Trågalidsberget clear-cuts
+    node_type: HABITAT
+  - node_id: boreal_till_tracks
+    label: Upper mineral soil in wheel tracks after six loaded forwarder passes
+    node_type: HABITAT
+  - node_id: boreal_till_density
+    label: Mean dry bulk density in and beside tracks
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: boreal_till_porosity
+    label: Relative difference in total porosity within each study site
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: boreal_till_structure
+    label: Volume and connectivity of soil pores above 60 µm
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: boreal_till_conductivity
+    label: Saturated hydraulic conductivity of the sampled mineral soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: boreal_till_sites_edge
+    subject: boreal_till_owner
+    predicate: was studied in harvested stands at
+    object: boreal_till_sites
+    evidence:
+    - reference: https://www.skogforsk.se/cd_20210204134328/contentassets/da40fbbc7c384f1e9a42e91d8d022eb5/arbetsrapport-1033-2020_.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The study team sampled mineral soil at two former conifer stands on stony
+        till in northern Sweden. The forest had already been harvested at sampling.
+  - edge_id: boreal_till_passes_edge
+    subject: boreal_till_sites
+    predicate: was sampled in and beside
+    object: boreal_till_tracks
+    evidence:
+    - reference: https://www.cef-cfr.ca/uploads/Colloque/ProgramAndAbstracts-NAFSC_ISFS_2018.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The team collected 71 cores from the upper 5 cm of mineral soil after
+        a 34 Mg loaded forwarder made six passes. Samples from alongside the wheel
+        tracks supplied the comparison.
+  - edge_id: boreal_till_density_edge
+    subject: boreal_till_tracks
+    predicate: had greater mean
+    object: boreal_till_density
+    evidence:
+    - reference: https://www.cef-cfr.ca/uploads/Colloque/ProgramAndAbstracts-NAFSC_ISFS_2018.pdf
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Across both sites, bulk density averaged 1.39 g/cm³ under wheel tracks
+        and 1.13 g/cm³ in the adjacent mineral soil.
+  - edge_id: boreal_till_porosity_edge
+    subject: boreal_till_tracks
+    predicate: had lower
+    object: boreal_till_porosity
+    evidence:
+    - reference: https://www.skogforsk.se/cd_20210204134328/contentassets/da40fbbc7c384f1e9a42e91d8d022eb5/arbetsrapport-1033-2020_.pdf
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Total porosity in the tracks was 24% lower than in adjacent soil at Rotflakamyran
+        and 12% lower at Trågalidsberget.
+  - edge_id: boreal_till_pores_edge
+    subject: boreal_till_tracks
+    predicate: contained a smaller and less connected network of
+    object: boreal_till_structure
+    evidence:
+    - reference: https://www.cef-cfr.ca/uploads/Colloque/ProgramAndAbstracts-NAFSC_ISFS_2018.pdf
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: X-ray tomography showed reduced volume and connectivity of structural
+        pores wider than 60 µm in wheel-track soil.
+  - edge_id: boreal_till_conductivity_edge
+    subject: boreal_till_tracks
+    predicate: had lower
+    object: boreal_till_conductivity
+    evidence:
+    - reference: https://www.cef-cfr.ca/uploads/Colloque/ProgramAndAbstracts-NAFSC_ISFS_2018.pdf
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Saturated hydraulic conductivity in track soil was 70% lower than in
+        soil collected alongside the tracks.
+  - edge_id: boreal_till_mechanism_edge
+    subject: boreal_till_structure
+    predicate: provided a physical explanation for the observed difference in
+    object: boreal_till_conductivity
+    evidence:
+    - reference: https://www.cef-cfr.ca/uploads/Colloque/ProgramAndAbstracts-NAFSC_ISFS_2018.pdf
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The authors attributed the lower conductivity to a smaller, less connected
+        large-pore network on the basis of the core measurements and images. Pore
+        connectivity was not manipulated separately.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -331,4 +435,11 @@ curation_history:
   changes: Add the mineral-soil fungal and bacterial lipid-marker concentrations and
     their ratio from the Västmanland burned and unburned stands. Scientific review
     20261217T102457Z-vastmanland-boreal-mineral-soil-fire.
+  llm_assisted: true
+- timestamp: '2026-12-18T11:01:21Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the wheel-track comparison with sampling depth, site-specific porosity
+    changes and the interpretation supported by the pore images. Scientific review
+    20261218T105940Z-rotflakamyran-and-tragalidsberget-mineral-soil-wheel-tracks.
   llm_assisted: true
