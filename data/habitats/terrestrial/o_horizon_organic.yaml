@@ -114,11 +114,14 @@ causal_graphs:
         comparison establishes induction by iron limitation; recovery does not demonstrate
         cellular iron uptake, mineral weathering or a field production rate.
 - graph_id: rodalund_wood_ash_organic_horizon_phosphorus
-  title: Wood ash increased two phosphorus pools in a boreal forest organic horizon
+  title: Wood ash, repeated fertilization and phosphorus fractions in the Rödålund
+    organic horizon
   description: At Rödålund in northern Sweden, an experiment crossed a single wood
     ash application with a nitrogen fertilization treatment in a Scots pine stand.
     In 2018, investigators sampled the forest floor above the mineral soil and estimated
-    phosphorus speciation using bulk X-ray absorption spectra.
+    phosphorus speciation using bulk X-ray absorption spectra. Repeated fertilization
+    lowered bicarbonate- and oxalate-extractable phosphorus in the forest floor. Ash
+    raised soil pH, and its main effects on both extractable fractions were nonsignificant.
   nodes:
   - node_id: rodalund_boreal_organic_soil
     label: boreal forest soil O horizon
@@ -133,6 +136,18 @@ causal_graphs:
   - node_id: rodalund_aluminum_associated_phosphorus
     label: Estimated concentration of phosphorus adsorbed to aluminum phases in the
       organic horizon
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: rodalund_repeated_fertilizer
+    label: Repeated N fertilization versus unfertilized whole-tree-thinned plots
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: rodalund_olsen_p
+    label: Bicarbonate-extractable phosphorus per dry mass of organic-horizon soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: rodalund_oxalate_p
+    label: Acid oxalate-extractable phosphorus per dry mass of organic-horizon soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: rodalund_soil_ph
+    label: Organic-horizon soil pH measured in water
     node_type: ENVIRONMENTAL_PARAMETER
   edges:
   - edge_id: rodalund_organic_horizon_trial
@@ -169,6 +184,78 @@ causal_graphs:
       notes: Figure 3B reports an ash effect on estimated aluminum-adsorbed phosphorus
         (P = 0.009). The authors give 4.4 mmol P/kg with ash alone, 1.9 with ash and
         nitrogen, 1.2 in the control and 0.7 with nitrogen alone.
+  - edge_id: rodalund_fertilizer_design
+    subject: rodalund_boreal_organic_soil
+    predicate: was_studied_under
+    object: rodalund_repeated_fertilizer
+    evidence:
+    - reference: DOI:10.1016/j.foreco.2022.120432
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At Rödålund, both compared main-plot groups underwent whole-tree thinning.
+        Six plots received repeated N fertilizer and six served as references. The
+        fertilizer also contained dolomite and boron. The investigators split each
+        plot and applied wood ash to one half in 2005. At the August 2018 sampling,
+        ten organic-horizon cores formed one composite per subplot, giving 24 composites
+        nested within 12 main plots.
+  - edge_id: rodalund_fertilizer_olsen_p
+    subject: rodalund_repeated_fertilizer
+    predicate: decreased
+    object: rodalund_olsen_p
+    evidence:
+    - reference: DOI:10.1016/j.foreco.2022.120432
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Results §3.1 and Fig. 1D give Olsen-extractable phosphorus at 3.18, 3.78,
+        1.72 and 1.81 mmol P/kg dry organic-horizon soil in control, ash alone, repeated
+        fertilizer alone and ash plus repeated fertilizer. The split-plot N main effect
+        was P = 0.002.
+  - edge_id: rodalund_fertilizer_oxalate_p
+    subject: rodalund_repeated_fertilizer
+    predicate: decreased
+    object: rodalund_oxalate_p
+    evidence:
+    - reference: DOI:10.1016/j.foreco.2022.120432
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Results §3.1 and Fig. 1C give acid oxalate-extractable phosphorus at
+        11.2, 16.6, 5.6 and 7.8 mmol P/kg dry organic-horizon soil in the control,
+        ash alone, repeated fertilizer alone and combined treatments. The split-plot
+        N main effect was P = 0.016.
+  - edge_id: rodalund_ash_olsen_p
+    subject: rodalund_ash_subplots
+    predicate: had_no_significant_main_effect_on
+    object: rodalund_olsen_p
+    evidence:
+    - reference: DOI:10.1016/j.foreco.2022.120432
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Fig. 1D and Results §3.1 report a nonsignificant main effect of ash on
+        Olsen-P. The mean with ash was approximately 1.2 times the mean without ash
+        across the fertilizer groups.
+  - edge_id: rodalund_ash_oxalate_p
+    subject: rodalund_ash_subplots
+    predicate: had_no_significant_main_effect_on
+    object: rodalund_oxalate_p
+    evidence:
+    - reference: DOI:10.1016/j.foreco.2022.120432
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Fig. 1C and Results §3.1 report a nonsignificant main effect of ash on
+        oxalate-extractable phosphorus. The mean with ash was approximately 1.5 times
+        the mean without ash across the fertilizer groups.
+  - edge_id: rodalund_ash_soil_ph
+    subject: rodalund_ash_subplots
+    predicate: increased
+    object: rodalund_soil_ph
+    evidence:
+    - reference: DOI:10.1016/j.foreco.2022.120432
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 3 reports mean water pH of 4.38, 4.72, 4.40 and 4.52 for control,
+        ash alone, repeated fertilizer alone and combined treatments. Results §3.1
+        reports a 0.22-unit average increase across fertilizer groups with ash (P
+        = 0.048). Investigators measured pH of fresh organic-horizon soil in water.
 - graph_id: simoncouche_boreal_fibric_horizon_temperature_respiration
   title: Temperature and carbon dioxide production by fibric forest-floor soil at
     Simoncouche
@@ -469,4 +556,11 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the site-specific profile-position contrasts for O-horizon soil solution
     aluminium and pH. Scientific review 20261217T222600Z-karkkila-forest-organic-horizon-burial-and-aluminium.
+  llm_assisted: true
+- timestamp: '2026-12-18T09:34:23Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Retain the existing spectral estimates and add directly measured field
+    contrasts for both extractable phosphorus fractions and soil pH. Scientific review
+    20261218T093254Z-rodalund-organic-horizon-extractable-phosphorus.
   llm_assisted: true
