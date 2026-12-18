@@ -23,12 +23,15 @@ source_attestations:
   notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
 causal_graphs:
 - graph_id: muddy_soil_phy2014_biochar_methane_response
-  title: Biochar increases methane production in a prepared muddy paddy-soil model
-  description: One selected clay-soil contrast from Phy et al. 2014. The muddy-soil
-    and rice-paddy-environment graphs refer to the same bottle experiment, not independent
-    evidence. The intervention is a whole biochar amendment; no pH, carbon-substrate
-    or microbial mediator is established. Source terminology and preparation constrain
-    the habitat interpretation.
+  title: Methane accumulation and oxidizable carbon across five biochar rates in prepared
+    paddy clay
+  description: Phy et al. collected paddy soil from 0–15 cm in northeastern Thailand.
+    Their clay material contained 80.26% clay (Table 1). They air-dried the soil before
+    preparing the submerged muddy-soil model. The separate rice-paddy-environment
+    graph cites the same experiment. The researchers randomly allocated three laboratory
+    bottles per amendment rate and texture. The clay comparison used field-equivalent
+    rates of 0, 6.25, 12.50, 18.75 and 25.00 t biochar ha⁻¹. The paper reports no
+    independent field replicates for this clay.
   nodes:
   - node_id: muddy_soil_phy2014_habitat
     label: muddy soil
@@ -39,22 +42,30 @@ causal_graphs:
       soil. The source was air-dried and then submerged for one week before the experiment;
       this does not establish the original field water content.
   - node_id: muddy_soil_phy2014_biochar
-    label: Eucalyptus biochar added to anoxic paddy clay-soil slurry
+    label: 6.25 t ha⁻¹ biochar amendment versus the unamended clay control
     node_type: EXPERIMENTAL_FACTOR
-    description: Phy et al. 2014 compared a reported biochar rate equivalent to 6.25
-      tonnes per hectare with no biochar, in triplicate randomized microcosms. Biochar
-      was made from eucalyptus wood in a conventional kiln at 350 C. Each 60 ml bottle
-      contained muddy soil equivalent to 5 g dry soil plus 15 ml deionized water.
-      Soil had been air-dried, sieved to 2 mm and pre-submerged for one week. Headspaces
-      were flushed with nitrogen; bottles were kept dark. The source does not specify
-      the incubation temperature or the conversion from field rate to bottle mass.
+    description: Lowest nonzero amendment compared with the control in the clay-soil
+      bottles.
   - node_id: muddy_soil_phy2014_methane
-    label: Higher reported cumulative methane production in the clay-soil incubation
+    label: Cumulative methane-C estimated from weekly headspace measurements
     node_type: ENVIRONMENTAL_PARAMETER
-    description: The selected endpoint is the 28-day laboratory estimate measured
-      by gas chromatography. Weekly samples used a 24-hour headspace accumulation
-      after nitrogen flushing. It is not a continuous field flux or proof of a particular
-      methane-producing taxon or pathway.
+    description: The researchers measured bottle headspace methane by gas chromatography
+      after a 24 h accumulation interval each week. Figure 1a gives their cumulative
+      estimate over four weeks in mg CH₄-C kg⁻¹ soil. Each bottle held a known dry-equivalent
+      soil mass. The authors cite an earlier calculation without printing the integration
+      equation. These observations resolve net headspace accumulation. Gross production,
+      methane consumption and field emissions remain unresolved.
+  - node_id: muddy_soil_phy2014_all_clay_amendment_rates
+    label: Five biochar amendment rates in the clay-soil bottles
+    node_type: EXPERIMENTAL_FACTOR
+    description: The researchers randomly allocated three laboratory bottles per amendment
+      rate and texture. The clay comparison used field-equivalent rates of 0, 6.25,
+      12.50, 18.75 and 25.00 t biochar ha⁻¹. The paper reports no independent field
+      replicates for this clay.
+  - node_id: muddy_soil_phy2014_oxidizable_carbon
+    label: Day-28 permanganate-oxidizable carbon concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Operationally measured carbon per kilogram of treated soil.
   edges:
   - edge_id: muddy_soil_phy2014_context
     subject: muddy_soil_phy2014_habitat
@@ -64,10 +75,13 @@ causal_graphs:
     - reference: DOI:10.32115/ijerd.5.1_58
       supports: SUPPORT
       evidence_source: LABORATORY
-      notes: Original Methodology p.59 identifies paddy-field surface soils from northeastern
-        Thailand, preparation of muddy soil and the triplicate randomized anoxic incubation.
-        Table 1 identifies the selected clay sample. Habitat attachment is limited
-        to this prepared soil model; it does not change native habitat identity.
+      notes: Phy et al. collected paddy soil from 0–15 cm in northeastern Thailand.
+        Their clay material contained 80.26% clay (Table 1). They air-dried the soil
+        before preparing the submerged muddy-soil model. The separate rice-paddy-environment
+        graph cites the same experiment. The researchers randomly allocated three
+        laboratory bottles per amendment rate and texture. The clay comparison used
+        field-equivalent rates of 0, 6.25, 12.50, 18.75 and 25.00 t biochar ha⁻¹.
+        The paper reports no independent field replicates for this clay.
   - edge_id: muddy_soil_phy2014_methane_response
     subject: muddy_soil_phy2014_biochar
     predicate: increases
@@ -76,12 +90,59 @@ causal_graphs:
     - reference: DOI:10.32115/ijerd.5.1_58
       supports: SUPPORT
       evidence_source: LABORATORY
-      notes: 'Original Results p.60 and visually inspected Figure 1a p.61: the 6.25
-        tonnes-per-hectare treatment has higher reported cumulative methane production
-        than the no-biochar control within clay soil. Different lowercase letter groups
-        indicate P<0.01; bars show standard errors. No exact effect size is transcribed.
-        Other textures and rates differ, so no universal direction, microbial mediator
-        or isolated pH mechanism is inferred.'
+      notes: The clay control and 6.25 t ha⁻¹ treatment gave approximately 1.3 and
+        19.4 mg CH₄-C kg⁻¹ soil by day 28 (Figure 1a). Their lowercase letters e and
+        a differed at P < 0.01 by Duncan’s test. The bars show means ± SE of three
+        laboratory bottles. The researchers measured bottle headspace methane by gas
+        chromatography after a 24 h accumulation interval each week. Figure 1a gives
+        their cumulative estimate over four weeks in mg CH₄-C kg⁻¹ soil. Each bottle
+        held a known dry-equivalent soil mass. The authors cite an earlier calculation
+        without printing the integration equation. These observations resolve net
+        headspace accumulation. Gross production, methane consumption and field emissions
+        remain unresolved.
+  - edge_id: muddy_soil_phy2014_five_rate_context
+    subject: muddy_soil_phy2014_habitat
+    predicate: has_studied_amendment_series
+    object: muddy_soil_phy2014_all_clay_amendment_rates
+    evidence:
+    - reference: DOI:10.32115/ijerd.5.1_58
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Phy et al. collected paddy soil from 0–15 cm in northeastern Thailand.
+        Their clay material contained 80.26% clay (Table 1). They air-dried the soil
+        before preparing the submerged muddy-soil model. The separate rice-paddy-environment
+        graph cites the same experiment. The researchers randomly allocated three
+        laboratory bottles per amendment rate and texture. The clay comparison used
+        field-equivalent rates of 0, 6.25, 12.50, 18.75 and 25.00 t biochar ha⁻¹.
+        The paper reports no independent field replicates for this clay.
+  - edge_id: muddy_soil_phy2014_methane_dose_series
+    subject: muddy_soil_phy2014_all_clay_amendment_rates
+    predicate: showed_a_nonmonotonic_response_in
+    object: muddy_soil_phy2014_methane
+    evidence:
+    - reference: DOI:10.32115/ijerd.5.1_58
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: In Figure 1a the five clay means were approximately 1.3, 19.4, 4.3, 5.6
+        and 7.5 mg CH₄-C kg⁻¹ soil in ascending amendment order. The largest estimate
+        occurred at 6.25 t ha⁻¹. It fell at 12.50 and rose over the last two rates.
+        Lowercase letters e, a, d, c and b distinguish all five means at P < 0.01
+        (Duncan’s test, bars ± SE). The Results give 5.63 as the amended clay minimum.
+        The plotted 12.50 t ha⁻¹ mean is near 4.3.
+  - edge_id: muddy_soil_phy2014_oxidizable_carbon_comparison
+    subject: muddy_soil_phy2014_all_clay_amendment_rates
+    predicate: had_no_detected_treatment_effect_on
+    object: muddy_soil_phy2014_oxidizable_carbon
+    evidence:
+    - reference: DOI:10.32115/ijerd.5.1_58
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Figure 1b gives approximately 1,800, 1,700, 1,780, 1,890 and 1,850 mg
+        permanganate-oxidizable C kg⁻¹ soil across the five clay groups at day 28
+        (means ± SE). The Results report no detected treatment effect on this clay
+        endpoint. Uppercase A in each group describes the comparison across textures
+        at that amendment rate. These measurements do not establish a carbon mediator
+        for the methane response.
 - graph_id: behera_field_puddling_soil_physical_response
   title: Depth, settled-soil fraction and penetration resistance after field puddling
   description: Two passes of the same peg puddler produced a deeper muddy layer, a
@@ -329,4 +390,11 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the measured field treatment contrasts and retain the scale of each
     hydraulic endpoint. Scientific review 20261217T190841Z-ludhiana-muddy-soil-puddling-and-percolation.
+  llm_assisted: true
+- timestamp: '2026-12-18T08:15:54Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Use a neutral methane accumulation endpoint, retain the supported low-rate
+    comparison and add the full dose response alongside the separate oxidizable-carbon
+    measurement. Scientific review 20261218T081505Z-thai-muddy-clay-amendment-and-net-methane.
   llm_assisted: true
