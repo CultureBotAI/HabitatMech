@@ -102,6 +102,113 @@ causal_graphs:
       supports: SUPPORT
       notes: At CPT-6 the wetting front stayed in the upper metre throughout the experiment. At CPT-7
         the investigators also recorded increasing water content at depths of 1–2 m.
+- graph_id: salmon_gums_vadose_zone_soil_profiles_and_modelled_acidification
+  title: Mineral horizons, soil pH and modelled acidification in the Salmon Gums vadose zone
+  description: At Salmon Gums, field profiles exposed calcareous upper B horizons and colour changes
+    near roots. Five historical soil profiles showed alkaline upper horizons and acidic conditions
+    at depth. A separate geochemical model explored how specified calcium oxalate and iron reactions
+    could produce an acidic solution.
+  nodes:
+  - node_id: sgvz_owner
+    label: vadose zone
+    node_type: HABITAT
+    grounding: ENVO:00000328
+  - node_id: sgvz_profiles
+    label: Unsaturated field profiles at Salmon Gums
+    node_type: HABITAT
+  - node_id: sgvz_carbonate
+    label: Calcareous upper B horizons with locally coated calcite nodules
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: sgvz_gley
+    label: Gley colours adjacent to some roots
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: sgvz_depth
+    label: Depth below ground in five historical Salmon Gums soil profiles
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: sgvz_ph
+    label: Soil pH by depth in the historical profiles
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: sgvz_model
+    label: Prescribed calcium oxalate and iron reactions in a soil-water model
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: sgvz_result
+    label: Final pH of the simulated soil solution
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: sgvz_scope_edge
+    subject: sgvz_owner
+    predicate: was investigated in the
+    object: sgvz_profiles
+    evidence:
+    - reference: https://api.research-repository.uwa.edu.au/ws/portalfiles/portal/8984996/Lillicrap_Adam_2016_.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Lillicrap examined unsaturated profiles in the Salmon Gums area of Western Australia.
+        The modern field sites stood approximately 3–6 m above the water table.
+  - edge_id: sgvz_carbonate_edge
+    subject: sgvz_profiles
+    predicate: contained
+    object: sgvz_carbonate
+    evidence:
+    - reference: https://api.research-repository.uwa.edu.au/ws/portalfiles/portal/8984996/Lillicrap_Adam_2016_.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Profiles described at sites with acidic groundwater had a calcareous upper B horizon.
+        Some contained calcite nodules with red, orange or brown coatings interpreted in the field
+        as ferric minerals.
+  - edge_id: sgvz_gley_edge
+    subject: sgvz_profiles
+    predicate: displayed
+    object: sgvz_gley
+    evidence:
+    - reference: https://api.research-repository.uwa.edu.au/ws/portalfiles/portal/8984996/Lillicrap_Adam_2016_.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Along some roots, red and orange soil colours graded into gley colours. The author interpreted
+        the colours as evidence consistent with locally reducing conditions. No direct redox potential
+        or flow velocity is given for these roots.
+  - edge_id: sgvz_historical_edge
+    subject: sgvz_owner
+    predicate: was studied using historical soils sampled across a range of
+    object: sgvz_depth
+    evidence:
+    - reference: https://api.research-repository.uwa.edu.au/ws/portalfiles/portal/8984996/Lillicrap_Adam_2016_.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The author used five historical profiles from areas of acidic groundwater to examine
+        soil chemistry by depth during the period of land clearing.
+  - edge_id: sgvz_ph_edge
+    subject: sgvz_depth
+    predicate: was associated with the vertical pattern in
+    object: sgvz_ph
+    evidence:
+    - reference: https://api.research-repository.uwa.edu.au/ws/portalfiles/portal/8984996/Lillicrap_Adam_2016_.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The author compared five historical Salmon Gums profiles from the 1930s. In Figure 4.12,
+        the mean soil pH rises to about 8.5 within the first metre and is about 4 at 4 m. Individual
+        profiles end at different depths.
+  - edge_id: sgvz_model_edge
+    subject: sgvz_profiles
+    predicate: motivated a separate simulation using
+    object: sgvz_model
+    evidence:
+    - reference: https://api.research-repository.uwa.edu.au/ws/portalfiles/portal/8984996/Lillicrap_Adam_2016_.pdf
+      evidence_source: COMPUTATIONAL
+      supports: SUPPORT
+      notes: Appendix A3 describes an uncalibrated plausibility test based on the observed soil-profile
+        features.
+  - edge_id: sgvz_result_edge
+    subject: sgvz_model
+    predicate: determined the model output for
+    object: sgvz_result
+    evidence:
+    - reference: https://api.research-repository.uwa.edu.au/ws/portalfiles/portal/8984996/Lillicrap_Adam_2016_.pdf
+      evidence_source: COMPUTATIONAL
+      supports: SUPPORT
+      notes: The uncalibrated PHREEQC model coupled calcium oxalate and iron reactions with subsequent
+        oxidation. In Appendix A3, initial calcium oxalate additions greater than 0.5 mmol/L yielded
+        final solution pH values of 3.8 or less.
 curation_history:
 - timestamp: '2026-12-12T13:17:53Z'
   curator: codex-gpt-6
@@ -126,4 +233,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the Hanford line-source infiltration experiment to the vadose zone record. Scientific
     review 20261216T013526Z-hanford-vadose-zone-infiltration.
+  llm_assisted: true
+- timestamp: '2026-12-18T04:01:44Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Salmon Gums field evidence, the five historical pH profiles and the explicitly
+    modelled pH response to the vadose-zone overlay. Scientific review 20261218T040022Z-salmon-gums-vadose-zone-soil-chemistry.
   llm_assisted: true
