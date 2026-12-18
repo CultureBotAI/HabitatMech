@@ -230,6 +230,104 @@ causal_graphs:
         term had P = 0.086 and the field-treatment by laboratory-amendment interaction
         P = 0.559. The nonsignificant laboratory effect differs from the long-term
         field treatment comparison.
+- graph_id: cors_fochno_peat_pore_structure_and_air_bubble_release
+  title: Air-bubble release and pore arrangement in two Cors Fochno wetland peat samples
+  description: Two peat blocks with similar average detectable porosity differed in
+    the depths of their large pores and the size and timing of air releases during
+    repeated injections. Each moss contributed one field block.
+  nodes:
+  - node_id: cfp_owner
+    label: wetland peat soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.bcbbbfaedc
+  - node_id: cfp_blocks
+    label: Two field-collected peat blocks receiving repeated air injections
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: cfp_bubble
+    label: Volume of individual air bubbles leaving the peat
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: cfp_volume
+    label: Volume of air released per five seconds
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: cfp_extreme
+    label: Frequency and volume contribution of large release events
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: cfp_area
+    label: Image-detectable porosity of horizontal peat slices
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: cfp_profile
+    label: Depth distribution of large pores within each peat block
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: cfp_experiment_edge
+    subject: cfp_owner
+    predicate: supplied peat for
+    object: cfp_blocks
+    evidence:
+    - reference: DOI:10.1002/2015JG003289
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Researchers took one near-surface peat block formed from each of two
+        Sphagnum species at Cors Fochno in west Wales. They supplied air at a fixed
+        rate in ten runs per block and measured gas leaving the peat.
+  - edge_id: cfp_size_edge
+    subject: cfp_blocks
+    predicate: differed in
+    object: cfp_bubble
+    evidence:
+    - reference: DOI:10.1002/2015JG003289
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: For the S. magellanicum block, 2,972 bubbles had an estimated mean volume
+        of 0.052 mL and a range of 0.0008–0.5233 mL. For S. pulchrum, 5,615 bubbles
+        averaged 0.025 mL and ranged from 0.0008 to 0.3429 mL. Volumes were estimated
+        from two imaged axes.
+  - edge_id: cfp_release_edge
+    subject: cfp_blocks
+    predicate: differed in
+    object: cfp_volume
+    evidence:
+    - reference: DOI:10.1002/2015JG003289
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Mean air release per 5 seconds was 2.30 mL (SD 1.14) for S. magellanicum
+        and 1.65 mL (SD 0.60) for S. pulchrum. The release-frequency distributions
+        contained 536 and 534 observations, respectively. The peat-free apparatus
+        averaged 1.5 mL per 5 seconds.
+  - edge_id: cfp_tail_edge
+    subject: cfp_blocks
+    predicate: differed in
+    object: cfp_extreme
+    evidence:
+    - reference: DOI:10.1002/2015JG003289
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: With 3.23 mL as the pooled 90th-percentile cutoff, 20% of 349 time-series
+        release events accounted for 36% of released air in the S. magellanicum block.
+        In the S. pulchrum block, 2% of 446 events accounted for 4%. These counts
+        refer specifically to the time-series analysis.
+  - edge_id: cfp_porosity_edge
+    subject: cfp_blocks
+    predicate: had measured
+    object: cfp_area
+    evidence:
+    - reference: DOI:10.1002/2015JG003289
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Average detectable porosity over the four slices was 23% for S. magellanicum
+        and 22% for S. pulchrum. Imaging missed pores with cross-sectional areas below
+        0.004 mm².
+  - edge_id: cfp_layers_edge
+    subject: cfp_blocks
+    predicate: differed in
+    object: cfp_profile
+    evidence:
+    - reference: DOI:10.1002/2015JG003289
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The uppermost S. magellanicum slice contained more large pores than the
+        three deeper slices. In the S. pulchrum block, small pores dominated the two
+        shallower slices and the two deeper slices contained large openings.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -295,4 +393,10 @@ curation_history:
   changes: Classify the measured CO₂ and methane yields as environmental parameters,
     include their respective carbon-mass units, and document the sign and moisture–oxygen
     dependence of the observed changes. Scientific review 20261218T031330Z-alaska-peat-core-temperature-and-signed-gas-yields.
+  llm_assisted: true
+- timestamp: '2026-12-18T18:06:16Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the paired peat-block observations for bubble transport and depth-resolved
+    pore structure. Scientific review 20261218T180403Z-cors-fochno-wetland-peat-pore-structure-and-bubble-release.
   llm_assisted: true
