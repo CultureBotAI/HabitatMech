@@ -34,6 +34,12 @@ curation_history:
     data and classify the measured total gas rate as a quantitative environmental endpoint. Scientific
     review 20261218T025320Z-stordalen-litter-and-palsa-peat-derived-carbon.
   llm_assisted: true
+- timestamp: '2026-12-18T14:17:12Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Extend the palsa thaw graph with the waterlogged treatment, the measured surface flux
+    response and the internal concentration maximum. Scientific review 20261218T141621Z-kilpisjarvi-raised-water-table-and-peat-nitrous-oxide.
+  llm_assisted: true
 causal_graphs:
 - graph_id: palsa_soil_ayala2025_litter_co2_response
   title: Ground sedge litter and total carbon dioxide production in active-layer palsa peat
@@ -103,11 +109,11 @@ causal_graphs:
         Peat-derived and litter-derived quantities were separately estimated by isotopic partitioning.
         Field gas flux and specific biological pathways remain unresolved.
 - graph_id: finnish_palsa_peat_thaw_depth_and_nitrous_oxide_flux
-  title: Surface nitrous oxide flux increased as thaw entered previously frozen palsa peat
-  description: Intact peat cores from a palsa in Finnish Lapland thawed progressively from the surface
-    downward in a chamber. Voigt et al. compared surface gas flux during thaw of the active layer
-    and later thaw of the underlying permafrost. The two comparisons here concern cores kept at their
-    natural water-table level.
+  title: Water table, peat-profile nitrous oxide and surface emissions during palsa thaw
+  description: Voigt et al. progressively thawed intact peat cores from one palsa in Finnish Lapland.
+    Surface nitrous oxide flux increased when thaw entered formerly frozen peat in the cores at their
+    natural water table. Cores with a raised water table showed no comparable surface pulse, although
+    nitrous oxide accumulated within the wet peat.
   nodes:
   - node_id: finnish_thaw_palsa_soil
     label: palsa soil
@@ -121,6 +127,15 @@ causal_graphs:
     node_type: ENVIRONMENTAL_PARAMETER
   - node_id: finnish_palsa_vegetated_flux
     label: Surface nitrous oxide flux from vegetated palsa peat cores
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: finnish_palsa_wet_treatment
+    label: Raised water table during progressive thaw of intact peat cores
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: finnish_palsa_wet_flux
+    label: Surface nitrous oxide flux from cores with raised water tables
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: finnish_palsa_wet_profile
+    label: Nitrous oxide concentration within wet bare peat
     node_type: ENVIRONMENTAL_PARAMETER
   edges:
   - edge_id: finnish_palsa_thaw_experiment
@@ -156,6 +171,40 @@ causal_graphs:
       notes: Mean flux from the four vegetated cores at the natural water table rose from 0.14 to
         0.20 mg N₂O m⁻² d⁻¹. The authors measured emissions at the core surface through successive
         thaw phases.
+  - edge_id: finnish_palsa_wet_design
+    subject: finnish_thaw_palsa_soil
+    predicate: was studied under
+    object: finnish_palsa_wet_treatment
+    evidence:
+    - reference: PMID:28559346
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Original Methods and Figure 1. Water tables were raised to 5–10 cm below the surface in
+        four bare and four vegetated cores. Cores retained their surface vegetation or natural bare
+        cover throughout 33 weeks of progressive thaw.
+  - edge_id: finnish_palsa_wet_emission
+    subject: finnish_palsa_wet_treatment
+    predicate: showed no clear thaw-induced pulse in
+    object: finnish_palsa_wet_flux
+    evidence:
+    - reference: PMID:28559346
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Results and Figures 1–2. Surface chambers sampled two to three times a week showed no
+        distinct emission peak when thaw reached formerly frozen peat under raised water tables. Each
+        wet treatment contained four cores. This observation concerns the timing of surface flux.
+  - edge_id: finnish_palsa_wet_accumulation
+    subject: finnish_palsa_wet_treatment
+    predicate: was accompanied by
+    object: finnish_palsa_wet_profile
+    evidence:
+    - reference: PMID:28559346
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Soil Processes Regulating N₂O Emissions; Figure 3A and caption. Within wet bare peat,
+        the authors report up to 836 ppm N₂O near 40 cm in the lower active layer. They place this
+        internal maximum against an atmospheric concentration of 0.3 ppm. The vertical profiles combine
+        measured depths with interpolation.
 - graph_id: stordalen_intact_palsa_soil_depth_water_and_iron
   title: Water content and porewater chemistry with depth in intact palsa soil
   description: At one intact palsa in Stordalen Mire, the organic active layer held more water at
