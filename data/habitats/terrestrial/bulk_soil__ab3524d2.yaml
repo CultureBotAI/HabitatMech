@@ -15,14 +15,12 @@ source_attestations:
   source_path: Environmental > Terrestrial > Soil > Meadow > Bulk soil
 causal_graphs:
 - graph_id: meadow_bulk_soil_li2020_ammonium_chloride_response
-  title: Ammonium chloride increases fourth-week net nitrate accumulation in meadow-soil
-    aggregates
-  description: A laboratory incubation of root-removed soil from a Haibei alpine meadow
-    compares ammonium chloride supplying 10 mg N per kg with no nitrogen addition
-    in the 2-4 mm aggregate fraction. The selected response is greater net nitrate-N
-    accumulation during the fourth incubation week. This is one prepared bulk-soil
-    fraction and time interval, not a whole-field nitrification rate, a universal
-    response over time, or an isolated microbial pathway.
+  title: Ammonium chloride lowered early and increased late net nitrate accumulation
+    in meadow-soil aggregates
+  description: In 2–4 mm aggregates from a Qinghai alpine meadow, the effect of ammonium
+    chloride on net extractable nitrate accumulation changed over four weeks. Compared
+    with unamended aggregates, the treated soil accumulated nitrate more slowly in
+    weeks one and two and faster in week four.
   nodes:
   - node_id: meadow_bulk_soil_li2020_soil
     label: meadow bulk soil
@@ -44,14 +42,11 @@ causal_graphs:
       randomization was not stated. This complete salt treatment does not isolate
       ammonium from chloride effects.
   - node_id: meadow_bulk_soil_li2020_net_nitrate_rate
-    label: Fourth-week net extractable nitrate-N accumulation rate
+    label: Weekly net extractable nitrate-N accumulation rate in 2–4 mm aggregates
     node_type: ENVIRONMENTAL_PARAMETER
-    description: Nitrate-N concentration difference between days 21 and 28 divided
-      by the seven-day interval, measured after extracting 10 g wet soil with 50 mL
-      of 2 M KCl. The paper calls this net nitrification rate. It is a net nitrate-pool
-      response, not gross nitrification, a resolved enzyme flux or a particular taxon
-      activity. Repeated weekly samples from replicate bottles are not independent
-      field replicates.
+    description: Change in extracted nitrate-N concentration across each seven-day
+      interval, expressed as mg nitrate-N kg⁻¹ aggregate d⁻¹. Each of three field
+      sampling points supplied soil to a laboratory replicate.
   edges:
   - edge_id: meadow_bulk_soil_li2020_context
     subject: meadow_bulk_soil_li2020_soil
@@ -67,21 +62,25 @@ causal_graphs:
         provides experimental context, not a cause of treatment application.'
   - edge_id: meadow_bulk_soil_li2020_nitrate_response
     subject: meadow_bulk_soil_li2020_amendment
-    predicate: increases
+    predicate: lowered_in_weeks_one_and_two_and_increased_in_week_four
     object: meadow_bulk_soil_li2020_net_nitrate_rate
     evidence:
     - reference: PMID:31938575
       supports: SUPPORT
       evidence_source: LABORATORY
-      notes: 'Original Results and visually inspected Figure 2H: in the 2-4 mm fraction
-        during the fourth week, the NH4Cl treatment has uppercase A and no-N control
-        B, supporting the within-size difference by the reported Tukey comparison
-        at P<0.05; n=3 and mean +/- SE. Lowercase letters compare aggregate sizes
-        and are not the selected contrast. Earlier weeks do not show a uniformly positive
-        treatment response. No exact pairwise P value or effect size is assigned.
-        The experiment did not characterize the microbial community; porosity correlations,
-        oxygen explanations, nitrifier identity, enzyme mediation, nitrate leaching
-        and field flux are not represented.'
+      notes: On the high-dose panels, Figure 2B and 2D give different uppercase groups
+        (control A, ammonium B) during days 0–7 and 7–14. Panel F gives A/A during
+        days 14–21, and panel H gives B/A during days 21–28. Letters compare the N
+        treatments within a size class using Tukey tests at P < 0.05. Lowercase letters
+        compare aggregate sizes.
+    - reference: DOI:10.7717/peerj.8230/supp-2
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Supplemental Information 2, 2–4 mm columns B, H, N and T, rows 3–5 and
+        9–11. The four weekly control versus ammonium chloride rates were 1.041 ±
+        0.101 versus 0.696 ± 0.048, 0.809 ± 0.082 versus 0.240 ± 0.158, 0.531 ± 0.025
+        versus 0.620 ± 0.073, and 0.498 ± 0.030 versus 0.751 ± 0.091 mg nitrate-N
+        kg⁻¹ aggregate d⁻¹ (arithmetic mean ± SE, three replicates).
 - graph_id: damxung_meadow_bulk_soil_warming_and_nutrient_partitioning
   title: Five years of field warming and nutrient partitioning in Damxung meadow soil
   description: Randomized open-top chamber plots were compared with ambient plots.
@@ -293,4 +292,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the field profile warming and the observed root-excluded soil CO₂ flux
     comparison. Scientific review 20261217T151138Z-haibei-meadow-bulk-soil-profile-warming.
+  llm_assisted: true
+- timestamp: '2026-12-18T04:57:11Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Record the four measured weekly rates and their tested directions in the
+    existing soil aggregate graph. Scientific review 20261218T045536Z-haibei-meadow-aggregate-ammonium-and-weekly-nitrate.
   llm_assisted: true
