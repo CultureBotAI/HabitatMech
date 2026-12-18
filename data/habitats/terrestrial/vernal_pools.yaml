@@ -211,6 +211,87 @@ causal_graphs:
         comparison gave F₂,₂₁ = 4.6, P = 0.02. Figure 4B shows the 95% interval for
         created pools below the natural reference, with the interval for naturally
         invaded pools including zero.
+- graph_id: jennings_woods_vernal_basin_soil_redox_lags
+  title: Soil redox lags after drying and reflooding in a Jennings Woods vernal pool
+  description: Barczok et al. followed soil redox potential at eight depths from 2
+    to 48 cm in shallow and deep positions within a forested seasonal pond at Jennings
+    Woods, Ohio, in 2018. The electrodes recorded at ten-minute intervals. The shallow
+    water level was estimated from the deep-site sensor and the elevation difference.
+    After surface water disappeared in July, soil at 4 cm crossed the authors’ 300
+    mV threshold after five days in the shallow basin and 21 days in the deep basin.
+    Time was counted from the respective local drying date, July 9 and July 14. Following
+    the July drawdown in the shallow basin, soil at 20 cm took seven days to cross
+    300 mV and soil at 30 cm took 15 days. Soil at 48 cm stayed below the threshold
+    throughout monitoring.
+  nodes:
+  - node_id: jws_owner
+    label: vernal pool wetland soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.30027d024a
+  - node_id: jws_factor
+    label: Summer drawdown and autumn reflooding in one Ohio vernal pond
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: jws_positions
+    label: Days until soil redox potential rose above 300 mV at 4 cm depth
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: jws_soil_depth
+    label: Days until soil redox potential rose above 300 mV deeper in the shallow
+      basin
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: jws_rewetting
+    label: Delay before soil redox potential fell below 300 mV at 8 cm in the shallow
+      basin
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: jws_design_edge
+    subject: jws_owner
+    predicate: was studied under
+    object: jws_factor
+    evidence:
+    - reference: DOI:10.3389/fenvs.2023.1114814
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Barczok et al. followed soil redox potential at eight depths from 2 to
+        48 cm in shallow and deep positions within a forested seasonal pond at Jennings
+        Woods, Ohio, in 2018. The electrodes recorded at ten-minute intervals. The
+        shallow water level was estimated from the deep-site sensor and the elevation
+        difference.
+  - edge_id: jws_positions_edge
+    subject: jws_factor
+    predicate: was followed after drying by different delays at the two positions
+      for
+    object: jws_positions
+    evidence:
+    - reference: DOI:10.3389/fenvs.2023.1114814
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: After surface water disappeared in July, soil at 4 cm crossed the authors’
+        300 mV threshold after five days in the shallow basin and 21 days in the deep
+        basin. Time was counted from the respective local drying date, July 9 and
+        July 14.
+  - edge_id: jws_soil_depth_edge
+    subject: jws_factor
+    predicate: was followed after drying by a depth-dependent delay in
+    object: jws_soil_depth
+    evidence:
+    - reference: DOI:10.3389/fenvs.2023.1114814
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Following the July drawdown in the shallow basin, soil at 20 cm took
+        seven days to cross 300 mV and soil at 30 cm took 15 days. Soil at 48 cm stayed
+        below the threshold throughout monitoring.
+  - edge_id: jws_rewetting_edge
+    subject: jws_factor
+    predicate: showed different delays across the two September reflooding events
+      for
+    object: jws_rewetting
+    evidence:
+    - reference: DOI:10.3389/fenvs.2023.1114814
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At 8 cm in the shallow basin, the soil crossed below 300 mV four days
+        after the first September reflooding and two days after the second. These
+        were repeated events at one profile.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -262,4 +343,10 @@ curation_history:
   changes: Add the April 2011 comparison of created and natural vernal-pool basin
     soil carbon at Travis Air Force Base, based on the measured field soil and original
     data (PMID:34804465). Scientific review 20261217T041342Z-travis-vernal-pool-bottom-soil.
+  llm_assisted: true
+- timestamp: '2026-12-18T00:27:47Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the study-specific comparisons and reference each measured endpoint.
+    Scientific review 20261218T002735Z-jennings-woods-vernal-pool-soil-redox-lags.
   llm_assisted: true
