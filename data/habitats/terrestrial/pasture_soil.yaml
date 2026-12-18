@@ -405,6 +405,119 @@ causal_graphs:
         pasture soil than in either fertilized group. Figure 2 reports µg p-nitrophenol
         released per g dry soil per hour in an assay of collected soil (three-rate
         F=6.44, P=.032). The assay gives potential activity under the test conditions.
+- graph_id: southern_amazon_pasture_soil_and_grass_trace_elements
+  title: Soil trace elements and grass concentrations on eight southern Amazon beef
+    pastures
+  description: The study quantified extractable and pseudototal soil pools and reported
+    positive soil–grass mercury and selenium associations on eight pastures.
+  nodes:
+  - node_id: amazon_pasture_owner
+    label: pasture soil
+    node_type: HABITAT
+    grounding: ENVO:00005773
+  - node_id: amazon_pasture_samples
+    label: Surface pasture soil to 20 cm at the eight sampled farms
+    node_type: HABITAT
+  - node_id: amazon_pasture_extract
+    label: Mehlich-1 extractable iron, manganese, zinc and copper per kilogram of
+      soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: amazon_pasture_fraction
+    label: Mehlich-1 extractable share of each element’s acid-digestion pseudototal
+      concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: amazon_pasture_shg
+    label: Pseudototal mercury concentration in pasture soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: amazon_pasture_ghg
+    label: Mercury concentration in grass from the sampled pastures
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: amazon_pasture_sse
+    label: Pseudototal selenium concentration in pasture soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: amazon_pasture_gse
+    label: Selenium concentration in grass from the sampled pastures
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: amazon_pasture_field_edge
+    subject: amazon_pasture_owner
+    predicate: was represented by
+    object: amazon_pasture_samples
+    evidence:
+    - reference: DOI:10.1021/acs.jafc.4c12513
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Investigators sampled eight beef pastures in the southern Brazilian Amazon
+        during the October 2021–March 2022 rainy season. Each of the 24 surface-soil
+        composites combined three subsamples from 0–20 cm. Soil and grass were sampled
+        on the farms. Soil Hg and Se were measured after acid digestion.
+  - edge_id: amazon_pasture_avail_edge
+    subject: amazon_pasture_samples
+    predicate: yielded measured levels of
+    object: amazon_pasture_extract
+    evidence:
+    - reference: DOI:10.1021/acs.jafc.4c12513
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Acid digestion and ICP-MS yielded pseudototal soil concentrations. Separate
+        Mehlich-1 extractions yielded mean ± SD concentrations of Fe 81.71 ± 13.57,
+        Mn 21.53 ± 13.11, Zn 0.58 ± 0.21 and Cu 0.57 ± 0.36 mg/kg.
+  - edge_id: amazon_pasture_fractions_edge
+    subject: amazon_pasture_extract
+    predicate: was reported relative to the pseudototal soil pool as
+    object: amazon_pasture_fraction
+    evidence:
+    - reference: DOI:10.1021/acs.jafc.4c12513
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The extractable fractions averaged 0.3 ± 0.2% of pseudototal Fe, 10.8
+        ± 3.0% of Mn, 3.6 ± 1.3% of Zn and 8.1 ± 5.1% of Cu (mean ± SD).
+  - edge_id: amazon_pasture_soil_hg_edge
+    subject: amazon_pasture_samples
+    predicate: were analyzed for
+    object: amazon_pasture_shg
+    evidence:
+    - reference: DOI:10.1021/acs.jafc.4c12513
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Investigators sampled eight beef pastures in the southern Brazilian Amazon
+        during the October 2021–March 2022 rainy season. Each of the 24 surface-soil
+        composites combined three subsamples from 0–20 cm. Soil and grass were sampled
+        on the farms. Soil Hg and Se were measured after acid digestion.
+  - edge_id: amazon_pasture_soil_se_edge
+    subject: amazon_pasture_samples
+    predicate: were analyzed for
+    object: amazon_pasture_sse
+    evidence:
+    - reference: DOI:10.1021/acs.jafc.4c12513
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Investigators sampled eight beef pastures in the southern Brazilian Amazon
+        during the October 2021–March 2022 rainy season. Each of the 24 surface-soil
+        composites combined three subsamples from 0–20 cm. Soil and grass were sampled
+        on the farms. Soil Hg and Se were measured after acid digestion.
+  - edge_id: amazon_pasture_hg_edge
+    subject: amazon_pasture_shg
+    predicate: was positively associated with
+    object: amazon_pasture_ghg
+    evidence:
+    - reference: DOI:10.1021/acs.jafc.4c12513.s001
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure S2 gives a correlation of 0.94 between soil and grass mercury.
+        In Figure S3A, grass Hg = 0.7322 + 0.0109 × soil Hg (both in µg/kg), with
+        R² = 0.88. The main text reports P < 0.001. Farm VI supplied the upper cluster.
+  - edge_id: amazon_pasture_se_edge
+    subject: amazon_pasture_sse
+    predicate: was positively associated with
+    object: amazon_pasture_gse
+    evidence:
+    - reference: DOI:10.1021/acs.jafc.4c12513.s001
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure S2 gives a correlation of 0.91 between soil and grass selenium.
+        Figure S3B gives grass Se = −2.0805 + 0.1852 × soil Se (both in µg/kg), with
+        R² = 0.83. The main text reports P < 0.001. Farm II supplied the upper cluster.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -470,4 +583,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the Wexford grazed pasture soil phosphorus experiment and its microbial
     biomass and potential enzyme responses. Scientific review 20261217T214744Z-wexford-pasture-soil-phosphorus-and-microbial-biomass.
+  llm_assisted: true
+- timestamp: '2026-12-18T06:16:27Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the soil assays and two observational regressions alongside the five
+    existing graphs. Scientific review 20261218T061356Z-southern-amazon-pasture-soil-and-beef-tissue-elements.
   llm_assisted: true
