@@ -40,6 +40,12 @@ curation_history:
   changes: Append the Bayreuth botanical garden soil phosphate study, documenting measured pools
     and tracer-derived residence times. Scientific review 20261217T212705Z-bayreuth-botanical-garden-soil-phosphorus.
   llm_assisted: true
+- timestamp: '2026-12-18T21:23:58Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Represent surface cover as the intervention for the 5 cm temperature outcome and connect
+    its assignment to the botanical-garden soil. Scientific review 20261218T211914Z-phoenix-botanical-garden-plot-allocation-and-shallow-soil-heat.
+  llm_assisted: true
 causal_graphs:
 - description: A growth-chamber experiment used sandy soil collected from the Utrecht University
     Botanical Garden, sieved at 2 mm, gamma irradiated above 25 kGray, and reinoculated with
@@ -198,8 +204,8 @@ causal_graphs:
     node_type: ENVIRONMENTAL_PARAMETER
   edges:
   - edge_id: phoenix_soil_5cm_temperature
-    subject: botanical_soil
-    predicate: had shorter exposure above 40 °C under the organic covers at
+    subject: assigned_surface_cover
+    predicate: reduced time above 40 °C under organic covers for
     object: shallow_soil_heat
     evidence:
     - reference: DOI:10.48044/jauf.2008.031
@@ -235,6 +241,17 @@ causal_graphs:
         2005, following a wet winter, and about 6% in the hot, dry summer months. Those two seasonal
         values are aggregated across covers. The paper supplies no moisture means by treatment and
         no exact P value.
+  - edge_id: phoenix_soil_cover_allocation
+    subject: botanical_soil
+    predicate: was the field material in a randomized comparison of
+    object: assigned_surface_cover
+    evidence:
+    - reference: DOI:10.48044/jauf.2008.031
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The investigators randomly assigned 14 field plots of Rillito gravelly loam to surface
+        covers. Each of three mulches covered four plots, and two plots remained bare. Each plot
+        measured 9 × 9 m. This allocation applies to Experiment 1 at the Phoenix field site.
 - graph_id: bayreuth_garden_soil_phosphate_and_microbial_residence_time
   title: Phosphate availability and microbial nutrient residence in Bayreuth botanical garden soil
   description: In incubated garden soil, the highest phosphate addition increased water-extractable
