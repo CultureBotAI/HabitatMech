@@ -203,6 +203,85 @@ causal_graphs:
       notes: With the carbon term scaled to one, the nitrogen and phosphorus terms
         were 2.53 and 1.83 in the 15-year stand, and 1.66 and 1.24 in the 59-year
         stand. These are ratios of log-transformed activities.
+- graph_id: xishuangbanna_botanical_garden_soil_moisture_and_seasonal_respiration
+  title: Seasonal soil moisture and respiration in reciprocal rainforest and rubber-plantation
+    mesocosms
+  description: Soil mesocosms in the rubber plantation were wetter than those in the
+    rainforest in both seasons. Across the experiment, wetter soil was associated
+    with higher efflux in the dry season and lower efflux in the rainy season.
+  nodes:
+  - node_id: xbsm_owner
+    label: botanical garden bulk soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.4a93adc46e
+  - node_id: xbsm_site
+    label: Mesocosm incubation in rainforest or rubber plantation
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: xbsm_drywater
+    label: Dry-season soil moisture at 5 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: xbsm_wetwater
+    label: Rainy-season soil moisture at 5 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: xbsm_flux
+    label: Chamber-measured soil surface CO₂ efflux
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: xbsm_context_edge
+    subject: xbsm_owner
+    predicate: was sampled in
+    object: xbsm_site
+    evidence:
+    - reference: DOI:10.1016/j.agrformet.2021.108623
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: Five plots per stand held root-excluded mesocosms with soils and litters
+        from a rainforest and a rubber plantation in Xishuangbanna Tropical Botanical
+        Garden. Soil moisture at 5 cm and chamber CO₂ efflux were measured during
+        four visits.
+  - edge_id: xbsm_dry_edge
+    subject: xbsm_site
+    predicate: had different dry-season means for
+    object: xbsm_drywater
+    evidence:
+    - reference: DOI:10.1016/j.agrformet.2021.108623
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: Soil moisture averaged 21.49 at the rainforest site and 24.63 at the
+        rubber plantation (P = 0.001). Table 3 labels moisture as v/w. The site means
+        pool soil origins and litter treatments.
+  - edge_id: xbsm_rain_edge
+    subject: xbsm_site
+    predicate: had different rainy-season means for
+    object: xbsm_wetwater
+    evidence:
+    - reference: DOI:10.1016/j.agrformet.2021.108623
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: Rainy-season readings averaged 42.38 at the rainforest site and 47.60
+        at the rubber plantation (P < 0.001), on the same v/w scale.
+  - edge_id: xbsm_dryflux_edge
+    subject: xbsm_drywater
+    predicate: was positively correlated with
+    object: xbsm_flux
+    evidence:
+    - reference: DOI:10.1016/j.agrformet.2021.108623
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: Across dry-season observations, the Pearson correlation between moisture
+        and soil CO₂ efflux was 0.52 (P < 0.01). This coefficient pools sites and
+        treatments.
+  - edge_id: xbsm_wetflux_edge
+    subject: xbsm_wetwater
+    predicate: was negatively correlated with
+    object: xbsm_flux
+    evidence:
+    - reference: DOI:10.1016/j.agrformet.2021.108623
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: Across rainy-season observations, the corresponding correlation was −0.29
+        (0.01 < P < 0.05). The pooled result does not isolate a response to added
+        water.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -274,4 +353,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Represent the observed stand moisture contrast, bulk-soil enzyme association
     and relative enzyme activities. Scientific review 20261217T005528Z-hongshixia-botanical-bulk-soil-enzymes.
+  llm_assisted: true
+- timestamp: '2026-12-18T02:07:25Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Record seasonal soil moisture differences and the direction of the two
+    season-specific respiration correlations. Scientific review 20261218T020522Z-xishuangbanna-botanical-bulk-soil-seasonal-moisture-and-respiration.
   llm_assisted: true
