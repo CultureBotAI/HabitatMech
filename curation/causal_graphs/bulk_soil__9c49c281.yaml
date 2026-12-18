@@ -69,9 +69,10 @@ causal_graphs:
         converted to additional edges.
 - graph_id: north_slope_root_free_tundra_soil_litter_respiration
   title: Respiration of root-free tundra soil after additions of leaf or root litter
-  description: In prepared tundra soil, leaf litter increased carbon dioxide production from organic
-    soil. Root litter increased carbon dioxide production from mineral soil. Both comparisons used
-    no-litter controls and were assessed separately by horizon.
+  description: Leaf litter in organic soil and fine-root litter in mineral soil each increased the
+    headspace CO₂ production rate per gram of combined soil and litter carbon at the one-month measurement.
+    Each horizon was compared with its own no-litter control. The CO₂ measurement combined carbon
+    from soil and litter.
   nodes:
   - node_id: toolik_litter_owner
     label: tundra bulk soil
@@ -87,11 +88,15 @@ causal_graphs:
     label: Addition of dead shrub root litter to the mineral soil
     node_type: EXPERIMENTAL_FACTOR
   - node_id: toolik_litter_organic
-    label: Heterotrophic carbon dioxide production by the organic soil and litter
+    label: Heterotrophic respiration per gram of carbon in the organic-soil microcosm
     node_type: COMMUNITY_PROCESS
+    description: The rate includes CO₂ released from the organic soil and any added leaf litter.
+      The denominator includes carbon in both materials.
   - node_id: toolik_litter_mineral
-    label: Heterotrophic carbon dioxide production by the mineral soil and litter
+    label: Heterotrophic respiration per gram of carbon in the mineral-soil microcosm
     node_type: COMMUNITY_PROCESS
+    description: The rate includes CO₂ released from the mineral soil and any added fine-root litter.
+      The denominator includes carbon in both materials.
   edges:
   - edge_id: toolik_litter_example_edge
     subject: toolik_litter_owner
@@ -133,8 +138,17 @@ causal_graphs:
     - reference: https://openscholar.uga.edu/record/19335
       evidence_source: LABORATORY
       supports: SUPPORT
-      notes: After one month of incubation, leaf addition increased respiration in the organic soil
-        relative to its no-litter control (F₁,₅ = 18.11, p = 0.007, Figure 2.1a and chapter 2 Results).
+      notes: Phillips, chapter 2, Figure 2.1a and Results. After one month the plotted mean CO₂ production
+        rate rose from about 13.5 without litter to 17.4 with leaf litter (F₁,₅ = 18.11, P = 0.007).
+        The figure gives µmol CO₂ per g of combined soil and litter carbon per hour (bars show means
+        ± SE). Methods gives a daily time unit. Three headspace measurements over eight hours supplied
+        the slope for each microcosm.
+    - reference: DOI:10.1016/j.pedobi.2018.11.002
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Phillips and Wurzburger, Figure 1a. The journal figure for the same experiment shows
+        mean rates of approximately 13.5 without leaf litter and 17.4 with leaf litter µmol CO₂ per
+        g C per hour.
   - edge_id: toolik_litter_mineral_edge
     subject: toolik_litter_root
     predicate: increased
@@ -143,8 +157,17 @@ causal_graphs:
     - reference: https://openscholar.uga.edu/record/19335
       evidence_source: LABORATORY
       supports: SUPPORT
-      notes: Root litter addition increased respiration in mineral soil relative to its own no-litter
-        control (F₁,₅ = 18.89, p = 0.007, Figure 2.1a and chapter 2 Results).
+      notes: Phillips, chapter 2, Figure 2.1a and Results. After one month the plotted mean CO₂ production
+        rate rose from about 5.3 without litter to 7.3 with fine-root litter (F₁,₅ = 18.89, P = 0.007).
+        The figure gives µmol CO₂ per g of combined soil and litter carbon per hour (bars show means
+        ± SE). Methods gives a daily time unit. Three headspace measurements over eight hours supplied
+        the slope for each microcosm.
+    - reference: DOI:10.1016/j.pedobi.2018.11.002
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Phillips and Wurzburger, Figure 1a. The journal figure for the same experiment shows
+        mean rates of approximately 5.3 without fine-root litter and 7.3 with fine-root litter µmol
+        CO₂ per g C per hour.
 - graph_id: abisko_tundra_bulk_soil_tracer_nitrogen_partitioning
   title: Nitrogen tracer recovery in bulk soil at two Abisko tundra sites
   description: Microbial recovery of applied nitrogen-15 in bulk soil fell by about half between
@@ -239,4 +262,11 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the effects of harvest time and tracer form and the observed site difference in dissolved
     tracer recovery. Scientific review 20261217T005213Z-abisko-tundra-bulk-soil-nitrogen-tracers.
+  llm_assisted: true
+- timestamp: '2026-12-18T04:20:56Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Identify combined soil and litter carbon as the denominator and source pool for the measured
+    North Slope respiration rates, and record the printed time-unit discrepancy. Scientific review
+    20261218T041937Z-north-slope-soil-and-litter-carbon-normalization.
   llm_assisted: true
