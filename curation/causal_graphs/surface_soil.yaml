@@ -178,6 +178,87 @@ causal_graphs:
       notes: On wet Butterwick soil surfaces, 0%, 22%, 44% and 67% of drops took 15–20 seconds to
         penetrate after 2, 5, 9 and 14 minutes of rain. The percentages describe tested drops on
         three replicate cores per duration.
+- graph_id: woodburn_topsoil_quartz_texture_oxygen_penetration_and_carbon_mineralization
+  title: Quartz grain size, oxygen penetration and carbon mineralization in Woodburn topsoil
+  description: At equal soil and quartz masses, finer quartz restricted oxygen penetration and lowered
+    the rate of carbon mineralization in Woodburn topsoil reactors. Fine-quartz reactors produced
+    37% less CO₂ per day than coarse-quartz reactors.
+  nodes:
+  - node_id: whom_owner
+    label: surface soil
+    node_type: HABITAT
+    grounding: ENVO:02000059
+  - node_id: whom_source
+    label: Woodburn-series topsoil from the Hyslop field site
+    node_type: HABITAT
+  - node_id: whom_packing
+    label: Fine- and coarse-quartz treatments in packed Woodburn topsoil
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: whom_oxygen
+    label: Depth of oxygen penetration into the soil mixture
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: whom_carbon
+    label: Daily carbon mineralization measured as CO₂ per reactor
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: whom_rates
+    label: Estimated carbon oxidation per unit aerobic or anaerobic soil volume
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: whom_origin_edge
+    subject: whom_owner
+    predicate: was sampled at Hyslop as
+    object: whom_source
+    evidence:
+    - reference: DOI:10.1038/s41467-017-01406-6
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Keiluweit and colleagues used Woodburn-series topsoil from the OSU Hyslop Field Research
+        Laboratory in the Willamette Valley, Oregon. Their topsoil collection interval was 10–30
+        cm.
+  - edge_id: whom_experiment_edge
+    subject: whom_source
+    predicate: was mixed with two grain-size fractions in
+    object: whom_packing
+    evidence:
+    - reference: DOI:10.1038/s41467-017-01406-6
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The investigators divided the same soil among flow reactors and mixed it 1:1 by mass
+        with either coarse or fine quartz. The soil mixture lay beside a flow channel carrying oxygenated
+        solution.
+  - edge_id: whom_oxygen_edge
+    subject: whom_packing
+    predicate: altered
+    object: whom_oxygen
+    evidence:
+    - reference: DOI:10.1038/s41467-017-01406-6
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Microelectrode profiles on day 35 showed shallower oxygen penetration into the soil
+        mixed with fine quartz (25–45 µm) than into soil mixed with coarse quartz (150–250 µm). Figure
+        1a averages three profiles.
+  - edge_id: whom_carbon_edge
+    subject: whom_packing
+    predicate: lowered the reactor-wide rate with fine quartz as measured by
+    object: whom_carbon
+    evidence:
+    - reference: DOI:10.1038/s41467-017-01406-6
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The coarse-quartz reactors produced 23.0 ± 0.9 µmol C per day as CO₂. The fine-quartz
+        reactors produced 14.5 ± 0.5 µmol C per day. The fitted rates differed by 37%. Figure 1b
+        reports four replicate reactors per treatment.
+  - edge_id: whom_volume_edge
+    subject: whom_oxygen
+    predicate: defined the zones compared for
+    object: whom_rates
+    evidence:
+    - reference: DOI:10.1038/s41467-017-01406-6
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The investigators used the oxygen profiles to delimit aerated and anaerobic soil volume.
+        Combining incubations, chemistry and mass balance, they estimated 91–94% lower carbon oxidation
+        per unit volume in the anaerobic zone than in the aerobic zone across the two treatments.
 curation_history:
 - timestamp: '2026-11-04T00:00:00Z'
   curator: antigravity-claude-opus-4-6
@@ -223,4 +304,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the measured response of the Butterwick soil surface to rainfall duration. Scientific
     review 20261217T133526Z-butterwick-surface-soil-rainfall-and-sealing.
+  llm_assisted: true
+- timestamp: '2026-12-18T03:35:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Woodburn topsoil reactor comparison, with separate measurements of oxygen penetration,
+    reactor-wide CO₂ production and estimated oxidation per unit volume. Scientific review 20261218T033529Z-soil-oxygen-microsites-and-carbon-mineralization.
   llm_assisted: true
