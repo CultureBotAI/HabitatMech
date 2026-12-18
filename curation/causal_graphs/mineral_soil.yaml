@@ -225,6 +225,117 @@ causal_graphs:
         effects of P < 0.001, P < 0.01 and P < 0.01, respectively. Figure 1b separates phosphate
         and control within all three stands by Tukey’s b groups. The authors report 1.76 mg P kg⁻¹
         in the old-growth control.
+- graph_id: luquillo_tropical_mineral_soil_nitrogenase_and_potential_nitrogen_input
+  title: Nitrogen addition, field moisture and mineral-soil nitrogenase activity in two Puerto Rican
+    forests
+  description: Cusack and colleagues assayed mineral-soil cores from paired control and nitrogen-fertilized
+    plots in two Luquillo forests. Mean acetylene reduction was lower in fertilized soils at each
+    site. Across field samples, wetter soil had greater nitrogenase activity. The authors combined
+    the assay with measured bulk soil stocks to estimate a potential nitrogen input per square metre.
+  nodes:
+  - node_id: luquillo_mineral_owner
+    label: tropical forest mineral soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.6b897bb191
+  - node_id: luquillo_mineral_sites
+    label: Surface mineral soil in the Bisley and Icacos forest plots
+    node_type: HABITAT
+  - node_id: luquillo_mineral_addition
+    label: Field nitrogen addition since 2002
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: luquillo_mineral_activity
+    label: Nitrogenase activity per gram of dry mineral soil
+    node_type: MOLECULAR_FUNCTION
+  - node_id: luquillo_mineral_water
+    label: Gravimetric water content of the sampled soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: luquillo_mineral_ratio
+    label: Soil carbon-to-nitrogen ratio
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: luquillo_mineral_stocks
+    label: Measured dry bulk soil mass in the upper 10 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: luquillo_mineral_input
+    label: Estimated hourly nitrogen input per square metre of ground
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: luquillo_mineral_source_edge
+    subject: luquillo_mineral_owner
+    predicate: was represented by surface cores from
+    object: luquillo_mineral_sites
+    evidence:
+    - reference: DOI:10.1007/s10021-009-9290-0
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors sampled 0–10 cm soil separately from the recognizable surface litter. Sites
+        were Bisley at 260 m and Icacos at 640 m. Each forest had three pairs of 20 × 20 m plots.
+        Three to five cores per plot were assayed in April and May 2006.
+  - edge_id: luquillo_mineral_field_edge
+    subject: luquillo_mineral_sites
+    predicate: were compared under
+    object: luquillo_mineral_addition
+    evidence:
+    - reference: DOI:10.1007/s10021-009-9290-0
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: One plot in each pair received ammonium nitrate in two applications each year beginning
+        in 2002, totalling 50 kg N/ha/year. The partner plot served as a control.
+  - edge_id: luquillo_mineral_response_edge
+    subject: luquillo_mineral_addition
+    predicate: was associated with lower mean
+    object: luquillo_mineral_activity
+    evidence:
+    - reference: DOI:10.1007/s10021-009-9290-0
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Control and fertilized means were 0.11 ± 0.03 and 0.09 ± 0.02 at Bisley, and 0.06 ±
+        0.02 and 0.04 ± 0.02 at Icacos, in nmol acetylene reduced/g dry soil/h (mean ± SE, three
+        plots). Each within-forest pair shares a significance letter. The overall fertilization term
+        across compartments had F = 7 and P < 0.01.
+  - edge_id: luquillo_mineral_moisture_edge
+    subject: luquillo_mineral_water
+    predicate: was positively associated in the field with
+    object: luquillo_mineral_activity
+    evidence:
+    - reference: DOI:10.1007/s10021-009-9290-0
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Soil moisture predicted higher activity in the log-linear field comparison across the
+        two forests. The mean field water content was 0.85 ± 0.03 g/g dry soil at Bisley and 0.75
+        ± 0.04 at Icacos (mean ± SE across six plots per forest).
+  - edge_id: luquillo_mineral_stoichiometry_edge
+    subject: luquillo_mineral_ratio
+    predicate: contributed with soil moisture to the model of
+    object: luquillo_mineral_activity
+    evidence:
+    - reference: DOI:10.1007/s10021-009-9290-0
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Field moisture and soil C:N jointly explained 29% of the variation in soil assay activity
+        (P < 0.05), with moisture accounting for most of the explained variation. The model does
+        not isolate an independent effect of changing C:N.
+  - edge_id: luquillo_mineral_scaling_edge
+    subject: luquillo_mineral_activity
+    predicate: was converted using a theoretical ratio to estimate
+    object: luquillo_mineral_input
+    evidence:
+    - reference: DOI:10.1007/s10021-009-9290-0
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors used one mole of nitrogen gas per three moles of acetylene reduced. Potential
+        inputs for control and fertilized plots were 61.8 ± 16.7 and 58.1 ± 11.3 at Bisley, and 37.0
+        ± 11.9 and 20.2 ± 4.9 at Icacos (µg N/m² ground/h, mean ± SE).
+  - edge_id: luquillo_mineral_bulk_edge
+    subject: luquillo_mineral_stocks
+    predicate: provided the areal scaling for
+    object: luquillo_mineral_input
+    evidence:
+    - reference: DOI:10.1007/s10021-009-9290-0
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors measured dry bulk density in each plot and used the 0–10 cm soil stock to
+        scale mass-specific activity to ground area. This calculation assumes the assayed cores represent
+        that soil layer.
 curation_history:
 - timestamp: '2026-12-10T11:13:45Z'
   curator: codex-gpt-6
@@ -251,4 +362,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the field phosphorus treatment and its measured mineral soil microbial biomass and
     extractable P responses. Scientific review 20261217T175427Z-dinghushan-tropical-mineral-soil-phosphate.
+  llm_assisted: true
+- timestamp: '2026-12-18T08:34:31Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add paired mineral-soil field measurements, the moisture association and the potential
+    areal input estimate for Luquillo. Scientific review 20261218T083405Z-luquillo-tropical-mineral-soil-nitrogenase.
   llm_assisted: true
