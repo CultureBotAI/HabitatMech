@@ -60,6 +60,12 @@ curation_history:
   changes: Append the Field I inlet-distance and three-date observations with separate total soil
     arsenic concentrations. Scientific review 20261218T035353Z-sreenagar-paddy-soil-arsenic-field-cycle.
   llm_assisted: true
+- timestamp: '2026-12-18T18:00:05Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Stuttgart field comparison of flooding regimes, soil redox, porewater arsenic
+    and the extractable solid fraction. Scientific review 20261218T175847Z-stuttgart-paddy-soil-flooding-and-porewater-arsenic.
+  llm_assisted: true
 causal_graphs:
 - graph_id: contaminated_paddy_chen2019_molybdate_response
   title: Molybdate changes porewater dimethylarsenate and sulfate in contaminated paddy soil
@@ -360,3 +366,123 @@ causal_graphs:
         (May 2005), and 23–24 mg/kg after the monsoon (December 2005). These values are read from
         the solid symbols for total arsenic in Dittmar thesis Figure 2.4A. The nearer positions generally
         had the largest seasonal changes.
+- graph_id: stuttgart_paddy_flooding_soil_redox_and_porewater_arsenic
+  title: Intermittent flooding, soil redox and porewater arsenic in Stuttgart rice plots
+  description: Intermittently flooded plots had higher soil redox potentials and lower porewater
+    arsenic than continuously flooded plots. The solid-soil extract showed no consistent flooding
+    response in summed inorganic arsenic during the 2007 season. The two soil histories occupied
+    adjacent areas of one research farm. Water management was assigned within those histories. The
+    dissertation describes porewater from 0–6 cm between-plant cores. The journal supplement describes
+    rooting-zone cores and its own redox measurements distinguish root-adhering soil from bulk soil.
+    These accounts describe the same field research and are not independent replications.
+  nodes:
+  - node_id: stuttgart_rice_flood_owner
+    label: contaminated paddy field soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.8dbd5ff857
+  - node_id: stuttgart_rice_flood_soil
+    label: Historically arsenical-herbicide-amended paddy soil at Stuttgart
+    node_type: HABITAT
+  - node_id: stuttgart_rice_flood_regime
+    label: Intermittent versus continuous field flooding
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: stuttgart_rice_flood_bulk_eh
+    label: Bulk-soil redox potential
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: stuttgart_rice_flood_root_eh
+    label: Rhizosphere-soil redox potential
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: stuttgart_rice_flood_arsenite
+    label: Between-plant porewater arsenite concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: stuttgart_rice_flood_total_as
+    label: Rooting-zone porewater total arsenic concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: stuttgart_rice_flood_solid_as
+    label: Extractable inorganic arsenic concentration in air-dried soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: stuttgart_rice_flood_edge_example
+    subject: stuttgart_rice_flood_owner
+    predicate: has studied example
+    object: stuttgart_rice_flood_soil
+    evidence:
+    - reference: https://oaktrust.library.tamu.edu/bitstream/handle/1969.1/ETD-TAMU-2010-12-8620/SOMENAHALLY-DISSERTATION.pdf?sequence=2
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: At one Stuttgart, Arkansas research farm, a Crowley silt loam had received an arsenical
+        herbicide in alternate years for more than 20 years. The adjacent comparator area had a different
+        treatment history. The contaminated area supplies the example for this habitat.
+  - edge_id: stuttgart_rice_flood_edge_design
+    subject: stuttgart_rice_flood_soil
+    predicate: was compared under
+    object: stuttgart_rice_flood_regime
+    evidence:
+    - reference: https://oaktrust.library.tamu.edu/bitstream/handle/1969.1/ETD-TAMU-2010-12-8620/SOMENAHALLY-DISSERTATION.pdf?sequence=2
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Chapter III describes four randomized replicate plots for each flooding-by-soil-history
+        combination. Continuous flooding and repeated drying and reflooding were compared within
+        each soil history in 2007 and 2008. The two histories occupied adjacent areas. Soil and plant
+        subsamples were nested within plots.
+  - edge_id: stuttgart_rice_flood_edge_bulk
+    subject: stuttgart_rice_flood_regime
+    predicate: raised day-120 bulk-soil
+    object: stuttgart_rice_flood_bulk_eh
+    evidence:
+    - reference: DOI:10.1021/es2012403.s001
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Table S4 reports bulk-soil redox potential of −56 mV under continuous flooding and +31
+        mV under intermittent flooding in the previously amended area. The corresponding values in
+        the unamended area were −77 and +23 mV. Within each soil history, the flooding treatments
+        carry distinct lowercase LSD letters at P < 0.05. The table gives no uncertainty intervals.
+  - edge_id: stuttgart_rice_flood_edge_root
+    subject: stuttgart_rice_flood_regime
+    predicate: raised day-120 rhizosphere-soil
+    object: stuttgart_rice_flood_root_eh
+    evidence:
+    - reference: DOI:10.1021/es2012403.s001
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Table S4 reports rhizosphere redox potential of +8 and +54 mV under continuous and intermittent
+        flooding in previously amended plots, and −13 and +39 mV in unamended plots. The flooding
+        contrasts have distinct lowercase groups at P < 0.05. Uppercase groups were the same for
+        the two soil histories within a flooding regime.
+  - edge_id: stuttgart_rice_flood_edge_arsenite
+    subject: stuttgart_rice_flood_regime
+    predicate: lowered day-120 between-plant porewater
+    object: stuttgart_rice_flood_arsenite
+    evidence:
+    - reference: https://oaktrust.library.tamu.edu/bitstream/handle/1969.1/ETD-TAMU-2010-12-8620/SOMENAHALLY-DISSERTATION.pdf?sequence=2
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: In the 2008 day-120 samples, porewater arsenite was 23.2 ± 2.1 versus 5.0 ± 1.6 µg As/L
+        in the previously amended soil, continuous versus intermittent flooding. The corresponding
+        means in unamended soil were 14.1 ± 1.3 and 2.1 ± 0.2 µg As/L (mean ± SE). Chapter III, Fig.
+        3.3 and section 3.4.2 report a significant flooding contrast. The detailed sampling section
+        places the porewater cores between plants at 0–6 cm.
+  - edge_id: stuttgart_rice_flood_edge_total
+    subject: stuttgart_rice_flood_regime
+    predicate: lowered reported rooting-zone porewater
+    object: stuttgart_rice_flood_total_as
+    evidence:
+    - reference: DOI:10.1021/es2012403
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: The journal reports 86% lower total porewater arsenic concentration under intermittent
+        flooding than under continuous flooding. The published supplement describes porewater from
+        8.5-cm-diameter rooting-zone cores. This percentage covers all measured arsenic species in
+        water and is reported for the flooding comparison overall.
+  - edge_id: stuttgart_rice_flood_edge_solid
+    subject: stuttgart_rice_flood_regime
+    predicate: showed no consistent difference in
+    object: stuttgart_rice_flood_solid_as
+    evidence:
+    - reference: https://oaktrust.library.tamu.edu/bitstream/handle/1969.1/ETD-TAMU-2010-12-8620/SOMENAHALLY-DISSERTATION.pdf?sequence=2
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Chapter III, Fig. 3.1 and section 3.4.1 report extractable inorganic arsenic of 14.7–17.3
+        mg/kg in previously amended solid soil and 4.9–5.3 mg/kg in unamended soil during 2007. The
+        authors found no consistent difference between flooding regimes in this sum of inorganic
+        species. Air drying before extraction could oxidize arsenite.
