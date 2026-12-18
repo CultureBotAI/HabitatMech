@@ -47,6 +47,12 @@ curation_history:
   changes: Append the Nianga field wetting, crack closure and measured wetting-front comparisons.
     Scientific review 20261218T131824Z-nianga-clay-soil-wetting-and-crack-closure.
   llm_assisted: true
+- timestamp: '2026-12-18T20:27:05Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured response of cavity air oxygen to saturation and subsequent drying of
+    field-collected clay soil. Scientific review 20261218T202618Z-queensland-clay-soil-cavities-and-oxygen-after-wetting.
+  llm_assisted: true
 causal_graphs:
 - graph_id: clay_soil_jin2013_litter_co2_response
   title: Cumulative carbon dioxide loss and net mineral nitrogen accumulation after litter addition
@@ -517,3 +523,69 @@ causal_graphs:
         and 19% to movement of the prisms as a whole. The later shares were 73% and 27%. Gauges measured
         whole-prism motion and the border share was calculated by difference. The table row gives
         24 h for the later measurement, while its footnote and Results give 22 h.
+- graph_id: dalby_clay_soil_wetting_and_cavity_air_oxygen
+  title: Oxygen in artificial cavities during wetting and drying of Queensland clay soil
+  description: Oxygen partial pressure in three artificial cavities declined after clay soil was
+    saturated. It increased as the soil dried and cracked over the following days.
+  nodes:
+  - node_id: dco_owner
+    label: clay soil
+    node_type: HABITAT
+    grounding: ENVO:00002262
+  - node_id: dco_soil
+    label: Clay soil collected near Lake Broadwater in Queensland
+    node_type: HABITAT
+  - node_id: dco_air
+    label: Air in simulated belowground cavities
+    node_type: HABITAT
+  - node_id: dco_wetting
+    label: Water saturation of clay soil
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: dco_drying
+    label: Drying and visible cracks in previously saturated soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: dco_site_edge
+    subject: dco_owner
+    predicate: included field-collected
+    object: dco_soil
+    evidence:
+    - reference: DOI:10.1242/jeb.218743
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The researchers collected clay soil from the frog collection site near Lake Broadwater,
+        Dalby, Queensland. They used this material in a laboratory simulation of underground air
+        spaces.
+  - edge_id: dco_voids_edge
+    subject: dco_soil
+    predicate: housed three independent
+    object: dco_air
+    evidence:
+    - reference: DOI:10.1242/jeb.218743
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Three separate soil-filled containers each held a perforated hollow cavity around 10
+        cm deep. The team monitored oxygen partial pressure in the cavity air over two weeks. Frogs
+        were studied in separate experiments.
+  - edge_id: dco_wet_edge
+    subject: dco_wetting
+    predicate: was followed by lower oxygen in
+    object: dco_air
+    evidence:
+    - reference: DOI:10.1242/jeb.218743
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Wetting the soil to saturation was followed by declines from the initial cavity oxygen
+        partial pressure of 20.1 ± 0.3 kPa (Figure 2). The reported minimum was 8.9 kPa. The three
+        time courses varied.
+  - edge_id: dco_dry_edge
+    subject: dco_drying
+    predicate: coincided with oxygen recovery in
+    object: dco_air
+    evidence:
+    - reference: DOI:10.1242/jeb.218743
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Several days after saturation the clay dried, cracks appeared, and oxygen partial pressure
+        rose in the artificial cavities. Values approached normoxia but remained below the initial
+        level during the two-week observation. The study did not isolate cracking as a causal treatment.
