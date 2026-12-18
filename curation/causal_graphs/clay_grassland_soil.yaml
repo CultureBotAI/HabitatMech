@@ -28,6 +28,12 @@ curation_history:
   changes: Specify cumulative carbon as CO₂–C per kg dry soil over 112 days and represent matched
     net mineral nitrogen contrasts across drying schedules. Scientific review 20261218T015438Z-riesel-houston-black-clay-grassland-carbon-and-nitrogen.
   llm_assisted: true
+- timestamp: '2026-12-18T06:56:16Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the randomized heavy-clay sward-lifting comparison with plot-level resistance, density
+    and soil stock outcomes. Scientific review 20261218T065534Z-friesland-heavy-clay-grassland-sward-lifting.
+  llm_assisted: true
 causal_graphs:
 - graph_id: clay_grassland_soil_jin2013_litter_co2_response
   title: Cumulative carbon dioxide loss and net mineral nitrogen accumulation after litter addition
@@ -260,3 +266,121 @@ causal_graphs:
         gradient, R² = 0.21 and P = 0.043 in the figure. Both roots and microorganisms contributed
         to field efflux. The study detected no treatment gradient in the total organic carbon concentration
         or in mineral-associated C for this clay.
+- graph_id: friesland_heavy_clay_grassland_sward_lifting_soil_resistance_and_stocks
+  title: Sward lifting, penetration resistance and soil stocks in a Dutch heavy-clay grassland
+  description: A single sward lifting lowered penetration resistance at 10–40 cm on three heavy-clay
+    field visits. After 30 months, organic matter stocks were lower, and bulk density showed no detectable
+    treatment difference at the three measured depths. Five randomized field blocks supplied the
+    treatment comparison within one heavy-clay grassland. Positions, cores, depth layers and repeated
+    visits were sampled within the same plots. Bulk density and the soil stocks are 30-month endpoints.
+    The separate sandy-loam site supplied the water-drainage measurements.
+  nodes:
+  - node_id: friesland_clay_owner
+    label: clay grassland soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.2b17b82ecc
+  - node_id: friesland_clay_material
+    label: Compacted heavy marine clay soil under permanent grassland in the northern Netherlands
+    node_type: HABITAT
+  - node_id: friesland_clay_treatment
+    label: Assigned single sward lifting versus untreated grassland plots
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: friesland_clay_resistance
+    label: Field soil penetration resistance at 10–40 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: friesland_clay_density
+    label: Dry soil bulk density at three depths
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: friesland_clay_om
+    label: Organic matter stock per hectare at 0–30 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: friesland_clay_carbon
+    label: Total carbon stock per hectare at 0–30 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: friesland_clay_nitrogen
+    label: Total soil nitrogen stock per hectare at 10–20 cm and 0–30 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: friesland_clay_edge_material
+    subject: friesland_clay_owner
+    predicate: has_studied_example
+    object: friesland_clay_material
+    evidence:
+    - reference: DOI:10.1016/j.still.2019.104564
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Site 2 in the northern Netherlands was a compacted permanent grassland on heavy marine
+        clay. Its 0–30 cm soil contained 43% clay, 35% silt and 9% sand on a dry-matter basis. The
+        grassland was 20 years old when the experiment began.
+  - edge_id: friesland_clay_edge_treatment
+    subject: friesland_clay_material
+    predicate: was_subject_to
+    object: friesland_clay_treatment
+    evidence:
+    - reference: DOI:10.1016/j.still.2019.104564
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: On 6 October 2015 the investigators assigned sward lifting and untreated control plots
+        in five randomized complete blocks at the heavy-clay site. The 10 × 2.7 m plots were the
+        experimental units. Lifting disturbed the 0–30 cm layer once.
+  - edge_id: friesland_clay_edge_resistance
+    subject: friesland_clay_treatment
+    predicate: lowered
+    object: friesland_clay_resistance
+    evidence:
+    - reference: DOI:10.1016/j.still.2019.104564
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Section 3.1.2 and Figure 1 report lower penetration resistance across the 10–40 cm interval
+        in the lifted plots on each valid heavy-clay visit at 13, 18 and 30 months (P < 0.05). Ten
+        random profiles per plot were measured at 1 cm increments and analyzed in 10 cm layers. Dry
+        soil prevented reliable readings at seven months and a measurement error invalidated the
+        25-month heavy-clay profile.
+  - edge_id: friesland_clay_edge_density
+    subject: friesland_clay_treatment
+    predicate: showed_no_detectable_effect_on
+    object: friesland_clay_density
+    evidence:
+    - reference: DOI:10.1016/j.still.2019.104564
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At 30 months, untreated and lifted dry bulk densities were 0.74 and 0.74 g/cm³ at 5–10
+        cm (P = 0.83), 1.06 and 1.12 at 15–20 cm (P = 0.17), and 1.14 and 1.10 at 25–30 cm (P = 0.45).
+        The two undisturbed rings per layer and plot were averaged. Table 1 detected no difference
+        at any sampled depth.
+  - edge_id: friesland_clay_edge_om
+    subject: friesland_clay_treatment
+    predicate: lowered
+    object: friesland_clay_om
+    evidence:
+    - reference: DOI:10.1016/j.still.2019.104564
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 1 gives 362.8 and 348.4 Mg organic matter/ha in untreated and lifted plots at
+        0–30 cm after 30 months (P = 0.01). The authors measured organic matter by loss on ignition
+        in samples from ten positions pooled per plot and 10 cm layer. They calculated stocks using
+        control bulk densities for both treatments.
+  - edge_id: friesland_clay_edge_carbon
+    subject: friesland_clay_treatment
+    predicate: showed_no_detectable_effect_on
+    object: friesland_clay_carbon
+    evidence:
+    - reference: DOI:10.1016/j.still.2019.104564
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The 0–30 cm total carbon stocks at 30 months were 157.2 and 149.2 Mg C/ha in untreated
+        and lifted plots (P = 0.10, Table 1). The carbon assay was dry combustion. Stocks used the
+        control soil bulk densities in both arms. The comparison did not reach the stated 0.05 threshold.
+  - edge_id: friesland_clay_edge_nitrogen
+    subject: friesland_clay_treatment
+    predicate: had_depth_specific_effect_on
+    object: friesland_clay_nitrogen
+    evidence:
+    - reference: DOI:10.1016/j.still.2019.104564
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At 10–20 cm, untreated and lifted plots had total soil nitrogen stocks of 6480 and 6044
+        kg N/ha at 30 months (P = 0.01, Section 3.1.1). At 0–30 cm the corresponding stocks were
+        16122 and 15509 kg N/ha (P = 0.34, Table 1). These endpoints use measured nitrogen concentrations
+        and common control bulk densities. The full-depth stock difference does not measure a nitrogen
+        export flux.
