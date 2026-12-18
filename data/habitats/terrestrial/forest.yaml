@@ -263,6 +263,107 @@ causal_graphs:
       notes: In upper swamp peat, 2.6% of the prokaryotic community was assigned to
         methanotrophs. Methylocystis-like and Methylocella-like sequences comprised
         1.70% and 0.79% of the prokaryotic community, respectively.
+- graph_id: north_selangor_forested_peat_water_table_and_surface_oscillation
+  title: Water-table variation and peat surface movement in North Selangor swamp forests
+  description: The surface of shallow peat in degraded forest rose and fell with the
+    water table. The field study also measured net subsidence and seasonal surface
+    oscillations in degraded and recovering forests.
+  nodes:
+  - node_id: selangor_forest_peat_owner
+    label: forested peat soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.35031d7053
+  - node_id: selangor_forest_peat_forest
+    label: Logged forest peat sites in North Selangor
+    node_type: HABITAT
+  - node_id: selangor_forest_peat_levels
+    label: Water-table elevation and range relative to the peat surface
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: selangor_forest_peat_net
+    label: Annual rate of peat surface change
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: selangor_forest_peat_motion
+    label: Detrended seasonal range of the peat surface
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: selangor_forest_peat_camera
+    label: Camera-measured peat surface elevation in degraded forest
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: selangor_forest_peat_shallow
+    label: Shallow peat over marine clay
+    node_type: HABITAT
+  edges:
+  - edge_id: selangor_forest_peat_sites_edge
+    subject: selangor_forest_peat_owner
+    predicate: was monitored in
+    object: selangor_forest_peat_forest
+    evidence:
+    - reference: DOI:10.3389/fenvs.2023.1182100
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Ledger and colleagues monitored peat soil at three degraded and three
+        recovering forest sites in North Selangor, Malaysia. Both forest classes had
+        been selectively logged. Ditches and canals had been blocked at recovering
+        sites. Manual measurements spanned July 2018 to January 2020.
+  - edge_id: selangor_forest_peat_water_edge
+    subject: selangor_forest_peat_forest
+    predicate: had measured
+    object: selangor_forest_peat_levels
+    evidence:
+    - reference: DOI:10.3389/fenvs.2023.1182100
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The median site-mean water level was 42 cm below the peat surface in
+        degraded forest and 5 cm above it in recovering forest. Median water-table
+        ranges were 67 and 26 cm, respectively. These summaries describe three sites
+        per forest class.
+  - edge_id: selangor_forest_peat_trend_edge
+    subject: selangor_forest_peat_forest
+    predicate: showed net surface change measured by
+    object: selangor_forest_peat_net
+    evidence:
+    - reference: DOI:10.3389/fenvs.2023.1182100
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Median rates of surface change were −0.5 cm per year in degraded forest
+        and −0.6 cm per year in recovering forest. The interquartile ranges were 1.4
+        and 7.4 cm per year. Both signed medians indicate subsidence. Pairwise testing
+        did not distinguish the two forest classes.
+  - edge_id: selangor_forest_peat_cycle_edge
+    subject: selangor_forest_peat_forest
+    predicate: had seasonal surface motion measured by
+    object: selangor_forest_peat_motion
+    evidence:
+    - reference: DOI:10.3389/fenvs.2023.1182100
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: After detrending the manual pole measurements, the authors took the maximum
+        minus the minimum across three seasonal cycles. Median amplitudes were 1.1
+        cm in degraded forest and 2.8 cm in recovering forest, with interquartile
+        ranges of 1.0 and 1.4 cm.
+  - edge_id: selangor_forest_peat_association_edge
+    subject: selangor_forest_peat_levels
+    predicate: covaried at one degraded forest site with
+    object: selangor_forest_peat_camera
+    evidence:
+    - reference: DOI:10.3389/fenvs.2023.1182100
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At the one degraded forest site with a working camera, peat surface elevation
+        increased with water level (R² = 0.74, P < 0.001). The camera recorded 2.7
+        cm of oscillation. The recovering forest lacked a usable camera record. The
+        regression uses repeated observations at one site.
+  - edge_id: selangor_forest_peat_lag_edge
+    subject: selangor_forest_peat_camera
+    predicate: showed delayed uplift in
+    object: selangor_forest_peat_shallow
+    evidence:
+    - reference: DOI:10.3389/fenvs.2023.1182100
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At the automated degraded forest site, water rose from underlying marine
+        clay into the peat at about 34 cm depth. The authors identified surface uplift
+        after a lag of about four days. Surface movement could include volume changes
+        in the underlying clay.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -317,4 +418,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the oxidation potential, its ammonium comparison and the separately
     measured methanotroph composition. Scientific review 20261217T101653Z-bohemian-spruce-swamp-surface-peat-oxidation.
+  llm_assisted: true
+- timestamp: '2026-12-18T23:18:08Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the forest peat observations on water level, subsidence, seasonal
+    movement and the one-site response lag. Scientific review 20261218T231616Z-north-selangor-forested-peat-water-table-and-surface-motion.
   llm_assisted: true
