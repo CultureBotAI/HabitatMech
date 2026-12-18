@@ -231,6 +231,114 @@ causal_graphs:
         responses to the applied waste under the reported management conditions. Independent
         effects of petroleum alone and the individual co-applied constituents were
         not resolved.
+- graph_id: lange_field_oil_contaminated_sandy_soil_packing_and_permeability
+  title: Packing of field-collected oil-contaminated sandy soil changes its water
+    permeability
+  description: Dense packing reduced the measured water filtration coefficient of
+    field-collected oil-contaminated sandy soil. The loose packing range was 18.7–20.0
+    m/day and the dense packing range was 5.1–6.5 m/day. The local comparison sand
+    spanned 17.3–19.8 and 11.2–13.0 m/day under the same two packing conditions.
+  nodes:
+  - node_id: lange_sand_owner
+    label: oil-contaminated sandy soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.b689001db7
+  - node_id: lange_sand_sample
+    label: Field-collected sandy soil with existing petroleum hydrocarbon contamination
+    node_type: HABITAT
+  - node_id: lange_sand_status
+    label: Observed contamination status of the source sand
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: lange_sand_packing
+    label: Loose versus dense laboratory packing of field soil
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: lange_sand_density
+    label: Bulk density of the prepared sandy soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: lange_sand_flow
+    label: Steady-state water filtration coefficient of the prepared sandy soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: lange_sand_grains
+    label: Observed sand microaggregates and size distribution
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: lange_sand_example
+    subject: lange_sand_owner
+    predicate: has_studied_example
+    object: lange_sand_sample
+    evidence:
+    - reference: DOI:10.3390/su15043599
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Lange, Kotiukov and Lebedeva collected six oil-contaminated sandy soil
+        samples and six local comparison samples at one abandoned field site. The
+        authors report 17.5 g petroleum hydrocarbons per kg in the tested contaminated
+        material. They did not report a per-sample concentration or name the locality.
+  - edge_id: lange_sand_source
+    subject: lange_sand_sample
+    predicate: was_compared_across
+    object: lange_sand_status
+    evidence:
+    - reference: DOI:10.3390/su15043599
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Field contamination predated sampling. The authors called the comparison
+        sand conditionally pure and selected visibly different material from the site.
+        The two sample groups had different grain-size distributions. The design does
+        not isolate oil exposure from all other local substrate differences.
+  - edge_id: lange_sand_packed
+    subject: lange_sand_sample
+    predicate: was_subject_to
+    object: lange_sand_packing
+    evidence:
+    - reference: DOI:10.3390/su15043599
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The authors prepared loose and dense specimens from both groups of field
+        sands. Across both packing conditions they performed 24 steady-state water
+        permeability tests, 12 per source group. These specimens came from the twelve
+        field samples. Additional sites, randomization and repeated transformations
+        of individual field samples are unspecified.
+  - edge_id: lange_sand_density
+    subject: lange_sand_packing
+    predicate: altered
+    object: lange_sand_density
+    evidence:
+    - reference: DOI:10.3390/su15043599
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Table 1 reports weighted mean bulk densities of 1.32 and 1.51 g/cm³ for
+        loose and dense contaminated sandy soil. Corresponding means for the comparison
+        sand were 1.42 and 1.72 g/cm³. Contaminated sample ranges were 1.31–1.34 and
+        1.51–1.52 g/cm³. The authors do not explain the weighting.
+  - edge_id: lange_sand_water
+    subject: lange_sand_packing
+    predicate: altered
+    object: lange_sand_flow
+    evidence:
+    - reference: DOI:10.3390/su15043599
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Figure 5 and the Results give a steady-state water filtration coefficient
+        of 18.7–20.0 m/day in loosely packed contaminated sand and 5.1–6.5 m/day in
+        densely packed contaminated sand. For the comparison sand the respective ranges
+        were 17.3–19.8 and 11.2–13.0 m/day. Values were determined from measured water
+        passage at a constant hydraulic gradient and reported at 10 °C. Ranges are
+        across specimens; the article gives no test statistic or uncertainty on a
+        group difference.
+  - edge_id: lange_sand_grains
+    subject: lange_sand_status
+    predicate: was_associated_with_variation_in
+    object: lange_sand_grains
+    evidence:
+    - reference: DOI:10.3390/su15043599
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Figures 2–4 and the accompanying Results show coatings on contaminated
+        grains and sand microaggregates 0.5–5.0 mm across. More than 51% of the contaminated
+        material was in the 0.5–2.0 mm sieve fraction, compared with 12–22% in the
+        comparison sand. The authors did not experimentally establish when the coatings
+        formed.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -318,4 +426,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the measured changes in aggregate fractions of the field-treated sandy
     soil at Richmound. Scientific review 20261217T013051Z-richmound-oil-sandy-soil-aggregates.
+  llm_assisted: true
+- timestamp: '2026-12-18T00:28:58Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the soil packing experiment and distinguish the prior field contamination
+    contrast from the imposed packing. Scientific review 20261218T002823Z-field-oil-sandy-soil-packing-and-permeability.
   llm_assisted: true
