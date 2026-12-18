@@ -260,6 +260,105 @@ causal_graphs:
         At day 30 the corresponding shares were about 0.6% and 0.1%. For two constituent groups the
         overall tests were significant, but adjustment for multiple comparisons identified no significant
         individual pairs.
+- graph_id: goodwin_creek_bank_soil_water_pressure_and_failure
+  title: Soil water pressure and observed bank failures under three covers at Goodwin Creek
+  description: Simon and Collison installed five tensiometers at depths of 30 to 433 cm in each of
+    three creek-bank plots in northern Mississippi. The plots carried mature trees, eastern gamma
+    grass, or short turf with bare ground. Pressure readings were taken every ten minutes. Before
+    the winter wet season, the authors reported 40 to 60 kPa greater suction in the tree plot than
+    under the other two covers. The tensiometers could measure suction only up to 83 kPa. At one
+    metre depth, suction in the short-turf and bare-ground control was approximately 10 to 20 kPa
+    higher than beneath gamma grass. Stemflow was proposed as one explanation and was not isolated
+    by this comparison.
+  nodes:
+  - node_id: gcb_owner
+    label: creek bank soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.59cb2c0cce
+  - node_id: gcb_factor
+    label: Riparian vegetation cover on monitored bank plots at Goodwin Creek
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: gcb_suction
+    label: Soil matric suction before the winter wet season
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: gcb_deep
+    label: Soil matric suction at 100 cm in the grass and control plots
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: gcb_rainfall
+    label: Positive shallow soil pore-water pressure beneath mature trees
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: gcb_failure
+    label: Field occurrence of bank soil mass failure
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: gcb_rain
+    label: Spring rainfall events on the tree-covered creek bank
+    node_type: ENVIRONMENTAL_FACTOR
+  edges:
+  - edge_id: gcb_design_edge
+    subject: gcb_owner
+    predicate: was studied under
+    object: gcb_factor
+    evidence:
+    - reference: DOI:10.1002/esp.325
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Simon and Collison installed five tensiometers at depths of 30 to 433 cm in each of
+        three creek-bank plots in northern Mississippi. The plots carried mature trees, eastern gamma
+        grass, or short turf with bare ground. Pressure readings were taken every ten minutes.
+  - edge_id: gcb_suction_edge
+    subject: gcb_factor
+    predicate: was associated with greater pre-winter suction beneath mature trees for
+    object: gcb_suction
+    evidence:
+    - reference: DOI:10.1002/esp.325
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Before the winter wet season, the authors reported 40 to 60 kPa greater suction in the
+        tree plot than under the other two covers. The tensiometers could measure suction only up
+        to 83 kPa.
+  - edge_id: gcb_deep_edge
+    subject: gcb_factor
+    predicate: showed consistently higher suction under short turf and bare ground than under gamma
+      grass for
+    object: gcb_deep
+    evidence:
+    - reference: DOI:10.1002/esp.325
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At one metre depth, suction in the short-turf and bare-ground control was approximately
+        10 to 20 kPa higher than beneath gamma grass. Stemflow was proposed as one explanation and
+        was not isolated by this comparison.
+  - edge_id: gcb_rainfall_edge
+    subject: gcb_rain
+    predicate: were followed by brief periods of
+    object: gcb_rainfall
+    evidence:
+    - reference: DOI:10.1002/esp.325
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: After spring rainfall the shallow tree-plot sensor recorded brief periods of positive
+        pore-water pressure. Comparisons of vegetation cover alone do not resolve the flow pathway.
+  - edge_id: gcb_failure_edge
+    subject: gcb_factor
+    predicate: was associated with different locations of
+    object: gcb_failure
+    evidence:
+    - reference: DOI:10.1002/esp.325
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In April 2000 the investigators observed failure only at the bare control. In February
+        2001 they observed failures at the bare and grass plots. These are observed events. Factors
+        of safety in Figure 7 are model estimates.
+  - edge_id: gcb_spring_edge
+    subject: gcb_owner
+    predicate: was monitored during
+    object: gcb_rain
+    evidence:
+    - reference: DOI:10.1002/esp.325
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The investigators monitored rainfall and shallow pressure together at the mature-tree
+        plot. Figure 6 records brief positive soil-water pressure after spring rain.
 curation_history:
 - timestamp: '2026-12-11T23:53:41Z'
   curator: codex-gpt-6
@@ -285,4 +384,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the I2 creek bank subsoil experiment with its measured nitrogen chemistry and bacterial
     community response. Scientific review 20261217T112253Z-akita-creek-bank-soil-denitrification.
+  llm_assisted: true
+- timestamp: '2026-12-18T00:17:03Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the study-specific comparisons and reference each measured endpoint. Scientific review
+    20261218T001645Z-goodwin-creek-bank-soil-pore-pressure-and-failure.
   llm_assisted: true
