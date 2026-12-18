@@ -15,11 +15,12 @@ source_attestations:
   source_path: Environmental > Terrestrial > Soil > Palsa > Mineral soil core
 causal_graphs:
 - graph_id: palsa_mineral_patzner2020_chemical_extraction
-  title: Chemical release of extractable organic carbon from palsa mineral soil
-  description: A controlled laboratory extraction of dried mineral-horizon subsamples
-    from one palsa core. The operational carbon pool is defined by reagent and blank
-    corrections; the experiment does not measure microbial carbon mineralization or
-    field thaw-driven emissions.
+  title: Extractable organic carbon and its share of total soil carbon in two Palsa
+    A mineral layers
+  description: One active-layer soil core, Palsa A, collected at Stordalen mire, Sweden,
+    in July 2018. Two mineral layers, 13–17 cm and 17–23 cm, were sampled from that
+    core and analyzed separately. The investigators extracted duplicate dried-soil
+    aliquots per layer and measured total organic carbon on separate subsamples.
   nodes:
   - node_id: palsa_mineral_patzner2020_soil
     label: palsa mineral soil core
@@ -37,12 +38,15 @@ causal_graphs:
       temperature under nitrogen. Sodium-chloride/bicarbonate controls matched ionic
       strength and pH.
   - node_id: palsa_mineral_patzner2020_extract_carbon
-    label: Control-corrected organic carbon released into the extract
-    node_type: CHEMICAL
-    description: Dissolved organic carbon remaining after subtraction of the citrate
-      blank and sodium-chloride/bicarbonate extraction control. This is an operational
-      estimate of reactive-iron-associated carbon, not a measured in situ decomposition
-      rate.
+    label: Control-corrected extractable organic carbon per gram of dry mineral soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Organic carbon mobilized by the extraction, expressed as mg C per
+      g dry soil after correction for the citrate blank and the salt/bicarbonate control.
+  - node_id: palsa_mineral_patzner2020_fraction_of_soil_organic_carbon
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Percentage of total layer organic carbon recovered in the corrected extract
+    description: Control-corrected extractable organic C divided by total organic
+      C from combustion of the corresponding mineral layer, multiplied by 100.
   edges:
   - edge_id: palsa_mineral_patzner2020_chemical_context
     subject: palsa_mineral_patzner2020_soil
@@ -58,19 +62,32 @@ causal_graphs:
         Duplicate extractions are analytical replicates, not independent palsa sites.'
   - edge_id: palsa_mineral_patzner2020_chemical_carbon_response
     subject: palsa_mineral_patzner2020_extraction
-    predicate: increases
+    predicate: yielded
     object: palsa_mineral_patzner2020_extract_carbon
     evidence:
     - reference: DOI:10.1038/s41467-020-20102-6
       supports: SUPPORT
       evidence_source: LABORATORY
-      notes: Results, dissolution of reactive iron minerals; Figure 4a and Methods,
-        dithionite-citrate. Both mineral-horizon intervals in Palsa A show positive
-        corrected carbon release. The sodium-chloride control and citrate blank are
-        subtracted. No numerical percentage is encoded because the main-text concentration
-        and percentage ranges require clarification from the unavailable supplementary
-        table. This chemical contrast does not demonstrate microbial release or nanoscale
-        Fe-C colocalization in the mineral horizon.
+      notes: Figure 4a and Main text workbook 6 report 27.39 ± 1.61 and 13.58 ± 0.42
+        mg extracted organic C per g dry soil at 13–17 and 17–23 cm, respectively,
+        after subtracting the citrate blank and the sodium chloride/bicarbonate control.
+        The errors combine the standard deviations of blank, control and uncorrected
+        extraction. Two layers from one core supply the depth comparison.
+  - edge_id: palsa_mineral_patzner2020_extract_as_fraction_of_total
+    subject: palsa_mineral_patzner2020_extraction
+    predicate: recovered_a_fraction_of_total_carbon_quantified_as
+    object: palsa_mineral_patzner2020_fraction_of_soil_organic_carbon
+    evidence:
+    - reference: DOI:10.5281/zenodo.4106312
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Main text workbooks 6 and 7 give total organic C of 136.11 and 72.71
+        mg C per g soil at 13–17 and 17–23 cm, respectively. Corrected extracted C
+        divided by the total C of the corresponding layer gives 20.1% and 18.7%. Figure
+        4a describes the total-C error bars as the range of duplicate combustion analyses.
+        The text reports both percentages but gives the extracted concentration only
+        for the deeper layer. Supplementary Table 1 reports the respective fractions
+        as 20.13% and 18.67%.
 - graph_id: palsa_mineral_patzner2020_iron_reduction_enrichment
   title: Iron-reduction endpoint in palsa mineral-soil enrichment cultures
   description: Growth-dependent most-probable-number cultures inoculated from the
@@ -346,4 +363,11 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Record measured mineral-horizon chemistry for all four intact-to-front
     pairs with their sampling and analytical limits. Scientific review 20261217T231428Z-stordalen-palsa-mineral-core-hillslope-iron-carbon.
+  llm_assisted: true
+- timestamp: '2026-12-18T02:12:35Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Type the extractable mass as a quantitative response, encode its laboratory
+    recovery, and add the layer-specific share of total organic carbon. Scientific
+    review 20261218T021130Z-stordalen-2018-palsa-mineral-carbon-extraction.
   llm_assisted: true
