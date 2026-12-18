@@ -33,6 +33,12 @@ curation_history:
   changes: Add field measurements of bulk density, loss on ignition and clay-mode particle diameter.
     Scientific review 20261217T033752Z-huff-run-mine-soil-spoil-chronosequence.
   llm_assisted: true
+- timestamp: '2026-12-18T08:11:17Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Sokolov two-visit mine-soil evidence for depth-specific carbon, phosphorus, bulk
+    density and pH. Scientific review 20261218T081054Z-sokolov-mine-soil-resampled-carbon-and-ph.
+  llm_assisted: true
 causal_graphs:
 - graph_id: mine_soil_moreira_grez2019_inoculum_response
   title: Commercial inoculum amendment increases the soil rewetting carbon dioxide response
@@ -238,3 +244,134 @@ causal_graphs:
       supports: SUPPORT
       notes: Mean diameter within the clay-sized particle mode increased uphill (ρ = 0.845, P = 0.001).
         The clay-sized proportion of the sample showed no significant overall trend (P = 0.5892).
+- graph_id: sokolov_repeated_mine_soil_chemistry
+  title: Eleven-year changes in carbon, phosphorus, bulk density and pH of reclaimed mine soils near
+    Sokolov
+  description: Bartuška and Frouz revisited alder-reclaimed coal-mine heaps near Sokolov in 2010,
+    eleven years after the first soil survey. Surface total carbon concentration increased and total
+    phosphorus concentration fell. Bulk density decreased in the deeper 5–10 cm layer. Changes in
+    pH included both acidification and a rise in pH, depending on the initial value. The estimated
+    average increase in the 0–10 cm total carbon stock had P = 0.054. Pooled observations across
+    site ages and repeated measurements within sites gave different results for bulk density.
+  nodes:
+  - node_id: sokolov_owner
+    label: mine soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.17a7055549
+  - node_id: sokolov_sites
+    label: Soil at 13 reclaimed Sokolov mine sites revisited in 1999 and 2010
+    node_type: HABITAT
+  - node_id: sokolov_years
+    label: Eleven years between the two surveys of the same sites
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: sokolov_c
+    label: Total soil carbon concentration at 0–5 and 5–10 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: sokolov_p
+    label: Total soil phosphorus concentration at 0–5 and 5–10 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: sokolov_density
+    label: Dry soil bulk density at 0–5 and 5–10 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: sokolov_stock
+    label: Calculated total carbon stock in the upper 10 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: sokolov_initial
+    label: Initial soil pH at each site and depth
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: sokolov_change
+    label: Annualized change in pH at the same site and depth
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: sokolov_age
+    label: Age since levelling and planting, pooled across both surveys
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: sokolov_source_edge
+    subject: sokolov_owner
+    predicate: was sampled at
+    object: sokolov_sites
+    evidence:
+    - reference: DOI:10.1111/ejss.12185
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Thirteen of the original nineteen sites could be revisited. Ten sampling areas were
+        relocated within 5 m and three within 20 m of the original position. At each site four field
+        samples per layer were mixed into each of three composites. Six damaged sites were unavailable.
+  - edge_id: sokolov_time_edge
+    subject: sokolov_sites
+    predicate: were compared over
+    object: sokolov_years
+    evidence:
+    - reference: DOI:10.1111/ejss.12185
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The same reclaimed sites were sampled in 1999 and 2010. The abstract gives ages of 4–45
+        and 15–56 years. The Methods give 4–65 and 15–76 years. Both report the same 11-year interval
+        and date age from reclamation. The natural reference plotted beyond the grey line was excluded
+        from the annual changes.
+  - edge_id: sokolov_carbon_edge
+    subject: sokolov_years
+    predicate: was associated with a surface increase in
+    object: sokolov_c
+    evidence:
+    - reference: DOI:10.1111/ejss.12185
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The mean 11-year change in 0–5 cm total C concentration was +1.52 ± 2.0 percentage points
+        (P = 0.03). The change at 5–10 cm did not differ significantly from zero. The parent shale
+        contains fossil carbon, and the total C measurement includes that carbon.
+  - edge_id: sokolov_phosphorus_edge
+    subject: sokolov_years
+    predicate: was associated with a surface decrease in
+    object: sokolov_p
+    evidence:
+    - reference: DOI:10.1111/ejss.12185
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Total P at 0–5 cm decreased by 213 ± 173 mg/kg over eleven years (P = 0.002). At 5–10
+        cm the paired change was nonsignificant. In the separate age comparison that pooled both
+        survey dates, total P had no significant relationship with site age at either depth.
+  - edge_id: sokolov_density_time_edge
+    subject: sokolov_years
+    predicate: was associated with a deeper-layer decrease in
+    object: sokolov_density
+    evidence:
+    - reference: DOI:10.1111/ejss.12185
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At 5–10 cm mean dry bulk density changed by −0.11 ± 0.15 g/cm³ from 1999 to 2010 (P
+        = 0.018). At 0–5 cm the same-site comparison showed no significant change.
+  - edge_id: sokolov_density_age_edge
+    subject: sokolov_age
+    predicate: was inversely associated at 0–5 cm with
+    object: sokolov_density
+    evidence:
+    - reference: DOI:10.1111/ejss.12185
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Pooling the two surveys, older sites had lower surface bulk density. The Results report
+        no age association at 5–10 cm. Age groups along the chronosequence and changes within the
+        revisited sites therefore identified different depth patterns.
+  - edge_id: sokolov_ph_edge
+    subject: sokolov_initial
+    predicate: was inversely associated with
+    object: sokolov_change
+    evidence:
+    - reference: DOI:10.1111/ejss.12185
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Annualized pH change was calculated as (2010 pH minus 1999 pH)/11. At 0–5 cm the plotted
+        change was about +0.13 pH units per year at an initial pH near 6.1, and about −0.11 at one
+        site initially near 8.4. The fit had R² = 0.794 for 0–5 cm and 0.721 for 5–10 cm (both P
+        < 0.01). Each change includes its own baseline in the calculation.
+  - edge_id: sokolov_stock_edge
+    subject: sokolov_years
+    predicate: had an estimated mean change with P = 0.054 in
+    object: sokolov_stock
+    evidence:
+    - reference: DOI:10.1111/ejss.12185
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors multiplied total C concentration by dry bulk density and layer thickness
+        and summed the two layers. Mean stock change was +10.1 ± 17.1 t C/ha in eleven years (+0.92
+        ± 1.57 t C/ha/year). Its test against zero had P = 0.054.
