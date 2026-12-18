@@ -54,6 +54,12 @@ curation_history:
   changes: Record the effect of field liming on maturity-stage soil pH and DTPA-extractable cadmium
     around rice roots in flooded plots. Scientific review 20261216T031602Z-xiangtan-paddy-soil-liming.
   llm_assisted: true
+- timestamp: '2026-12-18T03:54:10Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the Field I inlet-distance and three-date observations with separate total soil
+    arsenic concentrations. Scientific review 20261218T035353Z-sreenagar-paddy-soil-arsenic-field-cycle.
+  llm_assisted: true
 causal_graphs:
 - graph_id: contaminated_paddy_chen2019_molybdate_response
   title: Molybdate changes porewater dimethylarsenate and sulfate in contaminated paddy soil
@@ -268,3 +274,89 @@ causal_graphs:
       notes: At maturity, the authors reported 21.6% less DTPA-extractable cadmium in limed flooded
         soil than its unlimed flooded control. Table 3 distinguishes these treatment means at p <
         0.05.
+- graph_id: sreenagar_paddy_soil_inlet_and_seasonal_arsenic
+  title: Distance from the irrigation inlet and seasonal changes in paddy topsoil arsenic near Sreenagar
+  description: In Field I, topsoil arsenic was higher near the irrigation inlet than on the far side.
+    At near-inlet points it rose during the irrigated season and fell toward its previous concentration
+    after monsoon flooding. The graph concerns total arsenic in solid 0–10 cm paddy soil in Field
+    I over one annual cycle. The full survey range of 11–35 mg/kg dry soil spans multiple topsoil
+    observations. Field G had separate, finer depth profiles, including 149 mg/kg in its uppermost
+    centimetre in May.
+  nodes:
+  - node_id: sreenagar_owner
+    label: contaminated paddy field soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.8dbd5ff857
+  - node_id: sreenagar_field_i
+    label: Sampled 0–10 cm soil in groundwater-irrigated Field I near Sreenagar
+    node_type: HABITAT
+  - node_id: sreenagar_distance
+    label: Distance of a topsoil sampling point from the irrigation inlet
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: sreenagar_season
+    label: Seasonal sequence of paddy irrigation, harvest and monsoon flooding
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: sreenagar_arsenic
+    label: Total arsenic concentration in the dry 0–10 cm field soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: sreenagar_example
+    subject: sreenagar_owner
+    predicate: has_studied_example
+    object: sreenagar_field_i
+    evidence:
+    - reference: DOI:10.1021/es0702972
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Field I was a 2,778 m² irrigated rice field near Sreenagar. The authors sampled its
+        0–10 cm topsoil, dried the soil and measured total arsenic by X-ray fluorescence. This soil
+        measurement has units of mg As/kg dry soil.
+  - edge_id: sreenagar_grid
+    subject: sreenagar_field_i
+    predicate: was_sampled_across
+    object: sreenagar_distance
+    evidence:
+    - reference: DOI:10.1021/es0702972.s001
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In December 2004 the authors surveyed 12 fields. Within Field I they used a finer grid
+        with extra near-inlet points, then revisited this field after the rice harvest and after
+        the monsoon. Supplementary Figure S5 reports 38 positions in December 2004, 38 in May 2005
+        and 35 in December 2005. These are spatial samples in one field.
+  - edge_id: sreenagar_distance_association
+    subject: sreenagar_distance
+    predicate: was_inversely_associated_with
+    object: sreenagar_arsenic
+    evidence:
+    - reference: DOI:10.1021/es0702972
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In December 2004, two individually labelled 0–10 cm samples near the inlet and at the
+        far end of the transect contained 23.0 and 13.3 mg As/kg dry soil, respectively. The adjacent
+        far corner, off the transect, contained 11.3 mg/kg. These are point measurements in the field
+        map (Dittmar thesis, Chapter 2, Figure 2.3).
+  - edge_id: sreenagar_seasonal_design
+    subject: sreenagar_field_i
+    predicate: was_monitored_across
+    object: sreenagar_season
+    evidence:
+    - reference: DOI:10.1021/es0702972
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The three field surveys bracketed one dry-season irrigation and wet-season flooding
+        cycle. One well supplied 18 paddies in this area. Water management, flooding, crop stage
+        and sampling date varied together. There was no assigned irrigation treatment or concurrent
+        unirrigated Field I.
+  - edge_id: sreenagar_seasonal_association
+    subject: sreenagar_season
+    predicate: was_associated_with_changes_in
+    object: sreenagar_arsenic
+    evidence:
+    - reference: DOI:10.1021/es0702972
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At the nearest sampled transect position, about 7 m from the inlet, total arsenic was
+        approximately 23 mg/kg dry soil before irrigation (December 2004), 29 mg/kg after harvest
+        (May 2005), and 23–24 mg/kg after the monsoon (December 2005). These values are read from
+        the solid symbols for total arsenic in Dittmar thesis Figure 2.4A. The nearer positions generally
+        had the largest seasonal changes.
