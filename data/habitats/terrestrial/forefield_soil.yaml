@@ -175,6 +175,115 @@ causal_graphs:
       notes: Organic matter in the youngest soils was concentrated in material lighter
         than 1.6 g/cm³. At about 140 years, the fraction denser than 2 g/cm³ held
         about 15% of total soil organic carbon and 35–40% of total soil nitrogen.
+- graph_id: stein_forefield_soil_field_irrigation_and_flow_patterns
+  title: Field irrigation traces contrasting flow paths in the Stein Glacier forefield
+    soils
+  description: Stain covered about 70% of a 25-cm-deep profile row in the youngest
+    moraine and essentially none in the oldest under matched 20-mm irrigation and
+    low vegetation complexity. The oldest soil most frequently had stain patterns
+    classified as low-interaction macropore flow.
+  nodes:
+  - node_id: stein_owner
+    label: proglacial forefield soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.c5545d6102
+  - node_id: stein_soil
+    label: Field plots of proglacial forefield soil at the Stein Glacier
+    node_type: HABITAT
+  - node_id: stein_age
+    label: Exposure ages of four different forefield moraines
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: stein_water
+    label: Depth of dye-labelled irrigation applied to adjacent field subplots
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: stein_profile
+    label: Fraction of horizontal profile pixels stained at 25 cm depth
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: stein_class
+    label: Relative frequencies of classified subsurface flow patterns
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: stein_extent
+    label: Maximum observed dye penetration depth in a soil subplot
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: stein_example
+    subject: stein_owner
+    predicate: has_studied_example
+    object: stein_soil
+    evidence:
+    - reference: DOI:10.5194/hess-24-3271-2020
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Hartmann and colleagues applied dye-labelled water to soils on four moraines
+        in the forefield of the Stein Glacier, Switzerland, in July and August 2018.
+        They excavated intact soil in place the following day and photographed up
+        to five vertical faces in each subplot.
+  - edge_id: stein_chronosequence
+    subject: stein_soil
+    predicate: was_compared_across
+    object: stein_age
+    evidence:
+    - reference: DOI:10.5194/hess-24-3271-2020
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The four moraines had estimated exposure ages of 30, 160, 3,000 and 10,000
+        years. At each moraine three field plots were chosen for low, medium and high
+        vegetation complexity. Each plot comprised three adjoining 0.5 × 1 m subplots.
+        The figures compare locations along one glacier forefield.
+  - edge_id: stein_irrigation
+    subject: stein_soil
+    predicate: was_subject_to
+    object: stein_water
+    evidence:
+    - reference: DOI:10.5194/hess-24-3271-2020
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The three subplots of each plot received 20, 40 or 60 mm of dye-labelled
+        water at a common nominal application intensity of 20 mm/h. The three water
+        amounts were imposed within plots. Each irrigation amount had one subplot
+        per vegetation class per moraine. Vertical soil faces were subsamples of those
+        subplots.
+  - edge_id: stein_profile_stain
+    subject: stein_age
+    predicate: was_associated_with_variation_in
+    object: stein_profile
+    evidence:
+    - reference: DOI:10.5194/hess-24-3271-2020
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: 'Figure 7, low vegetation complexity and 20 mm applied water: at 25 cm
+        depth, approximately 70% of the horizontal profile width was dye-stained in
+        the 30-year soil and essentially none in the 10,000-year soil. These plotted
+        fractions average stained pixels across the excavated faces. Each profile
+        here describes one subplot per moraine.'
+  - edge_id: stein_flow_types
+    subject: stein_age
+    predicate: was_associated_with_variation_in
+    object: stein_class
+    evidence:
+    - reference: DOI:10.5194/hess-24-3271-2020
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: 'Figures 9–10: the relative frequency of depth observations assigned
+        to low-interaction macropore flow was approximately 0.04 at 30 years and 0.83
+        at 10,000 years. The high-interaction macropore or finger-flow class occurred
+        at approximately 0.25 and 0.04, respectively. The categories derive from stain
+        geometry. Frequencies count classified observations and have no water-volume
+        denominator.'
+  - edge_id: stein_depth
+    subject: stein_water
+    predicate: was_followed_by_measurement_of
+    object: stein_extent
+    evidence:
+    - reference: DOI:10.5194/hess-24-3271-2020
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: 'Figure 7, 10,000-year moraine, medium vegetation complexity: marked
+        depths reached by dye were approximately 46, 23 and 55 cm following 20, 40
+        and 60 mm of applied water, respectively. The three values describe neighbouring
+        subplots in a single field plot. Across the study the authors reported no
+        significant difference in staining patterns or derived flow types by irrigation
+        amount or vegetation complexity (§4.2).'
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -214,4 +323,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the dated soil comparison, estimated stock and rate ranges and dense-fraction
     carbon and nitrogen shares. Scientific review 20261217T060201Z-morteratsch-forefield-soil-organic-matter.
+  llm_assisted: true
+- timestamp: '2026-12-18T00:23:19Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the field irrigation and profile observations on all four moraines
+    while retaining the existing three studies. Scientific review 20261218T002235Z-stein-glacier-forefield-soil-dye-tracing.
   llm_assisted: true
