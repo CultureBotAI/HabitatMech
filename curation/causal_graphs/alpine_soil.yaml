@@ -238,25 +238,39 @@ causal_graphs:
         beside a core. The rate was calculated from the change in extractable ammonium plus nitrate
         in soil, adding inorganic N caught by resin below each core and dividing by elapsed days.
 - graph_id: hohe_mut_alpine_soil_snowmelt_biomass_and_ammonium
-  title: Snow removal and the timing of spring soil changes at Hohe Mut
-  description: Removing snow from alpine grassland plots at Hohe Mut advanced snowmelt and the spring
-    declines in soil microbial biomass and available ammonium.
+  title: Snowmelt timing, soil lipid markers and extractable ammonium at Hohe Mut
+  description: At Hohe Mut, Austria (2,650 m), Broadbent and colleagues randomly assigned fifteen
+    5 m × 5 m plots on one alpine grassland to snow removal, undisturbed snow or snow addition, five
+    per arm. At six visits from 28 March to 8 July 2017 they pooled five soil cores from each plot.
+    The target depth was 7 cm, with shallower sampling in frozen soil. The plots were the field replicates
+    and were sampled repeatedly. Field treatment assignment supports comparison of snow regimes at
+    this site. Regressions against observed melt-out dates use one pooled soil specimen per plot
+    on 1 June. The extracted lipid and ammonium pools describe concentrations; they do not resolve
+    rates of microbial growth or nitrogen transformation.
   nodes:
   - node_id: hohe_mut_snow_owner
     label: alpine soil
     node_type: HABITAT
     grounding: ENVO:00005741
   - node_id: hohe_mut_snow_removal
-    label: Snow removal from alpine grassland plots
-    node_type: ENVIRONMENTAL_FACTOR
+    label: Snow removal relative to undisturbed snow and snow addition
+    node_type: EXPERIMENTAL_FACTOR
   - node_id: hohe_mut_snow_melt
-    label: Date of complete plot snowmelt
+    label: Plot snowmelt date and sampling time relative to melt-out
     node_type: ENVIRONMENTAL_PARAMETER
+    description: The study reports plot dates of complete melt-out and expresses the June 1 visit
+      in days before or after the date for each plot.
   - node_id: hohe_mut_snow_biomass
-    label: Seasonal decline in alpine soil microbial biomass
-    node_type: BIOLOGICAL_PROCESS
+    label: Total concentration of the sixteen measured soil phospholipid fatty acids
+    node_type: ENVIRONMENTAL_PARAMETER
   - node_id: hohe_mut_snow_ammonium
-    label: Seasonal decline in available soil ammonium
+    label: KCl-extractable ammonium-N concentration per gram of dry soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: hohe_mut_fungal_plfa
+    label: Fungal C18:2ω6,9 lipid concentration in soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: hohe_mut_bacterial_plfa
+    label: Summed concentration of eleven bacterial soil lipid markers
     node_type: ENVIRONMENTAL_PARAMETER
   edges:
   - edge_id: hohe_mut_snow_treatment_edge
@@ -267,9 +281,16 @@ causal_graphs:
     - reference: DOI:10.1038/s41396-021-00922-0
       evidence_source: FIELD_STUDY
       supports: SUPPORT
-      notes: In 2017, Broadbent and colleagues randomly assigned fifteen plots on shallow podzol
-        at Hohe Mut, Austria (2,650 m), to snow removal, snow addition or undisturbed snow. Each
-        treatment had five plots.
+      notes: At Hohe Mut, Austria (2,650 m), Broadbent and colleagues randomly assigned fifteen 5
+        m × 5 m plots on one alpine grassland to snow removal, undisturbed snow or snow addition,
+        five per arm. At six visits from 28 March to 8 July 2017 they pooled five soil cores from
+        each plot. The target depth was 7 cm, with shallower sampling in frozen soil. The plots were
+        the field replicates and were sampled repeatedly.
+    - reference: DOI:10.5285/255320dd-38ae-4a07-93bb-4f90439309f8
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Ninety rows cover six visits to the same fifteen plots. The data guide identifies the
+        field material and treatment labels.
   - edge_id: hohe_mut_snow_melt_edge
     subject: hohe_mut_snow_removal
     predicate: advanced
@@ -278,29 +299,105 @@ causal_graphs:
     - reference: DOI:10.1038/s41396-021-00922-0
       evidence_source: FIELD_STUDY
       supports: SUPPORT
-      notes: Snow disappeared from removal plots an average of three days before controls and ten
-        days before addition plots. By 1 June, four of five removal plots and none of the addition
-        plots had lost all their snow.
+      notes: The plot melt-out dates place snow removal 2.8 days earlier on average than the untreated
+        controls and 9.8 days earlier than snow addition. On 1 June the three groups averaged +2.8,
+        0.0 and −7.0 days relative to melt-out, counting days after melt as positive. The authors
+        counted four of five removal plots as having melted by this date. The archive classifies
+        three as melted, one as snow on melt-out day and one as snow four days before melt-out. All
+        five addition plots still had snow.
+    - reference: DOI:10.5285/255320dd-38ae-4a07-93bb-4f90439309f8
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The archived days and observed snow-cover fields distinguish day zero from days after
+        melt-out.
   - edge_id: hohe_mut_snow_biomass_edge
     subject: hohe_mut_snow_removal
-    predicate: advanced
+    predicate: showed seasonal differences in
     object: hohe_mut_snow_biomass
     evidence:
     - reference: DOI:10.1038/s41396-021-00922-0
       evidence_source: FIELD_STUDY
       supports: SUPPORT
-      notes: The seasonal decline in soil microbial biomass occurred earlier on snow-removal plots
-        than on controls. The authors estimated biomass from phospholipid fatty acids in soil samples.
+      notes: The sums of the 16 archived phospholipid fatty acids averaged 62.38, 52.57 and 54.11
+        nmol per g dry soil on 28 March for removal, control and addition, respectively. On 1 June
+        the means were 25.90, 26.18 and 56.51. On 8 July they were 5.53, 6.99 and 7.34. The authors
+        report an 88% decline in total lipid abundance from late winter to summer across the experiment.
+        The lipid pool is a proxy for microbial biomass. The group means describe the same five plots
+        per arm at successive visits.
+    - reference: DOI:10.5285/255320dd-38ae-4a07-93bb-4f90439309f8
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Arithmetic means of plot sums were calculated from all sixteen individual lipid columns
+        for each treatment and sampling date.
   - edge_id: hohe_mut_snow_ammonium_edge
     subject: hohe_mut_snow_removal
-    predicate: advanced
+    predicate: showed an earlier within-treatment decline in
     object: hohe_mut_snow_ammonium
     evidence:
     - reference: DOI:10.1038/s41396-021-00922-0
       evidence_source: FIELD_STUDY
       supports: SUPPORT
-      notes: Available ammonium in soil declined earlier in the snow-removal plots than in the controls
-        during the transition from winter to summer.
+      notes: Mean KCl-extractable ammonium-N on 1 June was 0.0539, 0.3483 and 0.4924 mg N per g dry
+        soil under snow removal, control and addition, respectively. On 8 June the corresponding
+        means were 0.0160, 0.0327 and 0.1287. The archive records µg N per g dry soil. Figure 4b
+        marks the decrease from the removal plots’ own winter mean to 1 June. It supplies no significant
+        within-date removal versus control contrast for that date.
+    - reference: DOI:10.5285/255320dd-38ae-4a07-93bb-4f90439309f8
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Arithmetic means of the NH4 field were converted from µg to mg N per g dry soil.
+  - edge_id: hohe_mut_melt_fungal_lipid
+    subject: hohe_mut_snow_melt
+    predicate: was inversely associated with
+    object: hohe_mut_fungal_plfa
+    evidence:
+    - reference: DOI:10.1038/s41396-021-00922-0
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: On 1 June, longer elapsed time relative to plot melt-out was associated with lower soil
+        fungal lipid concentrations across 15 plots (Figure 5a, R² = 0.68, P < 0.01). Mean C18:2ω6,9
+        concentrations under removal, control and addition were 0.2693, 0.5056 and 1.1728 nmol per
+        g dry soil. Figure 1a assigns these treatment groups b, ab and a, respectively. Only removal
+        and addition differed in that within-date comparison.
+    - reference: DOI:10.5285/255320dd-38ae-4a07-93bb-4f90439309f8
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The five plot concentrations under each snow treatment were averaged from the C18:2w9_6
+        field.
+  - edge_id: hohe_mut_melt_bacterial_lipid
+    subject: hohe_mut_snow_melt
+    predicate: was inversely associated with
+    object: hohe_mut_bacterial_plfa
+    evidence:
+    - reference: DOI:10.1038/s41396-021-00922-0
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The sum of eleven bacterial lipid markers averaged 16.29, 15.16 and 32.44 nmol per g
+        dry soil under removal, control and addition on 1 June. Across the 15 plots, the log-transformed
+        marker sum fell with elapsed time relative to melt-out (Figure 5b, R² = 0.49, P < 0.01).
+        Figure 1b marks no within-date pairwise treatment difference on 1 June.
+    - reference: DOI:10.5285/255320dd-38ae-4a07-93bb-4f90439309f8
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The eleven bacterial marker columns identified in the data guide were summed within
+        each plot before calculating group means and the plot-level regression.
+  - edge_id: hohe_mut_melt_ammonium
+    subject: hohe_mut_snow_melt
+    predicate: was inversely associated with
+    object: hohe_mut_snow_ammonium
+    evidence:
+    - reference: DOI:10.1038/s41396-021-00922-0
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: On 1 June, log-transformed extractable ammonium-N decreased with elapsed time relative
+        to melt-out across 15 plots (Figure 5e, reported R² = 0.40, P = 0.02). The archived plot
+        values give R² ≈ 0.395. This regression across measured melt-out dates has a different comparator
+        from the within-treatment winter contrast in Figure 4b.
+    - reference: DOI:10.5285/255320dd-38ae-4a07-93bb-4f90439309f8
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The archive records an ammonium concentration and days relative to melt-out for all
+        fifteen plots sampled on 1 June.
 curation_history:
 - timestamp: '2026-12-11T21:41:23Z'
   curator: codex-gpt-6
@@ -345,4 +442,10 @@ curation_history:
   action: CORRECT_CAUSAL_GRAPH
   changes: Replace the printed publisher DOI with the resolving JSTOR DOI on the three Niwot Ridge
     field evidence entries. Scientific review 20261217T132925Z-niwot-alpine-soil-resolving-study-citation.
+  llm_assisted: true
+- timestamp: '2026-12-18T07:04:17Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Record the plot-level field treatment, measured lipid and ammonium concentrations, seasonal
+    comparisons and June associations with observed snowmelt timing. Scientific review 20261218T070301Z-hohe-mut-alpine-field-soil-lipids-and-ammonium.
   llm_assisted: true
