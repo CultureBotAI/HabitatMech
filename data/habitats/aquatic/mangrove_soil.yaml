@@ -119,11 +119,14 @@ causal_graphs:
         and PK are not significant. Sequence-based diversity does not establish absolute
         bacterial abundance or causal mediation of biomass changes.
 - graph_id: twin_cays_interior_mangrove_peat_phosphorus
-  title: Phosphorus addition raised the soil surface in interior mangrove plots at
+  title: Interior mangrove peat elevation, surface accretion and fine-root mass at
     Twin Cays
-  description: At three sites in the Belizean archipelago, McKee and colleagues assigned
-    whole transects to nutrient additions or a control. They measured elevation change
-    relative to a benchmark and fine-root accumulation in interior red-mangrove peat.
+  description: McKee, Cahoon and Feller studied interior mangrove peat at three sites
+    in the Twin Cays archipelago, Belize. At each site, one transect was randomly
+    assigned to each of three groups (control, N or P), with one plot in each of the
+    fringe, transition and interior zones on that transect. The 27 plots supplied
+    three independent transects per interior treatment. Controls received the same
+    holes without fertilizer.
   nodes:
   - node_id: twin_cays_mangrove_soil
     node_type: HABITAT
@@ -136,8 +139,16 @@ causal_graphs:
     node_type: ENVIRONMENTAL_PARAMETER
     label: Annual change in peat surface elevation relative to a benchmark
   - node_id: twin_cays_fine_roots
-    node_type: BIOLOGICAL_PROCESS
-    label: Fine-root accumulation in soil ingrowth bags
+    node_type: ENVIRONMENTAL_PARAMETER
+    label: Annual dry mass of fine roots accumulated in peat ingrowth bags
+    description: Live and dead fine roots recovered at six-month harvests, summed
+      per unit area per year.
+  - node_id: twin_cays_interior_accretion
+    label: Surface accretion above the carbonate-sand marker
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: twin_cays_interior_residual
+    label: Subsurface elevation change calculated from the two field slopes
+    node_type: ENVIRONMENTAL_PARAMETER
   edges:
   - edge_id: twin_cays_treatment
     subject: twin_cays_mangrove_soil
@@ -147,8 +158,12 @@ causal_graphs:
     - reference: DOI:10.1111/j.1466-8238.2007.00317.x
       evidence_source: FIELD_STUDY
       supports: SUPPORT
-      notes: Each of three sites had one randomly assigned transect per treatment.
-        Phosphorus and control plots were compared within the interior zone.
+      notes: McKee, Cahoon and Feller studied interior mangrove peat at three sites
+        in the Twin Cays archipelago, Belize. At each site, one transect was randomly
+        assigned to each of three groups (control, N or P), with one plot in each
+        of the fringe, transition and interior zones on that transect. The 27 plots
+        supplied three independent transects per interior treatment. Controls received
+        the same holes without fertilizer.
   - edge_id: twin_cays_elevation_gain
     subject: twin_cays_phosphorus
     predicate: increases
@@ -157,9 +172,12 @@ causal_graphs:
     - reference: DOI:10.1111/j.1466-8238.2007.00317.x
       evidence_source: FIELD_STUDY
       supports: SUPPORT
-      notes: In Table 1, interior peat gained 4.8 ± 1.0 mm per year under phosphorus
-        addition and lost 3.7 ± 1.0 mm per year in controls. Rates are means and standard
-        errors of three plot slopes per treatment from three years of measurements.
+      notes: Interior control and phosphorus plots had benchmark-relative elevation
+        slopes of −3.7 ± 1.0 and +4.8 ± 1.0 mm yr⁻¹ over three years (Table 1, mean
+        ± SE over three transects per group). At each visit, 36 pin readings were
+        averaged per surface elevation table anchored in underlying limestone. In
+        Figure 2 each of these interior slopes differs from zero. The split-plot fertilizer-by-zone
+        interaction for elevation across all arms was F = 10.1, P ≤ 0.001.
   - edge_id: twin_cays_fine_root_gain
     subject: twin_cays_phosphorus
     predicate: increases
@@ -168,9 +186,47 @@ causal_graphs:
     - reference: DOI:10.1111/j.1466-8238.2007.00317.x
       evidence_source: FIELD_STUDY
       supports: SUPPORT
-      notes: Fine-root accumulation in interior plots averaged 339 ± 44 g per square
-        metre per year with phosphorus and 43 ± 24 in controls (Table 1, mean ± SE).
-        The nutrient response depended on forest zone.
+      notes: Fine roots of diameter ≤ 2.5 mm accumulated in duplicate ingrowth bags
+        in the peat. Material recovered at six-month intervals was dried and weighed,
+        and the masses of live and dead roots were combined over a year. Interior
+        control and phosphorus means were 43 ± 24 and 339 ± 44 g m⁻² yr⁻¹ (Table 1,
+        mean ± SE for three transects per arm). The full-design fertilizer-by-zone
+        interaction gave F = 3.95, P ≤ 0.05. Fine roots were measured as accumulated
+        mass, so this result does not quantify their contribution to elevation change.
+  - edge_id: twin_cays_interior_accretion_comparison
+    subject: twin_cays_phosphorus
+    predicate: was compared with the untreated control for
+    object: twin_cays_interior_accretion
+    evidence:
+    - reference: DOI:10.1111/j.1466-8238.2007.00317.x
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Surface material deposited above a white carbonate-sand marker was measured
+        at four positions per core and averaged. The marker tracks the thickness of
+        newly deposited material, including organic matter. At interior plots the
+        three-year slopes were 0.7 ± 0.3 and 3.5 ± 0.1 mm yr⁻¹ in the control and
+        phosphorus groups, respectively (Table 1, mean ± SE over three transects).
+        Figure 2 marks the phosphorus slope as different from zero. The interior control
+        slope did not differ from zero. In the split-plot ANOVA, fertilizer (F = 2.26),
+        zone (F = 0.08) and their interaction (F = 0.63) were each nonsignificant
+        for surface accretion. The within-arm slope tests do not compare the two fertilizer
+        groups.
+  - edge_id: twin_cays_interior_residual_comparison
+    subject: twin_cays_phosphorus
+    predicate: had a numerically higher mean than the untreated control for
+    object: twin_cays_interior_residual
+    evidence:
+    - reference: DOI:10.1111/j.1466-8238.2007.00317.x
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: The authors subtracted the measured marker-horizon accretion slope from
+        the benchmark-relative elevation slope. The resulting subsurface change for
+        the interior peat was −4.4 ± 1.1 mm yr⁻¹ in controls and +1.3 ± 0.9 mm yr⁻¹
+        with phosphorus (Table 1, means ± SE across three transects per group). Negative
+        and positive residuals indicate net contraction and expansion below the marker.
+        The zone-by-fertilizer interaction across the complete design gave F = 4.93,
+        P ≤ 0.01. Root growth, decomposition and compaction contributions to that
+        residual were not independently partitioned by these slope measurements.
 - graph_id: thuwal_intertidal_mangrove_soil_nutrient_and_carbon_incubation
   title: Carbon release and microbial biomass in Thuwal intertidal mangrove soil after
     carbon and nutrient additions
@@ -350,4 +406,12 @@ curation_history:
   changes: Add the Thuwal soil incubation, cumulative respiration response and the
     measured microbial biomass carbon and nitrogen concentrations. Scientific review
     20261217T124941Z-thuwal-mangrove-biome-soil-carbon-and-nitrogen.
+  llm_assisted: true
+- timestamp: '2026-12-18T07:25:03Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Record the measured marker-horizon accretion and the calculated subsurface
+    residual. Specify their units, field replication, zone interaction and slope tests,
+    and classify accumulated fine-root dry mass as a measured quantity. Scientific
+    review 20261218T072332Z-twin-cays-peat-accretion-and-subsurface-change.
   llm_assisted: true
