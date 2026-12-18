@@ -302,6 +302,110 @@ causal_graphs:
         were 1.034 and 0.647, 0.719 and 0.578, and 0.775 and 0.616 g CO₂ m⁻² h⁻¹. In the shelterwood
         areas they were 1.036 and 0.897, 0.733 and 0.628, and 0.706 and 0.570. These within-site
         differences are descriptive. Points and dates are subsamples of their field treatment areas.
+- graph_id: kampinos_sandy_pine_soil_postfire_water_drop_penetration
+  title: Water repellency in sandy pine-forest soils one and thirteen months after wildfire
+  description: One month after wildfire the severely burned central plots had extremely water-repellent
+    mineral soil through 20 cm. Thirteen months later, samples from those plots were wettable at
+    all three depths. Unburned soils also exhibited repellency during the dry summer.
+  nodes:
+  - node_id: kamp_sand_owner
+    label: sandy forest soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.81558d23af
+  - node_id: kamp_sand_plots
+    label: Fine sandy soil under Scots pine at Kampinos
+    node_type: HABITAT
+  - node_id: kamp_sand_zone
+    label: Severely burned central plots one month after wildfire
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: kamp_sand_periph
+    label: Peripheral plots and adjacent unburned plots
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: kamp_sand_first
+    label: Extreme water repellency across three mineral layers
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: kamp_sand_second
+    label: Wettability in central plots thirteen months after wildfire
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: kamp_sand_control
+    label: Water repellency in unburned soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: kamp_sand_dry
+    label: Water-drop penetration time of air-dried soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: kamp_sand_material_edge
+    subject: kamp_sand_owner
+    predicate: was examined in
+    object: kamp_sand_plots
+    evidence:
+    - reference: DOI:10.3390/w10091121
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The pine stands occupied well-sorted aeolian fine sand with about 90% sand. Six collection
+        points per plot supplied composites at 0–5, 5–10 and 10–20 cm.
+  - edge_id: kamp_sand_test_edge
+    subject: kamp_sand_plots
+    predicate: was assessed by
+    object: kamp_sand_dry
+    evidence:
+    - reference: DOI:10.3390/w10091121
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The investigators dried 147 soil samples in 2015 and 99 in 2016 at 20 °C before measuring
+        distilled-water drop penetration time. The number of drops per sample changed from five to
+        sixteen.
+  - edge_id: kamp_sand_central_edge
+    subject: kamp_sand_plots
+    predicate: included
+    object: kamp_sand_zone
+    evidence:
+    - reference: DOI:10.3390/w10091121
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Eleven plots in the center of the burned area had sustained substantial loss of the
+        organic surface layer. Sampling took place in July 2015, about one month after the June fire.
+  - edge_id: kamp_sand_first_edge
+    subject: kamp_sand_zone
+    predicate: was associated with
+    object: kamp_sand_first
+    evidence:
+    - reference: DOI:10.3390/w10091121
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Central-zone medians were in the extremely repellent class, above 3,600 seconds, at
+        all three depths one month after fire.
+  - edge_id: kamp_sand_change_edge
+    subject: kamp_sand_first
+    predicate: gave way at the later sampling to
+    object: kamp_sand_second
+    evidence:
+    - reference: DOI:10.3390/w10091121
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Thirteen months after the fire the central-zone samples were in the wettable class at
+        all three depths, with median drop penetration below five seconds.
+  - edge_id: kamp_sand_border_edge
+    subject: kamp_sand_plots
+    predicate: were also sampled in
+    object: kamp_sand_periph
+    evidence:
+    - reference: DOI:10.3390/w10091121
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The survey compared 19 pairs of plots along the fire perimeter in 2015, with a lightly
+        burned plot and an adjacent unburned one in each pair.
+  - edge_id: kamp_sand_control_edge
+    subject: kamp_sand_periph
+    predicate: included underlying repellency in
+    object: kamp_sand_control
+    evidence:
+    - reference: DOI:10.3390/w10091121
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors report similar one-month results in unburned and peripheral plots. In unburned
+        soil, median repellency reached the severe class and the maximum observed drop time was 10,800
+        seconds.
 curation_history:
 - timestamp: '2026-12-10T16:04:50Z'
   curator: codex-gpt-6
@@ -328,4 +432,10 @@ curation_history:
   action: REVISE_CAUSAL_GRAPH
   changes: Represent cumulative CO₂ as a gas amount, record the control and amended quantities and
     connect the original soil composition to its sampling context. Scientific review 20261218T083922Z-wilmington-sandy-forest-soil-and-cumulative-carbon-dioxide.
+  llm_assisted: true
+- timestamp: '2026-12-18T11:30:30Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the burn-zone comparisons with their sampling dates, depths and assay conditions.
+    Scientific review 20261218T112902Z-kampinos-sandy-pine-soil-and-postfire-water-repellency.
   llm_assisted: true
