@@ -365,6 +365,61 @@ causal_graphs:
       notes: The reported interface arylsulfatase activities were 3.4 under physical crust and 225
         under lichen crust, in nmol of fluorophore released per gram per hour. The source reports
         no significant difference among moss, cyanobacterial and physical crusts for this comparison.
+- graph_id: tabernas_physical_soil_crust_rainfall_and_cyanobacterial_cover
+  title: Rain exclusion and cyanobacterial cover on physical soil crust in the Tabernas Desert
+  description: Cover on initially physical crust fell over three years in rain-excluded plots. Neither
+    ambient nor watered plots had a significant within-arm change.
+  nodes:
+  - node_id: tab_phy_owner
+    label: physical soil crust
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.e7812ea290
+  - node_id: tab_phy_rain
+    label: Three-year field rainfall manipulation on initially physical soil crust
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: tab_phy_response
+    label: Cyanobacterial cover on rain-excluded physical-crust plots
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: tab_phy_reference
+    label: Cyanobacterial cover in the ambient and additional-water plots
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: tab_phy_material_edge
+    subject: tab_phy_owner
+    predicate: was studied under
+    object: tab_phy_rain
+    evidence:
+    - reference: DOI:10.1017/dry.2025.5
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Rubio Gomez-Roso and colleagues studied plots classified as physical crust in the Tabernas
+        Desert, Spain. Two areas supplied nine plots each. Within each area, three sets of plots
+        received ambient rainfall, additional water that doubled rainfall, or a transparent roof
+        that excluded rain. Each treatment had six plots for this crust type.
+  - edge_id: tab_phy_cover_edge
+    subject: tab_phy_rain
+    predicate: was followed under rain exclusion by a decrease in
+    object: tab_phy_response
+    evidence:
+    - reference: DOI:10.1017/dry.2025.5
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In roofed physical-crust plots, estimated cyanobacterial cover fell from about 24% in
+        2018 to about 1% in 2021. Figure 1 marks the before-and-after comparison as significant (Bonferroni
+        P < 0.05). The authors estimated cover from the frequency of occupied cells on photographs,
+        scoring 137 cells per plot ring.
+  - edge_id: tab_phy_other_edge
+    subject: tab_phy_rain
+    predicate: showed no significant change over time in
+    object: tab_phy_reference
+    evidence:
+    - reference: DOI:10.1017/dry.2025.5
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: For physical-crust plots under ambient rainfall, estimated cyanobacterial cover was
+        about 20% in 2018 and 16% in 2021. In the watered plots it was about 26% and 20%, respectively.
+        Figure 1 gives means and 95% confidence intervals and marks neither within-treatment change
+        as significant.
 curation_history:
 - timestamp: '2026-12-11T01:58:51Z'
   curator: codex-gpt-6
@@ -407,4 +462,10 @@ curation_history:
   action: REVISE_CAUSAL_GRAPH
   changes: Extend the Ansai graph with the five-level rainfall series, its crust dimensions, measured
     velocity and calculated stream power. Scientific review 20261218T135616Z-ansai-rainfall-intensity-crust-density-and-sheet-flow.
+  llm_assisted: true
+- timestamp: '2026-12-19T02:36:25Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the field comparison for physical-crust plots with the treatment and year contrasts
+    shown in Figure 1. Scientific review 20261219T023516Z-tabernas-physical-soil-crust-rain-exclusion-and-cyanobacterial-cover.
   llm_assisted: true
