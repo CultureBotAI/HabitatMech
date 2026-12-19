@@ -264,6 +264,116 @@ causal_graphs:
         80% of its initial dry mass beneath control clay soil and 38% beneath clay
         soil with 250 mg added cobalt per kilogram (Figure 3b, filled circles). Five
         dishes represented each treatment.
+- graph_id: netherlands_contaminated_clay_soil_and_phosphatase_metal_response
+  title: Metal additions and phosphatase activity in a Dutch clay soil
+  description: The investigators measured phosphatase activity six weeks and eighteen
+    months after separate metal additions to Dutch clay. The estimated dose that halved
+    activity fell for cadmium and rose for chromium. The highest chromium dose also
+    lowered soil pH. Scatter prevented estimation of the longer-term nickel and lead
+    responses.
+  nodes:
+  - node_id: dutch_clay_phosphatase_owner
+    label: contaminated clay soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.7f389946d7
+  - node_id: dutch_clay_phosphatase_soil
+    label: Single-metal treatments and untreated Dutch clay soil
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: dutch_clay_phosphatase_activity
+    label: Whole-soil phosphatase activity at six weeks and eighteen months
+    node_type: BIOLOGICAL_PROCESS
+  - node_id: dutch_clay_phosphatase_cadmium
+    label: Fitted cadmium dose for half inhibition of clay phosphatase
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: dutch_clay_phosphatase_chromium
+    label: Fitted chromium dose for half inhibition and accompanying soil acidification
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: dutch_clay_phosphatase_other
+    label: Fitted copper and zinc inhibition and low-effect doses
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: dutch_clay_phosphatase_scatter
+    label: Unresolved long-term nickel and lead inhibitory doses
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: dutch_clay_phosphatase_sample_edge
+    subject: dutch_clay_phosphatase_owner
+    predicate: was studied under
+    object: dutch_clay_phosphatase_soil
+    evidence:
+    - reference: DOI:10.1007/BF00266485
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: Five Dutch soils supplied separate laboratory series. The clay soil contained
+        60% particles smaller than 2 µm and 40% sand. Its initial pH was 7.5 in water
+        and 6.8 in KCl. Subsamples of this soil received one of six metals or remained
+        untreated. The paper reports triplicate enzyme determinations without specifying
+        independent clay collection sites or treatment-vessel counts.
+  - edge_id: dutch_clay_phosphatase_reference_edge
+    subject: dutch_clay_phosphatase_soil
+    predicate: yielded measurements of
+    object: dutch_clay_phosphatase_activity
+    evidence:
+    - reference: DOI:10.1007/BF00266485
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: The authors measured whole-soil phosphatase at six weeks and eighteen
+        months. For unamended clay, Table 1 gives 183 and 164 mmol per kilogram dry
+        soil per hour, respectively, as printed. Table 2 gives a separately fitted
+        maximum velocity of 1.582 ± 0.404 in nominally the same units. The publication
+        does not reconcile the scales. The assay measures potential substrate hydrolysis
+        under laboratory conditions.
+  - edge_id: dutch_clay_phosphatase_cadmium_edge
+    subject: dutch_clay_phosphatase_soil
+    predicate: changed
+    object: dutch_clay_phosphatase_cadmium
+    evidence:
+    - reference: DOI:10.1007/BF00266485
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: The authors fitted phosphatase activity against the added amount of each
+        metal, using the untreated and low-dose activities to estimate the uninhibited
+        level. In clay, the estimated dose for 50% inhibition by Cd fell from 87.0
+        at six weeks to 47.2 at eighteen months, in mmol added metal per kilogram
+        dry soil. Table 3 marks this difference between times as significant.
+  - edge_id: dutch_clay_phosphatase_chromium_edge
+    subject: dutch_clay_phosphatase_soil
+    predicate: changed
+    object: dutch_clay_phosphatase_chromium
+    evidence:
+    - reference: DOI:10.1007/BF00266485
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: For Cr, the estimated dose for 50% phosphatase inhibition rose from 22.5
+        to 51.0 mmol/kg between six weeks and eighteen months. The authors marked
+        this time comparison as significant. At the largest Cr addition the clay pH
+        in KCl fell from 6.8 to 3.1, so the measured response includes the acidity
+        change.
+  - edge_id: dutch_clay_phosphatase_copper_zinc_edge
+    subject: dutch_clay_phosphatase_soil
+    predicate: yielded the reported estimates for
+    object: dutch_clay_phosphatase_other
+    evidence:
+    - reference: DOI:10.1007/BF00266485
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: At six weeks and eighteen months, the corresponding fitted doses for
+        50% inhibition were 43.3 and 43.6 mmol/kg for Cu, and 55.4 and 43.5 mmol/kg
+        for Zn. Neither comparison carries the table’s time-difference marker. At
+        eighteen months, the fitted doses for 10% inhibition by Cd, Cr, Cu and Zn
+        were 7.38, 41.4, 15.1 and 0.55 mmol/kg, respectively. The dose ranges describe
+        the modeled inhibition curve.
+  - edge_id: dutch_clay_phosphatase_nickel_lead_edge
+    subject: dutch_clay_phosphatase_soil
+    predicate: left unresolved
+    object: dutch_clay_phosphatase_scatter
+    evidence:
+    - reference: DOI:10.1007/BF00266485
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: For Ni and Pb, Table 3 gives six-week doses for 50% inhibition of 111
+        and 53.9 mmol/kg, respectively. At eighteen months, scatter prevented either
+        model from converging. The longer-term comparison therefore lacks an estimated
+        inhibitory dose for these metals.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -353,4 +463,11 @@ curation_history:
   changes: Add the cobalt-contaminated Nile Valley clay experiment and distinguish
     laboratory enzyme activities from the separate dry-mass response. Scientific review
     20261217T121652Z-el-minia-contaminated-clay-soil-enzyme-activity.
+  llm_assisted: true
+- timestamp: '2026-12-19T14:46:04Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the direct clay-soil phosphatase assays, time-specific fitted inhibitory
+    doses, chromium-associated pH change and unresolved long-term fits. Scientific
+    review 20261219T144435Z-netherlands-contaminated-clay-soil-and-phosphatase-activity.
   llm_assisted: true
