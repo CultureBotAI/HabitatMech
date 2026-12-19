@@ -304,6 +304,95 @@ causal_graphs:
       notes: From day one to month four, extractable surface-soil oil decreased in each of the six
         seasonal treatment plots. Across increasing sludge loadings, the relative decreases were
         95.7%, 92.1% and 89.9% with tillage and 85.9%, 80.0% and 74.5% without it.
+- graph_id: stubai_oil_soil_respiration_and_enzyme_activity
+  title: Community respiration and soil enzyme activity after nutrient addition to diesel-contaminated
+    soil in the Stubai Alps
+  description: Margesin and Schinner followed diesel-contaminated soil in six outdoor lysimeters
+    over three summers. Soil collected from the fertilized lysimeters released more carbon dioxide
+    in the first summer’s laboratory assays. The authors found no significant respiration difference
+    in either later summer. They also measured two soil enzyme activities.
+  nodes:
+  - node_id: stubai_oil_soil_owner
+    label: oil contaminated soil
+    node_type: HABITAT
+    grounding: ENVO:00002875
+  - node_id: stubai_oil_soil_treatment
+    label: Fertilized and untreated contaminated soil in outdoor lysimeters
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: stubai_oil_soil_first
+    label: Whole-soil CO₂ release in summer 1997
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: stubai_oil_soil_later
+    label: Whole-soil CO₂ release in summers 1998 and 1999
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: stubai_oil_soil_lipase
+    label: Lipase activity in recovered soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: stubai_oil_soil_catalase
+    label: Catalase activity in recovered soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: stubai_oil_soil_setting_edge
+    subject: stubai_oil_soil_owner
+    predicate: was studied using
+    object: stubai_oil_soil_treatment
+    evidence:
+    - reference: PMID:11425732
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Near Eisgrat in the Stubai Alps, soil collected from the upper 0.1 m of one approximately
+        20 m² area had long-standing diesel-oil contamination. The investigators mixed the material
+        and divided it among six outdoor lysimeters, three with mineral fertilizer and three untreated.
+        The same units were sampled over three summers. Each recovered sample was analyzed in triplicate.
+  - edge_id: stubai_oil_soil_early_respiration_edge
+    subject: stubai_oil_soil_treatment
+    predicate: differed significantly in
+    object: stubai_oil_soil_first
+    evidence:
+    - reference: PMID:11425732
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In summer 1997, mean carbon dioxide evolved during a 48-hour laboratory assay was 83
+        µg CO₂ per g dry soil in untreated lysimeters and 223 µg CO₂ per g in fertilized lysimeters.
+        Table 2 identifies the difference as significant at the 0.05 level. There were nine lysimeter-by-date
+        observations per group. Figure 2D gives three-lysimeter means and SD at each visit. The assay
+        measured total soil respiration without distinguishing diesel-derived carbon.
+  - edge_id: stubai_oil_soil_late_respiration_edge
+    subject: stubai_oil_soil_treatment
+    predicate: showed no significant difference in
+    object: stubai_oil_soil_later
+    evidence:
+    - reference: PMID:11425732
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The same 48-hour respiration assay yielded seasonal means of 99 and 119 µg CO₂ per g
+        dry soil in untreated and fertilized soil in 1998, and 69 and 104 in 1999. Neither within-season
+        treatment comparison reached significance. The seasonal tests used 18 and six observations
+        per arm, respectively, from repeated sampling of the same three lysimeters.
+  - edge_id: stubai_oil_soil_lipase_edge
+    subject: stubai_oil_soil_treatment
+    predicate: differed across all three summers in
+    object: stubai_oil_soil_lipase
+    evidence:
+    - reference: PMID:11425732
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The seasonal median lipase activities in untreated and fertilized soil were 0.60 and
+        2.60 in 1997, 0.36 and 0.72 in 1998, and 0.04 and 0.42 in 1999, in the relative units of
+        the original whole-soil assay. Table 2 marks each within-season contrast as significant at
+        the 0.05 level. These are measurements of substrate hydrolysis by the recovered soil.
+  - edge_id: stubai_oil_soil_catalase_edge
+    subject: stubai_oil_soil_treatment
+    predicate: differed across all three summers in
+    object: stubai_oil_soil_catalase
+    evidence:
+    - reference: PMID:11425732
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The corresponding seasonal median catalase activities in untreated and fertilized soil
+        were 0.52 and 5.53 in 1997, 1.12 and 5.30 in 1998, and 0.86 and 3.25 in 1999, in relative
+        assay units. Table 2 marks all three within-season contrasts as significant at the 0.05 level.
+        The experiment does not assign enzyme activity to any particular organism.
 curation_history:
 - timestamp: '2026-11-04T00:00:00Z'
   curator: antigravity-claude-opus-4-6
@@ -357,4 +446,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Append the Daura soil comparison with its chemical endpoint and preserve all earlier graphs.
     Scientific review 20261217T180351Z-daura-refinery-soil-tillage-and-oil-residues.
+  llm_assisted: true
+- timestamp: '2026-12-19T02:07:57Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add seasonal whole-soil respiration and potential enzyme activity after nutrient addition
+    to chronically diesel-contaminated alpine soil. Scientific review 20261219T020609Z-stubaier-glacier-oil-contaminated-soil-activity.
   llm_assisted: true
