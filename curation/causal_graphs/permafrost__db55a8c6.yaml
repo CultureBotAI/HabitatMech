@@ -341,6 +341,82 @@ causal_graphs:
       notes: At the three profiles with thaw records, the authors’ hierarchical community analysis
         grouped the intermittently thawed transition-zone samples with the permafrost samples. The
         clustering measures compositional similarity across depths.
+- graph_id: eight_mile_lake_tundra_permafrost_glucose_priming_and_radiocarbon
+  title: Glucose increased native carbon release in thawed Eight Mile Lake tundra permafrost
+  description: In thawed soil from four Alaskan tundra cores, glucose increased seven-day release
+    of native soil carbon dioxide to about twice the amount in unamended permafrost soil. A radiocarbon
+    comparison pooling transition and permafrost layers indicated a shift toward relatively young
+    soil carbon in the gas.
+  nodes:
+  - node_id: eightmile_owner
+    label: tundra permafrost
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.83818dd6ed
+  - node_id: eightmile_pulse
+    label: Glucose pulse and unamended comparison in thawed permafrost soil
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: eightmile_priming
+    label: Seven-day cumulative release of native soil carbon as carbon dioxide
+    node_type: COMMUNITY_PROCESS
+  - node_id: eightmile_assay
+    label: Isotope partitioning of respired carbon from amended soil
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: eightmile_signature
+    label: Estimated radiocarbon signature of respired soil carbon in the deep layers
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: eightmile_treatment_edge
+    subject: eightmile_owner
+    predicate: supplied frozen soil for
+    object: eightmile_pulse
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2018.10.009
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Methods §§2.1–2.3. Four cores from moist acidic tundra near Eight Mile Lake, Alaska,
+        supplied soil from two permafrost depth increments, 65–75 and 75–85 cm. At each depth within
+        each core, separate jars received glucose, cellulose or the unamended treatment. The frozen
+        soil was thawed and pre-incubated before the additions. Each jar was followed through successive
+        pulses.
+  - edge_id: eightmile_loss_edge
+    subject: eightmile_pulse
+    predicate: increased
+    object: eightmile_priming
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2018.10.009
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Methods §§2.3–2.5 and Figures 1–2. The investigators measured carbon dioxide and its
+        stable carbon isotope composition after adding labelled glucose. A two-source isotope balance
+        estimated the contributions of native soil carbon and added glucose. The glucose treatment
+        produced about twice as much cumulative soil-derived carbon dioxide as the unamended permafrost
+        soil over the first seven days after each of three pulses. The ratio refers to soil-derived
+        carbon in each seven-day interval.
+  - edge_id: eightmile_sampling_edge
+    subject: eightmile_pulse
+    predicate: was evaluated by
+    object: eightmile_assay
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2018.10.009
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Methods §2.6 and Figure 4. The researchers measured radiocarbon in respired carbon dioxide
+        on incubation days 15, 105 and 319. In amended samples, the gas contained both soil-derived
+        and substrate-derived carbon. They used stable-isotope partitioning and substrate radiocarbon
+        to estimate the radiocarbon signature of the soil-derived component.
+  - edge_id: eightmile_radiocarbon_edge
+    subject: eightmile_assay
+    predicate: yielded a glucose treatment contrast in
+    object: eightmile_signature
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2018.10.009
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Table 2 and Figure 4. In the model fitted jointly to the transition and permafrost layers,
+        the estimated effect of glucose on the radiocarbon signature of soil-derived respired carbon
+        was +115.4‰ relative to the unamended treatment (95% interval 25.1 to 206.3‰). The authors
+        interpreted this as a larger contribution from relatively young soil carbon to the gas released
+        in the jars.
 curation_history:
 - timestamp: '2026-12-10T12:16:24Z'
   curator: codex-gpt-6
@@ -366,4 +442,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add cell counts and depth-specific community evidence from tundra permafrost. Scientific
     review 20261219T054450Z-toolik-and-imnavait-tundra-permafrost-community-profiles.
+  llm_assisted: true
+- timestamp: '2026-12-19T23:36:06Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add isotope-partitioned carbon loss and the scope of the deep-layer radiocarbon estimate.
+    Scientific review 20261219T233503Z-eight-mile-lake-tundra-permafrost-and-glucose-priming.
   llm_assisted: true
