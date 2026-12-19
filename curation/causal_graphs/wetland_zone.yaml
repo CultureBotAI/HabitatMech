@@ -1,22 +1,20 @@
 identifier: habitatmech:GOLD.b449dc6329
 causal_graphs:
 - graph_id: lakeshore_hao2023_submergence_nitrogen_pools
-  title: Deep submergence changes day-14 extractable nitrogen pools in Poyang wetland soil
-  description: Hao and colleagues compared controlled water depths in planted soil mesocosms
-    from a seasonally inundated Poyang Lake wetland. This graph selects the 12-cm submerged
-    treatment and the wet-soil 0-cm control at day 14. It preserves measured ammonium and nitrate
-    pools, without inferring nitrogen transformation rates or microbial mediators from 16S-based
-    functional predictions. Each treatment had three separately analyzed buckets; repeated sampling
-    times are not extra independent replicates.
+  title: Nitrogen pools and bacterial community composition under submergence in Poyang lakeshore
+    wetland soil
+  description: Hao et al. measured extractable ammonium and nitrate on day 14 and bacterial community
+    profiles on days 0 and 21 in planted soil mesocosms. Three buckets per water depth contained
+    material from one homogenized collection. The day-21 comparison is descriptive because the groups
+    differed initially and the authors gave no baseline-adjusted test of the 12-cm versus 0-cm contrast.
   nodes:
   - node_id: lakeshore_hao2023_soil
     label: lakeshore wetland zone soil
     node_type: HABITAT
-    description: Top-20-cm soil from the Carex cinerascens zone of northwestern Poyang Lake
-      wetland, at 29 degrees 26 minutes 53 seconds N, 116 degrees 3 minutes 3 seconds E. Soil
-      was sieved through 8 mm and homogenized before allocation to buckets. This is a seasonal
-      lakeshore wetland example, not a well-drained upland soil. Vegetation describes experimental
-      context, not microbial mediation.
+    description: Top-20-cm soil from the Carex cinerascens zone of northwestern Poyang Lake wetland,
+      at 29 degrees 26 minutes 53 seconds N, 116 degrees 3 minutes 3 seconds E. Soil was sieved through
+      8 mm and homogenized before allocation to buckets. This is a seasonal lakeshore wetland example,
+      not a well-drained upland soil. Vegetation describes experimental context, not microbial mediation.
     grounding: habitatmech:GOLD.b449dc6329
   - node_id: lakeshore_hao2023_deep_water
     label: 12-cm submergence versus wet-soil control in planted mesocosms
@@ -31,16 +29,20 @@ causal_graphs:
     label: Day-14 KCl-extractable ammonium nitrogen
     node_type: CHEMICAL
     description: Ammonium-N in root-zone soil sampled on day 14, extracted with potassium chloride
-      and measured using a Smartchem analyzer. The endpoint is a nitrogen pool per soil mass,
-      not a production rate. Higher measured concentration does not identify the source or pathway
-      of ammonium.
+      and measured using a Smartchem analyzer. The endpoint is a nitrogen pool per soil mass, not
+      a production rate. Higher measured concentration does not identify the source or pathway of
+      ammonium.
   - node_id: lakeshore_hao2023_nitrate
     label: Day-14 KCl-extractable nitrate nitrogen
     node_type: CHEMICAL
     description: Nitrate-N in root-zone soil sampled on day 14, extracted with potassium chloride
       and measured using a Smartchem analyzer. This endpoint does not identify whether the lower
-      pool reflects altered production, plant or microbial uptake, other transformation, or
-      transport.
+      pool reflects altered production, plant or microbial uptake, other transformation, or transport.
+  - node_id: lakeshore_hao2023_bacterial_community
+    label: Bacterial community in the root-zone soil of Carex cinerascens
+    node_type: COMMUNITY
+    description: Relative taxonomic composition and within-sample diversity from bacterial 16S profiles
+      of separately sampled buckets. These measurements characterize the root-zone soil assemblage.
   edges:
   - edge_id: lakeshore_hao2023_has_mesocosm
     subject: lakeshore_hao2023_soil
@@ -50,12 +52,11 @@ causal_graphs:
     - reference: PMID:36683844
       supports: SUPPORT
       evidence_source: MESOCOSM
-      notes: 'Original Methods Study Area, Submergence Experiments and Soil Chemical Analysis;
-        Figure 1: soil and plants from northwestern Poyang Lake wetland were placed in controlled
-        buckets. The selected contrast is SP12 versus SP0, n=3 buckets each, after 25 days of
-        plant establishment. This edge records habitat-to-experiment context, not that habitat
-        identity causes an intervention. Unplanted treatments and other water depths are outside
-        this graph.'
+      notes: 'Original Methods Study Area, Submergence Experiments and Soil Chemical Analysis; Figure
+        1: soil and plants from northwestern Poyang Lake wetland were placed in controlled buckets.
+        The selected contrast is SP12 versus SP0, n=3 buckets each, after 25 days of plant establishment.
+        This edge records habitat-to-experiment context, not that habitat identity causes an intervention.
+        Unplanted treatments and other water depths are outside this graph.'
   - edge_id: lakeshore_hao2023_raises_ammonium
     subject: lakeshore_hao2023_deep_water
     predicate: increases
@@ -66,10 +67,10 @@ causal_graphs:
       evidence_source: MESOCOSM
       notes: 'Original Results Changes of N Contents and Soil Properties, Figure 2a and supplemental
         Table S1 day 14 SP12-versus-SP0: ammonium-N was higher under 12 cm submergence; reported
-        pairwise p=0.007. The source used one-way ANOVA, with n=3 buckets per treatment. No
-        effect magnitude was digitized from the plot and no multiple-comparison adjustment is
-        asserted. The contrast is time-specific; no persistent increase or exclusive biological
-        mechanism is inferred.'
+        pairwise p=0.007. The source used one-way ANOVA, with n=3 buckets per treatment. No effect
+        magnitude was digitized from the plot and no multiple-comparison adjustment is asserted.
+        The contrast is time-specific; no persistent increase or exclusive biological mechanism is
+        inferred.'
   - edge_id: lakeshore_hao2023_lowers_nitrate
     subject: lakeshore_hao2023_deep_water
     predicate: decreases
@@ -79,12 +80,40 @@ causal_graphs:
       supports: SUPPORT
       evidence_source: MESOCOSM
       notes: 'Original Results Changes of N Contents and Soil Properties, Figure 2c and supplemental
-        Table S1 day 14 SP12-versus-SP0: nitrate-N was lower under 12 cm submergence; reported
-        pairwise p=0.012, n=3 buckets per treatment. This is a controlled treatment response
-        of an extractable pool. Nitrogen-cycle gene values in the paper were inferred from 16S
-        community data using KEGG mappings; they do not demonstrate measured gene expression,
-        denitrification, nitrification or DNRA rates, nor any identified causal organism or
-        protein.'
+        Table S1 day 14 SP12-versus-SP0: nitrate-N was lower under 12 cm submergence; reported pairwise
+        p=0.012, n=3 buckets per treatment. This is a controlled treatment response of an extractable
+        pool. Nitrogen-cycle gene values in the paper were inferred from 16S community data using
+        KEGG mappings; they do not demonstrate measured gene expression, denitrification, nitrification
+        or DNRA rates, nor any identified causal organism or protein.'
+  - edge_id: lakeshore_hao2023_day21_composition
+    subject: lakeshore_hao2023_deep_water
+    predicate: showed a different day-21 ordination pattern for
+    object: lakeshore_hao2023_bacterial_community
+    evidence:
+    - reference: PMID:36683844
+      supports: SUPPORT
+      evidence_source: MESOCOSM
+      notes: Hao et al., Fig. 3a and Results, Microbial Community Structure. The filled symbols represent
+        day 21. All three SP12 root-zone samples had negative scores on axis 1, while two of three
+        wet-soil SP0 samples had positive scores. The first two axes explained 52.0% and 12.9%. The
+        figure caption identifies weighted UniFrac for this ordination. Fig. S6 separately identifies
+        Bray–Curtis clustering. Table S2 gives omnibus P values of 0.029 for ANOSIM, 0.066 for Adonis
+        and 0.046 for MRPP. It gives no day-specific SP12 versus SP0 pairwise or baseline-adjusted
+        test.
+  - edge_id: lakeshore_hao2023_day21_diversity
+    subject: lakeshore_hao2023_deep_water
+    predicate: had a higher day-21 median Shannon index for
+    object: lakeshore_hao2023_bacterial_community
+    evidence:
+    - reference: PMID:36683844
+      supports: SUPPORT
+      evidence_source: MESOCOSM
+      notes: Hao et al., Fig. S5, planted root-zone soils only. On day 21 the approximate boxplot
+        medians for SP0 and SP12 were 5.05 and 5.20 for Shannon diversity and 0.974 and 0.978 for
+        the Simpson index. At day 0, the corresponding medians were already 5.04 and 5.44, and 0.973
+        and 0.982. Each water level had three buckets from the same field soil collection. The plot
+        provides no between-treatment P value for either index. The day-21 difference does not establish
+        an increase from a common baseline.
 - graph_id: upper_klamath_undrained_shore_marsh_soil_drying_and_phosphorus_flux
   title: Drying before reflooding increased phosphorus release from Upper Klamath lakeshore marsh
     soils
@@ -351,4 +380,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Append the five-temperature whole-soil decomposition experiment, the measured shoreline
     and depth contrasts, and the fitted temperature response. Scientific review 20261219T020725Z-east-lake-poyang-shoal-soil-temperature-and-respiration.
+  llm_assisted: true
+- timestamp: '2026-12-19T17:02:16Z'
+  curator: codex-gpt-6
+  action: EXTEND_CAUSAL_GRAPH
+  changes: Preserve the day-14 chemical pools and add two day-21 community comparisons with their
+    baseline and statistical limits. Scientific review 20261219T170140Z-poyang-wetland-soil-submergence-and-bacterial-community.
   llm_assisted: true
