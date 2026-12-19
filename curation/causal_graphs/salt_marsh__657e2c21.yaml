@@ -44,6 +44,12 @@ curation_history:
   changes: Add the warming treatment, buried litter response and high-marsh stabilization comparison.
     Scientific review 20261217T154956Z-hamburger-hallig-salt-marsh-soil-litter-warming.
   llm_assisted: true
+- timestamp: '2026-12-19T01:28:44Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the winter loading, surface displacement and post-load recovery observations and distinguish
+    the survey comparison. Scientific review 20261219T012600Z-webhannet-salt-marsh-peat-loading-and-surface-elevation.
+  llm_assisted: true
 causal_graphs:
 - graph_id: wetland_saltmarsh_kiene1986_aldicarb_response
   title: 'Wetland salt-marsh soil: methane and methylamine responses to aldicarb in anoxic slurries'
@@ -308,3 +314,93 @@ causal_graphs:
         depths in the high marsh. Table 1 gives warming main-effect F and p for S of 0 and 1 in 2018,
         and 2.64 and 0.10 in 2019. The 2019 depth-by-zone-by-warming interaction for S had F = 2.06
         and p = 0.02.
+- graph_id: webhannet_salt_marsh_winter_load_and_peat_displacement
+  title: Winter loading depressed the peat surface of a Maine salt marsh
+  description: Argow and FitzGerald placed ice-equivalent weights on the frozen high marsh at Wells,
+    Maine. The two heaviest loads depressed the peat surface relative to an open quadrant. The surface
+    rebounded after the weights were removed. A separate two-winter survey compared natural ice thickness
+    with marsh surface elevation change.
+  nodes:
+  - node_id: webhannet_salt_marsh_owner
+    label: wetland salt marsh soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.3d17e0fdbe
+  - node_id: webhannet_salt_marsh_site
+    label: Winter peat surface in the Webhannet salt marsh
+    node_type: HABITAT
+  - node_id: webhannet_salt_marsh_load
+    label: 105 days of simulated ice load on winter peat
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: webhannet_salt_marsh_surface
+    label: Peat displacement relative to the open quadrant
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: webhannet_salt_marsh_followup
+    label: Peat surface height after winter loads were removed
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: webhannet_salt_marsh_survey
+    label: Natural ice thickness and seasonal peat elevation change
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: webhannet_salt_marsh_material
+    subject: webhannet_salt_marsh_owner
+    predicate: included the sampled
+    object: webhannet_salt_marsh_site
+    evidence:
+    - reference: DOI:10.1016/j.ecss.2006.05.006
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: High-marsh surface peat in the Webhannet salt marsh at Wells, Maine, supplied the field
+        setting. The authors positioned winter loads on three quadrants of surface elevation station
+        OXH1 and left a fourth quadrant open. This high marsh sits above mean high water and floods
+        during spring tides or storm surges.
+  - edge_id: webhannet_salt_marsh_assignment
+    subject: webhannet_salt_marsh_site
+    predicate: received the assigned
+    object: webhannet_salt_marsh_load
+    evidence:
+    - reference: DOI:10.1016/j.ecss.2006.05.006
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The OXH1 site held four quadrants around one surface elevation table. The west, east
+        and north quadrants received weights equivalent to 12, 24 and 46 cm of ice, respectively.
+        The south quadrant served as the open control. The quadrants were selected to separate the
+        heaviest load and control.
+  - edge_id: webhannet_salt_marsh_loading
+    subject: webhannet_salt_marsh_load
+    predicate: depressed
+    object: webhannet_salt_marsh_surface
+    evidence:
+    - reference: DOI:10.1016/j.ecss.2006.05.006
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The three loaded quadrants carried weights equivalent to 12, 24 and 46 cm of ice for
+        105 days during winter 2003–2004. Relative to the open control, the authors report peat surface
+        depression of 3.0 ± 0.8 mm at 24 cm and 6.9 ± 0.3 mm at 46 cm. The 12 cm quadrant and control
+        both rose slightly in absolute elevation during loading. Each treatment occupied one quadrant.
+        The nine pin positions within each quadrant underpin the uncertainty calculation in Figures
+        8–9.
+  - edge_id: webhannet_salt_marsh_rebound
+    subject: webhannet_salt_marsh_surface
+    predicate: was followed by
+    object: webhannet_salt_marsh_followup
+    evidence:
+    - reference: DOI:10.1016/j.ecss.2006.05.006
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: After removal all four quadrants gained elevation over two weeks. The 24 cm quadrant
+        had returned near the control by the two-week visit, while the 46 cm quadrant still showed
+        residual depression. By the one-month visit the investigators reported recovery relative
+        to the control at all loads. Surface elevation was measured against the same station on successive
+        visits.
+  - edge_id: webhannet_salt_marsh_field_comparison
+    subject: webhannet_salt_marsh_site
+    predicate: was surveyed for
+    object: webhannet_salt_marsh_survey
+    evidence:
+    - reference: DOI:10.1016/j.ecss.2006.05.006
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: 'At nine separate measurement sites in the same marsh the investigators compared naturally
+        accumulated shore-fast ice with the change in peat surface elevation. The association was
+        weak in both winters (2003: R² = 0.02, P = 0.73; 2004: R² = 0.00, P = 0.92). This field comparison
+        has nine sites per winter. The assigned loading experiment used only station OXH1.'
