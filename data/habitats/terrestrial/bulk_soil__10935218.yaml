@@ -219,13 +219,15 @@ causal_graphs:
         had a lower value than either other treatment. The control and lower addition
         shared a Tukey group at P < 0.05.
 - graph_id: lake_mead_shrubland_bulk_soil_nitrogen_addition
-  title: Nitrogen addition and shrubland bulk-soil nitrogen pools and transformations
-    at Lake Mead
+  title: Nitrogen addition, microbial marker abundance and potential enzyme activity
+    in Lake Mead shrubland bulk soil
   description: Total nitrogen in 0–10 cm bulk soil was higher beneath shrubs than
     in the intervening open soil. Both locations had higher mean total nitrogen under
     the largest field nitrogen addition. A subsequent laboratory incubation found
     net losses of ammonium. The study detected no nitrogen-treatment effect on bulk-soil
-    net nitrification.
+    net nitrification. The same 0–10 cm soil supplied measurements of fungal and bacterial
+    marker abundance at one site and potential extracellular enzyme activities across
+    the three sites.
   nodes:
   - node_id: lake_mead_soil_owner
     label: shrubland bulk soil
@@ -255,6 +257,29 @@ causal_graphs:
   - node_id: lake_mead_soil_nitrate
     label: Net change in extractable nitrate nitrogen per gram of soil per day
     node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: lake_mead_soil_fungal_ssu
+    label: Fungal 18S rRNA gene copies per gram of bulk soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Field-soil marker abundance measured at Site 1.
+  - node_id: lake_mead_soil_bacterial_ssu
+    label: Bacterial 16S rRNA gene copies per gram of bulk soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Field-soil marker abundance measured at Site 1.
+  - node_id: lake_mead_soil_enzyme_profile
+    label: Potential extracellular enzyme activity profile of the sampled soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: The multivariate comparison used four substrate-assay activities
+      in bulk soil and separately collected surface crust.
+  - node_id: lake_mead_soil_alkaline_phosphatase
+    label: Potential alkaline phosphatase activity in bulk soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Potential activity measured on recovered soil, expressed here as
+      the dimensionless response to field N addition.
+  - node_id: lake_mead_soil_aminopeptidase
+    label: Potential alanine aminopeptidase activity in bulk soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: Potential activity measured on recovered soil. The comparison of
+      bulk-soil means uses relative change.
   edges:
   - edge_id: lake_mead_soil_scope_edge
     subject: lake_mead_soil_owner
@@ -363,6 +388,81 @@ causal_graphs:
         and 1.323 ± 1.694 μg N g⁻¹ d⁻¹. The Results report no significant treatment
         effect on nitrification for the 0–10 cm bulk-soil group. The significant response
         was confined to the separately collected crusts.
+  - edge_id: lake_mead_soil_fungal_ssu_test
+    subject: lake_mead_soil_treat
+    predicate: had no detected effect on
+    object: lake_mead_soil_fungal_ssu
+    evidence:
+    - reference: DOI:10.3389/fmicb.2015.00819
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 3, Site 1 only. Five plots per nitrogen treatment supplied paired
+        canopy and interspace composites. In ambient, N7 and N15 order, bulk-soil
+        fungal 18S means ± SD were 3.42 ± 1.12, 6.50 ± 4.67 and 5.82 ± 5.92 under
+        shrubs, and 0.708 ± 0.365, 0.914 ± 0.244 and 0.740 ± 0.210 between shrubs,
+        all ×10⁷ gene copies/g soil. The authors reported no detectable N effect in
+        either horizon. Table S4 gives the overall N term P = 0.8499 and N-by-horizon
+        P = 0.9145. Neither test compares individual bulk-soil means.
+  - edge_id: lake_mead_soil_bacterial_ssu_test
+    subject: lake_mead_soil_treat
+    predicate: had no detected effect on
+    object: lake_mead_soil_bacterial_ssu
+    evidence:
+    - reference: DOI:10.3389/fmicb.2015.00819
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 3, Site 1, five field plots per treatment. In ambient, N7 and N15
+        order, canopy bacterial 16S means ± SD were 2.35 ± 0.464, 2.34 ± 1.01 and
+        3.97 ± 2.44, and interspace means were 1.04 ± 0.298, 1.29 ± 0.351 and 1.09
+        ± 0.878, all ×10⁸ gene copies/g bulk soil. The authors detected no N effect
+        in either horizon. Table S4 gives P = 0.8068 for the overall N term and P
+        = 0.9291 for N by horizon. Gene copies quantify the marker and do not directly
+        count cells.
+  - edge_id: lake_mead_soil_enzyme_depth_interaction
+    subject: lake_mead_soil_treat
+    predicate: had a depth-dependent effect on
+    object: lake_mead_soil_enzyme_profile
+    evidence:
+    - reference: DOI:10.3389/fmicb.2015.00819
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Methods, Table 5, Fig. 3 and Table S3. Five plots per field N level at
+        each of three sites supplied paired samples from beneath shrubs and between
+        them. The authors compared four potential extracellular enzyme activities
+        in collected soil. The multivariate nitrogen and nitrogen-by-depth tests span
+        both bulk soil and surface crust. Results give P = 0.0039 and 0.0045, respectively.
+        Table S3 gives P = 0.0109 and 0.0292 for the same named terms. Neither supplies
+        a bulk-only treatment test. Assay wells are technical repeats. The Methods
+        use an hourly rate whereas the Table 5 header gives a daily rate.
+  - edge_id: lake_mead_soil_alkaline_phosphatase_depth
+    subject: lake_mead_soil_treat
+    predicate: showed a positive relative change in
+    object: lake_mead_soil_alkaline_phosphatase
+    evidence:
+    - reference: DOI:10.3389/fmicb.2015.00819
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Soil Enzyme Activity Results, Table 5, Fig. 3 and Table S3. For high
+        N versus ambient, potential alkaline phosphatase increased by 59% in the 0–10
+        cm bulk soil (relative interaction intensity 0.23) and decreased by 54% in
+        the separately collected surface crust. The intermediate dose gave the highest
+        bulk-soil mean at both canopy positions. Table S3’s alkaline phosphatase N-by-depth
+        test gives F = 3.95, P = 0.0216. The statistics compare the responses of the
+        two depths. No adjusted within-bulk dose comparison appears in that table.
+  - edge_id: lake_mead_soil_aminopeptidase_comparison
+    subject: lake_mead_soil_treat
+    predicate: had higher bulk-soil means at greater doses for
+    object: lake_mead_soil_aminopeptidase
+    evidence:
+    - reference: DOI:10.3389/fmicb.2015.00819
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 5 and Fig. 3. Potential alanine aminopeptidase rose across the
+        three treatment means in both bulk-soil positions. The authors report a relative
+        change of +116% at the high N dose versus ambient in bulk soil (relative interaction
+        intensity 0.37). In Table S3 the enzyme’s N main effect across horizons was
+        P = 0.0364, and N by depth was P = 0.1583. The latter provides no significant
+        evidence that this enzyme’s response differed between depths.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -437,4 +537,11 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add field soil chemistry and subsequent nitrogen transformation measurements
     for Lake Mead shrubland. Scientific review 20261218T011617Z-lake-mead-shrubland-bulk-soil-nitrogen-addition.
+  llm_assisted: true
+- timestamp: '2026-12-19T17:38:16Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Extend the existing Lake Mead graph with five marker and enzyme comparisons.
+    Retain the nine existing edges, the other three graphs, the original membership
+    and the history. Scientific review 20261219T173711Z-lake-mead-shrubland-bulk-soil-markers-and-potential-enzymes.
   llm_assisted: true
