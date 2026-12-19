@@ -201,6 +201,116 @@ causal_graphs:
       notes: In untargeted analyses of soil pellets, 30 features had lower abundance
         and three had higher abundance at 19:25 than at 16:50. These are counts of
         mass spectrometric features.
+- graph_id: lemonade_creek_thermal_runoff_bank_soil_diel_algal_transcript_abundance
+  title: Diel changes in relative red algal transcript abundance in soil bordering
+    Lemonade Creek
+  description: A one-day field series in the surface algal layer of soil beside a
+    Yellowstone thermal runoff channel showed greater relative accumulation of Cyanidioschyzon
+    merolae nuclear transcripts at midday than sunrise. Galdieria yellowstonensis
+    had a different daily pattern in the same soil. The measurements quantify relative
+    RNA signals in a mixed community.
+  nodes:
+  - node_id: lcbtr_owner
+    label: thermal spring runoff channel adjacent soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.245555f695
+  - node_id: lcbtr_site
+    label: Surface algal layer of soil bordering Lemonade Creek
+    node_type: HABITAT
+  - node_id: lcbtr_time
+    label: Time of the field soil collection
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: lcbtr_cn
+    label: Relative abundance of Cyanidioschyzon merolae nuclear transcripts
+    node_type: QUALITY
+  - node_id: lcbtr_cs
+    label: Community transcript share mapping to the C. merolae nuclear reference
+    node_type: QUALITY
+  - node_id: lcbtr_gs
+    label: Community transcript share mapping to the Galdieria yellowstonensis nuclear
+      reference
+    node_type: QUALITY
+  - node_id: lcbtr_pattern
+    label: Relative diel transcript patterns in the sampled soil algae
+    node_type: QUALITY
+  edges:
+  - edge_id: lcbtr_site
+    subject: lcbtr_owner
+    predicate: has field example
+    object: lcbtr_site
+    evidence:
+    - reference: DOI:10.1093/ismeco/ycae151
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Supplementary Methods and Figure 1A. The authors sampled the upper approximately
+        0.5 cm of soil bordering the thermal runoff channel at Lemonade Creek. Soil
+        temperature was 32 °C and soil pH was 2.1 during sampling. Submerged biofilm
+        and endolithic material were sampled separately.
+  - edge_id: lcbtr_time
+    subject: lcbtr_site
+    predicate: was sampled across
+    object: lcbtr_time
+    evidence:
+    - reference: DOI:10.1093/ismeco/ycae151
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Main and supplementary Methods. Four soil replicates were collected at
+        each of 07:30, 12:50, 16:50 and 19:25 on 10 October 2021. The study followed
+        one field day at one site. The Figure 2C/D caption describes four replicates
+        for its expression series.
+  - edge_id: lcbtr_nuclear
+    subject: lcbtr_time
+    predicate: was associated with
+    object: lcbtr_cn
+    evidence:
+    - reference: DOI:10.1093/ismeco/ycae151
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Figure 2C and Results. Between 07:30 and 12:50, the authors reported
+        significantly increased relative abundance for 93% of C. merolae nuclear genes
+        in the bank-soil poly(A) RNA libraries (adjusted P < 0.05). This is a fraction
+        of genes classified in that comparison. The average normalized signal then
+        dipped at 16:50 and rose at 19:25.
+  - edge_id: lcbtr_share_c
+    subject: lcbtr_time
+    predicate: was associated with
+    object: lcbtr_cs
+    evidence:
+    - reference: DOI:10.1093/ismeco/ycae151
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Supplementary Table S2, row 3. In time order from sunrise to darkness
+        the arithmetic mean sample shares mapping to the C. merolae nuclear reference
+        were 34.74%, 62.13%, 56.60% and 62.62%, using the four soil libraries at each
+        time. Percentages are relative within the community poly(A) libraries. These
+        summaries use all tabulated samples; Figure 2A cites three replicates per
+        time.
+  - edge_id: lcbtr_share_g
+    subject: lcbtr_time
+    predicate: was associated with
+    object: lcbtr_gs
+    evidence:
+    - reference: DOI:10.1093/ismeco/ycae151
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Supplementary Table S2, row 6. At the same four times the mean sample
+        shares mapping to the G. yellowstonensis nuclear reference were 30.55%, 20.66%,
+        17.85% and 19.92% across four soil libraries per time. Its relative representation
+        was lowest at 16:50. The paper supplies no test of these four recalculated
+        means.
+  - edge_id: lcbtr_patterns
+    subject: lcbtr_site
+    predicate: had measured
+    object: lcbtr_pattern
+    evidence:
+    - reference: DOI:10.1093/ismeco/ycae151
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Figure S9 and Results on the targeted group of cell-cycle and metabolic
+        transcripts. The clear day-versus-night patterns described for the submerged
+        creek biofilm were not evident in the bank-soil samples. The authors distinguish
+        this targeted comparison from the broader nuclear transcript signal and discuss
+        changing community composition as a possible contributor.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -270,4 +380,10 @@ curation_history:
   changes: Add the field comparisons from the bank soil and preserve the analytical
     fraction, observed sampling times and direction of each comparison. Scientific
     review 20261217T073311Z-lemonade-creek-runoff-bank-soil-diel.
+  llm_assisted: true
+- timestamp: '2026-12-19T02:42:33Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add directly measured diel RNA observations in field bank soil. Scientific
+    review 20261219T024122Z-lemonade-creek-bank-soil-diel-algal-transcript-abundance.
   llm_assisted: true
