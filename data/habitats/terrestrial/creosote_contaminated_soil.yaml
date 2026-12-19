@@ -311,6 +311,105 @@ causal_graphs:
         or total petroleum hydrocarbons, although five individual PAHs had positive
         associations. The two activity assays correlated across plots (r = 0.75, P
         < 0.0001).
+- graph_id: smith_creosote_soil_thermal_desorption
+  title: Thermal treatment and residual hydrocarbons in creosote-contaminated sandy
+    soil
+  description: Six time-matched feed and residue samples from one pilot trial showed
+    lower concentrations of phenanthrene, pyrene and the combined target semivolatile
+    compounds after heating creosote-contaminated sandy soil. Residual concentrations
+    were below the reporting limits.
+  nodes:
+  - node_id: smith_creosote_soil_owner
+    label: creosote contaminated soil
+    node_type: HABITAT
+    grounding: ENVO:00002117
+  - node_id: smith_creosote_soil_sample
+    label: Fine sandy soil from a creosote-contaminated Superfund site
+    node_type: HABITAT
+  - node_id: smith_creosote_soil_heat
+    label: Thermal treatment of creosote-contaminated soil
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: smith_creosote_soil_bench
+    label: Fraction of target semivolatile compounds removed in three fixed-duration
+      heating tests
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: smith_creosote_soil_paired
+    label: Phenanthrene and pyrene concentrations before and after pilot-scale heating
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: smith_creosote_soil_sum
+    label: Combined target semivolatile concentrations in pilot feed soil and heated
+      residue
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: smith_creosote_soil_material
+    subject: smith_creosote_soil_owner
+    predicate: included the sampled
+    object: smith_creosote_soil_sample
+    evidence:
+    - reference: https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=30003W4O.TXT
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Smith and colleagues examined creosote-contaminated fine sandy soil collected
+        from one Superfund site. They reported 75% of the particles in the 0.1–0.4
+        mm diameter range and about 10% moisture. Their project summary gives no site
+        name. The eight PREGO taxon assertions on the native habitat are separate
+        from this industrial-site sample.
+  - edge_id: smith_creosote_soil_treatment
+    subject: smith_creosote_soil_sample
+    predicate: was subjected to
+    object: smith_creosote_soil_heat
+    evidence:
+    - reference: https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=30003W4O.TXT
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The investigators compared thermal exposures on samples of the contaminated
+        soil, then used one selected exposure in a pilot trial. During the pilot trial
+        they collected six time-related pairs from the incoming soil and heated residue.
+        The report separates the bench and pilot experiments and gives dry-soil mass
+        concentrations for the latter.
+  - edge_id: smith_creosote_soil_temperature
+    subject: smith_creosote_soil_heat
+    predicate: yielded temperature-dependent values of the
+    object: smith_creosote_soil_bench
+    evidence:
+    - reference: https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=30003W4O.TXT
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At a common ten-minute exposure in three separate laboratory tests, the
+        authors reported 96.4%, 99.97% and 99.995% removal of the monitored semivolatile
+        compounds from soil at 300, 425 and 550 °C, respectively. The summary identifies
+        one run per condition and gives no error bars or inferential test. A separate
+        pilot trial measured concentrations in feed soil and treated residue.
+  - edge_id: smith_creosote_soil_aromatics
+    subject: smith_creosote_soil_heat
+    predicate: lowered the measured
+    object: smith_creosote_soil_paired
+    evidence:
+    - reference: https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=30003W4O.TXT
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In six time-matched pairs of feed soil and residue from the pilot, the
+        feed contained 900, 980, 990, 1,100, 1,000 and 1,200 mg phenanthrene/kg dry
+        soil, averaging about 1,028 mg/kg. Every treated residue contained less than
+        the 0.034 mg/kg method detection limit. Pyrene in the six feed samples was
+        460, 540, 640, 620, 580 and 640 mg/kg, with every treated residue below 0.052
+        mg/kg. These are repeated observations during one pilot test at 550 °C. The
+        post-treatment values are upper bounds.
+  - edge_id: smith_creosote_soil_total
+    subject: smith_creosote_soil_heat
+    predicate: reduced the
+    object: smith_creosote_soil_sum
+    evidence:
+    - reference: https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=30003W4O.TXT
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The mean feed concentration across the six sets was 4,629 mg/kg dry soil
+        for the combined target semivolatile compounds in Table 1. Table 2 gives a
+        summed upper bound of 1.58 mg/kg for each residue. The abstract calls the
+        summed pool total PAHs. The table also lists phenols and dibenzofuran, and
+        reports the coeluting benzo(b)- and benzo(k)-fluoranthenes together. The observed
+        contrast is a decrease in extractable solid-phase concentrations. It does
+        not quantify how much contaminant was destroyed.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -342,4 +441,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the spatial comparison of contamination and microbial activity in field-collected
     sandy topsoil. Scientific review 20261217T111336Z-luumaki-creosote-soil-microbial-activity.
+  llm_assisted: true
+- timestamp: '2026-12-19T00:31:05Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the separate bench comparison and time-related solid-soil measurements
+    from the thermal pilot for creosote-contaminated soil. Scientific review 20261219T002749Z-creosote-contaminated-sandy-soil-and-thermal-desorption.
   llm_assisted: true
