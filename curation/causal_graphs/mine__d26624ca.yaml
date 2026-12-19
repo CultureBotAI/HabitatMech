@@ -39,6 +39,12 @@ curation_history:
   changes: Add the Sokolov two-visit mine-soil evidence for depth-specific carbon, phosphorus, bulk
     density and pH. Scientific review 20261218T081054Z-sokolov-mine-soil-resampled-carbon-and-ph.
   llm_assisted: true
+- timestamp: '2026-12-19T18:17:12Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the compost comparisons for total, fungal and bacterial lipid pools. Scientific review
+    20261219T181424Z-sao-domingos-mine-soil-compost-and-microbial-lipids.
+  llm_assisted: true
 causal_graphs:
 - graph_id: mine_soil_moreira_grez2019_inoculum_response
   title: Commercial inoculum amendment increases the soil rewetting carbon dioxide response
@@ -375,3 +381,82 @@ causal_graphs:
       notes: The authors multiplied total C concentration by dry bulk density and layer thickness
         and summed the two layers. Mean stock change was +10.1 ± 17.1 t C/ha in eleven years (+0.92
         ± 1.57 t C/ha/year). Its test against zero had P = 0.054.
+- graph_id: sao_domingos_mine_soil_compost_and_microbial_lipids
+  title: Compost and microbial lipid markers in São Domingos mine soil
+  description: Compost addition increased total and fungal phospholipid fatty acids in fertilized
+    mine soil after five months. The bacterial lipid response differed between planted and bare pots.
+  nodes:
+  - node_id: sd_mine_owner
+    label: mine soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.17a7055549
+  - node_id: sd_mine_soil
+    label: São Domingos mine soil in the pot trial
+    node_type: HABITAT
+  - node_id: sd_mine_compost
+    label: Compost addition to mineral-fertilized mine soil in planted and bare pots
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: sd_mine_total
+    label: Total soil phospholipid fatty acids
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: sd_mine_fungal
+    label: Fungal lipid marker in the pot soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: sd_mine_bacterial
+    label: Bacterial lipid markers in planted and bare pot soils
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: sd_mine_material_edge
+    subject: sd_mine_owner
+    predicate: has_studied_example
+    object: sd_mine_soil
+    evidence:
+    - reference: DOI:10.4067/S0718-95162017000400001
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: Basanta and colleagues used the fraction below 2 mm of acidic sandy loam collected from
+        the former São Domingos mine in Portugal.
+  - edge_id: sd_mine_design_edge
+    subject: sd_mine_soil
+    predicate: was_studied_under
+    object: sd_mine_compost
+    evidence:
+    - reference: DOI:10.4067/S0718-95162017000400001
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: Four replicate pots per combination contained 4 kg of soil each. Five amendments were
+        crossed with bare soil or a cover of three native herbaceous plant species. Both the inorganic-only
+        treatment (I) and the compost treatment (O) received the same mineral fertilizer inputs.
+        Soil lipids were measured five months later.
+  - edge_id: sd_mine_total_edge
+    subject: sd_mine_compost
+    predicate: increased
+    object: sd_mine_total
+    evidence:
+    - reference: DOI:10.4067/S0718-95162017000400001
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: In Figure 1, total extracted soil phospholipid fatty acids were higher under O than
+        I in both bare and planted soil. The Tukey groups for I and O were a and bc in bare pots
+        and bc and d in planted pots (P < 0.05).
+  - edge_id: sd_mine_fungal_edge
+    subject: sd_mine_compost
+    predicate: increased
+    object: sd_mine_fungal
+    evidence:
+    - reference: DOI:10.4067/S0718-95162017000400001
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: The fungal marker 18:2 ω6,9 was higher with the added compost in both cover conditions.
+        The Tukey groups for I and O were a and c in bare pots and b and e in planted pots (P < 0.05).
+  - edge_id: sd_mine_bacterial_edge
+    subject: sd_mine_compost
+    predicate: increased_only_in_planted_pots
+    object: sd_mine_bacterial
+    evidence:
+    - reference: DOI:10.4067/S0718-95162017000400001
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: Summed bacterial lipid markers were higher under O than I in planted soil (Tukey groups
+        c and a, respectively). In bare soil the two means shared group a. There were four pots for
+        each treatment and cover combination.
