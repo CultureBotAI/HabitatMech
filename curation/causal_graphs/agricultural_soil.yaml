@@ -325,12 +325,13 @@ causal_graphs:
         between the treated arms. The experiment did not measure the rate or source fraction of
         nitrate formation.
 - graph_id: agricultural_soil_acetylene_incubation
-  title: Acetylene changes mineral nitrogen pools in an agricultural-soil incubation
-  description: A controlled Craibstone soil incubation provides a primary experimental
-    example alongside the separate review-supported pathway. Acetylene suppressed
-    the accumulation of combined nitrite plus nitrate and allowed ammonium to accumulate.
-    These operational pools do not measure field leaching, N2O flux, total nitrogen
-    loss or an isolated archaeal enzyme reaction.
+  title: Mineral nitrogen and community DNA marker changes in a Craibstone agricultural-soil incubation
+  description: A controlled Craibstone soil incubation provides a primary experimental example alongside
+    the separate review-supported pathway. Acetylene suppressed the accumulation of combined nitrite
+    plus nitrate and allowed ammonium to accumulate. These operational pools do not measure field
+    leaching, N2O flux, total nitrogen loss or an isolated archaeal enzyme reaction. In untreated
+    soil and the lowest acetylene treatment, the same study tracked targeted archaeal and bacterial
+    amoA DNA markers over 30 days.
   nodes:
   - node_id: agricultural_soil
     label: agricultural soil
@@ -356,6 +357,15 @@ causal_graphs:
     node_type: ENVIRONMENTAL_PARAMETER
     description: Ammonium measured after 1 M KCl extraction; pool accumulation is
       not a direct gross mineralization-rate assay.
+  - node_id: craibstone_archaeal_marker_abundances
+    label: Soil archaeal assemblage represented by two amoA DNA markers
+    node_type: COMMUNITY
+    description: The two quantified archaeal marker groups correspond to fingerprint bands 1 and
+      2. Each was quantified separately.
+  - node_id: craibstone_bacterial_marker_abundance
+    label: Soil bacterial assemblage represented by the betaproteobacterial amoA DNA marker
+    node_type: COMMUNITY
+    description: The bacterial marker represents the targeted group measured in Figure 4a.
   edges:
   - edge_id: agricultural_soil_has_craibstone_inhibition_example
     subject: agricultural_soil
@@ -401,6 +411,34 @@ causal_graphs:
         treatment/time; error bars are SEM. This is an accumulation response under
         inhibited ammonia oxidation, not evidence that acetylene directly stimulates
         gross organic-nitrogen mineralization.'
+  - edge_id: craibstone_archaeal_marker_time_course
+    subject: craibstone_acetylene_treatment
+    predicate: showed no detected increase over time in the two DNA markers of
+    object: craibstone_archaeal_marker_abundances
+    evidence:
+    - reference: PMID:19656195
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Figure 4b–c (p. 105) and Results (p. 103). In untreated portions over 30 days the two
+        targeted amoA markers increased to 1.1 and 2.3 million DNA copies/g soil, respectively (within-arm
+        ANOVA on log-transformed counts, P < 0.05). The authors found no change over time for these
+        markers in the 10 Pa acetylene arm. Means and SE represent three microcosms per treatment
+        and sampling date. The study reports the within-arm time comparisons without a treatment-by-time
+        test.
+  - edge_id: craibstone_bacterial_marker_time_course
+    subject: craibstone_acetylene_treatment
+    predicate: showed a within-treatment decline in the DNA marker of
+    object: craibstone_bacterial_marker_abundance
+    evidence:
+    - reference: PMID:19656195
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Figure 4a (p. 105) and Results (p. 103). Starting at about 490,000 copies/g soil, the
+        bacterial amoA marker declined to 340,000 by day 20 in untreated portions (within-arm ANOVA
+        on log-transformed counts, P < 0.05) and to 290,000 by day 10 in the 10 Pa acetylene portions
+        (reported significant within that arm). The authors reported no further change in either
+        arm through day 30. Means and SE represent three microcosms per treatment and sampling date.
+        The two declines have different observation intervals and do not supply a between-arm test.
 - graph_id: reckenholz_agricultural_soil_compaction_and_porosity
   title: Agricultural soil bulk density and porosity after wheel compaction
   description: Wheel traffic increased soil bulk density at depths of 0.1 and 0.3 m. In the grass–legume
@@ -675,4 +713,10 @@ curation_history:
   changes: Add a primary management-design example and two qualified soil-community observations,
     qualify the Piracicaba isotope attribution, and retain review support for complete nitrification
     and all reported primary measurements. Scientific review 20261219T192014Z-giessen-cropland-nitrogen-and-community-markers.
+  llm_assisted: true
+- timestamp: '2026-12-19T20:40:42Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Add two within-treatment marker time courses to the existing Craibstone soil graph and
+    retain its separate mineral-nitrogen edges. Scientific review 20261219T204019Z-craibstone-agricultural-soil-community-marker-time-courses.
   llm_assisted: true
