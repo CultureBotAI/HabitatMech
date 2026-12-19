@@ -567,6 +567,102 @@ causal_graphs:
       notes: On days when both groups received water, the study detected no between-group difference
         in net uptake (P = 0.391), dark respiration (P = 0.635) or estimated gross photosynthesis
         (P = 0.909).
+- graph_id: sayeret_shaked_field_biocrust_and_seasonal_carbon_exchange
+  title: Winter carbon dioxide uptake and spring release by soil biocrust at Sayeret Shaked
+  description: Mixed soil crust in the northern Negev took up carbon dioxide on wet January days.
+    The crust-associated flux switched to net release on the February to May sampling dates. The
+    authors estimated exchange from the difference between crusted soil and nearby reference plots.
+  nodes:
+  - node_id: ssbc_owner
+    label: soil biocrust
+    node_type: HABITAT
+    grounding: ENVO:01000910
+  - node_id: ssbc_plots
+    label: Mixed soil biocrust on the Sayeret Shaked grass-shrub steppe
+    node_type: HABITAT
+  - node_id: ssbc_flux
+    label: Field comparison of crusted soil with a surface kept free of crust
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: ssbc_dew
+    label: Crust-associated carbon dioxide uptake on January dew days
+    node_type: BIOLOGICAL_PROCESS
+  - node_id: ssbc_rain
+    label: Crust-associated carbon dioxide uptake on a January rain day
+    node_type: BIOLOGICAL_PROCESS
+  - node_id: ssbc_spring
+    label: Net carbon dioxide release on later sampling dates
+    node_type: BIOLOGICAL_PROCESS
+  - node_id: ssbc_balance
+    label: Estimated crust contribution relative to soil carbon dioxide efflux over the sampled days
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: ssbc_plots_edge
+    subject: ssbc_owner
+    predicate: has studied example
+    object: ssbc_plots
+    evidence:
+    - reference: DOI:10.5194/bg-5-1411-2008
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Cyanobacteria, cyanolichens and mosses grew on soil at Sayeret Shaked. The researchers
+        returned for ten campaigns from November 2001 to May 2002, scheduling visits around forecast
+        precipitation.
+  - edge_id: ssbc_flux_edge
+    subject: ssbc_plots
+    predicate: was compared using
+    object: ssbc_flux
+    evidence:
+    - reference: DOI:10.5194/bg-5-1411-2008
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Gas exchange above intact crust was compared with nearby soil whose surface had been
+        disturbed to prevent crust development. Negative differential flux denotes net uptake by
+        the crusted surface under this comparison. The contrast includes effects of disturbing the
+        reference surface.
+  - edge_id: ssbc_dew_edge
+    subject: ssbc_flux
+    predicate: showed net uptake during
+    object: ssbc_dew
+    evidence:
+    - reference: DOI:10.5194/bg-5-1411-2008
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: On 14 and 15 January the authors recorded 0.5 mm of dew each day, with upper-soil water
+        contents of 102 and 98 mg/g. Crust-associated 15-hour net fluxes were −16.16 and −11.31 mmol
+        CO₂/m². The table includes gap filling.
+  - edge_id: ssbc_rain_edge
+    subject: ssbc_flux
+    predicate: showed net uptake during
+    object: ssbc_rain
+    evidence:
+    - reference: DOI:10.5194/bg-5-1411-2008
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: On 21 January the site received 4 mm of rain. Upper-soil water content was 141 mg/g,
+        and the 15-hour crust-associated net flux was −17.56 mmol CO₂/m².
+  - edge_id: ssbc_spring_edge
+    subject: ssbc_flux
+    predicate: showed a seasonal shift toward
+    object: ssbc_spring
+    evidence:
+    - reference: DOI:10.5194/bg-5-1411-2008
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: On the sampled days after January the crust-associated net exchange was positive. On
+        18 February, a dew day, and on 7 May the 15-hour values were +9.72 and +0.18 mmol CO₂/m².
+        Dew alone did not consistently predict uptake across seasons.
+  - edge_id: ssbc_balance_edge
+    subject: ssbc_flux
+    predicate: provided estimates of
+    object: ssbc_balance
+    evidence:
+    - reference: DOI:10.5194/bg-5-1411-2008
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: After scaling crust flux to 60% cover and extrapolating to full days, the November–January
+        values were −30.2 mmol CO₂/m² for crust and +25.2 for soil. The February–May values were
+        +26.9 and +101.9. Across the 20 sampled days crust uptake offset about 2.6% of estimated
+        soil efflux (3.3/127.1).
 curation_history:
 - timestamp: '2026-12-10T11:13:45Z'
   curator: codex-gpt-6
@@ -608,4 +704,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the early-spring watering treatment, its whole-core flux response and the shared-watering-day
     comparison. Scientific review 20261219T081552Z-el-espartal-biocrust-watering-and-carbon-exchange.
+  llm_assisted: true
+- timestamp: '2026-12-19T12:17:02Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the January and spring fluxes and the authors’ field carbon budget. Scientific review
+    20261219T121514Z-sayeret-shaked-biocrust-and-seasonal-carbon-exchange.
   llm_assisted: true
