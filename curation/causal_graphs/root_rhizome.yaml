@@ -33,6 +33,12 @@ curation_history:
     graph/node/edge identifier. These items are NO_QUOTE, not validated abstract quotations.
     No evidence exception is added; strict evidence revalidation is pending.'
   llm_assisted: true
+- timestamp: '2026-12-19T08:18:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add a separate study graph on belowground oxygen exchange and the local sediment response
+    to changes in light. Scientific review 20261219T081833Z-chesapeake-submerged-plant-root-rhizome-oxygen.
+  llm_assisted: true
 causal_graphs:
 - graph_id: root_rhizome_dey2025_field_treatment
   title: Rhizome-rot response to a ginger planting-material treatment
@@ -226,3 +232,79 @@ causal_graphs:
         route or direct imaging of matrix-component exchange. The Discussion explicitly leaves
         the root polysaccharide-trigger mechanism unresolved; in-vitro pellicle experiments
         are not substituted for root evidence.
+- graph_id: chesapeake_root_rhizome_oxygen_exchange
+  title: Oxygen exchange by submerged roots and rhizomes in Chesapeake Bay plants
+  description: Eelgrass roots and rhizomes exchanged oxygen with surrounding water, with the sign
+    of net exchange changing between May and August at two stations. In a separate chamber experiment,
+    oxygen in sediment next to pondweed rhizomes began declining about two minutes after darkening.
+  nodes:
+  - node_id: chesapeake_root_rhizome_habitat
+    label: root- or rhizome-associated environment
+    node_type: HABITAT
+    grounding: habitatmech:BACDIVE.7945156e00
+  - node_id: chesapeake_root_rhizome_eelgrass
+    label: Water in contact with eelgrass roots and rhizomes in the lower chamber
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: chesapeake_root_rhizome_exchange
+    label: Seasonal net oxygen exchange across eelgrass roots and rhizomes
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: chesapeake_root_rhizome_pondweed
+    label: Light and dark treatments of pondweed growing in sediment chambers
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: chesapeake_root_rhizome_light_response
+    label: Porewater oxygen adjacent to pondweed rhizomes
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: chesapeake_root_rhizome_eelgrass_collection
+    subject: chesapeake_root_rhizome_habitat
+    predicate: was sampled as
+    object: chesapeake_root_rhizome_eelgrass
+    evidence:
+    - reference: https://doi.org/10.1016/0304-3770(91)90090-R
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At Vaucluse Shores in lower Chesapeake Bay, Zostera marina came from three positions
+        along one transect across an eelgrass bed. The investigators retained attached roots and
+        rhizomes together in the dark lower water compartment of a split chamber. They measured changes
+        in its dissolved oxygen while the shoots above were illuminated. The chamber integrates exchange
+        across both organs.
+  - edge_id: chesapeake_root_rhizome_seasonal_exchange
+    subject: chesapeake_root_rhizome_eelgrass
+    predicate: showed
+    object: chesapeake_root_rhizome_exchange
+    evidence:
+    - reference: https://doi.org/10.1016/0304-3770(91)90090-R
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Table 2 reports mean net oxygen exchange in the combined root and rhizome compartment,
+        in µmol O₂ g⁻¹ dry weight h⁻¹ (±SE). Sandbar plants shifted from +10.3 ± 0.9 in May to −5.6
+        ± 0.9 in August. Deep plants shifted from +10.0 to −3.1. At Mid, May exchange was −2.8 ±
+        1.9 and Figure 8b shows the maximum positive exchange in August. These seasonal differences
+        are descriptive. Table 2 supplies neither individual plant counts nor a within-station significance
+        test.
+  - edge_id: chesapeake_root_rhizome_pondweed_collection
+    subject: chesapeake_root_rhizome_habitat
+    predicate: was studied under
+    object: chesapeake_root_rhizome_pondweed
+    evidence:
+    - reference: https://doi.org/10.1016/0304-3770(91)90090-R
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: In a separate arm, Potamogeton perfoliatus from upper Chesapeake estuarine ponds established
+        roots and rhizomes in sediment chambers. The investigators located the rhizomes and measured
+        oxygen in the adjacent porewater. Figure 1 shows sediment profiles on 8 and 22 June. Figure
+        2 used agar. Each profile contains multiple positions around the same rhizome.
+  - edge_id: chesapeake_root_rhizome_sediment_oxygen
+    subject: chesapeake_root_rhizome_pondweed
+    predicate: altered
+    object: chesapeake_root_rhizome_light_response
+    evidence:
+    - reference: https://doi.org/10.1016/0304-3770(91)90090-R
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: In Figure 3b, oxygen at 5 mm sediment depth near a Potamogeton rhizome began falling
+        about two minutes after chamber darkening. Figure 4 follows depth profiles in the light and
+        at 5, 22 and 35 minutes of darkness. After illumination, Figure 5 records the strongest signal
+        0.5 mm from the rhizome at 5–15 minutes and an approach to steady oxygen after about 30 minutes.
+        These were repeated measurements in sediment chambers. The published series does not enumerate
+        independent plants for the profiles.
