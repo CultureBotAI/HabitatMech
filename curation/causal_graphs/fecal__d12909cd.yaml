@@ -97,6 +97,98 @@ causal_graphs:
       notes: Over the same period, pellets lost an average of 14.6% of their starting nitrogen. Uningested
         litter gained 7.7% on average. The pellet–litter difference in nitrogen loss was significant
         for five of the seven litter types.
+- graph_id: pacific_spirit_millipede_pellet_respiration_and_bacterial_lipids
+  title: Litter source and fragmentation affect respiration in millipede fecal pellets
+  description: Breaking up pellets from Douglas-fir litter roughly doubled their CO₂ release over
+    a 56-day laboratory comparison. Intact pellets from maple leaves respired faster than those from
+    Douglas-fir needles. Their summed bacterial lipid concentrations were statistically similar.
+  nodes:
+  - node_id: pacific_spirit_pellet_owner
+    label: myriapod feces
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.d43c16754a
+  - node_id: pacific_spirit_pellet_material
+    label: Millipede pellets derived from maple or Douglas-fir litter
+    node_type: HABITAT
+  - node_id: pacific_spirit_pellet_fragmentation
+    label: Higher respiration after physical fragmentation of Douglas-fir pellets
+    node_type: BIOLOGICAL_PROCESS
+  - node_id: pacific_spirit_pellet_origin
+    label: Higher respiration in maple-derived than Douglas-fir-derived pellets
+    node_type: BIOLOGICAL_PROCESS
+  - node_id: pacific_spirit_pellet_intact
+    label: Respiration contrasts between pellets and their source litter
+    node_type: BIOLOGICAL_PROCESS
+  - node_id: pacific_spirit_pellet_lipids
+    label: Bacterial lipid concentrations in pellets and their source litter
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: pacific_spirit_pellet_material_edge
+    subject: pacific_spirit_pellet_owner
+    predicate: has_experimentally_studied_material
+    object: pacific_spirit_pellet_material
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2012.07.020
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Suzuki et al., Methods §§2.1–2.4, pp. 117–118. The adult millipedes (Harpaphe haydeniana),
+        bigleaf maple leaves and Douglas-fir needles came from Pacific Spirit Regional Park in Vancouver.
+        Four jars represented each of six litter or pellet treatments per respiration date. The lipid
+        series used six destructive collections for a total of 144 jars. The authors did not report
+        how many individual animals supplied each pellet treatment.
+  - edge_id: pacific_spirit_pellet_fragmentation_edge
+    subject: pacific_spirit_pellet_material
+    predicate: showed
+    object: pacific_spirit_pellet_fragmentation
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2012.07.020
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Suzuki et al., Results §3.3 and Fig. 4. Physically fragmenting Douglas-fir-derived fecal
+        pellets increased their CO₂ release to roughly twice the rate in intact pellets. The authors
+        report a difference at each of nine visits from day 0 through day 56 (within-date comparisons
+        at P < 0.05). The plotted rate is µg CO₂ g⁻¹ h⁻¹ on dry-equivalent sample mass. A separate
+        comparison of Douglas-fir litter gave the same direction. Maple pellets were outside the
+        fragmentation trial.
+  - edge_id: pacific_spirit_pellet_origin_edge
+    subject: pacific_spirit_pellet_material
+    predicate: showed
+    object: pacific_spirit_pellet_origin
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2012.07.020
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Suzuki et al., Results §3.2 and Fig. 1. Intact pellets derived from bigleaf maple released
+        more CO₂ per gram per hour than intact pellets derived from Douglas-fir on each of the nine
+        dates. The per-date tests followed a significant interaction with sampling time. Gas release
+        from the sand-only controls was negligible. This measurement indexes respiration in the collected
+        material.
+  - edge_id: pacific_spirit_pellet_intact_edge
+    subject: pacific_spirit_pellet_material
+    predicate: showed
+    object: pacific_spirit_pellet_intact
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2012.07.020
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Suzuki et al., Results §3.1 and Fig. 1. CO₂ release from intact Douglas-fir pellets
+        and from unconsumed Douglas-fir litter did not differ significantly on any of the nine dates.
+        For maple, the litter released more CO₂ on days 0, 1 and 2, and the pellets released more
+        on days 4 and 28. These within-date Results include two reversals omitted from the early-difference
+        summary in the Discussion.
+  - edge_id: pacific_spirit_pellet_lipids_edge
+    subject: pacific_spirit_pellet_material
+    predicate: had_measured
+    object: pacific_spirit_pellet_lipids
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2012.07.020
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Suzuki et al., Results §§3.1–3.2 and Fig. 2A. The summed bacterial phospholipid fatty
+        acids, expressed in nmol per gram of dry material, did not differ significantly between maple-derived
+        and Douglas-fir-derived feces. Each type of pellet had a lower marker concentration than
+        its corresponding litter on days 0, 3, 7, 14, 28 and 56. These concentrations index the pellet
+        bacterial community. Figure 3 separately presents relative marker composition.
 curation_history:
 - timestamp: '2026-12-11T23:53:41Z'
   curator: codex-gpt-6
@@ -113,4 +205,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Record the matched comparison and the two measured changes in substrate carbon and nitrogen.
     Scientific review 20261216T162716Z-millipede-pellet-litter-carbon.
+  llm_assisted: true
+- timestamp: '2026-12-19T05:19:37Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured fragmentation response and pellet–litter contrasts with their sampling
+    times and replicate units. Scientific review 20261219T051856Z-pacific-spirit-millipede-pellets-and-community-decomposition.
   llm_assisted: true
