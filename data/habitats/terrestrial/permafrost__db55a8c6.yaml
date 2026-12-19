@@ -278,6 +278,109 @@ causal_graphs:
         gas observations do not provide independent tundra sites. The oxygen histories
         and added litter amounts varied together. The paper gives no test for this
         depth alone. The incubation measures laboratory production with thawed material.
+- graph_id: toolik_imnavait_tundra_permafrost_bacterial_cell_counts
+  title: Bacterial cell counts in tundra permafrost with long-term thaw surveys at
+    Toolik and Imnavait
+  description: Three permafrost samples from two Alaska tundra sites differed in bacterial
+    cell counts and fluorescent staining. The authors measured summer thaw at the
+    same three tundra profiles.
+  nodes:
+  - node_id: tipf_owner
+    label: tundra permafrost
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.83818dd6ed
+  - node_id: tipf_profiles
+    label: Toolik moist acidic tussock tundra and Imnavait tussock and wet sedge tundra
+    node_type: HABITAT
+  - node_id: tipf_frozen
+    label: Permafrost intervals identified by the thaw surveys
+    node_type: HABITAT
+  - node_id: tipf_toolik
+    label: Bacterial cell count and staining in Toolik tussock mineral soil at 70–80
+      cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: tipf_imnavait_mat
+    label: Bacterial cell count and staining in Imnavait tussock mineral soil at 60–70
+      cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: tipf_imnavait_ws
+    label: Bacterial cell count and staining in Imnavait wet sedge organic soil at
+      80–90 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: tipf_composition
+    label: Community composition in the transition zone and permafrost
+    node_type: QUALITY
+  edges:
+  - edge_id: tipf_survey_edge
+    subject: tipf_owner
+    predicate: was studied in
+    object: tipf_profiles
+    evidence:
+    - reference: DOI:10.1111/1462-2920.16218
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Romanowicz and Kling collected tundra profiles in July 2018. Toolik Lake
+        moist acidic tussock tundra and the tussock and wet sedge profiles at Imnavait
+        Creek had long-term thaw measurements. The broader survey also included Sagwon,
+        where annual thaw surveys were unavailable.
+  - edge_id: tipf_boundary_edge
+    subject: tipf_profiles
+    predicate: included
+    object: tipf_frozen
+    evidence:
+    - reference: DOI:10.1111/1462-2920.16218
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors assigned permafrost below 60 cm in the observed tussock profiles
+        and below 70 cm in Imnavait wet sedge tundra. Table 2 gives zero July and
+        August thaw probability for each of the three depth intervals used here, over
+        1990–2018 at Toolik and 2003–2018 at Imnavait. The shallower transition zones
+        thawed intermittently.
+  - edge_id: tipf_toolik_count_edge
+    subject: tipf_frozen
+    predicate: had a measured cell count in
+    object: tipf_toolik
+    evidence:
+    - reference: DOI:10.1111/1462-2920.16218
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table S2 reports 4.0 × 10⁷ total bacterial cells per gram of dry mineral
+        soil at 70–80 cm in Toolik tussock tundra. The authors classified 64% as live
+        by fluorescence. The percentage describes the stain response in this sample.
+  - edge_id: tipf_imnavait_mat_count_edge
+    subject: tipf_frozen
+    predicate: had a measured cell count in
+    object: tipf_imnavait_mat
+    evidence:
+    - reference: DOI:10.1111/1462-2920.16218
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The Imnavait tussock mineral-soil sample at 60–70 cm contained 4.5 ×
+        10⁶ total bacterial cells per gram of dry soil. The green-staining fraction
+        was 40%.
+  - edge_id: tipf_imnavait_ws_count_edge
+    subject: tipf_frozen
+    predicate: had a measured cell count in
+    object: tipf_imnavait_ws
+    evidence:
+    - reference: DOI:10.1111/1462-2920.16218
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The Imnavait wet sedge organic-soil sample at 80–90 cm contained 8.3
+        × 10⁷ total bacterial cells per gram of dry soil. The green-staining fraction
+        was 70%. The three sample values are descriptive measurements.
+  - edge_id: tipf_composition_edge
+    subject: tipf_profiles
+    predicate: showed clustering by depth in
+    object: tipf_composition
+    evidence:
+    - reference: DOI:10.1111/1462-2920.16218
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At the three profiles with thaw records, the authors’ hierarchical community
+        analysis grouped the intermittently thawed transition-zone samples with the
+        permafrost samples. The clustering measures compositional similarity across
+        depths.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -327,4 +430,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the field material and its laboratory cumulative and terminal carbon
     mineralization responses. Scientific review 20261217T153226Z-samoylov-tundra-permafrost-carbon-partition.
+  llm_assisted: true
+- timestamp: '2026-12-19T05:45:41Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add cell counts and depth-specific community evidence from tundra permafrost.
+    Scientific review 20261219T054450Z-toolik-and-imnavait-tundra-permafrost-community-profiles.
   llm_assisted: true
