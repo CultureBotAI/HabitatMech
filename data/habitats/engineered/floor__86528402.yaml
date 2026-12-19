@@ -9,6 +9,66 @@ source_attestations:
   source_label: Floor
   source_path: Engineered > Built environment > Spacecraft Assembly Cleanrooms > Gowning
     room > Floor
+causal_graphs:
+- graph_id: gowning_floor_total_atp_and_bacterial_marker
+  title: Total ATP and bacterial 16S gene copies on two sampled floor surfaces
+  description: The sampled gowning floor had higher total ATP signals and more total
+    bacterial 16S rRNA gene copies per square metre than the comparison floor. The
+    authors analyzed four individual 1 m² samples from the gowning floor and three
+    comparison-floor composites of 10 m² each. They measured ATP in duplicate and
+    gene copies in triplicate. The Fig. 2 caption identifies standard deviations.
+  nodes:
+  - node_id: surface_gowning_floor
+    label: Floor
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.2b2e32d265
+  - node_id: surface_comparison_floor
+    label: Comparison floor
+    node_type: HABITAT
+  - node_id: surface_floor_atp
+    label: Total surface ATP signal per square metre
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: surface_floor_marker
+    label: Total bacterial 16S rRNA gene copies per square metre
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: surface_floor_comparison
+    subject: surface_gowning_floor
+    predicate: was compared with
+    object: surface_comparison_floor
+    evidence:
+    - reference: PMID:26273838
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Methods and Fig. 2, sampling units. The authors analyzed four individual
+        1 m² samples from the gowning floor and three comparison-floor composites
+        of 10 m² each. They measured ATP in duplicate and gene copies in triplicate.
+        The Fig. 2 caption identifies standard deviations. The comparison includes
+        one floor of each type.
+  - edge_id: surface_atp
+    subject: surface_gowning_floor
+    predicate: had a higher measured value than the comparison floor for
+    object: surface_floor_atp
+    evidence:
+    - reference: PMID:26273838
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 2, upper panel, grey bars. The Results report total ATP signals
+        of 7.5 × 10⁵ relative light units (RLU)/m² on the gowning floor and 2.9 ×
+        10³ RLU/m² on the comparison floor. Total ATP is an aggregate biochemical
+        signal. The two rooms provide an observational comparison.
+  - edge_id: surface_marker
+    subject: surface_gowning_floor
+    predicate: had a higher measured value than the comparison floor for
+    object: surface_floor_marker
+    evidence:
+    - reference: PMID:26273838
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 2, lower panel, grey bars. The Results report total bacterial
+        16S rRNA gene copies of 1.6 × 10⁶/m² on the gowning floor and 4.4 × 10⁵/m²
+        on the comparison floor. The total marker includes extracellular DNA. The
+        room comparison does not identify a particular maintenance effect.
 curation_history:
 - timestamp: '2026-08-12T00:00:00Z'
   curator: claude-opus-5
@@ -36,3 +96,9 @@ curation_history:
     path, mint and UNGROUNDED/SEEDED status. Zero frozen ORGANISM count remains omitted;
     33 later BioSamples are separate evidence. No sterility, material definition or
     mission is inferred.'
+- timestamp: '2026-12-19T19:50:12Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the two total surface-marker measurements and the field comparison,
+    distinguishing spatial samples from laboratory repeats. Scientific review 20261219T194948Z-gowning-room-floor-and-total-surface-markers.
+  llm_assisted: true
