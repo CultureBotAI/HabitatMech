@@ -263,6 +263,93 @@ causal_graphs:
         and 0.39 m³ per m³ of soil at 0%, 30% and 50% compost. The estimated macro- and micropore
         contributions were 0.07 and 0.12 at 0%, and 0.15 and 0.24 at 50%. The total-water test compares
         all six treatments (F = 39.3, P < 0.001).
+- graph_id: queens_constructed_compost_soil_planting_and_microbial_biomass
+  title: Plant mixtures and microbial biomass in Queens compost-derived soil
+  description: In constructed soil at the New York Hall of Science, growing the full plant mixture
+    increased estimates of microbial biomass carbon and nitrogen. The same analysis detected no full-mixture
+    effect on respiration measured in collected soil.
+  nodes:
+  - node_id: queens_cs_owner
+    label: compost soil
+    node_type: HABITAT
+    grounding: ENVO:00005747
+  - node_id: queens_cs_material
+    label: Soil constructed from municipal compost and glacial sediment in Queens
+    node_type: HABITAT
+  - node_id: queens_cs_planting
+    label: Full plant mixture in the Queens field beds
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: queens_cs_carbon
+    label: Microbial biomass carbon estimated by fumigation and incubation
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: queens_cs_nitrogen
+    label: Microbial biomass nitrogen estimated by fumigation and incubation
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: queens_cs_respiration
+    label: Carbon dioxide production during incubation of unfumigated soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: queens_cs_material_edge
+    subject: queens_cs_owner
+    predicate: has_studied_example
+    object: queens_cs_material
+    evidence:
+    - reference: DOI:10.1016/j.geoderma.2025.117422
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The Queens beds contained soil made from two volumes of excavated glacial sediment and
+        one volume of municipal green-waste compost. The researchers used the same soil mixture in
+        all planting treatments.
+  - edge_id: queens_cs_design_edge
+    subject: queens_cs_material
+    predicate: was_studied_under
+    object: queens_cs_planting
+    evidence:
+    - reference: DOI:10.1016/j.geoderma.2025.117422
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Twenty-four raised beds at one site were randomly assigned to eight planting regimes,
+        with three beds per regime. The full mixture combined sunflowers, edible crops and a cover-crop
+        mixture. Samples from at least five positions in the upper 15 cm of each bed were pooled
+        per visit. Five visits from April 2018 to January 2020 included the common starting soil.
+  - edge_id: queens_cs_carbon_edge
+    subject: queens_cs_planting
+    predicate: increased
+    object: queens_cs_carbon
+    evidence:
+    - reference: DOI:10.1016/j.geoderma.2025.117422
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 2 reports a positive full-mixture term for estimated microbial biomass carbon
+        (P = 0.020). The interaction with time was nonsignificant (P = 0.243). The estimate uses
+        CO₂ production from fumigated soil with an efficiency factor of 0.41 and no subtraction of
+        the unfumigated control. Figure 4c shows higher full-mixture means than bare-bed means at
+        each post-planting visit. Its P values compare dates within each group.
+  - edge_id: queens_cs_nitrogen_edge
+    subject: queens_cs_planting
+    predicate: increased
+    object: queens_cs_nitrogen
+    evidence:
+    - reference: DOI:10.1016/j.geoderma.2025.117422
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 2 reports a positive full-mixture term for estimated microbial biomass nitrogen
+        (P = 0.002) and an interaction with time (P = 0.011). The authors estimated this pool from
+        ammonium and nitrate produced during incubation of fumigated soil without a nitrogen recovery
+        correction. Figure 4f shows the largest separation between the full-mixture and bare-bed
+        means in July 2019.
+  - edge_id: queens_cs_respiration_edge
+    subject: queens_cs_planting
+    predicate: had_no_detected_effect_on
+    object: queens_cs_respiration
+    evidence:
+    - reference: DOI:10.1016/j.geoderma.2025.117422
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 2 found no significant full-mixture effect on respiration (P = 0.639) or interaction
+        with time (P = 0.674). The researchers measured CO₂ production during incubation of unfumigated
+        field soil. Figure 4g shows that the ranking of the full-mixture and bare-bed means changed
+        between visits.
 curation_history:
 - timestamp: '2026-12-11T23:53:41Z'
   curator: codex-gpt-6
@@ -291,4 +378,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the constructed-soil drying, final void ratio and estimated available water observations.
     Scientific review 20261218T145738Z-ile-de-france-compost-soil-shrinkage-and-pore-water.
+  llm_assisted: true
+- timestamp: '2026-12-19T17:59:55Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add measurements of microbial biomass carbon, microbial biomass nitrogen and respiration
+    from the Queens planting trial. Scientific review 20261219T175734Z-queens-constructed-compost-soil-planting-and-microbial-biomass.
   llm_assisted: true
