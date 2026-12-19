@@ -202,6 +202,89 @@ causal_graphs:
         rhizoids near the aerial axis. The authors distinguished these from the particles
         caught between leaves. Figure 8a–b also shows Polytrichum rhizoids passing
         through a grain along a crack.
+- graph_id: thatcher_peninsula_liverwort_rhizoid_fungal_colonization
+  title: Frequency of fungal colonization in liverwort rhizoids on South Georgia
+  description: The frequency of stained hyphae in rhizoids differed descriptively
+    among leafy liverwort species. Means from four recorded percentages per species
+    were 82.66% in Cephaloziella varians and 2.71% in Cephalozia badia.
+  nodes:
+  - node_id: sglr_owner
+    label: rhizoid
+    node_type: HABITAT
+    grounding: PO:0030078
+  - node_id: sglr_collection
+    label: Thatcher Peninsula liverwort rhizoids sampled at 12 field sites
+    node_type: HABITAT
+  - node_id: sglr_sample
+    label: Microscopic assessment of hyphae inside individual rhizoids
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: sglr_between
+    label: Comparison across field-collected liverwort species
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: sglr_frequencies
+    label: Host-specific proportions of rhizoids containing hyphae
+    node_type: QUALITY
+  - node_id: sglr_limits
+    label: Available rhizoid percentages in the archived specimen table
+    node_type: EXPERIMENTAL_FACTOR
+  edges:
+  - edge_id: sglr_field_edge
+    subject: sglr_owner
+    predicate: was sampled in
+    object: sglr_collection
+    evidence:
+    - reference: DOI:10.1016/j.funbio.2023.11.006
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The study sampled 83 leafy liverwort specimens representing 16 species
+        at 12 sites on South Georgia in 2011 and 2016. The investigators assessed
+        hyphae in 2,541 individual rhizoids.
+  - edge_id: sglr_survey_edge
+    subject: sglr_collection
+    predicate: provided the material for
+    object: sglr_sample
+    evidence:
+    - reference: DOI:10.1016/j.funbio.2023.11.006
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 2B shows the percentage of rhizoids with fungal hyphae. The separate
+        measurements of stem length used 4,442 microscopic intersections. Those intersections
+        are not a denominator for rhizoid frequency.
+  - edge_id: sglr_fieldcontrast_edge
+    subject: sglr_sample
+    predicate: showed variation in
+    object: sglr_between
+    evidence:
+    - reference: DOI:10.1016/j.funbio.2023.11.006
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors reported mean rhizoid colonization above 40% for seven species,
+        including Cephaloziella varians, and 4–30% for another six. The comparisons
+        describe the hosts and sites sampled.
+  - edge_id: sglr_means_edge
+    subject: sglr_between
+    predicate: differed in observed
+    object: sglr_frequencies
+    evidence:
+    - reference: DOI:10.5285/87fd0d61-7405-4a66-9620-2be10c25d452
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The four available percentages for Cephaloziella varians averaged 82.66%.
+        The four numeric percentages for Cephalozia badia averaged 2.71%, including
+        one observed zero. The two remaining C. badia rows are marked NA. These are
+        unweighted specimen-row means.
+  - edge_id: sglr_availability_edge
+    subject: sglr_sample
+    predicate: has its coverage documented by
+    object: sglr_limits
+    evidence:
+    - reference: DOI:10.5285/87fd0d61-7405-4a66-9620-2be10c25d452
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Of 83 archived rows, 73 have a numeric rhizoid percentage, nine are marked
+        NA and one cell is empty. Chiloscyphus koeppensis has no numeric rhizoid rows.
+        Pachyglossa spegazziniana has one numeric value among three rows, and the
+        authors withheld a species mean.
 curation_history:
 - timestamp: '2026-08-12T00:00:00Z'
   curator: claude-opus-5
@@ -309,4 +392,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the grains caught in the liverwort rhizoid network and those attached
     to individual moss rhizoids. Scientific review 20261216T204950Z-bryophyte-rhizoid-sediment-binding.
+  llm_assisted: true
+- timestamp: '2026-12-19T04:43:37Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured field comparison from Newsham et al. and preserve its
+    sample-level limits. Scientific review 20261219T044153Z-south-georgia-liverwort-rhizoid-hyphal-colonization.
   llm_assisted: true
