@@ -1,7 +1,7 @@
 identifier: habitatmech:GOLD.cf61f100c6
 causal_graphs:
 - graph_id: boreal_mineral_fertigation_respiration
-  title: 'Boreal mineral soil: nutrient legacy and laboratory respiration'
+  title: Microbial lipid markers and laboratory respiration after nutrient fertigation in boreal mineral soil
   description: Coucheney et al. 2013 sampled the upper 10 cm of the mineral eluvial E horizon
     in the Flakaliden Norway spruce forest in northern Sweden in September 2009. The complete
     nutrient-fertigation treatment began in 1987, supplying NH4NO3 and other macro- and micronutrients;
@@ -18,6 +18,7 @@ causal_graphs:
     a causal mediator from the correlated soil or PLFA measurements. The E-horizon example is
     not a B-horizon experiment. Field respiration, laboratory mineralization per gram of soil
     carbon, and mineralization per gram of soil are distinct endpoints; they are not pooled.
+    In the same E-horizon field comparison, fertilized plots had lower total phospholipid fatty acid abundance and a higher ratio of Gram-positive to Gram-negative bacterial lipid markers.
   nodes:
   - node_id: boreal_mineral_soil
     label: Boreal forest mineral soil
@@ -43,6 +44,15 @@ causal_graphs:
       over ten-day incubations at 2, 5, 10 and 15 C. The fitted Q10 characterizes the proportional
       change in this laboratory process rate for a 10 C temperature increase over the studied
       range; it does not measure field soil-surface carbon flux.
+  - node_id: flakaliden_mineral_plfa
+    label: Total phospholipid fatty acids in the mineral-soil microbial community
+    node_type: CHEMICAL
+  - node_id: flakaliden_mineral_negative
+    label: Gram-negative bacterial phospholipid fatty acid markers in mineral soil
+    node_type: CHEMICAL
+  - node_id: flakaliden_mineral_ratio
+    label: Ratio of Gram-positive to Gram-negative bacterial phospholipid markers
+    node_type: QUALITY
   edges:
   - edge_id: boreal_mineral_has_fertigation_experiment
     subject: boreal_mineral_soil
@@ -90,6 +100,41 @@ causal_graphs:
         control, mean ± SE, P < 0.05. This is a fitted response parameter from the controlled
         incubations, not a measured increase in field carbon loss or a separated nitrogen-only
         mechanism.'
+  - edge_id: flakaliden_mineral_plfa_edge
+    subject: boreal_mineral_complete_fertigation
+    predicate: reduced the abundance of
+    object: flakaliden_mineral_plfa
+    evidence:
+    - reference: PMID:24455147
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Figure 4B, solid gray FI bar. Mineral soil from fertilized and irrigated plots had about
+        0.4 times as much total phospholipid fatty acid as soil from irrigated controls (P < 0.05).
+        The authors used total lipid abundance as a proxy for microbial biomass. The two replicate
+        plots per treatment each supplied three soil cores.
+  - edge_id: flakaliden_mineral_negative_edge
+    subject: boreal_mineral_complete_fertigation
+    predicate: reduced the abundance of
+    object: flakaliden_mineral_negative
+    evidence:
+    - reference: PMID:24455147
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Figure 4B shows the summed Gram-negative bacterial lipid markers at about half the irrigation-control
+        value under nutrient fertigation (P < 0.05). The study grouped monounsaturated and cyclopropyl
+        fatty acids as Gram-negative markers. This measurement is a lipid pool in the E horizon.
+  - edge_id: flakaliden_mineral_ratio_edge
+    subject: boreal_mineral_complete_fertigation
+    predicate: increased
+    object: flakaliden_mineral_ratio
+    evidence:
+    - reference: PMID:24455147
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: In Figure 4B the Gram-positive to Gram-negative lipid marker ratio was about 2.3 times
+        the irrigated control in the fertilized and irrigated E horizon (P < 0.05). The separate Gram-positive
+        marker bar for this comparison has no significance mark. The ratio describes the extracted
+        markers.
 - graph_id: karkkila_ploughed_bc_mineral_soil
   title: Composition of exposed BC mineral soil after forest ploughing
   description: Lindroos and Ilvesniemi compared exposed and undisturbed BC material in one boreal
@@ -357,4 +402,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the wheel-track comparison with sampling depth, site-specific porosity changes and
     the interpretation supported by the pore images. Scientific review 20261218T105940Z-rotflakamyran-and-tragalidsberget-mineral-soil-wheel-tracks.
+  llm_assisted: true
+- timestamp: '2026-12-19T16:56:28Z'
+  curator: codex-gpt-6
+  action: CORRECT_CAUSAL_GRAPH
+  changes: Add the three mineral-soil lipid outcomes to the existing fertigation comparison. Scientific
+    review 20261219T165322Z-flakaliden-mineral-soil-microbial-lipids.
   llm_assisted: true
