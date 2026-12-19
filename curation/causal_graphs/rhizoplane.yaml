@@ -35,6 +35,12 @@ curation_history:
   changes: Add the plaque iron time course as a field observation with its sampling compartment and
     normalization. Scientific review 20261215T220702Z-rice-field-root-plaque.
   llm_assisted: true
+- timestamp: '2026-12-19T07:07:36Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Davis time series with its six deposited surface sampling dates, selected-subset
+    trajectory and whole-community diversity result. Scientific review 20261219T070724Z-sacramento-valley-rice-root-surface-community-time-series.
+  llm_assisted: true
 causal_graphs:
 - graph_id: rhizoplane_beauregard2013_matrix_mutant_comparisons
   title: Matrix-mutant and mixed-culture responses on Arabidopsis root surfaces
@@ -205,3 +211,78 @@ causal_graphs:
       notes: Figure 1A gives the plot-level time series. The fastest increases occurred from days
         71 to 88 and 88 to 98 after transplanting, from heading through harvest. This comparison
         follows the growing season and does not isolate the effect of plant development.
+- graph_id: davis_rice_rhizoplane_community_time_series
+  title: Rice root-surface community during the first 13 days in Davis field soil
+  description: The relative abundance profile of an interior-selected microbial subset on rice root
+    surfaces peaked on day 8 of a greenhouse time series. Whole-community diversity on the root surface
+    showed no significant time effect.
+  nodes:
+  - node_id: davis_rice_rhizoplane_surface
+    label: rhizoplane
+    node_type: HABITAT
+    grounding: ENVO:01001181
+  - node_id: davis_rice_rhizoplane_series
+    label: Time after rice transplantation into Davis field soil
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: davis_rice_rhizoplane_subset
+    label: The 53 interior-selected operational taxonomic units detected in the time series
+    node_type: COMMUNITY
+  - node_id: davis_rice_rhizoplane_diversity
+    label: Microbial assemblage of the sampled external rice root surfaces
+    node_type: COMMUNITY
+  edges:
+  - edge_id: davis_rice_rhizoplane_sampling
+    subject: davis_rice_rhizoplane_surface
+    predicate: was sampled at intervals defined by
+    object: davis_rice_rhizoplane_series
+    evidence:
+    - reference: https://doi.org/10.1073/pnas.1414592112
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Edwards et al. grew rice cultivar M104 in a greenhouse after transplanting seedlings
+        into rice-field soil from Davis, California. They sampled the root-surface community separately
+        from adjoining rhizosphere soil and the root interior. The full experiment ran from day 0
+        through day 13. The root-surface trace in Figure 6E begins on day 1. The 42-day samples in
+        other panels came from an earlier experiment.
+    - reference: https://www.ebi.ac.uk/ena/browser/view/SRP044745
+      evidence_source: DATABASE
+      supports: SUPPORT
+      notes: The deposited time-course study SRP044745 includes 18 distinct root-surface BioSamples,
+        three each on days 1, 2, 3, 5, 8 and 13. The six groups span SAMN03301263 through SAMN03301330,
+        interleaved with other compartments. The three day-3 surface labels end in 1, 2 and 4. These
+        are archived sample counts. The deposit does not identify the number of independently collected
+        fields or establish the denominator of each plotted standard error.
+  - edge_id: davis_rice_rhizoplane_subset_trend
+    subject: davis_rice_rhizoplane_series
+    predicate: was associated with a day-8 peak in the scaled root-surface abundance of
+    object: davis_rice_rhizoplane_subset
+    evidence:
+    - reference: https://doi.org/10.1073/pnas.1414592112
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In Figure 6E the mean scaled abundance of the selected OTUs on the root surface was
+        highest on day 8 and lower on day 13. An earlier greenhouse comparison identified 92 OTUs
+        enriched in the root interior. The authors selected the 53 also detected in the interior
+        during the time series, then followed this same subset in each compartment. The figure shows
+        standard errors on a scale labeled minimum to maximum, without concentration units or a test
+        of the day-8 to day-13 difference. These profiles do not track individual cells moving into
+        the root.
+  - edge_id: davis_rice_rhizoplane_diversity_test
+    subject: davis_rice_rhizoplane_series
+    predicate: showed no significant relationship with effective Shannon diversity of
+    object: davis_rice_rhizoplane_diversity
+    evidence:
+    - reference: https://doi.org/10.1073/pnas.1414592112
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The Results on p. E917 report no significant change through time in within-sample diversity
+        on the root surface. Only unplanted bulk soil showed a significant time effect when compartments
+        were tested separately. Across compartments the authors report P<2×10⁻¹⁶ for compartment
+        and P=0.042 for its interaction with sampling time. Those P values describe the joint analysis,
+        separately from the surface-only result and the selected-OTU trajectory in Figure 6E.
+    - reference: https://github.com/ricemicrobiome/Edwards-et-al.-2014/blob/b0d76a3636904b69a7f2edc62f3f32db02f5eb6c/TimeCourse/alpha_div.r
+      evidence_source: DATABASE
+      supports: SUPPORT
+      notes: The authors’ time-course analysis calculates the exponential of the Shannon index for
+        each sample. It includes a separate root-surface model of that effective diversity against
+        sampling day, restricted to the series through day 13.
