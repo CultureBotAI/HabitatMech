@@ -221,6 +221,86 @@ causal_graphs:
       supports: SUPPORT
       notes: In the fixed-board assay, the friction coefficient increased 12% from the finer to the
         coarser sand-size treatment when the feet were pulled along their axes.
+- graph_id: helgoland_sand_grain_surface_relief_and_bacterial_diversity
+  title: Microbial spacing and bacterial richness on North Sea sand grains
+  description: Microbial cells were closer together in protected parts of sand grains than on exposed
+    surfaces. Individual grains also carried thousands of bacterial sequence clusters in a separate
+    sequencing survey.
+  nodes:
+  - node_id: hrsg_owner
+    label: sand
+    node_type: HABITAT
+    grounding: ENVO:01000017
+  - node_id: hrsg_site
+    label: Sand grains collected at Helgoland Roads
+    node_type: HABITAT
+  - node_id: hrsg_surface
+    label: Exposed and protected areas of individual grains
+    node_type: HABITAT
+  - node_id: hrsg_spacing
+    label: Distances between distinguishable microbial cells
+    node_type: STATE
+  - node_id: hrsg_richness
+    label: Observed bacterial sequence-cluster richness per grain
+    node_type: STATE
+  - node_id: hrsg_density
+    label: Total microbial cell density of the sampled sand
+    node_type: STATE
+  edges:
+  - edge_id: hrsg_site_edge
+    subject: hrsg_owner
+    predicate: was sampled as
+    object: hrsg_site
+    evidence:
+    - reference: DOI:10.1038/ismej.2017.197
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The divers collected subtidal sand at 8 m water depth. The 0–2 cm surface material supplied
+        samples for cell counts and imaging. This site-specific observation is independent of the
+        records in the three source inventories.
+  - edge_id: hrsg_topo_edge
+    subject: hrsg_site
+    predicate: contained
+    object: hrsg_surface
+    evidence:
+    - reference: DOI:10.1038/ismej.2017.197
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors distinguished mainly smooth, exposed surfaces from topographically sheltered
+        areas on the grains. Imaging showed patchy microbial coverage.
+  - edge_id: hrsg_spacing_edge
+    subject: hrsg_surface
+    predicate: differed in
+    object: hrsg_spacing
+    evidence:
+    - reference: DOI:10.1038/ismej.2017.197
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Mean cell spacing on exposed and protected areas was 4.5 ± 5.9 and 0.5 ± 0.7 µm, respectively.
+        The algorithm excluded touching cells. The measured contrast describes surface-associated
+        spacing under naturally occurring relief.
+  - edge_id: hrsg_richness_edge
+    subject: hrsg_site
+    predicate: yielded
+    object: hrsg_richness
+    evidence:
+    - reference: DOI:10.1038/ismej.2017.197
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Seventeen of the 22 individual grain samples produced sequence data. After normalization
+        to 44,901 reads per sample the observed number of bacterial clusters at 97% sequence similarity
+        ranged from 3,426 to 6,031 per grain.
+  - edge_id: hrsg_density_edge
+    subject: hrsg_site
+    predicate: had measured
+    object: hrsg_density
+    evidence:
+    - reference: DOI:10.1038/ismej.2017.197
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Direct counts from the surface sediment averaged (1.1 ± 0.3) × 10⁹ cells per cm³. This
+        endpoint concerns the bulk sample. The paper estimated cells per grain through additional
+        geometric calculations.
 curation_history:
 - timestamp: '2026-12-11T23:53:41Z'
   curator: codex-gpt-6
@@ -242,4 +322,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Append the controlled loose-sand friction measurements and the separate fixed-grain comparison.
     Scientific review 20261218T143929Z-quartz-sand-particle-size-and-ostrich-foot-friction.
+  llm_assisted: true
+- timestamp: '2026-12-19T03:52:49Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured field comparison from Probandt et al. and preserve its sample-level limits.
+    Scientific review 20261219T035206Z-helgoland-sand-grain-community-and-surface-relief.
   llm_assisted: true
