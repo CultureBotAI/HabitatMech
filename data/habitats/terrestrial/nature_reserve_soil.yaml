@@ -262,6 +262,102 @@ causal_graphs:
         in the control and 76 ± 2 under high nitrogen. The treatment test for the
         dry season gave P = 0.87. The warm-season means describe the same trial and
         are included in the annual values.
+- graph_id: dinghushan_acidity_topsoil_and_drainage_calcium
+  title: Acidity treatments changed soil and drainage chemistry in Dinghushan forest
+    topsoil
+  description: Liu and colleagues grew native saplings in pots of surface soil from
+    the Dinghushan reserve. Under ambient rainfall, they assigned additional water
+    of differing acidity. The strongest treatment lowered soil pH and yielded more
+    concentrated calcium in water subsequently collected from the pots.
+  nodes:
+  - node_id: dinghushan_acidity_owner
+    label: nature reserve soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.576e16fca0
+  - node_id: dinghushan_acidity_assigned
+    label: Assigned watering acidity in outdoor pots of reserve topsoil
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: dinghushan_acidity_solid_ph
+    label: KCl-extract pH of soil in the upper 10 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: dinghushan_acidity_solid_ca
+    label: Exchangeable calcium in the upper soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: dinghushan_acidity_water_ph
+    label: pH of recovered pot drainage
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: dinghushan_acidity_water_ca
+    label: Calcium concentration in recovered pot drainage
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: dinghushan_acidity_setting_edge
+    subject: dinghushan_acidity_owner
+    predicate: supplied the topsoil for
+    object: dinghushan_acidity_assigned
+    evidence:
+    - reference: PMID:17455822
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: Lateritic surface soil from the monsoon evergreen broad-leaved forest
+        in the Dinghushan reserve was placed with saplings into outdoor pots. From
+        October 2000 to July 2002 the investigators supplied water at pH 4.40, 4.00,
+        3.52 or 3.05, or lake-derived tap water averaging pH 5.26. Natural rainfall
+        reached all pots. Four randomized complete blocks each included one pot for
+        each of three tree species under each solution treatment, 60 pots altogether.
+  - edge_id: dinghushan_acidity_solid_ph_edge
+    subject: dinghushan_acidity_assigned
+    predicate: changed the measured
+    object: dinghushan_acidity_solid_ph
+    evidence:
+    - reference: PMID:17455822
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: Three cores from the upper 10 cm of each pot supplied soil for each of
+        six visits. At the final July 2002 visit the KCl-extract pH was approximately
+        3.32 in control soil and 2.87 under the pH 3.05 treatment in Figure 2. The
+        Results describe these endpoints as 3.35 and 2.8, respectively, and report
+        an overall treatment effect (P < 0.01).
+  - edge_id: dinghushan_acidity_solid_ca_edge
+    subject: dinghushan_acidity_assigned
+    predicate: affected
+    object: dinghushan_acidity_solid_ca
+    evidence:
+    - reference: PMID:17455822
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: In Figure 2, the July 2002 exchangeable calcium concentrations in the
+        upper soil were approximately 400 mg/kg under control watering and 280 mg/kg
+        under the pH 3.05 treatment. Results §2.3 reports an overall treatment effect
+        on soil calcium (P < 0.001). The authors give no separate P value for those
+        two final points. Across treatments, soil magnesium and available phosphorus
+        showed no significant treatment effect.
+  - edge_id: dinghushan_acidity_water_ph_edge
+    subject: dinghushan_acidity_assigned
+    predicate: changed the measured
+    object: dinghushan_acidity_water_ph
+    evidence:
+    - reference: PMID:17455822
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: Water recovered from the pot bottoms after a separate tap-water flush
+        had mean pH values of 4.80, 4.16, 3.71, 3.64 and 3.23 for the control and
+        pH 4.40, 4.00, 3.52 and 3.05 treatments, respectively. Table 2 assigns those
+        means the groups a, b, c, c and d at P < 0.05. Its 72 observations per treatment
+        cover 12 planted pots on six dates.
+  - edge_id: dinghushan_acidity_water_ca_edge
+    subject: dinghushan_acidity_assigned
+    predicate: affected
+    object: dinghushan_acidity_water_ca
+    evidence:
+    - reference: PMID:17455822
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: Mean calcium concentrations in the recovered water were 3.30, 3.70, 3.20,
+        5.19 and 5.53 mg/L for the control and pH 4.40, 4.00, 3.52 and 3.05 treatments,
+        respectively. Table 2 gives a, a, a, ab and b as the comparison groups. The
+        most acidic treatment differed from the control, and the intermediate pH 3.52
+        treatment shared a letter with both. These are concentrations from the six
+        flushing visits.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -339,4 +435,10 @@ curation_history:
   action: REVISE_CAUSAL_GRAPH
   changes: Extend the Jasper Ridge graph with measured canopy greenness and its timing
     relative to the shallow soil moisture response. Scientific review 20261218T045458Z-jasper-ridge-canopy-senescence-and-soil-moisture.
+  llm_assisted: true
+- timestamp: '2026-12-19T01:47:15Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the acidity comparison for reserve topsoil and its distinct drainage
+    pH and calcium observations. Scientific review 20261219T014207Z-dinghushan-reserve-soil-acidity-and-calcium-leachate.
   llm_assisted: true
