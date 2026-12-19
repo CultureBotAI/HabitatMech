@@ -20,6 +20,12 @@ curation_history:
   changes: Add the measured Konza grassland soil responses to less frequent, larger rain events.
     Scientific review 20261217T045408Z-konza-grassland-soil-rainfall-timing.
   llm_assisted: true
+- timestamp: '2026-12-19T04:03:32Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured field comparison from Steinauer et al. and preserve its sample-level
+    limits. Scientific review 20261219T040259Z-jena-grassland-plant-colonization-and-soil-microbial-activity.
+  llm_assisted: true
 causal_graphs:
 - graph_id: grassland_area_ryals2013_field_compost_responses
   title: Compost addition increases growing-season soil CO2 efflux and aboveground production
@@ -192,3 +198,94 @@ causal_graphs:
       notes: Surface efflux includes root and microbial respiration. The field measurements do not
         partition their contributions or quantify a change in soil carbon storage. Replicated plots
         support this prairie-site comparison. Repeated seasons do not supply independent sites.
+- graph_id: jena_grassland_plant_colonization_and_soil_microbial_activity
+  title: Soil respiration and microbial biomass after plant colonization in experimental grassland
+  description: At Jena, respiration and estimated microbial biomass increased with sown richness
+    in weeded grassland subplots. Unweeded subplots showed no significant richness slope. After five
+    years, the unweeded soils had higher average respiration and microbial biomass.
+  nodes:
+  - node_id: jgps_owner
+    label: grassland area
+    node_type: HABITAT
+    grounding: ENVO:00000106
+  - node_id: jgps_trial
+    label: Weeded and unweeded subplots across a sown plant richness gradient
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: jgps_resp
+    label: Basal oxygen consumption by collected topsoil
+    node_type: BIOLOGICAL_PROCESS
+  - node_id: jgps_biomass
+    label: Soil microbial biomass carbon estimated by substrate-induced respiration
+    node_type: STATE
+  - node_id: jgps_five
+    label: Five years without weeding, compared with paired weeded subplots
+    node_type: EXPERIMENTAL_FACTOR
+  edges:
+  - edge_id: jgps_design_edge
+    subject: jgps_owner
+    predicate: was studied using
+    object: jgps_trial
+    evidence:
+    - reference: DOI:10.1186/s12898-016-0073-0
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At Jena the field experiment maintained six levels of sown richness, from one to 60
+        plant species. Each of 80 main plots supplied a weeded and an unweeded subplot for each of
+        two separate experiments. Five cores per subplot were pooled. The two-year subplots were
+        sampled in June 2011 and the five-year subplots in May 2014.
+  - edge_id: jgps_resp_edge
+    subject: jgps_trial
+    predicate: showed different observed richness patterns for
+    object: jgps_resp
+    evidence:
+    - reference: DOI:10.1186/s12898-016-0073-0
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In weeded soil, basal respiration increased with sown richness in 2011 and 2014 (both
+        P < 0.001). The richness slopes in the unweeded subplots were nonsignificant (P = 0.428 and
+        0.815). Table 2 reports a richness-by-colonization interaction in 2011 (P = 0.010) and no
+        significant interaction in 2014 (P = 0.268).
+  - edge_id: jgps_biomass_edge
+    subject: jgps_trial
+    predicate: showed different observed richness patterns for
+    object: jgps_biomass
+    evidence:
+    - reference: DOI:10.1186/s12898-016-0073-0
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The weeded-subplot biomass estimate increased with sown richness (2011 P < 0.001, 2014
+        P = 0.008). The unweeded-subplot slopes were nonsignificant (P = 0.256 and 0.938). The interaction
+        tests in Table 2 gave P = 0.028 and 0.474 in the respective years.
+  - edge_id: jgps_five_edge
+    subject: jgps_trial
+    predicate: included
+    object: jgps_five
+    evidence:
+    - reference: DOI:10.1186/s12898-016-0073-0
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In a separate set of subplots established in 2009, investigators allowed colonizing
+        plants to remain for five years or continued weeding. The corresponding 2014 comparison tests
+        the effect of the whole weeding and colonization treatment.
+  - edge_id: jgps_five_resp_edge
+    subject: jgps_five
+    predicate: was associated with higher
+    object: jgps_resp
+    evidence:
+    - reference: DOI:10.1186/s12898-016-0073-0
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Mean basal respiration in the five-year unweeded subplots was 90% higher than in the
+        weeded subplots. The colonization term had P < 0.001. This was an oxygen-consumption assay
+        on collected soil.
+  - edge_id: jgps_five_biomass_edge
+    subject: jgps_five
+    predicate: was associated with higher
+    object: jgps_biomass
+    evidence:
+    - reference: DOI:10.1186/s12898-016-0073-0
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The five-year unweeded subplots averaged 104% higher estimated microbial biomass than
+        weeded subplots (colonization term P < 0.001). The estimate was derived from the respiration
+        response to substrate addition.
