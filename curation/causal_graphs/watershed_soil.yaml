@@ -211,6 +211,101 @@ causal_graphs:
       notes: Ammonium-chloride-extractable Al was 513.4 ± 81.7, 398.0 ± 42.9 and 330.4 ± 35.9 µg
         per g of soil in WS3, WS4 and WS7 respectively (mean ± one SE). The plot-based LSD groups
         a, ab and b distinguish WS3 from WS7. WS4 shared a group with each.
+- graph_id: east_river_meadow_snowmelt_and_watershed_soil_water
+  title: Earlier snowmelt reduced summer soil moisture in East River Meadow
+  description: Five pairs of meadow plots received early or ambient snowmelt in 2023. Earlier snowmelt
+    was followed by lower soil moisture from mid-June to mid-August. The experiment detected no treatment
+    effect on standing root mass over nine sampling dates.
+  nodes:
+  - node_id: east_river_meadow_soil
+    label: watershed soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.2b005cd432
+  - node_id: east_river_meadow_design
+    label: Five paired early-melt and ambient plots in East River Meadow
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: east_river_meadow_melt
+    label: Date the plots became snow-free
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: east_river_meadow_moisture
+    label: Volumetric water content of the upper 15 cm of soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: east_river_meadow_air
+    label: Air temperature at 15 cm above the soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: east_river_meadow_roots
+    label: Dry root mass recovered per unit area from the upper 20 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: east_river_meadow_meadow
+    subject: east_river_meadow_soil
+    predicate: was studied in
+    object: east_river_meadow_design
+    evidence:
+    - reference: DOI:10.1111/1365-2745.70195
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Vought et al., Methods §§2.1–2.2. At East River Meadow in Colorado (38.962396° N, 106.993848°
+        W), the investigators paired five plots with early snowmelt and five ambient-melt controls
+        on one slope. Each plot measured 10 × 7 m. A probe in the centre of each plot measured volumetric
+        water content through the 0–15 cm soil layer every 15 min. The two vegetation subplots within
+        each plot and the repeated sensor readings share the plot-level treatment. The 2023 experiment
+        and the 2018 East River GOLD topsoil collection have different dates and specimens.
+  - edge_id: east_river_meadow_melt_out
+    subject: east_river_meadow_design
+    predicate: advanced
+    object: east_river_meadow_melt
+    evidence:
+    - reference: DOI:10.1111/1365-2745.70195
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Vought et al., Methods §2.1. The investigators placed black shade cloth on the snow
+        over five plots on 20 April 2023. They removed it on 16 May when the treatment plots were
+        snow-free. The paired control plots became snow-free on 28 May on average, about 12 days
+        later. The reported maximum winter snow depth was 246 cm.
+  - edge_id: east_river_meadow_soil_water
+    subject: east_river_meadow_design
+    predicate: reduced from mid-June to mid-August
+    object: east_river_meadow_moisture
+    evidence:
+    - reference: DOI:10.1111/1365-2745.70195
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Vought et al., Results §3, Table 1 and the authors’ account of Figure S2b. The near-surface
+        soil water contents were similar early in the growing season. The authors report 11% lower
+        volumetric water content in early-melt plots from mid-June to mid-August. Their mixed model
+        found a treatment-by-time interaction (P < 0.0001) and an overall treatment test of F(1,8)
+        = 0.8500, P = 0.3846. The 11% describes the authors’ interval comparison. The original package
+        metadata list five plot pairs and 118,075 repeated abiotic records across variables, and
+        describe the moisture column at 14 cm. The paper describes the probe’s 0–15 cm measurement
+        interval and its separate temperature reading at 6 cm.
+  - edge_id: east_river_meadow_air_temperature
+    subject: east_river_meadow_design
+    predicate: had no detectable treatment main effect or interaction with time for
+    object: east_river_meadow_air
+    evidence:
+    - reference: DOI:10.1111/1365-2745.70195
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Vought et al., Methods §2.2 and Table 1. Air temperature measured 15 cm above the ground
+        at each plot changed across the growing season (P < 0.0001). Its treatment main effect (P
+        = 0.7079) and treatment-by-time interaction (P = 0.7601) were nonsignificant. This is the
+        aboveground microclimate comparison alongside the soil moisture measurements.
+  - edge_id: east_river_meadow_standing_root_mass
+    subject: east_river_meadow_design
+    predicate: had no detectable treatment main effect or interaction with time for
+    object: east_river_meadow_roots
+    evidence:
+    - reference: DOI:10.1111/1365-2745.70195
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Vought et al., Methods §2.3, Figure 2a–b and Table 1. At nine visits, the investigators
+        weighed dry roots recovered from 0–20 cm soil cores. With five plot pairs, means on 23 June
+        were approximately 300 and 800 g/m² in control and early-melt plots, respectively. On 1 July
+        the ordering reversed, approximately 750 and 160 g/m² (Figure 2a, means with SE). The date-specific
+        95% intervals for the effect sizes include zero. The treatment (P = 0.6472), time (P = 0.6531)
+        and interaction (P = 0.4531) tests were nonsignificant. The weighed standing roots yield
+        a stock per area; no root production rate or cause of the soil moisture response was measured.
 curation_history:
 - timestamp: '2026-12-12T13:20:32Z'
   curator: codex-gpt-6
@@ -245,4 +340,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the Fernow surface mineral soil pH, extractable magnesium and extractable aluminum
     contrasts among WS3, WS4 and WS7. Scientific review 20261217T074423Z-fernow-watershed-soil-acidification.
+  llm_assisted: true
+- timestamp: '2026-12-19T01:57:05Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the 2023 East River field experiment, measured snow-free dates, seasonal soil water
+    contrast, near-surface air comparison and standing root stock. Scientific review 20261219T014927Z-east-river-watershed-soil-moisture-after-early-snowmelt.
   llm_assisted: true
