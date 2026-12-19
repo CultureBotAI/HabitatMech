@@ -285,6 +285,85 @@ causal_graphs:
         0.068 µg/L beneath a representative treated hectare. Scaling by the 2.8% potential
         treatment area gave about 0.002 µg/L across the aquifer. These are scenario
         outputs.
+- graph_id: point_pelee_pesticide_carbon_amendment_and_partitioning
+  title: Carbon amendments and pesticide partitioning in former orchard soil at Point
+    Pelee
+  description: In sandy soil from a former orchard at Point Pelee, the investigators
+    measured pesticide residues on passive polymer samplers. Two of three carbon amendments
+    significantly lowered the calculated freely dissolved concentration of 4,4′-DDT
+    plus 4,4′-DDE at the 31-day endpoint.
+  nodes:
+  - node_id: point_pelee_pesticide_owner
+    label: pesticide-contaminated soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.8ebd2ee3c5
+  - node_id: point_pelee_pesticide_sample
+    label: Former orchard sandy soil at Point Pelee with aged DDT residues
+    node_type: HABITAT
+  - node_id: point_pelee_pesticide_amendment
+    label: Unamended soil and three 2.8% carbon-amended soil treatments
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: point_pelee_pesticide_gac
+    label: Lower estimated dissolved DDT plus DDE with granular activated carbon
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: point_pelee_pesticide_char
+    label: Estimated dissolved DDT plus DDE after either biochar amendment
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: point_pelee_pesticide_material
+    subject: point_pelee_pesticide_owner
+    predicate: included the sampled
+    object: point_pelee_pesticide_sample
+    evidence:
+    - reference: DOI:10.1016/j.chemosphere.2015.10.029
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At Point Pelee National Park in Ontario, the authors sampled sandy soil
+        from former orchard ground with legacy DDT contamination. The soil used for
+        the passive-sampler experiment contained a reported 39 ± 1.8 µg/g total DDT-related
+        residues, summed across six isomers of DDT, DDE and DDD. The authors report
+        pH 7.9 and 3.1% organic matter for this soil. The other field area, at 2.5
+        ± 0.03 µg/g, belonged to a separate comparison.
+  - edge_id: point_pelee_pesticide_assay
+    subject: point_pelee_pesticide_sample
+    predicate: supplied aliquots for
+    object: point_pelee_pesticide_amendment
+    evidence:
+    - reference: DOI:10.1016/j.chemosphere.2015.10.029
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The investigators compared unamended material from the 39 µg/g soil with
+        three carbon amendments, each at 2.8% by weight. Each condition comprised
+        three 10-g dry soil aliquots. After 31 days they analyzed residues on a polyoxymethylene
+        sampler in each vial. Each compound’s polymer concentration and published
+        partition coefficient supplied its estimated freely dissolved concentration.
+        These are laboratory replicates from one field material.
+  - edge_id: point_pelee_pesticide_activated_carbon
+    subject: point_pelee_pesticide_amendment
+    predicate: produced
+    object: point_pelee_pesticide_gac
+    evidence:
+    - reference: DOI:10.1016/j.chemosphere.2015.10.029
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Figure 2 gives a 29% reduction in the estimated freely dissolved sum
+        of 4,4′-DDT and 4,4′-DDE with granular activated carbon relative to unamended
+        soil. This contrast carries the figure’s P < 0.05 mark. The reported test
+        across all four treatments was F(3,8) = 7.69, P = 0.01. The percentages express
+        availability inferred from the sampler.
+  - edge_id: point_pelee_pesticide_biochar
+    subject: point_pelee_pesticide_amendment
+    predicate: gave distinct estimates of
+    object: point_pelee_pesticide_char
+    evidence:
+    - reference: DOI:10.1016/j.chemosphere.2015.10.029
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Under the same assay conditions, Figure 2 gives a 19% reduction with
+        Burt’s biochar and a 31% reduction with BlueLeaf biochar, each relative to
+        unamended soil. The BlueLeaf contrast carries a P < 0.05 mark. The Burt’s
+        contrast has no significance mark. The figure reports relative changes and
+        tests each amendment against unamended soil.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -367,4 +446,10 @@ curation_history:
   action: UPDATE_CAUSAL_GRAPH
   changes: Add the contemporaneous first-phase field redox comparison and distinguish
     it from the existing second-phase PA time series. Scientific review 20261218T141115Z-martinique-nitisol-field-redox-contrast.
+  llm_assisted: true
+- timestamp: '2026-12-19T00:50:49Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Point Pelee field material and passive-sampler comparisons with
+    the significant and nonsignificant results. Scientific review 20261219T004852Z-point-pelee-pesticide-soil-and-passive-sampler-residues.
   llm_assisted: true
