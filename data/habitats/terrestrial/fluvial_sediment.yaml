@@ -268,6 +268,79 @@ causal_graphs:
         samples respectively met the 4,500-read threshold. The active-layer group
         includes bank peat and mineral intervals. Sampling points nested within sites,
         and the landscape comparison was observational.
+- graph_id: tana_floodplain_fluvial_sediment_carbon_mineralization
+  title: Carbon mineralization in lower Tana River floodplain deposits
+  description: Augered sediment from eight profiles on the lower Tana River floodplain
+    produced CO2 in field-moist and standardized laboratory jars. The direction of
+    the depth relationship differed between preparations. The depth-integrated rates
+    describe the incubated material.
+  nodes:
+  - node_id: tana_fluvial_owner
+    label: floodplain fluvial sediment
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.49273d9a48
+  - node_id: tana_fluvial_field
+    label: Jar incubation of field-moist floodplain sediment
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: tana_fluvial_field_rate
+    label: CO2 production from the field-moist sediment profile
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: tana_fluvial_lab
+    label: Standardized jar incubation of dried and rewetted sediment
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: tana_fluvial_lab_rate
+    label: CO2 production from the standardized sediment profile
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: tana_fluvial_field_context_edge
+    subject: tana_fluvial_owner
+    predicate: was_examined_with
+    object: tana_fluvial_field
+    evidence:
+    - reference: DOI:10.1002/2015JG003288
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Omengo et al., Methods §§2.2.1 and 2.2.3 and Figs. 5–6. Sediment from
+        eight floodplain profiles entered the incubation comparison. Field-condition
+        jars received freshly collected auger samples at their original moisture.
+        Repeated headspace measurements over seven days characterized whole-sediment
+        CO2 production.
+  - edge_id: tana_fluvial_field_result_edge
+    subject: tana_fluvial_field
+    predicate: yielded
+    object: tana_fluvial_field_rate
+    evidence:
+    - reference: DOI:10.1002/2015JG003288
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Results §3.3 and Figs. 5–6. In field-condition jars the carbon-normalized
+        rate increased with sampling depth across the profiles (R² = 0.37, P < 0.001).
+        Integration through one metre gave 0.76 mol C per square metre per day. This
+        estimate is based on jar measurements.
+  - edge_id: tana_fluvial_lab_context_edge
+    subject: tana_fluvial_owner
+    predicate: was_examined_with
+    object: tana_fluvial_lab
+    evidence:
+    - reference: DOI:10.1002/2015JG003288
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Methods §2.2.3 and Figs. 5–6. For the laboratory comparison, air-dried
+        sediment was rewetted to about 60% water-holding capacity and incubated at
+        30 °C. Handling, moisture and temperature differed between the two preparations.
+        The figure error bars describe variation over measurement days.
+  - edge_id: tana_fluvial_lab_result_edge
+    subject: tana_fluvial_lab
+    predicate: yielded
+    object: tana_fluvial_lab_rate
+    evidence:
+    - reference: DOI:10.1002/2015JG003288
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Results §3.3 and Figs. 5–7. Laboratory carbon-normalized rates generally
+        decreased with sampling depth (R² = 0.16, P < 0.01). Integrating the profile
+        through one metre gave 1.22 mol C per square metre per day. Headspace CO2
+        is a proxy for mineralization of whole-sediment organic carbon.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -352,4 +425,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add assay activity from depth-matched fluvial facies and independent whole-community
     marker diversity from Koyukuk River floodplain deposits. Scientific review 20261219T043311Z-mahi-river-floodplain-fluvial-sediment-and-enzyme-depth-profiles.
+  llm_assisted: true
+- timestamp: '2026-12-19T23:02:37Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Record the two sets of whole-sediment incubation measurements for lower
+    Tana River floodplain deposits. Scientific review 20261219T230116Z-tana-floodplain-sediment-and-carbon-mineralization.
   llm_assisted: true
