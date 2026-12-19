@@ -1,41 +1,54 @@
 identifier: habitatmech:GOLD.07fe1c5b62
 causal_graphs:
 - graph_id: floodplain_roley2012_streamwater_assay
-  title: Stream-water addition increases assayed denitrification in restored floodplain soil
-  description: The experimental material is explicitly sampled floodplain soil. It belongs to
-    this source-qualified floodplain-soil context; the containing floodplain landform is not
-    treated as a soil superclass. Roley et al. tested surface soil from constructed lateral
-    floodplains along Shatto Ditch, an agricultural headwater stream in Indiana. This graph
-    selects the laboratory Dry versus stream-water addition comparison at base flow in Experiment
-    2. It does not represent the observational before/during/after flood sequence as a randomized
-    field intervention. Added unfiltered stream water changes several factors together, including
-    moisture and nutrient supply; neither nitrate nor anoxia is isolated as the causal mediator.
-    The endpoint is acetylene-block denitrification under the reported redox-optimized assay,
-    not a directly measured field nitrogen-removal flux or natural nitrous-oxide emission.
+  title: Stream water and nutrient effects on assayed denitrification in Shatto Ditch floodplain
+    soil
+  description: The experimental material is explicitly sampled floodplain soil. It belongs to this
+    source-qualified floodplain-soil context; the containing floodplain landform is not treated as
+    a soil superclass. Roley et al. tested surface soil from constructed lateral floodplains along
+    Shatto Ditch, an agricultural headwater stream in Indiana. Experiment 2 compares dry and stream-water
+    assays at base flow and tests nutrient additions in stream-water soil assays on three dates during
+    a May flood. It does not represent the observational before/during/after flood sequence as a
+    randomized field intervention. Added unfiltered stream water changes several factors together,
+    including moisture and nutrient supply; neither nitrate nor anoxia is isolated as the causal
+    mediator. The endpoint is acetylene-block denitrification under the reported redox-optimized
+    assay, not a directly measured field nitrogen-removal flux or natural nitrous-oxide emission.
   nodes:
   - node_id: floodplain_roley2012_soil
     label: floodplain soil
     node_type: HABITAT
     grounding: habitatmech:GOLD.07fe1c5b62
-    description: Experimentally sampled top 5 cm of soil on the constructed floodplains beside
-      Shatto Ditch. This is a specific restored riverbank-soil setting, distinct from the paper's
-      channel and hyporheic sediments and from all natural riparian soils.
+    description: Experimentally sampled top 5 cm of soil on the constructed floodplains beside Shatto
+      Ditch. This is a specific restored riverbank-soil setting, distinct from the paper's channel
+      and hyporheic sediments and from all natural riparian soils.
   - node_id: floodplain_roley2012_addition
     label: Stream-water addition to base-flow floodplain-soil assays
     node_type: EXPERIMENTAL_FACTOR
     description: The +SW treatment received unfiltered stream water; the Dry comparison received
-      no surface-water addition and retained field soil moisture. Cores from five evenly spaced
-      sites were pooled within site before allocating soil to assay bottles. Methods reports
-      fifteen cores without unambiguously stating whether that number is total or per site;
-      no exact per-site core count is asserted. Site composites are the sampling units; individual
-      pooled cores and nutrient-amendment bottles are not independent field replicates.
+      no surface-water addition and retained field soil moisture. Cores from five evenly spaced sites
+      were pooled within site before allocating soil to assay bottles. Methods reports fifteen cores
+      without unambiguously stating whether that number is total or per site; no exact per-site core
+      count is asserted. Site composites are the sampling units; individual pooled cores and nutrient-amendment
+      bottles are not independent field replicates.
   - node_id: floodplain_roley2012_denitrification
     label: Denitrification measured by acetylene-block soil assay
     node_type: BIOLOGICAL_PROCESS
-    description: Rate inferred from nitrous-oxide accumulation over approximately four hours
-      at room temperature in nitrogen-sparged, chloramphenicol-treated assay bottles containing
-      acetylene. The operational assay suppresses nitrous-oxide reduction and new enzyme synthesis;
-      its response does not identify a taxon, protein, gene-expression change or field gas flux.
+    description: Rate inferred from nitrous-oxide accumulation over approximately four hours at room
+      temperature in nitrogen-sparged, chloramphenicol-treated assay bottles containing acetylene.
+      The operational assay suppresses nitrous-oxide reduction and new enzyme synthesis; its response
+      does not identify a taxon, protein, gene-expression change or field gas flux.
+  - node_id: floodplain_roley2012_early_flood_nutrients
+    label: Nitrate and glucose additions on flood days 1 and 2
+    node_type: EXPERIMENTAL_FACTOR
+    description: Four laboratory arms for each site composite on each of the first two flood sampling
+      days. The control received stream water alone. Amended portions received stream water with
+      nitrate, glucose or both.
+  - node_id: floodplain_roley2012_late_flood_nutrients
+    label: Nitrate and glucose additions on flood day 4
+    node_type: EXPERIMENTAL_FACTOR
+    description: Four laboratory arms for each site composite on day 4 as floodwater receded to standing
+      pools. The control received stream water alone. Amended portions received stream water with
+      nitrate, glucose or both.
   edges:
   - edge_id: floodplain_roley2012_has_assay
     subject: floodplain_roley2012_soil
@@ -45,11 +58,11 @@ causal_graphs:
     - reference: DOI:10.1029/2012JG001950
       supports: SUPPORT
       evidence_source: LABORATORY
-      notes: Original Methods 2.1-2.2 and 2.4 identify the constructed streamside floodplains,
-        five sampling sites, within-site pooling of 5-cm cores, 45 mL soil aliquots for Experiment
-        2, and an additional Dry treatment at base flow. Assays were completed within sixteen
-        hours of soil collection. This context edge identifies the tested material and treatment;
-        it does not imply that habitat identity causes the treatment.
+      notes: Original Methods 2.1-2.2 and 2.4 identify the constructed streamside floodplains, five
+        sampling sites, within-site pooling of 5-cm cores, 45 mL soil aliquots for Experiment 2,
+        and an additional Dry treatment at base flow. Assays were completed within sixteen hours
+        of soil collection. This context edge identifies the tested material and treatment; it does
+        not imply that habitat identity causes the treatment.
   - edge_id: floodplain_roley2012_increases_denitrification
     subject: floodplain_roley2012_addition
     predicate: increases
@@ -58,15 +71,70 @@ causal_graphs:
     - reference: DOI:10.1029/2012JG001950
       supports: SUPPORT
       evidence_source: LABORATORY
-      notes: Original Results 3.2 paragraph 39 and visually inspected Figure 4a report higher
-        denitrification with +SW than Dry on both base-flow sampling dates, with within-date
-        ANOVA and Tukey comparisons reported as P < 0.02 in the text. Figure 4a shows distinct
-        letter groups and SE bars; exact bar heights are not digitized. Its post-flood date
-        is July 2010, whereas Methods 2.4 says one month after the 5 May flood; the graph does
-        not resolve this source inconsistency or infer an exact elapsed time. Additional nitrate/glucose
-        amendments did not further increase rates at these base-flow dates. The stream-water
-        contrast does not isolate nutrient supply, water content, inoculation or field redox
-        change.
+      notes: Original Results 3.2 paragraph 39 and visually inspected Figure 4a report higher denitrification
+        with +SW than Dry on both base-flow sampling dates, with within-date ANOVA and Tukey comparisons
+        reported as P < 0.02 in the text. Figure 4a shows distinct letter groups and SE bars; exact
+        bar heights are not digitized. Its post-flood date is July 2010, whereas Methods 2.4 says
+        one month after the 5 May flood; the graph does not resolve this source inconsistency or
+        infer an exact elapsed time. Additional nitrate/glucose amendments did not further increase
+        rates at these base-flow dates. The stream-water contrast does not isolate nutrient supply,
+        water content, inoculation or field redox change.
+  - edge_id: floodplain_roley2012_has_early_flood_assay
+    subject: floodplain_roley2012_soil
+    predicate: has_experimental_comparison
+    object: floodplain_roley2012_early_flood_nutrients
+    evidence:
+    - reference: DOI:10.1029/2012JG001950
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Roley et al., Experiment 2, Methods §2.4 [24], Results §3.2 [40], and Figure 4b and
+        caption (printed p. 9). During the May 2010 flood at Shatto Ditch, Indiana, the authors sampled
+        the upper 5 cm of soil from the constructed floodplain at five sites on days 1, 2 and 4.
+        For each sampling date they pooled cores within each site and split each site composite among
+        four assays. All four received stream water. The nutrient treatments added nitrate, glucose,
+        or both. The authors report 15 cores without specifying an unambiguous per-site allocation.
+        Bottles split from one composite share the same field source.
+  - edge_id: floodplain_roley2012_early_nutrient_null
+    subject: floodplain_roley2012_early_flood_nutrients
+    predicate: showed_no_detected_effect_on
+    object: floodplain_roley2012_denitrification
+    evidence:
+    - reference: DOI:10.1029/2012JG001950
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Roley et al., Experiment 2, Methods §2.4 [24], Results §3.2 [40], and Figure 4b and
+        caption (printed p. 9). Figure 4b shows all four treatment means in group a on day 1 and
+        again on day 2. At neither date did the authors detect a nutrient limitation of assayed soil
+        denitrification. Each within-date comparison used five site composites. Error bars show the
+        standard error of the mean. The paper gives no exact early-date nutrient P values.
+  - edge_id: floodplain_roley2012_has_day4_flood_assay
+    subject: floodplain_roley2012_soil
+    predicate: has_experimental_comparison
+    object: floodplain_roley2012_late_flood_nutrients
+    evidence:
+    - reference: DOI:10.1029/2012JG001950
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Roley et al., Experiment 2, Methods §2.4 [24], Results §3.2 [40], and Figure 4b and
+        caption (printed p. 9). Soil sampled at the five floodplain sites on day 4 supplied the four
+        assays. The stream-water-only arm is the comparator for the nutrient amendments. The dry
+        treatment was used only during base flow in Figure 4a.
+  - edge_id: floodplain_roley2012_day4_nutrient_effect
+    subject: floodplain_roley2012_late_flood_nutrients
+    predicate: increased
+    object: floodplain_roley2012_denitrification
+    evidence:
+    - reference: DOI:10.1029/2012JG001950
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Roley et al., Experiment 2, Methods §2.4 [24], Results §3.2 [40], and Figure 4b and
+        caption (printed p. 9). On day 4, when only remnant pools remained, the authors report increases
+        of 28% with nitrate, 12% with glucose and 55% with both, relative to the stream-water-only
+        soil assay. Both nutrient main effects had P<0.05 in the within-date two-way ANOVA. Figure
+        4b assigns the control a and all three amended arms b. The combined-arm increase is descriptive.
+        The paper reports no interaction test result for this date. These rates are acetylene-block
+        assay results, expressed as µg N₂O-N g dry mass⁻¹ h⁻¹. Field nitrogen removal, ambient N₂O
+        emission and a nitrate-by-glucose interaction were not estimated by these comparisons.
 - graph_id: loddon_meadow_floodplain_soil_porewater_during_and_after_flooding
   title: Soil porewater chemistry during and after inundation at Loddon Meadow
   description: Ponting and colleagues sampled floodplain soil through a natural flood on the River
@@ -608,4 +676,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the matched soil microbial lipid and biomass carbon responses at all three pond water
     levels. Scientific review 20261219T183249Z-dongting-floodplain-soil-litter-water-and-microbial-biomass.
+  llm_assisted: true
+- timestamp: '2026-12-19T20:56:35Z'
+  curator: codex-gpt-6
+  action: EXTEND_CAUSAL_GRAPH
+  changes: Extend the existing graph with the early null and day-4 nutrient effects in site-composite
+    assays. Scientific review 20261219T205500Z-shatto-floodplain-soil-nutrient-additions-during-inundation.
   llm_assisted: true
