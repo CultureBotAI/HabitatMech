@@ -23,6 +23,106 @@ source_attestations:
   source_label: Filter chamber
   source_path: 'Host-associated > Arthropoda: Insects > Digestive system > Midgut
     > Filter chamber'
+causal_graphs:
+- graph_id: cicada_filter_chamber_fluid_and_ion_balance
+  title: Fluid balance in cicada midgut filter chambers
+  description: Supplying xylem fluid to the cicada digestive tract raised the osmotic
+    pressure of fluid in the filter chamber. Pressure fell in the anterior ileum and
+    ileal flow rose. A separate study compared the ion composition of filter chambers
+    in feeding and nonfeeding cicadas.
+  nodes:
+  - node_id: cfcw_owner
+    label: hemipteran midgut filter chamber
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.6e59a6cbb1
+  - node_id: cfcw_field
+    label: Filter in soil-collected periodical cicada nymphs
+    node_type: HABITAT
+  - node_id: cfcw_input
+    label: Xylem fluid supplied to the cicada esophagus
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: cfcw_pressure
+    label: Filter-chamber and anterior ileal fluid osmotic pressures
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: cfcw_flow
+    label: Downstream ileal fluid flow rate
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: cfcw_gradient
+    label: Osmotic pressure across filter-chamber compartments
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: cfcw_ions
+    label: Potassium and chloride concentrations in the filter chamber
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: cfcw_nymph_edge
+    subject: cfcw_owner
+    predicate: was identified in
+    object: cfcw_field
+    evidence:
+    - reference: DOI:10.2307/1536703
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The 21–24 mm periodical cicada nymphs were dug from the ground about
+        a month before emergence. In this group Hickernell found the filter attached
+        dorsally to the anterior crop, with the ascending intestinal tube entering
+        the complex and the descending tube leaving it. Length is for the whole nymph.
+        The paper gives no count per size group.
+  - edge_id: cfcw_sap_edge
+    subject: cfcw_owner
+    predicate: was examined after
+    object: cfcw_input
+    evidence:
+    - reference: DOI:10.1016/0022-1910(73)90049-8
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Cheung and Marshall supplied xylem fluid to the esophagus and compared
+        fluid in the filter chamber with fluid in the anterior ileum. These experimental
+        animals were independent of the field-collected nymphs.
+  - edge_id: cfcw_pressure_edge
+    subject: cfcw_input
+    predicate: changed
+    object: cfcw_pressure
+    evidence:
+    - reference: DOI:10.1016/0022-1910(73)90049-8
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Osmotic pressure of the xylem fluid in the filter chamber rose rapidly,
+        while pressure in the anterior ileum fell. The authors report the directions
+        of these local responses separately.
+  - edge_id: cfcw_flow_edge
+    subject: cfcw_input
+    predicate: increased
+    object: cfcw_flow
+    evidence:
+    - reference: DOI:10.1016/0022-1910(73)90049-8
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The authors reported an immediate tenfold rise in ileal flow following
+        xylem-fluid input. The ratio describes downstream flow rate. It does not quantify
+        a change in filter-chamber pressure or a flux across the chamber wall.
+  - edge_id: cfcw_gradient_edge
+    subject: cfcw_owner
+    predicate: had a measured difference in
+    object: cfcw_gradient
+    evidence:
+    - reference: DOI:10.1016/0022-1910(73)90049-8
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Within the filter chamber, the internal midgut and Malpighian tubule
+        fluids had higher osmotic pressures than newly arriving xylem fluid. The authors
+        interpreted this difference as favoring passive water transfer.
+  - edge_id: cfcw_ions_edge
+    subject: cfcw_owner
+    predicate: showed feeding-state differences in
+    object: cfcw_ions
+    evidence:
+    - reference: DOI:10.1007/BF00215788
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: X-ray microanalysis of frozen-hydrated filter chambers of Cyclochila
+        australasiae showed differences in potassium and chloride concentrations between
+        feeding and nonfeeding states. The local ion measurements supported the proposed
+        osmotic gradient.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -46,3 +146,9 @@ curation_history:
     insect midguts. Define under UBERON:0001045 (midgut) (PMID 24096815; DOI:10.1111/1574-6941.12221).
     Path: Host-associated > Arthropoda: Insects > Digestive system > Midgut > Filter
     chamber'
+- timestamp: '2026-12-19T08:48:31Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the nymphal specimen observations and the compartment-specific feeding,
+    osmotic and ion evidence. Scientific review 20261219T084817Z-cicada-filter-chamber-and-xylem-fluid.
+  llm_assisted: true
