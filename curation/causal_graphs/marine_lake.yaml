@@ -76,10 +76,11 @@ causal_graphs:
         later Wilson et al. (2024) community analysis reuses these functional data and is not
         an independent replication of this experiment.'
 - graph_id: rogoznica_marine_lake_restratification_and_oxygen
-  title: Temperature, salinity and oxygen profiles during restratification of Rogoznica Lake
-  description: After the September 1997 turnover of Rogoznica Lake, its nearly uniform water column
-    regained vertical gradients. By 16 December, the surface was colder and less saline than water
-    at 12 m. Dissolved oxygen had recovered near the surface while deep water was again anoxic.
+  title: Water-column restratification and plankton observations after turnover in Rogoznica Lake
+  description: At a central station in Rogoznica Lake, the 1997 turnover was followed by restratification,
+    divergent oxygen profiles, lower heterotrophic bacterial counts and a transient abundance of
+    small photosynthetic flagellates. A September 1998 profile showed the greatest chlorophyll a
+    concentration at 6 m.
   nodes:
   - node_id: rogoznica_owner
     label: marine lake
@@ -96,6 +97,18 @@ causal_graphs:
     node_type: ENVIRONMENTAL_PARAMETER
   - node_id: rogoznica_oxygen
     label: Dissolved oxygen saturation profile
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: rogoznica_bacterial_count
+    label: Heterotrophic bacterial cell concentration in lake water
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: rogoznica_flagellates
+    label: Small photosynthetic flagellate concentration in lake water
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: rogoznica_1998_profile
+    label: Water-column profile at the central station in September 1998
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: rogoznica_pigment
+    label: Chlorophyll a concentration with depth in lake water
     node_type: ENVIRONMENTAL_PARAMETER
   edges:
   - edge_id: rogoznica_context_edge
@@ -143,6 +156,55 @@ causal_graphs:
         it. Figure 6 shows about 29% and 26% at 0 and 12 m on 27 October. By 16 December, saturation
         was approximately 102% and 0% at those two depths. Dissolved oxygen was assayed in collected
         water.
+  - edge_id: rogoznica_bacterial_count_edge
+    subject: rogoznica_period
+    predicate: was followed by a net decline in
+    object: rogoznica_bacterial_count
+    evidence:
+    - reference: DOI:10.3989/scimar.2003.67n2129
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Barić et al., Fig. 7, p. 137. Direct microscopic counts of heterotrophic bacteria on
+        1 October 1997 were about 27.5, 25.5 and 12.5 million cells per mL at 0, 6 and 12 m. At the
+        last of six visits on 16 December they were about 1.5, 3.1 and 3.5 million cells per mL.
+        Counts rose temporarily between 14 and 27 October. These repeated profiles come from one
+        station after one turnover.
+  - edge_id: rogoznica_flagellates_edge
+    subject: rogoznica_period
+    predicate: coincided with a transient increase in
+    object: rogoznica_flagellates
+    evidence:
+    - reference: DOI:10.3989/scimar.2003.67n2129
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Barić et al., Table 3 and Results, p. 138. Small photosynthetic flagellates (2–5 µm)
+        were recorded as absent on 1 October 1997. Their abundance was 10⁶–10⁷ cells per litre on
+        14 October, 9.4 × 10⁵ on 27 October and 10⁴–10⁵ on 10 November. The authors marked them absent
+        on 21 November and left the two December entries blank. The table gives one entry per date
+        and the text describes the early flagellates throughout the water column.
+  - edge_id: rogoznica_1998_profile_edge
+    subject: rogoznica_owner
+    predicate: was sampled during the
+    object: rogoznica_1998_profile
+    evidence:
+    - reference: DOI:10.3989/scimar.2003.67n2129
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Barić et al., Study area and sampling, p. 131, and Fig. 9, p. 139. Investigators revisited
+        the central station in September 1998, approximately a year after the turnover, and measured
+        pigments in lake water at seven depths from the surface through 12 m.
+  - edge_id: rogoznica_pigment_edge
+    subject: rogoznica_1998_profile
+    predicate: showed a subsurface maximum in
+    object: rogoznica_pigment
+    evidence:
+    - reference: DOI:10.3989/scimar.2003.67n2129
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Barić et al., Fig. 9, p. 139. In September 1998 chlorophyll a measured about 0.95 mg/m³
+        at the surface. The highest plotted concentration was about 3.1 mg/m³ at 6 m, followed by
+        2.6 mg/m³ at 8 m and about 0.1 mg/m³ at both 10 and 12 m. This is one vertical pigment profile.
+        The paper supplies no depth-specific uncertainty or test.
 curation_history:
 - timestamp: '2026-12-12T13:17:53Z'
   curator: codex-gpt-6
@@ -168,4 +230,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the dated Rogoznica Lake temperature, salinity and oxygen saturation profiles following
     the September 1997 turnover. Scientific review 20261217T083003Z-rogoznica-marine-lake-turnover.
+  llm_assisted: true
+- timestamp: '2026-12-19T05:11:11Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Extend the Rogoznica graph with the observed bacterial and small flagellate counts after
+    the 1997 turnover and the September 1998 chlorophyll profile. Scientific review 20261219T051023Z-rogoznica-marine-lake-water-and-plankton-succession.
   llm_assisted: true
