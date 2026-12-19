@@ -224,6 +224,101 @@ causal_graphs:
       notes: Investigators measured potential dissolved reactive phosphorus flux from intact cores
         flooded after collection. Pretreatment cores averaged above 3.5 mg m⁻² d⁻¹. In the first
         flooding cycle, cores from the two plowed treatments averaged 0.081 mg m⁻² d⁻¹.
+- graph_id: poyang_east_lake_soil_temperature_and_decomposition
+  title: Warming increased CO₂ release from Poyang lakeshore soil
+  description: Increasing assay temperature raised CO₂ release from field soils collected across
+    East Lake. At 20 °C, surface reed soil released more CO₂ than surface mudflat soil. Differences
+    among the three natural shoreline zones depended on sampling depth.
+  nodes:
+  - node_id: poyang_east_lake_soil
+    label: lakeshore wetland zone soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.b449dc6329
+  - node_id: poyang_east_lake_assay
+    label: Temperature series in root-removed East Lake shoal soil
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: poyang_east_lake_release
+    label: Bulk-soil organic matter decomposition estimated from CO₂ release
+    node_type: COMMUNITY_PROCESS
+  - node_id: poyang_east_lake_position
+    label: Mudflat, sedge and reed transects and sampling depth
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: poyang_east_lake_surface
+    label: CO₂ release from 0–10 cm soil at 20 °C
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: poyang_east_lake_q10
+    label: Fitted ten-degree temperature response of whole-soil respiration
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: poyang_east_lake_sample
+    subject: poyang_east_lake_soil
+    predicate: supplied root-removed soil for
+    object: poyang_east_lake_assay
+    evidence:
+    - reference: DOI:10.18307/2024.0523
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: 'Liu et al., §§1.1–1.3 and Figure 1. In November 2020 the authors sampled exposed wetland
+        soil at East Lake (28°56′06″ N, 116°21′13″ E). One shore-parallel transect represented each
+        of three zones: bare mudflat, Carex sedge and Phragmites reed. Each transect contained eight
+        1-m² plots. Three cores per plot were composited by depth (0–10, 10–20 and 20–30 cm). This
+        yielded 72 plot-depth samples from 24 plots. The investigators removed visible roots before
+        measuring CO₂ release. The earlier Poyang submergence experiment sampled another site.'
+  - edge_id: poyang_east_lake_temperature
+    subject: poyang_east_lake_assay
+    predicate: increased
+    object: poyang_east_lake_release
+    evidence:
+    - reference: DOI:10.18307/2024.0523
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Liu et al., §1.3, Equation 1, §2.1 and Figure 2. Raising the assay temperature from
+        10 through 15, 20, 25 and 30 °C increased mean CO₂ release from 19.19 through 31.00, 51.67,
+        77.28 and 109.32 µg per g dry soil per day across the field composites. Fresh samples represented
+        30 g dry soil and had a common water content of 55% of saturation. Short infrared CO₂ measurements
+        were expressed as rates per day. Equation 1 uses CO₂ gas density. These are whole-soil decomposition
+        estimates with no carbon-isotope or organism-specific partition.
+  - edge_id: poyang_east_lake_shore_zones
+    subject: poyang_east_lake_position
+    predicate: was associated with differences in
+    object: poyang_east_lake_surface
+    evidence:
+    - reference: DOI:10.18307/2024.0523
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Liu et al., §2.1 and Figure 2, R20 panel. In 0–10 cm soil the mudflat, sedge and reed
+        means were approximately 50, 100 and 170 µg CO₂ per g dry soil per day at 20 °C. The within-depth
+        zone test gave P = 0.030 and the reed–mudflat comparison P = 0.024. The authors reported
+        a significant reed–mudflat difference at 15, 25 and 30 °C as well (P = 0.036, 0.032 and 0.023).
+        The plotted intermediate sedge means have no reported significant pairwise difference. Shore
+        elevation, vegetation and inundation history covaried across the three transects.
+  - edge_id: poyang_east_lake_depth
+    subject: poyang_east_lake_position
+    predicate: was associated with higher surface rates of
+    object: poyang_east_lake_release
+    evidence:
+    - reference: DOI:10.18307/2024.0523
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Liu et al., §2.1 and Figure 2. Soils from 0–10 cm released more CO₂ than soils from
+        10–20 and 20–30 cm (both depth contrasts P < 0.001). At 20 °C the full analysis gave P <
+        0.001 for depth, P = 0.066 for zone and P = 0.004 for the zone-by-depth interaction. The
+        two deeper intervals showed no significant zone difference. The depth series came from the
+        same plots.
+  - edge_id: poyang_east_lake_sensitivity
+    subject: poyang_east_lake_assay
+    predicate: yielded
+    object: poyang_east_lake_q10
+    evidence:
+    - reference: DOI:10.18307/2024.0523
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Liu et al., §§1.3 and 2.1, Equations 2–3 and Figure 2. The authors fitted an exponential
+        to the rates at the five assay temperatures. The estimated factor for a 10 °C rise (Q₁₀)
+        averaged 2.48 and ranged from 1.45 to 3.58. Neither zone nor depth showed a significant difference.
+        Figure 2 gives P = 0.219, 0.389 and 0.633 for zone, depth and interaction. The prose gives
+        0.218, 0.392 and 0.624 for the same tests. The fitted factor summarizes the measured CO₂
+        rates.
 curation_history:
 - timestamp: '2026-12-10T21:59:43Z'
   curator: codex-gpt-6
@@ -250,4 +345,10 @@ curation_history:
   action: REVISE_CAUSAL_GRAPH
   changes: Qualify the three existing Upper Klamath evidence notes with day-18 water removal, site-composite
     concentrations, refill volumes and the scope of the two final rates. Scientific review 20261218T134529Z-upper-klamath-marsh-soil-water-removal-and-phosphorus-flux.
+  llm_assisted: true
+- timestamp: '2026-12-19T02:09:15Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the five-temperature whole-soil decomposition experiment, the measured shoreline
+    and depth contrasts, and the fitted temperature response. Scientific review 20261219T020725Z-east-lake-poyang-shoal-soil-temperature-and-respiration.
   llm_assisted: true
