@@ -4,60 +4,34 @@ Operational guidance for Claude Code and other editing agents in this repository
 
 ## Repository purpose
 
-HabitatMech is a LinkML knowledge base of microbial habitats harmonized from
-JGI GOLD, BacDive, PREGO and Madin et al. One generated YAML record lives under
-`data/habitats/<category>/<slug>.yaml` for each resolved habitat. The committed
-inventories in `data/raw/` are the reproducible inputs.
+HabitatMech is a LinkML knowledge base of microbial habitats harmonized from JGI
+GOLD, BacDive, PREGO and Madin et al. One generated YAML record lives under
+`data/habitats/<category>/<slug>.yaml` for each resolved habitat; the committed
+inventories in `data/raw/` are the reproducible inputs. Before changing domain
+behavior, read [README.md](README.md) (public model, generated current
+statistics), [docs/HARMONIZATION.md](docs/HARMONIZATION.md) (identity, merging and
+seeding design), [docs/CURATION.md](docs/CURATION.md) (decision semantics and
+habitat rules) and [docs/RESEARCH.md](docs/RESEARCH.md) (model-assisted definition
+research).
 
-Read these before changing domain behavior:
+Project skills live in `.claude/skills/` (`.agents/skills` for Antigravity and Codex):
 
-- [README.md](README.md) — public model and generated current statistics.
-- [docs/HARMONIZATION.md](docs/HARMONIZATION.md) — identity, merging and seeding design.
-- [docs/CURATION.md](docs/CURATION.md) — decision semantics and habitat rules.
-- [docs/RESEARCH.md](docs/RESEARCH.md) — model-assisted definition research.
-- [.claude/skills/add-yaml-record/SKILL.md](.claude/skills/add-yaml-record/SKILL.md)
-  (and alias [.claude/skills/add-record/SKILL.md](.claude/skills/add-record/SKILL.md))
-  — add, un-merge, ground, or author a native HabitatMech definition for a
-  microbial habitat record through authoritative curation tables and literature
-  evidence.
-- [.claude/skills/curate-yaml-record/SKILL.md](.claude/skills/curate-yaml-record/SKILL.md)
-  — audit or improve one habitat through authoritative decisions, definitions,
-  and source inputs; generated habitat YAML remains read-only.
-- [.claude/skills/curate-causal-graphs/SKILL.md](.claude/skills/curate-causal-graphs/SKILL.md)
-  — review and curate evidence-backed HabitatMech causal mechanism overlays in
-  `curation/causal_graphs/*.yaml`, then regenerate and verify habitat records.
-- [.claude/skills/add-uniprot-protein-examples/SKILL.md](.claude/skills/add-uniprot-protein-examples/SKILL.md)
-  — audit HabitatMech gene/protein mechanism nodes and add verified protein
-  references where the native overlay schema preserves their identity and evidence.
-- [.claude/skills/review-yaml-record/SKILL.md](.claude/skills/review-yaml-record/SKILL.md)
-  — audit one habitat record without editing it or mutating GitHub.
-- [.claude/skills/review-yaml-category/SKILL.md](.claude/skills/review-yaml-category/SKILL.md)
-  — audit a coherent habitat category or cohort without editing records,
-  including member selection and lump/split boundaries.
-- [.claude/skills/review-open-issues/SKILL.md](.claude/skills/review-open-issues/SKILL.md)
-  — perform a read-only, evidence-backed sweep of the complete open issue
-  queue when backlog triage or prioritization is requested.
-- [.claude/skills/audit-schema-gaps/SKILL.md](.claude/skills/audit-schema-gaps/SKILL.md)
-  — audit the LinkML schema, YAML corpus, and generators for schema drift or gaps.
-- [.claude/skills/fetch-source/SKILL.md](.claude/skills/fetch-source/SKILL.md)
-  — add or harden validated upstream bulk release download recipes.
-- [.claude/skills/id-label-correspondence/SKILL.md](.claude/skills/id-label-correspondence/SKILL.md)
-  — validate ontology ID-to-label correspondence across records and products.
-- [.claude/skills/manage-identifiers/SKILL.md](.claude/skills/manage-identifiers/SKILL.md)
-  — assign, mint, and audit record identifiers and hygiene checks.
-- [.claude/skills/next-tasks/SKILL.md](.claude/skills/next-tasks/SKILL.md)
-  — assess and maintain the repository backlog and surface actionable work.
-- [.claude/skills/schema-gap-analysis/SKILL.md](.claude/skills/schema-gap-analysis/SKILL.md)
-  — analyze structural drift between schema, records, and curation tooling.
-- [.claude/skills/stats-report/SKILL.md](.claude/skills/stats-report/SKILL.md)
-  — generate reproducible corpus, source, grounding, and data-quality statistics.
-- [.claude/skills/habitatmech-evolve-workflow/SKILL.md](.claude/skills/habitatmech-evolve-workflow/SKILL.md)
-  — adapt and maintain HabitatMech's recurring goal-cycle workflow profile and
-  infrastructure task ledger (`INFRA_TASKS.md`).
-
-Sibling repositories use similar conventions: TraitMech, CultureMech,
-MediaIngredientMech and CommunityMech. The upstream pattern is
-monarch-initiative/dismech.
+- [add-yaml-record](.claude/skills/add-yaml-record/SKILL.md) (alias
+  [add-record](.claude/skills/add-record/SKILL.md)) — add, un-merge, ground or define a habitat.
+- [curate-yaml-record](.claude/skills/curate-yaml-record/SKILL.md) — audit or improve one habitat.
+- [curate-causal-graphs](.claude/skills/curate-causal-graphs/SKILL.md) — causal mechanism overlays.
+- [add-uniprot-protein-examples](.claude/skills/add-uniprot-protein-examples/SKILL.md) — protein refs.
+- [review-yaml-record](.claude/skills/review-yaml-record/SKILL.md) — read-only audit of one record.
+- [review-yaml-category](.claude/skills/review-yaml-category/SKILL.md) — read-only category or cohort audit.
+- [review-open-issues](.claude/skills/review-open-issues/SKILL.md) — read-only open-issue triage.
+- [audit-schema-gaps](.claude/skills/audit-schema-gaps/SKILL.md) — schema and corpus gaps.
+- [schema-gap-analysis](.claude/skills/schema-gap-analysis/SKILL.md) — schema/record/tooling drift.
+- [fetch-source](.claude/skills/fetch-source/SKILL.md) — upstream bulk download recipes.
+- [id-label-correspondence](.claude/skills/id-label-correspondence/SKILL.md) — ID-to-label checks.
+- [manage-identifiers](.claude/skills/manage-identifiers/SKILL.md) — record identifiers.
+- [next-tasks](.claude/skills/next-tasks/SKILL.md) — maintain the backlog, surface actionable work.
+- [stats-report](.claude/skills/stats-report/SKILL.md) — reproducible corpus statistics.
+- [habitatmech-evolve-workflow](.claude/skills/habitatmech-evolve-workflow/SKILL.md) — goal-cycle workflow.
 
 ## Authoritative commands
 
@@ -75,28 +49,14 @@ just validate-products # id<->label correspondence against the ontologies (OAK)
 just report-label-drift # the same check as a report, without failing
 ```
 
-`just qc` is authoritative for everything that runs offline: lint, documentation
-consistency, tests, curation-history validation, closed-schema validation, corpus
-reproduction, generated-site, redirect and term-request checks, then the corpus
-report. CI invokes the same runner.
-
-The one gate outside it is id-label correspondence, which resolves ENVO, UBERON,
-FOODON, BTO and PO through OAK; the network download and changing ontology
-releases are isolated in the blocking `label-correspondence` workflow. Run
-`just validate-products` before pushing a grounding change, and `just report-label-drift` to see the whole list without failing.
-What it checks, what it deliberately does not, and the residuals it accepts are
-stated in `conf/id_label_targets.yaml`.
-
-For an upstream refresh:
-
-```bash
-just extract-inventory-dry
-just extract-inventory
-just seed
-just seed-canary ENVO:00001998
-just seed-apply --force
-just seed-apply --force --prune  # only when stale category files should be removed
-```
+`just qc` is authoritative for everything that runs offline; its gates are listed
+in `scripts/run_qc.py`, and CI invokes the same runner. Two required checks run
+outside it, in their own workflows. Id-label correspondence (ENVO, UBERON,
+FOODON, BTO and PO through OAK) is the `label-correspondence` check: run
+`just validate-products` before pushing a grounding change.
+`conf/id_label_targets.yaml` states what it checks, what it deliberately does
+not, and the residuals it accepts. Vendored-file sync is the `vendored-sync`
+check, which `just check-vendored-sync` runs locally.
 
 ## Generated-file boundaries
 
@@ -107,8 +67,7 @@ in the extractor or seeder and curator decisions in `curation/decisions.tsv`.
 
 **Never write a record except through `write_validated_habitat`.** It performs
 closed-schema validation before writing. Every mutation must also append a
-`CurationEvent` with
-`habitatmech.curate.curation_event.record_curation_event`.
+`CurationEvent` with `habitatmech.curate.curation_event.record_curation_event`.
 
 **Re-emitting an unchanged record must be byte-identical.** Preserve the YAML
 emission contract enforced by `tests/test_write_validated.py`; do not loosen the
@@ -120,84 +79,53 @@ checked byte-for-byte.
 
 **Do not edit any claw-governed vendored file here.** The governed files are
 every artifact that claw's `src/kg_microbe_governance/vendored_artifacts.json`,
-at the commit pinned in `scripts/.vendored_canon_ref`, lists for `habitatmech`.
-That set grows as claw governs more files, so it is not copied here; print it,
-from anywhere inside the checkout, with:
-
-```bash
-ref="$(cat "$(git rev-parse --show-toplevel)/scripts/.vendored_canon_ref")" &&
-  gh api "repos/CultureBotAI/culturebotai-claw/contents/src/kg_microbe_governance/vendored_artifacts.json?ref=$ref" \
-    -H "Accept: application/vnd.github.raw+json" \
-    --jq '.artifacts[] | select(.consumers == "all" or any(.consumers[]?; . == "habitatmech")) | .target'
-```
-
-The `&&` matters: without it an unreadable pin file leaves `ref` empty and
-GitHub answers from claw's default branch instead of the pinned commit.
-
-`{package_path}` in a target is `src/habitatmech`. The files are vendored
-byte-identically, and `just check-vendored-sync` (and CI) fails on any local
-edit and names the file. Fix upstream in claw, then re-sync and bump the pin.
-`mech_shared.yaml` is additionally sha-pinned by `tests/test_schema.py`.
+at the commit pinned in `scripts/.vendored_canon_ref`, lists for `habitatmech`,
+among them `docs/record-reviews.md`, `scripts/record_review.py` and
+`src/habitatmech/schema/mech_shared.yaml`. Read
+[docs/agents/vendored-files.md](docs/agents/vendored-files.md) for the command that
+prints the full set, and when `just check-vendored-sync` fails. Fix upstream in
+claw, then re-sync and bump the pin.
 
 ## Safe corpus workflow
 
-**Canary before a bulk write.** Run `just seed`, then `just seed-canary
-<IDENTIFIER>`. Inspect the written file, not only the exit code, before a full
-`seed-apply`.
+Read [docs/agents/corpus-workflow.md](docs/agents/corpus-workflow.md) before an
+upstream refresh or re-extraction, any change under `data/raw/`, resolving a merge
+conflict, a corpus change that retires a record URL (a deleted page, or a changed
+label or identifier), or retracting a published redirect.
+
+**Canary before a bulk write.** Run `just seed`, then `just seed-canary <IDENTIFIER>`.
+Inspect the written file, not only the exit code, before a full `seed-apply`. Add
+`--prune` to `seed-apply` only when stale category files should be removed, and
+never on partial `--only` or `--limit` runs.
 
 **Never rename a record file directly.** Change the identifier-to-slug entry in
 `data/habitats/PATHS.tsv` and re-seed. Slugs are corpus-wide and the integrity
 tests reject duplicates and path disagreement.
 
-**Treat extractor drift as evidence to inspect.** Re-extraction compares
-upstream bytes with `data/raw/MANIFEST.yaml`. Investigate a mismatch before using
-`--allow-drift`; a different upstream checkout can reproduce a consistently
-wrong corpus just as faithfully as a correct one.
+**Treat extractor drift as evidence to inspect.** Investigate a mismatch with
+`data/raw/MANIFEST.yaml` before using `--allow-drift`. Run `just provenance-check`
+after changing any raw inventory; large sources and credentials remain uncommitted.
 
-`data/raw/GOLD_MANIFEST.yaml` separately covers inventories derived from the
-GOLD bulk export and API. Run `just provenance-check` after changing any raw
-inventory; large sources and credentials remain uncommitted.
-
-**Resolve a merge by class, never in bulk.** A merge into a curation branch
-conflicts in two kinds of file at once, and they take opposite treatments.
-Generated artifacts — `README.md`, `pages/`, `data/habitats/`, `RETIRED.tsv`,
-`curation/term_requests/` — take either side and are then *regenerated*; hand
-merging an output is meaningless. Curation inputs — `curation/decisions.tsv`,
-`term_requests.tsv`, `term_requests_excluded.tsv`, `redirects_retracted.tsv` —
-carry rows that exist nowhere else and must be resolved by hand, then staged
-immediately. Never run a blanket `git checkout --ours/--theirs` across a mixed
-conflict set: it reaches the inputs too, and an input that loses rows still
-reproduces a corpus that is internally consistent, in step with its site, and
-green under `just qc` (#219). `just curation-floor` is the check that catches it.
+**Resolve a merge by class, never in bulk.** Generated artifacts are regenerated;
+curation inputs are resolved by hand, then staged immediately. Never run a blanket
+`git checkout --ours/--theirs` across a mixed conflict set. Run
+`just curation-floor` before committing the merge: it catches an input that lost
+rows, and after the commit it misses rows that were never on `main`.
 
 **Record the session in `history/`.** Every curation session that changes a
 decision row, a term request, a causal-graph curation or the schema gets an
-append-only record under `history/<kind>/<slug>/`, scaffolded with
-`just new-history` (see [history/README.md](history/README.md)) and validated
-with `just validate-history`. Say which model and tool did the work, what
-evidence it used and how it was checked; a record scaffolded without
-`--details` fails validation until the placeholder is replaced. Never edit a
-committed history record; write a new one that references it. Presence is
-advisory, validity is blocking in `just qc`.
+append-only record under `history/<kind>/<slug>/`, scaffolded with `just new-history`
+(see [history/README.md](history/README.md)) and validated with `just validate-history`.
+Say which model and tool did the work, what evidence it used and how it was checked.
+Never edit a committed history record; write a new one that references it.
+Presence is advisory, validity is blocking in `just qc`.
 
-**Retired URLs require a post-commit pass.** A deleted working-tree page is not
-visible to the history-based redirect builder until committed. The sequence is:
-
-1. seed and commit the corpus change;
-2. run `just redirects` and `just render`;
-3. commit the redirect and site updates.
-
-Do not prune on partial `--only` or `--limit` runs.
-
-**Retracting a published redirect needs a decision row, not a deletion.** The
-builder reads the committed map, so a row deleted from the working tree comes
-straight back. Record it in `curation/redirects_retracted.tsv` with a curator
-and a reason, then rebuild. See [docs/CURATION.md](docs/CURATION.md).
+**Retired URLs require a post-commit pass**, and retracting a published redirect
+needs a decision row in `curation/redirects_retracted.tsv`, not a deletion.
 
 ## Semantic invariants
 
-Read the module docstring in `src/habitatmech/seed.py` before changing a
-grounding route.
+Read the module docstring in `src/habitatmech/seed.py` before changing a grounding route.
 
 - Ambiguous GOLD leaves do not all claim the same ontology identity. Only the
   defensible claimant grounds directly; narrower paths keep minted identities
@@ -235,8 +163,7 @@ grounding route.
 Curation decisions are keyed by the minted identifier of one source concept.
 Every grounding target and claimed label is checked against the vendored
 ontology slice. A multi-source record becomes `REVIEWED` only when every source
-concept feeding it has an item-level decision. See
-[docs/CURATION.md](docs/CURATION.md) for the decision table and examples.
+concept feeding it has an item-level decision. See [docs/CURATION.md](docs/CURATION.md).
 
 Deep-research reports under `research/habitats/` are evidence for a curator,
 never automatic record input. Canary a paid run and read the report before any
@@ -252,10 +179,4 @@ issues. Do not merge without explicit approval. Delete branches after merge.
 
 - This file is read by Codex and Antigravity directly and by Claude Code through
   the `CLAUDE.md` symlink; keep it the only instruction file.
-- Project skills live in `.claude/skills/` and are exposed at `.agents/skills/`
-  so both Claude Code and `.agents/skills`-aware agents (Antigravity, Codex)
-  discover the same canonical skill definitions (including
-  `review-open-issues`).
-
-- Before running record or category reviews, read
-  [docs/record-reviews.md](docs/record-reviews.md).
+- Before running record or category reviews, read [docs/record-reviews.md](docs/record-reviews.md).
