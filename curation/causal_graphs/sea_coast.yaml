@@ -144,6 +144,85 @@ causal_graphs:
         dune volume lost. Ground mapping covered 73% of the deposit area. For the remainder, investigators
         delineated deposits on November 4 photographs and estimated thickness from nearby fans and
         relative elevations (§§2.5, 3.4, Table 7).
+- graph_id: biloxi_coast_sand_community_across_the_beach
+  title: Bacterial communities and enzyme activity across the sand at Biloxi East Beach
+  description: On four transects from the upper beach to submerged sand, overall bacterial composition
+    differed with surface position and with depth at the middle of the beach. The adjusted tests
+    did not distinguish any individual pair of positions or depths. Richness varied across the beach
+    and showed no detectable depth difference.
+  nodes:
+  - node_id: biloxi_coast_habitat
+    label: sea coast
+    node_type: HABITAT
+    grounding: ENVO:00000303
+  - node_id: biloxi_coast_samples
+    label: Sand sampled across four Biloxi beach transects and their central depth profiles
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: biloxi_coast_composition
+    label: Whole bacterial community composition across beach positions and depths
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: biloxi_coast_diversity
+    label: Within-sample bacterial diversity and observed richness
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: biloxi_coast_activity
+    label: Potential phenol oxidase activity per gram of dry beach sand
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: biloxi_coast_field_sand
+    subject: biloxi_coast_habitat
+    predicate: supplied
+    object: biloxi_coast_samples
+    evidence:
+    - reference: https://doi.org/10.3390/coasts5030034
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Basha and colleagues sampled four parallel transects 5 m apart at one Mississippi Gulf
+        Coast beach on 7 August 2024. Each transect started on the dry upper beach and ended in fully
+        submerged sand 10 m seaward. They collected 20 surface samples at five positions and 16 additional
+        samples at depths of 0.1 to 0.4 m below the central position. The same 5 m surface samples
+        appear in the horizontal and vertical comparisons. The landward beach sand locates this study
+        in the sea coast. The submerged endpoint is an adjacent comparison.
+  - edge_id: biloxi_coast_composition_comparison
+    subject: biloxi_coast_samples
+    predicate: were compared for
+    object: biloxi_coast_composition
+    evidence:
+    - reference: https://doi.org/10.3390/coasts5030034
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Bray–Curtis community composition differed among the five surface positions (PERMANOVA
+        F(4,14)=9.33, R²=.73, P<.001) and across five depths at the 5 m position (F(4,15)=5.06, R²=.57,
+        P<.001). No individual pair of positions or depths had adjusted P≤.05. The combined comparison
+        gave F(8,23)=8.28, R²=.70, P<.001, with no detected transect difference. These are spatial
+        associations on one visit.
+  - edge_id: biloxi_coast_diversity_comparison
+    subject: biloxi_coast_samples
+    predicate: differed in measures of
+    object: biloxi_coast_diversity
+    evidence:
+    - reference: https://doi.org/10.3390/coasts5030034
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At 0, 5 and 10 m, the approximate median inverse Simpson index was 95, 435 and 400,
+        and observed richness was about 1,170, 1,800 and 1,720 bacterial sequence variants per 6,773
+        reads. Both varied among surface positions (F(4,14)=34.3 and 10.2, both P<.001). The central
+        depth series had median inverse Simpson values near 435 at the surface and 310 at 0.4 m (depth
+        F(4,15)=15.9, P<.001). Depth differences in richness and differences among transects in either
+        index were nonsignificant. The plotted central lines are medians with interquartile boxes.
+  - edge_id: biloxi_coast_enzyme_comparison
+    subject: biloxi_coast_samples
+    predicate: showed position and depth differences in
+    object: biloxi_coast_activity
+    evidence:
+    - reference: https://doi.org/10.3390/coasts5030034
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Mean potential phenol oxidase activity in surface sand at 0, 5 and 10 m was approximately
+        4, 38 and 13 nmol substrate consumed per hour per gram dry sand. At the central position,
+        the mean declined to about 8 at 0.4 m depth. The position and depth tests gave F(4,14)=36.9
+        and F(4,15)=23.9, both P<.001. Figure 3 shows standard errors. The linear tests of activity
+        against measured sand moisture were nonsignificant for each assayed enzyme. The activity
+        assay uses the bulk sand and does not distinguish contributing organisms.
 curation_history:
 - timestamp: '2026-12-12T13:17:53Z'
   curator: codex-gpt-6
@@ -169,4 +248,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the Fire Island field comparison of beach and dune erosion and estimated inland overwash
     deposition. Scientific review 20261217T083009Z-fire-island-sea-coast-storm-surveys.
+  llm_assisted: true
+- timestamp: '2026-12-19T05:14:22Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add field sand community composition, observed diversity and bulk enzyme activity along
+    the beach transects. Scientific review 20261219T051313Z-biloxi-sea-coast-sand-and-bacterial-community.
   llm_assisted: true
