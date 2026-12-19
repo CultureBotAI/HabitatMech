@@ -299,6 +299,112 @@ causal_graphs:
         recovered mineral material per tonne of tubers by net tuber yield. The overall
         irrigation effect had P < 0.01 and the cultivar effect had P < 0.05. The interaction
         was nonsignificant.
+- graph_id: cartagena_tuber_soil_field_management_and_community_diversity
+  title: Potato tuber soil community measurements across field fertilizer regimes
+    in Cartagena
+  description: The Spanish field trial sampled soil adhering to tubers under four
+    fertilizer regimes. The harvest comparisons detected a difference in one estimated
+    bacterial marker abundance. All treatments shared significance groups for overall
+    prokaryotic and fungal diversity in the same soil.
+  nodes:
+  - node_id: cartagena_tuber_soil_material
+    label: stem tuber-associated soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.61fa6361ee
+  - node_id: cartagena_tuber_soil_field
+    label: Four field fertilizer regimes in potato plots
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: cartagena_tuber_soil_prokaryotic
+    label: Sequence-based prokaryotic richness and diversity of tuber soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: cartagena_tuber_soil_fungal
+    label: Sequence-based fungal richness and diversity of tuber soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: cartagena_tuber_soil_compartments
+    label: Community diversity in soil on tubers and roots at the same harvest
+    node_type: COMMUNITY
+  - node_id: cartagena_tuber_soil_marker
+    label: Estimated abundance of a bacterial marker in tuber soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: cartagena_tuber_soil_design
+    subject: cartagena_tuber_soil_material
+    predicate: was sampled under
+    object: cartagena_tuber_soil_field
+    evidence:
+    - reference: DOI:10.1186/s40538-025-00836-5
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Ollio et al., Field experimental design, Soil sampling and Table S1.
+        At the Tomás Ferro station in Cartagena, four randomized blocks each contained
+        four 185 m² potato plots. The arms received full mineral fertilizer (F100),
+        half mineral fertilizer (F50), or half fertilizer with one of two distinct
+        microbial products (F50+BA and F50+BAFU). At the May 2023 Spunta harvest,
+        soil adhering within 1 cm of five tubers from five plants was pooled per plot,
+        yielding four plot composites per arm. The plots had earlier potato, broccoli
+        and melon treatment histories. December bulk soil and March and April root
+        soil represent different materials.
+  - edge_id: cartagena_tuber_soil_prokaryotic_indices
+    subject: cartagena_tuber_soil_field
+    predicate: had statistically indistinguishable harvest values for
+    object: cartagena_tuber_soil_prokaryotic
+    evidence:
+    - reference: DOI:10.1186/s40538-025-00836-5
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Ollio et al., Figure 6, May 2023 tuberosphere. The median observed numbers
+        of prokaryotic amplicon sequence variants read approximately 2,030 under half
+        mineral fertilizer and 1,980 under full mineral fertilizer. Both Shannon medians
+        were near 9.4–9.5. At harvest all four treatment boxes share the letter a
+        in both panels (pairwise criterion P < 0.05). These are profile richness and
+        diversity indices measured on the four soil composites per arm. The significant
+        April Shannon comparison applies to soil on roots.
+  - edge_id: cartagena_tuber_soil_fungal_indices
+    subject: cartagena_tuber_soil_field
+    predicate: had statistically indistinguishable harvest values for
+    object: cartagena_tuber_soil_fungal
+    evidence:
+    - reference: DOI:10.1186/s40538-025-00836-5
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Ollio et al., Figure 7, May 2023 tuberosphere. In the half and full mineral
+        fertilizer arms, the plotted median fungal richness was approximately 157
+        and 222 observed sequence variants and median fungal Shannon diversity was
+        approximately 3.1 and 5.5, respectively. All four harvest treatments share
+        letter a for each index at the reported P < 0.05 criterion. The apparent numerical
+        differences in the figure did not clear that test.
+  - edge_id: cartagena_tuber_soil_may_compartments
+    subject: cartagena_tuber_soil_material
+    predicate: was compared with root soil for
+    object: cartagena_tuber_soil_compartments
+    evidence:
+    - reference: DOI:10.1186/s40538-025-00836-5
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Ollio et al., Methods, Statistics and Figures 6–7. On the same May harvest
+        date, the Wilcoxon comparisons of root soil and tuber soil gave P = 0.518
+        for prokaryotic richness, 0.278 for prokaryotic Shannon diversity, 0.865 for
+        fungal richness and 0.501 for fungal Shannon diversity. The paper separately
+        reports differences across compartments and dates in the full dataset. The
+        four May comparisons provide the same-date tests.
+  - edge_id: cartagena_tuber_soil_marker_estimate
+    subject: cartagena_tuber_soil_field
+    predicate: differed in
+    object: cartagena_tuber_soil_marker
+    evidence:
+    - reference: DOI:10.1186/s40538-025-00836-5
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Ollio et al., taxonomic profile Results, Figure 3B and Supplementary
+        Table S4, May tuberosphere row. Estimated Devosia marker abundances for F50+BAFU,
+        F50+BA, F50 and F100 were 897,000, 405,000, 0 and 137,000 copies g⁻¹ soil
+        (groups a, ab, b and b). The source reports F = 3.791 and separates the first
+        arm from both mineral-only arms. The estimate multiplies read fraction by
+        the total marker concentration, without a per-genome copy correction. Figure
+        1 shows May tuber-soil total markers, while the qPCR Methods describe March–May
+        sampling as exclusively root soil. The estimates therefore retain the paper’s
+        compartment assignment and uncertainty about the scaling measurement; a zero
+        estimate alone cannot establish absence.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -371,4 +477,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the Maragheh irrigation, soil water and adhering soil comparison with
     its mass and area denominators. Scientific review 20261218T144046Z-maragheh-irrigation-and-soil-adhering-to-potato-tubers.
+  llm_assisted: true
+- timestamp: '2026-12-19T02:45:22Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the field fertilizer comparisons of microbial diversity and estimated
+    bacterial marker abundance in tuber soil. Scientific review 20261219T024346Z-cartagena-potato-tuber-soil-fertilizer-and-community-diversity.
   llm_assisted: true
