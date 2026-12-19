@@ -351,6 +351,105 @@ causal_graphs:
         than fresh soil. The table supplies no pairwise inference for the small difference
         between 50% and 70%. The authors proposed dilution of nitrogen substrates
         as one explanation.
+- graph_id: garden_soil_carbon_additions_and_microbial_respiration
+  title: Carbon additions produced a transient microbial respiration response in garden
+    soil
+  description: Glucose increased respiration in garden soil on the first day, both
+    alone and with added nitrogen. The glucose-treated soils approached the control
+    rate by day 54. Gelatine produced a later respiratory peak.
+  nodes:
+  - node_id: mdgr_owner
+    label: garden soil
+    node_type: HABITAT
+    grounding: ENVO:00002263
+  - node_id: mdgr_sample
+    label: Garden soil used in the amendment experiment
+    node_type: HABITAT
+  - node_id: mdgr_glucose
+    label: Glucose amendment
+    node_type: CHEMICAL
+  - node_id: mdgr_combined
+    label: Combined glucose and nitrogen amendment
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: mdgr_gelatine
+    label: Gelatine amendment
+    node_type: CHEMICAL
+  - node_id: mdgr_initial
+    label: Early microbial respiration in the garden soil
+    node_type: COMMUNITY_PROCESS
+  - node_id: mdgr_late
+    label: Microbial respiration after 54 days
+    node_type: COMMUNITY_PROCESS
+  edges:
+  - edge_id: mdgr_sample
+    subject: mdgr_owner
+    predicate: has experimental example
+    object: mdgr_sample
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2008.05.011
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Meidute et al. describe garden soil with pH 6.5 in water, 15.4% organic
+        matter and 20% moisture. Seven treatments used duplicate bottles of the same
+        soil. The comparison group received the talc carrier without an added substrate.
+  - edge_id: mdgr_response
+    subject: mdgr_sample
+    predicate: supported
+    object: mdgr_initial
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2008.05.011
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: The investigators used soil respiration to quantify the metabolic response
+        of the garden soil community. Figure 1 compares the first-day rate for each
+        glucose treatment with the substrate-free control.
+  - edge_id: mdgr_glucose
+    subject: mdgr_glucose
+    predicate: increased
+    object: mdgr_initial
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2008.05.011
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Results, respiration rate, Figure 1A–B. On the first day the soil receiving
+        glucose alone respired at approximately 10 times the rate of the contemporaneous
+        control. This ratio is dimensionless and describes the total soil response.
+  - edge_id: mdgr_combined
+    subject: mdgr_combined
+    predicate: increased
+    object: mdgr_initial
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2008.05.011
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Results, respiration rate, Figure 1A–B. On the first day the rate with
+        glucose and added nitrogen exceeded 15 times the control rate. Duplicate treatment
+        bottles sampled one garden soil. The text provides no direct statistical test
+        of this arm against glucose alone.
+  - edge_id: mdgr_delayed
+    subject: mdgr_gelatine
+    predicate: produced a later peak in
+    object: mdgr_initial
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2008.05.011
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: In the gelatine arm, respiration peaked on day 4 and later declined to
+        the control level. Meidute et al. compare the timing with the immediate response
+        to glucose. They give no numerical peak height for this arm in the available
+        Results passage.
+  - edge_id: mdgr_later
+    subject: mdgr_sample
+    predicate: supported
+    object: mdgr_late
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2008.05.011
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: After the initial increases, Meidute et al. describe the glucose and
+        glucose-plus-nitrogen respiration rates as similar to the control at day 54.
+        These are repeated observations of the same treatment groups. The original
+        Results passage reports no equivalence test.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -409,4 +508,10 @@ curation_history:
   action: REVISE_CAUSAL_GRAPH
   changes: Represent initial two-phase net N₂O accumulation per dry soil mass and
     report the observed treatment means and their uncertainty. Scientific review 20261218T050210Z-heinersreuth-garden-soil-net-nitrous-oxide.
+  llm_assisted: true
+- timestamp: '2026-12-19T02:20:04Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the response of soil respiration to labile carbon while retaining the
+    four prior garden soil studies. Scientific review 20261219T021826Z-garden-soil-carbon-amendment-and-microbial-respiration.
   llm_assisted: true
