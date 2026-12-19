@@ -348,6 +348,98 @@ causal_graphs:
         Figure 2 gives P = 0.219, 0.389 and 0.633 for zone, depth and interaction. The prose gives
         0.218, 0.392 and 0.624 for the same tests. The fitted factor summarizes the measured CO₂
         rates.
+- graph_id: dongting_lakeshore_wetland_soil_drawdown_and_microbial_biomass
+  title: Drawdown timing and microbial biomass carbon in Dongting lakeshore wetland soil
+  description: Earlier withdrawal of prepared Dongting lakeshore soil from seasonal inundation increased
+    measured microbial biomass carbon and the aggregate bacterial marker signal. The three withdrawal
+    groups also differed in soil organic matter and moisture at the March harvest. Both were lowest
+    in the intermediate group.
+  nodes:
+  - node_id: dongting_wu_soil
+    label: lakeshore wetland zone soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.b449dc6329
+  - node_id: dongting_wu_timing
+    label: Timing of withdrawal from seasonal inundation
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: dongting_wu_microbes
+    label: Microbial community of the lakeshore wetland soil
+    node_type: COMMUNITY
+  - node_id: dongting_wu_bacteria
+    label: Bacterial community of the lakeshore wetland soil
+    node_type: COMMUNITY
+  - node_id: dongting_wu_organic
+    label: Soil organic matter content
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: dongting_wu_moisture
+    label: Gravimetric soil moisture
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: dongting_wu_design
+    subject: dongting_wu_soil
+    predicate: was sampled for
+    object: dongting_wu_timing
+    evidence:
+    - reference: doi:10.1016/j.ecolind.2015.01.041
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: Methods §2.2 and Figure 2. Wu et al. collected 5–25 cm soil from a seasonally flooded
+        shallow on the Dongting Lake margin in February 2013. They air-dried, sieved and mixed this
+        bulk collection, divided it among nine containers, and added fresh soil from the same site
+        at the surface. The containers experienced seasonal flooding near the collection site. Three
+        were selected at random on each of October 8, October 28 and November 17 and transferred
+        to an emerged part of the shore about 200 m away. These dates advanced exposure by 40, 20
+        and 0 days, respectively. On March 25, 2014 the authors sampled the 5–15 cm layer in each
+        container.
+  - edge_id: dongting_wu_biomass
+    subject: dongting_wu_timing
+    predicate: increased the measured biomass carbon of
+    object: dongting_wu_microbes
+    evidence:
+    - reference: doi:10.1016/j.ecolind.2015.01.041
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: Methods §§2.4 and 2.6, Results §3.2 and Figure 4. With exposure advanced by 0, 20 and
+        40 days, microbial biomass carbon in the soil was approximately 770, 1,010 and 1,260 µg C/g,
+        respectively. These are visually estimated group means from the fumigation–extraction assay,
+        with three containers per group. Tukey letters a, b and c distinguish all three groups at
+        P<0.05.
+  - edge_id: dongting_wu_marker
+    subject: dongting_wu_timing
+    predicate: increased the aggregate marker abundance of
+    object: dongting_wu_bacteria
+    evidence:
+    - reference: doi:10.1016/j.ecolind.2015.01.041
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: Results §3.2 and Figure 4. At the same endpoint the aggregate bacterial 16S rRNA gene
+        signal was approximately 2.5, 3.2 and 4.0 billion copies/g soil under the 0-, 20- and 40-day
+        advances, respectively. Tukey letters a, b and c distinguish the three means at P<0.05. The
+        measurement quantifies marker copies in each soil sample.
+  - edge_id: dongting_wu_organic_matter
+    subject: dongting_wu_timing
+    predicate: changed
+    object: dongting_wu_organic
+    evidence:
+    - reference: doi:10.1016/j.ecolind.2015.01.041
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: Methods §2.3, Results §3.1 and Figure 3. Loss-on-ignition soil organic matter was approximately
+        11%, 9% and 13% at the March harvest after the 0-, 20- and 40-day advances, respectively.
+        The three means carry different Tukey letters (P<0.05). Organic matter was lowest at the
+        intermediate withdrawal date.
+  - edge_id: dongting_wu_harvest_moisture
+    subject: dongting_wu_timing
+    predicate: changed
+    object: dongting_wu_moisture
+    evidence:
+    - reference: doi:10.1016/j.ecolind.2015.01.041
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: Results §3.1 and Figure 3. Gravimetric soil moisture at the common harvest was approximately
+        21%, 19% and 23% after the 0-, 20- and 40-day advances, respectively. The three means carry
+        different Tukey letters (P<0.05). Moisture was lowest at the intermediate withdrawal date
+        and highest after the earliest withdrawal.
 curation_history:
 - timestamp: '2026-12-10T21:59:43Z'
   curator: codex-gpt-6
@@ -386,4 +478,10 @@ curation_history:
   action: EXTEND_CAUSAL_GRAPH
   changes: Preserve the day-14 chemical pools and add two day-21 community comparisons with their
     baseline and statistical limits. Scientific review 20261219T170140Z-poyang-wetland-soil-submergence-and-bacterial-community.
+  llm_assisted: true
+- timestamp: '2026-12-19T19:38:15Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Dongting drawdown comparison for microbial biomass carbon, bacterial marker abundance,
+    soil organic matter and soil moisture. Scientific review 20261219T193744Z-dongting-lakeshore-wetland-soil-drawdown-and-microbial-biomass.
   llm_assisted: true
