@@ -22,11 +22,13 @@ source_attestations:
   assertion_unit: ORGANISM
 causal_graphs:
 - graph_id: arable_land_attard2010_tillage_potential
-  title: Introducing tillage lowers surface-soil potential nitrite oxidation
-  description: A field-management intervention in crop-producing land at Boigneville,
-    France. The response is an ex situ potential assay of the soil component, not
-    an in situ nitrogen flux or a whole-profile response. Microbial abundance and
-    community correlations do not establish mediating causal edges.
+  title: Surface-soil potential nitrite oxidation and community profiles after tillage
+    began at Boigneville
+  description: On arable land at Boigneville, France, plots shifted from long-term
+    direct sowing to tillage were compared with paired plots kept under direct sowing.
+    The researchers measured potential nitrite oxidation in a soil assay and compared
+    marker profiles of the Nitrobacter-like assemblage in the upper 5 cm. The two
+    endpoints were assessed independently.
   nodes:
   - node_id: arable_land_attard2010_habitat
     label: arable land
@@ -48,6 +50,11 @@ causal_graphs:
       at 28 C with shaking and 5 micrograms nitrite-N/g dry soil. Samples were collected
       0.5, 4, 11 and 17 months after the initial tillage intervention. Ten cores were
       pooled per plot and sampling date; cores are subsamples.
+  - node_id: arable_land_attard2010_surface_nxrA_community
+    label: Nitrobacter-like community in the upper 5 cm of arable soil
+    node_type: COMMUNITY
+    description: Surface-soil assemblage characterized by its nxrA marker fingerprint
+      at five field sampling dates.
   edges:
   - edge_id: arable_land_attard2010_context
     subject: arable_land_attard2010_habitat
@@ -74,6 +81,21 @@ causal_graphs:
         indicate P below 0.05 within date and depth. Field manipulation supports the
         direction, while the endpoint was measured in a laboratory potential assay.
         No analogous whole-profile, field-flux or taxon-mediated effect is asserted.
+  - edge_id: arable_land_attard2010_surface_profile_response
+    subject: arable_land_attard2010_tillage
+    predicate: altered the marker profile at 0.5, 4 and 11 months in
+    object: arable_land_attard2010_surface_nxrA_community
+    evidence:
+    - reference: DOI:10.1111/j.1462-2920.2009.02070.x
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Table 1 (p. 319) and Figure 4 compare Nitrobacter-like nxrA DGGE profiles
+        at 0–5 cm. The surface-soil profiles differed between NT and NN at 0.5, 4
+        and 11 months (one-way ANOSIM, P = 0.029 at each date). The pretreatment and
+        17-month contrasts were nonsignificant at the 0.05 threshold. Four original
+        no-till plots contributed paired treatments. Ten surface cores per plot and
+        visit were pooled for each profile. At month 17 the separately assayed nitrite-oxidation
+        potential remained lower in NT than NN (Figure 1).
 - graph_id: highfield_arable_and_grass_topsoil_carbon_and_nitrogen
   title: Topsoil carbon and nitrogen under long-term arable cropping at Highfield
   description: In three blocks of the Highfield experiment in 2008, topsoil from long-term
@@ -340,4 +362,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the cultivation-direction experiment with measured runoff and soil
     export on arable land. Scientific review 20261218T050918Z-woburn-arable-land-runoff-and-soil-loss.
+  llm_assisted: true
+- timestamp: '2026-12-19T20:32:39Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Add the surface-soil community fingerprint comparison from Table 1 to the
+    existing Boigneville tillage graph. Scientific review 20261219T203214Z-boigneville-arable-tillage-and-community-profiles.
   llm_assisted: true
