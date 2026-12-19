@@ -70,8 +70,8 @@ characteristic_taxa:
   candidate_pool: 8
 causal_graphs:
 - graph_id: creosote_contaminated_soil_vinas_nutrient_endpoint_contrasts
-  title: 'Creosote contaminated soil: nutrient effects on 200-day extractable hydrocarbon
-    removal'
+  title: Nutrient addition, extractable hydrocarbon removal and bacterial community
+    profiles in Barcelona creosote-contaminated soil
   description: 'Vinas et al. 2005 studied one composite 50 kg sample from the top
     20 cm of a historically creosote-contaminated wood-treatment site near Barcelona.
     The soil was sieved below 6 mm; triplicate 600 g portions were incubated in 1
@@ -80,19 +80,20 @@ causal_graphs:
     weekly. Treatment 4M additionally received KNO3 and K2HPO4 to a nominal molar
     C:N:P ratio of 300:10:1 based on total organic carbon. One third of the nutrient
     addition was supplied initially and the remaining two thirds on days 45 and 90.
-    The selected endpoints are reported removal percentages after 200 days, calculated
-    using untreated dry soil as the reference, from solvent extraction and gas chromatography
-    with flame-ionization detection. They are operational extractable-contaminant
+    The selected chemical endpoints are reported removal percentages after 200 days,
+    calculated using untreated dry soil as the reference, from solvent extraction
+    and gas chromatography with flame-ionization detection. They are operational extractable-contaminant
     depletion endpoints, not measurements of complete mineralization or identified
     enzymatic mediation. The three jars per treatment are incubation replicates of
     one site composite, not independent field sites; allocation randomization and
     incubation temperature are not specified in the inspected Methods. Nutrient addition
     accelerated some early-stage disappearance rates but reduced these selected final
     removal endpoints. The graph therefore does not claim that nutrients universally
-    inhibit biodegradation. DGGE profiles pooled DNA across replicate jars and are
-    not used to assign causal taxon mediation. The same experiment is represented
-    in the broad contaminated-soil and its creosote-soil subtype records; these are
-    not independent replications.'
+    inhibit biodegradation. Bacterial DNA fingerprints were obtained from soil pooled
+    across the three jars at each treatment and visit. The early band counts and the
+    ordination compare the bacterial assemblages over time. The same experiment is
+    represented in the broad contaminated-soil and its creosote-soil subtype records;
+    these are not independent replications.'
   nodes:
   - node_id: creosote_contaminated_soil
     label: creosote contaminated soil
@@ -124,6 +125,12 @@ causal_graphs:
     description: Authors' removal percentage relative to untreated dry soil, based
       on solvent-extractable contaminant analysis; not a direct carbon mineralization
       measurement.
+  - node_id: creosote_contaminated_soil_vinas_soil_bacterial_community
+    label: Bacterial community in the Barcelona soil microcosms
+    node_type: COMMUNITY
+    description: Bacterial assemblage represented by marker fingerprints from equal
+      amounts of soil pooled across the three replicate jars at each treatment and
+      visit.
   edges:
   - edge_id: creosote_contaminated_soil_has_vinas_nutrient_experiment
     subject: creosote_contaminated_soil
@@ -182,6 +189,36 @@ causal_graphs:
         replicates per treatment derive from one composite soil. This parallel response
         does not establish salinity, taxon turnover, bioavailability or enzyme activity
         as the causal mediator.
+  - edge_id: creosote_contaminated_soil_vinas_early_band_range
+    subject: creosote_contaminated_soil_vinas_nutrient_addition
+    predicate: had a lower observed range of early fingerprint band counts in
+    object: creosote_contaminated_soil_vinas_soil_bacterial_community
+    evidence:
+    - reference: PMID:16269736
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Results and Figure 2. Across days 21 and 45 the pooled bacterial marker
+        profiles contained 19–22 detected bands with nutrients (4M) and 22–24 without
+        added nutrients (2M). The ranges overlap at 22. The authors give these counts
+        descriptively and provide no date-specific test of the count difference. Bands
+        measure fingerprint features and can include co-migrating sequences. Soil
+        from three jars contributed to each treatment profile.
+  - edge_id: creosote_contaminated_soil_vinas_pooled_composition
+    subject: creosote_contaminated_soil_vinas_nutrient_addition
+    predicate: differed from the matched control along the second ordination axis
+      of
+    object: creosote_contaminated_soil_vinas_soil_bacterial_community
+    evidence:
+    - reference: PMID:16269736
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Results and Figure 3. The second principal component accounted for 24.0%
+        of profile variation. Across sampling visits an ANOVA of scores on this axis
+        distinguished 4M from 2M (P < 0.05). The first component accounted for 35.9%
+        and tracked both treatments relative to untreated soil across time. Each date
+        contributes a single pooled soil profile per treatment. This comparison does
+        not estimate between-jar variation or establish microbial mediation of hydrocarbon
+        removal.
 - graph_id: somerharju_creosote_soil_hydrocarbon_changes_by_depth
   title: Changes in hydrocarbon concentrations at two depths in a former creosote-treatment
     yard
@@ -447,4 +484,11 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the separate bench comparison and time-related solid-soil measurements
     from the thermal pilot for creosote-contaminated soil. Scientific review 20261219T002749Z-creosote-contaminated-sandy-soil-and-thermal-desorption.
+  llm_assisted: true
+- timestamp: '2026-12-19T17:50:42Z'
+  curator: codex-gpt-6
+  action: EXTEND_CAUSAL_GRAPH
+  changes: Add the two bacterial community comparisons to the original nutrient-treatment
+    graph and clarify the pooling of soil before fingerprinting. Scientific review
+    20261219T174936Z-barcelona-creosote-soil-pooled-bacterial-community.
   llm_assisted: true
