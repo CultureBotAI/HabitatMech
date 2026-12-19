@@ -205,6 +205,87 @@ causal_graphs:
         matter and the fraction below 2.5 µm. In a separate series, the authors estimated horizontal
         flux from particle impacts calibrated with sediment traps. The particle-size assays and the
         98 field wind-tunnel tests did not directly measure either atmospheric mass flux.
+- graph_id: bonneville_salt_pan_field_microbial_communities_by_layer
+  title: Microbial communities across mineral layers in the Bonneville salt pan
+  description: Many marker sequence variants differed in abundance between surface halite and upper
+    gypsum. Simpson diversity showed no consistent spatial or depth trend. The study reports associations
+    with field layers.
+  nodes:
+  - node_id: bslc_owner
+    label: saline pan
+    node_type: HABITAT
+    grounding: ENVO:00000279
+  - node_id: bslc_sed
+    label: Field-collected evaporite layers from the Bonneville salt pan
+    node_type: HABITAT
+  - node_id: bslc_layers
+    label: Comparison of surface halite, upper gypsum and deeper layers
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: bslc_markers
+    label: Sequence variants differing between surface halite and upper gypsum
+    node_type: QUALITY
+  - node_id: bslc_deep
+    label: Archaeal marker variants differing between upper gypsum and lower halite
+    node_type: QUALITY
+  - node_id: bslc_div
+    label: Within-sample Simpson diversity across pits and sediment depths
+    node_type: QUALITY
+  edges:
+  - edge_id: bslc_place_edge
+    subject: bslc_owner
+    predicate: was sampled through
+    object: bslc_sed
+    evidence:
+    - reference: DOI:10.1128/mSphere.00378-19
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The investigators collected sediment from eight pits at the Bonneville Salt Flats in
+        September 2016, distinguishing layers in the upper 30 cm of the perennial pan by color and
+        texture.
+  - edge_id: bslc_compare_edge
+    subject: bslc_sed
+    predicate: provided samples for
+    object: bslc_layers
+    evidence:
+    - reference: DOI:10.1128/mSphere.00378-19
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Community marker profiles from field sediment were compared across adjacent mineral
+        groups. The authors weighted sequence proportions using an estimate based on extracted DNA.
+        Each comparison had at least two samples per group.
+  - edge_id: bslc_surface_edge
+    subject: bslc_layers
+    predicate: was associated with
+    object: bslc_markers
+    evidence:
+    - reference: DOI:10.1128/mSphere.00378-19
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the dataset the authors call bacterial, 524 sequence variants were enriched in surface
+        halite and 676 in upper gypsum at a false discovery rate below 0.05. This assay also recovered
+        archaeal sequences. These are variant counts.
+  - edge_id: bslc_deep_edge
+    subject: bslc_layers
+    predicate: was associated with
+    object: bslc_deep
+    evidence:
+    - reference: DOI:10.1128/mSphere.00378-19
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The archaeal dataset had 34 variants enriched in upper gypsum and 182 in lower halite
+        in the comparison of groups 2 and 3. For groups 3 and 4 this assay detected no significantly
+        enriched variants in either group.
+  - edge_id: bslc_diversity_edge
+    subject: bslc_layers
+    predicate: showed no consistent trend in
+    object: bslc_div
+    evidence:
+    - reference: DOI:10.1128/mSphere.00378-19
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The investigators found no consistent association of Simpson diversity with location
+        or depth. Individual marker variants could differ among layers even when this whole-community
+        diversity measure showed no consistent trend.
 curation_history:
 - timestamp: '2026-12-11T23:53:41Z'
   curator: codex-gpt-6
@@ -233,4 +314,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the dry and wet sediment-size measurements and identify the separately estimated wind-driven
     dust flux. Scientific review 20261218T165713Z-sua-pan-soil-aggregate-dispersion-and-wind-threshold.
+  llm_assisted: true
+- timestamp: '2026-12-19T05:01:39Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured field comparison from McGonigle et al. (2019) and preserve its sample-level
+    limits. Scientific review 20261219T050041Z-bonneville-salt-pan-gypsum-and-halite-communities.
   llm_assisted: true
