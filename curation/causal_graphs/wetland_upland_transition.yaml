@@ -227,6 +227,100 @@ causal_graphs:
         in the Btg-horizon core that received alternating brackish and fresh water, compared with
         0.97% in the freshwater-only core. Each value is a terminal measurement from the middle 2–3
         cm section of a separate core.
+- graph_id: emiquon_transition_soil_and_summer_nitrogen_transformation_potentials
+  title: Summer nitrogen transformation potentials in Emiquon floodplain transition soil
+  description: At Emiquon Preserve, soil from the wet–dry transition had the highest mean potential
+    nitrification along the sampled gradient in June, July and August 2009. In the same transition
+    plots, mean potential denitrification declined by 94.2% from June to August.
+  nodes:
+  - node_id: etnp_owner
+    label: wetland-upland transition soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.7465227149
+  - node_id: etnp_position
+    label: Wet–dry transition plots at Emiquon Preserve
+    node_type: HABITAT
+  - node_id: etnp_moisture
+    label: Gravimetric moisture of transition soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: etnp_assay
+    label: Short laboratory incubation of soils from four gradient positions
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: etnp_rank
+    label: Potential nitrification in transition soil relative to saturated soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: etnp_month
+    label: Month of collection of transition soil
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: etnp_denit
+    label: Potential denitrification in soil sampled over the summer
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: etnp_material_edge
+    subject: etnp_owner
+    predicate: was sampled at
+    object: etnp_position
+    evidence:
+    - reference: https://iwrc.illinois.edu/wp-content/uploads/2020/01/Kent_2011.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At Emiquon Preserve the team sampled four transects from upland to wetland. In June,
+        July and August 2009 they composited six soil cores from the top 12 cm at each sampling position.
+        Plot B was the wet–dry transition.
+  - edge_id: etnp_water_edge
+    subject: etnp_position
+    predicate: had measured
+    object: etnp_moisture
+    evidence:
+    - reference: https://iwrc.illinois.edu/wp-content/uploads/2020/01/Kent_2011.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the transition plots, mean gravimetric soil moisture was 24.63% in June, 26.10% in
+        July and 24.01% in August. The respective standard deviations were 2.12, 3.14 and 2.62 percentage
+        points.
+  - edge_id: etnp_assay_edge
+    subject: etnp_position
+    predicate: provided soil for
+    object: etnp_assay
+    evidence:
+    - reference: DOI:10.1086/685688
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The nitrification assay measured nitrite accumulation in amended fresh soil. The authors
+        averaged two test subsamples and used one frozen control for each composite. These are potential
+        rates measured in the laboratory.
+  - edge_id: etnp_rank_edge
+    subject: etnp_assay
+    predicate: gave a higher value in transition than saturated soil for
+    object: etnp_rank
+    evidence:
+    - reference: https://iwrc.illinois.edu/wp-content/uploads/2020/01/Kent_2011.pdf
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Plot B had the highest mean potential nitrification of the four soil positions each
+        month. Its mean was 6.29 times the plot D mean in June, 4.65 times in July and 5.38 times
+        in August. These ratios compare the reported means.
+  - edge_id: etnp_date_edge
+    subject: etnp_position
+    predicate: was sampled at successive dates for
+    object: etnp_month
+    evidence:
+    - reference: https://iwrc.illinois.edu/wp-content/uploads/2020/01/Kent_2011.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The same four transects were visited in June, July and August 2009. Comparisons over
+        time represent successive field collections at this preserve.
+  - edge_id: etnp_denit_edge
+    subject: etnp_month
+    predicate: was associated with a decline in
+    object: etnp_denit
+    evidence:
+    - reference: https://iwrc.illinois.edu/wp-content/uploads/2020/01/Kent_2011.pdf
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Mean potential denitrification in the transition samples declined by 94.2% from June
+        to August. The July mean lay between them. The monthly means measure laboratory potential
+        on a common scale within the same plot position.
 curation_history:
 - timestamp: '2026-12-10T21:46:06Z'
   curator: codex-gpt-6
@@ -253,4 +347,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the Maryland transition-soil core comparison of exchangeable sodium after six freshwater
     or alternating brackish and freshwater floods. Scientific review 20261216T170310Z-serc-ecotone-soil-salt-floods.
+  llm_assisted: true
+- timestamp: '2026-12-19T15:12:49Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add measured moisture and laboratory nitrogen transformation potentials in the Emiquon
+    transition soil. Scientific review 20261219T151109Z-emiquon-floodplain-transition-soil-and-nitrification.
   llm_assisted: true
