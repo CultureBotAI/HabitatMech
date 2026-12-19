@@ -300,6 +300,83 @@ causal_graphs:
         at every time point or permafrost-specific pairwise P value is asserted; Table 3 tests
         temperature across center horizons together. Permafrost methane remained only trace,
         and the observation does not establish causal competition by iron reducers.'
+- graph_id: buor_khaya_frozen_sediment_microbial_lipid_profile
+  title: Microbial lipid concentrations in the Buor Khaya permafrost profile
+  description: Membrane phospholipid and fatty acid concentrations varied across sampled frozen sediment
+    depths. The higher fatty acid concentration in the active layer is recorded separately.
+  nodes:
+  - node_id: bkpl_owner
+    label: permafrost
+    node_type: HABITAT
+    grounding: ENVO:00000134
+  - node_id: bkpl_core
+    label: Frozen sediment in the BK-8 terrestrial permafrost core
+    node_type: HABITAT
+  - node_id: bkpl_depth
+    label: Measured depth of sediment in the BK-8 core
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: bkpl_phospho
+    label: Identified membrane phospholipids per gram of dry sediment
+    node_type: QUALITY
+  - node_id: bkpl_fat
+    label: Sedimentary phospholipid fatty acid concentration
+    node_type: QUALITY
+  - node_id: bkpl_active
+    label: Seasonally thawed surface horizon used as a comparator
+    node_type: HABITAT
+  edges:
+  - edge_id: bkpl_core_edge
+    subject: bkpl_owner
+    predicate: was represented by
+    object: bkpl_core
+    evidence:
+    - reference: DOI:10.1002/2016JG003483
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Stapel and colleagues studied one 18.9 m terrestrial core on the Buor Khaya Peninsula.
+        The reported profile distinguishes the seasonally thawed surface horizon from the underlying
+        permafrost.
+  - edge_id: bkpl_depth_edge
+    subject: bkpl_core
+    predicate: was measured across
+    object: bkpl_depth
+    evidence:
+    - reference: DOI:10.1002/2016JG003483
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The sediment sampling excludes the interior of an ice wedge between about 3.2 and 8.7
+        m. Observations from different depths are subsamples of one core.
+  - edge_id: bkpl_phospho_edge
+    subject: bkpl_depth
+    predicate: was associated with variation in
+    object: bkpl_phospho
+    evidence:
+    - reference: DOI:10.1594/PANGAEA.867979
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The 19 sediment samples below the active-layer sample span 0.70–18.10 m. Identified
+        phospholipids ranged from 0.67 to 4.99 µg/g dry sediment. The maximum among these samples
+        was at 11.20 m.
+  - edge_id: bkpl_fat_edge
+    subject: bkpl_depth
+    predicate: was associated with variation in
+    object: bkpl_fat
+    evidence:
+    - reference: DOI:10.1594/PANGAEA.867979
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Phospholipid fatty acids ranged from 2.74 to 12.10 µg/g in the 19 deeper samples. Concentrations
+        varied within the profile, including 11.98 µg/g at 11.20 m and 7.05 µg/g at 18.10 m.
+  - edge_id: bkpl_comparison_edge
+    subject: bkpl_active
+    predicate: had a higher measured value of
+    object: bkpl_fat
+    evidence:
+    - reference: DOI:10.1594/PANGAEA.867979
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The 0.29 m active-layer sample contained 96.76 µg/g of phospholipid fatty acids. It
+        is the surface comparator and is excluded from the reported permafrost range.
 curation_history:
 - timestamp: '2026-10-25T00:00:00Z'
   curator: antigravity-claude-opus-4-6
@@ -364,4 +441,10 @@ curation_history:
     remains in git history. Source observations remain separate attestations on the canonical
     owner; the cited experiment does not identify the original GOLD organisms. No protein example
     or mechanism edge is added or removed from the surviving graph set.'
+  llm_assisted: true
+- timestamp: '2026-12-19T05:08:38Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add depth-specific field lipid concentrations with the two sampling intervals and the
+    active-layer comparator. Scientific review 20261219T050731Z-buor-khaya-permafrost-sediment-microbial-lipid-profiles.
   llm_assisted: true
