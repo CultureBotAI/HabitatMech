@@ -432,6 +432,103 @@ causal_graphs:
       notes: The separate dune profile included a 2–7 cm sandy clay loam with jarosite
         and orange mottles and field pH 3.5. That pH belongs to the dune, whereas
         the reported KCl pH values of 7.5 belong to shoreline samples.
+- graph_id: kevaton_lakeshore_soil_nitrogen_and_methane_oxidation
+  title: Nitrogen addition, methane oxidation and the methane-oxidizing community
+    in Lake Kevätön shore soil
+  description: Field nitrogen addition altered the relative abundance of selected
+    markers of methane oxidizers in lakeshore soil. Across three treated and three
+    water-control plots, the authors detected no treatment effect on whole-soil methane
+    oxidation potential at any of the three sampled depths or on net field methane
+    flux.
+  nodes:
+  - node_id: kevaton_shore_soil
+    label: lakeshore soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.64aa5bc441
+  - node_id: kevaton_shore_addition
+    label: Nitrogen addition to the shore plots
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: kevaton_shore_community
+    label: Methane-oxidizing microbial community in the shore soil
+    node_type: COMMUNITY
+  - node_id: kevaton_shore_nitrate
+    label: Soil nitrate nitrogen
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: kevaton_shore_potential
+    label: Potential methane oxidation by the soil community
+    node_type: COMMUNITY_PROCESS
+  - node_id: kevaton_shore_flux
+    label: Net methane flux from the field plots
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: kevaton_shore_location
+    subject: kevaton_shore_soil
+    predicate: was sampled in plots receiving
+    object: kevaton_shore_addition
+    evidence:
+    - reference: doi:10.3389/fmicb.2012.00039
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Methods and Figure A1. Six 1.44 m² plots were established at random in
+        one vegetated shore zone, 7–10 m from Lake Kevätön. Three received a total
+        of 10 g N/m² during the 2007 growing season and three received the same volume
+        of water. In June, July and August the investigators sampled soil profiles
+        from the same plots at 0–2, 2–10 and 10–20 cm. The plots were the treatment
+        units.
+  - edge_id: kevaton_shore_nitrate
+    subject: kevaton_shore_addition
+    predicate: raised the surface-soil concentration of
+    object: kevaton_shore_nitrate
+    evidence:
+    - reference: doi:10.3389/fmicb.2012.00039
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Results and Figure A2. During nitrogen addition, mean nitrate-N in the
+        top 0–2 cm was about 6,000 ng/cm³ in the treated plots and 300 ng/cm³ in the
+        controls. The reported treatment effect on topsoil nitrate was F = 12.792,
+        P < 0.005. The surface ammonium-N comparison gave P = 0.059. The appendix
+        shows means and standard deviations for three plots per group.
+  - edge_id: kevaton_shore_marker
+    subject: kevaton_shore_addition
+    predicate: changed selected relative DNA and transcript markers within
+    object: kevaton_shore_community
+    evidence:
+    - reference: doi:10.3389/fmicb.2012.00039
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Results and Figure 3A. When half the nitrogen had been applied, selected
+        type II methane-oxidizer DNA markers had lower relative signals in 0–2 and
+        2–10 cm soil in the treated plots, and selected type I transcript markers
+        had higher relative signals in 2–10 cm soil. The figure identifies individual
+        marker contrasts at P < 0.05. These relative measurements do not quantify
+        absolute cells or supply a single whole-community treatment test.
+  - edge_id: kevaton_shore_oxidation
+    subject: kevaton_shore_addition
+    predicate: had no detected effect on
+    object: kevaton_shore_potential
+    evidence:
+    - reference: doi:10.3389/fmicb.2012.00039
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 1. The fixed effect of field nitrogen addition on methane oxidation
+        potential gave F = 0.105, 0.821 and 2.035 at depths of 0–2, 2–10 and 10–20
+        cm, respectively (P = 0.762, 0.416 and 0.227). At the middle sampling the
+        treated/control means were approximately 0.66/0.56, 0.97/0.96 and 0.46/0.24
+        µg CH₄ cm⁻³ h⁻¹ in depth order. The assays measured potential oxidation in
+        soil from the six field plots.
+  - edge_id: kevaton_shore_flux
+    subject: kevaton_shore_addition
+    predicate: had no detected effect on
+    object: kevaton_shore_flux
+    evidence:
+    - reference: doi:10.3389/fmicb.2012.00039
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 2. Net field methane flux was measured with chambers on the same
+        plots. Approximate treated/control means were 9.9/7.1 before, 4.9/3.0 during
+        and 1.6/1.3 mg CH₄ m⁻² h⁻¹ after nitrogen addition. Both groups declined over
+        the season. The repeated-measures model gave F = 2.3, P = 0.204 for the nitrogen
+        effect. These chamber measurements include processes contributing to net flux.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -499,4 +596,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add shoreline soil measurements and show how the authors calculated net
     acid generation potential for adjacent layers. Scientific review 20261218T102739Z-wubin-lakeshore-soil-sulfide-and-acid-potential.
+  llm_assisted: true
+- timestamp: '2026-12-19T20:04:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the field nitrogen contrast for soil nitrate, relative community markers,
+    methane oxidation potential and net methane flux. Scientific review 20261219T200409Z-kevaton-lakeshore-soil-nitrogen-and-methane-oxidation.
   llm_assisted: true
