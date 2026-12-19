@@ -247,6 +247,73 @@ causal_graphs:
         of 3.8 vol.% have separate sampling or analytical support. Local microbial CO₂ production,
         organic-matter transfer and flux into bedrock belong to the proposed explanation. This profile
         measured gas concentration.
+- graph_id: cadair_idris_bacterial_communities_in_soil_touching_basalt
+  title: Bacterial community composition of soil in contact with basalt at four Cadair Idris sites
+  description: The authors detected no difference in bacterial taxonomic composition among four contact-soil
+    sites. Diversity curves for the four site libraries were still rising at the achieved sequencing
+    depths.
+  nodes:
+  - node_id: cibs_owner
+    label: soil-bedrock interface
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.1d9982b7bf
+  - node_id: cibs_sites
+    label: Four basalt–soil contact sites in Cadair Idris
+    node_type: HABITAT
+  - node_id: cibs_community
+    label: Bacterial assemblages profiled in the soil layer touching bedrock
+    node_type: COMMUNITY
+  - node_id: cibs_difference
+    label: Analysis of similarity in taxonomic composition among sites
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: cibs_coverage
+    label: Rarefaction analysis of the four site libraries at 97% sequence similarity
+    node_type: EXPERIMENTAL_FACTOR
+  edges:
+  - edge_id: cibs_field_edge
+    subject: cibs_owner
+    predicate: was sampled at
+    object: cibs_sites
+    evidence:
+    - reference: DOI:10.4236/aim.2015.513089
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Four sites at basalt outcrops in acid peat grassland were sampled below the visible
+        roots, about 15 cm beneath the surface. Three soil cores were taken per site. The authors
+        retained the 1 cm layer that had been in contact with bedrock.
+  - edge_id: cibs_profiles_edge
+    subject: cibs_sites
+    predicate: provided field material for
+    object: cibs_community
+    evidence:
+    - reference: DOI:10.4236/aim.2015.513089
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The bacterial marker-gene profiles represent soil collected against the rock. The site
+        libraries contained 74,485, 76,017, 72,430 and 51,703 bacterial reads, respectively. The
+        authors pooled the triplicate cores by site for reporting. These are sequencing totals.
+  - edge_id: cibs_composition_edge
+    subject: cibs_community
+    predicate: showed no significant site separation in
+    object: cibs_difference
+    evidence:
+    - reference: DOI:10.4236/aim.2015.513089
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors reported an ANOSIM R of −0.067 and P > 0.05 across the four sites. The paper
+        reports site-level pooling and gives limited detail on the units used for this test. The
+        result did not establish equality of the communities.
+  - edge_id: cibs_richness_edge
+    subject: cibs_community
+    predicate: had unsaturated richness curves in
+    object: cibs_coverage
+    evidence:
+    - reference: DOI:10.4236/aim.2015.513089
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the four libraries the authors report that rarefaction curves for clusters defined
+        at 97% sequence similarity did not reach a plateau. This limits inference about total richness
+        at each site.
 curation_history:
 - timestamp: '2026-12-12T13:23:25Z'
   curator: codex-gpt-6
@@ -292,4 +359,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Record the four marked concentrations and the location of the deepest point at the limestone
     surface. Scientific review 20261217T225622Z-harbechy-soil-limestone-contact-carbon-dioxide.
+  llm_assisted: true
+- timestamp: '2026-12-19T04:30:20Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured field comparison from Olsson-Francis et al. and preserve its sample-level
+    limits. Scientific review 20261219T042944Z-cadair-idris-basalt-contact-soil-bacterial-communities.
   llm_assisted: true
