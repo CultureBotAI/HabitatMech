@@ -209,6 +209,83 @@ causal_graphs:
       notes: The uncalibrated PHREEQC model coupled calcium oxalate and iron reactions with subsequent
         oxidation. In Appendix A3, initial calcium oxalate additions greater than 0.5 mmol/L yielded
         final solution pH values of 3.8 or less.
+- graph_id: hanford_vadose_glucose_mineralization
+  title: Glucose mineralization in deep Hanford and White Bluffs vadose-zone paleosols
+  description: Moisture treatment of two Hanford borehole samples and storage of two White Bluffs
+    field materials changed how much supplied carbon the resident communities mineralized in laboratory
+    assays. The White Bluffs storage response differed between the two outcrops.
+  nodes:
+  - node_id: hanford_vadose_glucose_habitat
+    label: vadose zone
+    node_type: HABITAT
+    grounding: ENVO:00000328
+  - node_id: hanford_vadose_glucose_cores
+    label: Two U-17 paleosol samples and their assay portions
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: hanford_vadose_glucose_drying
+    label: Cumulative tracer mineralization in air-dried and original-moisture portions
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: hanford_vadose_glucose_wet
+    label: Glucose mineralized over time in stored soil from the drainage-affected outcrop
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: hanford_vadose_glucose_dry
+    label: Glucose mineralized over time in stored soil from the precipitation-fed outcrop
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: hanford_vadose_glucose_field
+    subject: hanford_vadose_glucose_habitat
+    predicate: supplied material for
+    object: hanford_vadose_glucose_cores
+    evidence:
+    - reference: PMID:24189989
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The Hanford U-17 vadose-zone core included a calcic paleosol at the 186-ft sample and
+        a paleosol at the top of the upper Ringold Formation at 209 ft. Kieft et al. compared portions
+        of each field sample in a laboratory tracer assay. Each depth identifies material from the
+        same borehole.
+  - edge_id: hanford_vadose_glucose_drying_response
+    subject: hanford_vadose_glucose_cores
+    predicate: showed a moisture treatment difference in
+    object: hanford_vadose_glucose_drying
+    evidence:
+    - reference: PMID:24189989
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: After three weeks the air-dried portions from U-17 at 186 and 209 ft mineralized less
+        labeled glucose to CO₂ than portions at their original moisture. Figure 3 reports cumulative
+        percent of supplied tracer mineralized and one standard error. Each moisture group at each
+        U-17 depth comprised two assay portions. The measurement quantifies use of the supplied carbon
+        by the sampled community. The study did not measure native carbon emission at those depths.
+  - edge_id: hanford_vadose_glucose_wet_storage
+    subject: hanford_vadose_glucose_habitat
+    predicate: supplied a Ringold paleosol for measurements of
+    object: hanford_vadose_glucose_wet
+    evidence:
+    - reference: https://www.osti.gov/servlets/purl/5765261
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Fredrickson, Brockman and Stevens recovered Ringold paleosol about 10 m below the surface
+        at a White Bluffs outcrop receiving irrigation drainage. Field water content was 30% by weight.
+        Figure 5 shows approximately 10%, 35% and 42% of supplied labeled glucose mineralized around
+        assay day 9 following 0, 15 and 42 days of sample storage, respectively. Around assay day
+        30 the respective curves were at about 27%, 46% and 47%. The study varied storage within
+        one field material. It gives no independent field-site replication or uncertainty for these
+        curves.
+  - edge_id: hanford_vadose_glucose_dry_storage
+    subject: hanford_vadose_glucose_habitat
+    predicate: supplied a second Ringold paleosol for measurements of
+    object: hanford_vadose_glucose_dry
+    evidence:
+    - reference: https://www.osti.gov/servlets/purl/5765261
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The second White Bluffs paleosol received percolating precipitation and contained about
+        19% water by weight. With the same 0-, 15- and 42-day prior storage groups, Figure 6 gives
+        approximately 33%, 24% and 30% tracer mineralization around assay day 9 and 44%, 48% and
+        51% around assay day 30. The investigators describe no storage effect in this material. The
+        curves have no reported group test. Field water history varied between the two outcrops,
+        so it was observational.
 curation_history:
 - timestamp: '2026-12-12T13:17:53Z'
   curator: codex-gpt-6
@@ -239,4 +316,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the Salmon Gums field evidence, the five historical pH profiles and the explicitly
     modelled pH response to the vadose-zone overlay. Scientific review 20261218T040022Z-salmon-gums-vadose-zone-soil-chemistry.
+  llm_assisted: true
+- timestamp: '2026-12-19T04:24:16Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the controlled moisture and sample storage comparisons for vadose-zone tracer carbon
+    mineralization. Scientific review 20261219T042327Z-hanford-vadose-soil-water-and-tracer-carbon-mineralization.
   llm_assisted: true
