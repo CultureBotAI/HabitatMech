@@ -306,6 +306,101 @@ causal_graphs:
         95% intervals for the effect sizes include zero. The treatment (P = 0.6472), time (P = 0.6531)
         and interaction (P = 0.4531) tests were nonsignificant. The weighed standing roots yield
         a stock per area; no root production rate or cause of the soil moisture response was measured.
+- graph_id: bradley_creek_watershed_soil_depth_and_rewetting_respiration
+  title: Soil depth and the respiration pulse after rewetting in the upper East River watershed
+  description: At Bradley Creek, shallow and intermediate soil released the most CO₂ on the first
+    day at 66% effective saturation. The deepest soil showed its largest first-day rate at 33%. A
+    separate profile sampled within 3 m showed a rapid surface pulse and later maxima below 10 cm.
+  nodes:
+  - node_id: bcwr_owner
+    label: watershed soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.2b005cd432
+  - node_id: bcwr_site
+    label: Subalpine meadow soil collected along Bradley Creek, Colorado
+    node_type: HABITAT
+  - node_id: bcwr_coarse
+    label: Effective saturation assigned to subsamples of three depth intervals
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: bcwr_first
+    label: First-day CO₂ release from collected soil
+    node_type: BIOLOGICAL_PROCESS
+  - node_id: bcwr_fine
+    label: Rewetting at 66% effective saturation across a second soil depth profile
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: bcwr_time
+    label: Timing of the measured CO₂ release pulse
+    node_type: BIOLOGICAL_PROCESS
+  edges:
+  - edge_id: bcwr_site_edge
+    subject: bcwr_owner
+    predicate: was sampled in
+    object: bcwr_site
+    evidence:
+    - reference: DOI:10.1029/2018JG004628
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Liu and colleagues sampled a subalpine meadow along Bradley Creek, a tributary of the
+        East River. Three broad depth intervals came from a hand-augered hole in November 2015. In
+        June 2016 the investigators sampled the top 50 cm at 10-cm intervals in a pit within 3 m
+        of the first location.
+  - edge_id: bcwr_design_edge
+    subject: bcwr_site
+    predicate: supplied soil for
+    object: bcwr_coarse
+    evidence:
+    - reference: DOI:10.1029/2018JG004628
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Each of the three depth intervals supplied four air-dried subsamples assigned to 0%,
+        33%, 66% and 100% effective saturation. One subsample represented each depth and treatment
+        combination in Table 2. The response was CO₂ accumulated over the measurement interval.
+  - edge_id: bcwr_top_edge
+    subject: bcwr_coarse
+    predicate: altered
+    object: bcwr_first
+    evidence:
+    - reference: DOI:10.1029/2018JG004628
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At 0–52 cm the first-day rates were 0.151, 3.106, 4.808 and 2.585 µmol CO₂ per gram
+        of soil per day, in order of increasing saturation. At 63–108 cm they were 0.309, 1.705,
+        2.235 and 1.181 in the same units. Both intervals had their highest observed first-day rate
+        at 66%.
+  - edge_id: bcwr_deep_edge
+    subject: bcwr_coarse
+    predicate: gave a different first-day maximum at depth for
+    object: bcwr_first
+    evidence:
+    - reference: DOI:10.1029/2018JG004628
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At 112–165 cm the first-day rates were 0.406, 1.279, 1.140 and 0.610 µmol CO₂ per gram
+        of soil per day at 0%, 33%, 66% and 100% effective saturation. Among these four levels, 33%
+        gave the largest value. The comparison is descriptive within one depth profile.
+  - edge_id: bcwr_fine_edge
+    subject: bcwr_site
+    predicate: supplied a second profile for
+    object: bcwr_fine
+    evidence:
+    - reference: DOI:10.1029/2018JG004628
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The five 10-cm depth intervals in the second profile were each tested at 66% effective
+        saturation. The duplicate 20–30 cm incubation used splits of the same soil. A separate 0–50
+        cm physical composite mixed the five intervals.
+  - edge_id: bcwr_timing_edge
+    subject: bcwr_fine
+    predicate: revealed depth differences in
+    object: bcwr_time
+    evidence:
+    - reference: DOI:10.1029/2018JG004628
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The upper 0–10 cm displayed a pulse within the first few hours. The paper gives 5 h
+        for its peak, while the highest value in the archived series occurs at 3 h. In the same workbook
+        the four deeper intervals reached their observed maxima at 39–43 h. The physical 0–50 cm
+        composite peaked at 5 h.
 curation_history:
 - timestamp: '2026-12-12T13:20:32Z'
   curator: codex-gpt-6
@@ -346,4 +441,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Append the 2023 East River field experiment, measured snow-free dates, seasonal soil water
     contrast, near-surface air comparison and standing root stock. Scientific review 20261219T014927Z-east-river-watershed-soil-moisture-after-early-snowmelt.
+  llm_assisted: true
+- timestamp: '2026-12-19T11:27:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add controlled rewetting effects on CO₂ release by depth and record the discrepancy between
+    the article and workbook for the surface peak. Scientific review 20261219T112507Z-east-river-watershed-soil-rewetting-and-carbon-respiration.
   llm_assisted: true
