@@ -336,6 +336,76 @@ causal_graphs:
       supports: SUPPORT
       notes: Water content around roots rose over the following days and exceeded
         the bulk-soil value at 60 hours.
+- graph_id: parlier_field_sorghum_rhizosphere_water_withholding_and_community_response
+  title: Drought, bacterial diversity and community transcription in the field sorghum
+    rhizosphere
+  description: Bacterial diversity in the sorghum rhizosphere decreased during drought.
+    At peak preflowering drought the rhizosphere had more genes with elevated relative
+    transcript abundance than the surrounding soil.
+  nodes:
+  - node_id: parl_rz_owner
+    label: rhizosphere
+    node_type: HABITAT
+    grounding: ENVO:00005801
+  - node_id: parl_rz_trial
+    label: Irrigated controls and water-withholding treatments in field sorghum
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: parl_rz_diversity
+    label: Bacterial Shannon diversity in the rhizosphere
+    node_type: STATE
+  - node_id: parl_rz_rna
+    label: Genes with higher relative transcript abundance during preflowering drought
+    node_type: STATE
+  - node_id: parl_rz_shared
+    label: Genes with drought enrichment in both rhizosphere and surrounding soil
+    node_type: STATE
+  edges:
+  - edge_id: parl_rz_source_edge
+    subject: parl_rz_owner
+    predicate: was sampled under
+    object: parl_rz_trial
+    evidence:
+    - reference: DOI:10.1073/pnas.1717308115
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Xu and colleagues sampled the rhizosphere separately from root interiors
+        and surrounding soil in Parlier, California. They followed two cultivars weekly
+        across 17 sampling dates, with regularly irrigated controls and preflowering
+        or postflowering water withholding.
+  - edge_id: parl_rz_diversity_edge
+    subject: parl_rz_trial
+    predicate: had lower values during drought for
+    object: parl_rz_diversity
+    evidence:
+    - reference: DOI:10.1073/pnas.1717308115
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In Figure 1B rhizosphere Shannon diversity was lower during preflowering
+        drought than in the irrigated controls. It also fell after postflowering water
+        withholding. The panel shows means with standard-deviation bands. These time
+        courses do not establish separate significant differences on every date.
+  - edge_id: parl_rz_rna_edge
+    subject: parl_rz_trial
+    predicate: changed the relative abundance of
+    object: parl_rz_rna
+    evidence:
+    - reference: DOI:10.1073/pnas.1717308115
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At peak drought, 13,300 genes showed enrichment in the rhizosphere transcript
+        comparison, versus 4,685 genes in surrounding soil. These counts correspond
+        to 61% and 12% of all differentially expressed genes in the respective compartments.
+  - edge_id: parl_rz_shared_edge
+    subject: parl_rz_trial
+    predicate: included an overlapping response in
+    object: parl_rz_shared
+    evidence:
+    - reference: DOI:10.1073/pnas.1717308115
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: A total of 1,457 genes showed drought enrichment in both the rhizosphere
+        and surrounding soil. This overlap measures the response in community RNA.
+        It does not establish ecological exclusivity for the other genes.
 curation_history:
 - timestamp: '2026-08-13T00:00:00Z'
   curator: claude-opus-5
@@ -402,4 +472,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Append the measured water-content response to the rhizosphere record. Scientific
     review 20261216T152756Z-lupin-rhizosphere-water.
+  llm_assisted: true
+- timestamp: '2026-12-19T03:59:47Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured field comparison from Xu et al. and preserve its sample-level
+    limits. Scientific review 20261219T035908Z-parlier-sorghum-rhizosphere-field-drought.
   llm_assisted: true
