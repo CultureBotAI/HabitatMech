@@ -404,6 +404,65 @@ causal_graphs:
         Total fragment counts carry neither significance letters nor a per-treatment uncertainty
         estimate. These are detected fragments within the recovered communities, with no inference
         of an absolute number of cells or species.
+- graph_id: eschikon_silt_microbially_derived_amino_sugar_carbon
+  title: Carbon isotope tracing of microbial residues in silt separated from Eschikon grassland soil
+  description: In the Eschikon field enrichment experiment, carbon from the isotopically distinct
+    atmosphere was recovered in microbial cell-wall amino sugars of the separated 2–20 µm silt. The
+    isotope series and estimates describe the residue pool recovered with those particles.
+  nodes:
+  - node_id: eschikon_silt_owner
+    label: silt
+    node_type: HABITAT
+    grounding: ENVO:01000016
+  - node_id: eschikon_silt_field
+    label: Ambient or ¹³C-depleted elevated atmospheric CO₂ in field rings
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: eschikon_silt_signature
+    label: Carbon isotope composition of amino sugars recovered with silt
+    node_type: QUALITY
+  - node_id: eschikon_silt_estimated
+    label: Estimated new carbon in silt-fraction microbial amino sugars
+    node_type: QUALITY
+  edges:
+  - edge_id: eschikon_silt_material_edge
+    subject: eschikon_silt_owner
+    predicate: was sampled across
+    object: eschikon_silt_field
+    evidence:
+    - reference: DOI:10.1111/j.1365-2486.2006.01186.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At Eschikon, field rings with perennial ryegrass received ambient CO₂ at 36 Pa or elevated
+        CO₂ at 60 Pa with a depleted ¹³C signature. The authors collected 0–10 cm clay-loam soil
+        before enrichment in 1993 and after one, two, four and seven years. They separated the 2–20
+        µm silt from clay and both sand fractions before measuring its amino sugars. There were three
+        rings per atmospheric treatment.
+  - edge_id: eschikon_silt_isotopes_edge
+    subject: eschikon_silt_field
+    predicate: shifted
+    object: eschikon_silt_signature
+    evidence:
+    - reference: DOI:10.1111/j.1365-2486.2006.01186.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 1 separately reports the silt-fraction isotope series for glucosamine, mannosamine,
+        galactosamine and muramic acid in the ambient and elevated rings, using two field replicates.
+        The compounds in the enriched-field material became depleted in ¹³C over the experiment.
+        The four repeated determinations of each derivative and reagent quantify analytical variation.
+  - edge_id: eschikon_silt_recovery_edge
+    subject: eschikon_silt_signature
+    predicate: provided the basis for estimating
+    object: eschikon_silt_estimated
+    evidence:
+    - reference: DOI:10.1111/j.1365-2486.2006.01186.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Using the ambient compound isotope composition and the ryegrass-root carbon endmember,
+        Table 1 estimates new amino-sugar C recovered with silt at −0.90, −0.32, 0.00, 1.58 and 1.35
+        g/kg before exposure and after one, two, four and seven years. At year seven the silt row
+        gives 0.80 glucosamine-C, 0.04 mannosamine-C, 0.47 galactosamine-C and 0.05 muramic-acid-C,
+        in its printed g/kg units. Table 1 gives no more specific kilogram basis or uncertainty for
+        these estimates. The negative baseline reflects the isotope contrast before treatment.
 curation_history:
 - timestamp: '2026-12-12T13:17:53Z'
   curator: codex-gpt-6
@@ -448,4 +507,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add separately measured microbial biomass indicators and bacterial fingerprint counts
     in field-derived silt fractions. Scientific review 20261219T045603Z-ultuna-taiwan-field-soil-silt-community.
+  llm_assisted: true
+- timestamp: '2026-12-19T21:57:25Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the field isotope contrasts and the estimated recovery of new carbon in silt-fraction
+    amino sugars. Scientific review 20261219T215627Z-eschikon-grassland-silt-and-microbial-residue-tracer.
   llm_assisted: true
