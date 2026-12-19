@@ -21,8 +21,8 @@ source_attestations:
   notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
 causal_graphs:
 - graph_id: glacial_soil_yoshitake2007_stage_specific_amendment
-  title: Stage-specific carbon and nitrogen amendment responses in glacial forefield
-    soil
+  title: Nutrient amendment effects on respiration and microbial lipid pools in two
+    glacier-associated mineral soils
   description: Yoshitake et al. (2007) sampled mineral soils from an early moraine
     site near the tip of Austre Broggerbreen and an older vegetated foreland site
     in Svalbard. These are studied instances of the broader glacial-soil material
@@ -40,7 +40,9 @@ causal_graphs:
     from native soil carbon, so the response does not establish priming or native-carbon
     loss. No significant treatment effect on total phospholipid fatty acid content
     was detected; no biomass increase, measured enzyme mediator or taxon-specific
-    mechanism is asserted.
+    mechanism is asserted. Combined carbon and nitrogen increased the unsaturated
+    lipid fraction on day 15 in early mineral soil and day 10 in later mineral soil.
+    Figure 3 reports three soil portions per date and treatment for total lipids.
   nodes:
   - node_id: glacial_soil_yoshitake2007_source
     label: glacial soil
@@ -75,6 +77,16 @@ causal_graphs:
     label: glucose plus ammonium nitrate in late-stage mineral soil
     node_type: EXPERIMENTAL_FACTOR
     description: Addition of 4 mg C and 0.4 mg N per gram dry soil.
+  - node_id: glacial_soil_yoshitake2007_total_microbial_plfa
+    label: Total microbial phospholipid fatty acids per gram of dry soil
+    node_type: CHEMICAL
+    description: Total PLFA content in nmol per gram of dry soil. It was measured
+      as an indicator of microbial biomass.
+  - node_id: glacial_soil_yoshitake2007_relative_unsaturated_plfa
+    label: Unsaturated microbial phospholipid fatty acids in forefield soil
+    node_type: CHEMICAL
+    description: The investigators measured the molar percentage of unsaturated fatty
+      acids as one of four lipid classes. The 18:2ω6 marker was a separate class.
   edges:
   - edge_id: glacial_soil_yoshitake2007_early_combined_amendment_context
     subject: glacial_soil_yoshitake2007_source
@@ -154,6 +166,61 @@ causal_graphs:
         repeated-time ANOVA with daily Tukey-Kramer comparisons. The measured CO2
         response does not partition added glucose carbon from native soil carbon;
         no biochemical mediation is assigned.
+  - edge_id: glacial_soil_yoshitake2007_early_total_plfa
+    subject: glacial_soil_yoshitake2007_early_combined_amendment
+    predicate: showed_no_detected_difference_from_other_treatments_in
+    object: glacial_soil_yoshitake2007_total_microbial_plfa
+    evidence:
+    - reference: DOI:10.3402/polar.v26i1.6201
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Yoshitake et al., Figure 3a and Results, pp. 26–27. The early-site mineral
+        soil showed no detected difference in total phospholipid fatty acids among
+        water control, carbon, nitrogen and combined carbon plus nitrogen on days
+        2, 10 or 15 (Tukey–Kramer, P>0.05). In that order the day-15 means read approximately
+        35, 30, 30 and 33 nmol/g dry soil. Bars are means ± SE of three soil portions.
+        The day-2 control mean reported in the text was 31 nmol/g. This is a biomass
+        indicator.
+  - edge_id: glacial_soil_yoshitake2007_late_total_plfa
+    subject: glacial_soil_yoshitake2007_late_combined_amendment
+    predicate: showed_no_detected_difference_from_other_treatments_in
+    object: glacial_soil_yoshitake2007_total_microbial_plfa
+    evidence:
+    - reference: DOI:10.3402/polar.v26i1.6201
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Yoshitake et al., Figure 3b and Results, pp. 26–27. None of the four
+        treatments differed significantly in late-site mineral soil total PLFA on
+        days 2, 10 or 15 (Tukey–Kramer, P>0.05). At day 15 the water control, carbon,
+        nitrogen and combined treatments read approximately 210, 250, 210 and 245
+        nmol/g dry soil (means ± SE, n=3). The reported day-2 control mean was 211
+        nmol/g. The overlying organic soil was measured separately in Figure 3c.
+  - edge_id: glacial_soil_yoshitake2007_early_unsaturated_fraction
+    subject: glacial_soil_yoshitake2007_early_combined_amendment
+    predicate: increased_the_day_15_molar_fraction_of
+    object: glacial_soil_yoshitake2007_relative_unsaturated_plfa
+    evidence:
+    - reference: DOI:10.3402/polar.v26i1.6201
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Yoshitake et al., Results p. 27. On day 15 the combined amendment gave
+        a higher unsaturated fatty acid fraction than the water control in early-site
+        mineral soil (Tukey–Kramer, P<0.05). The comparison concerns molar percentage.
+        The authors give the direction and test without numerical percentages. They
+        tabulated no corresponding change in absolute unsaturated fatty acid concentration.
+  - edge_id: glacial_soil_yoshitake2007_late_unsaturated_fraction
+    subject: glacial_soil_yoshitake2007_late_combined_amendment
+    predicate: increased_the_day_10_molar_fraction_of
+    object: glacial_soil_yoshitake2007_relative_unsaturated_plfa
+    evidence:
+    - reference: DOI:10.3402/polar.v26i1.6201
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Yoshitake et al., Results p. 27. The combined amendment increased the
+        unsaturated fatty acid fraction relative to the water control on day 10 in
+        late-site mineral soil (Tukey–Kramer, P<0.05). The paper reports a relative
+        composition contrast without its numerical size. The decline in the branched-chain
+        fraction described in the same paragraph was in the separate organic sample.
 - graph_id: damma_glacial_soil_litter_carbon_recovery
   title: Recovery of labelled litter carbon in young Damma Glacier forefield soil
   description: A field tracer experiment quantified the litter contribution to surface
@@ -492,4 +559,11 @@ curation_history:
   changes: Append the field microbial biomass observations and the control-normalized
     CO₂ responses of Easton, Mendenhall and Puca forefield soils. Scientific review
     20261219T125537Z-easton-puca-and-mendenhall-soil-nutrient-additions.
+  llm_assisted: true
+- timestamp: '2026-12-19T18:14:14Z'
+  curator: codex-gpt-6
+  action: EXTEND_CAUSAL_GRAPH
+  changes: Retain the respiration measurements and add the two site-specific total
+    PLFA nulls and the two relative unsaturated-fraction contrasts. Scientific review
+    20261219T181322Z-austre-broggerbreen-glacial-soil-lipid-pools.
   llm_assisted: true
