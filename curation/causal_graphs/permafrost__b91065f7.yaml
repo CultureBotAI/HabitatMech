@@ -155,6 +155,86 @@ causal_graphs:
       notes: Permafrost Thickness and Figure 5. Table 3 identifies positive temperatures below the
         remaining frozen body in 2008–2009. The profile comparison gives an estimated thickness,
         not a measured subsidence rate.
+- graph_id: hudson_bay_wetland_permafrost_microbial_community_measurements
+  title: Microbial richness and community composition in frozen palsa peat of the Hudson Bay Lowlands
+  description: Peat collected frozen beneath five Ontario palsa fields had a median pre-incubation
+    Chao1 richness estimate near 340 and a median Shannon index near 4.5. The investigators also
+    compared the frozen-source community with overlying active-layer and nearby thermokarst fen communities
+    before and after incubation.
+  nodes:
+  - node_id: hudson_bay_wetland_permafrost_habitat
+    label: wetland permafrost
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.6d092784ef
+  - node_id: hudson_bay_wetland_permafrost_samples
+    label: Frozen peat below five palsa fields and its peat comparators
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: hudson_bay_wetland_permafrost_richness
+    label: Chao1 estimates for the sampled peat communities
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: hudson_bay_wetland_permafrost_diversity
+    label: Shannon diversity of the peat communities
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: hudson_bay_wetland_permafrost_composition
+    label: Community composition across peat materials and incubation comparisons
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: hudson_bay_wetland_permafrost_field_sample
+    subject: hudson_bay_wetland_permafrost_habitat
+    predicate: supplied
+    object: hudson_bay_wetland_permafrost_samples
+    evidence:
+    - reference: https://doi.org/10.1029/2021GB006954
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In continuous permafrost near Hudson Bay, Ontario, Kirkwood and colleagues sampled one
+        palsa apiece in five peatland fields about 10 km apart. In late August, the active layer
+        was thawed to 32–45 cm. The underlying peat contained segregated ice and was cored down to
+        mineral sediment, reaching a maximum depth of 91 cm. Figure 5 includes microbial community
+        measurements on this field-frozen peat before incubation. Measurements in active-layer and
+        nearby thermokarst fen peat supply the field comparators.
+  - edge_id: hudson_bay_wetland_permafrost_richness_measurement
+    subject: hudson_bay_wetland_permafrost_samples
+    predicate: yielded estimates of
+    object: hudson_bay_wetland_permafrost_richness
+    evidence:
+    - reference: https://doi.org/10.1029/2021GB006954
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In Fig. 5A, the median pre-incubation Chao1 estimates were approximately 340 in field-frozen
+        palsa peat, 285 in the overlying active layer and 315 in thermokarst fen peat. In the permafrost
+        group after 225 days of incubation, the median was approximately 330. The figure displays
+        boxplots of the 16S marker-based estimates. The reported post-incubation ANOVA across all
+        three materials gave F=7.06 and P=.001. The paper gives no separate before–after test for
+        the permafrost group.
+  - edge_id: hudson_bay_wetland_permafrost_diversity_measurement
+    subject: hudson_bay_wetland_permafrost_samples
+    predicate: were compared for
+    object: hudson_bay_wetland_permafrost_diversity
+    evidence:
+    - reference: https://doi.org/10.1029/2021GB006954
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In Fig. 5B, median pre-incubation Shannon diversity was approximately 4.5 for permafrost,
+        4.85 for active-layer and 4.9 for fen peat. The permafrost median after 225 days of incubation
+        was also approximately 4.5. The reported before–after comparison across peat materials had
+        P=.09. The graph uses the field group labels printed on the figure. The authors did not report
+        the number of retained microbial profiles for each individual field material.
+  - edge_id: hudson_bay_wetland_permafrost_composition_comparison
+    subject: hudson_bay_wetland_permafrost_samples
+    predicate: were compared for
+    object: hudson_bay_wetland_permafrost_composition
+    evidence:
+    - reference: https://doi.org/10.1029/2021GB006954
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Across the three peat materials, Bray–Curtis community composition differed by peat
+        type (PERMANOVA R²=.16, P<.001). The pre/post-incubation comparison had R²=.02 and P<.001,
+        a small share of compositional variation. The incubation-temperature comparison had R²=.013
+        and P=.07. Figure 6A includes pre- and post-incubation samples; Fig. 6B shows only the post-incubation
+        communities, with clearer separation of the active layer than of the permafrost and fen groups.
+        The ordination stress was .1569. These tests span peat classes and do not provide a permafrost-specific
+        test or a field thaw trajectory.
 curation_history:
 - timestamp: '2026-12-10T12:16:24Z'
   curator: codex-gpt-6
@@ -168,4 +248,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the Kursflaket frozen-silt trend, annual temperature and profile-based thickness comparison.
     Scientific review 20261216T095753Z-kursflaket-wetland-permafrost.
+  llm_assisted: true
+- timestamp: '2026-12-19T05:36:13Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add field peat microbial richness, diversity and composition, retaining the inferential
+    scope of the reported laboratory comparisons. Scientific review 20261219T053451Z-hudson-bay-wetland-permafrost-peat-and-microbial-community.
   llm_assisted: true
