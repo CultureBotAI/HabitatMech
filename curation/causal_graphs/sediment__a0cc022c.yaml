@@ -143,6 +143,80 @@ causal_graphs:
         and 7.31% in vault marl, 0.28% and 3.25% in the red deposit at context 32, and 0.17% and
         6.50% at context 38. The percentages are carbon per mass of analyzed sediment. Table S4 gives
         one pair per named sample.
+- graph_id: yangguanzhai_m277_fill_bacterial_community_measurements
+  title: Bacterial richness and diversity in the archaeological fill of Yangguanzhai grave M277
+  description: Three samples apiece from two levels of M277 grave fill yielded overlapping bacterial
+    communities. Pooled sequence-cluster counts differed between the levels, while the authors reported
+    no significant richness or diversity difference among the study sampling points.
+  nodes:
+  - node_id: yangguanzhai_m277_fill_habitat
+    label: gravesite sediment
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.f2b3898665
+  - node_id: yangguanzhai_m277_fill_samples
+    label: Six earthen-fill samples from two levels of M277
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: yangguanzhai_m277_fill_richness
+    label: Observed and estimated bacterial richness in individual fill samples
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: yangguanzhai_m277_fill_diversity
+    label: Shannon diversity of the sampled fill communities
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: yangguanzhai_m277_fill_overlap
+    label: Bacterial sequence clusters shared by both fill levels
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: yangguanzhai_m277_fill_field_fill
+    subject: yangguanzhai_m277_fill_habitat
+    predicate: supplied
+    object: yangguanzhai_m277_fill_samples
+    evidence:
+    - reference: https://doi.org/10.3389/fmicb.2022.845870
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At Yangguanzhai Cemetery in Shaanxi, Wei and colleagues sampled the earthen fill exposed
+        during excavation of M277. Table 1 identifies three samples 20 cm from the burial opening
+        and three at 30 cm. The cemetery dates to approximately 5,600–4,900 years ago. These six
+        spatial samples belong to one archaeological deposit. The DNA measurements describe the fill
+        at sampling, and do not date the organisms.
+  - edge_id: yangguanzhai_m277_fill_richness_comparison
+    subject: yangguanzhai_m277_fill_samples
+    predicate: yielded estimates of
+    object: yangguanzhai_m277_fill_richness
+    evidence:
+    - reference: https://doi.org/10.3389/fmicb.2022.845870
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In Table 2, observed bacterial operational taxonomic unit counts for M277.1 samples
+        a, b and c at 20 cm were 987, 837 and 1,235. At 30 cm the M277.2 counts were 1,189, 1,066
+        and 1,102. The descriptive group means were 1,019.7 and 1,119.0 clusters per sample. The
+        authors clustered sequence reads at 97% similarity. Chao1 estimated mean richness of 1,084.3
+        and 1,187.3 from the same samples.
+  - edge_id: yangguanzhai_m277_fill_diversity_comparison
+    subject: yangguanzhai_m277_fill_samples
+    predicate: were compared for
+    object: yangguanzhai_m277_fill_diversity
+    evidence:
+    - reference: https://doi.org/10.3389/fmicb.2022.845870
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Shannon diversity for the 20 cm samples was 6.922, 7.512 and 7.697. At 30 cm it was
+        7.663, 6.880 and 7.256. The arithmetic means were 7.377 and 7.266. The Discussion reports
+        no significant alpha-diversity or richness difference among sampling points across the study.
+        It gives no separate P value or uncertainty interval for the two fill levels.
+  - edge_id: yangguanzhai_m277_fill_pooled_membership
+    subject: yangguanzhai_m277_fill_samples
+    predicate: contained
+    object: yangguanzhai_m277_fill_overlap
+    evidence:
+    - reference: https://doi.org/10.3389/fmicb.2022.845870
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Pooling the three samples at each depth, the authors reported 1,596 bacterial sequence
+        clusters at 20 cm and 1,782 at 30 cm. The four overlapping regions of the two corresponding
+        sets in Fig. 5 contain 144, 38, 364 and 734 clusters, summing to 1,280 shared between these
+        fill levels. The pooled counts describe membership across samples and differ from mean within-sample
+        richness. No test of this overlap is reported.
 curation_history:
 - timestamp: '2026-12-11T23:53:41Z'
   curator: codex-gpt-6
@@ -158,4 +232,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add field and thin-section comparisons of Gannì burial sediment with surrounding marl.
     Scientific review 20261218T063857Z-ganni-gravesite-sediment-and-marl-carbonate.
+  llm_assisted: true
+- timestamp: '2026-12-19T05:20:59Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add within-sample richness and diversity plus between-level membership overlap for the
+    sampled fill. Scientific review 20261219T051949Z-yangguanzhai-archaeological-grave-fill-bacterial-diversity.
   llm_assisted: true
