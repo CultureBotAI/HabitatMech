@@ -110,6 +110,72 @@ causal_graphs:
       supports: SUPPORT
       evidence_source: MESOCOSM
       notes: Equation 4 and the four Cryoplot rows in Table 3 give fixation magnitudes of 25.7, 8.31, 24.4 and 22.5 µg C per g dry cryoconite per day. These are light–dark difference estimates expressed here as positive fixation magnitudes. The authors used the inorganic-carbon estimates because bubbles in the illuminated flasks could bias estimates based on dissolved oxygen.
+- graph_id: svalbard_cryoconite_layer_thickness_and_carbon_balance
+  title: Effect of cryoconite layer thickness on net carbon production on Svalbard glaciers
+  description: Varying the depth of natural cryoconite in bottles on two glaciers changed its net
+    carbon balance. The five experiments shifted toward net carbon release with increasing layer
+    thickness.
+  nodes:
+  - node_id: scly_owner
+    label: cryoconite deposit
+    node_type: HABITAT
+    grounding: ENVO:03000038
+  - node_id: scly_deposit
+    label: Cryoconite debris incubated with supraglacial water on Svalbard glaciers
+    node_type: HABITAT
+  - node_id: scly_layer
+    label: Increase in cryoconite layer thickness
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: scly_net
+    label: Net ecosystem production by the cryoconite community
+    node_type: COMMUNITY_PROCESS
+  - node_id: scly_balance
+    label: Shift from net carbon fixation toward net carbon release
+    node_type: COMMUNITY_PROCESS
+  edges:
+  - edge_id: scly_material_edge
+    subject: scly_owner
+    predicate: was studied in
+    object: scly_deposit
+    evidence:
+    - reference: DOI:10.1029/2011JG001828
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: Telling and colleagues incubated natural cryoconite in bottles on two glacier surfaces.
+        Three thickness experiments took place on Midtre Lovénbreen and two on Vestre Brøggerbreen.
+  - edge_id: scly_layer_edge
+    subject: scly_deposit
+    predicate: was compared across
+    object: scly_layer
+    evidence:
+    - reference: DOI:10.1029/2011JG001828
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: One illuminated bottle and one dark bottle were set up per thickness in each experiment,
+        with water-only controls. The thinnest layers were one grain deep (0.5–1 mm). The largest
+        layer in the series was 8 mm.
+  - edge_id: scly_slope_edge
+    subject: scly_layer
+    predicate: reduced
+    object: scly_net
+    evidence:
+    - reference: DOI:10.1029/2011JG001828
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: Net ecosystem production declined with increasing thickness in all five regressions.
+        The authors report a two-tailed P value below 0.05 for each slope. Figure 6 expresses carbon
+        change per litre per day.
+  - edge_id: scly_balance_edge
+    subject: scly_layer
+    predicate: produced a
+    object: scly_balance
+    evidence:
+    - reference: DOI:10.1029/2011JG001828
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: Net autotrophy predominated in thin layers, with a trend toward net heterotrophy in
+        thicker deposits. Across the five experiments the mean thickness at zero net production was
+        3.0 mm (SD 1.2 mm).
 curation_history:
 - timestamp: '2026-12-12T13:23:55Z'
   curator: codex-gpt-6
@@ -144,4 +210,10 @@ curation_history:
   changes: Add light and dark inorganic carbon exchange in Longyearbreen cryoconite aggregates from
     Hodson et al. (2010), Table 3. Four on-ice Cryoplot comparisons distinguish carbonate-corrected
     net exchange from primary production estimated by difference. Scientific review reviews/structured/20261215T214401Z-longyearbreen-cryoconite-aggregate-carbon/review.yaml.
+  llm_assisted: true
+- timestamp: '2026-12-19T09:01:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the five on-glacier cryoconite layer-thickness experiments and their net carbon response.
+    Scientific review 20261219T090048Z-svalbard-cryoconite-thickness-and-net-carbon-production.
   llm_assisted: true
