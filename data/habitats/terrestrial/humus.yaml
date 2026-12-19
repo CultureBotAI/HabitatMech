@@ -280,6 +280,107 @@ causal_graphs:
         phosphorus by subtracting measured inorganic phosphorus from total dissolved
         phosphorus in each filtered extract. They then compared that quantity between
         treatment and control. The second and third cycles gave no further increase.
+- graph_id: xaverovsky_haj_temperate_forest_humus_fungal_community
+  title: Seasonal enzyme activity, fungal biomass markers and community structure
+    in oak-forest humus
+  description: Four field plots supplied H-horizon humus over four seasons. N-acetylglucosaminidase
+    activity peaked in winter, while the study detected no seasonal difference in
+    H-horizon ergosterol or fungal diversity. The humus fungal assemblage shared more
+    members with the underlying Ah than with the surface litter.
+  nodes:
+  - node_id: xaverovsky_humus_owner
+    label: temperate forest humus
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.415be372cd
+  - node_id: xaverovsky_humus_material
+    label: Humified H horizon in the Xaverovský Háj oak forest
+    node_type: HABITAT
+  - node_id: xaverovsky_humus_ergosterol
+    label: Ergosterol concentration in temperate forest humus
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: xaverovsky_humus_activity
+    label: Seasonal extracellular N-acetylglucosaminidase activity in humus
+    node_type: BIOLOGICAL_PROCESS
+  - node_id: xaverovsky_humus_diversity
+    label: Fungal diversity across forest horizons
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: xaverovsky_humus_similarity
+    label: Fungal community similarity between neighboring horizons
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: xaverovsky_humus_material_edge
+    subject: xaverovsky_humus_owner
+    predicate: had_separately_sampled_material
+    object: xaverovsky_humus_material
+    evidence:
+    - reference: DOI:10.1111/nph.12481
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Voříšková et al., Materials and Methods, pp. 269–270. In the Xaverovský
+        Háj Natural Reserve near Prague, the investigators sampled the humic H horizon
+        (described as approximately 1–3 cm) separately from surface litter (L) and
+        upper mineral soil (Ah). Four 10 m² plots about 100 m apart were visited in
+        May, July, October and February. Six cores from each plot and visit furnished
+        one composite per horizon. Each horizon therefore supplied 16 plot-by-visit
+        observations from four plots in one sessile oak forest.
+  - edge_id: xaverovsky_humus_ergosterol_edge
+    subject: xaverovsky_humus_material
+    predicate: had_measured
+    object: xaverovsky_humus_ergosterol
+    evidence:
+    - reference: DOI:10.1111/nph.12481
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Voříšková et al., Figs. 1–2 and Results, pp. 271–273. Mean ergosterol
+        in L, H and Ah was 188.1 ± 18.4, 31.9 ± 2.9 and 8.1 ± 1.1 µg per gram dry
+        material, respectively (SE, 16 plot-by-visit composites per horizon, three
+        distinct significance letters). For H the authors also give 76 µg per gram
+        of organic matter. The four seasonal H means read approximately 32, 42, 26
+        and 30 µg/g dry material in Fig. 1, with no seasonal separation reported.
+        The Results give a range of 26–36 µg/g, which omits the plotted July value.
+        Ergosterol serves as a fungal biomass marker.
+  - edge_id: xaverovsky_humus_activity_edge
+    subject: xaverovsky_humus_material
+    predicate: showed
+    object: xaverovsky_humus_activity
+    evidence:
+    - reference: DOI:10.1111/nph.12481
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Voříšková et al., Fig. 1, p. 271. H-horizon extracts showed mean N-acetylglucosaminidase
+        activities of approximately 6, 11, 14 and 33 U/g in May, July, October and
+        February, respectively. The figure gives SE across the four plots. The first
+        three means share the letter b and February carries a. This assay measures
+        potential extracellular enzyme activity in the collected humus. The seasonal
+        observations do not isolate a temperature or litter-input effect.
+  - edge_id: xaverovsky_humus_diversity_edge
+    subject: xaverovsky_humus_material
+    predicate: had_measured
+    object: xaverovsky_humus_diversity
+    evidence:
+    - reference: DOI:10.1111/nph.12481
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Voříšková et al., Results, p. 274. At 1,800 fungal sequence reads per
+        sample, the reported fungal Shannon–Wiener estimates were 4.51 ± 0.49 in L,
+        4.05 ± 0.36 in H and 3.43 ± 0.40 in Ah. The L–H comparison gave P = 0.003
+        and H–Ah gave P < 0.0001. The study detected no seasonal difference in H diversity.
+        The figures for adjacent horizons are paired environmental comparisons in
+        the same sampled forest.
+  - edge_id: xaverovsky_humus_similarity_edge
+    subject: xaverovsky_humus_material
+    predicate: showed
+    object: xaverovsky_humus_similarity
+    evidence:
+    - reference: DOI:10.1111/nph.12481
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Voříšková et al., Results, p. 274. In samples matched by plot and season,
+        H and Ah had a mean Jaccard similarity of 0.513 for fungal community membership,
+        compared with 0.451 for L and H (P = 0.013). Within H alone the mean similarity
+        between plots in a given season was 0.402, and between seasons within a given
+        plot it was 0.422. The P value concerns the two neighboring-horizon comparisons.
+        Each index describes overlap in observed community membership.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -338,4 +439,10 @@ curation_history:
   changes: Add measured inorganic and calculated organic phosphorus contrasts from
     the first drying and rewetting of humified forest-floor samples at three spruce
     sites. Scientific review 20261218T213630Z-fichtelgebirge-spruce-humus-drying-and-extractable-phosphorus.
+  llm_assisted: true
+- timestamp: '2026-12-19T05:39:09Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add replicated H-horizon measurements with separate mass bases, observed
+    seasonal contrasts and matched neighboring horizons. Scientific review 20261219T053837Z-xaverovsky-haj-temperate-humus-and-fungal-community.
   llm_assisted: true
