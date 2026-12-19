@@ -427,6 +427,66 @@ causal_graphs:
       notes: At petroleum loadings of 0, 5, 10, 20 and 40 g/kg, cumulative evaporation
         was 59.62, 55.26, 53.91, 45.03 and 37.76 mm of water, respectively. These
         values express accumulated water loss over the laboratory observation period.
+- graph_id: spanish_sandy_soil_crude_petroleum_addition_and_microbial_biomass_carbon
+  title: Microbial biomass and respiration after crude petroleum was added to sandy
+    soil
+  description: Crude petroleum lowered microbial biomass carbon in the first sandy-soil
+    samples and increased cumulative carbon dioxide release during the subsequent
+    respiration assay. The two measurements describe different responses to the same
+    treatment.
+  nodes:
+  - node_id: sesand_owner
+    label: oil-contaminated sandy soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.b689001db7
+  - node_id: sesand_treatment
+    label: Crude petroleum added to sandy soil with an untreated soil control
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: sesand_biomass
+    label: Microbial biomass carbon in sandy soil one day after contamination
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: sesand_co2
+    label: Cumulative carbon dioxide carbon released by the sandy-soil samples
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: sesand_design_edge
+    subject: sesand_owner
+    predicate: was represented in
+    object: sesand_treatment
+    evidence:
+    - reference: DOI:10.1016/j.chemosphere.2006.08.021
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Labud and colleagues compared two crude-petroleum additions, 5% and 10%
+        by soil mass, with untreated sandy soil. They also studied other hydrocarbons
+        and a second soil texture. The comparisons here use the sandy-soil crude-petroleum
+        arms.
+  - edge_id: sesand_biomass_edge
+    subject: sesand_treatment
+    predicate: reduced the first measured
+    object: sesand_biomass
+    evidence:
+    - reference: DOI:10.1016/j.chemosphere.2006.08.021
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: One day after contamination, microbial biomass carbon was approximately
+        90 mg C/kg in the untreated sandy soil, 55 mg C/kg with 5% crude petroleum
+        and 28 mg C/kg with 10% crude petroleum. Each treatment-control difference
+        exceeds the day-one least significant difference of 5.96 mg/kg printed under
+        Figure 1.
+  - edge_id: sesand_co2_edge
+    subject: sesand_treatment
+    predicate: increased the final measured
+    object: sesand_co2
+    evidence:
+    - reference: DOI:10.1016/j.chemosphere.2006.08.021
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In the separate respiration assay of soil taken one day after contamination,
+        cumulative carbon dioxide at the last plotted sample was about 500 mg CO₂-C/kg
+        for untreated soil, 1,100 for 5% crude petroleum and 1,500 for 10% crude petroleum.
+        Figure 2 plots time since the start of the respiration assay. The bulk measurement
+        cannot distinguish carbon from petroleum and native soil organic matter.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -527,4 +587,10 @@ curation_history:
   changes: Add the independent laboratory study of oil loading and water loss with
     its controls, soil origin, units and cumulative evaporation series. Scientific
     review 20261218T075653Z-yangling-oil-sandy-soil-evaporation-and-infiltration.
+  llm_assisted: true
+- timestamp: '2026-12-19T03:07:42Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the controlled sandy-soil comparison with separate endpoints for biomass
+    carbon and bulk carbon dioxide release. Scientific review 20261219T030557Z-southeastern-spain-sandy-soil-crude-oil-and-microbial-biomass.
   llm_assisted: true
