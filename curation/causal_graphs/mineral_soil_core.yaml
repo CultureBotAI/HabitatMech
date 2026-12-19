@@ -266,6 +266,79 @@ causal_graphs:
         gradient. These values do not establish the history of an individual core, a carbon loss
         rate or a microbial cause. Porewater concentrations and surface gas emissions were measured
         separately.
+- graph_id: peawanuck_palsa_mineral_core_temperature_and_headspace_gases
+  title: Incubation temperature and gas release from mineral cores of three Hudson Bay Lowlands palsas
+  description: Four mineral intervals below the peat and frost table of three Ontario palsas had
+    higher day-225 headspace carbon dioxide and methane amounts at 14 °C than at 4 °C. These individual
+    measurements share a field profile at S4P1 and have no reported mineral-only statistical test.
+  nodes:
+  - node_id: peawanuck_mineral_owner
+    label: palsa mineral soil core
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.d732aac660
+  - node_id: peawanuck_mineral_interval
+    label: Four mineral intervals below the peat cap and frost table of three Ontario palsas
+    node_type: HABITAT
+  - node_id: peawanuck_mineral_temperature
+    label: Laboratory incubation of palsa mineral soil at 4 or 14 °C for 225 days
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: peawanuck_mineral_co2
+    label: Day-225 headspace carbon dioxide per gram of sample
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: peawanuck_mineral_ch4
+    label: Day-225 headspace methane per gram of sample
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: peawanuck_mineral_field
+    subject: peawanuck_mineral_owner
+    predicate: was sampled at
+    object: peawanuck_mineral_interval
+    evidence:
+    - reference: doi:10.22215/etd/2024-16357
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Near Peawanuck, Ontario, the investigator recorded peat, core and frost-table depths
+        at each palsa. The field ledger (SI Table 4.1, p. 191) places S1P1 56–67 cm, S3P1 82–91.5
+        cm, and S4P1 54–60 and 60–70 cm below both the peat base and the frost table. The four intervals
+        come from three separate palsa profiles.
+  - edge_id: peawanuck_mineral_treatment
+    subject: peawanuck_mineral_interval
+    predicate: was compared under
+    object: peawanuck_mineral_temperature
+    evidence:
+    - reference: doi:10.1029/2021GB006954
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: Kirkwood et al. compared anoxic portions of these field intervals at 4 and 14 °C for
+        225 days (§2.2–2.3 and dataset). These are measurements of headspace gas normalized to sample
+        mass. The archived amounts in µg/g differ from the daily production rates calculated for
+        the published peat comparisons.
+  - edge_id: peawanuck_mineral_carbon_dioxide
+    subject: peawanuck_mineral_temperature
+    predicate: yielded higher amounts at 14 °C of
+    object: peawanuck_mineral_co2
+    evidence:
+    - reference: doi:10.6084/m9.figshare.14546823.v1
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: The day-225 CO₂ amounts at 4 versus 14 °C were 118.855 versus 281.169 µg/g in S1P1 56–67
+        cm, 234.670 versus 553.759 in S3P1 82–91.5 cm, 175.311 versus 225.663 in S4P1 54–60 cm, and
+        123.989 versus 228.169 in S4P1 60–70 cm. The author workbook gives these paired values in
+        the Anaerobic incubation data sheet, column Y, rows 32/89, 20/77, 51/109 and 52/110. Values
+        were higher in the warmer arm for each interval.
+  - edge_id: peawanuck_mineral_methane
+    subject: peawanuck_mineral_temperature
+    predicate: yielded higher amounts at 14 °C of
+    object: peawanuck_mineral_ch4
+    evidence:
+    - reference: doi:10.6084/m9.figshare.14546823.v1
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: The day-225 CH₄ amounts at 4 versus 14 °C were 0.05401 versus 0.07968 µg/g in S1P1 56–67
+        cm, 1.07774 versus 10.02786 in S3P1 82–91.5 cm, 0.01530 versus 0.09514 in S4P1 54–60 cm,
+        and 0.11779 versus 0.64588 in S4P1 60–70 cm. The author workbook gives these paired values
+        in the Anaerobic incubation data sheet, column X, rows 32/89, 20/77, 51/109 and 52/110. It
+        gives one endpoint for each temperature and interval.
 curation_history:
 - timestamp: '2026-12-11T01:26:10Z'
   curator: codex-gpt-6
@@ -306,4 +379,10 @@ curation_history:
   action: REVISE_CAUSAL_GRAPH
   changes: Type the extractable mass as a quantitative response, encode its laboratory recovery,
     and add the layer-specific share of total organic carbon. Scientific review 20261218T021130Z-stordalen-2018-palsa-mineral-carbon-extraction.
+  llm_assisted: true
+- timestamp: '2026-12-19T10:45:22Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the temperature comparison on four depth-confirmed mineral-core intervals from
+    three Peawanuck palsas. Scientific review 20261219T104042Z-peawanuck-palsa-mineral-core-and-incubation-temperature.
   llm_assisted: true
