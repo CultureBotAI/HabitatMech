@@ -174,6 +174,134 @@ causal_graphs:
         displays repeated measurements as one mulched series and one bare-soil series.
         The text gives approximate low and high bare-soil readings of 5% and 30%.
         The calibration basis and number of independent plots were unreported.
+- graph_id: zurich_garden_plot_soil_substrate_respiration_and_field_biomass
+  title: Respiration and microbial biomass in soil from Zürich gardens
+  description: Soil from 170 garden plots released more CO₂-C on average with glucose
+    or cysteine than with water in a paired laboratory assay. Grass plots had lower
+    basal respiration and higher microbial biomass C than vegetable beds in the field
+    survey.
+  nodes:
+  - node_id: zurich_garden_owner
+    label: garden
+    node_type: HABITAT
+    grounding: ENVO:00000011
+  - node_id: zurich_garden_sites
+    label: Plot-composited soil from 85 Zürich gardens
+    node_type: HABITAT
+  - node_id: zurich_garden_panel
+    label: Carbon-substrate and water comparison in each plot soil
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: zurich_garden_gluc
+    label: Soil community respiration with glucose
+    node_type: COMMUNITY_PROCESS
+  - node_id: zurich_garden_cys
+    label: Soil community respiration with cysteine
+    node_type: COMMUNITY_PROCESS
+  - node_id: zurich_garden_inc
+    label: Basal respiration and cumulative soil carbon mineralization
+    node_type: COMMUNITY_PROCESS
+  - node_id: zurich_garden_cover_flux
+    label: Basal soil respiration across garden plot uses
+    node_type: COMMUNITY_PROCESS
+  - node_id: zurich_garden_cover_c
+    label: Soil microbial community biomass carbon across garden plot uses
+    node_type: COMMUNITY
+  edges:
+  - edge_id: zurich_garden_sites_edge
+    subject: zurich_garden_owner
+    predicate: has_field_sampled_example
+    object: zurich_garden_sites
+    evidence:
+    - reference: DOI:10.3389/fenvs.2018.00136
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Tresch et al., Methods §2.1 and Table S1. In March 2015 the investigators
+        sampled two plots in each of 85 Zürich gardens. Five 0–20 cm soil cores formed
+        one composite per plot, yielding 170 field samples from 42 allotment and 43
+        home gardens. The plots comprised 47 vegetable beds, 52 perennial flower or
+        berry plots and 71 grass plots.
+  - edge_id: zurich_garden_panel_edge
+    subject: zurich_garden_sites
+    predicate: supplied_soil_for
+    object: zurich_garden_panel
+    evidence:
+    - reference: DOI:10.3389/fenvs.2018.00136
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Tresch et al., Methods §2.4 and Table S2. Each plot composite supplied
+        soil for a five-hour carbon-substrate assay with a water-only reference. Each
+        condition had five technical repeats per plot. Colorimetric observations calibrated
+        against CO₂ evolution yielded the respiratory estimates. The carbon sources
+        contributing to the total gas evolved remained unresolved.
+  - edge_id: zurich_garden_gluc_edge
+    subject: zurich_garden_panel
+    predicate: showed_higher_mean_rate_with_glucose_for
+    object: zurich_garden_gluc
+    evidence:
+    - reference: DOI:10.3389/fenvs.2018.00136
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Table S4 and raw_data.csv, Gluc and H2O. Mean ± SE across 170 plot composites
+        was 5.67 ± 0.09 with glucose and 2.06 ± 0.08 with water, in µg CO₂-C per g
+        soil per hour. Matching the two entries within each plot gives a mean increase
+        of 3.6055 in those units. Glucose gave a higher rate in 169 plots and a lower
+        rate in one. These are descriptive comparisons.
+  - edge_id: zurich_garden_cys_edge
+    subject: zurich_garden_panel
+    predicate: showed_smaller_mean_increase_with_cysteine_for
+    object: zurich_garden_cys
+    evidence:
+    - reference: DOI:10.3389/fenvs.2018.00136
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Table S4 and raw_data.csv, Cys and H2O. Cysteine gave 2.56 ± 0.08 versus
+        2.06 ± 0.08 µg CO₂-C per g soil per hour with water, means ± SE across 170
+        plots. The mean within-plot difference was +0.4979. Cysteine gave a higher
+        rate in 139 plots and a lower rate in 31. These comparisons use plot-matched
+        material.
+  - edge_id: zurich_garden_inc_edge
+    subject: zurich_garden_sites
+    predicate: yielded_measurements_of
+    object: zurich_garden_inc
+    evidence:
+    - reference: DOI:10.3389/fenvs.2018.00136
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Methods §2.4, Table S4, raw_data.csv columns basal_respiration and Cmin.
+        In a separate incubation the one-week basal rate averaged 0.237 µg CO₂-C per
+        g soil per hour. Four-week cumulative mineralization averaged 0.153 g CO₂-C
+        per kg soil (170 plot composites). The water-only value of 2.06 belongs to
+        the five-hour substrate panel.
+  - edge_id: zurich_garden_cover_flux_edge
+    subject: zurich_garden_sites
+    predicate: had_lower_grass_than_vegetable_plot_values_for
+    object: zurich_garden_cover_flux
+    evidence:
+    - reference: DOI:10.3389/fenvs.2018.00025
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Tresch et al., A Gardener’s Influence on Urban Soil Quality, Table 3.
+        Vegetable, perennial herbaceous and grass plots had mean basal rates of 0.27
+        ± 0.02, 0.24 ± 0.02 and 0.22 ± 0.01 µg CO₂-C per g soil per hour, respectively.
+        Compared with vegetable beds, the grass estimate was −0.05 ± 0.02 (P = 0.02).
+        The herbaceous comparison had P = 0.44. Garden identity was a random effect,
+        and garden type and urban warming were covariates. Plot use was observed in
+        the field.
+  - edge_id: zurich_garden_cover_c_edge
+    subject: zurich_garden_sites
+    predicate: had_higher_grass_than_vegetable_plot_values_for
+    object: zurich_garden_cover_c
+    evidence:
+    - reference: DOI:10.3389/fenvs.2018.00025
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Tresch et al., A Gardener’s Influence on Urban Soil Quality, Table 3.
+        Mean microbial biomass C estimated by fumigation and extraction was 713.06
+        ± 41.4, 796.28 ± 36.9 and 888.72 ± 34.1 mg/kg in vegetable, perennial herbaceous
+        and grass plots. The estimated grass–vegetable difference was +157.13 ± 47.07
+        mg/kg (P = 0.01). The herbaceous comparison had P = 0.15. In the later raw-data
+        release, arithmetic means for the three cover groups were 687.02, 790.84 and
+        901.30 mg/kg. Both reports concern the same survey.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -219,4 +347,10 @@ curation_history:
   changes: Append the Brooklyn Botanic Garden surface-mulch comparison and soil moisture
     result, preserving the prior Wisley graph and PREGO attestation. Scientific review
     20261216T170708Z-brooklyn-botanic-garden-mulch.
+  llm_assisted: true
+- timestamp: '2026-12-19T04:06:48Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the Zürich garden survey with the matched substrate comparisons,
+    basal and cumulative release, and field plot-use models. Scientific review 20261219T040602Z-zurich-garden-soil-respiration-and-microbial-biomass.
   llm_assisted: true
