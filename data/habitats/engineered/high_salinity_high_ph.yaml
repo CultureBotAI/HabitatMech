@@ -19,6 +19,76 @@ source_attestations:
   source_label: High-salinity/high-pH
   source_path: Engineered > Bioreactor > High-salinity/high-pH
   notes: 3 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: haloalkaline_industrial_reactors_solution_chemistry_and_microbiome
+  title: Community diversity and solution chemistry across haloalkaline sulfur-removal
+    reactors
+  description: Microbial community profiles differed across samples from haloalkaline
+    industrial reactors. Alkalinity, sulfate and thiosulfate covaried with community
+    composition. Thirty common sequence variants accounted for most of the reads in
+    every sampled condition.
+  nodes:
+  - node_id: hair_owner
+    label: haloalkaliphilic bioreactor
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.7038eb7dcc
+  - node_id: hair_study
+    label: Eight full-scale haloalkaline industrial reactors and two runs of one pilot
+    node_type: HABITAT
+  - node_id: hair_between
+    label: Differences among bacterial community profiles
+    node_type: COMMUNITY
+  - node_id: hair_core
+    label: Sequence variants common across the sampled reactor conditions
+    node_type: COMMUNITY
+  - node_id: hair_chem
+    label: Measured alkalinity, sulfate and thiosulfate
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: hair_study_edge
+    subject: hair_owner
+    predicate: is exemplified by
+    object: hair_study
+    evidence:
+    - reference: DOI:10.1007/s00253-022-11771-y
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Gupta and colleagues compared samples from eight full-scale haloalkaline
+        biodesulfurization reactors with two runs from one pilot installation. They
+        analyzed three DNA extractions per sample.
+  - edge_id: hair_between_edge
+    subject: hair_study
+    predicate: differed in
+    object: hair_between
+    evidence:
+    - reference: DOI:10.1007/s00253-022-11771-y
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Across the ten sampled site or run conditions, bacterial community profiles
+        differed by Bray–Curtis distance (PERMANOVA F = 13.98, P = 0.001). Within-sample
+        Shannon diversity also differed among the samples (Kruskal–Wallis P = 0.001).
+  - edge_id: hair_core_edge
+    subject: hair_study
+    predicate: shared
+    object: hair_core
+    evidence:
+    - reference: DOI:10.1007/s00253-022-11771-y
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Of 444 observed amplicon sequence variants, 30 occurred in all sampled
+        conditions. Together these variants accounted for 72–90% of the relative sequence
+        abundance.
+  - edge_id: hair_chem_edge
+    subject: hair_chem
+    predicate: covaried with
+    object: hair_between
+    evidence:
+    - reference: DOI:10.1007/s00253-022-11771-y
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The survey reported associations with alkalinity (R² = 0.46), sulfate
+        (0.30) and thiosulfate (0.24), each P < 0.05. These statistics describe covariation
+        among samples in the redundancy analysis.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -48,3 +118,10 @@ curation_history:
     ambiguous, or names a host/disease/process rather than the defined habitat 'haloalkaliphilic
     bioreactor'; suppress automatic exact-synonym retention while preserving verbatim
     source provenance.
+- timestamp: '2026-12-19T03:37:08Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Record the measured differences among samples, the shared community and
+    the observed chemistry associations in the industrial sulfur-removal study. Scientific
+    review 20261219T033610Z-haloalkaline-reactor-community-across-industry-samples.
+  llm_assisted: true
