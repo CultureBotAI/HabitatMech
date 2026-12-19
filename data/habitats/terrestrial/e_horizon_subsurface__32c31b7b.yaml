@@ -352,6 +352,87 @@ causal_graphs:
         fraction in this profile. Both soil profiles were more than 95% sand. The
         percentages refer to separated fine material, and the study did not measure
         a carbon transport rate.
+- graph_id: amazon_e_mineralization_under_matric_potential
+  title: Carbon mineralization in water-adjusted E-horizon cores from an Amazonian
+    forest Podzol
+  description: Cores from two eluvial profiles released measurable CO₂ during a 68-day
+    incubation. Respiration per gram of soil showed no clear trend with imposed water
+    potential. The high release per gram of soil carbon differed across horizons in
+    the pooled analysis.
+  nodes:
+  - node_id: amazon_e_mineralization_soil
+    label: tropical forest soil E horizon
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.cd2c75c5f4
+  - node_id: amazon_e_mineralization_cores
+    label: Intact E-horizon cores at five matric potentials
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: amazon_e_mineralization_persoil
+    label: Cumulative respired carbon per gram of soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: amazon_e_mineralization_percarbon
+    label: Cumulative respired carbon per gram of soil carbon
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: amazon_e_mineralization_comparison
+    label: Horizon comparison across and within imposed matric potentials
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: amazon_e_mineralization_sampling
+    subject: amazon_e_mineralization_soil
+    predicate: provided material for
+    object: amazon_e_mineralization_cores
+    evidence:
+    - reference: DOI:10.5194/bg-23-1279-2026
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The investigators sampled the sandy waterlogged E horizon below the surface
+        organic horizon in forest Podzols near São Gabriel da Cachoeira, Amazonas.
+        The author response to the first referee identifies the sampling expedition
+        as taking place in the Amazon forest. The deposited E data contain cores from
+        p7 and o7 at 35 and 40 cm, respectively. Each of the five water-potential
+        groups contains one E observation from each of these two profiles. The paper
+        describes a planned three-profile design across horizons.
+  - edge_id: amazon_e_mineralization_soil_mass
+    subject: amazon_e_mineralization_cores
+    predicate: yielded measured amounts of
+    object: amazon_e_mineralization_persoil
+    evidence:
+    - reference: DOI:10.5281/zenodo.15824641
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At matric potentials of 0, −5, −31.6, −316 and −1585 kPa, the 68-day
+        cumulative respiration means were 0.570, 0.555, 0.270, 0.435 and 0.325 mg
+        CO₂-C per gram of E-horizon soil. These are arithmetic means recalculated
+        from the two profile rows per potential in Respiro_g_soil.csv. The experiment
+        used separate intact cores at each potential. Figure 2A and Results §3.1 report
+        no clear trend with matric potential.
+  - edge_id: amazon_e_mineralization_carbon_mass
+    subject: amazon_e_mineralization_cores
+    predicate: yielded normalized amounts of
+    object: amazon_e_mineralization_percarbon
+    evidence:
+    - reference: DOI:10.5281/zenodo.15824641
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Using each sample’s soil-carbon denominator, the corresponding 68-day
+        means were 261.89, 388.65, 142.18, 185.74 and 358.96 mg CO₂-C per gram of
+        E-horizon soil carbon. These are arithmetic means from p7 and o7 in Respiro_g_soilC.csv.
+        At −1585 kPa the individual values were 7.483 and 710.434. The two entries
+        measure different field profiles.
+  - edge_id: amazon_e_mineralization_contrast
+    subject: amazon_e_mineralization_percarbon
+    predicate: was compared in
+    object: amazon_e_mineralization_comparison
+    evidence:
+    - reference: DOI:10.5194/bg-23-1279-2026
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Across all five matric potentials, Nunan and colleagues reported significantly
+        more carbon mineralized per unit soil carbon in the E horizon than in the
+        other horizons (Figure 2B, P < 0.001). Within any one potential, the authors
+        found no significant difference among horizons on this basis. The E horizon
+        had low total soil carbon, reported as 2.3 mg/g. The pooled horizon test does
+        not establish a response to drying within the E horizon.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -449,4 +530,10 @@ curation_history:
   changes: Retain the earlier compositional measurements and add source-specific pooled
     and serial DOC results, the Char-100 null and the aluminium nitrate contrast.
     Scientific review 20261218T082143Z-ilha-comprida-tropical-e-horizon-dissolved-carbon.
+  llm_assisted: true
+- timestamp: '2026-12-19T03:59:40Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured 68-day E-horizon respiration at the five water potentials.
+    Scientific review 20261219T035903Z-cabeca-do-cachorro-e-horizon-carbon-mineralization.
   llm_assisted: true
