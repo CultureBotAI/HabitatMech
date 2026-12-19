@@ -37,6 +37,12 @@ curation_history:
   changes: Add the thermal conductivity contrasts and frost-heave observations in laboratory specimens
     of surface palsa peat from Vaisjeäggi. Scientific review 20261218T160511Z-vaisjeaggi-surface-palsa-peat-water-and-thermal-conductivity.
   llm_assisted: true
+- timestamp: '2026-12-19T01:11:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Kautokeino peat water-retention measurements and the distinct saturated-conductivity
+    observations in their identified horizons. Scientific review 20261219T010929Z-kautokeino-palsa-peat-water-retention.
+  llm_assisted: true
 causal_graphs:
 - graph_id: palsa_peat_ayala2025_litter_co2_response
   title: Total carbon dioxide production following sedge litter addition to Stordalen palsa peat
@@ -336,3 +342,78 @@ causal_graphs:
       supports: SUPPORT
       notes: Under the imposed temperature gradient the authors observed no frost heave and no ice
         lenses within the tested surface peat.
+- graph_id: kautokeino_peat_palsa_water_retention_and_conductivity
+  title: Water retention under suction in peat horizons from two Norwegian palsas
+  description: Wetzel, Fleige and Horn measured water retention in peat sampled from individual palsas
+    near Kautokeino, Norway. The surface and underlying peat of Palsa II held similar volumes of
+    water at saturation but diverged as suction increased. Constant-head measurements also showed
+    different saturated hydraulic conductivities among horizons.
+  nodes:
+  - node_id: kautokeino_peat_palsa_owner
+    label: peat palsa soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.4ea90c256b
+  - node_id: kautokeino_peat_palsa_horizons
+    label: Peat horizons above the ice in the Kautokeino palsas
+    node_type: HABITAT
+  - node_id: kautokeino_peat_palsa_water_ii
+    label: Palsa II surface and H1 water contents
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: kautokeino_peat_palsa_water_iii
+    label: Palsa III H1 and H2 water contents
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: kautokeino_peat_palsa_ksat
+    label: Saturated hydraulic conductivity by peat horizon
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: kautokeino_peat_palsa_suction
+    label: Applied suction in the peat retention measurements
+    node_type: EXPERIMENTAL_FACTOR
+  edges:
+  - edge_id: kautokeino_peat_palsa_material
+    subject: kautokeino_peat_palsa_owner
+    predicate: included the sampled
+    object: kautokeino_peat_palsa_horizons
+    evidence:
+    - reference: https://www.arlis.org/docs/vol1/ICOP/55700698/Pdf/Chapter_217.pdf
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Four palsas in the wetland between Kautokeino and Ávži in Finnmark supplied peat profiles
+        in late August 2000 and 2001. The hydraulic comparisons use identified organic horizons of
+        Palsas II and III above the segregated ice. The frozen source names peat in a palsa, and
+        its later medium annotation identifies peat soil.
+  - edge_id: kautokeino_peat_palsa_palsa_ii
+    subject: kautokeino_peat_palsa_suction
+    predicate: reduced
+    object: kautokeino_peat_palsa_water_ii
+    evidence:
+    - reference: https://www.arlis.org/docs/vol1/ICOP/55700698/Pdf/Chapter_217.pdf
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At Palsa II, samples from the surface O horizon (0–10 cm) retained 91.4, 37.3 and 26.1
+        vol% water at saturation, pF 1.8 and pF 2.5. H1 peat (10–19 cm) retained 86.6, 69.3 and 53.4
+        vol% at the same settings. The investigators used tension plates and pressure chambers. The
+        higher pF setting corresponds to greater suction.
+  - edge_id: kautokeino_peat_palsa_palsa_iii
+    subject: kautokeino_peat_palsa_suction
+    predicate: reduced
+    object: kautokeino_peat_palsa_water_iii
+    evidence:
+    - reference: https://www.arlis.org/docs/vol1/ICOP/55700698/Pdf/Chapter_217.pdf
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At Palsa III, H1 peat (15–35 cm) retained 82.3, 62.7 and 53.6 vol% water at saturation,
+        pF 1.8 and pF 2.5. Deeper H2 peat (35–65 cm) retained 85.4, 72.3 and 64.1 vol%. Each numbered
+        palsa is one field mound. The original gives no hydraulic specimen counts, dispersion or
+        test comparing these horizons.
+  - edge_id: kautokeino_peat_palsa_conductivity
+    subject: kautokeino_peat_palsa_horizons
+    predicate: differed in
+    object: kautokeino_peat_palsa_ksat
+    evidence:
+    - reference: https://www.arlis.org/docs/vol1/ICOP/55700698/Pdf/Chapter_217.pdf
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Separate constant-head measurements gave saturated hydraulic conductivity of 1,733 and
+        159 cm/day in the surface O and underlying H1 horizons of Palsa II, and 461 and 49 cm/day
+        in the H1 and H2 horizons of Palsa III. The tabulated values describe those particular horizons.
+        The four replicates per horizon in the Methods concern mechanical loading.
