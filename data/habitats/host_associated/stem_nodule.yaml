@@ -195,6 +195,88 @@ causal_graphs:
         the mid-cortex, it fell below the reported detection limit of about 0.0025%
         and remained below detection through the inner cortex and central infected
         tissue (Figure 3A).
+- graph_id: sahel_field_stem_nodule_nitrogenase_and_localization
+  title: Nitrogenase activity and resident bacteroids in stem nodules of field-grown
+    Sesbania
+  description: Seven flowering Sesbania rostrata plants from a flooded field each
+    contributed two nodulated stem segments and a separate root system. The segments
+    produced ethylene from acetylene, and stems from which nodules were removed produced
+    none. Microscopy independently localized bacteroids in stem-nodule cells.
+  nodes:
+  - node_id: sahel_field_stem_nodule_habitat
+    label: stem nodule
+    node_type: HABITAT
+    grounding: BTO:0001816
+  - node_id: sahel_field_stem_nodule_cells
+    label: Bacteroids observed in stem-nodule cells
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: sahel_field_stem_nodule_activity
+    label: Acetylene reduction by stem segments bearing nodules
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: sahel_field_stem_nodule_specific
+    label: Activity per gram of stem or root nodule tissue
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: sahel_field_stem_nodule_absent
+    label: No ethylene detected in the denodulated stem comparison
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: sahel_field_stem_nodule_localization
+    subject: sahel_field_stem_nodule_habitat
+    predicate: contained
+    object: sahel_field_stem_nodule_cells
+    evidence:
+    - reference: https://doi.org/10.1111/j.1574-6968.1981.tb06262.x
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Dreyfus and Dommergues examined Sesbania rostrata from a flooded field.
+        Figure 1B shows the bacteroid zone inside the stem-nodule cortex. Figure 1C
+        shows membrane-enclosed bacteroids in a host cell. Figure 1D shows bacteria
+        and chloroplasts together in inner-cortex cells near the bacteroid zone. The
+        images locate the symbionts within the organ. The paper gives no quantitative
+        cell density or number of imaged plants.
+  - edge_id: sahel_field_stem_nodule_segment_activity
+    subject: sahel_field_stem_nodule_habitat
+    predicate: contributed to
+    object: sahel_field_stem_nodule_activity
+    evidence:
+    - reference: https://doi.org/10.1111/j.1574-6968.1981.tb06262.x
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Seven flowering field plants each supplied an upper and lower one-metre
+        stem segment with the nodules attached and a separate root system. Mean ethylene
+        production from acetylene was 377 ± 33 and 170 ± 23 µmol per hour per upper
+        and lower segment, centred 1.5 and 0.5 m above the water. Root systems gave
+        42 ± 6 µmol per hour, and the combined total was 589 ± 35 per plant. The authors
+        do not define the printed uncertainties or report a paired test. Acetylene
+        reduction measures nitrogenase activity by proxy.
+  - edge_id: sahel_field_stem_nodule_specific_activity
+    subject: sahel_field_stem_nodule_activity
+    predicate: was expressed per nodule mass as
+    object: sahel_field_stem_nodule_specific
+    evidence:
+    - reference: https://doi.org/10.1111/j.1574-6968.1981.tb06262.x
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Table 1 reports 7.2, 7.8 and 2.4 g fresh nodule mass on the upper segment,
+        lower segment and root system, respectively. Activity normalized to nodule
+        mass in the same order was 53.0 ± 3.5, 22.6 ± 3.0 and 16.8 ± 1.3 µmol ethylene
+        per hour per gram. Table 1 footnote b specifies fresh nodule weight, consistent
+        with the mass column. The Results text calls the basis dry weight. The paper
+        supplies no independently measured nitrogen fixation rate for each gram of
+        tissue.
+  - edge_id: sahel_field_stem_nodule_denodulated_stem
+    subject: sahel_field_stem_nodule_activity
+    predicate: ceased after nodule removal in
+    object: sahel_field_stem_nodule_absent
+    evidence:
+    - reference: https://doi.org/10.1111/j.1574-6968.1981.tb06262.x
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The Table 1 caption reports no ethylene production from stems after nodule
+        removal. The paired upper and lower measurements on stems retaining their
+        nodules provide the active comparison. The original gives no separate replicate
+        count, detection threshold or dispersion for the denodulated stems. The comparison
+        attributes the stem-level activity to the attached nodules in this sample.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -218,4 +300,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the local oxygen response to a brief increase in light and the measured
     radial oxygen profile in attached stem nodules. Scientific review 20261217T082824Z-sesbania-stem-nodule-irradiance.
+  llm_assisted: true
+- timestamp: '2026-12-19T04:50:13Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add organ-specific ethylene production, nodule-removal evidence and microscopy
+    from the field stem nodules. Scientific review 20261219T044931Z-sahel-flooded-field-stem-nodule-activity.
   llm_assisted: true
