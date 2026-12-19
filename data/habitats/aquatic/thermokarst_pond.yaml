@@ -141,6 +141,103 @@ causal_graphs:
       notes: All eight surface-water estimates indicated uptake of N₂O, ranging from
         −11.76 to −2.49 µmol N m⁻² d⁻¹. The sign describes net diffusive exchange
         across the surface.
+- graph_id: nunavik_thermokarst_pond_water_bacterial_diversity
+  title: Bacterial diversity in Nunavik thermokarst pond water across valley, depth
+    and size fraction
+  description: Estimated bacterial richness differed between two valleys and between
+    water size fractions. The authors detected no corresponding Shannon or Simpson
+    diversity differences by valley, depth or fraction.
+  nodes:
+  - node_id: nkw_owner
+    label: thermokarst pond
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.19733b3f98
+  - node_id: nkw_water
+    label: Surface and bottom waters from seven thermokarst ponds
+    node_type: HABITAT
+  - node_id: nkw_samples
+    label: Water samples grouped by valley, depth and size fraction
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: nkw_community
+    label: Bacterial RNA sequence diversity across the sampled ponds
+    node_type: QUALITY
+  - node_id: nkw_valleys
+    label: Chao1 richness estimates across three valleys
+    node_type: QUALITY
+  - node_id: nkw_size
+    label: Chao1 richness estimates for the two water size fractions
+    node_type: QUALITY
+  - node_id: nkw_indices
+    label: Shannon and Simpson diversity indices
+    node_type: QUALITY
+  edges:
+  - edge_id: nkw_field_edge
+    subject: nkw_owner
+    predicate: was sampled as
+    object: nkw_water
+    evidence:
+    - reference: DOI:10.3389/fmicb.2015.00192
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Crevecoeur and colleagues sampled seven thermokarst ponds in three subarctic
+        valleys in Nunavik, Québec, during August 2012. The pond-water profiles included
+        surface and bottom waters.
+  - edge_id: nkw_group_edge
+    subject: nkw_water
+    predicate: contributed to
+    object: nkw_samples
+    evidence:
+    - reference: DOI:10.3389/fmicb.2015.00192
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors grouped observations by valley, depth and size fraction.
+        Their diversity table gives means with coefficients of variation in parentheses.
+        Depths and size fractions from a single pond are subsamples.
+  - edge_id: nkw_coverage_edge
+    subject: nkw_samples
+    predicate: yielded
+    object: nkw_community
+    evidence:
+    - reference: DOI:10.3389/fmicb.2015.00192
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Across the study, 112,479 bacterial marker sequences yielded 1,296 operational
+        taxonomic units after singletons were removed. The study examined RNA-based
+        community composition.
+  - edge_id: nkw_valley_edge
+    subject: nkw_samples
+    predicate: showed differences in
+    object: nkw_valleys
+    evidence:
+    - reference: DOI:10.3389/fmicb.2015.00192
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Mean Chao1 estimates were 210 in SAS, 224 in KWK and 170 in BGR. The
+        valley test gave P = 0.018. Only KWK and BGR differed in the reported Tukey
+        comparisons (P = 0.015). A valley-by-depth interaction was also detected (P
+        = 0.01).
+  - edge_id: nkw_fraction_edge
+    subject: nkw_samples
+    predicate: showed differences in
+    object: nkw_size
+    evidence:
+    - reference: DOI:10.3389/fmicb.2015.00192
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The large size fraction had a mean Chao1 estimate of 229 compared with
+        187 for the small fraction. The fraction term had P = 0.004. These are richness
+        estimates for fractions of the sampled water.
+  - edge_id: nkw_null_edge
+    subject: nkw_samples
+    predicate: showed no significant difference in
+    object: nkw_indices
+    evidence:
+    - reference: DOI:10.3389/fmicb.2015.00192
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Neither Shannon nor Simpson diversity showed a significant difference
+        by valley, depth or size fraction in the reported three-way analysis. The
+        Chao1 contrasts use a different index.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -187,4 +284,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add observed directions of diffusive gas exchange in five SAS2 ponds and
     the contemporaneous bare-peat comparison. Scientific review 20261216T201426Z-sas2-palsa-ponds-and-peat-gas-exchange.
+  llm_assisted: true
+- timestamp: '2026-12-19T05:30:25Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add valley, depth and water-fraction community comparisons with the separate
+    diversity-index results. Scientific review 20261219T052803Z-nunavik-thermokarst-pond-water-bacterial-communities.
   llm_assisted: true
