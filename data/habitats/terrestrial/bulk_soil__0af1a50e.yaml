@@ -248,6 +248,126 @@ causal_graphs:
         (PLFAs) in bulk soil from control and girdled plots. The aggregate marker
         profile showed no detectable separation between groups (ANOSIM R = −0.084,
         P = 0.817). The test applies to the relative marker profile as a whole.
+- graph_id: swiss_prealps_temperate_forest_bulk_soil_nitrogen_tracer_pools
+  title: Fate of ammonium and nitrate tracers in Swiss Prealps forest bulk soil
+  description: Following separate applications of labelled ammonium and nitrate in
+    a temperate alluvial forest, extractable tracer declined during the first day.
+    Recovery in microbial biomass showed little change over those hours. Over the
+    following year, more of each tracer was recovered in the soil nitrogen fraction
+    remaining after extractable and microbial nitrogen were subtracted.
+  nodes:
+  - node_id: pralp_owner
+    label: temperate forest bulk soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.452b64e218
+  - node_id: pralp_trial
+    label: Separate nitrogen tracer additions to calcareous forest soil
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: pralp_extractable
+    label: Label in extractable soil nitrogen
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: pralp_microbes
+    label: Label in microbial biomass nitrogen
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: pralp_nitrate
+    label: Extractable labelled nitrate after ammonium addition
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: pralp_residual
+    label: Calculated immobilized soil tracer over the first day
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: pralp_year
+    label: Calculated immobilized soil tracer after one year
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: pralp_depth
+    label: Tracer recovery by depth after one year
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: pralp_field_edge
+    subject: pralp_owner
+    predicate: was sampled following
+    object: pralp_trial
+    evidence:
+    - reference: DOI:10.2134/jeq2007.0563
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At 750 m in the Swiss Prealps, three plots each received labelled ammonium,
+        labelled nitrate, or water. Each tracer supplied 1.25 kg N/ha in a single
+        application. Three cores per plot and visit were composited by layer. Roots
+        and gravel were sorted from the soil. The 0–25 cm organo-mineral horizon supplied
+        the bulk-soil pools.
+  - edge_id: pralp_extractable_edge
+    subject: pralp_trial
+    predicate: was followed by a first-day decline in
+    object: pralp_extractable
+    evidence:
+    - reference: DOI:10.2134/jeq2007.0563
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: From hour 1 to hour 24, the extractable nitrogen pool fell from 50% to
+        5% of the applied ammonium label and from 60% to 12% of the applied nitrate
+        label. Extraction covered ammonium, nitrate and dissolved organic nitrogen.
+        Spatial variability was high and the estimated recovery across all sampled
+        pools at hour 1 was about 150%.
+  - edge_id: pralp_microbial_edge
+    subject: pralp_trial
+    predicate: supplied tracer to
+    object: pralp_microbes
+    evidence:
+    - reference: DOI:10.2134/jeq2007.0563
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At hour 1, microbial biomass contained 6% of the applied ammonium tracer
+        and 13% of the nitrate tracer. The authors detected no overall time effect
+        on microbial tracer recovery over the first day (P = 0.58). These pool measurements
+        do not resolve turnover within the microbial community.
+  - edge_id: pralp_nitrate_edge
+    subject: pralp_trial
+    predicate: yielded measurable
+    object: pralp_nitrate
+    evidence:
+    - reference: DOI:10.2134/jeq2007.0563
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In plots receiving labelled ammonium, 9% of the applied label appeared
+        in extractable nitrate by hour 1 and 3% remained in that pool at hour 24.
+        The labelled product supports nitrification. The experiment did not partition
+        production and subsequent nitrate loss into separate rates.
+  - edge_id: pralp_residual_edge
+    subject: pralp_trial
+    predicate: was followed by a first-day decrease in
+    object: pralp_residual
+    evidence:
+    - reference: DOI:10.2134/jeq2007.0563
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors calculated immobilized soil nitrogen by subtracting extractable
+        and microbial nitrogen from bulk soil nitrogen. Recovery in this residual
+        fell from 57% to 11% of the applied ammonium tracer and from 53% to 14% of
+        the applied nitrate tracer during the first day (time effect P = 0.03).
+  - edge_id: pralp_later_edge
+    subject: pralp_trial
+    predicate: was followed by higher one-year recovery in
+    object: pralp_year
+    evidence:
+    - reference: DOI:10.2134/jeq2007.0563
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Between day 1 and day 372, the calculated immobilized fraction increased
+        from 11% to 37% of applied ammonium label and from 14% to 38% of nitrate label.
+        Its calculation does not identify individual minerals, organic molecules or
+        binding mechanisms.
+  - edge_id: pralp_depth_edge
+    subject: pralp_trial
+    predicate: showed greater one-year tracer recovery in the shallower layer in
+    object: pralp_depth
+    evidence:
+    - reference: DOI:10.2134/jeq2007.0563
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: After one year, the 0–5 cm subhorizon held 34% of the applied ammonium
+        tracer and 32% of the nitrate tracer. Recovery at 5–25 cm was 6% and 9%, respectively.
+        These are percentages of the initial application from three replicate plots
+        per tracer.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -335,4 +455,10 @@ curation_history:
   changes: Represent the bulk-soil biomass C concentration as a measured environmental
     parameter and record the August and October station values against their own closed-canopy
     controls. Scientific review 20261218T061702Z-zhaotuan-temperate-forest-bulk-soil-biomass.
+  llm_assisted: true
+- timestamp: '2026-12-19T14:14:46Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the replicated soil-pool tracer results with separate time windows
+    and the operational definition of immobilization. Scientific review 20261219T141427Z-swiss-prealps-temperate-forest-bulk-soil-nitrogen-tracer.
   llm_assisted: true
