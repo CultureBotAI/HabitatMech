@@ -136,6 +136,86 @@ causal_graphs:
         fraction (P < 0.001 for each), with a week-by-position interaction (P < 0.05). Pore space
         was estimated by adding water to removed compost, with five determinations per sample. Disturbing
         the material during collection could change its pore space.
+- graph_id: flanders_commercial_compost_maturation_and_microbiome_diversity
+  title: Bacterial and fungal diversity during maturation of five commercial composts
+  description: Four of five batches had higher bacterial Shannon diversity after maturation. Fungal
+    diversity increased numerically in all five. The authors detected no significant within-batch
+    maturation effect for either marker.
+  nodes:
+  - node_id: flcc_owner
+    label: commercial compost
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.f9bc260cd7
+  - node_id: flcc_batches
+    label: Five commercial compost batches from facilities in Flanders
+    node_type: HABITAT
+  - node_id: flcc_maturation
+    label: Starting and matured material from each batch
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: flcc_bacteria
+    label: Bacterial Shannon diversity in 16S profiles
+    node_type: STATE
+  - node_id: flcc_fungi
+    label: Fungal Shannon diversity in ITS2 profiles
+    node_type: STATE
+  - node_id: flcc_profile
+    label: Fungal community composition in mature material
+    node_type: COMMUNITY
+  edges:
+  - edge_id: flcc_commercial_edge
+    subject: flcc_owner
+    predicate: was sampled from
+    object: flcc_batches
+    evidence:
+    - reference: DOI:10.3389/fmicb.2021.643679
+      evidence_source: OTHER
+      supports: SUPPORT
+      notes: Pot and colleagues studied five batches from five commercial facilities in Flanders.
+        Three supplied green-waste compost, one supplied vegetable, fruit and garden-waste compost,
+        and one supplied a mixture of those compost types.
+  - edge_id: flcc_storage_edge
+    subject: flcc_batches
+    predicate: were compared across
+    object: flcc_maturation
+    evidence:
+    - reference: DOI:10.3389/fmicb.2021.643679
+      evidence_source: OTHER
+      supports: SUPPORT
+      notes: The researchers sampled each batch on arrival at the test facility and again after maturation.
+        They took three DNA subsamples per compost sample. Starting material and matured material
+        came from the same batch.
+  - edge_id: flcc_bacterial_edge
+    subject: flcc_maturation
+    predicate: showed batch-specific values for
+    object: flcc_bacteria
+    evidence:
+    - reference: DOI:10.3389/fmicb.2021.643679
+      evidence_source: OTHER
+      supports: SUPPORT
+      notes: The mean bacterial Shannon index rose in batches 1–4 and fell in batch 5. In batch 5
+        it was approximately 5.1 initially and 4.6 after maturation. None of the within-batch diversity
+        contrasts reached significance.
+  - edge_id: flcc_fungal_edge
+    subject: flcc_maturation
+    predicate: showed numerically higher means in mature material for
+    object: flcc_fungi
+    evidence:
+    - reference: DOI:10.3389/fmicb.2021.643679
+      evidence_source: OTHER
+      supports: SUPPORT
+      notes: All five fungal Shannon means were higher after maturation. Batch 4 changed from approximately
+        1.8 to 4.8. The authors detected no significant within-batch differences.
+  - edge_id: flcc_batch_edge
+    subject: flcc_batches
+    predicate: differed in
+    object: flcc_profile
+    evidence:
+    - reference: DOI:10.3389/fmicb.2021.643679
+      evidence_source: OTHER
+      supports: SUPPORT
+      notes: Among the five mature batches, fungal community composition differed by batch (Bray–Curtis
+        PERMANOVA P < 0.001). The first two ordination axes explained 24.2% and 15.4% of variation.
+        The comparison uses subsamples and cannot separate facility from feedstock.
 curation_history:
 - timestamp: '2026-12-11T23:53:41Z'
   curator: codex-gpt-6
@@ -155,4 +235,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the 2016 West Marin windrow measurements of solid carbon-to-nitrogen ratio and estimated
     pore fraction. Scientific review 20261216T205326Z-west-marin-commercial-manure-compost.
+  llm_assisted: true
+- timestamp: '2026-12-19T04:17:14Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured field comparison from Pot et al. and preserve its sample-level limits.
+    Scientific review 20261219T041444Z-flanders-commercial-compost-maturation-assays.
   llm_assisted: true
