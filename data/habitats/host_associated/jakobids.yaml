@@ -15,6 +15,76 @@ source_attestations:
   source_label: Jakobids
   source_path: Host-associated > Protists > Excavata > Jakobids
   notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: zagora_jakobid_cytoplasmic_bacteria_and_dividing_forms
+  title: Bacteria in the cytoplasm of a desert-soil jakobid from Morocco
+  description: Microscopy of Moramonas marocensis from Moroccan desert soil showed
+    bacteria in the cytoplasm, including occasional dividing forms. The study also
+    measured host cell size.
+  nodes:
+  - node_id: zjcb_owner
+    label: jakobid-associated environment
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.e9c2acdad7
+  - node_id: zjcb_host
+    label: Moramonas marocensis isolated from desert soil near Zagora
+    node_type: TAXON
+  - node_id: zjcb_size
+    label: Measured length and width of the host cells
+    node_type: QUALITY
+  - node_id: zjcb_bacteria
+    label: Bacteria in the cytoplasm of the jakobid
+    node_type: TAXON
+  - node_id: zjcb_division
+    label: Dividing forms visible among the cytoplasmic bacteria
+    node_type: BIOLOGICAL_PROCESS
+  edges:
+  - edge_id: zjcb_study_edge
+    subject: zjcb_owner
+    predicate: was examined in
+    object: zjcb_host
+    evidence:
+    - reference: DOI:10.1098/rsob.150239
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The authors examined a free-living flagellate isolated from desert soil
+        collected near Zagora, Morocco, in March 2007. The observations were made
+        on the isolate. The linked GOLD study also concerns jakobids near Zagora,
+        but the reported coordinates differ and the accession does not identify this
+        species.
+  - edge_id: zjcb_measure_edge
+    subject: zjcb_host
+    predicate: had measured dimensions of
+    object: zjcb_size
+    evidence:
+    - reference: DOI:10.1098/rsob.150239
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The 50 host cells measured 7–13 µm long and 3–5 µm wide, with mean length
+        9.6 µm and mean width 4.3 µm. These are dimensions of the flagellate.
+  - edge_id: zjcb_location_edge
+    subject: zjcb_host
+    predicate: contained
+    object: zjcb_bacteria
+    evidence:
+    - reference: DOI:10.1098/rsob.150239
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Transmission electron microscopy showed bacteria in the host cytoplasm.
+        The figure distinguishes these intracellular bacteria from the separately
+        labelled food vacuole. The paper did not identify the bacteria in this panel
+        to species.
+  - edge_id: zjcb_observed_edge
+    subject: zjcb_bacteria
+    predicate: occasionally showed
+    object: zjcb_division
+    evidence:
+    - reference: DOI:10.1098/rsob.150239
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The investigators report occasional dividing forms among the cytoplasmic
+        bacteria. Figure 1h shows a constricted profile. The observation provides
+        neither a division rate nor the frequency of hosts carrying bacteria.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -44,3 +114,9 @@ curation_history:
     > Protists > Excavata > Jakobids' is context-dependent, ambiguous, or names a
     host/disease/process rather than the defined habitat 'jakobid-associated environment';
     suppress automatic exact-synonym retention while preserving verbatim source provenance.
+- timestamp: '2026-12-19T07:20:54Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add a microscopy-based example of cytoplasmic bacteria in a desert-soil
+    jakobid. Scientific review 20261219T071936Z-zagora-desert-soil-jakobid-and-cytoplasmic-bacteria.
+  llm_assisted: true
