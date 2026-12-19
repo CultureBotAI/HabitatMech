@@ -219,6 +219,102 @@ causal_graphs:
         On 28 July, the respective values were 48.06 and 36.71 mm/h. Appendix VI.1
         (p. 396) reports geometric means of plot means. Section 5.3.2 gives P < 0.05
         for the post-treatment pair.
+- graph_id: new_zealand_paired_pasture_irrigation_and_microbial_activity
+  title: Microbial biomass and activity in paired irrigated and unirrigated pastures
+    in New Zealand
+  description: Irrigated pasture soils had a lower fungal-to-bacterial lipid-marker
+    ratio and higher substrate-induced respiration and aerobic nitrogen mineralization.
+    Total microbial lipid biomass and basal respiration showed no significant paired
+    differences.
+  nodes:
+  - node_id: nzip_owner
+    label: pasture
+    node_type: HABITAT
+    grounding: ENVO:00000266
+  - node_id: nzip_pairs
+    label: Paired irrigated and unirrigated pasture topsoils
+    node_type: HABITAT
+  - node_id: nzip_biomass
+    label: Total microbial biomass estimated from phospholipid fatty acids
+    node_type: STATE
+  - node_id: nzip_ratio
+    label: Fungal-to-bacterial lipid-marker ratio
+    node_type: STATE
+  - node_id: nzip_basal
+    label: Basal soil respiration
+    node_type: STATE
+  - node_id: nzip_sir
+    label: Substrate-induced soil respiration
+    node_type: STATE
+  - node_id: nzip_aer
+    label: Aerobically mineralisable soil nitrogen
+    node_type: STATE
+  edges:
+  - edge_id: nzip_soil_edge
+    subject: nzip_owner
+    predicate: supplied
+    object: nzip_pairs
+    evidence:
+    - reference: DOI:10.1071/SR21149
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Lambie and colleagues compared 0–10 cm soils from nearby irrigated and
+        unirrigated areas at 28 intensively grazed sites. Fourteen sites were on each
+        island. The paired areas were within 100 m on the same soil and landform,
+        usually within the same farm.
+  - edge_id: nzip_biomass_edge
+    subject: nzip_pairs
+    predicate: showed no significant paired difference in
+    object: nzip_biomass
+    evidence:
+    - reference: DOI:10.1071/SR21149
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The mean within-site difference in total microbial phospholipid biomass
+        was nonsignificant, although the irrigated group had the higher overall median.
+  - edge_id: nzip_ratio_edge
+    subject: nzip_pairs
+    predicate: had a lower value under irrigation for
+    object: nzip_ratio
+    evidence:
+    - reference: DOI:10.1071/SR21149
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The fungal-to-bacterial lipid-marker ratio was lower in irrigated soil
+        in the paired analysis (P < 0.001). Absolute fungal biomass showed no significant
+        difference.
+  - edge_id: nzip_basal_edge
+    subject: nzip_pairs
+    predicate: showed no significant paired difference in
+    object: nzip_basal
+    evidence:
+    - reference: DOI:10.1071/SR21149
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The study detected no significant paired difference in basal soil respiration.
+        Overall medians were similar.
+  - edge_id: nzip_sir_edge
+    subject: nzip_pairs
+    predicate: had higher rates under irrigation for
+    object: nzip_sir
+    evidence:
+    - reference: DOI:10.1071/SR21149
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Substrate-induced respiration was significantly higher in soils from
+        irrigated areas. Figure 7b and the Results give different significance thresholds,
+        so this edge records the supported direction.
+  - edge_id: nzip_nitrogen_edge
+    subject: nzip_pairs
+    predicate: had higher values under irrigation for
+    object: nzip_aer
+    evidence:
+    - reference: DOI:10.1071/SR21149
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Aerobically mineralisable nitrogen was higher in soils from irrigated
+        pastures (paired difference P < 0.001). The assay measures mineralization
+        potential in collected soil.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -252,4 +348,10 @@ curation_history:
   changes: Append the 2001 Te Kowhai pasture field comparison of cattle occupancy
     and mown controls, with its measured soil porosity and unsaturated hydraulic conductivity.
     Scientific review 20261216T210454Z-te-kowhai-pasture-cattle-treading.
+  llm_assisted: true
+- timestamp: '2026-12-19T03:52:52Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured field comparison from Lambie et al. and preserve its sample-level
+    limits. Scientific review 20261219T035206Z-new-zealand-irrigation-and-pasture-soil-microbial-activity.
   llm_assisted: true
