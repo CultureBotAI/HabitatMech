@@ -415,8 +415,9 @@ causal_graphs:
     subject: agricultural_soil
     predicate: has management input
     object: nitrogen_fertilizer_management
-    description: Agricultural soil is managed through decisions about the amount,
-      chemical form, and timing of nitrogen fertilizer inputs.
+    description: Agricultural soil receives managed nitrogen inputs. The Jiangyan
+      and Guangde rice-field experiment compared equal total urea nitrogen supplied
+      at different times and positions.
     evidence:
     - reference: PMID:31543867
       notes: 'Norton and Ouyang 2019, management and concluding sections: land management
@@ -424,6 +425,15 @@ causal_graphs:
         not an experimental effect of the habitat identity.'
       supports: SUPPORT
       evidence_source: REVIEW
+    - reference: PMID:27861491
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Liu et al., Experiment 2, Methods and Figure 4. In the 2014 flooded rice
+        fields at Jiangyan and Guangde, four randomized blocks per site included an
+        unfertilized comparison and two urea regimens. Both fertilized arms received
+        225 kg N/ha over the season. One received 40%, 30% and 30% in successive applications.
+        The other received the entire dose once at 10 cm. This documents a management
+        input. Timing, placement and the initial amount varied together.
   - edge_id: fertilizer_controls_ammonium_availability
     subject: nitrogen_fertilizer_management
     predicate: controls
@@ -456,8 +466,9 @@ causal_graphs:
     subject: ammonium_availability
     predicate: can influence
     object: nitrifier_populations
-    description: Ammonium/ammonia supply can influence nitrifier growth and community
-      composition, depending on substrate concentration and soil conditions.
+    description: Ammonium supply can change the measured abundance and composition
+      of ammonia-oxidizer marker genes in soil. Marker abundance estimates a community
+      response without directly counting cell division.
     evidence:
     - reference: PMID:31543867
       notes: 'Norton and Ouyang 2019, substrate-supply section: ammonia availability
@@ -465,12 +476,26 @@ causal_graphs:
         can inhibit organisms. No monotonic response or universal lineage is asserted.'
       supports: SUPPORT
       evidence_source: REVIEW
+    - reference: PMID:19236445
+      supports: PARTIAL
+      evidence_source: LABORATORY
+      notes: Jia and Conrad, Figures 1C–D and 2, Giessen cropland soil collected at
+        40–50 cm. At day 56, the uninhibited ammonium-sulfate and no-added-N groups
+        had approximately 46,000 and 26,000 bacterial amoA copies/g dry soil, respectively.
+        Bacterial marker fingerprints also changed under ammonium addition. Archaeal
+        marker copies could increase even when net nitrate accumulation was suppressed.
+        Three incubation replicates were pooled for each molecular sample. The marker
+        error bars describe three technical determinations of that pool. The study
+        did not count growing cells.
   - edge_id: nitrifiers_carry_out_nitrogen_transformations
     subject: nitrifier_populations
     predicate: carries out
     object: microbial_nitrification
-    description: Microbial ammonia and nitrite oxidizers carry out nitrification,
-      including complete ammonia oxidizers capable of both steps.
+    description: Soil nitrifiers mediate microbial nitrification. In Giessen soil,
+      nitrate accumulation coincided with a bacterial ammonia-oxidizer marker response.
+      A separate topsoil tracer comparison linked inorganic carbon assimilation to
+      bacterial marker-bearing DNA during oxidation. The capacity of individual organisms
+      to complete both oxidation steps is supported here by a review.
     evidence:
     - reference: PMID:29398704
       notes: 'Kuypers, Marchant and Kartal 2018, ammonia- and nitrite-oxidation sections,
@@ -479,6 +504,18 @@ causal_graphs:
         biochemical support, not a measured flux in a particular field.'
       supports: SUPPORT
       evidence_source: REVIEW
+    - reference: PMID:19236445
+      supports: PARTIAL
+      evidence_source: LABORATORY
+      notes: Jia and Conrad, Figures 3 and 5. In a separate 0–20 cm Giessen soil comparison,
+        bacterial amoA-bearing DNA shifted into the heavy fraction with labelled carbon
+        dioxide during uninhibited ammonia oxidation. It remained in the light fraction
+        in the unlabelled and inhibited comparisons. Archaeal amoA-bearing DNA peaked
+        in light fractions. Nitrate accumulated in the uninhibited ammonium-amended
+        surface soil. The isotope traces carbon assimilation in a marker-bearing community,
+        not nitrogen oxidation by an individual cell. The experiments did not identify
+        the organisms responsible for nitrite oxidation or test complete nitrification
+        by one organism.
   - edge_id: ammonium_is_nitrification_substrate
     subject: ammonium_availability
     predicate: fuels
@@ -570,7 +607,7 @@ causal_graphs:
       supports: SUPPORT
       evidence_source: REVIEW
     - reference: DOI:10.1590/S0103-90162006000500011
-      notes: Fernandes et al., Piracicaba corn field, 2003–2004, Table 4. Four randomized
+      notes: 'Fernandes et al., Piracicaba corn field, 2003–2004, Table 4. Four randomized
         field blocks compared 30 or 60 kg N/ha at sowing with the balance of 120 kg
         N/ha applied later. A subplot within each plot received labelled ammonium
         sulfate. Across 120 days the estimated total nitrate passing 80 cm was 68.35
@@ -579,9 +616,12 @@ causal_graphs:
         0.05. The abstract reverses the order of the source-derived amounts. Nitrate
         concentrations were measured in soil solution. The authors estimated water
         flux from hydraulic gradients and conductivity, and calculated fertilizer-derived
-        nitrate from isotope enrichment. The depth-specific estimates show ammonium-derived
-        nitrogen leaving the upper profile. They do not measure gross nitrification
-        or groundwater delivery.
+        nitrate from isotope enrichment. Methods, pp. 486–487: the isotope measurement
+        used a distillate of soil-solution nitrogen. The paper does not report a nitrate-specific
+        separation or reduction before isotope analysis. The source-derived amounts
+        are the authors’ attribution. The measured nitrate concentrations and calculated
+        drainage loads do not independently establish the isotope composition of nitrate,
+        gross nitrification, or groundwater delivery.'
       supports: PARTIAL
       evidence_source: FIELD_STUDY
   - edge_id: nitrification_generates_nitrous_oxide
@@ -1074,4 +1114,12 @@ curation_history:
   changes: Add two partial primary laboratory evidence entries for labelled nitrogen
     in separately measured nitrite and nitrate, preserving their distinct units and
     sampling limits. Scientific review 20261218T211258Z-merklingsen-arable-soil-and-inorganic-nitrogen-tracers.
+  llm_assisted: true
+- timestamp: '2026-12-19T19:21:13Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Add a primary management-design example and two qualified soil-community
+    observations, qualify the Piracicaba isotope attribution, and retain review support
+    for complete nitrification and all reported primary measurements. Scientific review
+    20261219T192014Z-giessen-cropland-nitrogen-and-community-markers.
   llm_assisted: true
