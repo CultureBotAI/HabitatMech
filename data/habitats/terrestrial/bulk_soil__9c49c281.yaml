@@ -291,6 +291,118 @@ causal_graphs:
       supports: SUPPORT
       notes: Dissolved total nitrogen held 0.08–0.24% of the added tracer at the heath
         and 0.30–0.46% at the shrub site (site P < 0.001).
+- graph_id: daring_lake_bulk_tundra_soil_microbe_biomass_under_deepened_snow
+  title: Deepened snow and microbial biomass during thaw in Daring Lake bulk tundra
+    soil
+  description: Five snow fences increased winter snow depth and delayed melt. Bulk
+    tundra soil beneath the deeper snow had higher microbial biomass C, N and P across
+    the 17 sampling dates. The microbial C difference was largest late in thaw and
+    had subsided by the final three visits.
+  nodes:
+  - node_id: daring_snow_owner
+    label: tundra bulk soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.660a97fe3c
+  - node_id: daring_snow_organic
+    label: Bulk organic-layer soil from Daring Lake birch hummock tundra
+    node_type: HABITAT
+  - node_id: daring_snow_design
+    label: Field snow-fence and ambient-snow comparison
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: daring_snow_snow
+    label: Snow depth and date of complete melt
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: daring_snow_c
+    label: Microbial biomass carbon in thawing soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: daring_snow_n
+    label: Microbial biomass nitrogen in thawing soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: daring_snow_p
+    label: Microbial biomass phosphorus in thawing soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: daring_snow_sample
+    subject: daring_snow_owner
+    predicate: was sampled as
+    object: daring_snow_organic
+    evidence:
+    - reference: doi:10.1007/s10533-010-9426-5
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Buckeridge and Grogan sampled the organic layer of mesic birch hummock
+        tundra at Daring Lake, Northwest Territories. Sampling blocks included hummocks,
+        hollows and interhummocks. The organic layer averaged 5.3 cm thick (range
+        2.9–9 cm). Aboveground vegetation, litter and roots larger than 2 mm were
+        removed. The investigators homogenized the remaining bulk soil before measuring
+        microbial biomass.
+  - edge_id: daring_snow_plots
+    subject: daring_snow_organic
+    predicate: was compared under
+    object: daring_snow_design
+    evidence:
+    - reference: doi:10.1007/s10533-010-9426-5
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Five snow fences increased drifting snow. Five unfenced plots in similar
+        vegetation were more than 30 m from the fences. Each plot supplied soil on
+        Julian day 99 and every three days from day 130 through day 175 of 2007, for
+        17 dates. Repeated-measures ANOVA nested plot within treatment. The snow manipulation
+        changed winter insulation and melt timing together.
+  - edge_id: daring_snow_snow_effect
+    subject: daring_snow_design
+    predicate: changed
+    object: daring_snow_snow
+    evidence:
+    - reference: doi:10.1007/s10533-010-9426-5
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 1b and Results give mean peak snow depths of 31 cm on day 130
+        in ambient plots and 101 cm on day 136 in snow-fence plots. Complete melt
+        occurred on days 151 and 166, respectively. Mean snow depth differed between
+        treatments (P<0.0001).
+  - edge_id: daring_snow_carbon
+    subject: daring_snow_design
+    predicate: changed the late-thaw trajectory of
+    object: daring_snow_c
+    evidence:
+    - reference: doi:10.1007/s10533-010-9426-5
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Microbial biomass carbon was higher overall beneath deepened snow (F₁,₁₆₉=21,
+        P=0.0017), with a treatment-by-date interaction (P=0.0003). At the highest
+        fenced point, Fig. 4a shows approximately 13 versus 5–6 mg microbial C per
+        gram dry soil in fenced and ambient plots. Results assign the fenced peak
+        to day 160. The printed axis places the marker close to 165. By the final
+        three visits, microbial C was similar between treatments at relatively low
+        values. Bars show one SE.
+  - edge_id: daring_snow_nitrogen
+    subject: daring_snow_design
+    predicate: increased
+    object: daring_snow_n
+    evidence:
+    - reference: doi:10.1007/s10533-010-9426-5
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Deepened snow increased microbial biomass N across dates (F₁,₁₆₉=29,
+        P=0.0007). At the horizontal position of the fenced carbon peak, Fig. 4b shows
+        approximately 0.48 versus 0.22 mg microbial N per gram dry soil in fenced
+        and ambient plots. These point estimates illustrate the measured units. The
+        treatment test concerns the full time series.
+  - edge_id: daring_snow_phosphorus
+    subject: daring_snow_design
+    predicate: increased
+    object: daring_snow_p
+    evidence:
+    - reference: doi:10.1007/s10533-010-9426-5
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Across dates, microbial biomass P was higher under deepened snow (F₁,₁₆₉=14,
+        P=0.0056). The treatment-by-date interaction was significant (P=0.0003). Results
+        identify higher P under deepened snow on days 157 and 160. Near the carbon
+        peak, Fig. 4c shows approximately 0.23 versus 0.04 mg microbial P per gram
+        dry soil in fenced and ambient plots. These are fumigation-extraction estimates
+        without recovery corrections.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -368,4 +480,10 @@ curation_history:
   changes: Record the measured cumulative gas yield and both extractable soil nitrogen
     pools at three incubation temperatures. Identify the initial comparator, separate
     units and field and assay replication. Scientific review 20261218T065203Z-seida-bare-peat-carbon-and-nitrate.
+  llm_assisted: true
+- timestamp: '2026-12-19T11:34:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the field snow-fence measurements with their seasonal and replication
+    limits. Scientific review 20261219T113336Z-daring-lake-bulk-tundra-soil-and-experimental-snow.
   llm_assisted: true
