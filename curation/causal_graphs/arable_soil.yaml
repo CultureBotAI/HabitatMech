@@ -467,6 +467,78 @@ causal_graphs:
       notes: Cone penetration resistance over the 45 cm profile was 43% greater in the compacted
         treatment at Rock Springs. The comparison is relative to the noncompacted treatment at the
         same site.
+- graph_id: broadbalk_arable_soil_wheat_nitrate_and_dinitrogen_recovery
+  title: Wheat and nitrate-derived dinitrogen in Broadbalk arable soils
+  description: Wheat increased dinitrogen recovery from labelled nitrate in soil from the Broadbalk
+    high-nitrogen plot. The low-nitrogen and manure plot soils had no significant planted-versus-bare
+    difference.
+  nodes:
+  - node_id: broadbalk_denit_owner
+    label: arable soil
+    node_type: HABITAT
+    grounding: ENVO:00005742
+  - node_id: broadbalk_denit_trial
+    label: Wheat presence in labelled-nitrate-treated Broadbalk arable soils
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: broadbalk_denit_n2_n6
+    label: Dinitrogen nitrogen from nitrate in N6 arable soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: broadbalk_denit_n2_other
+    label: Dinitrogen nitrogen from nitrate in zero-nitrogen and farmyard-manure arable soils
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: broadbalk_denit_share
+    label: Nitrous oxide fraction of recovered gaseous nitrogen in N6 arable soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: broadbalk_denit_design_edge
+    subject: broadbalk_denit_owner
+    predicate: supplied soil for
+    object: broadbalk_denit_trial
+    evidence:
+    - reference: DOI:10.1038/s41598-020-72679-z
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Clark and colleagues moved the upper 20 cm of soil from three Broadbalk wheat plots
+        into a randomized glasshouse experiment. At each field plot, ten cores from each of three
+        subareas formed three composites. Planted and bare pots received labelled nitrate or water.
+        The isotope measurements below compare the nitrate-treated pots during four days in closed
+        chambers.
+  - edge_id: broadbalk_denit_n6_edge
+    subject: broadbalk_denit_trial
+    predicate: increased with wheat in N6 soil
+    object: broadbalk_denit_n2_n6
+    evidence:
+    - reference: DOI:10.1038/s41598-020-72679-z
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Figure 4d reports dinitrogen nitrogen recovered after adding labelled nitrate. For soil
+        from the plot receiving 288 kg N/ha annually (N6), the four-day mean was approximately 190
+        ng N/g dry soil without wheat and 1,130 ng N/g with wheat. The bars have distinct Tukey groups,
+        a and c (P = 0.05 criterion).
+  - edge_id: broadbalk_denit_other_edge
+    subject: broadbalk_denit_trial
+    predicate: showed no significant planting difference in
+    object: broadbalk_denit_n2_other
+    evidence:
+    - reference: DOI:10.1038/s41598-020-72679-z
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In the farmyard-manure plot soil the corresponding bare and planted means were both
+        about 180 ng N/g dry soil, both in group a. The zero-nitrogen plot gave approximately 290
+        and 550 ng N/g, with overlapping groups ab and bc. Neither within-soil comparison met the
+        figure’s significance criterion.
+  - edge_id: broadbalk_denit_share_edge
+    subject: broadbalk_denit_trial
+    predicate: decreased with wheat in N6 soil
+    object: broadbalk_denit_share
+    evidence:
+    - reference: DOI:10.1038/s41598-020-72679-z
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In N6 soil the mean nitrous oxide share of measured gaseous nitrogen fell from about
+        3.5% without wheat to about 0.9% with wheat. Figure 4e assigns groups b and a to these means.
+        The denominator is the sum of nitrous oxide nitrogen and dinitrogen nitrogen in the nitrate-treated
+        chambers.
 curation_history:
 - timestamp: '2026-12-11T21:41:23Z'
   curator: codex-gpt-6
@@ -515,4 +587,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the field compaction contrast for soil bulk density and penetrometer resistance in
     Arizona and Pennsylvania. Scientific review 20261218T235941Z-maize-root-cortex-and-compacted-field-soil.
+  llm_assisted: true
+- timestamp: '2026-12-19T02:16:13Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured denitrification products for the three Broadbalk arable soil origins
+    and their planted-versus-bare comparisons. Scientific review 20261219T021406Z-broadbalk-arable-soil-nitrate-and-denitrification.
   llm_assisted: true
