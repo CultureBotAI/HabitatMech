@@ -30,6 +30,12 @@ curation_history:
     and add the full dose response alongside the separate oxidizable-carbon measurement. Scientific
     review 20261218T081505Z-thai-muddy-clay-amendment-and-net-methane.
   llm_assisted: true
+- timestamp: '2026-12-19T02:58:06Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured field soil community richness and diversity at Dongzhaigang. Scientific
+    review 20261219T025546Z-dongzhaigang-field-muddy-soil-and-community-diversity.
+  llm_assisted: true
 causal_graphs:
 - graph_id: muddy_soil_phy2014_biochar_methane_response
   title: Methane accumulation and oxidizable carbon across five biochar rates in prepared paddy clay
@@ -342,3 +348,81 @@ causal_graphs:
       supports: SUPPORT
       notes: The shallow (5–6 cm) and deeper (10–12 cm) puddling treatments showed no significant
         difference in water percolation losses.
+- graph_id: dongzhaigang_mud_bacterial_community_by_soil_compartment
+  title: Bacterial community richness in root-adhering and nonadherent black muddy soil at Dongzhaigang
+  description: On 3 May 2021 the investigators sampled water-saturated black muddy soil around Bruguiera
+    gymnorrhiza at Dongzhaigang, Hainan. Per-sample bacterial richness and the reported diversity
+    summaries differed numerically with proximity to the roots. The across-host test found no significant
+    difference between the two exterior soil compartments.
+  nodes:
+  - node_id: dongzhaigang_mud_soil
+    label: muddy soil
+    node_type: HABITAT
+    grounding: ENVO:00005771
+  - node_id: dongzhaigang_mud_samples
+    label: Root-adhering and nonadherent muddy soil under Bruguiera gymnorrhiza
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: dongzhaigang_mud_otus
+    label: Bacterial operational taxonomic units per field soil sample
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: dongzhaigang_mud_richness
+    label: Compartment-level bacterial richness estimates
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: dongzhaigang_mud_diversity
+    label: Shannon and Simpson diversity in the sampled soil compartments
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: dongzhaigang_mud_setting_edge
+    subject: dongzhaigang_mud_soil
+    predicate: was sampled as
+    object: dongzhaigang_mud_samples
+    evidence:
+    - reference: PMID:37810771
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Sui and colleagues describe the soil supporting Bruguiera gymnorrhiza at Dongzhaigang
+        as black muddy soil containing decayed plant material and soaked by seawater year-round.
+        On 3 May 2021 they collected five biological replicates per host, each comprising five pooled
+        subsamples, and separated the soil adhering to the roots from the surrounding nonadherent
+        soil. Root interiors and the sandy or semi-muddy soils of the other hosts were separate samples.
+        The authors classified the mud by field appearance and gave no measured mud mass fraction.
+  - edge_id: dongzhaigang_mud_individual_edge
+    subject: dongzhaigang_mud_samples
+    predicate: had observed counts of
+    object: dongzhaigang_mud_otus
+    evidence:
+    - reference: PMID:37810771
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In Table S1, nonadherent soil samples BGN11–BGN15 had 1,751, 1,841, 1,791, 1,836 and
+        1,791 bacterial operational taxonomic units (OTUs). The five root-adhering soils BGS11–BGS15
+        had 1,582, 1,657, 1,550, 1,669 and 1,599 OTUs. Arithmetic means calculated from the printed
+        rows are 1,802 and 1,611.4 OTUs per composite, respectively. These counts refer to sequence-defined
+        groups in sampled soil. Each composite pooled five subsamples.
+  - edge_id: dongzhaigang_mud_group_edge
+    subject: dongzhaigang_mud_samples
+    predicate: had reported estimates of
+    object: dongzhaigang_mud_richness
+    evidence:
+    - reference: PMID:37810771
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table S2 gives compartment-level feature counts of 2,205 and 2,128 for nonadherent and
+        root-adhering soil, respectively. The corresponding Chao1 richness estimates were 2,398 and
+        2,341.0652, and the ACE estimates were 2,353.4254 and 2,288.8487. These entries summarize
+        the B. gymnorrhiza soil compartments and have a different denominator from the per-sample
+        OTU counts in Table S1. The table provides no compartment-specific uncertainty or significance
+        test.
+  - edge_id: dongzhaigang_mud_diversity_edge
+    subject: dongzhaigang_mud_samples
+    predicate: had reported values of
+    object: dongzhaigang_mud_diversity
+    evidence:
+    - reference: PMID:37810771
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table S2 reports Shannon diversity of 9.5320 in nonadherent and 8.7493 in root-adhering
+        B. gymnorrhiza soil, and Simpson indices of 0.9973 and 0.9939. Fig. 5 and the Results report
+        no significant difference between the two exterior compartments across all four hosts for
+        Shannon, Simpson, ACE or Chao1. That test pools multiple host and soil settings. The paper
+        gives no host-specific comparison P value for these two black-mud groups.
