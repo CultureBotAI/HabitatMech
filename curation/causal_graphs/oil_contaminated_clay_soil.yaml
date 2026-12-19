@@ -46,6 +46,12 @@ curation_history:
   changes: Add the Buena Vista clay density and 24-hour water observations with their measurement
     and replication limits. Scientific review 20261219T013540Z-buena-vista-vertisol-crude-oil-and-density.
   llm_assisted: true
+- timestamp: '2026-12-19T02:29:42Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the soil gas and bacterial measurements with their distinct comparators and limits.
+    Scientific review 20261219T022759Z-sergipe-oil-contaminated-clay-soil-respiration.
+  llm_assisted: true
 causal_graphs:
 - graph_id: oil_clay_li2021_amended_matrix_treatment
   title: Combined nutrient and surfactant treatment increases extractable petroleum loss in
@@ -324,3 +330,58 @@ causal_graphs:
         to 41.9%. The 2% and 4% heavy-crude treatments differed from the control (P < 0.0001). Visible
         surface water remained on some samples, particularly with heavy crude, and could increase
         the apparent field-capacity estimate.
+- graph_id: sergipe_oil_contaminated_clay_soil_respiration_and_bacterial_counts
+  title: Respiration and hydrocarbon-degrading bacteria in oil-contaminated clay soil from Sergipe
+  description: Supplemented portions evolved more carbon dioxide than the controls. The highest final
+    bacterial count was measured in vessel D2. Final bacterial counts for unamended controls were
+    unavailable.
+  nodes:
+  - node_id: sergipe_oil_owner
+    label: oil-contaminated clay soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.1987807a0b
+  - node_id: sergipe_oil_vessels
+    label: Laboratory comparison using oil-contaminated Sergipe clay soil
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: sergipe_oil_gas
+    label: Cumulative carbon dioxide from supplemented and unamended clay soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: sergipe_oil_count
+    label: Hydrocarbon-degrading bacterial count in supplemented vessel D2 at day 45
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: sergipe_oil_material_edge
+    subject: sergipe_oil_owner
+    predicate: supplied clay soil for
+    object: sergipe_oil_vessels
+    evidence:
+    - reference: DOI:10.1590/S1516-89132005000400031
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Baptista and colleagues homogenized oil-contaminated clay soil collected at three spots
+        in Sergipe, Brazil. Table 1 reports 9.7 ± 0.1 g total petroleum hydrocarbons per kg of soil.
+        Four portions received nitrogen and phosphorus together and two portions served as unamended
+        controls in a 45-day laboratory comparison.
+  - edge_id: sergipe_oil_resp_edge
+    subject: sergipe_oil_vessels
+    predicate: had greater cumulative carbon dioxide evolution after nutrient addition in
+    object: sergipe_oil_gas
+    evidence:
+    - reference: DOI:10.1590/S1516-89132005000400031
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At day 45, all four supplemented portions had evolved more carbon dioxide than either
+        unamended control. Figure 2 shows about 2,800–4,000 mg CO₂/kg soil for the supplemented portions
+        and about 1,550–1,900 mg/kg for the controls. These are cumulative quantities for individual
+        vessels.
+  - edge_id: sergipe_oil_counts_edge
+    subject: sergipe_oil_vessels
+    predicate: had a higher recoverable bacterial count than the starting soil in
+    object: sergipe_oil_count
+    evidence:
+    - reference: DOI:10.1590/S1516-89132005000400031
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Figure 4 plots the hydrocarbon-degrading bacterial count in dry soil. The highest of
+        the four day-45 counts was in D2, approximately 70,000 MPN/g. Table 1 reports 2,200 MPN/g
+        in the starting soil. The figure gives no final counts for the two unamended controls.
