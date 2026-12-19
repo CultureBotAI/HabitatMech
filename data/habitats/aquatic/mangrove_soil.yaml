@@ -330,6 +330,95 @@ causal_graphs:
         soil sampling at 56 hours and describes a subsequent 24-hour fumigation. The
         comparison is reported as an incubation endpoint with uncertain elapsed time.
         The 150-hour respiration series has a separate endpoint.
+- graph_id: florida_red_mangrove_intertidal_soil_sulfate_reduction
+  title: Potential sulfate reduction in red-mangrove fringe soils from two Florida
+    tidal forests
+  description: Intact red-mangrove surface soils from two tidal sites showed higher
+    potential sulfate reduction after both organic substrates and sulfate supply increased
+    in laboratory reactors. The earlier steady rate was reached sooner in soil from
+    South Hutchinson Island than in soil from Port of the Islands.
+  nodes:
+  - node_id: frms_owner
+    label: marine intertidal mangrove soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.abc3a7c55b
+  - node_id: frms_sites
+    label: Seaward red-mangrove fringe soils from two Florida tidal forests
+    node_type: HABITAT
+  - node_id: frms_pore
+    label: Field porewater salinity and pH in the sampled stands
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: frms_assay
+    label: Sequential solution change in intact surface-soil flow-through reactors
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: frms_time
+    label: Time to the initial steady sulfate reduction rate
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: frms_rate
+    label: Potential sulfate reduction derived from sulfate removal in the soil reactor
+    node_type: BIOLOGICAL_PROCESS
+  edges:
+  - edge_id: frms_sites_edge
+    subject: frms_owner
+    predicate: was sampled in
+    object: frms_sites
+    evidence:
+    - reference: DOI:10.3389/fmicb.2016.01855
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At Port of the Islands and South Hutchinson Island, Balk and colleagues
+        sampled the seaward intertidal fringes of mature Rhizophora mangle stands
+        in March 2009. They took the upper 0–2 cm of soil near aerial roots within
+        a 1 m² area in each stand. The neighboring Avicennia stands were supratidal,
+        and the North Hutchinson site was impounded.
+  - edge_id: frms_pore_edge
+    subject: frms_sites
+    predicate: had measured
+    object: frms_pore
+    evidence:
+    - reference: DOI:10.3389/fmicb.2016.01855
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Field porewater salinity was 38.5 g/L at Port of the Islands and 37.0
+        g/L at South Hutchinson Island in the red-mangrove stands. The reported pH
+        was 7.4 at both sites.
+  - edge_id: frms_assay_edge
+    subject: frms_sites
+    predicate: supplied intact soil to
+    object: frms_assay
+    evidence:
+    - reference: DOI:10.3389/fmicb.2016.01855
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The authors monitored the difference between sulfate in the inflow and
+        outflow through intact surface soil. They added acetate and lactate and doubled
+        inflowing sulfate from 4 to 8 mM in the same reactors after 90 hours. The
+        change reached the outlet later.
+  - edge_id: frms_time_edge
+    subject: frms_assay
+    predicate: showed site differences in
+    object: frms_time
+    evidence:
+    - reference: DOI:10.3389/fmicb.2016.01855
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Before the amended solution broke through, red-mangrove soil from Port
+        of the Islands reached the reported steady rate within 96 hours. Soil from
+        South Hutchinson Island reached it within 48 hours. These times describe the
+        incubated soil.
+  - edge_id: frms_rate_edge
+    subject: frms_assay
+    predicate: was followed by higher
+    object: frms_rate
+    evidence:
+    - reference: DOI:10.3389/fmicb.2016.01855
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: From the earlier to the later period, potential sulfate reduction increased
+        from 68 to 217 nmol S cm⁻³ h⁻¹ at Port of the Islands and from 73 to 257 at
+        South Hutchinson Island. Table 2 averages 96–144 hours and 160–198 hours.
+        The sequential design does not isolate carbon supply from sulfate concentration
+        or elapsed time.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -414,4 +503,10 @@ curation_history:
     residual. Specify their units, field replication, zone interaction and slope tests,
     and classify accumulated fine-root dry mass as a measured quantity. Scientific
     review 20261218T072332Z-twin-cays-peat-accretion-and-subsurface-change.
+  llm_assisted: true
+- timestamp: '2026-12-19T11:52:33Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the within-reactor sulfate-reduction measurements for the two intertidal
+    soils. Scientific review 20261219T114412Z-south-florida-intertidal-mangrove-soil-and-sulfate-reduction.
   llm_assisted: true
