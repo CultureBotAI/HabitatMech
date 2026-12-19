@@ -476,10 +476,12 @@ causal_graphs:
         the return to 0 kPa did not restore every metric fully. Film thickness, pinning forces,
         connectedness and community diversity are not encoded as separately isolated mediators.
 - graph_id: harvard_forest_soil_warming_horizon_carbon_stock
-  title: Long-term warming and carbon stocks in Harvard Forest soil
+  title: Long-term warming, microbial substrate use and carbon stocks in Harvard Forest soil
   description: The authors attributed a 31% decrease in forest-floor carbon stock to warming over
     26 years. Direct measurements detected no statistically significant stock change across the upper
-    30 cm of mineral soil.
+    30 cm of mineral soil. At year 12, field warming reduced the short-term respiratory response
+    to simple carbon substrates per gram of soil. The authors detected no warming effect after normalization
+    to microbial biomass.
   nodes:
   - node_id: hf26_soil_owner
     label: soil
@@ -494,6 +496,15 @@ causal_graphs:
   - node_id: hf26_soil_profile
     label: Contrast between measured forest-floor and upper mineral-soil carbon responses
     node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: hf26_soil_year12_treatment
+    label: Year-12 field warming and control treatments in the substrate assay
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: hf26_soil_mass_respiration
+    label: Soil-mass-normalized substrate-induced microbial respiration at year 12
+    node_type: BIOLOGICAL_PROCESS
+  - node_id: hf26_soil_biomass_respiration
+    label: Microbial-biomass-normalized substrate-induced respiration at year 12
+    node_type: BIOLOGICAL_PROCESS
   edges:
   - edge_id: hf26_soil_heat_edge
     subject: hf26_soil_owner
@@ -526,6 +537,47 @@ causal_graphs:
       supports: SUPPORT
       notes: Direct measurements detected forest-floor carbon loss. The authors found no statistically
         significant stock difference in the top 30 cm of underlying mineral soil.
+  - edge_id: hf26_soil_year12_treatment_edge
+    subject: hf26_soil_owner
+    predicate: has_studied_treatment
+    object: hf26_soil_year12_treatment
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2008.07.020
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Frey et al., Methods and Table 1, p. 2905. At the same Harvard Forest warming experiment,
+        six blocks each contained one randomly assigned heated plot (+5 °C), unpowered cable control
+        and undisturbed control. Four soil cores from each plot were separated into organic horizon
+        and upper 10 cm of mineral soil and pooled within plot and horizon, yielding 36 composites
+        from 18 plots at year 12. The two controls did not differ significantly. Table 1 shows the
+        undisturbed control and heated soil.
+  - edge_id: hf26_soil_mass_respiration_edge
+    subject: hf26_soil_year12_treatment
+    predicate: decreases
+    object: hf26_soil_mass_respiration
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2008.07.020
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: Frey et al., Table 1, p. 2905 and Results, p. 2906. Following 12 years of field warming,
+        short-term substrate-induced CO₂-C release per gram of soil averaged 45% lower for carbohydrates,
+        41% lower for amino acids and 35% lower for carboxylic acids in heated plots. Each published
+        substrate-class comparison had P < 0.0001. The assay measured the respiratory response of
+        soil portions to added substrates. The 25 substrates and two sampled horizons within a plot
+        are not independent field replicates. No treatment-by-horizon interaction was detected.
+  - edge_id: hf26_soil_biomass_respiration_edge
+    subject: hf26_soil_year12_treatment
+    predicate: had no detected effect on
+    object: hf26_soil_biomass_respiration
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2008.07.020
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: Frey et al., Results, p. 2906. After normalizing the substrate-induced respiratory response
+        for differences in microbial biomass, the authors detected no overall warming effect (P =
+        0.4667). They did not report separate biomass-normalized estimates for each substrate class.
+        This comparison does not establish a per-cell response, physiological adaptation or mediation
+        of the year-26 carbon stock change.
 - graph_id: xian_loess_soil_pressure_under_field_inundation
   title: Depth-resolved soil pressure during and after field inundation at Xi’an
   description: During inundation, pressure rose by different amounts at different depths in each
@@ -967,4 +1019,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the La Cage pore measurements and controlled native and tracer-derived carbon results
     to the soil record. Scientific review 20261219T192305Z-la-cage-soil-pore-geometry-and-carbon-mineralization.
+  llm_assisted: true
+- timestamp: '2026-12-19T20:09:51Z'
+  curator: codex-gpt-6
+  action: CORRECT_CAUSAL_GRAPH
+  changes: Add the year-12 respiratory response and its biomass-normalized comparison to the Harvard
+    Forest warming graph. Scientific review 20261219T200819Z-harvard-forest-soil-warming-and-microbial-carbon-use.
   llm_assisted: true
