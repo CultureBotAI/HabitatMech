@@ -366,9 +366,11 @@ causal_graphs:
         under lichen crust, in nmol of fluorophore released per gram per hour. The source reports
         no significant difference among moss, cyanobacterial and physical crusts for this comparison.
 - graph_id: tabernas_physical_soil_crust_rainfall_and_cyanobacterial_cover
-  title: Rain exclusion and cyanobacterial cover on physical soil crust in the Tabernas Desert
-  description: Cover on initially physical crust fell over three years in rain-excluded plots. Neither
-    ambient nor watered plots had a significant within-arm change.
+  title: Rainfall treatments, cyanobacterial cover and carbon dioxide exchange on physical soil crust
+    in the Tabernas Desert
+  description: Cyanobacterial cover fell in rain-excluded plots over three years. The treatment comparisons
+    for whole-crust net photosynthesis and dark respiration each shared a significance group across
+    the three rainfall regimes.
   nodes:
   - node_id: tab_phy_owner
     label: physical soil crust
@@ -383,6 +385,16 @@ causal_graphs:
   - node_id: tab_phy_reference
     label: Cyanobacterial cover in the ambient and additional-water plots
     node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: tab_phy_net
+    label: Net photosynthesis of the initially physical crust
+    node_type: COMMUNITY_PROCESS
+    description: Net carbon dioxide exchange in the transparent chamber under ambient light, including
+      respiratory losses.
+  - node_id: tab_phy_respiration
+    label: Dark respiration of the initially physical crust
+    node_type: COMMUNITY_PROCESS
+    description: Whole-crust carbon dioxide exchange in the darkened chamber, recorded immediately
+      after the light measurement.
   edges:
   - edge_id: tab_phy_material_edge
     subject: tab_phy_owner
@@ -420,6 +432,36 @@ causal_graphs:
         about 20% in 2018 and 16% in 2021. In the watered plots it was about 26% and 20%, respectively.
         Figure 1 gives means and 95% confidence intervals and marks neither within-treatment change
         as significant.
+  - edge_id: tab_phy_net_across_treatments
+    subject: tab_phy_rain
+    predicate: showed no significant treatment difference in
+    object: tab_phy_net
+    evidence:
+    - reference: DOI:10.1017/dry.2025.5
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 2, top Physical panel, and Results, Changes in CO₂ fluxes. Across ten campaigns
+        over three years, the ambient, doubled-rainfall and rain-exclusion arms shared group a for
+        net photosynthesis measured in the light. At the final January 2021 visit the watered mean
+        lay just above zero and the other two means below zero. The treatment comparison detected
+        no difference at the authors’ 0.05 threshold. Each arm had six plots. Symbols are date-specific
+        means with 95% intervals; the letters compare treatments across the physical-crust series.
+        Positive flux denotes net CO₂ uptake.
+  - edge_id: tab_phy_dark_across_treatments
+    subject: tab_phy_rain
+    predicate: showed no significant treatment difference in
+    object: tab_phy_respiration
+    evidence:
+    - reference: DOI:10.1017/dry.2025.5
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 3, top Physical panel, and Results, Changes in CO₂ fluxes. Dark-chamber respiration
+        had the same group a for all three water treatments across the three-year physical-crust
+        series. This comparison detected no treatment difference at the authors’ 0.05 threshold.
+        Negative flux denotes CO₂ loss. Each dark measurement followed the light measurement on the
+        same plot. Five consecutive readings made one record and six plots per treatment were revisited
+        in ten campaigns. The panel supplies no date-specific pairwise P values or cyanobacteria-specific
+        rates.
 curation_history:
 - timestamp: '2026-12-11T01:58:51Z'
   curator: codex-gpt-6
@@ -468,4 +510,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the field comparison for physical-crust plots with the treatment and year contrasts
     shown in Figure 1. Scientific review 20261219T023516Z-tabernas-physical-soil-crust-rain-exclusion-and-cyanobacterial-cover.
+  llm_assisted: true
+- timestamp: '2026-12-19T17:33:57Z'
+  curator: codex-gpt-6
+  action: EXTEND_CAUSAL_GRAPH
+  changes: Retain the cover measurements and add the treatment comparisons for intact physical-crust
+    net photosynthesis and dark respiration. Scientific review 20261219T173319Z-tabernas-physical-crust-treatment-and-carbon-exchange.
   llm_assisted: true
