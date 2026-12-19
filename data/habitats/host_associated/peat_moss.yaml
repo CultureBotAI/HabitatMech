@@ -188,6 +188,101 @@ causal_graphs:
       notes: At 200 mm below the moss tips, species with larger hyaline-cell pores
         or greater summed pore area retained more water in their capitula in the authors’
         trait analysis.
+- graph_id: marcell_moss_shoot_microbiomes_and_field_warming
+  title: Moss-associated microbial diversity along a field warming gradient at Marcell
+  description: Microbial diversity of living moss declined with warming in both years.
+    A 2016 test detected no significant relationship with diazotroph marker abundance.
+    A separate 2017 isotope assay measured decreased nitrogen incorporation by the
+    moss-associated assemblage.
+  nodes:
+  - node_id: sprm_owner
+    label: peat moss-associated environment
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.7f57b82cab
+  - node_id: sprm_green
+    label: Living green Sphagnum shoots collected from bog hollows
+    node_type: HABITAT
+  - node_id: sprm_warming
+    label: Whole-ecosystem warming and average June plot temperature
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: sprm_diversity
+    label: Shannon diversity of the shoot-associated SSU rRNA community
+    node_type: QUALITY
+  - node_id: sprm_marker
+    label: Abundance of the shoot-associated diazotroph marker in 2016
+    node_type: QUALITY
+  - node_id: sprm_fixation
+    label: Nitrogen isotope incorporation into moss-associated material in 2017
+    node_type: BIOLOGICAL_PROCESS
+  - node_id: sprm_enclosure
+    label: Ambient-temperature comparison of enclosed and open plots in 2016
+    node_type: EXPERIMENTAL_FACTOR
+  edges:
+  - edge_id: sprm_material_edge
+    subject: sprm_owner
+    predicate: was represented by
+    object: sprm_green
+    evidence:
+    - reference: DOI:10.1111/gcb.14715
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Investigators sampled living green shoot segments from hollows dominated
+        by Sphagnum fallax. The other locally occurring species, S. angustifolium,
+        could be difficult to distinguish in the field.
+  - edge_id: sprm_design_edge
+    subject: sprm_green
+    predicate: was sampled across
+    object: sprm_warming
+    evidence:
+    - reference: DOI:10.1111/gcb.14715
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The experiment used five warming levels. Researchers sampled ten plots
+        in June 2016 and five ambient-CO₂ plots in June 2017, then averaged individual
+        measurements within plots.
+  - edge_id: sprm_diversity_edge
+    subject: sprm_warming
+    predicate: was inversely related to
+    object: sprm_diversity
+    evidence:
+    - reference: DOI:10.1111/gcb.14715
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 2 reports Pearson r = −0.68 (P = 0.0311) in 2016 and r = −0.96
+        (P = 0.0099) in 2017 for overall microbial diversity. These comparisons use
+        ten and five plot means, respectively.
+  - edge_id: sprm_marker_edge
+    subject: sprm_warming
+    predicate: showed no significant relationship with
+    object: sprm_marker
+    evidence:
+    - reference: DOI:10.1111/gcb.14715
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The 2016 quantitative marker assay detected no significant change in
+        diazotroph abundance across the warming gradient (r = −0.45, P = 0.188).
+  - edge_id: sprm_isotope_edge
+    subject: sprm_warming
+    predicate: was inversely related to
+    object: sprm_fixation
+    evidence:
+    - reference: DOI:10.1111/gcb.14715
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In 2017 nitrogen isotope incorporation was approximately 50% lower in
+        the three warmer treatments than in the two cooler treatments. The five treatment
+        means gave r = −0.93 and P = 0.02. The measurement applies to the moss-associated
+        assemblage.
+  - edge_id: sprm_control_edge
+    subject: sprm_enclosure
+    predicate: showed no significant difference in
+    object: sprm_diversity
+    evidence:
+    - reference: DOI:10.1111/gcb.14715
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At ambient temperature in 2016 the study detected no significant enclosure
+        effect on SSU rRNA alpha diversity (P = 0.51).
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -245,4 +340,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the water-table experiment and the leaf-trait comparison to the peat
     moss-associated habitat. Scientific review 20261216T155243Z-peat-moss-capitulum-drawdown.
+  llm_assisted: true
+- timestamp: '2026-12-19T04:54:15Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured field comparison from Carrell et al. and preserve its
+    sample-level limits. Scientific review 20261219T045335Z-marcell-peat-moss-community-and-whole-ecosystem-warming.
   llm_assisted: true
