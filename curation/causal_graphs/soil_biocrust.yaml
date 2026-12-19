@@ -476,6 +476,97 @@ causal_graphs:
         and 0.25 m/s on loam and 0.30, 0.24 and 0.18 m/s on sand. The Results define onset at a sediment
         flux of 0.1 g per metre per second and the table footnote gives 0.01. These are the published
         velocity estimates.
+- graph_id: el_espartal_biocrust_watering_schedule_and_carbon_exchange
+  title: Watering schedule and carbon dioxide exchange in lichen-covered soil cores from El Espartal
+  description: With equal cumulative water, the cores receiving a larger pulse every third day had
+    lower mean net carbon dioxide uptake and dark respiration than the daily-watered cores. The authors
+    detected no flux difference on days when both groups were watered.
+  nodes:
+  - node_id: esbc_owner
+    label: soil biocrust
+    node_type: HABITAT
+    grounding: ENVO:01000910
+  - node_id: esbc_cores
+    label: Intact soil cores dominated at the surface by Diploschistes diacapsis
+    node_type: HABITAT
+  - node_id: esbc_water
+    label: 15 mm of water every third day compared with 5 mm daily
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: esbc_net
+    label: Lower mean daytime net carbon dioxide uptake
+    node_type: BIOLOGICAL_PROCESS
+  - node_id: esbc_dark
+    label: Lower mean dark respiration
+    node_type: BIOLOGICAL_PROCESS
+  - node_id: esbc_gross
+    label: Lower estimated gross photosynthesis
+    node_type: BIOLOGICAL_PROCESS
+  - node_id: esbc_shared
+    label: No detected flux difference on shared watering days
+    node_type: QUALITY
+  edges:
+  - edge_id: esbc_cores_edge
+    subject: esbc_owner
+    predicate: was represented by
+    object: esbc_cores
+    evidence:
+    - reference: DOI:10.7717/peerj.5904
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: The 12 soil cores came from El Espartal near Madrid. Diploschistes diacapsis covered
+        80–100% of their surfaces. The crust and underlying soil remained together.
+  - edge_id: esbc_water_edge
+    subject: esbc_cores
+    predicate: were subjected to
+    object: esbc_water
+    evidence:
+    - reference: DOI:10.7717/peerj.5904
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: At Móstoles, both schedules supplied 60 mm over 12 days in early spring. Each schedule
+        had six cores. Five provided gas exchange measurements and one provided soil temperature.
+  - edge_id: esbc_net_edge
+    subject: esbc_water
+    predicate: reduced
+    object: esbc_net
+    evidence:
+    - reference: DOI:10.7717/peerj.5904
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: Mean daytime net uptake was 0.35 versus 0.56 µmol CO₂ m⁻² s⁻¹ under the less and more
+        frequent schedules, respectively. Both means reproduce from the 170 light measurements per
+        schedule on five cores.
+  - edge_id: esbc_dark_edge
+    subject: esbc_water
+    predicate: reduced
+    object: esbc_dark
+    evidence:
+    - reference: DOI:10.7717/peerj.5904
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: Across the measurement period, the authors report 13 ± 7% lower dark respiration under
+        the less frequent schedule. The opaque chamber covered the entire soil core.
+  - edge_id: esbc_gross_edge
+    subject: esbc_water
+    predicate: reduced
+    object: esbc_gross
+    evidence:
+    - reference: DOI:10.7717/peerj.5904
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: The reported gross photosynthetic rate was 24 ± 8% lower under the less frequent schedule.
+        The authors calculated it from paired light and dark measurements on each core.
+  - edge_id: esbc_shared_edge
+    subject: esbc_water
+    predicate: showed
+    object: esbc_shared
+    evidence:
+    - reference: DOI:10.7717/peerj.5904
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: On days when both groups received water, the study detected no between-group difference
+        in net uptake (P = 0.391), dark respiration (P = 0.635) or estimated gross photosynthesis
+        (P = 0.909).
 curation_history:
 - timestamp: '2026-12-10T11:13:45Z'
   curator: codex-gpt-6
@@ -511,4 +602,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the measured effects of experimental crust disturbance on flux and erosion thresholds
     at the two Australian field sites. Scientific review 20261218T154501Z-mallee-cliffs-and-tapio-soil-biocrust-wind-erosion.
+  llm_assisted: true
+- timestamp: '2026-12-19T08:16:00Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the early-spring watering treatment, its whole-core flux response and the shared-watering-day
+    comparison. Scientific review 20261219T081552Z-el-espartal-biocrust-watering-and-carbon-exchange.
   llm_assisted: true
