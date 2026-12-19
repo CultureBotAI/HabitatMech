@@ -301,6 +301,100 @@ causal_graphs:
       notes: Direct counts from the surface sediment averaged (1.1 ± 0.3) × 10⁹ cells per cm³. This
         endpoint concerns the bulk sample. The paper estimated cells per grain through additional
         geometric calculations.
+- graph_id: czolpino_terrestrial_dune_sand_respiration_after_hydration
+  title: Respiration and bacterial marker abundance after hydration of bare dune sand from Czołpino
+  description: Hydrated native dune sand released more CO₂ than the combusted reference during the
+    first five days on average in two laboratory experiments. A separate container showed an increase
+    over time in bacterial marker concentration in the upper layer, with no detectable increase in
+    the lower layer.
+  nodes:
+  - node_id: czolpino_dune_sand
+    label: sand
+    node_type: HABITAT
+    grounding: ENVO:01000017
+  - node_id: czolpino_dune_design
+    label: Laboratory hydration experiments with field-collected dune sand
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: czolpino_dune_five
+    label: Whole-sand respiration estimated from CO₂ efflux in the 5-cm experiment
+    node_type: COMMUNITY_PROCESS
+  - node_id: czolpino_dune_eight
+    label: Whole-sand respiration estimated from CO₂ efflux in the 8-cm experiment
+    node_type: COMMUNITY_PROCESS
+  - node_id: czolpino_dune_upper
+    label: Resident bacterial community of the upper sand layer
+    node_type: COMMUNITY
+  - node_id: czolpino_dune_lower
+    label: Resident bacterial community of the lower sand layer
+    node_type: COMMUNITY
+  edges:
+  - edge_id: czolpino_dune_design_edge
+    subject: czolpino_dune_sand
+    predicate: supplied the sampled material for
+    object: czolpino_dune_design
+    evidence:
+    - reference: doi:10.1029/2021JG006404
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Rychert et al. sampled bare mobile quartz dune sand at Czołpino on the Polish Baltic
+        coast. Plants and biological crust did not stabilize the sand. Fine (100–250 µm) and medium
+        (250–500 µm) sand comprised 26% and 74% of the material, respectively. Organic matter was
+        0.11 ± 0.02% (SD). The authors air-dried and sieved the sand and stored it for ten months
+        before the laboratory experiments. Methods §2.1–2.2. Two laboratory experiments hydrated
+        the stored native dune sand and compared its CO₂ efflux to simultaneously hydrated, previously
+        combusted sand. The 5-cm experiment used five native and two control containers. The 8-cm
+        experiment used four native and three control containers. A third experiment followed the
+        bacterial community in one separate 8-cm sand column.
+  - edge_id: czolpino_dune_five_edge
+    subject: czolpino_dune_design
+    predicate: yielded elevated early control-corrected gas release in estimates of
+    object: czolpino_dune_five
+    evidence:
+    - reference: doi:10.1029/2021JG006404
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Results §3.2. For 5-cm sand layers, the mean control-corrected CO₂ efflux over the first
+        five days was 63.6 mg CO₂ m⁻² d⁻¹. The day 1, 3 and 5 means were 100 ± 32, 99 ± 21 and 77
+        ± 13 mg CO₂ m⁻² d⁻¹ (SD). Days 2, 4 and 6–10 did not differ significantly from zero. The
+        same five native and two combusted-control containers were followed for ten days.
+  - edge_id: czolpino_dune_eight_edge
+    subject: czolpino_dune_design
+    predicate: yielded elevated early control-corrected gas release in estimates of
+    object: czolpino_dune_eight
+    evidence:
+    - reference: doi:10.1029/2021JG006404
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Figure 1 and Results §3.2. For 8-cm sand layers the first five days averaged 67.6 mg
+        CO₂ m⁻² d⁻¹ after subtraction of combusted controls. The day 2 mean was about 90 and the
+        day 14 mean about 14 mg CO₂ m⁻² d⁻¹. Day 14 did not differ significantly from zero. Four
+        native and three control containers supplied the repeated daily measurements. The tests shown
+        concern individual corrected rates relative to zero.
+  - edge_id: czolpino_dune_upper_edge
+    subject: czolpino_dune_design
+    predicate: showed increasing marker copies per unit sand volume in the
+    object: czolpino_dune_upper
+    evidence:
+    - reference: doi:10.1029/2021JG006404
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Figure 2, lower panel, Methods §2.2 and Results §3.3. Across days 1–7 the bacterial
+        16S rRNA gene concentration in the top sand layer increased (R² = 0.36, P = 0.004). The plotted
+        day 1 points were approximately 60–90 million copies cm⁻³ of sand and the visible day 7 points
+        about 180–195 million. The same individual container supplied all sand samples for this experiment.
+        Triplicate assays do not increase the container count.
+  - edge_id: czolpino_dune_lower_edge
+    subject: czolpino_dune_design
+    predicate: showed no detectable increase in marker copies per unit sand volume in the
+    object: czolpino_dune_lower
+    evidence:
+    - reference: doi:10.1029/2021JG006404
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Figure 2, lower panel. The bacterial 16S rRNA gene concentration in the bottom layer
+        showed no statistically detectable increase across sampling days (P = 0.16). Both depths
+        were sampled from the same 8-cm container. The measurement was marker copies per cm³ of sand.
+        The upper and lower trends were tested separately, without a reported layer-by-time comparison.
 curation_history:
 - timestamp: '2026-12-11T23:53:41Z'
   curator: codex-gpt-6
@@ -328,4 +422,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the measured field comparison from Probandt et al. and preserve its sample-level limits.
     Scientific review 20261219T035206Z-helgoland-sand-grain-community-and-surface-relief.
+  llm_assisted: true
+- timestamp: '2026-12-19T22:05:04Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Czołpino bare terrestrial dune sand experiments and separate the aggregate bacterial
+    marker trends from the respiration observations. Scientific review 20261219T220438Z-czolpino-bare-dune-sand-hydration-and-community-respiration.
   llm_assisted: true
