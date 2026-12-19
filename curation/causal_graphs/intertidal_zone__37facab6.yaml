@@ -42,6 +42,12 @@ curation_history:
   changes: Add the field placements, post-transplant porewater salinity, gas-production assays and
     community outcome. Scientific review 20261217T174705Z-cumberland-taskinas-intertidal-soil-transplants.
   llm_assisted: true
+- timestamp: '2026-12-19T14:27:08Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the field soil nitrate and biomass comparisons and the headspace-dependent nitrogen
+    transformations in soil from the same plots. Scientific review 20261219T142550Z-tomales-bay-intertidal-soil-vegetation-and-nitrogen-retention.
+  llm_assisted: true
 causal_graphs:
 - graph_id: intertidal_soil_king1980_glucose_carbon_fate
   title: 'Intertidal zone soil: glucose carbon recovered in carbon dioxide and methane'
@@ -309,3 +315,151 @@ causal_graphs:
         Each transplant remained closer to its origin-site control. Total bacterial marker abundance
         had no detected treatment effect in the separate analysis of log₁₀ 16S rRNA gene copies per
         g organic matter.
+- graph_id: tomales_bay_intertidal_soil_vegetation_and_nitrogen_retention
+  title: Vegetation treatments and incubation atmosphere affected nitrogen cycling in Tomales Bay
+    high-marsh soil
+  description: Soil from the two monocultures held more nitrate than unthinned controls. In incubated
+    control soil, nitrogen mineralization and nitrate reduction to ammonium were greater under air.
+    Microbial ammonium and nitrate uptake showed no detectable headspace response.
+  nodes:
+  - node_id: tomales_intertidal_owner
+    label: intertidal zone soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.38f7a3c934
+  - node_id: tomales_intertidal_plots
+    label: Randomized high-marsh vegetation treatments
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: tomales_intertidal_air
+    label: Ambient air and nitrogen headspaces over control soil
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: tomales_intertidal_min
+    label: Potential gross nitrogen mineralization in control soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: tomales_intertidal_dnra
+    label: Potential dissimilatory nitrate reduction to ammonium in control soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: tomales_intertidal_uptake
+    label: Microbial ammonium and nitrate uptake in control soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: tomales_intertidal_nitrate
+    label: Nitrate-N concentration of plot soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: tomales_intertidal_biomass
+    label: Microbial biomass nitrogen in plot soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: tomales_intertidal_nitrification
+    label: Potential gross nitrification in plot soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: tomales_intertidal_multiple
+    label: Mineralization, nitrate reduction to ammonium and microbial nitrate uptake in plot soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: tomales_intertidal_sample_edge
+    subject: tomales_intertidal_owner
+    predicate: was sampled under
+    object: tomales_intertidal_plots
+    evidence:
+    - reference: DOI:10.1890/ES14-00179.1
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At Tomales Bay, high spring tides flood the high-marsh clay loam. Yang and colleagues
+        randomly assigned a six-species control, a thinned six-species treatment, a saltgrass monoculture
+        and a forb monoculture to four plots in each of eight blocks. In July 2005, after one year,
+        they sampled the upper 10 cm of soil from all 32 plots.
+  - edge_id: tomales_intertidal_split_edge
+    subject: tomales_intertidal_plots
+    predicate: supplied control soil for
+    object: tomales_intertidal_air
+    evidence:
+    - reference: DOI:10.1890/ES14-00179.1
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Each unthinned control plot supplied mixed soil to paired sets of short incubations
+        under ambient air and nitrogen gas. Each headspace received separate ¹⁵N-ammonium and ¹⁵N-nitrate
+        soil subsamples. Roots and coarse litter were removed. The eight plot samples supplied the
+        biological replication for the headspace comparison.
+  - edge_id: tomales_intertidal_min_edge
+    subject: tomales_intertidal_air
+    predicate: changed
+    object: tomales_intertidal_min
+    evidence:
+    - reference: DOI:10.1890/ES14-00179.1
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In soil from unthinned controls, potential gross nitrogen mineralization averaged 50.4
+        ± 5.7 under air and 23.6 ± 3.4 under nitrogen gas (µg N per g soil per day, mean ± SE, P
+        = 0.001). The isotope estimate subtracts dissimilatory nitrate reduction to ammonium from
+        gross ammonium production.
+  - edge_id: tomales_intertidal_dnra_edge
+    subject: tomales_intertidal_air
+    predicate: changed
+    object: tomales_intertidal_dnra
+    evidence:
+    - reference: DOI:10.1890/ES14-00179.1
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In soil from unthinned controls, dissimilatory nitrate reduction to ammonium averaged
+        0.59 ± 0.12 under air and 0.22 ± 0.05 under nitrogen gas (µg N per g soil per day, mean ±
+        SE, P = 0.005). The authors followed ¹⁵N from nitrate into ammonium and accounted for ammonium
+        turnover.
+  - edge_id: tomales_intertidal_uptake_edge
+    subject: tomales_intertidal_air
+    predicate: produced no detected contrast in
+    object: tomales_intertidal_uptake
+    evidence:
+    - reference: DOI:10.1890/ES14-00179.1
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Microbial ammonium uptake in unthinned control soil averaged 4.4 ± 0.6 under air and
+        4.5 ± 0.6 under nitrogen gas (µg N per g soil per day, mean ± SE). Nitrate uptake in the
+        same order was 4.2 ± 0.7 and 3.1 ± 0.3 in the same units. Neither form of uptake differed
+        significantly by headspace.
+  - edge_id: tomales_intertidal_nitrate_edge
+    subject: tomales_intertidal_plots
+    predicate: affected
+    object: tomales_intertidal_nitrate
+    evidence:
+    - reference: DOI:10.1890/ES14-00179.1
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: After one year, nitrate-N in soil from control, thinned, grass and forb plots averaged
+        0.10 ± 0.02, 0.13 ± 0.02, 0.27 ± 0.05 and 0.31 ± 0.05 µg N/g, respectively (mean ± SE, treatment
+        P = 0.02). Both monocultures exceeded the control. The thinned plots shared a comparison
+        letter with every group. Table 2 lists 32 determinations per treatment from eight plots.
+  - edge_id: tomales_intertidal_biomass_edge
+    subject: tomales_intertidal_plots
+    predicate: produced no detected contrast in
+    object: tomales_intertidal_biomass
+    evidence:
+    - reference: DOI:10.1890/ES14-00179.1
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 2 gives soil microbial biomass N of 1.73 ± 0.08, 1.92 ± 0.08, 1.87 ± 0.08 and
+        1.68 ± 0.07 µg N/g in the control, thinned, grass and forb treatments, respectively (mean
+        ± SE). The authors detected no plant-treatment difference. The 32 determinations per treatment
+        include subsamples from eight plots.
+  - edge_id: tomales_intertidal_nitrification_edge
+    subject: tomales_intertidal_plots
+    predicate: affected under a nitrogen headspace
+    object: tomales_intertidal_nitrification
+    evidence:
+    - reference: DOI:10.1890/ES14-00179.1
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Under a nitrogen headspace, field vegetation affected potential gross nitrification
+        (F₃,₂₁ = 4.275, P = 0.02). Figure 7B assigns group A to controls and B to both monocultures.
+        Thinned soil shares A and B, although the Results describe the control as lower than all
+        three other treatments. The four field treatments showed no significant nitrification difference
+        under air. Figure 7B reports eight plot samples per treatment.
+  - edge_id: tomales_intertidal_multiple_edge
+    subject: tomales_intertidal_plots
+    predicate: produced no detected contrast in
+    object: tomales_intertidal_multiple
+    evidence:
+    - reference: DOI:10.1890/ES14-00179.1
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In both headspaces, the study detected no effect of field vegetation treatment on potential
+        gross nitrogen mineralization, dissimilatory nitrate reduction to ammonium, or microbial
+        nitrate uptake in the sampled soils. Figure 7A, C and D show the eight-plot means and their
+        standard errors.
