@@ -327,6 +327,75 @@ causal_graphs:
         and 65% coir blends, respectively. The authors measured oven-dry mass per
         core volume. The two blends have distinct groups b and d in a five-formulation
         test with P < 0.0001.
+- graph_id: horticultural_peat_coir_potting_mixture_and_measured_respiration
+  title: Respiration of a horticultural potting mixture and its peat and coir constituents
+  description: The peat and coir potting mixture released more carbon dioxide per
+    unit mass than either peat and less than coconut fibre alone. The measured mixture
+    rate was 45.86 mg CO₂-C per kilogram per day.
+  nodes:
+  - node_id: ghpt_owner
+    label: agricultural potting mixture
+    node_type: HABITAT
+    grounding: ENVO:03000133
+  - node_id: ghpt_trial
+    label: Comparison of a mixed horticultural substrate and its unblended constituents
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: ghpt_mix
+    label: Measured CO₂-C evolution from mixture GB
+    node_type: BIOLOGICAL_PROCESS
+  - node_id: ghpt_peat
+    label: Measured respiration of the two individual peat constituents
+    node_type: BIOLOGICAL_PROCESS
+  - node_id: ghpt_coir
+    label: Measured respiration of coconut fibre alone
+    node_type: BIOLOGICAL_PROCESS
+  edges:
+  - edge_id: ghpt_source_edge
+    subject: ghpt_owner
+    predicate: was represented in
+    object: ghpt_trial
+    evidence:
+    - reference: DOI:10.1111/1751-7915.12354
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: The investigators tested a horticultural potting material made from sod
+        peat, Irish peat and coconut fibre, alongside the constituents of the mixture.
+        The mixture was defined by volume. The reported respiration rate uses the
+        mass of material as its denominator.
+  - edge_id: ghpt_mix_edge
+    subject: ghpt_trial
+    predicate: measured
+    object: ghpt_mix
+    evidence:
+    - reference: DOI:10.1111/1751-7915.12354
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: The mixture released 45.86 ± 5.58 mg CO₂-C per kg per day (mean ± SD).
+        The authors derived the endpoint from carbon dioxide evolution. The blend
+        is group c in the table.
+  - edge_id: ghpt_peat_edge
+    subject: ghpt_mix
+    predicate: had a higher measured rate than
+    object: ghpt_peat
+    evidence:
+    - reference: DOI:10.1111/1751-7915.12354
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: The individual sod peat and Irish peat means were 25.18 ± 1.46 and 16.05
+        ± 3.13 mg CO₂-C per kg per day, respectively. Both were below the mixture
+        mean of 45.86. Their letter groups b and a differ from mixture group c (P
+        ≤ 0.05).
+  - edge_id: ghpt_coir_edge
+    subject: ghpt_mix
+    predicate: had a lower measured rate than
+    object: ghpt_coir
+    evidence:
+    - reference: DOI:10.1111/1751-7915.12354
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: Coconut fibre alone had a mean respiration rate of 82.55 ± 3.96 mg CO₂-C
+        per kg per day. Its letter group d differs from group c for the mixed substrate
+        (P ≤ 0.05).
 curation_history:
 - timestamp: '2026-08-16T00:00:00Z'
   curator: claude-opus-5
@@ -377,4 +446,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the measured 25% and 65% coir contrast to the agricultural potting
     mixture. Scientific review 20261216T092710Z-pine-bark-coir-potting-mixture.
+  llm_assisted: true
+- timestamp: '2026-12-19T04:17:24Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured field comparison from Grunert et al. and preserve its
+    sample-level limits. Scientific review 20261219T041427Z-peat-reduced-potting-mixtures-and-community-respiration.
   llm_assisted: true
