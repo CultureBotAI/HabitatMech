@@ -804,11 +804,13 @@ causal_graphs:
         increase from vapor, as a percentage of initial soil water, was 0.1% in grassland, 0% in
         forest and 1.1% in agricultural soil (Figure 3b).
 - graph_id: la_cage_wheat_soil_pore_geometry_and_carbon_mineralization
-  title: Pore geometry and carbon mineralization in La Cage wheat-field soil
+  title: Pore geometry, microbial communities and carbon mineralization in La Cage wheat-field soil
   description: At matched bulk density, intact, sieved and dispersed wheat-field soils differed in
     pore geometry at 13 and 32 µm resolution. Native soil carbon mineralization and the final mineralized
     fractions of added fructose and vanillin showed no significant differences among the three structures
-    over 127 days. Fructose mineralization differed during the first three days.
+    over 127 days. Fructose mineralization differed during the first three days. After 127 days,
+    sieved soil had the highest microbial biomass. Lipid-marker ratios and profiles differed among
+    physical preparations.
   nodes:
   - node_id: la_cage_wheat_owner
     label: soil
@@ -835,6 +837,9 @@ causal_graphs:
   - node_id: la_cage_wheat_early
     label: Daily mineralization of fructose carbon during the first three days
     node_type: BIOLOGICAL_PROCESS
+  - node_id: la_cage_wheat_microbial_community
+    label: Microbial community of the La Cage wheat-field soil
+    node_type: COMMUNITY
   edges:
   - edge_id: la_cage_wheat_source_edge
     subject: la_cage_wheat_owner
@@ -916,6 +921,47 @@ causal_graphs:
         mineralized less tracer-derived fructose carbon on day 1 and more during days 1–3. The authors
         report an early treatment effect on daily fructose mineralization (P < 0.001). This short-lived
         difference in measured rates preceded the day-127 comparison.
+  - edge_id: la_cage_wheat_structure_biomass_edge
+    subject: la_cage_wheat_structures
+    predicate: changed the fumigation-extraction biomass of
+    object: la_cage_wheat_microbial_community
+    evidence:
+    - reference: DOI:10.1016/j.ejsobi.2013.06.005
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: Juarez et al., Methods §2.5 and Results §3.3. After 127 days, fumigation–extraction
+        gave higher microbial biomass in sieved soil than in both intact and dispersed soil (P <
+        0.001). The authors reported no significant effect of the carbon amendment on biomass. They
+        provided no numerical biomass means. Each physical preparation and amendment combination
+        contained three specimens from the same field soil.
+  - edge_id: la_cage_wheat_structure_lipid_ratio_edge
+    subject: la_cage_wheat_structures
+    predicate: changed the fungal-to-bacterial lipid-marker ratio of
+    object: la_cage_wheat_microbial_community
+    evidence:
+    - reference: DOI:10.1016/j.ejsobi.2013.06.005
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: Juarez et al., Methods §§2.5, 2.9 and Results §3.3, Fig. 4a. Relative to intact and
+        sieved soil, dispersed soil had a lower ratio of the fungal-marker phospholipid fatty acid
+        C18:2ω(9,12) to bacterial-marker phospholipid fatty acids (P < 0.05). Neither component considered
+        separately differed detectably, and the ratio showed no significant amendment effect. Error
+        bars represent SE for three specimens per structure and amendment combination. This index
+        measures lipid proportions in the community.
+  - edge_id: la_cage_wheat_structure_lipid_profile_edge
+    subject: la_cage_wheat_structures
+    predicate: altered the phospholipid profile of
+    object: la_cage_wheat_microbial_community
+    evidence:
+    - reference: DOI:10.1016/j.ejsobi.2013.06.005
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: Juarez et al., Results §3.3 and Fig. 4b. Endpoint community phospholipid profiles differed
+        between intact and dispersed soil along the second principal component (P < 0.01), which
+        accounted for 24% of profile variation. The authors detected no effect of the carbon amendment
+        on the profile. The lipid measurements and pore images came from separate specimens; the
+        association does not establish that a given pore size mediated a change in community composition
+        or carbon turnover.
 curation_history:
 - timestamp: '2026-09-04T00:00:00Z'
   curator: codex
@@ -1025,4 +1071,10 @@ curation_history:
   action: CORRECT_CAUSAL_GRAPH
   changes: Add the year-12 respiratory response and its biomass-normalized comparison to the Harvard
     Forest warming graph. Scientific review 20261219T200819Z-harvard-forest-soil-warming-and-microbial-carbon-use.
+  llm_assisted: true
+- timestamp: '2026-12-19T20:18:31Z'
+  curator: codex-gpt-6
+  action: CORRECT_CAUSAL_GRAPH
+  changes: Add the reported microbial biomass, lipid-marker ratio and phospholipid-profile responses
+    to the La Cage soil structure graph. Scientific review 20261219T201715Z-la-cage-soil-structure-and-microbial-community.
   llm_assisted: true
