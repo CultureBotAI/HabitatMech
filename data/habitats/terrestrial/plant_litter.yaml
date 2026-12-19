@@ -625,6 +625,137 @@ causal_graphs:
         interaction at 6 and 30 hours. The burial-depth effect met the authors’ significance
         criterion at 6, 30 and 42 hours. At 18 hours it did not. These tests used
         all three depths and water treatments.
+- graph_id: rio_mayo_solar_radiation_and_grass_litter_decomposition
+  title: Solar radiation, microbial colonization and surface litter loss in the Río
+    Mayo steppe
+  description: At one Patagonian steppe station, reducing the sunlight reaching local
+    grass litter increased the fraction of organic matter remaining at the final harvest.
+    An assigned biocide treatment reduced the colony counts recovered from litter.
+    Neither that treatment nor separate soil carbon and nitrogen additions produced
+    a detectable effect on litter decomposition.
+  nodes:
+  - node_id: rmld_owner
+    label: plant litter
+    node_type: HABITAT
+    grounding: ENVO:01000628
+  - node_id: rmld_litter
+    label: Local mixture of recently senesced grass leaves on Río Mayo steppe soil
+    node_type: HABITAT
+  - node_id: rmld_light
+    label: Assigned solar radiation reaching surface litter
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: rmld_remaining
+    label: Percentage of initial ash-free organic matter remaining in litter
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: rmld_decay
+    label: Fitted litter mass decay constant
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: rmld_treatment
+    label: Assigned biocide or water applied to soil and litter
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: rmld_colonies
+    label: Final-harvest colony counts recovered from grass litter
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: rmld_substrate
+    label: Assigned carbon and nitrogen additions to soil beneath litterbags
+    node_type: EXPERIMENTAL_FACTOR
+  edges:
+  - edge_id: rmld_field_edge
+    subject: rmld_owner
+    predicate: was sampled as
+    object: rmld_litter
+    evidence:
+    - reference: DOI:10.1038/nature05038
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At the INTA Río Mayo experimental station in Chubut, Argentina, recently
+        senesced leaves of Stipa speciosa, Poa ligularis and Stipa humilis supplied
+        the litter mixture. The researchers established 50 plots of 1 m² in one grazing
+        exclosure. Five plots supplied each condition. In the radiation experiment,
+        litter in boxes remained in direct contact with soil. Ash-free dry matter
+        was measured after 3.5, 7, 12 and 18 months.
+  - edge_id: rmld_radiation_edge
+    subject: rmld_litter
+    predicate: was exposed to
+    object: rmld_light
+    evidence:
+    - reference: DOI:10.1038/nature05038
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Randomly assigned field plots received full sunlight, a filter attenuating
+        wavelengths below 310 nm, or a screen blocking more than 90% of sunlight.
+        Each light condition included plots assigned to the biocide treatment and
+        water controls. Each plot began with five litterboxes. Figure 1 reports five
+        plot replicates per condition with standard errors.
+  - edge_id: rmld_mass_edge
+    subject: rmld_light
+    predicate: changed
+    object: rmld_remaining
+    evidence:
+    - reference: DOI:10.1038/nature05038
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At the final harvest, untreated litter under full sunlight, reduced UV-B
+        or blocked total radiation retained approximately 60%, 73% and 81–82% of its
+        initial organic matter, respectively. The corresponding biocide-treated means
+        were about 58%, 75% and 81–82%. The radiation effect on decomposition was
+        significant (P < 0.001). The plotted blocked-total values imply roughly 18–19%
+        loss. The adjacent text gives 10% loss.
+  - edge_id: rmld_rate_edge
+    subject: rmld_light
+    predicate: changed
+    object: rmld_decay
+    evidence:
+    - reference: DOI:10.1038/nature05038
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Fitting remaining organic matter over time gave the positive decay constant
+        k, in yr⁻¹. The authors report k was 33% lower under reduced UV-B and 60%
+        lower under blocked total radiation relative to full sunlight (P < 0.0001).
+        The control plots without biocide gave approximate fitted means of 0.34, 0.27
+        and 0.16 yr⁻¹, in light-treatment order. The percentage reductions summarize
+        the experiment across both biocide conditions.
+  - edge_id: rmld_counts_edge
+    subject: rmld_treatment
+    predicate: reduced
+    object: rmld_colonies
+    evidence:
+    - reference: DOI:10.1038/nature05038
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In full sun, reduced UV-B and blocked total radiation, respectively,
+        untreated litter yielded fungal counts of 9,050 ± 3,460, 3,037 ± 545 and 22,470
+        ± 3,865. Treated litter yielded zero in each light condition. Bacterial counts
+        in the water controls were 195 ± 92, 153 ± 66 and 361 ± 104, versus 3 ± 1,
+        20 ± 9 and 22 ± 10 in treated litter. The table reports colony-forming units
+        per day, mean ± SEM, five plots per cell. Biocide had a significant overall
+        effect on both culturable groups (P < 0.001).
+  - edge_id: rmld_biotic_edge
+    subject: rmld_treatment
+    predicate: was tested for an effect on
+    object: rmld_remaining
+    evidence:
+    - reference: DOI:10.1038/nature05038
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Despite the lower microbial counts on treated litter, the field study
+        detected no main effect of biocide on litter organic matter loss or k (P >
+        0.05). The radiation-by-biocide interaction for litter mass loss was also
+        nonsignificant (P > 0.05). The tests do not quantify the fraction of litter
+        carbon respired by microbes.
+  - edge_id: rmld_additions_edge
+    subject: rmld_substrate
+    predicate: was tested for an effect on
+    object: rmld_remaining
+    evidence:
+    - reference: DOI:10.1038/nature05038
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: A separate factorial experiment placed litterbags on plots receiving
+        carbon, nitrogen, both or neither in the underlying soil. At the final harvest,
+        all four groups retained about 52–57% of their initial organic matter. The
+        authors detected no significant effect of substrate additions on litter decomposition
+        (P > 0.05). These plots had no radiation or biocide treatment.
 curation_history:
 - timestamp: '2026-08-16T00:00:00Z'
   curator: claude-opus-5
@@ -747,4 +878,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the field effects of assigned rain and sand burial on measured grass
     litter moisture at Gobabeb. Scientific review 20261218T084437Z-gobabeb-sand-burial-and-grass-litter-moisture.
+  llm_assisted: true
+- timestamp: '2026-12-19T15:55:27Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Record the Río Mayo field experiments on grass litter mass and microbial
+    colonization. Scientific review 20261219T154906Z-rio-mayo-steppe-plant-litter-and-solar-radiation.
   llm_assisted: true
