@@ -293,6 +293,118 @@ causal_graphs:
         was about 6.5–7 in bank soil and 13–14 in nearshore sediment (Fig. S1, rank-sum
         P=1.4×10⁻¹⁰). The ratios compare concentrations of the assigned indicator
         lipids and have no units.
+- graph_id: jialing_basin_riverbank_soil_amendment_and_copper_transport
+  title: Pomace amendment and copper transport in Jialing basin riverbank soils
+  description: Columns containing lemon pomace took longer than unamended soil to
+    reach the reported outlet copper endpoint at all eight sites. Columns containing
+    modified pomace took longest and had the lowest volumetric flow rates. Depth-resolved
+    copper extractions also varied with amendment.
+  nodes:
+  - node_id: jrcu_owner
+    label: riverside soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.c520027f8e
+  - node_id: jrcu_sites
+    label: Eight field composites of riverbank soil from the Jialing basin
+    node_type: HABITAT
+  - node_id: jrcu_amendment
+    label: Pomace amendment in repacked riverbank soil columns
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: jrcu_timing
+    label: Time to the specified outlet copper endpoint
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: jrcu_discharge
+    label: Average volumetric discharge from the soil columns
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: jrcu_fractions
+    label: Copper extraction fractions at different depths in the soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: jrcu_aggregate
+    label: Post-leaching sums of copper extraction fractions
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: jrcu_site_edge
+    subject: jrcu_owner
+    predicate: was sampled at
+    object: jrcu_sites
+    evidence:
+    - reference: DOI:10.7717/peerj.11844
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors combined surface soil from multiple points at each of eight
+        sites within 50 m of riverbanks, sampled at 0–20 cm. Four sites were on the
+        Jialing River, two on the Fu and two on the Qu. At Jialing and Hechuan, respectively,
+        field composites contained 16.32 and 24.74 mg Cu/kg. Their pH values were
+        7.70 and 6.56 and cation exchange capacities were 204.08 and 100.69 mmol/kg.
+        The site contrasts are observational.
+  - edge_id: jrcu_control_edge
+    subject: jrcu_sites
+    predicate: supplied soil for
+    object: jrcu_amendment
+    evidence:
+    - reference: DOI:10.7717/peerj.11844
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: 'Portions of each field composite supplied three column conditions: original
+        soil, soil with 1% lemon pomace by mass and soil with 1% EDTA-modified pomace
+        by mass. The authors report three column repeats for each of the 24 site-by-treatment
+        combinations. All arms received the copper input. The field soils were mixed
+        and repacked for the comparison.'
+  - edge_id: jrcu_time_edge
+    subject: jrcu_amendment
+    predicate: changed
+    object: jrcu_timing
+    evidence:
+    - reference: DOI:10.7717/peerj.11844
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Time to the reported outlet copper endpoint increased in all eight soils,
+        in the order unamended, pomace and modified pomace. For Jialing the times
+        were 164, 184 and 208 hours. For Hechuan the corresponding times were 68,
+        96 and 122 hours. The Methods define the endpoint by a specified outlet concentration.
+        The table gives one value for each treatment without dispersion.
+  - edge_id: jrcu_flow_edge
+    subject: jrcu_amendment
+    predicate: changed
+    object: jrcu_discharge
+    evidence:
+    - reference: DOI:10.7717/peerj.11844
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Average volumetric flow in Jialing soil columns was 12.2, 11.4 and 9.7
+        mL/h for original soil, pomace and modified pomace, respectively. In Hechuan
+        soil, the rates were 18.9, 16.3 and 14.3 mL/h. All eight soils had this treatment
+        ordering. These rates measure liquid volume per unit time. Copper flux would
+        additionally require concentration.
+  - edge_id: jrcu_depth_edge
+    subject: jrcu_amendment
+    predicate: was associated with
+    object: jrcu_fractions
+    evidence:
+    - reference: DOI:10.7717/peerj.11844
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In the Hechuan soil, values for the operational carbonate-associated
+        copper fraction at 0–5 and 15–20 cm were approximately 3.53 and 2.15 in the
+        control, 3.85 and 2.20 with pomace, and 4.42 and 3.27 with modified pomace.
+        Figure 4 labels these values g/kg and Supplement 4 labels them mg/kg. In the
+        control the iron–manganese oxide fraction was 0.90 at the top and 0.91 at
+        the bottom, with lower intervening values. The depth pattern depended on the
+        fraction.
+  - edge_id: jrcu_total_edge
+    subject: jrcu_amendment
+    predicate: changed
+    object: jrcu_aggregate
+    evidence:
+    - reference: DOI:10.7717/peerj.11844
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: For Hechuan, summing the four fractions across four equal-depth sections
+        in Supplement 4 gives 21.70, 26.51 and 33.57 for original soil, pomace and
+        modified pomace. Summing the four entries in Supplement 1 gives 21.70, 33.90
+        and 62.22 in the same order. Both series place modified pomace highest for
+        this soil. The absolute units conflict between the paper and spreadsheets,
+        and the depth sums do not give a retained mass per column.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -362,4 +474,11 @@ curation_history:
   changes: Add the paired-site riverbank soil and sediment observations, including
     the lower bank Gram-positive to Gram-negative marker ratio. Scientific review
     20261217T222931Z-yangtze-riverside-soil-and-channel-sediment-lipids.
+  llm_assisted: true
+- timestamp: '2026-12-19T09:50:00Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the controlled copper-transport comparison, retaining field chemistry
+    and the conflicting units and aggregation in the supplements. Scientific review
+    20261219T094854Z-jialing-riverbank-soil-and-copper-retention.
   llm_assisted: true
