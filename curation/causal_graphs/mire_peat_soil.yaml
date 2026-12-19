@@ -49,6 +49,12 @@ curation_history:
   changes: Add the year-17 field chemistry and its seasonal comparisons, with the probe limit and
     stock assumptions. Scientific review 20261218T121022Z-storflaket-mire-peat-snow-and-mercury-stocks.
   llm_assisted: true
+- timestamp: '2026-12-19T17:40:43Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the two reported treatment nulls and the measured depth association in the same sampled
+    soil. Scientific review 20261219T173903Z-marcell-s1-mire-peat-warming-and-microbial-community.
+  llm_assisted: true
 causal_graphs:
 - graph_id: mire_peat_preston2012_surface_co2_response
   title: 'Mire peat soil: surface-peat CO2 responses to temperature and headspace treatment'
@@ -424,3 +430,86 @@ causal_graphs:
         group average approximately 0.023 and 0.053 mg/m², respectively. The September-only comparison
         yielded P = 0.32. The chemical measurements establish concentrations and derived stocks,
         without measuring a methylation rate.
+- graph_id: s1_mire_peat_warming_carbon_dioxide_and_community_composition
+  title: Microbial community composition by peat depth and climate treatment at S1 bog
+  description: In peat from the S1 bog, microbial community composition varied with depth. The study
+    detected no overall compositional response to the warming or carbon dioxide treatments in the
+    2016 and 2018 samples.
+  nodes:
+  - node_id: s1_mire_owner
+    label: mire peat soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.3839b46c20
+  - node_id: s1_mire_peat
+    label: Peat sampled in hollows of the S1 bog
+    node_type: HABITAT
+  - node_id: s1_mire_temperature
+    label: Warming treatment at S1 bog
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: s1_mire_co2
+    label: Atmospheric carbon dioxide treatment at S1 bog
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: s1_mire_depth
+    label: Sampled depths through the S1 bog peat profile
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: s1_mire_community
+    label: Microbial community composition measured in S1 bog peat
+    node_type: COMMUNITY
+  edges:
+  - edge_id: s1_mire_material_edge
+    subject: s1_mire_owner
+    predicate: has_studied_example
+    object: s1_mire_peat
+    evidence:
+    - reference: DOI:10.1038/s41467-025-61664-7
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Duchesneau and colleagues sampled peat from hollows of ten whole-ecosystem experiment
+        chambers in the acidic S1 bog at the Marcell Experimental Forest in Minnesota. The four sampled
+        intervals were 10–20, 40–50, 100–125 and 150–175 cm below the peat surface.
+  - edge_id: s1_mire_design_edge
+    subject: s1_mire_peat
+    predicate: was_sampled_under
+    object: s1_mire_temperature
+    evidence:
+    - reference: DOI:10.1038/s41467-025-61664-7
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The field experiment varied peat and air temperature and atmospheric carbon dioxide.
+        Belowground warming began in 2014, air warming in 2015 and elevated carbon dioxide in 2016.
+        The analysis of the treatment responses used the 2016 and 2018 samples. The 2015 collections
+        also contributed to genome recovery.
+  - edge_id: s1_mire_warming_edge
+    subject: s1_mire_temperature
+    predicate: had_no_detected_overall_effect_on
+    object: s1_mire_community
+    evidence:
+    - reference: DOI:10.1038/s41467-025-61664-7
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Across the four peat depth intervals, the 2016 and 2018 community analyses detected
+        no significant overall shift with warming. Relative genome abundance and whole-metagenome
+        composition were assessed. This population-level comparison does not measure absolute cell
+        concentration or microbial activity.
+  - edge_id: s1_mire_carbon_edge
+    subject: s1_mire_co2
+    predicate: had_no_detected_overall_effect_on
+    object: s1_mire_community
+    evidence:
+    - reference: DOI:10.1038/s41467-025-61664-7
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the same two sampling years the authors detected no significant overall microbial
+        community compositional response to elevated atmospheric carbon dioxide at any sampled peat
+        depth. The outcome is the composition recovered by metagenomic sampling in this bog.
+  - edge_id: s1_mire_depth_edge
+    subject: s1_mire_depth
+    predicate: was_associated_with_differences_in
+    object: s1_mire_community
+    evidence:
+    - reference: DOI:10.1038/s41467-025-61664-7
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The community composition differed across sampled peat depths. The first Results subsection
+        reports P = 0.002 and adjusted R² = 0.13 for depth and refers to Figure 1A–B. Depth is a
+        field gradient. The analysis does not isolate any single environmental property as its cause.
