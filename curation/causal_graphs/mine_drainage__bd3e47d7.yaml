@@ -114,6 +114,91 @@ causal_graphs:
       notes: Assuming continued early deposition and formation of all goethite from schwertmannite,
         the authors calculated a minimum rate of 30 mol/m³/year over 1990–1996. The change in the
         core inventory gave an approximate rate of 10 mol/m³/year over 1996–2000.
+- graph_id: brukunga_mine_drainage_and_stream_sediment_community_lipids
+  title: Microbial lipids in streambed sediment receiving Brukunga mine drainage
+  description: A spring survey measured microbial lipids and sediment chemistry at eight sites in
+    the Dawesley–Bremer stream system. The drainage reach had lower lipid concentrations than the
+    upstream and tributary reference stations and the two lower stations. The lipid minimum lay 2.5
+    km downstream of the mine.
+  nodes:
+  - node_id: brukunga_owner
+    label: mine drainage-associated environmental material
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.acc3f2cd61
+  - node_id: brukunga_sediment
+    label: Surface sediment of the Brukunga mine drainage reach
+    node_type: HABITAT
+  - node_id: brukunga_mass
+    label: Microbial lipid concentration per gram of dry sediment
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: brukunga_area
+    label: Microbial lipid amount per unit of sediment particle surface
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: brukunga_profiles
+    label: Differences among the sediment microbial lipid profiles
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: brukunga_sediment_edge
+    subject: brukunga_owner
+    predicate: has_field_sampled_example
+    object: brukunga_sediment
+    evidence:
+    - reference: PMID:15692850
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Ben-David et al., Methods, Sample Collection, Fig. 1 and Table 1. Eight stations were
+        sampled on one spring day in the Adelaide Hills. Middle Dawesley Creek received drainage
+        from the Brukunga waste rock and tailings. Its surface sediments opposite the mine, at the
+        gauging station and at Dawes Bridge and Balyarta Ford formed the four affected stations.
+        At the upstream Peggy Buxton Road station and the latter three middle stations, total extractable
+        sediment zinc was 62.3, 193, 1,110 and 1,240 mg/kg, respectively. The authors report five
+        field replicates for a reproducibility check at representative sites. The station table gives
+        no separate sample count for each sediment value.
+  - edge_id: brukunga_mass_edge
+    subject: brukunga_sediment
+    predicate: showed_lower_concentration_than_reference_stations_for
+    object: brukunga_mass
+    evidence:
+    - reference: PMID:15692850
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Ben-David et al., Table 2 and Results, Microbial Biomass. Total phospholipid fatty acid
+        (PLFA) concentrations were 23.8 and 20.7 nmol/g dry sediment at the tributary and upstream
+        reference stations. Across the four middle-creek stations in downstream order they were 8.0,
+        8.5, 3.8 and 5.0. The two lower stations had 16.4 and 12.3 nmol/g. The simple mean across
+        the four middle stations was 6.325 versus 22.25 nmol/g at the two reference stations, approximately
+        72% lower. The closest two middle stations were about 64% and 62% below that reference mean.
+        The lipid concentration indexes microbial biomass. Cell abundances in the same table were
+        calculated from lipids.
+  - edge_id: brukunga_area_edge
+    subject: brukunga_sediment
+    predicate: also_showed_lower_particle_area_normalized_values_for
+    object: brukunga_area
+    evidence:
+    - reference: PMID:15692850
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Ben-David et al., Table 2 and Discussion. Normalization by sediment specific surface
+        area gave 14.5, 8.7, 5.4 and 7.8 nmol PLFA per m² of sediment surface at the four middle
+        stations. The tributary and upstream values were 43.3 and 39.8, and the lower stations had
+        19.1 and 19.5 nmol/m². The minimum was at Dawes Bridge, 2.5 km below the mine. These are
+        the same sediment lipid observations on a second denominator. The denominator is the surface
+        area of the sediment particles.
+  - edge_id: brukunga_profiles_edge
+    subject: brukunga_sediment
+    predicate: differed_from_reference_and_later_downstream_stations_in
+    object: brukunga_profiles
+    evidence:
+    - reference: PMID:15692850
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Ben-David et al., Statistical Analysis and Results, Characterization Using PLFA, pp.
+        310–311. Bray–Curtis comparisons of the sediment lipid profiles gave average dissimilarities
+        of 26.5% between reference and middle stations, 14.8% between reference and lower stations,
+        and 25.0% between middle and lower stations. The authors measured composition in a single
+        connected stream system. Water acidity, nutrients, salinity, grain size and sediment metals
+        varied among sites. These site comparisons support an association with the combined field
+        conditions.
 curation_history:
 - timestamp: '2026-12-12T13:17:53Z'
   curator: codex-gpt-6
@@ -132,4 +217,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the mineral profiles and the inventory-based conversion estimate for the inlet ochre.
     Scientific review 20261217T083306Z-mine-drainage-wetland-ochre.
+  llm_assisted: true
+- timestamp: '2026-12-19T04:41:28Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the four field observations on sediment identity, dry-mass lipid concentrations,
+    surface-area normalization and community lipid dissimilarity. Scientific review 20261219T044041Z-brukunga-mine-drainage-and-stream-sediment-community.
   llm_assisted: true
