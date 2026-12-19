@@ -43,6 +43,12 @@ curation_history:
   changes: Add the Kautokeino peat water-retention measurements and the distinct saturated-conductivity
     observations in their identified horizons. Scientific review 20261219T010929Z-kautokeino-palsa-peat-water-retention.
   llm_assisted: true
+- timestamp: '2026-12-19T12:40:57Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append measured Peera palsa core CO₂ and CH₄ fluxes across flooding treatments and thaw
+    stages, their tested contrasts and the archived hourly series. Scientific review 20261219T123940Z-peera-palsa-peat-cores-flooding-and-carbon-dioxide.
+  llm_assisted: true
 causal_graphs:
 - graph_id: palsa_peat_ayala2025_litter_co2_response
   title: Total carbon dioxide production following sedge litter addition to Stordalen palsa peat
@@ -417,3 +423,108 @@ causal_graphs:
         159 cm/day in the surface O and underlying H1 horizons of Palsa II, and 461 and 49 cm/day
         in the H1 and H2 horizons of Palsa III. The tabulated values describe those particular horizons.
         The four replicates per horizon in the Methods concern mechanical loading.
+- graph_id: peera_palsa_peat_flooding_and_net_greenhouse_gas_exchange
+  title: Flooding increased carbon dioxide release from Peera palsa peat cores
+  description: Flooding increased whole-core CO₂ release in a controlled sequential thaw of field-collected
+    palsa peat. Water type showed no significant effect on CO₂ release. Net methane uptake persisted
+    in the four groups, with no significant treatment or thaw-stage effect.
+  nodes:
+  - node_id: peera_palsa_flood_habitat
+    label: peat palsa soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.4ea90c256b
+  - node_id: peera_palsa_flood_cores
+    label: Intact peat cores from the Peera palsa dome
+    node_type: HABITAT
+  - node_id: peera_palsa_flood_water
+    label: Flooding with three water types during sequential thaw
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: peera_palsa_flood_co2
+    label: Net carbon dioxide release per unit surface area
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: peera_palsa_flood_ch4
+    label: Net methane uptake per unit surface area
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: peera_palsa_flood_volume
+    label: Carbon dioxide release per volume of thawed peat
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: peera_palsa_flood_series
+    label: Archived hourly carbon dioxide flux from individual cores
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: peera_palsa_flood_sample
+    subject: peera_palsa_flood_habitat
+    predicate: was sampled as
+    object: peera_palsa_flood_cores
+    evidence:
+    - reference: doi:10.5194/bg-22-7881-2025
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: Laurent et al. collected twelve 1 m peat cores from one palsa at Peera, Finnish Lapland,
+        in March 2023. The mound had 1.7 m of peat and a 60 cm active layer at the October 2022 survey.
+        Three other cores from the adjacent fen formed a separate experiment.
+  - edge_id: peera_palsa_flood_design
+    subject: peera_palsa_flood_cores
+    predicate: were compared under
+    object: peera_palsa_flood_water
+    evidence:
+    - reference: doi:10.5194/bg-22-7881-2025
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: Nine palsa cores were flooded to the soil surface, with three cores each receiving tap
+        water, unfiltered pond water or filtered pond water. Three control cores remained at approximately
+        60% volumetric water content. All twelve followed the same sequential thaw at 0–60, 0–80
+        and 0–100 cm over twelve weeks. The three stages repeatedly measured each core.
+  - edge_id: peera_palsa_flood_co2_area
+    subject: peera_palsa_flood_water
+    predicate: increased
+    object: peera_palsa_flood_co2
+    evidence:
+    - reference: doi:10.5194/bg-22-7881-2025
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: Table 1 reports mean CO₂ flux in mg CO₂ m⁻² h⁻¹ at 0–60, 0–80 and 0–100 cm thaw. Control
+        values were 56.6, 32.8 and 98.3. Tap water gave 155.8, 52.9 and 144.1, unfiltered pond water
+        178.8, 96.1 and 171.1, and filtered pond water 191.7, 120.8 and 163.5. Across the experiment
+        the three flooded treatments combined exceeded the control (Tukey P=0.005). The comparisons
+        among water types were nonsignificant (P>0.05). All four final-stage cells share the letter
+        group ab.
+  - edge_id: peera_palsa_flood_ch4_area
+    subject: peera_palsa_flood_water
+    predicate: showed no significant change in
+    object: peera_palsa_flood_ch4
+    evidence:
+    - reference: doi:10.5194/bg-22-7881-2025
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: Table 1 gives signed mean CH₄ flux in µg CH₄ m⁻² h⁻¹ across the same three thaw stages.
+        Control values were −10.8, −3.2 and −15.5. Tap water gave −25.6, −7.3 and −20.9, unfiltered
+        pond water −18.1, −27.9 and −34.6, and filtered pond water −33.0, −31.1 and −25.1. Negative
+        means indicate net uptake by the cores. Section 3.4 reports no significant difference with
+        water treatment or thaw stage (P>0.05).
+  - edge_id: peera_palsa_flood_co2_volume
+    subject: peera_palsa_flood_water
+    predicate: showed higher first-stage
+    object: peera_palsa_flood_volume
+    evidence:
+    - reference: doi:10.5194/bg-22-7881-2025
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: After normalization to thawed soil volume, Table 2 gives mean flooded rates of 292.4,
+        112.4 and 159.6 mg CO₂ m⁻³ h⁻¹ versus 94.3, 40.9 and 98.3 in controls, in order of increasing
+        thaw depth. Results §3.3.2 reports elevated volume-normalized release in the initial flooded
+        stage (Tukey P=0.02). The same gas measurements underlie the area- and volume-normalized
+        results.
+  - edge_id: peera_palsa_flood_archive
+    subject: peera_palsa_flood_cores
+    predicate: yielded measured time series of
+    object: peera_palsa_flood_series
+    evidence:
+    - reference: doi:10.1594/PANGAEA.974302
+      evidence_source: MESOCOSM
+      supports: SUPPORT
+      notes: Of 31,811 hourly entries in PANGAEA.974302, 25,449 belong to the twelve palsa cores.
+        Equal-weighting the three core means per arm gives initial-stage CO₂ fluxes of 56.88, 155.98,
+        178.89 and 191.67 mg CO₂ m⁻² h⁻¹ in control, tap, unfiltered and filtered water, respectively.
+        At 0–100 cm the same calculation gives 82.77, 120.15, 146.31 and 209.52. The original Table
+        1 uses a different final-stage summary. The cause of that difference is unresolved.
