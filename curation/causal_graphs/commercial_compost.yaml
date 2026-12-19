@@ -137,10 +137,12 @@ causal_graphs:
         was estimated by adding water to removed compost, with five determinations per sample. Disturbing
         the material during collection could change its pore space.
 - graph_id: flanders_commercial_compost_maturation_and_microbiome_diversity
-  title: Bacterial and fungal diversity during maturation of five commercial composts
+  title: Community diversity during maturation and carbon use after sieving five commercial composts
   description: Four of five batches had higher bacterial Shannon diversity after maturation. Fungal
     diversity increased numerically in all five. The authors detected no significant within-batch
-    maturation effect for either marker.
+    maturation effect for either marker. In the subsequent processing comparison, mean assay activity
+    was higher in four sieved samples than in the corresponding mature material. The authors detected
+    no significant treatment effect on functional diversity or mean activity.
   nodes:
   - node_id: flcc_owner
     label: commercial compost
@@ -161,6 +163,18 @@ causal_graphs:
   - node_id: flcc_profile
     label: Fungal community composition in mature material
     node_type: COMMUNITY
+  - node_id: flcc_sieving
+    label: Mature commercial compost and its sieved fraction
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: flcc_awcd
+    label: Average well color development in a community carbon-use assay
+    node_type: STATE
+  - node_id: flcc_carbon_shannon
+    label: Functional Shannon diversity of substrate use
+    node_type: STATE
+  - node_id: flcc_carbon_profile
+    label: Relative substrate-use profile in the carbon-use assay
+    node_type: STATE
   edges:
   - edge_id: flcc_commercial_edge
     subject: flcc_owner
@@ -216,6 +230,57 @@ causal_graphs:
       notes: Among the five mature batches, fungal community composition differed by batch (Bray–Curtis
         PERMANOVA P < 0.001). The first two ordination axes explained 24.2% and 15.4% of variation.
         The comparison uses subsamples and cannot separate facility from feedstock.
+  - edge_id: flcc_sieving_design
+    subject: flcc_batches
+    predicate: provided matched samples for
+    object: flcc_sieving
+    evidence:
+    - reference: DOI:10.3389/fmicb.2021.643679
+      evidence_source: OTHER
+      supports: SUPPORT
+      notes: Pot et al. took one batch from each of five commercial facilities in Flanders. Each
+        mature batch was sampled before subdivision into blended, acidified and sieved portions.
+        The sieve retained the coarser material in each batch. One processed sample per batch and
+        treatment supplied three technical replicates for the carbon-use assay.
+  - edge_id: flcc_sieving_awcd
+    subject: flcc_sieving
+    predicate: showed batch-specific mean values for
+    object: flcc_awcd
+    evidence:
+    - reference: DOI:10.3389/fmicb.2021.643679
+      evidence_source: OTHER
+      supports: SUPPORT
+      notes: Figure 9 shows the mean day-seven average well color development (AWCD), a blank-corrected
+        optical-density measure at 590 nm. For the mature and sieved samples in batches 1–5 the approximate
+        means were 0.55 and 0.42, 0.81 and 1.17, 0.67 and 0.81, 0.10 and 0.62, and 0.32 and 1.13,
+        respectively. The authors reported no significant processing effect on activity in their
+        within-batch Kruskal–Wallis analyses using mature material as the reference. Error bars show
+        standard errors from the technical replicates.
+  - edge_id: flcc_sieving_functional_shannon
+    subject: flcc_sieving
+    predicate: showed no significant treatment difference in
+    object: flcc_carbon_shannon
+    evidence:
+    - reference: DOI:10.3389/fmicb.2021.643679
+      evidence_source: OTHER
+      supports: SUPPORT
+      notes: The functional Shannon index in Figure 9 uses the distribution of day-seven optical
+        responses across assay substrates. Approximate mature and sieved index values were 2.45 and
+        near zero in batch 1, and 1.16 and 2.85 in batch 4. The authors detected no significant treatment
+        effect on functional diversity in the within-batch analyses. The separate Shannon indices
+        in Figures 4 and 8 describe bacterial or fungal marker profiles.
+  - edge_id: flcc_sieving_carbon_profile
+    subject: flcc_sieving
+    predicate: showed no significant treatment shift in
+    object: flcc_carbon_profile
+    evidence:
+    - reference: DOI:10.3389/fmicb.2021.643679
+      evidence_source: OTHER
+      supports: SUPPORT
+      notes: In the treatment Results, the authors report no significant shift in relative carbon-use
+        profiles with sieving, blending or acidification in the within-batch PERMANOVA. Supplementary
+        Figure 6 is identified as a principal component display of those profiles. A sieving-specific
+        P value and an equivalence bound are unavailable in this result.
 curation_history:
 - timestamp: '2026-12-11T23:53:41Z'
   curator: codex-gpt-6
@@ -241,4 +306,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the measured field comparison from Pot et al. and preserve its sample-level limits.
     Scientific review 20261219T041444Z-flanders-commercial-compost-maturation-assays.
+  llm_assisted: true
+- timestamp: '2026-12-19T07:12:04Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Extend the Flanders graph with the subsequent matched sieving comparison, measured substrate-use
+    activity and diversity, and the reported profile null. Scientific review 20261219T071022Z-flanders-commercial-compost-sieving-and-functional-response.
   llm_assisted: true
