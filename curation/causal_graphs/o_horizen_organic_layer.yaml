@@ -381,6 +381,115 @@ causal_graphs:
         soil (P = 0.02). The temperature response varied with warm period and source side (F(4,40)
         = 3.99, P < 0.01). Five paired field blocks supplied both incubations. These are laboratory
         rates per g initial organic matter.
+- graph_id: raisduoddar_pasture_o_horizon_and_fungal_community_structure
+  title: Fungal community composition across a reindeer pasture fence in the Ráisduoddar organic
+    horizon
+  description: Fungal communities sampled from the Ráisduoddar pasture organic horizon differed in
+    composition, dispersion and diversity across the grazing fence. The whole-data treatment analysis
+    and the lightly grazed subset gave different results. A later assay in this pasture found no
+    detectable grazing or chamber effect on the concentration of soil ergosterol.
+  nodes:
+  - node_id: rpfu_owner
+    label: pasture soil O horizon
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.b220a9866e
+  - node_id: rpfu_soil
+    label: Ráisduoddar reindeer pasture organic horizon
+    node_type: HABITAT
+  - node_id: rpfu_side
+    label: Long-standing pasture grazing history
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: rpfu_composition
+    label: Soil fungal community composition
+    node_type: COMMUNITY
+  - node_id: rpfu_dispersion
+    label: Between-plot variation in fungal composition
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: rpfu_diversity
+    label: Organic-horizon fungal diversity and evenness
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: rpfu_trial
+    label: Field warming and fertilization within grazing histories
+    node_type: ENVIRONMENTAL_FACTOR
+  - node_id: rpfu_sterol
+    label: Soil ergosterol concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: rpfu_field
+    subject: rpfu_owner
+    predicate: has field example
+    object: rpfu_soil
+    evidence:
+    - reference: DOI:10.1111/nph.17623
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Ahonen et al., field methods, pp. 789–790. Eight blocks spanned one reindeer pasture
+        fence. In July 2013 three or four cores per plot supplied one organic-horizon composite,
+        after removal of litter and mineral soil. The mean thickness was 4.5 cm on the lightly grazed
+        side and 4.3 cm on the heavily grazed side. The four treatments on each side gave 64 plots.
+  - edge_id: rpfu_composition
+    subject: rpfu_side
+    predicate: was associated with differences in
+    object: rpfu_composition
+    evidence:
+    - reference: DOI:10.1111/nph.17623
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Whole-community Results and Fig. 2. Fungal marker profiles differed across the heavy
+        and light grazing histories (PERMANOVA F₁,₆₃ = 6.807, P < 0.001 as printed). The endpoint
+        is community composition in the sampled O horizon. Vegetation and soil conditions also differed
+        across this one fence. The dispersion test also detected a difference.
+  - edge_id: rpfu_dispersion
+    subject: rpfu_side
+    predicate: was associated with greater variation under heavy grazing in
+    object: rpfu_dispersion
+    evidence:
+    - reference: DOI:10.1111/nph.17623
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Ahonen et al., Results accompanying Fig. 2. Heavy-side communities were more dispersed
+        than light-side communities (F₁,₆₂ = 13.619, P < 0.001). This tests variation among plot-level
+        communities around their respective group centers. It limits attributing the PERMANOVA result
+        solely to a change of group center.
+  - edge_id: rpfu_diversity
+    subject: rpfu_side
+    predicate: was associated with higher heavy-side
+    object: rpfu_diversity
+    evidence:
+    - reference: DOI:10.1111/nph.17623
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Ahonen et al., Results on diversity, citing Figs. 2 and S1–S2. Heavy-side soil had higher
+        Pielou evenness and higher Shannon, Simpson and inverse Simpson indices. The number of OTUs
+        unique to each grazing history was similar. The 5,223 retained OTUs describe all community
+        profiles combined and do not give per-plot richness.
+  - edge_id: rpfu_trial
+    subject: rpfu_trial
+    predicate: showed grazing-history-dependent differences in
+    object: rpfu_composition
+    evidence:
+    - reference: DOI:10.1111/nph.17623
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Ahonen et al., Results on warming and fertilization and Fig. 4. Across the full data
+        the investigators detected no clear community-wide PERMANOVA effect of warming or fertilization
+        and no effect on diversity indices. Tests performed separately on the two sides detected
+        treatment-related composition differences only under light grazing. Fig. 4 represents eight
+        plots per grazing-history and treatment cell. Its constrained ordination is a separate analysis.
+  - edge_id: rpfu_sterol
+    subject: rpfu_side
+    predicate: showed no detected effect on
+    object: rpfu_sterol
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2024.109441
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Tyvijärvi et al., 2014 organic-horizon samples, Fig. 3c and Table 1. Soil ergosterol
+        in the unchambered plots was approximately 0.054 and 0.049 mg/g dry soil under light and
+        heavy grazing. The chamber means were about 0.050 and 0.032 mg/g, respectively (bars ± SE).
+        The grazing, chamber and interaction F values were 2.72, 2.30 and 0.55, all nonsignificant.
+        The separate significant grazing contrast in root ergosterol (F = 12.97, P < 0.01) applies
+        to the removed roots. This assay sampled the same pasture system in a later year.
 curation_history:
 - timestamp: '2026-12-13T14:23:23Z'
   curator: codex-gpt-6
@@ -414,4 +523,11 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Append the controlled temperature responses measured in two laboratory incubations of
     pasture organic soil. Scientific review 20261219T022445Z-raisduoddar-reindeer-pasture-organic-soil-temperature-and-carbon-release.
+  llm_assisted: true
+- timestamp: '2026-12-19T05:11:23Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add measured whole-soil fungal diversity, composition and dispersion under long-standing
+    grazing and assigned field treatments, and a later soil ergosterol comparison. Scientific review
+    20261219T051038Z-raisduoddar-pasture-o-horizon-and-fungal-community-structure.
   llm_assisted: true
