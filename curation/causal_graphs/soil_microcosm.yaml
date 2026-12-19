@@ -230,6 +230,90 @@ causal_graphs:
         Supplementary Table 4 omits the drying–rewetting term from the selected biomass model. The
         same table gives P = 0.020 for the drying–rewetting effect on final basal respiration and
         P = 0.070 for the tree-species-number term in the separate biomass model.
+- graph_id: los_alamos_pinon_soil_microcosm_cellulose_isotope_and_gas
+  title: Cellulose-derived carbon dioxide in microcosms of live- and dead-piñon root-zone soils
+  description: Adding labelled cellulose changed headspace carbon dioxide in laboratory microcosms
+    of New Mexico woodland soil. At day 20, labelled carbon dioxide represented 38.5% of headspace
+    carbon dioxide in amended vessels from beneath dead piñons and 42.3% in those from beneath live
+    piñons.
+  nodes:
+  - node_id: lapc_owner
+    label: soil microcosm
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.853ee40b1d
+  - node_id: lapc_design
+    label: Cellulose addition to two Los Alamos root-zone soil composites
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: lapc_early
+    label: Day-five difference in total headspace carbon dioxide
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: lapc_dead
+    label: Day-20 isotope fraction in microcosms of dead-piñon root-zone soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: lapc_live
+    label: Day-20 isotope fraction in microcosms of live-piñon root-zone soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: lapc_total
+    label: Thirty-day cumulative carbon dioxide from the soil microcosms
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: lapc_vessels_edge
+    subject: lapc_owner
+    predicate: was constructed for
+    object: lapc_design
+    evidence:
+    - reference: DOI:10.1128/AEM.07313-11
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In February 2009 the authors sampled beneath live and dead piñon pines near Los Alamos.
+        Both soils were Hackroy sandy loam. They combined five to seven cores per source and compared
+        three cellulose-amended vessels with three unamended vessels per soil. These were laboratory
+        replicates.
+  - edge_id: lapc_early_edge
+    subject: lapc_design
+    predicate: altered
+    object: lapc_early
+    evidence:
+    - reference: DOI:10.1128/AEM.07313-11
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At five days total headspace carbon dioxide differed between cellulose-amended and unamended
+        vessels for both source soils. The reported P values were below 0.008 for dead-piñon soil
+        and below 0.002 for live-piñon soil. The headspace was sampled before venting.
+  - edge_id: lapc_dead_edge
+    subject: lapc_design
+    predicate: produced labelled carbon dioxide in
+    object: lapc_dead
+    evidence:
+    - reference: DOI:10.1128/AEM.07313-11
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In the amended dead-piñon soil microcosms, ¹³CO₂ represented 38.5 ± 1.4% of headspace
+        carbon dioxide at day 20 (mean ± SD of three replicate vessels). This is a gas isotope fraction
+        at one time.
+  - edge_id: lapc_live_edge
+    subject: lapc_design
+    predicate: produced labelled carbon dioxide in
+    object: lapc_live
+    evidence:
+    - reference: DOI:10.1128/AEM.07313-11
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In the amended live-piñon soil microcosms, ¹³CO₂ represented 42.3 ± 2.6% of headspace
+        carbon dioxide at day 20 (mean ± SD of three replicate vessels). The paper reports no statistical
+        test comparing this fraction with the dead-piñon value.
+  - edge_id: lapc_total_edge
+    subject: lapc_design
+    predicate: changed cumulative release of
+    object: lapc_total
+    evidence:
+    - reference: DOI:10.1128/AEM.07313-11
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The reported 30-day totals across the two piñon soils and their treatments spanned 1.4–2.4
+        mmol CO₂ per approximately 5 g of soil. For dead-piñon soil, cumulative CO₂ in amended vessels
+        was 1.3 times that in unamended vessels. Total CO₂ includes carbon from more than one possible
+        source.
 curation_history:
 - timestamp: '2026-12-10T11:13:45Z'
   curator: codex-gpt-6
@@ -259,4 +343,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the two drought endpoints, delayed rewetting fluxes and final biomass result alongside
     both earlier experiments. Scientific review 20261217T152020Z-montpellier-soil-microcosm-drying-rewetting.
+  llm_assisted: true
+- timestamp: '2026-12-19T14:39:55Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add gas-production and isotope results under the conditions tested. Scientific review
+    20261219T143844Z-los-alamos-soil-microcosms-and-labelled-cellulose-respiration.
   llm_assisted: true
