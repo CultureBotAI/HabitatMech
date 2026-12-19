@@ -33,6 +33,12 @@ curation_history:
   changes: Add the field results alongside the existing laboratory wetting and independent ranch
     studies. Scientific review 20261218T052253Z-browns-valley-and-nicasio-field-soil-respiration.
   llm_assisted: true
+- timestamp: '2026-12-19T17:09:59Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the ranch-soil field experiment with two observed marker differences and the fall
+    null. Scientific review 20261219T170845Z-smith-walker-ranch-soil-cover-crop-grazing.
+  llm_assisted: true
 causal_graphs:
 - graph_id: ranch_soil_ryals2013_wetting_co2_response
   title: Wetting dry livestock-grazed soil produces a short carbon-dioxide pulse
@@ -309,3 +315,84 @@ causal_graphs:
       notes: Across all three water years the estimated cumulative soil respiration was 18 ± 2% higher
         in amended valley plots (P = 0.06) and 19 ± 2% higher in amended coastal plots (P = 0.10).
         Uncertainty is SE. The authors integrated intermittent chamber measurements by linear interpolation.
+- graph_id: smith_walker_ranch_soil_cover_crop_grazing_and_microbial_lipid_markers
+  title: Cover-crop grazing and microbial lipid markers in Smith/Walker Ranch soil
+  description: Additional cover-crop grazing was followed by higher Gram-negative bacterial lipid
+    markers in summer 2015 and higher actinomycete-assigned markers in spring 2016. The Gram-negative
+    marker contrast was not significant in fall 2015.
+  nodes:
+  - node_id: swrc_owner
+    label: ranch soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.b102e734ce
+  - node_id: swrc_soil
+    label: Surface rooting-zone soil at Smith/Walker Ranch
+    node_type: HABITAT
+  - node_id: swrc_regime
+    label: Grazing versus no grazing of a chemically terminated cover crop under no-till wheat
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: swrc_summer_marker
+    label: Summer 2015 soil concentration of Gram-negative bacterial lipid markers
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: swrc_fall_marker
+    label: Fall 2015 soil concentration of Gram-negative bacterial lipid markers
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: swrc_spring_marker
+    label: Spring 2016 soil concentration of actinomycete-assigned lipid markers
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: swrc_material_edge
+    subject: swrc_owner
+    predicate: has_studied_example
+    object: swrc_soil
+    evidence:
+    - reference: DOI:10.1002/agg2.20538
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Soil was sampled at the Texas A&M Smith/Walker Ranch near Vernon, Texas. The investigators
+        composited cores from the top 7.5 cm of the plant rooting zone within treatment plots to
+        measure phospholipid fatty acids.
+  - edge_id: swrc_design_edge
+    subject: swrc_soil
+    predicate: was_sampled_under
+    object: swrc_regime
+    evidence:
+    - reference: DOI:10.1002/agg2.20538
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Four management treatments were assigned in four randomized blocks. Both no-till cover-crop
+        treatments were chemically terminated. In one treatment cattle also grazed the cover crop.
+        Grazing paddocks covered 4,000 m², while the individual treatment plots covered 2,000 m².
+  - edge_id: swrc_summer_edge
+    subject: swrc_regime
+    predicate: increased
+    object: swrc_summer_marker
+    evidence:
+    - reference: DOI:10.1002/agg2.20538
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At the summer 2015 harvest, the Gram-negative bacterial lipid-marker concentrations
+        in grazed and ungrazed cover-crop treatments were 359 and 262 ng/g soil. Table 1 assigns
+        groups a and b under the within-season protected LSD test at 0.05.
+  - edge_id: swrc_fall_edge
+    subject: swrc_regime
+    predicate: had_no_detected_effect_on
+    object: swrc_fall_marker
+    evidence:
+    - reference: DOI:10.1002/agg2.20538
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At the fall 2015 sampling, the two corresponding Gram-negative lipid-marker means were
+        500 and 437 ng/g soil, respectively. Both belong to group a. The table identifies no significant
+        grazing difference for this season.
+  - edge_id: swrc_spring_edge
+    subject: swrc_regime
+    predicate: increased
+    object: swrc_spring_marker
+    evidence:
+    - reference: DOI:10.1002/agg2.20538
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In spring 2016 the actinomycete-assigned lipid-marker concentrations were 166 ng/g in
+        the grazed cover-crop treatment and 131 ng/g in the ungrazed cover-crop treatment. Table
+        1 assigns groups a and b. The reported concentrations are the primary comparison.
