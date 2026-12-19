@@ -573,6 +573,127 @@ causal_graphs:
         phosphorus addition and 27.0 ± 0.9 with it, in nmol methylumbelliferone released
         per gram of dry soil per minute (means ± SE). The phosphorus main effect was
         F(1,18) = 129, P < 0.001.
+- graph_id: luquillo_colorado_forest_soil_redox_and_bacterial_community_structure
+  title: Oxygen fluctuations and bacterial community diversity in tropical soil from
+    Luquillo
+  description: After three weeks, oxygen regimes produced different bacterial community
+    fingerprints in portions of the same tropical forest soil. Fragment richness was
+    highest among the incubations under four-day redox fluctuations. The fresh field
+    composite retained the highest richness overall.
+  nodes:
+  - node_id: luquillo_colorado_owner
+    label: tropical soil
+    node_type: HABITAT
+    grounding: ENVO:00005778
+  - node_id: luquillo_colorado_composite
+    label: Surface-soil composite from the Luquillo Colorado forest
+    node_type: HABITAT
+  - node_id: luquillo_colorado_regime
+    label: Three-week oxygen regime in portions of the field soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: luquillo_colorado_richness
+    label: Mean richness of bacterial fingerprint fragments
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: luquillo_colorado_evenness
+    label: Evenness of bacterial fingerprint fragments
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: luquillo_colorado_shannon
+    label: Shannon diversity of bacterial fingerprint fragments
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: luquillo_colorado_profiles
+    label: Bacterial community composition by fingerprint profile
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: luquillo_colorado_axes
+    label: Separation of fresh and incubated soil profiles on two ordination axes
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: luquillo_colorado_composite
+    subject: luquillo_colorado_owner
+    predicate: was sampled as
+    object: luquillo_colorado_composite
+    evidence:
+    - reference: PMID:16269735
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Pett-Ridge and Firestone combined about 75 cores of 0–10 cm clay-loam
+        soil from one 10 × 10 m area in the Luquillo Experimental Forest into a single
+        field composite. Fresh portions established the initial community fingerprint
+        (Methods, field sampling and redox incubations).
+  - edge_id: luquillo_colorado_regime
+    subject: luquillo_colorado_composite
+    predicate: was subjected to
+    object: luquillo_colorado_regime
+    evidence:
+    - reference: PMID:16269735
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Four oxygen regimes were applied to portions of the same composite for
+        three weeks. Five jars per regime received either constant anoxic or aerobic
+        conditions, or alternating conditions at 12-hour or four-day intervals. The
+        jars were the experimental units. Each regime drew soil from the same field
+        area.
+  - edge_id: luquillo_colorado_richness
+    subject: luquillo_colorado_regime
+    predicate: affected
+    object: luquillo_colorado_richness
+    evidence:
+    - reference: PMID:16269735
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Table 1 gives mean bacterial fingerprint richness as 139a in fresh field
+        soil, 74c after constant anoxia, 25d after 12-hour fluctuations, 92b after
+        four-day fluctuations and 76bc after constant aeration. Four-day and 12-hour
+        treatments differed. Four-day and constant-aerobic treatments share a significance
+        letter. Each count describes distinct terminal fragments.
+  - edge_id: luquillo_colorado_evenness
+    subject: luquillo_colorado_regime
+    predicate: affected
+    object: luquillo_colorado_evenness
+    evidence:
+    - reference: PMID:16269735
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: In the same group order (fresh, anoxic, 12-hour, four-day, aerobic),
+        Table 1 gives evenness of 0.82a, 0.97b, 0.98b, 0.87a and 0.83a. The static-anoxic
+        and 12-hour groups had higher evenness than the other three groups. The authors
+        report P < 0.0001 for that contrast.
+  - edge_id: luquillo_colorado_shannon
+    subject: luquillo_colorado_regime
+    predicate: affected
+    object: luquillo_colorado_shannon
+    evidence:
+    - reference: PMID:16269735
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Table 1 gives mean Shannon diversity of 4.0a, 2.7b, 2.8bc, 3.2c and 2.7bc
+        in the fresh, anoxic, 12-hour, four-day and aerobic groups. The four-day group
+        differed from the static-anoxic group. Its letter overlaps those of the 12-hour
+        and static-aerobic groups.
+  - edge_id: luquillo_colorado_profiles
+    subject: luquillo_colorado_regime
+    predicate: shifted
+    object: luquillo_colorado_profiles
+    evidence:
+    - reference: PMID:16269735
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: The multivariate comparison grouped bacterial fingerprint profiles by
+        treatment (A = 0.68, P < 0.0001). Across the field and incubation samples
+        combined, the authors detected 179 distinct fragments with the same marker
+        assay. Only three of the original field fragments were detected in all four
+        incubation groups (Results, Fig. 1).
+  - edge_id: luquillo_colorado_axes
+    subject: luquillo_colorado_profiles
+    predicate: showed
+    object: luquillo_colorado_axes
+    evidence:
+    - reference: PMID:16269735
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: The first ordination axis explained 53% of the variance. The fresh and
+        four-day samples showed no significant separation on this axis; the anoxic
+        and 12-hour treatments grouped together. The second axis explained 20% and
+        did separate fresh from four-day samples (Fig. 1 and Results).
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -627,4 +748,11 @@ curation_history:
   changes: Record each soil-water plot comparison before and during warming. Identify
     the feedback reference, field replication and observation denominators of the
     published and archived efflux summaries. Scientific review 20261218T175226Z-luquillo-slope-water-before-and-during-soil-warming.
+  llm_assisted: true
+- timestamp: '2026-12-19T14:54:10Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Retain the original fingerprint richness, evenness and Shannon results
+    alongside their multivariate comparison and the fresh–incubated contrast on each
+    ordination axis. Scientific review 20261219T145245Z-luquillo-colorado-forest-soil-redox-and-community-diversity.
   llm_assisted: true
