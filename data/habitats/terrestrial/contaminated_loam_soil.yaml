@@ -21,14 +21,14 @@ source_attestations:
   assertion_unit: ORGANISM
 causal_graphs:
 - graph_id: contaminated_loam_zhang2026_nbc_responses
-  title: Nano-biochar amendment changes two laboratory endpoints in phenanthrene-contaminated
-    loam
-  description: Zhang et al. tested a wheat-straw nano-biochar amendment in phenanthrene-spiked
-    agricultural loam. The selected comparison is nano-biochar versus the same contaminated
-    soil without a carbon amendment. The graph separates an operational phenanthrene-disappearance
-    estimate from a day-28 polyphenol-oxidase assay response. It does not establish
-    enzyme mediation, an identified degrading taxon, complete mineralization or field
-    remediation performance.
+  title: Chemical, enzyme and community responses to carbon amendments in Nanjing
+    contaminated loam
+  description: In one field-collected loam experimentally contaminated with phenanthrene,
+    nano-biochar affected the chemical disappearance estimate and the day-28 polyphenol
+    oxidase assay. Bacterial diversity and distance from untreated soil showed no
+    significant differences between nano-biochar and the phenanthrene-only arm at
+    three sampling times. The tested small plain carbon nanotubes lowered bacterial
+    diversity and increased compositional distance.
   nodes:
   - node_id: contaminated_loam_zhang2026_soil
     label: contaminated loam soil
@@ -67,6 +67,15 @@ causal_graphs:
       protein sequence, in situ phenanthrene oxidation rate or demonstrated mediator
       of contaminant disappearance. Amendment-related assay effects are not independently
       excluded.
+  - node_id: contaminated_loam_zhang2026_shannon
+    label: Bacterial Shannon diversity in the loam
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: contaminated_loam_zhang2026_distance
+    label: Bray–Curtis distance from the untreated soil community
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: contaminated_loam_zhang2026_p6
+    label: Small plain carbon nanotube amendment in contaminated loam
+    node_type: EXPERIMENTAL_FACTOR
   edges:
   - edge_id: contaminated_loam_zhang2026_has_treatment
     subject: contaminated_loam_zhang2026_soil
@@ -110,6 +119,73 @@ causal_graphs:
         The day-60 NBC and control groups share a letter and do not support a significant
         day-60 contrast. This operational assay effect is separate from phenanthrene
         disappearance; gene copy numbers and community associations do not prove mediation.
+  - edge_id: contaminated_loam_zhang2026_nbc_shannon_edge
+    subject: contaminated_loam_zhang2026_nbc
+    predicate: showed_no_detectable_difference_in
+    object: contaminated_loam_zhang2026_shannon
+    evidence:
+    - reference: DOI:10.3390/agriculture16171861
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Zhang et al., Fig. 4a, p. 15. At days 14, 28 and 60 the phenanthrene-only
+        soil had mean bacterial Shannon indices of about 4.38, 4.44 and 4.50. Corresponding
+        means with nano-biochar were 4.35, 4.44 and 4.43. At each visit the two arms
+        shared significance letters (a/a, a/ab and a/ab). Bars show mean ± SD across
+        three experimental units. These values measure within-sample community diversity.
+  - edge_id: contaminated_loam_zhang2026_nbc_distance_edge
+    subject: contaminated_loam_zhang2026_nbc
+    predicate: showed_no_detectable_difference_in
+    object: contaminated_loam_zhang2026_distance
+    evidence:
+    - reference: DOI:10.3390/agriculture16171861
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Zhang et al., Methods §2.6 and Fig. 4b. On days 14, 28 and 60, mean Bray–Curtis
+        distances from untreated soil were approximately 0.20, 0.22 and 0.21 for the
+        phenanthrene-only arm and 0.23, 0.19 and 0.21 with nano-biochar. The two arms
+        shared letters at each time (c/bc, bc/c and c/bc). The raw-biochar arm had
+        distances of about 0.28, 0.23 and 0.25, with letter b throughout. Raw and
+        nano-biochar were separated by letters only at day 28. All distances are relative
+        to the common untreated soil.
+  - edge_id: contaminated_loam_zhang2026_soil_p6_edge
+    subject: contaminated_loam_zhang2026_soil
+    predicate: has_experimental_comparison
+    object: contaminated_loam_zhang2026_p6
+    evidence:
+    - reference: DOI:10.3390/agriculture16171861
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Zhang et al., Methods §2.3 and Fig. 4. A single agricultural loam from
+        Nanjing in September 2025 supplied the treatments. The P6 arm contained the
+        study’s smallest plain carbon nanotubes in the contaminated soil. Each arm
+        had three separate microcosms that supplied samples on days 14, 28 and 60.
+  - edge_id: contaminated_loam_zhang2026_p6_shannon_edge
+    subject: contaminated_loam_zhang2026_p6
+    predicate: decreases
+    object: contaminated_loam_zhang2026_shannon
+    evidence:
+    - reference: DOI:10.3390/agriculture16171861
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Zhang et al., Fig. 4a. Mean bacterial Shannon indices in P6 soil were
+        approximately 4.18, 4.24 and 4.17 on days 14, 28 and 60, compared with 4.38,
+        4.44 and 4.50 in phenanthrene-only soil. The two means had different letters
+        within each sampling time (b/a, c/a and c/a, P < 0.05). The published SD describes
+        variation among the three microcosms per arm.
+  - edge_id: contaminated_loam_zhang2026_p6_distance_edge
+    subject: contaminated_loam_zhang2026_p6
+    predicate: increases
+    object: contaminated_loam_zhang2026_distance
+    evidence:
+    - reference: DOI:10.3390/agriculture16171861
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Zhang et al., Fig. 4b. On days 14, 28 and 60, the mean distances between
+        P6 soil and untreated soil were approximately 0.59, 0.58 and 0.55. Distances
+        from the same untreated material to the phenanthrene-only arm were 0.20, 0.22
+        and 0.21. The P6 means carried letter a at all three visits, distinct from
+        c, bc and c for phenanthrene-only soil (P < 0.05). This comparison concerns
+        the magnitude of compositional change in one soil.
 - graph_id: purdue_motor_oil_loam_wettability
   title: Motor oil delayed wetting of Purdue loam in laboratory drop tests
   description: Cofield et al. measured two aspects of wetting in freshly contaminated,
@@ -297,4 +373,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the time series and its zone-specific baseline for each selected plot.
     Scientific review 20261217T010527Z-huimanguillo-weathered-oil-loam-field.
+  llm_assisted: true
+- timestamp: '2026-12-19T05:01:11Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Extend the existing Nanjing graph with the community indices for nano-biochar
+    and the smallest plain carbon material. Scientific review 20261219T050034Z-nanjing-contaminated-loam-and-bacterial-community-diversity.
   llm_assisted: true
