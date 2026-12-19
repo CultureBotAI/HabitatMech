@@ -292,6 +292,79 @@ causal_graphs:
         nitrous oxide in the latter. Biosolids with and without lignite shared BC. The axis expresses
         g N₂O–N/ha, while its caption also divides by day despite describing a cumulative quantity.
         The daily measurements are separate in Figure 7.
+- graph_id: belchatow_turow_lignite_methane_release_and_resident_activity
+  title: Retained methane and contemporary methane release from Polish lignite
+  description: Lignite from four seam positions released methane in laboratory measurements. Upper
+    Bełchatów lignite showed clear excess release over its inhibited control, supporting contemporary
+    microbial methane formation in that material.
+  nodes:
+  - node_id: polish_lignite_owner
+    label: lignite
+    node_type: HABITAT
+    grounding: ENVO:2000008
+  - node_id: polish_lignite_strata
+    label: Upper and lower lignite from the Bełchatów and Turów seams
+    node_type: HABITAT
+  - node_id: polish_lignite_all
+    label: Methane release from all four lignites and their inhibited controls
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: polish_lignite_upper
+    label: Community contribution to methane release from upper Bełchatów lignite
+    node_type: COMMUNITY_PROCESS
+  - node_id: polish_lignite_remaining
+    label: Methane release in the three other lignite materials
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: polish_lignite_strata_edge
+    subject: polish_lignite_owner
+    predicate: has_field_sampled_example
+    object: polish_lignite_strata
+    evidence:
+    - reference: DOI:10.1016/j.coal.2018.07.010
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Szafranek-Nakonieczna et al., Materials and methods, lignite sampling, and first-author
+        account of study A3, p. 13. The upper and lower lignite came from depths of 112 and 156 m
+        at Bełchatów and 170 and 255 m at Turów. These are four mine-by-layer materials. Each depth
+        represents material from a particular seam position.
+  - edge_id: polish_lignite_all_edge
+    subject: polish_lignite_strata
+    predicate: released_retained_gas_in
+    object: polish_lignite_all
+    evidence:
+    - reference: DOI:10.1016/j.coal.2018.07.010
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Szafranek-Nakonieczna et al., abstract and first-author account of study A3, p. 13.
+        Methane was measurable from all four lignites, including the portions in which biological
+        methane production was inhibited. Release from the controls supports physical desorption
+        of gas already retained by the rock. The isotope measurements separately supported a biological
+        origin for that retained gas.
+  - edge_id: polish_lignite_upper_edge
+    subject: polish_lignite_strata
+    predicate: showed_excess_above_the_inhibited_control_in
+    object: polish_lignite_upper
+    evidence:
+    - reference: DOI:10.1016/j.coal.2018.07.010
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Szafranek-Nakonieczna et al., abstract, conclusions and first-author account of study
+        A3, p. 13. Upper Bełchatów lignite (BCB-W1, 112 m) released up to 0.064 ng CH₄ per g lignite
+        per day at 30 °C, nearly three times the matched inhibited rate. The measured difference
+        supports a contribution from the resident community. The published rate includes the total
+        methane released by the untreated portion.
+  - edge_id: polish_lignite_remaining_edge
+    subject: polish_lignite_strata
+    predicate: showed_no_clear_excess_above_inhibited_controls_in
+    object: polish_lignite_remaining
+    evidence:
+    - reference: DOI:10.1016/j.coal.2018.07.010
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: First-author account of study A3, p. 13, and Szafranek-Nakonieczna et al., conclusions.
+        Within 340 days the lower Bełchatów and both Turów materials released methane without a clear
+        excess over their matched inhibited portions. The comparison leaves open a slower rate of
+        new methane formation. The cited results do not give an estimate of field methane flux.
 curation_history:
 - timestamp: '2026-12-11T23:53:41Z'
   curator: codex-gpt-6
@@ -317,4 +390,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add lignite-specific batch measurements, column effluent and pasture-soil lysimeter responses.
     Scientific review 20261218T233836Z-ashley-dene-pasture-soil-and-new-vale-lignite.
+  llm_assisted: true
+- timestamp: '2026-12-19T04:18:20Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append four source-bound comparisons of methane release from upper and lower Polish lignite
+    materials. Scientific review 20261219T041706Z-belchatow-lignite-and-community-carbon-mineralization.
   llm_assisted: true
