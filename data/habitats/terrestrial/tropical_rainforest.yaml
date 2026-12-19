@@ -266,6 +266,107 @@ causal_graphs:
         and a nonsignificant overall soil effect. The summary calls the soil increase
         significant. The study supplies no measured in situ N₂ uptake or independently
         observed mediation.
+- graph_id: bisley_rainforest_soil_throughfall_history_and_bacterial_diversity
+  title: Prior throughfall exclusion and bacterial diversity during a second drought
+    in rainforest soil
+  description: At Bisley in Puerto Rico, newly sheltered rainforest plots had lower
+    bacterial phylogenetic diversity after ten months than unsheltered plots. Soil
+    from plots sheltered the preceding year retained diversity closer to the controls,
+    although relative abundances changed. Total microbial biomass showed no significant
+    treatment effect.
+  nodes:
+  - node_id: bstf_owner
+    label: tropical rainforest soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.2233edb538
+  - node_id: bstf_site
+    label: Rainforest soil plots in the Bisley Research Watershed, Puerto Rico
+    node_type: HABITAT
+  - node_id: bstf_exposure
+    label: First or repeat throughfall exclusion and unsheltered field controls
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: bstf_water
+    label: Gravimetric soil moisture after ten months
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: bstf_assemblage
+    label: Bacterial assemblages in field-sampled rainforest soil
+    node_type: COMMUNITY
+  - node_id: bstf_biomass
+    label: Soil microbial community measured using lipid biomarkers
+    node_type: COMMUNITY
+  edges:
+  - edge_id: bstf_site_edge
+    subject: bstf_owner
+    predicate: was sampled in
+    object: bstf_site
+    evidence:
+    - reference: DOI:10.1038/ismej.2012.113
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Bouskill and colleagues sampled humid tropical forest soil in the Bisley
+        Research Watershed of the Luquillo Experimental Forest. They collected soils
+        at the start of the 2009 comparison and after three and ten months.
+  - edge_id: bstf_history_edge
+    subject: bstf_site
+    predicate: received field assignments for
+    object: bstf_exposure
+    evidence:
+    - reference: DOI:10.1038/ismej.2012.113
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Five plots had been sheltered for three months in 2008 before ambient
+        throughfall resumed. In June 2009 the authors covered those five again, covered
+        five new plots and kept five control plots unsheltered. They returned intercepted
+        leaf litter and did not trench the plots.
+  - edge_id: bstf_moisture_edge
+    subject: bstf_exposure
+    predicate: changed
+    object: bstf_water
+    evidence:
+    - reference: DOI:10.1038/ismej.2012.113
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Mean soil moisture after ten months was 76.3% in controls, 65.6% in previously
+        sheltered plots and 59.9% in newly sheltered plots. Table 1 marks the newly
+        sheltered soil as significantly drier than controls. Soil water potential
+        also declined in both exclusion groups.
+  - edge_id: bstf_richness_edge
+    subject: bstf_exposure
+    predicate: was associated with differences in the richness of
+    object: bstf_assemblage
+    evidence:
+    - reference: DOI:10.1038/ismej.2012.113
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: After three months, Chao1 richness averaged 1,909 (SD 311) in newly sheltered
+        soil, 2,310 (SD 318) in controls and 2,522 (SD 230) in previously sheltered
+        soil. The authors reported P = 0.005 for the new-versus-previous exclusion
+        comparison.
+  - edge_id: bstf_tenmonth_edge
+    subject: bstf_exposure
+    predicate: was associated with differences in the phylogenetic diversity of
+    object: bstf_assemblage
+    evidence:
+    - reference: DOI:10.1038/ismej.2012.113
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: After ten months, phylogenetic diversity was approximately 40% lower
+        with first-time exclusion than in the controls. Diversity after repeat exclusion
+        was similar to controls and higher than after first-time exclusion (P = 0.0002).
+        The analysis weighted by relative abundance also detected changes in previously
+        sheltered plots.
+  - edge_id: bstf_biomass_edge
+    subject: bstf_exposure
+    predicate: showed no detectable change in the total biomass of
+    object: bstf_biomass
+    evidence:
+    - reference: DOI:10.1038/ismej.2012.113
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Phospholipid fatty acid measurements detected no significant difference
+        in microbial biomass between sheltered and control soils or across sampling
+        times. This biomass result and the changes in bacterial community composition
+        came from distinct assays.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -324,4 +425,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the six-plot Luquillo soil comparison with its observed gas and community
     endpoints and the qualified model result. Scientific review 20261217T134750Z-luquillo-rainforest-soil-warming.
+  llm_assisted: true
+- timestamp: '2026-12-19T11:13:58Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add changes in soil moisture and bacterial diversity following first and
+    repeated throughfall exclusion. Scientific review 20261219T111111Z-bisley-rainforest-soil-and-repeated-throughfall-exclusion.
   llm_assisted: true
