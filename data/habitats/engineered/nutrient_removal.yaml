@@ -18,6 +18,110 @@ source_attestations:
   source_label: Nutrient removal
   source_path: Engineered > Wastewater > Nutrient removal
   notes: 3 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: madison_nutrient_removal_wastewater_liquid_chemistry
+  title: Nitrogen and phosphorus removal in Madison laboratory and pilot wastewater
+    systems
+  description: Filtered water in both systems showed a rise and subsequent decline
+    in phosphate during a treatment cycle. Over their respective monitoring periods,
+    the laboratory and pilot systems removed similar mean fractions of phosphorus
+    and different mean fractions of nitrogen.
+  nodes:
+  - node_id: madison_bnr_owner
+    label: biological nutrient removal wastewater
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.a18a70ae30
+  - node_id: madison_bnr_lab
+    label: Liquid in the Madison laboratory nutrient-removal reactor
+    node_type: HABITAT
+  - node_id: madison_bnr_lab_profile
+    label: Dissolved phosphate and acetate through a laboratory cycle
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: madison_bnr_lab_performance
+    label: Laboratory wastewater nitrogen and phosphorus removal
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: madison_bnr_pilot
+    label: Municipal primary effluent undergoing pilot-scale nutrient removal
+    node_type: HABITAT
+  - node_id: madison_bnr_pilot_profile
+    label: Dissolved phosphate and nitrate through a pilot cycle
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: madison_bnr_pilot_performance
+    label: Pilot wastewater nitrogen and phosphorus removal
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: madison_bnr_lab
+    subject: madison_bnr_owner
+    predicate: was studied in
+    object: madison_bnr_lab
+    evidence:
+    - reference: PMID:27340814
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: The Madison laboratory system received synthetic wastewater. Section
+        2.3 describes laboratory analysis of filtered mixed liquor and effluent for
+        dissolved phosphorus and nitrogen compounds. Repeated observations came from
+        this one vessel.
+  - edge_id: madison_bnr_lab_profile
+    subject: madison_bnr_lab
+    predicate: showed the observed changes in
+    object: madison_bnr_lab_profile
+    evidence:
+    - reference: PMID:27340814
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: In the day-909 laboratory cycle, dissolved orthophosphate rose to approximately
+        41 mg P/L and then fell to near zero in the water (Fig. 1A). This is one representative
+        cycle. Section 3.1 also reports that the added acetate disappeared from the
+        liquid within an hour.
+  - edge_id: madison_bnr_lab_performance
+    subject: madison_bnr_lab
+    predicate: showed the measured
+    object: madison_bnr_lab_performance
+    evidence:
+    - reference: PMID:27340814
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Across two years of monitoring the laboratory system, measured influent
+        and effluent water chemistry gave mean nitrogen removal of 93 ± 9% and phosphorus
+        removal of 95 ± 10% (§3.1). The paper does not specify a sample count or dispersion
+        convention for these two percentages.
+  - edge_id: madison_bnr_pilot
+    subject: madison_bnr_owner
+    predicate: was studied as
+    object: madison_bnr_pilot
+    evidence:
+    - reference: PMID:27340814
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: A separate pilot system received primary effluent from the Nine Springs
+        municipal wastewater treatment plant in Madison, supplemented with acetate.
+        Its water samples were analyzed separately (§§2.2–2.3). The study followed
+        one pilot system.
+  - edge_id: madison_bnr_pilot_profile
+    subject: madison_bnr_pilot
+    predicate: showed the observed changes in
+    object: madison_bnr_pilot_profile
+    evidence:
+    - reference: PMID:27340814
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: During the day-555 pilot cycle, phosphate reached approximately 21 mg
+        P/L and fell to near zero. Nitrate rose to about 7.5 mg N/L toward the end
+        of the same cycle (Fig. 1B). The plotted concentrations are repeated water
+        observations.
+  - edge_id: madison_bnr_pilot_performance
+    subject: madison_bnr_pilot
+    predicate: showed the measured
+    object: madison_bnr_pilot_performance
+    evidence:
+    - reference: PMID:27340814
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: The pilot system removed an average of 42 ± 15% of nitrogen and 91 ±
+        15% of phosphorus during the reported monitoring period (§3.2). Feedstock
+        and system scale differed from the laboratory system. The original gives no
+        independent replicate system at either scale.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -47,3 +151,9 @@ curation_history:
     ambiguous, or names a host/disease/process rather than the defined habitat 'biological
     nutrient removal wastewater'; suppress automatic exact-synonym retention while
     preserving verbatim source provenance.
+- timestamp: '2026-12-19T15:05:36Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured liquid phosphate profiles and system-specific nutrient
+    removal results. Scientific review 20261219T150449Z-nutrient-removal-wastewater-and-liquid-source-check.
+  llm_assisted: true
