@@ -45,6 +45,16 @@ causal_graphs:
     description: Cumulative emissions estimated by integrating successive measured rates over
       the 28-day laboratory incubation. Gas measurements occurred on days 0, 1, 2, 3, 5, 7,
       14, 21 and 28. This is not a continuously measured field flux or a direct enzyme assay.
+  - node_id: linan_park_archaeal_ammonia_oxidizer_community
+    label: Archaeal ammonia-oxidizer community in Linan park soil
+    node_type: COMMUNITY
+    description: The measured signal was soil archaeal amoA gene abundance, plotted as log₁₀ gene copies
+      per gram.
+  - node_id: linan_park_bacterial_ammonia_oxidizer_community
+    label: Bacterial ammonia-oxidizer community in Linan park soil
+    node_type: COMMUNITY
+    description: The measured signal was soil bacterial amoA gene abundance, plotted as log₁₀ gene
+      copies per gram.
   edges:
   - edge_id: city_park_soil_liu2025_has_treatment
     subject: city_park_soil_liu2025_soil
@@ -96,6 +106,56 @@ causal_graphs:
         relative increase is 26.26%. The selected causal contrast is the complete PbCl2 amendment
         under equal urea and moisture conditions. Gene abundances, pH correlations and proposed
         reductase responses do not identify an experimentally established mediator.
+  - edge_id: linan_park_archaeal_amoa_day14
+    subject: city_park_soil_liu2025_pb240
+    predicate: showed no detected day-14 change in the soil amoA marker of
+    object: linan_park_archaeal_ammonia_oxidizer_community
+    evidence:
+    - reference: https://castjournals.cast.org.cn/joweb/zghjkx/EN/1314918381740982374
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: On day 14, Results §2.3 reports no significant difference in archaeal amoA abundance between
+        any added-lead treatment and the water control. Figure 5a shows overlapping lowercase comparison
+        letters for the 240 mg Pb/kg and control groups. The plotted means were about 7.3 log₁₀ copies
+        per gram. The caption assigns lowercase letters to within-day treatment comparisons.
+  - edge_id: linan_park_archaeal_amoa_day28
+    subject: city_park_soil_liu2025_pb240
+    predicate: yielded a lower mean day-28 soil amoA marker abundance for
+    object: linan_park_archaeal_ammonia_oxidizer_community
+    evidence:
+    - reference: https://castjournals.cast.org.cn/joweb/zghjkx/EN/1314918381740982374
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: On day 28, Figure 5a shows approximately 7.2 log₁₀ archaeal amoA copies per gram in the
+        control and 4.2 in the 240 mg Pb/kg group. Results §2.3 describes a significant 42.43% decrease
+        in the logged values. Both plotted means carry the lowercase letter a, which the caption uses
+        for between-treatment comparisons. The lower plotted mean is retained as descriptive. The printed
+        percentage compares the logged measurements.
+  - edge_id: linan_park_bacterial_amoa_day14
+    subject: city_park_soil_liu2025_pb240
+    predicate: showed no detected day-14 change in the soil amoA marker of
+    object: linan_park_bacterial_ammonia_oxidizer_community
+    evidence:
+    - reference: https://castjournals.cast.org.cn/joweb/zghjkx/EN/1314918381740982374
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: On day 14, Results §2.3 reports no significant difference in bacterial amoA abundance
+        between any added-lead treatment and the water control. Figure 5b shows overlapping lowercase
+        comparison letters for the 240 mg Pb/kg and control groups. The plotted means were about 8.3–8.4
+        log₁₀ copies per gram. The caption assigns lowercase letters to within-day treatment comparisons.
+  - edge_id: linan_park_bacterial_amoa_day28
+    subject: city_park_soil_liu2025_pb240
+    predicate: yielded a lower mean day-28 soil amoA marker abundance for
+    object: linan_park_bacterial_ammonia_oxidizer_community
+    evidence:
+    - reference: https://castjournals.cast.org.cn/joweb/zghjkx/EN/1314918381740982374
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: On day 28, Figure 5b shows approximately 8.6 log₁₀ bacterial amoA copies per gram in the
+        control and 4.8 in the 240 mg Pb/kg group. Results §2.3 describes a significant 44.14% decrease
+        in the logged values. Both plotted means carry the lowercase letter a, which the caption uses
+        for between-treatment comparisons. The lower plotted mean is retained as descriptive. The printed
+        percentage compares the logged measurements.
 - graph_id: city_park_olson2013_compost_tillage_conductivity
   title: Field treatment and saturated hydraulic conductivity of Maple Lakes Park soil
   description: Olson and colleagues compared an untreated turf plot with two managed plots at Maple
@@ -348,4 +408,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the study-specific comparisons and reference each measured endpoint. Scientific review
     20261218T000714Z-krakow-park-path-distance-and-soil-compaction.
+  llm_assisted: true
+- timestamp: '2026-12-19T16:59:25Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Extend the existing Linan soil graph with the day-14 null and descriptive day-28 decrease
+    for each measured community marker. Scientific review 20261219T165908Z-linan-city-park-soil-ammonia-oxidation-community-markers.
   llm_assisted: true
