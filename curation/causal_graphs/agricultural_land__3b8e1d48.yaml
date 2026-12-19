@@ -38,6 +38,12 @@ curation_history:
   changes: Add the treatment, depth and year contrasts from the Tussock Creek field trial. Scientific
     review 20261218T162450Z-tussock-creek-pasture-agricultural-soil-winter-sheep-treading.
   llm_assisted: true
+- timestamp: '2026-12-19T01:21:42Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured iron and soluble reactive phosphorus time series in pasture porewater
+    under assigned flooding and moist conditions. Scientific review 20261219T011935Z-kosiorow-pasture-soil-flooding-and-dissolved-phosphorus.
+  llm_assisted: true
 causal_graphs:
 - graph_id: pasture_agricultural_soil_ryals2013_wetting_co2_response
   title: Wetting dry livestock-grazed soil produces a short carbon-dioxide pulse
@@ -355,3 +361,78 @@ causal_graphs:
       notes: Spring 1994 pasture dry matter production was 21% lower after intensive winter grazing
         than in the nil treatment (P < 0.10). The authors reported recovery over summer and no significant
         treatment difference in spring 1995.
+- graph_id: kosiorow_pasture_sod_flooding_iron_and_phosphorus
+  title: Flooding raised soil-water iron and phosphorus in Polish pasture sods
+  description: Banach and colleagues followed soil-water iron and soluble reactive phosphorus in
+    intact sods from a grazed floodplain pasture near Kosiorów. Both concentrations rose in the flooded
+    sods and remained low in moist controls. One week after drawdown, both concentrations in the
+    river-water analogue treatment remained above their week-four values.
+  nodes:
+  - node_id: kosiorow_pasture_sod_owner
+    label: pasture agricultural soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.b43776b642
+  - node_id: kosiorow_pasture_sod_material
+    label: Vegetated soil sods from the grazed Kosiorów pasture
+    node_type: HABITAT
+  - node_id: kosiorow_pasture_sod_regime
+    label: Assigned flooding or moist conditions for pasture sods
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: kosiorow_pasture_sod_fe
+    label: Iron concentration in pasture soil porewater
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: kosiorow_pasture_sod_srp
+    label: Soluble reactive phosphorus concentration in pasture soil porewater
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: kosiorow_pasture_sod_material
+    subject: kosiorow_pasture_sod_owner
+    predicate: included the sampled
+    object: kosiorow_pasture_sod_material
+    evidence:
+    - reference: DOI:10.1007/s10533-009-9291-2
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: One lightly fertilized, unmown pasture grazed at about one animal per hectare supplied
+        20 vegetated soil sods. The pasture lay near the Chodelka River in the former Vistula floodplain
+        near Kosiorów, Poland. An adjacent mown hay meadow supplied a separate set of 20 sods. The
+        pasture comparison represents one field site.
+  - edge_id: kosiorow_pasture_sod_experiment
+    subject: kosiorow_pasture_sod_material
+    predicate: was subjected to
+    object: kosiorow_pasture_sod_regime
+    evidence:
+    - reference: DOI:10.1007/s10533-009-9291-2
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The investigators randomly distributed the 20 pasture sods among five water treatments
+        in separate containers, four sods per treatment. The moist control had a water table 10 cm
+        below the soil surface. The other treatments flooded the sods for five weeks with artificial
+        water matching river chemistry or containing additional nitrate, sulphate or both. Each porewater
+        measurement pooled two samples collected at 5–10 cm in a sod. Drawdown followed flooding.
+  - edge_id: kosiorow_pasture_sod_iron
+    subject: kosiorow_pasture_sod_regime
+    predicate: changed
+    object: kosiorow_pasture_sod_fe
+    evidence:
+    - reference: DOI:10.1007/s10533-009-9291-2
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In the river-water analogue treatment, pasture soil-water iron reached about 230 µmol/L
+        at week 4, 390 µmol/L one week after drawdown (week 6) and 13 µmol/L at week 11. The moist-control
+        means stayed near 10 µmol/L at these visits. Figure 2e shows means and standard errors across
+        four sods per treatment. The reported flooded versus moist test (P < 0.001) applies to the
+        last sampling during inundation.
+  - edge_id: kosiorow_pasture_sod_phosphorus
+    subject: kosiorow_pasture_sod_regime
+    predicate: changed
+    object: kosiorow_pasture_sod_srp
+    evidence:
+    - reference: DOI:10.1007/s10533-009-9291-2
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The same pasture treatment reached about 100 µmol/L soluble reactive phosphorus in soil
+        water at week 4 and 135 µmol/L at week 6, then returned near baseline by week 11. The authors
+        report about 1–3 µmol/L in moist controls. Figure 2g shows means and standard errors across
+        four sods per treatment. Across both meadows, the authors report P = 0.10 for the effect
+        of floodwater composition on soil-water soluble reactive phosphorus.
