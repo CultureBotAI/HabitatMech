@@ -1,12 +1,15 @@
 identifier: habitatmech:GOLD.c5545d6102
 causal_graphs:
 - graph_id: forefield_soil_stage_specific_nutrient_limitation
-  title: Stage-dependent nutrient limitation of forefield soil respiration
-  description: >-
-    Amendment experiments on Austre Broggerbreen forefield soils, Svalbard,
-    over 15 days. Respiration was measured at 10 degrees C; incubation room
-    temperature averaged 9.7 +/- 4.7 degrees C. Effects depend on soil stage
-    and horizon. The study did not demonstrate increased total microbial biomass.
+  title: Respiration, total microbial phospholipid fatty acids and lipid composition in two forefield
+    mineral soils
+  description: Amendment experiments on Austre Broggerbreen forefield soils, Svalbard, over 15 days.
+    Respiration was measured at 10 degrees C; incubation room temperature averaged 9.7 +/- 4.7 degrees
+    C. Effects depend on soil stage and horizon. The study did not demonstrate increased total microbial
+    biomass. The nutrient amendments changed respiration in these soils. The total phospholipid fatty
+    acid (PLFA) pool showed no detectable difference among the four treatments in either mineral
+    soil. Combined carbon and nitrogen addition increased the relative abundance of unsaturated fatty
+    acids on day 15 in early-stage soil and on day 10 in late-stage mineral soil.
   nodes:
   - node_id: early_combined_amendment
     label: glucose plus ammonium nitrate in early-stage mineral soil
@@ -26,6 +29,22 @@ causal_graphs:
     label: glucose plus ammonium nitrate in late-stage mineral soil
     node_type: EXPERIMENTAL_FACTOR
     description: Addition of 4 mg C and 0.4 mg N per gram dry soil.
+  - node_id: forefield_early_lipid_treatments
+    label: Early-stage mineral soil with water, carbon, nitrogen or combined carbon and nitrogen
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: forefield_late_lipid_treatments
+    label: Late-stage mineral soil with water, carbon, nitrogen or combined carbon and nitrogen
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: forefield_total_plfa
+    label: Total microbial phospholipid fatty acids per gram of dry soil
+    node_type: CHEMICAL
+    description: Total PLFA content in nmol per gram of dry soil. It was measured as an indicator
+      of microbial biomass.
+  - node_id: forefield_unsaturated_plfa
+    label: Unsaturated microbial phospholipid fatty acids in forefield soil
+    node_type: CHEMICAL
+    description: The investigators measured the molar percentage of unsaturated fatty acids as one
+      of four lipid classes. The 18:2ω6 marker was a separate class.
   edges:
   - edge_id: combined_nutrients_stimulate_early_respiration
     subject: early_combined_amendment
@@ -35,7 +54,8 @@ causal_graphs:
     - reference: DOI:10.3402/polar.v26i1.6201
       supports: SUPPORT
       evidence_source: LABORATORY
-      notes: Yoshitake et al. 2007, Fig. 2a. Combined addition stimulated respiration after day 5; either nutrient alone did not significantly increase it.
+      notes: Yoshitake et al. 2007, Fig. 2a. Combined addition stimulated respiration after day 5;
+        either nutrient alone did not significantly increase it.
   - edge_id: carbon_stimulates_late_respiration
     subject: late_carbon_amendment
     predicate: increases
@@ -44,7 +64,8 @@ causal_graphs:
     - reference: DOI:10.3402/polar.v26i1.6201
       supports: SUPPORT
       evidence_source: LABORATORY
-      notes: Fig. 2b. Glucose stimulated respiration in late-stage mineral soil. This response must not be generalized to early-stage soil.
+      notes: Fig. 2b. Glucose stimulated respiration in late-stage mineral soil. This response must
+        not be generalized to early-stage soil.
   - edge_id: combined_nutrients_stimulate_late_respiration
     subject: late_combined_amendment
     predicate: increases
@@ -53,7 +74,61 @@ causal_graphs:
     - reference: DOI:10.3402/polar.v26i1.6201
       supports: SUPPORT
       evidence_source: LABORATORY
-      notes: Fig. 2b. Combined addition also stimulated late-stage mineral-soil respiration. Nitrogen alone did not; the graph does not assert universal nitrogen limitation.
+      notes: Fig. 2b. Combined addition also stimulated late-stage mineral-soil respiration. Nitrogen
+        alone did not; the graph does not assert universal nitrogen limitation.
+  - edge_id: forefield_early_total_plfa
+    subject: forefield_early_lipid_treatments
+    predicate: showed_no_detected_difference_in
+    object: forefield_total_plfa
+    evidence:
+    - reference: DOI:10.3402/polar.v26i1.6201
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Yoshitake et al., Figure 3a and Results, pp. 26–27. The early-site mineral soil showed
+        no detected difference in total phospholipid fatty acids among water control, carbon, nitrogen
+        and combined carbon plus nitrogen on days 2, 10 or 15 (Tukey–Kramer, P>0.05). In that order
+        the day-15 means read approximately 35, 30, 30 and 33 nmol/g dry soil. Bars are means ± SE
+        of three soil portions. The day-2 control mean reported in the text was 31 nmol/g. This is
+        a biomass indicator.
+  - edge_id: forefield_late_total_plfa
+    subject: forefield_late_lipid_treatments
+    predicate: showed_no_detected_difference_in
+    object: forefield_total_plfa
+    evidence:
+    - reference: DOI:10.3402/polar.v26i1.6201
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Yoshitake et al., Figure 3b and Results, pp. 26–27. None of the four treatments differed
+        significantly in late-site mineral soil total PLFA on days 2, 10 or 15 (Tukey–Kramer, P>0.05).
+        At day 15 the water control, carbon, nitrogen and combined treatments read approximately
+        210, 250, 210 and 245 nmol/g dry soil (means ± SE, n=3). The reported day-2 control mean
+        was 211 nmol/g. The overlying organic soil was measured separately in Figure 3c.
+  - edge_id: forefield_early_unsaturated_fraction
+    subject: early_combined_amendment
+    predicate: increased_the_day_15_molar_fraction_of
+    object: forefield_unsaturated_plfa
+    evidence:
+    - reference: DOI:10.3402/polar.v26i1.6201
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Yoshitake et al., Results p. 27. On day 15 the combined amendment gave a higher unsaturated
+        fatty acid fraction than the water control in early-site mineral soil (Tukey–Kramer, P<0.05).
+        The comparison concerns molar percentage. The authors give the direction and test without
+        numerical percentages. They tabulated no corresponding change in absolute unsaturated fatty
+        acid concentration.
+  - edge_id: forefield_late_unsaturated_fraction
+    subject: late_combined_amendment
+    predicate: increased_the_day_10_molar_fraction_of
+    object: forefield_unsaturated_plfa
+    evidence:
+    - reference: DOI:10.3402/polar.v26i1.6201
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Yoshitake et al., Results p. 27. The combined amendment increased the unsaturated fatty
+        acid fraction relative to the water control on day 10 in late-site mineral soil (Tukey–Kramer,
+        P<0.05). The paper reports a relative composition contrast without its numerical size. The
+        decline in the branched-chain fraction described in the same paragraph was in the separate
+        organic sample.
 - graph_id: damma_forefield_soil_vegetation_clipping_efflux
   title: Soil CO₂ efflux after vegetation clipping in the Damma glacier forefield
   description: Guelland and colleagues clipped vegetation from soil plots in two age classes in July
@@ -271,4 +346,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Append the field irrigation and profile observations on all four moraines while retaining
     the existing three studies. Scientific review 20261218T002235Z-stein-glacier-forefield-soil-dye-tracing.
+  llm_assisted: true
+- timestamp: '2026-12-19T18:01:10Z'
+  curator: codex-gpt-6
+  action: EXTEND_CAUSAL_GRAPH
+  changes: Retain the respiration measurements and add the two site-specific total PLFA nulls and
+    the two relative unsaturated-fraction contrasts. Scientific review 20261219T180032Z-austre-broggerbreen-forefield-soil-amendments-and-microbial-lipids.
   llm_assisted: true
