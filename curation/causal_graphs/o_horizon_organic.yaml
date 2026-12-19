@@ -424,6 +424,111 @@ causal_graphs:
       notes: At Kuorevesi, total monomeric aluminium was 66 ± 7 µmol/dm³ beneath the tilt and 100
         ± 29 µmol/dm³ in the undisturbed horizon (mean ± SE, four composites in each group). The
         table does not mark a significant difference.
+- graph_id: newfoundland_boreal_organic_horizon_warming_and_microbial_lipids
+  title: Warming and microbial lipid biomass in Newfoundland boreal forest O horizons
+  description: At day 120, boreal O-horizon soil held at 20 °C had more microbial membrane lipid
+    per unit soil organic carbon than soil held at 15 °C. Warming reduced the fungal-to-bacterial
+    lipid ratio in the litter-containing soils. Fumigation-extractable microbial biomass carbon in
+    the same experiment showed no detectable temperature effect.
+  nodes:
+  - node_id: nlpl_owner
+    label: boreal forest soil O horizon
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.3d33a253af
+  - node_id: nlpl_soil
+    label: Salmon River and Grand Codroy forest O-horizon soils
+    node_type: HABITAT
+  - node_id: nlpl_temperature
+    label: Soil incubation at 20 °C compared with 15 °C
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: nlpl_litter
+    label: Replacement Oi litter included with Oe and Oa soil
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: nlpl_total
+    label: Total microbial phospholipid fatty acids per gram of soil organic carbon
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: nlpl_ratio
+    label: Ratio of fungal to bacterial phospholipid fatty acid markers
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: nlpl_fumigation
+    label: Microbial biomass carbon estimated by paired fumigated and unfumigated soil extracts
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: nlpl_field
+    subject: nlpl_owner
+    predicate: has field example
+    object: nlpl_soil
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2013.01.001
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Ziegler et al., Sections 2 and 3.1. Researchers collected 18 field samples of the O
+        horizon across two balsam-fir stands, each with three plots and three subplots per plot.
+        They recombined the Oe and Oa organic subhorizons and used separate portions with and without
+        replacement litter. Salmon River was the cooler site and Grand Codroy the warmer site.
+  - edge_id: nlpl_origin
+    subject: nlpl_soil
+    predicate: differed by source site in
+    object: nlpl_total
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2013.01.001
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Ziegler et al., abstract, Section 4.1 and Figure 1a. After incubation, total PLFA was
+        20–42% higher in material from the warmer Grand Codroy stand than in material from Salmon
+        River. Each plotted mean represents three replicates with standard error. These two source
+        stands provide an observational comparison within the laboratory study.
+  - edge_id: nlpl_warming
+    subject: nlpl_temperature
+    predicate: increased
+    object: nlpl_total
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2013.01.001
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Ziegler et al., abstract, Sections 3.1, 3.2 and 4.1, and Figure 1a. After 120 days,
+        total PLFA was 32–60% higher in the 20 °C treatments than at 15 °C. The authors measured
+        PLFA per gram of soil organic carbon and used the summed lipid concentration to estimate
+        the microbial biomass response. The range describes the experimental temperature contrast
+        across soils.
+  - edge_id: nlpl_litter
+    subject: nlpl_litter
+    predicate: had no detected effect on
+    object: nlpl_total
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2013.01.001
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Ziegler et al., Section 4.1 and Figure 1a. At day 120 the authors found no overall difference
+        in total PLFA between Oe and Oa soil alone and the same material with replacement Oi litter.
+        The total is the concentration of all measured phospholipid fatty acids per gram of soil
+        organic carbon. The litter-containing soils did have a higher fungal marker concentration
+        and fungal-to-bacterial lipid ratio.
+  - edge_id: nlpl_ratio
+    subject: nlpl_temperature
+    predicate: reduced
+    object: nlpl_ratio
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2013.01.001
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Ziegler et al., Sections 3.2 and 4.1 and Figure 1b. Warming from 15 to 20 °C lowered
+        the day-120 fungal-to-bacterial PLFA ratio in Oe and Oa soils with replacement Oi litter.
+        The numerator is the measured fungal marker 18:2ω6. The denominator sums the bacterial markers.
+        A lower ratio can occur as both sets of markers increase in absolute concentration.
+  - edge_id: nlpl_fumigation
+    subject: nlpl_temperature
+    predicate: had no detected effect on
+    object: nlpl_fumigation
+    evidence:
+    - reference: DOI:10.1029/2011JG001769
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Li et al., Sections 2.4 and 3.3. The same incubation included destructive measurements
+        on days 0, 5 and 120. The carbon difference between fumigated and unfumigated extracts showed
+        no significant temperature effect in either the Oe and Oa soils alone or those with replacement
+        litter. Microbial biomass carbon was higher on day 5 than on day 0 or 120. The authors found
+        no difference between days 0 and 120.
 curation_history:
 - timestamp: '2026-12-11T02:53:58Z'
   curator: codex-gpt-6
@@ -457,4 +562,10 @@ curation_history:
   action: REVISE_CAUSAL_GRAPH
   changes: Retain the existing spectral estimates and add directly measured field contrasts for both
     extractable phosphorus fractions and soil pH. Scientific review 20261218T093254Z-rodalund-organic-horizon-extractable-phosphorus.
+  llm_assisted: true
+- timestamp: '2026-12-19T03:58:09Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the O-horizon microbial lipid measurement with the distinct microbial biomass carbon
+    assay. Scientific review 20261219T035736Z-newfoundland-organic-horizon-warming-and-microbial-lipids.
   llm_assisted: true
