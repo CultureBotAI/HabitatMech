@@ -141,6 +141,101 @@ causal_graphs:
         1.13 g per harvested section at burial depths of 1, 2 and 4 inches, respectively
         (Table 5, SE 0.11 g). Differences in initial establishment and subsequent
         growth both contributed to this endpoint.
+- graph_id: miscanthus_rhizome_bacterial_assemblage_in_long_term_field_plots
+  title: Bacterial communities in rhizomes of field-grown Miscanthus
+  description: Rhizome bacterial composition differed from lateral roots. The reported
+    Shannon index was 3.5 for rhizomes, 4.4 for roots and 5.7 for soil fractions.
+    Ribosomal marker proportions in rhizomes also differed between the long-term field
+    treatments.
+  nodes:
+  - node_id: mxrh_owner
+    label: rhizome
+    node_type: HABITAT
+    grounding: BTO:0001181
+  - node_id: mxrh_material
+    label: Rhizome tissue from the long-term Miscanthus field plots
+    node_type: HABITAT
+  - node_id: mxrh_assemblage
+    label: Bacteria detected in the rhizome samples
+    node_type: COMMUNITY
+  - node_id: mxrh_comparison
+    label: Organ comparison with lateral roots and soil fractions
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: mxrh_plots
+    label: Comparison of rhizome samples from two long-term nitrogen regimes
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: mxrh_family
+    label: Bradyrhizobiaceae in the rhizome marker-gene profiles
+    node_type: TAXON
+  edges:
+  - edge_id: mxrh_field_edge
+    subject: mxrh_owner
+    predicate: was represented by
+    object: mxrh_material
+    evidence:
+    - reference: DOI:10.1111/gcbb.12634
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Rhizomes were collected separately from lateral roots and two soil fractions
+        in July 2015. Four biological field replicates per treatment were pooled pairwise
+        by block to give two final samples per treatment.
+  - edge_id: mxrh_marker_edge
+    subject: mxrh_material
+    predicate: contained
+    object: mxrh_assemblage
+    evidence:
+    - reference: DOI:10.1111/gcbb.12634
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors used bacterial marker sequences from separately prepared
+        rhizomes to compare their assemblages with those in roots and soil. The rhizome
+        material came from 14-year field plots.
+  - edge_id: mxrh_composition_edge
+    subject: mxrh_assemblage
+    predicate: differed from root assemblages in
+    object: mxrh_comparison
+    evidence:
+    - reference: DOI:10.1111/gcbb.12634
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The bacterial composition of rhizomes and lateral roots differed in the
+        organ comparison (PERMANOVA R² = 0.4059, P = 0.021). This statistic concerns
+        organs. The separate test of fertilizer across endophytic samples had P =
+        0.065.
+  - edge_id: mxrh_shannon_edge
+    subject: mxrh_assemblage
+    predicate: had lower reported diversity in
+    object: mxrh_comparison
+    evidence:
+    - reference: DOI:10.1111/gcbb.12634
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The authors reported Shannon diversity of 3.5 for rhizomes and 4.4 for
+        roots, compared with 5.7 for the soil fractions. Figure 4a specifies the phylum-level
+        summary. The Shannon index describes diversity of the marker profiles.
+  - edge_id: mxrh_nitrogen_edge
+    subject: mxrh_plots
+    predicate: differed in relative representation of
+    object: mxrh_family
+    evidence:
+    - reference: DOI:10.1111/gcbb.12634
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The rhizome libraries averaged 7.0% Bradyrhizobiaceae in the unfertilized
+        plots and 0.5% in the fertilized plots. The table marks the enrichment significant
+        under its family-level t test (P < 0.05). Relative abundance does not measure
+        nitrogen-fixing activity.
+  - edge_id: mxrh_contrast_edge
+    subject: mxrh_material
+    predicate: was sampled across
+    object: mxrh_plots
+    evidence:
+    - reference: DOI:10.1111/gcbb.12634
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The two field regimes were no nitrogen fertilizer and 80 kg N per hectare
+        per year. Both supplied separately collected rhizomes. The site, season and
+        small number of final pooled samples bound this comparison.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -200,4 +295,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the depth comparison for carbohydrate remaining in planted couch-grass
     rhizomes and dry mass of newly formed rhizomes at day 63. Scientific review 20261217T081835Z-turner-couch-grass-rhizome-burial.
+  llm_assisted: true
+- timestamp: '2026-12-19T04:38:16Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured field comparison from Liu and Ludewig and preserve its
+    sample-level limits. Scientific review 20261219T043654Z-miscanthus-rhizome-bacterial-community-and-field-nitrogen.
   llm_assisted: true
