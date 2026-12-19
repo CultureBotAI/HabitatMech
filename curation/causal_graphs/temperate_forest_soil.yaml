@@ -64,6 +64,12 @@ curation_history:
   changes: Extend the field graph with the horizon-specific aluminum, mineral calcium and exchange-capacity
     comparisons in Table 2. Scientific review 20261218T224422Z-hubbard-brook-forest-soil-base-saturation-and-exchangeable-acidity.
   llm_assisted: true
+- timestamp: '2026-12-19T13:10:16Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the field-warming and laboratory temperature comparisons for microbial growth, respiration
+    and carbon use efficiency in soil aggregates. Scientific review 20261219T130840Z-harvard-temperate-forest-soil-aggregate-warming-and-carbon-use-efficiency.
+  llm_assisted: true
 causal_graphs:
 - description: Fei and Guan established 4, 8 and 12 m radius canopy gaps in May 2016 at Zhaotuan
     Forest Farm in warm-temperate Xuzhou. They felled trees and removed surrounding plant debris
@@ -458,3 +464,111 @@ causal_graphs:
       supports: SUPPORT
       notes: Table 9 gives 118.5 g/m² for fortified roads and 272.2 g/m² for unfortified roads over
         three events. The corresponding undisturbed mean was 4.7 g/m².
+- graph_id: harvard_forest_soil_aggregate_warming_and_carbon_use_efficiency
+  title: Harvard Forest soil aggregate respiration, growth and carbon use efficiency under warming
+  description: Long-term field warming reduced microbial growth and respiration in mineral-soil aggregates.
+    The ten-degree assay temperature increase lowered carbon use efficiency. Its temperature sensitivity
+    differed between warmed and control macroaggregates.
+  nodes:
+  - node_id: harvard_aggregate_owner
+    label: temperate forest soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.fa541933af
+  - node_id: harvard_aggregate_experiment
+    label: Chronic field warming and paired assay temperatures in mineral-soil aggregates
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: harvard_aggregate_resp
+    label: Soil microbial respiration per gram of aggregate soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: harvard_aggregate_growth
+    label: Soil microbial growth per gram of aggregate soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: harvard_aggregate_cue
+    label: Growth and respiration partitioned as microbial carbon use efficiency
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: harvard_aggregate_cue_model
+    label: Carbon use efficiency response across field and assay conditions
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: harvard_aggregate_q10
+    label: Temperature sensitivity of carbon use efficiency within each aggregate fraction
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: harvard_aggregate_field_design
+    subject: harvard_aggregate_owner
+    predicate: was sampled under
+    object: harvard_aggregate_experiment
+    evidence:
+    - reference: doi:10.1016/j.soilbio.2020.108055
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In October 2017, Liu et al. collected two 0–10 cm mineral-soil cores from each of eight
+        Harvard Forest plots after removing the organic horizon. Four plots had been warmed 5 °C
+        above ambient since 1991 and four controls had unpowered cables. The study separated 250–2,000
+        µm macroaggregates and <250 µm microaggregates and assayed each fraction at 15 and 25 °C.
+        The 16 field cores represent four plots per treatment in one temperate forest.
+  - edge_id: harvard_aggregate_respiration
+    subject: harvard_aggregate_experiment
+    predicate: changed
+    object: harvard_aggregate_resp
+    evidence:
+    - reference: doi:10.1016/j.soilbio.2020.108055
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In the water-only assays the four mean respiration rates at 15 °C were 1.580/1.064/1.420/1.053
+        and at 25 °C 3.182/1.743/2.620/1.711 µg CO₂-C per g soil per hour, in macroaggregate control,
+        macroaggregate warmed, microaggregate control, microaggregate warmed order (HF372-05). Table
+        1 estimates a −0.81 µg C g⁻¹ soil h⁻¹ effect of chronic field warming and a +0.10 µg C g⁻¹
+        soil h⁻¹ effect per °C of assay temperature (both P<0.0001).
+  - edge_id: harvard_aggregate_microbial_growth
+    subject: harvard_aggregate_experiment
+    predicate: changed
+    object: harvard_aggregate_growth
+    evidence:
+    - reference: doi:10.1016/j.soilbio.2020.108055
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Growth was estimated from incorporation of ¹⁸O into newly formed DNA and converted to
+        microbial C. The water-only mean rates in macroaggregate control, macroaggregate warmed,
+        microaggregate control, microaggregate warmed order were 1.382/0.760/1.102/0.659 at 15 °C
+        and 1.080/0.713/1.224/0.678 at 25 °C, in µg C per g soil per hour (HF372-05). Table 1 estimates
+        a −0.49 µg C g⁻¹ soil h⁻¹ effect of chronic warming (P<0.0001). Field warming was the sole
+        predictor retained for growth.
+  - edge_id: harvard_aggregate_measured_cue
+    subject: harvard_aggregate_experiment
+    predicate: yielded
+    object: harvard_aggregate_cue
+    evidence:
+    - reference: doi:10.6073/pasta/d02d75b1e4d8420be58e23edbab0926a
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: HF372-05 records microbial carbon use efficiency, calculated as 100 × growth/(growth
+        + respiration). Among the 32 water-only observations, four-plot means in macroaggregate control,
+        macroaggregate warmed, microaggregate control, microaggregate warmed order were 47.075/39.725/44.425/37.400%
+        at 15 °C and 25.700/28.375/31.375/27.725% at 25 °C. Fractions and assay temperatures are
+        repeated comparisons within the same plots. These descriptive means have no individual cell-wise
+        significance tests.
+  - edge_id: harvard_aggregate_cue_contrasts
+    subject: harvard_aggregate_cue
+    predicate: showed
+    object: harvard_aggregate_cue_model
+    evidence:
+    - reference: doi:10.1016/j.soilbio.2020.108055
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Figure 2 and Table 1 report lower carbon use efficiency at 25 °C. In a mixed model with
+        plot as a random effect, the fitted mean at 15 °C was 42.2% and the slope was −1.39 percentage
+        points per °C (P<0.0001). The selected model retained assay temperature alone. The study
+        detected no overall chronic-warming or aggregate-size effect on efficiency.
+  - edge_id: harvard_aggregate_sensitivity
+    subject: harvard_aggregate_experiment
+    predicate: changed macroaggregate
+    object: harvard_aggregate_q10
+    evidence:
+    - reference: doi:10.1016/j.soilbio.2020.108055
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Table 2 gives mean log₁₀(Q₁₀) of carbon use efficiency from the paired 25 °C and 15
+        °C assays. Control and warmed macroaggregates gave −0.26 and −0.14, a significant field-treatment
+        contrast (P<0.05). Microaggregates gave −0.15 and −0.13, with no significant field contrast.
+        Each comparison used four plots per field treatment. The water-only plot pairs in HF372-05
+        reproduce the published means at the precision shown.
