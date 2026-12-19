@@ -44,6 +44,12 @@ curation_history:
   changes: Add the measured iron and soluble reactive phosphorus time series in pasture porewater
     under assigned flooding and moist conditions. Scientific review 20261219T011935Z-kosiorow-pasture-soil-flooding-and-dissolved-phosphorus.
   llm_assisted: true
+- timestamp: '2026-12-19T17:44:41Z'
+  curator: codex-gpt-6
+  action: EXTEND_CAUSAL_GRAPH
+  changes: Add the microbial biomass carbon result and clarify the original threshold and normalization
+    for the nitrogen comparison. Scientific review 20261219T174343Z-bulls-pasture-soil-microbial-biomass-carbon.
+  llm_assisted: true
 causal_graphs:
 - graph_id: pasture_agricultural_soil_ryals2013_wetting_co2_response
   title: Wetting dry livestock-grazed soil produces a short carbon-dioxide pulse
@@ -180,12 +186,13 @@ causal_graphs:
         gram of soil. On 2 March, means in the upper 7.5 cm were 219 and 134 µg N per gram in urine-treated
         plots under triggered and standard irrigation, respectively (Table 1).
 - graph_id: bulls_pasture_field_co2_and_soil_microbiological_responses
-  title: Atmospheric CO₂, soil microbial biomass nitrogen and mineralization in grazed pasture at
-    Bulls
+  title: Atmospheric CO₂, soil microbial biomass carbon and nitrogen, and mineralization in grazed
+    pasture at Bulls
   description: Surface soil from CO₂-enriched pasture rings produced more mineral nitrogen during
     days 14–56 of a standardized incubation than soil from ambient rings. Soil microbial biomass
     nitrogen and 14-day carbon release were also higher in fifth-year samples, with weaker treatment
-    tests across the full five years.
+    tests across the full five years. Across five years there was no detected treatment effect on
+    soil microbial biomass carbon.
   nodes:
   - node_id: bulls_owner
     label: pasture agricultural soil
@@ -206,6 +213,12 @@ causal_graphs:
   - node_id: bulls_mineral
     label: Net mineral nitrogen produced over incubation days 14–56 per unit total soil nitrogen
     node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: bulls_biomass_c_pool
+    label: Carbon in pasture soil microbial biomass
+    node_type: CHEMICAL
+    description: Operational microbial biomass carbon pool measured in composite surface soil and
+      expressed in Table 1 per kilogram of dry soil. Table 2 uses total soil carbon as a separate
+      denominator.
   edges:
   - edge_id: bulls_material_edge
     subject: bulls_owner
@@ -241,6 +254,10 @@ causal_graphs:
       notes: In the fifth year, annual mean soil microbial biomass N was 176 ± 1 mg N/kg dry soil
         in ambient rings and 203 ± 11 mg N/kg in enriched rings (means ± SEM, three rings per arm).
         The treatment P value of 0.071 and treatment-by-year P of 0.387 apply to the five-year series.
+        Ross et al. accepted P<0.100 because of the small field replication. The N treatment P=0.071
+        met that criterion and the year effect had P=0.001. On the separate total soil N basis, the
+        five-year mean microbial N percentages in Table 2 were 3.7±0.09% and 4.1±0.18%, respectively
+        (treatment P=0.086).
   - edge_id: bulls_resp_edge
     subject: bulls_exposure
     predicate: had_higher_fifth_year_mean_for
@@ -265,6 +282,21 @@ causal_graphs:
         rings produced 26.3 ± 2.5 and 35.1 ± 1.9 g net mineral N/kg total soil N (fifth-year means
         ± SEM, P = 0.047). At field moisture the corresponding amounts were 17.7 ± 1.7 and 24.6 ±
         2.1 g/kg (P = 0.063).
+  - edge_id: bulls_biomass_c_dry_soil
+    subject: bulls_exposure
+    predicate: showed_no_detected_five_year_treatment_effect_on_dry_soil_concentration_of
+    object: bulls_biomass_c_pool
+    evidence:
+    - reference: DOI:10.1023/B:PLSO.0000030188.77365.46
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: 'Table 1, soil microbial C. In year five the ambient and elevated rings averaged 1040±7
+        and 1160±52 mg microbial biomass C/kg dry soil, respectively (SEM, three rings per arm).
+        Across all five years, treatment P=0.468, year P=0.004 and treatment-by-year P=0.341. The
+        experiment detected variation among years without a detectable CO₂ treatment effect. The
+        table gives no fifth-year-only treatment test. Table 2 gives the distinct five-year ratio
+        of microbial C to total soil C: 1.9±0.04% in ambient and 2.1±0.06% in enriched rings (treatment
+        P=0.202).'
 - graph_id: tussock_creek_pasture_soil_winter_grazing_and_macroporosity
   title: Winter grazing and pore space in Tussock Creek pasture soil
   description: Intensive winter grazing reduced the soil volume occupied by pores wider than 30 µm
