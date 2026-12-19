@@ -41,6 +41,12 @@ curation_history:
   changes: Add the Davis time series with its six deposited surface sampling dates, selected-subset
     trajectory and whole-community diversity result. Scientific review 20261219T070724Z-sacramento-valley-rice-root-surface-community-time-series.
   llm_assisted: true
+- timestamp: '2026-12-19T07:44:21Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Figure 3e shoot-atmosphere contrast, root-surface concentration and adjoining-soil
+    width. Scientific review 20261219T074412Z-rice-shoot-oxygen-and-the-root-surface-in-flooded-soil.
+  llm_assisted: true
 causal_graphs:
 - graph_id: rhizoplane_beauregard2013_matrix_mutant_comparisons
   title: Matrix-mutant and mixed-culture responses on Arabidopsis root surfaces
@@ -286,3 +292,68 @@ causal_graphs:
       notes: The authors’ time-course analysis calculates the exponential of the Shannon index for
         each sample. It includes a separate root-surface model of that effective diversity against
         sampling day, restricted to the series through day 13.
+- graph_id: rice_rhizoplane_response_to_shoot_oxygen_in_flooded_soil
+  title: Root-surface oxygen during an atmospheric oxygen change above flooded rice
+  description: Lowering oxygen around an emerged rice shoot reduced oxygen at the imaged root surface
+    in flooded soil. The adjacent oxygenated zone also narrowed.
+  nodes:
+  - node_id: rrso_owner
+    label: rhizoplane
+    node_type: HABITAT
+    grounding: ENVO:01001181
+  - node_id: rrso_profile
+    label: Imaged surface of a rice root in flooded loamy sand
+    node_type: HABITAT
+  - node_id: rrso_shoot
+    label: Lower oxygen in the air surrounding the emerged shoot
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: rrso_surface
+    label: Lower oxygen at the imaged root surface
+    node_type: QUALITY
+  - node_id: rrso_adjacent
+    label: Narrower oxygenated zone in the adjoining soil
+    node_type: QUALITY
+  edges:
+  - edge_id: rrso_profile_edge
+    subject: rrso_owner
+    predicate: was examined at
+    object: rrso_profile
+    evidence:
+    - reference: DOI:10.1007/s11104-015-2382-z
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The investigators used planar oxygen imaging to profile a visible root of an emerged
+        rice plant in flooded loamy sand. Each point in the transverse profile represents an image
+        pixel.
+  - edge_id: rrso_treatment_edge
+    subject: rrso_profile
+    predicate: was observed during
+    object: rrso_shoot
+    evidence:
+    - reference: DOI:10.1007/s11104-015-2382-z
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The investigators lowered oxygen in the air around the shoot from 100% to 21% of air
+        saturation and imaged the same root profile at the window. Both levels are expressed relative
+        to air saturation.
+  - edge_id: rrso_oxygen_edge
+    subject: rrso_shoot
+    predicate: reduced
+    object: rrso_surface
+    evidence:
+    - reference: DOI:10.1007/s11104-015-2382-z
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Oxygen at the surface of the illustrated root fell from 26.2% to 5.14% of air saturation.
+        The numerical contrast describes one profile and does not estimate a mean across plants.
+  - edge_id: rrso_width_edge
+    subject: rrso_shoot
+    predicate: narrowed
+    object: rrso_adjacent
+    evidence:
+    - reference: DOI:10.1007/s11104-015-2382-z
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The oxygenated zone in the soil immediately adjoining that root narrowed from 1.3 to
+        0.6 mm. This is the width of the adjacent soil zone, measured separately from surface oxygen
+        concentration.
