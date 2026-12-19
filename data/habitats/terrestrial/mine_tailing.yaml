@@ -69,10 +69,13 @@ causal_graphs:
         reported month-6 exception is outside this endpoint. Figure letters compare
         times within each treatment; no specific redox mediator is isolated.
 - graph_id: iron_king_tailings_field_amendment_ph_and_conductivity
-  title: Acidity and electrical conductivity in compost-amended Iron King mine tailings
+  title: Acidity, conductivity and culturable heterotrophs in compost-amended Iron
+    King mine tailings
   description: Adding compost raised both pH and electrical conductivity in the tailings.
     In later samples from the mixed layer, conductivity declined and pH fell in the
-    seeded treatments that received 10% and 15% compost.
+    seeded treatments that received 10% and 15% compost. Culturable neutrophilic heterotrophs
+    were more abundant in amended tailings at the start and increased further over
+    the first year. Counts later declined in the unseeded 20% compost plots.
   nodes:
   - node_id: iron_tail_owner
     label: mine tailing
@@ -99,6 +102,17 @@ causal_graphs:
   - node_id: iron_tail_laterec
     label: Electrical conductivity in the compost-amended plots
     node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: iron_tail_initial_heterotrophs
+    label: Culturable neutrophilic heterotrophs immediately after compost addition
+    node_type: COMMUNITY
+  - node_id: iron_tail_first_year_heterotrophs
+    label: Culturable neutrophilic heterotrophs during the first year in unseeded
+      amended tailings
+    node_type: COMMUNITY
+  - node_id: iron_tail_late_heterotrophs
+    label: Culturable neutrophilic heterotrophs during follow-up of the 20% compost
+      plots
+    node_type: COMMUNITY
   edges:
   - edge_id: iron_tail_matrix_edge
     subject: iron_tail_owner
@@ -171,6 +185,50 @@ causal_graphs:
       notes: Section 3.5 reports that conductivity at 8 cm declined after the initial
         amendment, averaging 4.2 mS/cm in the compost treatments across subsequent
         annual measurements.
+  - edge_id: iron_tail_initial_heterotrophs_edge
+    subject: iron_tail_amend
+    predicate: was_associated_with_higher_initial_counts_of
+    object: iron_tail_initial_heterotrophs
+    evidence:
+    - reference: DOI:10.1016/j.scitotenv.2016.04.168
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Immediately after amendment, Table 1 gives mean ± SD log₁₀ CFU per g
+        dry tailings of 2.16 ± 0.31 in controls and 2.98 ± 2.58, 4.6 ± 0.8 and 5.8
+        ± 1.0 at 10%, 15% and 20% compost by weight. These are four plots each at
+        0% and 10%, and eight at each higher rate pooled over the two seeding assignments.
+        The assay counted culturable neutrophilic heterotrophs. Compost itself contained
+        7.8 ± 0.5 log₁₀ CFU/g. The initial contrast includes microorganisms introduced
+        with compost.
+  - edge_id: iron_tail_first_year_heterotrophs_edge
+    subject: iron_tail_amend
+    predicate: was_followed_by_increased_first_year_counts_of
+    object: iron_tail_first_year_heterotrophs
+    evidence:
+    - reference: DOI:10.1016/j.scitotenv.2016.04.168
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 4 shows the unseeded 15% and 20% groups rising from approximately
+        4.0 to 5.7 and 5.4 to 7.3 log₁₀ CFU/g dry tailings, respectively, between
+        0 and 12 months. The unamended control means were approximately 2.2 and 2.4
+        and showed no significant change over the series. Four plots per arm, means
+        ± SD. Different Tukey–Kramer letters at these two dates within each unseeded
+        amended group indicate P < 0.05. The figure tests each treatment across years.
+  - edge_id: iron_tail_late_heterotrophs_edge
+    subject: iron_tail_amend
+    predicate: was_followed_by_a_late_decline_in_the_unseeded_group_for
+    object: iron_tail_late_heterotrophs
+    evidence:
+    - reference: DOI:10.1016/j.scitotenv.2016.04.168
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At 12 and 36 months, the unseeded 20% compost group averaged approximately
+        7.3 and 5.8 log₁₀ CFU/g dry tailings (B and A), a significant decline of about
+        1.5 log units. In the seeded 20% group the two means were approximately 6.3
+        and 6.0 (B and AB). These are within-group tests at P < 0.05, four plots per
+        arm and error bars of one SD. Results §3.4 reports no other significant change
+        after year one. Figure 4 labels the last bacterial sampling 36 months. The
+        abstract describes a 41-month comparison.
 - graph_id: waite_amulet_tailings_cover_oxygen_freezing_and_porewater
   title: Field tailings oxygen, freezing and pore-water chemistry under soil covers
     at Waite Amulet
@@ -356,4 +414,11 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the study-specific field cover measurements, including their observation
     depths and the groundwater mixing qualification. Scientific review 20261218T172545Z-waite-amulet-mine-tailings-cover-and-oxygen.
+  llm_assisted: true
+- timestamp: '2026-12-19T03:56:56Z'
+  curator: codex-gpt-6
+  action: UPDATE_CAUSAL_GRAPH
+  changes: Add the initial, first-year and late culturable heterotroph comparisons
+    to the existing Iron King graph, retaining its seven chemistry and design edges
+    and the separate Aguablanca and Waite Amulet studies. Scientific review 20261219T035542Z-iron-king-field-tailings-heterotrophic-counts.
   llm_assisted: true
