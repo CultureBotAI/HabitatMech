@@ -615,6 +615,142 @@ causal_graphs:
       notes: After inundation ended, the excess pressure at 10 and 16 m had declined to approximately
         66 and 22 kPa by day 40, from approximately 120 and 65 kPa on day 20. Both readings remained
         above their initial levels.
+- graph_id: canarini_soil_rewetting_and_isotope_traced_microbial_growth
+  title: Rewetting and microbial growth traced with water-derived oxygen in three field soils
+  description: Liquid rewetting increased microbial growth estimated from oxygen-18 incorporation
+    into DNA in dry portions of three field soils. The smaller water addition gave no detectable
+    increase in the forest soil. Estimated carbon use efficiency declined in dry forest and agricultural
+    soils and showed no detectable change in any of the three moist soils.
+  nodes:
+  - node_id: canarini_soil_soil
+    label: soil
+    node_type: HABITAT
+    grounding: ENVO:00001998
+  - node_id: canarini_soil_samples
+    label: Field-collected grassland, forest and agricultural soils
+    node_type: HABITAT
+  - node_id: canarini_soil_dry
+    label: Direct liquid rewetting versus vapor equilibration of air-dried soil
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: canarini_soil_small
+    label: Size of liquid water addition versus vapor in dry forest soil
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: canarini_soil_moist
+    label: Direct liquid addition versus vapor equilibration in moist soil
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: canarini_soil_vapor
+    label: Vapor equilibration versus untreated soil
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: canarini_soil_dna
+    label: Incorporation of water-derived oxygen into soil microbial DNA
+    node_type: BIOLOGICAL_PROCESS
+  - node_id: canarini_soil_growth
+    label: Soil microbial community growth estimated from DNA production
+    node_type: COMMUNITY_PROCESS
+  - node_id: canarini_soil_co2
+    label: CO₂ accumulation in soil headspace
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: canarini_soil_cue
+    label: Allocation of microbial carbon uptake to growth
+    node_type: COMMUNITY_PROCESS
+  edges:
+  - edge_id: canarini_soil_material
+    subject: canarini_soil_soil
+    predicate: was sampled as
+    object: canarini_soil_samples
+    evidence:
+    - reference: PMID:32472728
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Canarini et al. sampled one permanent grassland in May 2019 and one forest and one agricultural
+        field in April 2019. Table S1 gives dry-soil water contents of 5.0%, 7.0% and 3.2% by dry
+        mass in that order. Corresponding moist samples contained 26.9%, 20.8% and 15.2%. Water comparisons
+        were performed on sieved portions of each soil.
+  - edge_id: canarini_soil_isotope
+    subject: canarini_soil_samples
+    predicate: supported
+    object: canarini_soil_dna
+    evidence:
+    - reference: PMID:32472728
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: During the 24-hour comparison, the authors measured oxygen-18 abundance and total oxygen
+        in microbial DNA extracted from labeled and natural-abundance soil samples. They calculated
+        DNA production from excess label and soil-water enrichment, accounting for the time course
+        of vapor equilibration. They converted DNA production to microbial growth in carbon units
+        using each soil’s microbial biomass carbon to DNA ratio (Methods §§2.2.3–2.5).
+  - edge_id: canarini_soil_growth
+    subject: canarini_soil_dry
+    predicate: increased
+    object: canarini_soil_growth
+    evidence:
+    - reference: PMID:32472728
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: In the dry grassland, forest and agricultural soils, rewetting increased isotope-based
+        microbial growth estimates by 279%, 92% and 226%, respectively, relative to the vapor comparison
+        (Results §3.2). Figure 4b shows higher growth with water added to 60% of water-holding capacity
+        than with vapor in each soil. Each condition had three laboratory replicates.
+  - edge_id: canarini_soil_forest
+    subject: canarini_soil_small
+    predicate: increased only under the larger liquid addition
+    object: canarini_soil_growth
+    evidence:
+    - reference: PMID:32472728
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: In dry forest soil the smaller liquid addition and vapor shared the same growth group.
+        The larger liquid addition gave significantly higher growth than both (Figure 4b and Table
+        S3, F = 27.27, P = 0.001 for the water treatment). The two liquid additions and vapor were
+        tested on portions of the same forest soil.
+  - edge_id: canarini_soil_respiration
+    subject: canarini_soil_dry
+    predicate: increased
+    object: canarini_soil_co2
+    evidence:
+    - reference: PMID:32472728
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Liquid rewetting increased measured CO₂ accumulation in dry grassland, forest and agricultural
+        soils. Results §3.2 reports respiration rates 346%, 229% and 516% above the vapor comparison,
+        respectively. Figure 4a and Table S3 rank the large liquid addition above the small addition
+        and the small addition above vapor for respiration in all three soils.
+  - edge_id: canarini_soil_cue_dry
+    subject: canarini_soil_dry
+    predicate: reduced in forest and agricultural soils
+    object: canarini_soil_cue
+    evidence:
+    - reference: PMID:32472728
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: The authors calculated carbon use efficiency as growth carbon divided by the sum of
+        growth and respired carbon. They report that direct liquid addition gave values 32% lower
+        in dry forest soil and 38% lower in dry agricultural soil than vapor (Figure 4c, Results
+        §3.2). Dry grassland soil showed no detected difference across the three water treatments
+        (Table S3, P = 0.407).
+  - edge_id: canarini_soil_cue_moist
+    subject: canarini_soil_moist
+    predicate: showed no detected change in
+    object: canarini_soil_cue
+    evidence:
+    - reference: PMID:32472728
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: In soil retained moist, the direct water addition and the vapor comparison yielded no
+        detectable difference in estimated microbial carbon use efficiency. Table S3 gives P = 0.957,
+        0.282 and 0.086 for grassland, forest and agricultural soil respectively (Figure 4c).
+  - edge_id: canarini_soil_vapor_control
+    subject: canarini_soil_vapor
+    predicate: showed no detected change in
+    object: canarini_soil_co2
+    evidence:
+    - reference: PMID:32472728
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: In a separate comparison, vapor equilibration had no detected effect on respiration
+        relative to untreated soils (Figure 3a, F = 1.461, P = 0.25). In the dry samples the net
+        increase from vapor, as a percentage of initial soil water, was 0.1% in grassland, 0% in
+        forest and 1.1% in agricultural soil (Figure 3b).
 curation_history:
 - timestamp: '2026-09-04T00:00:00Z'
   curator: codex
@@ -706,4 +842,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add within-profile changes from pressure baselines at the two field sites. Scientific
     review 20261219T001843Z-xian-loess-soil-inundation-and-pressure.
+  llm_assisted: true
+- timestamp: '2026-12-19T17:16:15Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the soil water tracer comparison, its forest low-water and moist-soil carbon allocation
+    nulls, and its separate vapor control. Scientific review 20261219T171508Z-austrian-field-soils-and-isotope-traced-growth-after-rewetting.
   llm_assisted: true
