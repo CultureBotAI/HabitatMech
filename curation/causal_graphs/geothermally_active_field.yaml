@@ -44,10 +44,122 @@ causal_graphs:
       notes: Table 4, p. 64, 2014 recently warmed grassland (GN). The fitted slope was −0.74 volumetric
         percentage points per °C across 30 plot means (R² = 0.44, P < 0.001). The comparison uses
         naturally varying field temperatures.
+- graph_id: reykir_geothermal_field_plant_carbon_recovery_in_soil_microbes
+  title: Plant-derived carbon in grassland soil microbial biomass across geothermal warming at Reykir
+  description: Excess carbon-13 in soil microbial biomass increased along the natural geothermal
+    warming gradient at Reykir. Nitrogen addition had no detected effect on microbial tracer recovery.
+    The observations follow recent plant carbon in the upper 7 cm of grassland soil.
+  nodes:
+  - node_id: reykir_geothermal_carbon_owner
+    label: geothermally active field
+    node_type: HABITAT
+    grounding: ENVO:01001851
+  - node_id: reykir_geothermal_carbon_plots
+    label: Grassland soil along the Reykir geothermal gradient
+    node_type: HABITAT
+  - node_id: reykir_geothermal_carbon_label
+    label: Recently fixed plant carbon recovered in the soil microbial biomass pool
+    node_type: BIOLOGICAL_PROCESS
+  - node_id: reykir_geothermal_carbon_response
+    label: Higher microbial-biomass carbon-13 recovery along the temperature gradient
+    node_type: BIOLOGICAL_PROCESS
+  - node_id: reykir_geothermal_carbon_data
+    label: Individual plot measurements of relative microbial tracer recovery
+    node_type: BIOLOGICAL_PROCESS
+  - node_id: reykir_geothermal_carbon_nitrogen
+    label: Undetected nitrogen addition effect on microbial tracer recovery
+    node_type: BIOLOGICAL_PROCESS
+  - node_id: reykir_geothermal_carbon_extract
+    label: Tracer in soil extractable organic carbon
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: reykir_geothermal_carbon_site_edge
+    subject: reykir_geothermal_carbon_owner
+    predicate: included
+    object: reykir_geothermal_carbon_plots
+    evidence:
+    - reference: DOI:10.1111/gcb.16851
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At Reykir, Iceland, a 2008 earthquake shifted a geothermal system beneath grassland
+        on Brown Andosol. In July 2018 the 14 plots on two transects spanned a natural soil warming
+        gradient of 0–8.7 °C above ambient. Seven plots had received added nitrogen since 2017 and
+        seven remained unfertilized. The researchers selected plots with similar temperatures for
+        the two groups. They lacked measurements from before the earthquake.
+  - edge_id: reykir_geothermal_carbon_label_edge
+    subject: reykir_geothermal_carbon_plots
+    predicate: yielded
+    object: reykir_geothermal_carbon_label
+    evidence:
+    - reference: DOI:10.1111/gcb.16851
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The investigators traced carbon recently fixed by the vegetation into microbial biomass
+        in the upper 7 cm of field soil. They measured natural isotope abundance before labeling
+        and sampled the same plots immediately after labeling and on days 1, 3, 6 and 10. The biomass
+        estimate used the difference between fumigated and unfumigated soil extracts. Absolute recovery
+        was expressed in mg excess ¹³C per square metre and relative recovery as a percentage of
+        the excess initially incorporated into shoots.
+  - edge_id: reykir_geothermal_carbon_warming_edge
+    subject: reykir_geothermal_carbon_plots
+    predicate: was associated with
+    object: reykir_geothermal_carbon_response
+    evidence:
+    - reference: DOI:10.1111/gcb.16851
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 2 and the Results report higher absolute and relative excess ¹³C in microbial
+        biomass along the natural warming gradient (t = 2.9, df = 50, P < 0.05). Individual plot
+        observations and smoothed curves summarize repeated dates. The 50 degrees of freedom do not
+        represent 50 independent geothermal fields. The tracer measures incorporation of recently
+        fixed plant carbon into a soil microbial pool.
+  - edge_id: reykir_geothermal_carbon_data_edge
+    subject: reykir_geothermal_carbon_label
+    predicate: was quantified by
+    object: reykir_geothermal_carbon_data
+    evidence:
+    - reference: DOI:10.5281/zenodo.8026985
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The deposited 13C_allocation worksheet reports relative microbial-biomass recovery in
+        column Rel_Cmic. On day 1, unfertilized plots 1 and 7 at ambient and +6.1 °C had 0.00014%
+        and 0.10716% of the initial shoot label in microbial biomass. On day 10 the same plots had
+        0.01514% and 0.06758%. These individual observations illustrate within-site variation; the
+        reported warming test uses the broader plot series.
+  - edge_id: reykir_geothermal_carbon_nitrogen_edge
+    subject: reykir_geothermal_carbon_label
+    predicate: showed
+    object: reykir_geothermal_carbon_nitrogen
+    evidence:
+    - reference: DOI:10.1111/gcb.16851
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Adding nitrogen to seven plots had no detected main effect on microbial-biomass ¹³C
+        recovery and no detected interaction with the warming gradient. Both absolute and relative
+        excess were considered. In fine roots the increase under added nitrogen had t = 2.3, df =
+        49, P < 0.05. Root recovery and soil microbial recovery were measured in distinct pools.
+  - edge_id: reykir_geothermal_carbon_extract_edge
+    subject: reykir_geothermal_carbon_plots
+    predicate: also yielded
+    object: reykir_geothermal_carbon_extract
+    evidence:
+    - reference: DOI:10.1111/gcb.16851
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Recoveries of excess ¹³C in the separately measured soil extractable organic-carbon
+        pool showed no detected effect of warming and nitrogen together. The relative denominator
+        was again the initial shoot tracer. The structural equation model considered additional indirect
+        paths among measured pools; the time series does not directly establish those transfers.
 curation_history:
 - timestamp: '2026-12-15T15:22:06Z'
   curator: codex-gpt-6
   action: ADD_CAUSAL_GRAPH
   changes: Add the measured 2014 relation between soil temperature and surface water content in the
     Reykir geothermal field. Scientific review 20261215T152010Z-geothermal-field-surface-water.
+  llm_assisted: true
+- timestamp: '2026-12-19T15:37:06Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the direct field tracer measurements in Reykir grassland soil with the nitrogen treatment
+    results and the plot-specific source data. Scientific review 20261219T153617Z-reykir-geothermal-field-nitrogen-and-plant-carbon-in-soil.
   llm_assisted: true
