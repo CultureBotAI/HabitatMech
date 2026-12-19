@@ -364,6 +364,101 @@ causal_graphs:
       notes: Groundwater supplied an estimated 40 ± 5% and 58 ± 7% of shallow subsurface flow in
         the two groundwater-fed plots. The estimated soil-water contributions on older Sustenpass
         moraines were 48 ± 5% for one 160-year plot and 42 ± 15% for two 10,000-year plots.
+- graph_id: puca_proglacial_soil_field_phosphate_and_photosynthetic_community
+  title: Phosphate addition and the establishment of photosynthetic organisms in Puca Glacier forefield
+    soil
+  description: In initially bare soil at the Puca Glacier terminus, plots receiving phosphate in
+    2010 later had a higher relative abundance of Nostocales and more photosynthetic colonies. Plant
+    cover also increased. The phosphate salt supplied potassium along with phosphorus.
+  nodes:
+  - node_id: ppfc_owner
+    label: proglacial soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.a3ca3bd7a0
+  - node_id: ppfc_plots
+    label: Newly exposed Puca Glacier forefield soil in Peru
+    node_type: HABITAT
+  - node_id: ppfc_treatment
+    label: Randomized nitrogen and phosphorus treatments in sixteen field plots
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: ppfc_chem
+    label: Potassium accompanying the phosphate treatment
+    node_type: CHEMICAL
+  - node_id: ppfc_order
+    label: Relative abundance of Nostocales in the soil community
+    node_type: COMMUNITY
+  - node_id: ppfc_colonies
+    label: Spherical Nostoc colonies and chlorophyll-positive cover
+    node_type: COMMUNITY
+  - node_id: ppfc_plants
+    label: Plant cover in 2015 and 2016
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: ppfc_field_edge
+    subject: ppfc_owner
+    predicate: has studied example
+    object: ppfc_plots
+    evidence:
+    - reference: DOI:10.1126/sciadv.aaq0942
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Sixteen permanent plots were established in 2010 on exposed soil at the Puca Glacier
+        terminus in Peru, at about 5000 m elevation. Before treatment, the plots lacked visible vascular
+        plants and lichens.
+  - edge_id: ppfc_treat_edge
+    subject: ppfc_plots
+    predicate: was studied using
+    object: ppfc_treatment
+    evidence:
+    - reference: DOI:10.1126/sciadv.aaq0942
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: 'The investigators randomly assigned four plots to each of four treatments: water control,
+        nitrogen, phosphate, or nitrogen plus phosphate. All additions were applied once in 2010.'
+  - edge_id: ppfc_paired_edge
+    subject: ppfc_treatment
+    predicate: also supplied
+    object: ppfc_chem
+    evidence:
+    - reference: DOI:10.1126/sciadv.aaq0942
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The phosphate salt also supplied potassium. In Table S1, the mean total soil potassium-to-phosphorus
+        mass ratio was 38.749 (three samples). This context does not experimentally separate a potassium
+        effect.
+  - edge_id: ppfc_order_edge
+    subject: ppfc_treatment
+    predicate: increased under phosphate addition
+    object: ppfc_order
+    evidence:
+    - reference: DOI:10.1126/sciadv.aaq0942
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In the November 2012 soil community survey, phosphate addition explained 79% of the
+        variance in Nostocales relative abundance (ANOVA, P < 0.00005). Relative abundance and nitrogen
+        fixation are different measurements.
+  - edge_id: ppfc_micro_edge
+    subject: ppfc_treatment
+    predicate: increased under phosphate addition
+    object: ppfc_colonies
+    evidence:
+    - reference: DOI:10.1126/sciadv.aaq0942
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Soil collected from phosphate-treated plots had more spherical Nostoc colonies in microscope
+        counts and greater chlorophyll-positive cover by fluorescence microscopy. Photographs were
+        subsamples within the field experiment.
+  - edge_id: ppfc_plant_edge
+    subject: ppfc_treatment
+    predicate: increased under phosphate addition
+    object: ppfc_plants
+    evidence:
+    - reference: DOI:10.1126/sciadv.aaq0942
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Phosphate addition explained 78% of the variation in plant cover in 2015 and 79% in
+        2016 (ANOVA, P < 0.00001). Nitrogen explained less than 4% in each year (P > 0.43). These
+        two observations are repeated measurements of the field plots.
 curation_history:
 - timestamp: '2026-12-10T11:13:45Z'
   curator: codex-gpt-6
@@ -393,4 +488,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add measured soil conductivity and the shallow subsurface response to rainfall, including
     the contribution of groundwater-fed plots. Scientific review 20261218T094854Z-sustenpass-and-klausenpass-proglacial-soil-water-flow.
+  llm_assisted: true
+- timestamp: '2026-12-19T12:45:51Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the randomized field comparison and the distinct microbial and plant responses. Scientific
+    review 20261219T124505Z-puca-forefield-soil-phosphorus-and-primary-producers.
   llm_assisted: true
