@@ -455,6 +455,126 @@ causal_graphs:
         were 154.9 ± 1.6 and 156.0 ± 4.5 without and with litter; the table marks no litter difference.
         Means ± SE, four portions per final treatment. The 12–18% of starting soil carbon in the
         final budget comprises CO₂ plus dissolved organic carbon, with over 90% supplied by respiration.
+- graph_id: sky_oaks_chaparral_soil_nitrogen_history_and_carbon_pulses
+  title: Microbial carbon and bacterial community responses to carbon inputs in nitrogen-treated
+    Sky Oaks chaparral soil
+  description: Surface chaparral soil from paired long-term nitrogen and ambient plots was collected
+    in spring and autumn. Portions of each plot composite were exposed to glucose, lignin or no added
+    carbon. The study compared an extractable microbial carbon pool and two phylum-level bacterial
+    community measures.
+  nodes:
+  - node_id: sky_oaks_chaparral_soil
+    label: chaparral soil
+    node_type: HABITAT
+    description: The top 10 cm of field soil at the Sky Oaks chaparral site in southern California.
+    grounding: habitatmech:GOLD.0d8c6b3ef1
+  - node_id: sky_oaks_chaparral_nitrogen
+    label: Long-term field nitrogen addition versus ambient nitrogen
+    node_type: EXPERIMENTAL_FACTOR
+    description: Four plots receiving annual nitrogen were paired with four ambient plots at one
+      site.
+  - node_id: sky_oaks_chaparral_arms
+    label: Glucose, lignin or no added carbon in soil from the field nitrogen and ambient plots
+    node_type: EXPERIMENTAL_FACTOR
+    description: Three matched short-term carbon treatments within each seasonal plot composite.
+  - node_id: sky_oaks_chaparral_carbon
+    label: Fumigation-released extractable organic carbon in incubated soil
+    node_type: ENVIRONMENTAL_PARAMETER
+    description: An operational estimate of soil microbial biomass carbon from the difference between
+      paired fumigated and unfumigated extracts, measured at day four.
+  - node_id: sky_oaks_chaparral_profile
+    label: Bacterial community in incubated chaparral soil
+    node_type: COMMUNITY
+    description: The bacterial assemblage was analyzed using its phylum-level relative abundance
+      profile.
+  - node_id: sky_oaks_chaparral_alpha
+    label: Bacterial phylum-level Shannon diversity assay
+    node_type: EXPERIMENTAL_FACTOR
+    description: Shannon H′ was calculated for each soil bacterial profile. The treatment test here
+      concerns diversity within a sample.
+  edges:
+  - edge_id: sky_oaks_chaparral_field_design
+    subject: sky_oaks_chaparral_soil
+    predicate: is_experimental_context_for
+    object: sky_oaks_chaparral_nitrogen
+    evidence:
+    - reference: https://doi.org/10.1016/j.apsoil.2025.106360
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Pastrana et al. (2025), §§2.1–2.2. At Sky Oaks Field Station, four 10 × 10 m chaparral
+        plots received 50 kg N/ha each autumn starting in 2003. Each had a paired ambient-N plot.
+        The same eight plots were sampled in April and October 2020. Two randomly located 0–10 cm
+        cores formed one plot composite per visit.
+  - edge_id: sky_oaks_chaparral_crossed_design
+    subject: sky_oaks_chaparral_nitrogen
+    predicate: is_crossed_with
+    object: sky_oaks_chaparral_arms
+    evidence:
+    - reference: https://doi.org/10.1016/j.apsoil.2025.106360
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Pastrana et al. (2025), §2.2. Each plot composite supplied separate portions for glucose,
+        lignin and no added carbon. Each substrate supplied 2 mg C/g dry soil. All portions were
+        brought to the same gravimetric water content. The four plot pairs supplied 24 microcosms
+        per season at Sky Oaks. The lab carbon treatments shared their field plots, and the two sampling
+        dates revisited those plots.
+  - edge_id: sky_oaks_chaparral_glucose_carbon
+    subject: sky_oaks_chaparral_arms
+    predicate: affects
+    object: sky_oaks_chaparral_carbon
+    evidence:
+    - reference: https://doi.org/10.1016/j.apsoil.2025.106360
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Pastrana et al. (2025), Methods and Results §3.3, Fig. 5b. Glucose increased the microbial
+        carbon estimate in both seasons. The glucose–lignin difference was smaller in spring, and
+        the three-factor analysis detected a season-by-carbon interaction. After four days, the authors
+        estimated microbial carbon from the difference in extractable dissolved organic carbon between
+        matched fumigated and unfumigated soil. No extraction-efficiency correction was applied.
+        The plotted values are natural-log means with standard errors across four plots per field
+        N arm.
+  - edge_id: sky_oaks_chaparral_seasonal_n
+    subject: sky_oaks_chaparral_nitrogen
+    predicate: has_season_dependent_effect_on
+    object: sky_oaks_chaparral_carbon
+    evidence:
+    - reference: https://doi.org/10.1016/j.apsoil.2025.106360
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Pastrana et al. (2025), §3.3, Fig. 5b. The Results describe lower extractable microbial
+        carbon in soil from N-treated plots than in paired ambient soil in spring, and higher values
+        under field N in autumn, particularly in the lignin treatment. The Discussion instead interprets
+        autumn lignin addition within N-treated soil as suppressing growth. These statements use
+        different comparisons. Figure 5b measured an endpoint carbon pool. The authors reported no
+        cell division rate or separate pairwise test for every seasonal difference.
+  - edge_id: sky_oaks_chaparral_relative_composition
+    subject: sky_oaks_chaparral_arms
+    predicate: alters_composition_of
+    object: sky_oaks_chaparral_profile
+    evidence:
+    - reference: https://doi.org/10.1016/j.apsoil.2025.106360
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Pastrana et al. (2025), §§2.5 and 3.2, Fig. 4. Relative abundances of bacterial phyla
+        in the incubated Sky Oaks soil differed across the carbon and nitrogen treatment combinations
+        in each season by PERMANOVA on Euclidean dissimilarities. The spring ordination separated
+        the ambient-N/glucose profiles. In autumn the N-added/lignin and ambient-N/glucose groups
+        stood apart from the other treatments. The test addresses the multivariate treatment groups
+        within season. The plotted separations do not supply individual adjusted pairwise tests.
+  - edge_id: sky_oaks_chaparral_diversity_test
+    subject: sky_oaks_chaparral_arms
+    predicate: shows_no_detected_effect_in
+    object: sky_oaks_chaparral_alpha
+    evidence:
+    - reference: https://doi.org/10.1016/j.apsoil.2025.106360
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Pastrana et al. (2025), §3.2, Fig. 3, lower panels. Shannon diversity was calculated
+        from relative abundances of bacterial phyla after the soil incubations. In the chaparral
+        soil the analysis detected no significant treatment effects or interactions for this index.
+        Estimates are means with standard errors over four plot-derived observations per treatment
+        combination. This result concerns alpha diversity at phylum resolution. The same soils had
+        detectable differences in community composition in Fig. 4.
 curation_history:
 - timestamp: '2026-12-10T21:06:08Z'
   curator: codex-gpt-6
@@ -493,4 +613,11 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Append the Elk Creek whole-soil respiration experiment with pulse magnitude, integrated
     carbon release and the final litter response. Scientific review 20261219T021547Z-elk-creek-chaparral-soil-drying-rewetting-and-carbon-mineralization.
+  llm_assisted: true
+- timestamp: '2026-12-19T17:25:30Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Append the Sky Oaks chaparral soil graph with its matched nitrogen and carbon treatments,
+    microbial carbon estimate, multivariate profile response and phylum-level Shannon null. Scientific
+    review 20261219T172345Z-sky-oaks-chaparral-soil-nitrogen-and-carbon.
   llm_assisted: true
