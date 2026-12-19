@@ -526,6 +526,95 @@ causal_graphs:
       supports: SUPPORT
       notes: Direct measurements detected forest-floor carbon loss. The authors found no statistically
         significant stock difference in the top 30 cm of underlying mineral soil.
+- graph_id: xian_loess_soil_pressure_under_field_inundation
+  title: Depth-resolved soil pressure during and after field inundation at Xi’an
+  description: During inundation, pressure rose by different amounts at different depths in each
+    profile. In the second profile, excess pressure at 10 and 16 m declined after inundation ended.
+  nodes:
+  - node_id: xian_pressure_owner
+    label: soil
+    node_type: HABITAT
+    grounding: ENVO:00001998
+  - node_id: xian_pressure_site1
+    label: Field inundation of the first Xi’an loess profile
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: xian_pressure_site2
+    label: Field inundation of the second Xi’an loess profile
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: xian_pressure_s1_upper
+    label: Pressure change at 5 and 10 m in the first profile
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: xian_pressure_s1_lower
+    label: Pressure change at 14 and 18 m in the first profile
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: xian_pressure_s2_profile
+    label: Depth-resolved pressure change during wetting in the second profile
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: xian_pressure_s2_late
+    label: Pressure change after inundation ended at the second site
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: xian_pressure_first_edge
+    subject: xian_pressure_owner
+    predicate: was subjected to
+    object: xian_pressure_site1
+    evidence:
+    - reference: DOI:10.16152/j.cnki.xdxbzr.2024-01-009
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The researchers applied water to the first Xi’an loess profile and monitored soil pressure
+        at 5, 10, 14 and 18 m. The plotted changes are relative to the initial pressure at each sensor.
+  - edge_id: xian_pressure_second_edge
+    subject: xian_pressure_owner
+    predicate: was subjected to
+    object: xian_pressure_site2
+    evidence:
+    - reference: DOI:10.16152/j.cnki.xdxbzr.2024-01-009
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The second field inundation experiment monitored pressure in the loess and paleosol
+        profile at 10, 16, 24 and 30 m. The study reports changes from each sensor’s initial reading.
+  - edge_id: xian_pressure_first_upper_edge
+    subject: xian_pressure_site1
+    predicate: increased
+    object: xian_pressure_s1_upper
+    evidence:
+    - reference: DOI:10.16152/j.cnki.xdxbzr.2024-01-009
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At day 30 of the first experiment, pressure exceeded the local initial readings by approximately
+        63 kPa at 5 m and 145 kPa at 10 m. Values are read from the plotted curves.
+  - edge_id: xian_pressure_first_lower_edge
+    subject: xian_pressure_site1
+    predicate: increased
+    object: xian_pressure_s1_lower
+    evidence:
+    - reference: DOI:10.16152/j.cnki.xdxbzr.2024-01-009
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At day 30 in the same profile, the changes at 14 and 18 m were approximately 12 and
+        4 kPa, respectively. Each value is a change at that depth relative to its own baseline.
+  - edge_id: xian_pressure_second_profile_edge
+    subject: xian_pressure_site2
+    predicate: increased
+    object: xian_pressure_s2_profile
+    evidence:
+    - reference: DOI:10.16152/j.cnki.xdxbzr.2024-01-009
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At day 20 of the second experiment, the plotted pressure increases were approximately
+        120, 65, 13 and 29 kPa at 10, 16, 24 and 30 m, respectively.
+  - edge_id: xian_pressure_second_late_edge
+    subject: xian_pressure_s2_profile
+    predicate: was followed by
+    object: xian_pressure_s2_late
+    evidence:
+    - reference: DOI:10.16152/j.cnki.xdxbzr.2024-01-009
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: After inundation ended, the excess pressure at 10 and 16 m had declined to approximately
+        66 and 22 kPa by day 40, from approximately 120 and 65 kPa on day 20. Both readings remained
+        above their initial levels.
 curation_history:
 - timestamp: '2026-09-04T00:00:00Z'
   curator: codex
@@ -611,4 +700,10 @@ curation_history:
   action: REVISE_CAUSAL_GRAPH
   changes: Add measured Oa and Oi dissolved versus sorbed carbon mineralization to the existing synthesis
     edge with separate denominators and measurement times. Scientific review 20261218T124635Z-forest-subsoil-sorbed-and-dissolved-carbon-mineralization.
+  llm_assisted: true
+- timestamp: '2026-12-19T00:19:53Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add within-profile changes from pressure baselines at the two field sites. Scientific
+    review 20261219T001843Z-xian-loess-soil-inundation-and-pressure.
   llm_assisted: true
