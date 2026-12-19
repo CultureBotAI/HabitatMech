@@ -247,6 +247,84 @@ causal_graphs:
         summing to 1,280 shared between these fill levels. The pooled counts describe
         membership across samples and differ from mean within-sample richness. No
         test of this overlap is reported.
+- graph_id: jelling_north_mound_borehole_sediment_profile
+  title: Water levels and sediment in an open borehole in the North Mound at Jelling
+  description: Water rose in a newly opened borehole in the North Mound. After 25
+    days the water near the bottom held more suspended sediment than water at shallower
+    depths. Mud at the bottom contained more water by mass than the original muddy
+    horizon in the mound.
+  nodes:
+  - node_id: jn4_habitat
+    label: gravesite sediment
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.f2b3898665
+  - node_id: jn4_open_hole
+    label: N4 borehole containing water and sediment in the North Mound at Jelling
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: jn4_water_level
+    label: Water level in N4 during the first days after boring
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: jn4_suspended_sediment
+    label: Depth profile of dry suspended sediment concentration
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: jn4_mud_and_soil
+    label: Water and carbon content of accumulated mud and original muddy soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: jn4_mound_site
+    subject: jn4_habitat
+    predicate: was studied in
+    object: jn4_open_hole
+    evidence:
+    - reference: https://doi.org/10.1080/00167223.2012.707797
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At Jelling in Denmark, N4 was drilled with a 7 cm diameter auger on the
+        west side of the North Mound plateau. Table 1 logs the original profile to
+        7.65 m and places the waterlogged muddy mound fill at about 2.0–2.7 m. The
+        researchers observed mud from that layer entering the openings during boring.
+        N4 was the only North Mound hole left open for water-level monitoring and
+        subsequent sediment measurements.
+  - edge_id: jn4_water_rise
+    subject: jn4_open_hole
+    predicate: showed
+    object: jn4_water_level
+    evidence:
+    - reference: https://doi.org/10.1080/00167223.2012.707797
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 7 records the depth of the water surface below the mound surface.
+        The open hole was initially dry after boring. By day nine, the water level
+        in N4 had stabilized at 2.3–2.4 m below ground. These repeated observations
+        describe one borehole. The study gives no undrilled water-level series for
+        the same profile.
+  - edge_id: jn4_sediment_by_depth
+    subject: jn4_open_hole
+    predicate: contained
+    object: jn4_suspended_sediment
+    evidence:
+    - reference: https://doi.org/10.1080/00167223.2012.707797
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: On 22 September 2009, 25 days after boring, water at 2.4–3.0, 3.0–4.0,
+        4.0–4.5, 4.5–5.0, 5.0–5.5 and 5.5–6.0 m contained 0.6, 0.9, 2.0, 5.3, 6.3
+        and 45.3 g dry sediment per litre of water, respectively. Table 3 reports
+        a single depth profile. Converting these concentrations to total deposited
+        mass or flux would require additional measurements.
+  - edge_id: jn4_mud_comparison
+    subject: jn4_open_hole
+    predicate: yielded measurements of
+    object: jn4_mud_and_soil
+    evidence:
+    - reference: https://doi.org/10.1080/00167223.2012.707797
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Bottom mud collected from the open hole at 6.5–6.8, 6.8–7.2 and 7.2–7.5
+        m contained 71%, 64% and 52% water by weight. Its total carbon concentrations
+        were 4.8%, 3.2% and 3.0% of dry mud. The original muddy soil at 2.5–2.7 m
+        contained 36% water by weight and 3.0% carbon. The three deeper samples are
+        newly accumulated mud within the hole. Table 3 gives one value per material
+        and depth.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -300,4 +378,11 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add within-sample richness and diversity plus between-level membership
     overlap for the sampled fill. Scientific review 20261219T051949Z-yangguanzhai-archaeological-grave-fill-bacterial-diversity.
+  llm_assisted: true
+- timestamp: '2026-12-19T08:08:43Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Jelling North Mound borehole profile, water-level observations
+    and depth-specific sediment concentrations and mud properties. Scientific review
+    20261219T080629Z-jelling-north-mound-borehole-and-sediment-settling.
   llm_assisted: true
