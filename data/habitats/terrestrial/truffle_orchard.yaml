@@ -77,7 +77,8 @@ causal_graphs:
   description: A field tracer study of one productive hazel tree in a French truffle
     orchard. Carbon recovery establishes a contribution from the labeled host; it
     does not establish an exclusive transport structure, a general transfer rate or
-    replicated tree-level treatment effects.
+    replicated tree-level treatment effects. The same sampling series measured the
+    carbon isotope ratios of three soil compartments and their water extracts.
   nodes:
   - node_id: truffle_letacon2013_soil
     label: truffle orchard soil
@@ -105,6 +106,15 @@ causal_graphs:
     description: Recovered isotope enrichment in peridium and gleba during the 2010–2011
       harvest. Multiple ascocarps from one labeled tree are not independent tree-level
       treatment replicates.
+  - node_id: truffle_letacon2013_soil_sampling
+    label: Sampled soil compartments beneath the labelled hazel
+    node_type: HABITAT
+  - node_id: truffle_letacon2013_solid_delta
+    label: Carbon isotope composition of the three sampled soils
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: truffle_letacon2013_extract_delta
+    label: Carbon isotope composition of water extracts of the sampled soils
+    node_type: ENVIRONMENTAL_PARAMETER
   edges:
   - edge_id: truffle_letacon2013_context
     subject: truffle_letacon2013_soil
@@ -143,6 +153,46 @@ causal_graphs:
         trees. This supports host-derived carbon reaching ascocarps. A specific mycorrhiza-to-ascocarp
         conduit, complete exclusion of soil-organic-carbon use, and a universal flux
         are not established by this single-tree experiment.
+  - edge_id: truffle_letacon2013_soil_sampling_context
+    subject: truffle_letacon2013_pulse
+    predicate: was followed by sampling of
+    object: truffle_letacon2013_soil_sampling
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0064626
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Le Tacon and colleagues sampled 0–10 cm soil in four 1 m² quadrats under
+        the labelled Rollainville hazel on eight dates spanning July 2010 to March
+        2011. Bulk soil was at least 10 cm from mycorrhizas or ascocarps. The two
+        adhering soils came from mycorrhizal roots and ascocarps. Availability varied
+        by date. The quadrats subsample one tree.
+  - edge_id: truffle_letacon2013_soil_isotope_comparison
+    subject: truffle_letacon2013_soil_sampling
+    predicate: was characterized by
+    object: truffle_letacon2013_solid_delta
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0064626
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 6 and the Results report mean soil δ¹³C of −25.22‰ from July through
+        January. The three compartments had no significant overall difference or compartment-by-date
+        interaction. The analysis across dates detected a date effect (P = .0011),
+        with the final March sample higher than at days 1, 98 and 130 after the first
+        pulse. The date contrast alone does not establish tracer enrichment.
+  - edge_id: truffle_letacon2013_extract_isotope_comparison
+    subject: truffle_letacon2013_soil_sampling
+    predicate: yielded water extracts characterized by
+    object: truffle_letacon2013_extract_delta
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0064626
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 7 and the Results give an average δ¹³C of −24.45‰ for water extracts
+        of the three soils. The authors report no detectable isotope enrichment, no
+        significant difference among compartments and stable isotope values through
+        the sampled period. They extracted collected soil with distilled water. The
+        result is specific to this extracted pool and the sampling dates and has no
+        published quantitative upper bound on transfer.
 - graph_id: french_truffle_orchard_soil_seasonal_water_temperature_and_fungal_dna
   title: Spring soil water potential and temperature were associated with later black
     truffle DNA levels in French orchards
@@ -592,4 +642,11 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the independently measured truffle responses in soil at the midpoint
     and the outer sampling positions. Scientific review 20261219T171927Z-maials-truffle-orchard-soil-water-mulch-and-mycelium.
+  llm_assisted: true
+- timestamp: '2026-12-20T00:55:37Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Add the additional soil sampling context, solid-soil carbon isotope comparison
+    and the isotope comparison for water extracts to the Rollainville study. Scientific
+    review 20261220T005433Z-rollainville-truffle-orchard-soil-and-extract-carbon.
   llm_assisted: true
