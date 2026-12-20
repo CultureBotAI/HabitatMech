@@ -1,0 +1,79 @@
+identifier: habitatmech:GOLD.1e8f6911f5
+causal_graphs:
+- graph_id: simek1992_lake_arlington_nanoflagellate_prey_size
+  title: Grazing on lake bacteria by freshwater heterotrophic nanoflagellates
+  description: Lake Arlington nanoflagellates accumulated labelled bacterial prey in their food vacuoles.
+    All three isolates ingested prey with a larger mean cell volume than the available lake bacteria.
+  nodes:
+  - node_id: simek1992_owner
+    label: heterotrophic nanoflagellate-associated environment
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.1e8f6911f5
+  - node_id: simek1992_vacuoles
+    label: Food vacuoles of Lake Arlington heterotrophic nanoflagellates
+    node_type: CELLULAR_LOCALIZATION
+  - node_id: simek1992_prey
+    label: Bacteria from the Lake Arlington prey assemblage
+    node_type: TAXON
+  - node_id: simek1992_grazing
+    label: Nanoflagellate ingestion of lake bacteria
+    node_type: BIOLOGICAL_PROCESS
+  - node_id: simek1992_size
+    label: Cell volume of ingested and available lake bacteria
+    node_type: QUALITY
+  edges:
+  - edge_id: simek1992_example
+    subject: simek1992_owner
+    predicate: was studied in
+    object: simek1992_vacuoles
+    evidence:
+    - reference: DOI:10.1128/AEM.58.11.3715-3720.1992
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Šimek and Chrzanowski examined food vacuoles of three heterotrophic nanoflagellate isolates
+        (I3, I5 and I7) from Lake Arlington, Texas. Their prey came from the same lake.
+  - edge_id: simek1992_prey
+    subject: simek1992_vacuoles
+    predicate: contained
+    object: simek1992_prey
+    evidence:
+    - reference: DOI:10.1128/AEM.58.11.3715-3720.1992
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: After 15 minutes, examined food vacuoles contained one to eight fluorescently labelled
+        lake bacteria. The authors measured 100 ingested bacterial cells per isolate and 100 cells
+        from the offered prey. They did not give the number of host cells contributing the ingested
+        prey measurements.
+  - edge_id: simek1992_uptake
+    subject: simek1992_vacuoles
+    predicate: accumulated bacterial prey through
+    object: simek1992_grazing
+    evidence:
+    - reference: DOI:10.1128/AEM.58.11.3715-3720.1992
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Labelled prey accumulated in food vacuoles during the 25-minute series. From the uptake
+        curves the authors estimated grazing rates of 20.2, 29.7 and 6.7 bacteria per flagellate
+        per hour for I3, I5 and I7, respectively. Independent vessel counts and uncertainties for
+        the three rates were unreported.
+  - edge_id: simek1992_size
+    subject: simek1992_grazing
+    predicate: showed size selection in
+    object: simek1992_size
+    evidence:
+    - reference: DOI:10.1128/AEM.58.11.3715-3720.1992
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Available prey averaged 0.25 ± 0.22 µm³. Ingested prey averaged 0.31 ± 0.18, 0.45 ±
+        0.30 and 0.28 ± 0.16 µm³ in I3, I5 and I7, respectively (mean ± SD, 100 cells per group).
+        A one-way ANOVA on log cell volumes gave F(3,396) = 23.74, P < 0.01. Student–Newman–Keuls
+        comparisons at α = 0.01 found larger mean prey in each isolate than in the offered pool.
+        The 0.3 µm³ class accounted for 13% of available prey and 34% and 37% of prey ingested by
+        I3 and I7.
+curation_history:
+- timestamp: '2026-12-20T00:21:18Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Lake Arlington food-vacuole measurements and the offered-versus-ingested prey-size
+    comparison. Scientific review 20261220T002015Z-lake-arlington-nanoflagellate-food-vacuoles.
+  llm_assisted: true
