@@ -419,6 +419,101 @@ causal_graphs:
       notes: Soil from the upper 10 cm was collected in two of the ten plot pairs
         per park for chemical analysis. Mean pH was 6.2 near the path and 6.4 farther
         away. The reported park-specific comparison had P = 0.71.
+- graph_id: urban_park_soil_compaction_and_nitrate_derived_nitrogen_gases
+  title: Nitrous oxide and nitrate-derived nitrogen gases in compacted and uncompacted
+    city park soil
+  description: Aerated compacted soil produced more nitrous oxide than uncompacted
+    soil. The authors assigned a larger fraction of this gas to denitrification in
+    compacted soil and detected no group difference in combined nitrate-derived nitrogen
+    gases in a separate anaerobic assay.
+  nodes:
+  - node_id: urban_park_gas_owner
+    label: city park soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.046cccd783
+  - node_id: urban_park_gas_assay
+    label: Laboratory comparisons of compacted and uncompacted urban park soil
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: urban_park_gas_time_series
+    label: Nitrous oxide accumulated per unit dry park soil in the time series
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: urban_park_gas_aerobic
+    label: Total nitrous oxide nitrogen flux in the aerobic labelled-nitrate assay
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: urban_park_gas_partition
+    label: Estimated denitrification contribution to the emitted nitrous oxide
+    node_type: COMMUNITY_PROCESS
+  - node_id: urban_park_gas_anaerobic
+    label: Combined nitrate-derived nitrogen gas flux in the anaerobic assay
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: urban_park_gas_study_edge
+    subject: urban_park_gas_owner
+    predicate: supplied material for
+    object: urban_park_gas_assay
+    evidence:
+    - reference: DOI:10.1007/s11356-013-2355-9
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Li and colleagues compared compacted urban park soil with an uncompacted
+        control in three laboratory incubations. The measurements included an unamended
+        time series, an aerobic nitrate-15N assay and a separate anaerobic nitrate-15N
+        assay. The publisher preview does not specify sampling depth, number of independent
+        samples or how the compaction groups were established.
+  - edge_id: urban_park_gas_time_series_edge
+    subject: urban_park_gas_assay
+    predicate: showed higher values in compacted soil for
+    object: urban_park_gas_time_series
+    evidence:
+    - reference: DOI:10.1007/s11356-013-2355-9
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Figure 1a follows nitrous oxide nitrogen per gram dry soil over 72 hours
+        without extra substrate. The final plotted values are about 2.2 ng N per g
+        dry soil in compacted soil and 1.35 in uncompacted soil. The ordinate gives
+        amount per mass with no hourly divisor. The graphic does not identify its
+        error bars or number of independent samples.
+  - edge_id: urban_park_gas_aerobic_edge
+    subject: urban_park_gas_assay
+    predicate: showed higher values in compacted soil for
+    object: urban_park_gas_aerobic
+    evidence:
+    - reference: DOI:10.1007/s11356-013-2355-9
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In the aerobic labelled-nitrate assay, total nitrous oxide production
+        without acetylene was 10.11 and 0.02 ng N per g dry soil per hour in compacted
+        and uncompacted soil. Figure 2 displays both groups with and without acetylene
+        on a broken scale. With acetylene the corresponding total nitrous oxide bars
+        are about 79 and 0.11 in the same units. These bars do not directly measure
+        dinitrogen.
+  - edge_id: urban_park_gas_partition_edge
+    subject: urban_park_gas_assay
+    predicate: gave group-specific estimates of
+    object: urban_park_gas_partition
+    evidence:
+    - reference: DOI:10.1007/s11356-013-2355-9
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: From the aerobic nitrate tracer and inhibition study, the authors attributed
+        96% of the emitted nitrous oxide in compacted soil and 36% in uncompacted
+        soil to denitrification. They estimated total denitrification at up to 79.35
+        and 0.11 ng N per g soil per hour, respectively. The percentages describe
+        the share of emitted nitrous oxide. The study does not measure nitrogen incorporation
+        into microbial biomass or identify an organism responsible.
+  - edge_id: urban_park_gas_anaerobic_edge
+    subject: urban_park_gas_assay
+    predicate: showed no detected compaction-group difference in
+    object: urban_park_gas_anaerobic
+    evidence:
+    - reference: DOI:10.1007/s11356-013-2355-9
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: In a separate anaerobic incubation with labelled nitrate, the authors
+        detected no significant difference between compacted and uncompacted soil
+        in the flux of labelled nitrogen in nitrous oxide plus dinitrogen. They also
+        detected no difference in total nitrogen losses. The accessible report does
+        not give numerical group means, sample count or a P value for these comparisons.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -486,4 +581,10 @@ curation_history:
   action: REVISE_CAUSAL_GRAPH
   changes: Extend the existing Linan soil graph with the day-14 null and descriptive
     day-28 decrease for each measured community marker. Scientific review 20261219T165908Z-linan-city-park-soil-ammonia-oxidation-community-markers.
+  llm_assisted: true
+- timestamp: '2026-12-20T07:23:01Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the urban park soil nitrogen gas comparisons alongside the four existing
+    studies. Scientific review 20261220T072149Z-urban-park-soil-compaction-and-nitrate-derived-gases.
   llm_assisted: true
