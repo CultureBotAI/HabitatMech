@@ -390,6 +390,99 @@ causal_graphs:
       notes: The investigators found no consistent association of Simpson diversity
         with location or depth. Individual marker variants could differ among layers
         even when this whole-community diversity measure showed no consistent trend.
+- graph_id: darling_coastal_saline_pan_sediment_sulfate_reduction
+  title: Sulfate reduction in sediments of five coastal salt pans near Darling
+  description: Sediments from five endorheic salt pans near Darling, South Africa,
+    were assayed for conversion of sulfate to reduced sulfur. Depth profiles and seasonal
+    field comparisons come from intact cores. A separate laboratory salt addition
+    used sediment from the most active horizon.
+  nodes:
+  - node_id: darling_pan_habitat
+    label: saline pan
+    node_type: HABITAT
+    grounding: ENVO:00000279
+  - node_id: darling_pan_cores
+    label: Intact sediment core incubation in five Darling salt pans
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: darling_pan_field_reduction
+    label: Microbial sulfate reduction in intact pan sediment
+    node_type: COMMUNITY_PROCESS
+  - node_id: darling_pan_areal_rate
+    label: Sulfate reduction per unit area of the upper 12 cm of pan sediment
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: darling_pan_salt_comparison
+    label: Laboratory salt treatment of sediment from the most active horizon
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: darling_pan_slurry_reduction
+    label: Microbial sulfate reduction in pan sediment slurries
+    node_type: COMMUNITY_PROCESS
+  edges:
+  - edge_id: darling_pan_sampling
+    subject: darling_pan_habitat
+    predicate: supplied sediment for
+    object: darling_pan_cores
+    evidence:
+    - reference: DOI:10.1016/j.gca.2007.08.023
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Sediment came from five endorheic coastal pans near Darling, Western
+        Cape, in four seasons between July 2004 and April 2005. For each site at sampling,
+        two sediment cores were incubated under field conditions and one was stopped
+        immediately after tracer addition. Depth intervals were subsamples within
+        cores. At Zwartwater A the authors describe reduced sediment beneath a salt
+        crust.
+  - edge_id: darling_pan_volumetric_reduction
+    subject: darling_pan_cores
+    predicate: exhibited
+    object: darling_pan_field_reduction
+    evidence:
+    - reference: DOI:10.1016/j.gca.2007.08.023
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: At Zwartwater A, 4-cm mean sulfate reduction in autumn, winter, spring
+        and summer was 413, 3,685, 1,121 and 1,449 nmol cm⁻³ d⁻¹, respectively. The
+        authors estimated rates from ³⁵S recovered in total reduced sulfide after
+        adding labelled sulfate. Figure 3 shows the means and ranges of duplicate
+        cores and the immediately stopped control. The seasonal differences are descriptive.
+  - edge_id: darling_pan_areal_reduction
+    subject: darling_pan_cores
+    predicate: yielded
+    object: darling_pan_areal_rate
+    evidence:
+    - reference: DOI:10.1016/j.gca.2007.08.023
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Integrating sulfate-reduction rates to 12 cm at Zwartwater A gave 25,
+        241, 124 and 89 mmol m⁻² d⁻¹ in autumn, winter, spring and summer, respectively.
+        These estimates summarize the same cores as the depth profile. They are rates
+        per unit of pan area. Other pans had different seasonal profiles.
+  - edge_id: darling_pan_slurry_comparison
+    subject: darling_pan_habitat
+    predicate: supplied sediment for
+    object: darling_pan_salt_comparison
+    evidence:
+    - reference: DOI:10.1016/j.gca.2007.08.023
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: In a separate laboratory comparison the authors selected the sediment
+        horizon with the highest whole-core sulfate-reduction rate in each pan. They
+        compared six salt amendments with a living unamended control. Each condition
+        used three aliquots of mixed sediment. The aliquots measure within-sample
+        variability.
+  - edge_id: darling_pan_salt_effect
+    subject: darling_pan_salt_comparison
+    predicate: influenced
+    object: darling_pan_slurry_reduction
+    evidence:
+    - reference: DOI:10.1016/j.gca.2007.08.023
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: The authors report significant salt-treatment effects on sulfate reduction
+        for the site-by-season assays (P = 0.0001–0.03), except in the autumn sediments
+        from the three hypersaline pans, including Zwartwater A (P > 0.05). Figure
+        4 gives means and SDs from three aliquots per condition. Some rates declined
+        at the highest amendments. These comparisons apply to mixed sediment under
+        the assay conditions.
 curation_history:
 - timestamp: '2026-08-12T00:00:00Z'
   curator: claude-opus-5
@@ -496,4 +589,10 @@ curation_history:
   action: EXTEND_CAUSAL_GRAPH
   changes: Extend the existing carbon-tracer graph with the sediment source and measured
     bicarbonate-derived methane result. Scientific review 20261219T234012Z-bonneville-salt-pan-sediment-and-labeled-methane.
+  llm_assisted: true
+- timestamp: '2026-12-20T11:16:37Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the Darling salt-pan sediment tracer study, with separate intact-core
+    and slurry endpoints. Scientific review 20261220T111447Z-darling-coastal-saline-pan-sediment-and-sulfate-reduction.
   llm_assisted: true
