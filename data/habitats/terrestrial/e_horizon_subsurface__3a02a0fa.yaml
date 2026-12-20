@@ -307,6 +307,89 @@ causal_graphs:
         2). The zero-net-sorption concentrations of 851, 777 and 524 µg P/L at OMT,
         MT and VT in Table 3 were interpolated between measured points. The authors
         estimated maximum sorption separately by fitting an isotherm.
+- graph_id: flakaliden_boreal_e_horizon_field_treatments_lipids_and_carbon_mineralization
+  title: Flakaliden boreal E-horizon lipid abundance and laboratory carbon mineralization
+  description: Standing microbial lipid abundance in boreal E-horizon soil and CO₂-C
+    release from the same treatment soils assayed at common laboratory temperatures.
+    Coucheney et al. separately sampled the upper 10 cm of the eluvial mineral E horizon
+    of a boreal Norway spruce Haplic Podzol at Flakaliden, Sweden, in September 2009.
+    Two field plots per treatment supplied three cores each. The control received
+    irrigation. The other plots received growing-season warming, complete nutrient
+    fertigation or both, with irrigation throughout.
+  nodes:
+  - node_id: flakaliden_boreal_e_soil
+    label: boreal forest soil E horizon
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.7bbfe1f8d2
+  - node_id: flakaliden_boreal_e_field_treatments
+    label: Field warming and complete nutrient fertigation with matched irrigation
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: flakaliden_boreal_e_total_plfa
+    label: Total soil phospholipid fatty acid abundance relative to the irrigated
+      control
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: flakaliden_boreal_e_low_temperature_co2
+    label: Carbon mineralization per gram of soil organic carbon at 2 and 5 °C
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: flakaliden_boreal_e_common_temperature_co2
+    label: Carbon mineralization per gram of soil organic carbon at 15 °C
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: flakaliden_boreal_e_site
+    subject: flakaliden_boreal_e_soil
+    predicate: was sampled under
+    object: flakaliden_boreal_e_field_treatments
+    evidence:
+    - reference: PMID:24455147
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Coucheney et al. separately sampled the upper 10 cm of the eluvial mineral
+        E horizon of a boreal Norway spruce Haplic Podzol at Flakaliden, Sweden, in
+        September 2009. Two field plots per treatment supplied three cores each. The
+        control received irrigation. The other plots received growing-season warming,
+        complete nutrient fertigation or both, with irrigation throughout.
+  - edge_id: flakaliden_boreal_e_lipid
+    subject: flakaliden_boreal_e_field_treatments
+    predicate: reduced
+    object: flakaliden_boreal_e_total_plfa
+    evidence:
+    - reference: PMID:24455147
+      supports: SUPPORT
+      evidence_source: FIELD_STUDY
+      notes: Figure 4B shows total phospholipid fatty acid abundance in the E horizon
+        at approximately 0.52, 0.41 and 0.46 times the irrigation-only value under
+        field warming, complete nutrient fertigation and their combination, respectively.
+        Each contrast with irrigation alone is marked P < 0.05. The extracted lipid
+        pool serves as a microbial biomass marker. Two field plots per treatment supplied
+        three cores each.
+  - edge_id: flakaliden_boreal_e_cold_assay
+    subject: flakaliden_boreal_e_field_treatments
+    predicate: gave lower values under nutrient fertigation for
+    object: flakaliden_boreal_e_low_temperature_co2
+    evidence:
+    - reference: PMID:24455147
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: Figure 2B compares E-horizon soil from the two field-unwarmed arms. After
+        ten days of incubation, the nutrient-fertigated soil had lower CO₂-C per gram
+        of soil organic C than the irrigation-only soil at 2 and 5 °C (P < 0.05 at
+        each). The comparisons at 10 and 15 °C have no significance marks. The authors
+        used soil-free blanks. Fine roots smaller than 4 mm remained in the soil,
+        and the assay did not partition the sources of CO₂.
+  - edge_id: flakaliden_boreal_e_common_assay
+    subject: flakaliden_boreal_e_field_treatments
+    predicate: showed no detectable difference in
+    object: flakaliden_boreal_e_common_temperature_co2
+    evidence:
+    - reference: PMID:24455147
+      supports: SUPPORT
+      evidence_source: LABORATORY
+      notes: At a common laboratory temperature of 15 °C, Table 1 gives E-horizon
+        means of 689, 745, 653 and 764 µg CO₂-C per g soil organic C in the ten-day
+        assay for irrigated, warmed-irrigated, nutrient-fertigated and combined plots,
+        respectively. All four means share Tukey group a. Each mean pools three cores
+        from each of two field plots. Figure 2B plots the two field-unwarmed means
+        at different heights. The values here follow Table 1.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -393,4 +476,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the measured solution response and estimated net phosphorus retained
     after phosphate addition to boreal E-horizon soil. Scientific review 20261218T120310Z-ruovesi-boreal-e-horizon-phosphate-loading.
+  llm_assisted: true
+- timestamp: '2026-12-20T06:21:20Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the controlled field-treatment lipid marker and subsequent E-horizon
+    carbon mineralization comparisons. Scientific review 20261220T062013Z-flakaliden-boreal-forest-e-horizon-and-carbon-mineralization.
   llm_assisted: true
