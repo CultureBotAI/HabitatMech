@@ -48,6 +48,12 @@ curation_history:
   changes: Add the Noord Friesland field trial with soil moisture, air-filled porosity, bulk density
     and depth-specific redox potential. Scientific review 20261218T074809Z-noord-friesland-salt-marsh-soil-compaction.
   llm_assisted: true
+- timestamp: '2026-12-20T01:54:22Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the sulfate transformation, measured depth profile, integrated site estimate and reduced-label
+    fate. Scientific review 20261220T015257Z-great-sippewissett-intertidal-peat-sulfate-reduction.
+  llm_assisted: true
 causal_graphs:
 - graph_id: intertidal_saltmarsh_king1980_glucose_carbon_fate
   title: 'Intertidal salt marsh soil: glucose carbon recovered in carbon dioxide and methane'
@@ -380,3 +386,87 @@ causal_graphs:
       notes: Eight plots about 1 km away at a comparable elevation represented an established grazed
         marsh. Its median bulk density was about 1.0 g/mL at both visits and exceeded all four experimental
         groups (reported P < 0.01). The reference grazing history was pre-existing.
+- graph_id: great_sippewissett_intertidal_marsh_peat_sulfate_reduction_and_reduced_sulfur
+  title: Sulfate reduction through the peat profile of an intertidal Cape Cod salt marsh
+  description: Radiolabelled sulfate entered reduced sulfur fractions throughout the upper peat.
+    The authors measured a subsurface maximum, compared tracer conversion with sulfate depletion,
+    and estimated annual sulfate reduction for the sampled stand.
+  nodes:
+  - node_id: sipp_peat_owner
+    label: intertidal salt marsh soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.22385a9b81
+  - node_id: sipp_peat_core
+    label: Peat cores from the intertidal short-cordgrass stand
+    node_type: HABITAT
+  - node_id: sipp_peat_assay
+    label: Sulfate reduction measured by sulfur-35 conversion in peat
+    node_type: BIOLOGICAL_PROCESS
+  - node_id: sipp_peat_depth
+    label: Depth profile of peat sulfate reduction
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: sipp_peat_year
+    label: Depth- and time-integrated sulfate reduction in the stand
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: sipp_peat_reduced
+    label: Reduced tracer recovered in the operational pyrite fraction
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: sipp_peat_site_edge
+    subject: sipp_peat_owner
+    predicate: is represented at this site by
+    object: sipp_peat_core
+    evidence:
+    - reference: DOI:10.4319/lo.1979.24.6.0999
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Howarth and Teal sampled root-bearing peat every one to two months in one stand of dwarf
+        Spartina alterniflora at Great Sippewissett Salt Marsh, Cape Cod. They observed a water table
+        usually 2–4 cm below the peat surface at low tide and described infiltration at high tide.
+        The depth and seasonal series refer to this intertidal stand.
+  - edge_id: sipp_peat_assay_edge
+    subject: sipp_peat_core
+    predicate: supported
+    object: sipp_peat_assay
+    evidence:
+    - reference: DOI:10.4319/lo.1979.24.6.0999
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Sulfur-35 supplied as sulfate appeared in reduced sulfur fractions of incubated peat.
+        Table 1 gives summer sulfate reduction rates of 0.25–6.0 µmol sulfate per cm³ peat per day.
+        An independent estimate from sulfate depletion in sealed, unhomogenized cores was about 1.4
+        µmol per cm³ per day. These are two assays on marsh material.
+  - edge_id: sipp_peat_depth_edge
+    subject: sipp_peat_assay
+    predicate: varied with depth as shown in
+    object: sipp_peat_depth
+    evidence:
+    - reference: DOI:10.4319/lo.1979.24.6.0999
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The pooled depth profiles in Figure 1 show the highest sulfate reduction rates at approximately
+        4–18 cm and a sharp decrease below about 22 cm. Rates varied widely at the same depth. Root
+        distribution and organic inputs were proposed explanations for the profile.
+  - edge_id: sipp_peat_year_edge
+    subject: sipp_peat_assay
+    predicate: was integrated to estimate
+    object: sipp_peat_year
+    evidence:
+    - reference: DOI:10.4319/lo.1979.24.6.0999
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Figure 2 integrates the core assays by depth and shows seasonal variation from 1976
+        to 1978. Integration over time yielded about 75 mol sulfate reduced per square metre per
+        year for the short-grass stand. The value is an estimate derived from sampled dates and depths.
+  - edge_id: sipp_peat_fate_edge
+    subject: sipp_peat_assay
+    predicate: transferred most reduced label into
+    object: sipp_peat_reduced
+    evidence:
+    - reference: DOI:10.4319/lo.1979.24.6.0999
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The authors usually recovered at least 70% of the reduced sulfur-35 in the fraction
+        operationally assigned to pyrite; acid-volatile and dissolved sulfides contributed less.
+        The extraction could also retain refractory organic sulfur. Recovery in this fraction cannot
+        distinguish the route of mineral formation.
