@@ -15,6 +15,82 @@ source_attestations:
   source_label: Autotrophic (ANF)
   source_path: Host-associated > Protists > Nanoflagellates > Autotrophic (ANF)
   notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: autotrophic_nanoflagellate_chlamydomonas_carbon_transfer
+  title: Photosynthetic carbon transfer in a Chlamydomonas–Mesorhizobium coculture
+  description: A photosynthesizing flagellate supplied carbon to bacteria in coculture.
+    Single-cell isotope measurements showed that its contribution to bacterial cell
+    carbon varied with culture age and light regime.
+  nodes:
+  - node_id: anfcc_owner
+    label: autotrophic nanoflagellate-associated environment
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.052d6c8006
+  - node_id: anfcc_system
+    label: CC-5390 algal–bacterial coculture
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: anfcc_fixation
+    label: Photosynthetic carbon fixation by Chlamydomonas
+    node_type: BIOLOGICAL_PROCESS
+  - node_id: anfcc_uptake
+    label: Assimilation of algal carbon by Mesorhizobium
+    node_type: BIOLOGICAL_PROCESS
+  - node_id: anfcc_light
+    label: Continuous or alternating light and dark
+    node_type: EXPERIMENTAL_FACTOR
+  edges:
+  - edge_id: anfcc_material_edge
+    subject: anfcc_owner
+    predicate: was represented experimentally by
+    object: anfcc_system
+    evidence:
+    - reference: DOI:10.1093/ismejo/wrae140
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: Dupuis et al. studied photosynthetically growing Chlamydomonas reinhardtii
+        CC-5390 and Mesorhizobium japonicum in suspended laboratory cocultures. Duplicate
+        cultures per light regime supplied the single-cell tracer measurements. The
+        flagellate was the source of fixed organic carbon in this comparison.
+  - edge_id: anfcc_fixation_edge
+    subject: anfcc_system
+    predicate: supported
+    object: anfcc_fixation
+    evidence:
+    - reference: DOI:10.1093/ismejo/wrae140
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: The carbon-13 content of individual algal cells increased above background
+        after the authors supplied labelled carbon dioxide. Figure 3A shows algal
+        and bacterial cells separately at culture hours 24, 36 and 48. The tracer
+        supply began at hour 13.
+  - edge_id: anfcc_tracer_edge
+    subject: anfcc_fixation
+    predicate: supplied carbon for
+    object: anfcc_uptake
+    evidence:
+    - reference: DOI:10.1093/ismejo/wrae140
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: Mesorhizobium cells in coculture became enriched in carbon-13 over time
+        under both light regimes. Killed controls and bacterial monocultures constrained
+        the background signal and direct bacterial incorporation of carbon dioxide.
+        The cell-specific signal supports assimilation of algal carbon. It does not
+        identify the compound or release route.
+  - edge_id: anfcc_light_edge
+    subject: anfcc_light
+    predicate: affected the estimated contribution from
+    object: anfcc_uptake
+    evidence:
+    - reference: DOI:10.1093/ismejo/wrae140
+      evidence_source: IN_VITRO
+      supports: SUPPORT
+      notes: At culture hours 24, 36 and 48, the median estimated fractions of bacterial
+        cell carbon derived from the alga were 0.03, 0.06 and 0.17 in continuous light
+        and 0.02, 0.06 and 0.09 under alternating light and dark. The 36-hour light-regime
+        comparison was nonsignificant. The reported 48-hour comparison gave P = 0.000006.
+        Each displayed group comprised at least ten cells from duplicate cocultures.
+        The calculation approximated the source enrichment using average algal biomass
+        enrichment in each regime.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -46,3 +122,9 @@ curation_history:
     > Autotrophic (ANF)' is context-dependent, ambiguous, or names a host/disease/process
     rather than the defined habitat 'autotrophic nanoflagellate-associated environment';
     suppress automatic exact-synonym retention while preserving verbatim source provenance.
+- timestamp: '2026-12-20T04:01:33Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the single-cell tracer study of fixed algal carbon in its bacterial
+    partner. Scientific review 20261220T040116Z-flagellated-chlamydomonas-and-bacterial-carbon-transfer.
+  llm_assisted: true
