@@ -246,7 +246,8 @@ causal_graphs:
     and were sampled repeatedly. Field treatment assignment supports comparison of snow regimes at
     this site. Regressions against observed melt-out dates use one pooled soil specimen per plot
     on 1 June. The extracted lipid and ammonium pools describe concentrations; they do not resolve
-    rates of microbial growth or nitrogen transformation.
+    rates of microbial growth or nitrogen transformation. The same study measured net changes in
+    extractable ammonium and nitrate in separate soil incubations.
   nodes:
   - node_id: hohe_mut_snow_owner
     label: alpine soil
@@ -271,6 +272,15 @@ causal_graphs:
     node_type: ENVIRONMENTAL_PARAMETER
   - node_id: hohe_mut_bacterial_plfa
     label: Summed concentration of eleven bacterial soil lipid markers
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: hohe_mut_seasonal_incubation
+    label: Collection date of Hohe Mut plot soil assessed under common incubation conditions
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: hohe_mut_net_ammonium
+    label: Net change in extractable soil ammonium-N during incubation
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: hohe_mut_net_nitrate
+    label: Net change in extractable soil nitrate-N during incubation
     node_type: ENVIRONMENTAL_PARAMETER
   edges:
   - edge_id: hohe_mut_snow_treatment_edge
@@ -398,6 +408,49 @@ causal_graphs:
       supports: SUPPORT
       notes: The archive records an ammonium concentration and days relative to melt-out for all
         fifteen plots sampled on 1 June.
+  - edge_id: hohe_mut_seasonal_soil_assay
+    subject: hohe_mut_snow_owner
+    predicate: was sampled for
+    object: hohe_mut_seasonal_incubation
+    evidence:
+    - reference: DOI:10.5285/255320dd-38ae-4a07-93bb-4f90439309f8
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Broadbent and colleagues collected alpine grassland soil at Hohe Mut on six visits in
+        2017. Each visit sampled the same 15 plots, five per snow regime. They pooled five cores
+        per plot and compared changes in the two extractable nitrogen pools during a 14-day laboratory
+        incubation at 25 °C. The archive has both rates for 75 plot-visits and neither for the 15
+        plots on 18 June.
+    - reference: DOI:10.1038/s41396-021-00922-0
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The main paper describes measuring net ammonium-N and nitrate-N release after incubating
+        5 g soil samples for 14 days at 25 °C. Five field cores were combined per plot and sampling
+        date.
+  - edge_id: hohe_mut_seasonal_net_ammonium
+    subject: hohe_mut_seasonal_incubation
+    predicate: differed in mean
+    object: hohe_mut_net_ammonium
+    evidence:
+    - reference: DOI:10.5285/255320dd-38ae-4a07-93bb-4f90439309f8
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Across all 15 plots, archived net NH₄⁺-N accumulation averaged −22.29 ± 3.76 on 28 March
+        and +1.689 ± 0.185 µg N per g dry soil per day on 8 July (mean ± SE across plots). Negative
+        values indicate net ammonium loss during incubation. The dates pool the three snow treatments
+        and do not estimate gross ammonification.
+  - edge_id: hohe_mut_seasonal_net_nitrate
+    subject: hohe_mut_seasonal_incubation
+    predicate: differed in mean
+    object: hohe_mut_net_nitrate
+    evidence:
+    - reference: DOI:10.5285/255320dd-38ae-4a07-93bb-4f90439309f8
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Across the same 15 plots, net NO₃⁻-N accumulation averaged +60.60 ± 6.74 on 28 March
+        and −0.390 ± 0.116 µg N per g dry soil per day on 8 July (mean ± SE across plots). The rates
+        summarize the balance of nitrate production and loss during incubation. They do not measure
+        gross nitrification or field leaching.
 - graph_id: beiluhe_alpine_meadow_soil_rainfall_and_sediment
   title: Simulated rainfall and sediment loss from alpine meadow soil blocks in the Beiluhe basin
   description: Simulated rainfall detached sediment from alpine meadow soil blocks. Between 5 and
@@ -526,4 +579,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add laboratory rainfall and directly weighed sediment from bare and vegetated alpine meadow
     soil blocks. Scientific review 20261218T150918Z-beiluhe-alpine-meadow-soil-rainfall-and-sediment.
+  llm_assisted: true
+- timestamp: '2026-12-20T00:37:13Z'
+  curator: codex-gpt-6
+  action: REVISE_CAUSAL_GRAPH
+  changes: Add the common soil incubation and its two seasonal net nitrogen-pool measurements to
+    the Hohe Mut graph. Scientific review 20261220T003449Z-hohe-mut-alpine-soil-net-inorganic-nitrogen.
   llm_assisted: true
