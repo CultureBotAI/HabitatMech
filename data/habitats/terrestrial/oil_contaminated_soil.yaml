@@ -539,6 +539,79 @@ causal_graphs:
         Those numbers describe relative shares of the lipid distribution. The bold
         type marks lipids selected for radiocarbon analysis. Table S2 gives neither
         individual Δ¹⁴C values nor an independent field replicate count.
+- graph_id: australian_refinery_oil_soil_and_hexadecane_carbon_mineralization
+  title: Hexadecane carbon mineralization in weathered oil-contaminated refinery soil
+  description: Adetutu and colleagues tested weathered petroleum-contaminated soil
+    from a stockpile at an Australian former refinery. In laboratory subsamples they
+    measured recovery of an added hexadecane carbon tracer as carbon dioxide over
+    98 days.
+  nodes:
+  - node_id: aroc_habitat
+    label: oil contaminated soil
+    node_type: HABITAT
+    grounding: ENVO:00002875
+  - node_id: aroc_soil_assay
+    label: Laboratory subsamples of stockpiled refinery soil
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: aroc_tracer_product
+    label: Hexadecane carbon recovered as carbon dioxide in nutrient-amended soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: aroc_baseline_product
+    label: Hexadecane carbon mineralized in unamended soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: aroc_combined_product
+    label: Hexadecane carbon mineralized in soil receiving nutrients and surfactant
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: aroc_material_edge
+    subject: aroc_habitat
+    predicate: supplied
+    object: aroc_soil_assay
+    evidence:
+    - reference: DOI:10.1016/j.scitotenv.2011.11.044
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: The investigators obtained one bulk sample from the upper 20 cm of a
+        weathered petroleum-contaminated soil stockpile at a former refinery in Australia.
+        Table 1 identifies the soil as sandy loam with 70% sand, 14% silt and 16%
+        clay. Each laboratory condition had three flasks drawn from that sample.
+  - edge_id: aroc_mineralization_edge
+    subject: aroc_soil_assay
+    predicate: produced
+    object: aroc_tracer_product
+    evidence:
+    - reference: DOI:10.1016/j.scitotenv.2011.11.044
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: By day 98 the nutrient-only soil had released 8.5 ± 3.7% of the added
+        ¹⁴C-hexadecane label as cumulative ¹⁴CO₂. The killed-soil series stayed near
+        zero. The comparison supports community mineralization of the supplied carbon
+        in laboratory subsamples from one stockpile. Figure 1 and its caption leave
+        the uncertainty convention unspecified.
+  - edge_id: aroc_unamended_edge
+    subject: aroc_soil_assay
+    predicate: yielded
+    object: aroc_baseline_product
+    evidence:
+    - reference: DOI:10.1016/j.scitotenv.2011.11.044
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: Cumulative ¹⁴CO₂ in the live unamended soil was approximately 1.2% of
+        added hexadecane radiocarbon at day 98. The abstract reports the endpoint
+        as less than 1.2%. The three flasks represent the same bulk soil sample.
+  - edge_id: aroc_combined_edge
+    subject: aroc_soil_assay
+    predicate: yielded
+    object: aroc_combined_product
+    evidence:
+    - reference: DOI:10.1016/j.scitotenv.2011.11.044
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: In the arm receiving nutrients and a surfactant, cumulative ¹⁴CO₂ reached
+        28.9 ± 2.4% of added hexadecane radiocarbon by day 98. The nutrient-only arm
+        gave 8.5 ± 3.7%. The reported percentages refer to the added labelled compound.
+        The assay did not quantify mineralization of all petroleum carbon already
+        present in the stockpile.
 curation_history:
 - timestamp: '2026-08-12T00:00:00Z'
   curator: claude-opus-5
@@ -624,4 +697,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add field microbial lipid radiocarbon measurements alongside five earlier
     soil studies. Scientific review 20261220T074201Z-sarnia-landfarm-soil-and-petroleum-carbon-in-microbial-lipids.
+  llm_assisted: true
+- timestamp: '2026-12-20T11:40:16Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured laboratory tracer outcome, the killed comparator, and
+    the separately reported amendment arms. Scientific review 20261220T113957Z-australian-refinery-soil-and-hexadecane-carbon-mineralization.
   llm_assisted: true
