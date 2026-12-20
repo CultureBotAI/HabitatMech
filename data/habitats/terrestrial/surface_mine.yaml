@@ -344,6 +344,87 @@ causal_graphs:
         pots was about 3 g per pot in garden soil and in the mine–garden mixture.
         It was below 0.5 g per pot in both unamended and limed mine soil. The authors
         report P < 0.001 for the contrast.
+- graph_id: lusatian_surface_mine_overburden_respiration_and_lignite_carbon
+  title: Respiration per unit microbial biomass and lignite-derived CO₂ in Lusatian
+    surface mine spoil
+  description: Two reports of one 16-month incubation examined fresh lignite-bearing
+    regolith collected from a Lusatian open-cast spoil bank. Ratios of respiration
+    to extracted microbial biomass and estimates of the source of carbon in trapped
+    CO₂ used different measurements and denominators.
+  nodes:
+  - node_id: lusatian_spoil_habitat
+    label: surface mine soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.6dcf5c1705
+  - node_id: lusatian_spoil_incubation
+    label: Combined ash and fertilizer treatment and sampling time in the fresh spoil
+      incubation
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: lusatian_spoil_gas_share
+    label: Estimated lignite-derived share of CO₂ carbon
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: lusatian_spoil_quotient
+    label: CO₂-C release per unit microbial biomass carbon per day
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: lusatian_spoil_rate
+    label: Estimated lignite-derived CO₂-C release per unit lignite carbon per day
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: lusatian_spoil_sample
+    subject: lusatian_spoil_habitat
+    predicate: was represented in
+    object: lusatian_spoil_incubation
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2003.08.020
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: The authors sampled freshly deposited lignite-bearing overburden at a
+        Lusatian open-cast mine spoil bank. They incubated the acidic material untreated
+        or with combined ash and fertilizer for 16 months. The 14- and 37-year forested
+        mine soils were separate materials. The study reports laboratory replicates
+        and gives no number of independently sampled spoil banks.
+  - edge_id: lusatian_spoil_gas_source
+    subject: lusatian_spoil_incubation
+    predicate: yielded
+    object: lusatian_spoil_gas_share
+    evidence:
+    - reference: DOI:10.1016/S0146-6380(01)00169-3
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: For the amended parent substrate, the authors estimated that 60.7 ± 0.1%,
+        50.5 ± 0.2% and 26.7 ± 0.3% of trapped CO₂ carbon came from lignite at months
+        6, 12 and 16. Table 2 applies a two-source calculation to natural gas radiocarbon
+        activity, assuming fossil carbon has zero activity and recent carbon has 115
+        percent modern carbon. These standard deviations reflect radiocarbon measurement
+        uncertainty. Retained atmospheric carbon in pore air could lower the estimated
+        lignite share.
+  - edge_id: lusatian_spoil_respiration_per_biomass
+    subject: lusatian_spoil_incubation
+    predicate: yielded
+    object: lusatian_spoil_quotient
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2003.08.020
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: In ash-amended and fertilized fresh spoil, CO₂-C release per gram microbial
+        biomass C per day was 123.5 mg on the first sampling date and 7.9 mg on the
+        last. Untreated spoil also showed a decline. Figure 4 presents standard deviations
+        for three laboratory replicates. The ratio uses measured gas release and fumigation-extraction
+        biomass. It cannot isolate the biological share of the gas or separate the
+        contributions of the two amendments.
+  - edge_id: lusatian_spoil_lignite_rate
+    subject: lusatian_spoil_incubation
+    predicate: yielded
+    object: lusatian_spoil_rate
+    evidence:
+    - reference: DOI:10.1016/S0146-6380(01)00169-3
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: At 6, 12 and 16 months the amended parent substrate gave estimated rates
+        of 24.5 ± 7.2, 13.6 ± 7.6 and 9.9 ± 4.2 µg lignite-derived CO₂-C g⁻¹ lignite
+        C d⁻¹ (Table 2). These rates combine the estimated lignite share of trapped
+        gas with CO₂ production and the original lignite carbon stock. They do not
+        quantify incorporation of lignite carbon into cells.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -408,4 +489,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the field soil properties, emergence trays and controlled pot experiments
     with their distinct sampling units. Scientific review 20261218T071805Z-touro-surface-mine-soil-seed-bank-and-grass-establishment.
+  llm_assisted: true
+- timestamp: '2026-12-20T09:40:32Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the within-material incubation time course for respiration per unit
+    biomass and the separate gas-source estimates. Scientific review 20261220T093857Z-lusatian-surface-mine-overburden-and-microbial-carbon-turnover.
   llm_assisted: true
