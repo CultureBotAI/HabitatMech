@@ -1,0 +1,80 @@
+identifier: habitatmech:GOLD.8a09449b58
+causal_graphs:
+- graph_id: breviate_population_responses_to_nitrate_and_sulfate
+  title: Population responses to nitrate and sulfate in two breviate communities
+  description: Pygsuia reached a higher density with sulfate and declined under nitrate. LRM1b reached
+    a later peak under nitrate, although its initial rise was faster with sulfate.
+  nodes:
+  - node_id: bnea_owner
+    label: breviate-associated environment
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.8a09449b58
+  - node_id: bnea_treat
+    label: Electron acceptor treatment in two anoxic breviate communities
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: bnea_pyg
+    label: Population response of Pygsuia biforma
+    node_type: BIOLOGICAL_PROCESS
+  - node_id: bnea_lrm
+    label: Timing and height of the LRM1b population peak
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: bnea_rate
+    label: Initial LRM1b population growth rate
+    node_type: BIOLOGICAL_PROCESS
+  edges:
+  - edge_id: bnea_context_edge
+    subject: bnea_owner
+    predicate: was examined under
+    object: bnea_treat
+    evidence:
+    - reference: DOI:10.1093/ismejo/wraf171
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Aguilera-Campos, Boisard and colleagues counted Pygsuia biforma and the breviate LRM1b
+        in separate anoxic communities exposed to sulfate, nitrate or no added electron acceptor.
+        They followed three biological replicates per treatment on days 0, 3, 5, 7 and 10. Three
+        technical readings per sample were averaged. The baseline treatment retained electron acceptors
+        from the inoculum and medium.
+  - edge_id: bnea_pyg_edge
+    subject: bnea_treat
+    predicate: affected
+    object: bnea_pyg
+    evidence:
+    - reference: DOI:10.1093/ismejo/wraf171
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Added sulfate increased Pygsuia density. On day 3 the mean was about 24,811 cells/mL
+        with sulfate, 17,481 in the baseline treatment and 692 with nitrate. By day 10 the nitrate
+        group averaged 44 cells/mL. These means come from the protist counts in Supplementary Datafile
+        S4. The counts do not identify a bacterial partner responsible for the response.
+  - edge_id: bnea_lrm_edge
+    subject: bnea_treat
+    predicate: affected
+    object: bnea_lrm
+    evidence:
+    - reference: DOI:10.1093/ismejo/wraf171
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: LRM1b reached its highest mean density in the nitrate treatment on day 5, about 16,439
+        cells/mL. With sulfate the mean peaked on day 3 at about 14,701 cells/mL. The baseline also
+        peaked on day 3, at about 14,351 cells/mL. The experiment did not provide a significance
+        test comparing these peak heights.
+  - edge_id: bnea_slope_edge
+    subject: bnea_treat
+    predicate: affected
+    object: bnea_rate
+    evidence:
+    - reference: DOI:10.1093/ismejo/wraf171
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: For LRM1b, Supplementary Datafile S5 compares the change in density per day from the
+        starting point to the peak for each replicate. The sulfate group exceeded the nitrate group
+        by about 1,357 cells/mL/day (Tukey-adjusted P = 0.0323). Neither treatment differed significantly
+        from baseline by this measure. The nitrate group reached its peak later.
+curation_history:
+- timestamp: '2026-12-20T02:39:25Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add growth curves for the two breviate communities, preserving the separate timing, density
+    and initial-rate comparisons. Scientific review 20261220T023903Z-shoreline-breviate-communities-and-electron-acceptors.
+  llm_assisted: true
