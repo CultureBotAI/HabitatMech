@@ -333,6 +333,96 @@ causal_graphs:
         ratios of approximately 2.31, 1.27 and 1.8 for 0–7, 7–16 and 16–30 years.
         Whiskers show 95% confidence intervals, and all three contrasts are marked
         P < 0.05.
+- graph_id: west_siberian_boreal_a_horizon_and_atmospheric_methane_consumption
+  title: Atmospheric methane consumption in boreal forest A-horizon soil near Khanty-Mansiysk
+  description: The investigators measured methane loss from the headspace of bottles
+    containing sieved A-horizon soil. The fitted consumption rate was higher in this
+    horizon than in the three deeper intervals and declined as the proportion of water-filled
+    pore space increased.
+  nodes:
+  - node_id: wsba_owner
+    label: boreal forest soil A horizon
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.43959eab56
+  - node_id: wsba_material
+    label: West Siberian boreal forest mineral A-horizon soil
+    node_type: HABITAT
+  - node_id: wsba_uptake
+    label: Headspace methane consumption per dry mass of A-horizon soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: wsba_depth
+    label: Difference in methane consumption among sampled depths
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: wsba_moisture
+    label: Water-filled pore space in the A horizon
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: wsba_abundance
+    label: Methanotroph abundance in the A-horizon comparison
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: wsba_material_edge
+    subject: wsba_owner
+    predicate: was represented by
+    object: wsba_material
+    evidence:
+    - reference: DOI:10.3390/f12121738
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 1 identifies the 3–5 cm samples as A-horizon soil. At each of the
+        three stands, two spatial samples per depth were taken in May, July and September
+        2018. The A stratum contributed 18 of the 72 sample observations. The investigators
+        averaged two or three bottle incubations per soil sample. Each forest type
+        was represented by one stand.
+  - edge_id: wsba_uptake_edge
+    subject: wsba_material
+    predicate: showed methane consumption measured as
+    object: wsba_uptake
+    evidence:
+    - reference: DOI:10.3390/f12121738
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The A-horizon methane-consumption rate averaged 3.21 ± 0.64 ng CH₄ per
+        g dry soil per hour (mean ± SEM). The authors fitted first-order disappearance
+        to four headspace methane measurements per bottle and expressed the rate at
+        1.33 mg CH₄ per m³. No inactive-soil comparison or isotope-labelled product
+        was reported.
+  - edge_id: wsba_depth_edge
+    subject: wsba_uptake
+    predicate: contributed to the observed
+    object: wsba_depth
+    evidence:
+    - reference: DOI:10.3390/f12121738
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: The reported means ± SEM at 3–5, 10–12, 20–22 and 30–32 cm were 3.21
+        ± 0.64, 1.37 ± 0.35, 0.53 ± 0.23 and 0.15 ± 0.04 ng CH₄ per g dry soil per
+        hour, respectively. The authors report significant differences between all
+        four sampled depths. The 30–32 cm estimate represents the separate C horizon.
+        Table 2 reports a depth effect of ω² = 0.48 (P < 0.001).
+  - edge_id: wsba_moisture_edge
+    subject: wsba_moisture
+    predicate: was inversely associated with
+    object: wsba_uptake
+    evidence:
+    - reference: DOI:10.3390/f12121738
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At 3–5 cm, methane consumption declined as water-filled pore space increased.
+        Water-filled pore space was the only significant predictor examined at this
+        depth in Figure 4. Pore-water occupancy was observed in the field and gas
+        consumption was measured in the soil incubation.
+  - edge_id: wsba_abundance_edge
+    subject: wsba_abundance
+    predicate: had no detected association with
+    object: wsba_uptake
+    evidence:
+    - reference: DOI:10.3390/f12121738
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Figure 4B and its accompanying Results report no significant association
+        between methanotroph abundance and methane consumption at 3–5 cm. At the two
+        deepest intervals there was a positive association. The A-horizon result does
+        not identify the population responsible for the observed gas consumption.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -413,4 +503,10 @@ curation_history:
   changes: Type the measured rate as an environmental parameter and scope the positive
     malate result to its mean. Add separate arginine and lysine assay results at their
     reported precision and the field-composite DOC comparison. Scientific review 20261218T073456Z-oulanka-boreal-mineral-a-horizon-carbon-and-respiration.
+  llm_assisted: true
+- timestamp: '2026-12-20T10:51:44Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add measurements of methane consumption in sampled boreal A-horizon soil
+    and their depth and moisture comparisons. Scientific review 20261220T104953Z-west-siberian-boreal-a-horizon-and-atmospheric-methane-consumption.
   llm_assisted: true
