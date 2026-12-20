@@ -489,6 +489,86 @@ causal_graphs:
         respectively. The three means carry different Tukey letters (P<0.05). Moisture
         was lowest at the intermediate withdrawal date and highest after the earliest
         withdrawal.
+- graph_id: poyang_lakeshore_wetland_soil_nitrate_reduction_across_drought_stages
+  title: Potential nitrate reduction in sedge-associated lakeshore soil before, during
+    and after drought at Poyang Lake
+  description: Su et al. compared potential nitrogen transformations in surface wetland
+    soil associated with Carex cinerascens at Wucheng on Poyang Lake. The three collections
+    bracketed the 2022 flash drought. Isotope pairing on the collected soils resolved
+    pathway contributions.
+  nodes:
+  - node_id: poyang_littoral_habitat
+    label: lakeshore wetland zone soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.b449dc6329
+  - node_id: poyang_littoral_assay
+    label: Isotope-pairing assay of sedge-associated soil collected at three dates
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: poyang_littoral_dnra_share
+    label: Ammonium-producing fraction of combined potential nitrate reduction in
+      the surface soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: poyang_littoral_dnra_rate
+    label: Potential dissimilatory nitrate reduction to ammonium in the surface soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: poyang_littoral_other_rates
+    label: Potential anammox and denitrification rates in the surface soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: poyang_littoral_sampled_soil
+    subject: poyang_littoral_habitat
+    predicate: supplied the sampled material for
+    object: poyang_littoral_assay
+    evidence:
+    - reference: DOI:10.1016/j.watres.2024.123075
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: At Wucheng on Poyang Lake, Su et al. sampled littoral soil associated
+        with Carex cinerascens in January 2022, August 2022 during a flash drought,
+        and February 2023. Figure 1 identifies the sampling dates and the P soil groups.
+        The surface series is marked 5 cm in supplementary Figure S2. Temperatures
+        and sedge growth stages varied between visits (Table S1).
+  - edge_id: poyang_littoral_dnra_fraction
+    subject: poyang_littoral_assay
+    predicate: yielded the observed
+    object: poyang_littoral_dnra_share
+    evidence:
+    - reference: DOI:10.1016/j.watres.2024.123075
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: In Figure 2b the fraction of total potential dissimilatory nitrate reduction
+        assigned to ammonium production was 2.8%, 57.5% and 49.0% for the sedge-associated
+        surface soil before, during and after the floodplain drought, respectively.
+        The denominator is the sum of potential denitrification, anammox and dissimilatory
+        nitrate reduction to ammonium within that soil group. Supplementary Figure
+        S2a separates the 5 cm series from the deeper soil.
+  - edge_id: poyang_littoral_dnra_rate_contrast
+    subject: poyang_littoral_assay
+    predicate: distinguished collection dates in
+    object: poyang_littoral_dnra_rate
+    evidence:
+    - reference: DOI:10.1016/j.watres.2024.123075
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: Figure 2c shows a lower potential dissimilatory nitrate reduction to
+        ammonium rate in the January soil than in the August and following February
+        soils. The two later collections share a statistical group (B, A, A in chronological
+        order). These letters refer to rates in nmol N per g per hour. They do not
+        test the differences between the percentages in Figure 2b.
+  - edge_id: poyang_littoral_anammox_denitrification_contrasts
+    subject: poyang_littoral_assay
+    predicate: gave different temporal comparisons for
+    object: poyang_littoral_other_rates
+    evidence:
+    - reference: DOI:10.1016/j.watres.2024.123075
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: Figure 2c shows higher potential anammox in the January surface soil
+        than in either later collection (A, B, B). Potential denitrification has the
+        same letter on all three soil groups (A, A, A), with no detected temporal
+        difference. Both rate axes are in nmol N per g per hour. The observations
+        establish incubation potential for each sampled soil, with season, water level
+        and plant stage varying together in the field.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -567,4 +647,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add the Dongting drawdown comparison for microbial biomass carbon, bacterial
     marker abundance, soil organic matter and soil moisture. Scientific review 20261219T193744Z-dongting-lakeshore-wetland-soil-drawdown-and-microbial-biomass.
+  llm_assisted: true
+- timestamp: '2026-12-20T09:04:11Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add soil-specific isotope-assay results with the sampled depth, dates,
+    denominator and comparison design. Scientific review 20261220T090309Z-poyang-lakeshore-wetland-soil-and-nitrate-reduction.
   llm_assisted: true
