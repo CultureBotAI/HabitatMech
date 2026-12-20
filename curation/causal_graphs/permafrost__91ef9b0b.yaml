@@ -294,6 +294,87 @@ causal_graphs:
         calendar year. The coldest monthly mean occurred one calendar month later at the deeper sensor
         in five of eight years. In 2009, 2012 and 2013 it occurred in April at both depths. This comparison
         uses monthly averages and does not estimate the exact lag in days.
+- graph_id: finnmark_peat_permafrost_and_post_thaw_carbon_dioxide
+  title: Oxygen availability and cumulative CO₂ production in thawed Finnmark peat
+  description: Thawed permafrost peat produced less cumulative CO₂ when oxygen was excluded. In initially
+    oxygenated peat, the share relative to the same core’s upper active layer differed among three
+    sites. Áidejávri was the only site where the selected frozen layer exceeded the surface reference
+    at both reported times.
+  nodes:
+  - node_id: fmpt_owner
+    label: peat permafrost
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.dd598a891d
+  - node_id: fmpt_source
+    label: Permafrost peat from three Finnmark cores compared after thaw
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: fmpt_oxygen
+    label: Cumulative CO₂ production under oxygen exclusion
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: fmpt_iskoras
+    label: CO₂ accumulation in Iškoras upper permafrost peat
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: fmpt_aidejavri
+    label: CO₂ accumulation in Áidejávri upper permafrost peat
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: fmpt_lakselv
+    label: CO₂ accumulation in Lakselv second permafrost interval
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: fmpt_design_edge
+    subject: fmpt_owner
+    predicate: supplied material for
+    object: fmpt_source
+    evidence:
+    - reference: DOI:10.5194/bg-21-4723-2024
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: The researchers sampled a peat-permafrost core at each of Iškoras, Áidejávri and Lakselv.
+        They separated the seasonally thawed active layer from the permafrost. Each depth and treatment
+        was represented by one portion of its source core.
+  - edge_id: fmpt_oxygen_edge
+    subject: fmpt_source
+    predicate: showed lower values for
+    object: fmpt_oxygen
+    evidence:
+    - reference: DOI:10.5194/bg-21-4723-2024
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Oxygen exclusion reduced cumulative CO₂ production across the depth profiles at 96 and
+        350 days relative to the initially oxygenated treatment. Oxygen declined over time in the
+        latter treatment. Headspace measurements quantify bulk carbon release under laboratory conditions.
+  - edge_id: fmpt_isk_edge
+    subject: fmpt_source
+    predicate: yielded
+    object: fmpt_iskoras
+    evidence:
+    - reference: DOI:10.5194/bg-21-4723-2024
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At Iškoras, the initially oxygenated PF1 sample from 80–86 cm accumulated 42% as much
+        CO₂ per gram dry peat as the 0–15 cm active-layer sample at the nominal 96-day observation.
+        The published ratio at 350 days was 67%.
+  - edge_id: fmpt_aid_edge
+    subject: fmpt_source
+    predicate: yielded
+    object: fmpt_aidejavri
+    evidence:
+    - reference: DOI:10.5194/bg-21-4723-2024
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At Áidejávri, the initially oxygenated PF1 sample from 69–80 cm reached 102% of the
+        cumulative CO₂ per gram dry peat in the 0–15 cm active-layer sample at 96 days and 125% at
+        350 days.
+  - edge_id: fmpt_lak_edge
+    subject: fmpt_source
+    predicate: yielded
+    object: fmpt_lakselv
+    evidence:
+    - reference: DOI:10.5194/bg-21-4723-2024
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: At Lakselv, the initially oxygenated PF2 sample from 80–85 cm reached 60% of the cumulative
+        CO₂ per gram dry peat in the 2–12 cm active-layer sample at 96 days and 72% at 350 days.
 curation_history:
 - timestamp: '2026-12-10T12:16:24Z'
   curator: codex-gpt-6
@@ -325,4 +406,10 @@ curation_history:
   action: REVISE_CAUSAL_GRAPH
   changes: Add measured depth contrasts for annual temperature range and the coldest monthly mean.
     Scientific review 20261218T144650Z-tavvavuoma-peat-permafrost-seasonal-temperature-range.
+  llm_assisted: true
+- timestamp: '2026-12-20T10:56:58Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the oxygen and site-specific depth contrasts from the primary study. Scientific review
+    20261220T105616Z-finnmark-peat-permafrost-and-post-thaw-carbon-turnover.
   llm_assisted: true
