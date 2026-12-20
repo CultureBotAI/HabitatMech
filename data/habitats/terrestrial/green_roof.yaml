@@ -347,6 +347,73 @@ causal_graphs:
       supports: SUPPORT
       notes: Mean runoff pH was 7.15 in the control and ranged from 7.49 to 7.71 across
         maize-straw formulations. The time series showed a treatment-by-time interaction.
+- graph_id: flemish_green_roof_soil_and_net_nitrogen_turnover
+  title: Net nitrogen mineralization and nitrification in soil from twelve Flemish
+    green roofs
+  description: Steenaerts et al. measured changes in extractable inorganic nitrogen
+    in sampled green roof soil under common aerobic laboratory conditions. Repeated
+    field sampling furnished roof-level summaries for twelve established roofs in
+    Antwerp, Ghent and Hasselt.
+  nodes:
+  - node_id: flemish_green_roof_habitat
+    label: green roof soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.5d6193a7b8
+  - node_id: flemish_green_roof_assay
+    label: Common aerobic incubation of surface substrate sampled from twelve green
+      roofs
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: flemish_green_roof_mineral_n
+    label: Net nitrogen mineralization estimated from change in extractable ammonium
+      plus nitrate
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: flemish_green_roof_nitrate_n
+    label: Net nitrification estimated from change in extractable nitrate
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: flemish_green_roof_soil_sampling
+    subject: flemish_green_roof_habitat
+    predicate: supplied field material for
+    object: flemish_green_roof_assay
+    evidence:
+    - reference: DOI:10.1007/s11252-025-01898-x
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: Steenaerts et al. sampled the upper 6 cm of substrate, or the available
+        thickness on shallower roofs. They removed roots and compared subsamples before
+        and after a 28-day aerobic incubation. Twelve established roofs were sampled
+        across four seasons. In spring 2019 three plots per accessible roof were sampled
+        and roof 11 was inaccessible. In summer, autumn and winter four plots per
+        roof were sampled. Table 2 labels its within-roof means across seasons n =
+        16. That number does not agree with the sampling schedule.
+  - edge_id: flemish_green_roof_net_mineralization
+    subject: flemish_green_roof_assay
+    predicate: yielded the reported rate of
+    object: flemish_green_roof_mineral_n
+    evidence:
+    - reference: DOI:10.1007/s11252-025-01898-x
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: The change in extractable ammonium-N plus nitrate-N over 28 days provided
+        net N mineralization. Table 2 gives means ± SD of 0.16 ± 0.29 for roof D-NF-2015-4
+        and 1.44 ± 1.18 for S-F-2014-10, in mg N per kg soil per day. D-F-2009-11
+        gave 2.00 ± 1.60 and appears in the descriptive table although the authors
+        excluded that roof from modeling. The values summarize samples within individual
+        roofs.
+  - edge_id: flemish_green_roof_net_nitrification
+    subject: flemish_green_roof_assay
+    predicate: yielded the reported rate of
+    object: flemish_green_roof_nitrate_n
+    evidence:
+    - reference: DOI:10.1007/s11252-025-01898-x
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: Net nitrate-N accumulation was 0.18 ± 0.28 at D-NF-2015-4 and 1.53 ±
+        1.25 at S-F-2014-10 in mg N per kg soil per day (mean ± SD, Table 2). The
+        excluded D-F-2009-11 row gives 2.10 ± 1.60. The Results give 1.45 as an upper
+        value, while two retained rows exceed it. The authors report that vegetation
+        type did not explain the variation in either net rate. The assay did not partition
+        gross nitrogen production and consumption or identify microbial contributors.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -428,4 +495,11 @@ curation_history:
   action: CORRECT_CAUSAL_GRAPH
   changes: Identify the parent compost and the upper-layer soil sampled at two dates
     as the materials compared. Scientific review 20261219T162456Z-paris-roof-soil-material-comparison.
+  llm_assisted: true
+- timestamp: '2026-12-20T08:24:46Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the sampled material, assay duration and separate net mineralization
+    and nitrification observations, with the actual units and within-roof sampling
+    limitations. Scientific review 20261220T082214Z-flemish-green-roof-soil-and-net-nitrogen-turnover.
   llm_assisted: true
