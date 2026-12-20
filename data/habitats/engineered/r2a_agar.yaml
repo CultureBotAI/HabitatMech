@@ -24,6 +24,61 @@ source_attestations:
   source_label: R2A agar
   source_path: Engineered > Artificial ecosystem > Nutrient-rich > R2A agar
   notes: 2 GOLD ecosystem node ids share this path; first shown. See data/raw/gold_ecosystem_paths.tsv.
+causal_graphs:
+- graph_id: r2a_distribution_water_medium_method_and_colony_counts
+  title: Recovery of heterotrophic colonies from distribution water on R2A agar
+  description: The original water study recovered higher mean counts with R2A than
+    plate count agar under a common spread method. With R2A, spread plates had higher
+    means than membrane filters in a separate comparison.
+  nodes:
+  - node_id: r2acfu_owner
+    label: R2A agar medium
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.4a4dd0001d
+  - node_id: r2acfu_comparison
+    label: Parallel plate counts from treated distribution water
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: r2acfu_media_count
+    label: Mean spread-plate counts on R2A and plate count agar
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: r2acfu_method_count
+    label: Mean R2A counts by spread and membrane-filter methods
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: r2acfu_material_edge
+    subject: r2acfu_owner
+    predicate: was tested in
+    object: r2acfu_comparison
+    evidence:
+    - reference: DOI:10.1128/aem.49.1.1-7.1985
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Reasoner and Geldreich used R2A agar to count heterotrophic colonies
+        from treated distribution water. They compared the same water on different
+        media and compared two counting methods on R2A. Each table reports means across
+        water samples.
+  - edge_id: r2acfu_medium_edge
+    subject: r2acfu_comparison
+    predicate: yielded a medium-dependent difference in
+    object: r2acfu_media_count
+    evidence:
+    - reference: DOI:10.1128/aem.49.1.1-7.1985
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Across three water samples, final mean counts on spread plates were 3,800
+        CFU/mL on R2A and 430 CFU/mL on plate count agar. Both results use the same
+        plating method and 168-hour reading.
+  - edge_id: r2acfu_method_edge
+    subject: r2acfu_comparison
+    predicate: yielded a method-dependent difference in
+    object: r2acfu_method_count
+    evidence:
+    - reference: DOI:10.1128/aem.49.1.1-7.1985
+      evidence_source: LABORATORY
+      supports: SUPPORT
+      notes: Across ten distribution-water samples, final R2A means were 4,300 CFU/mL
+        by spread plating and 1,500 CFU/mL by membrane filtration. The 168-hour values
+        measure colonies recovered by each method.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -45,3 +100,9 @@ curation_history:
     denotes Reasoner''s 2A (R2A) agar culture medium. Define under BTO:0000316 (culture
     medium) (PMID 3880702; DOI:10.1128/aem.49.1.1-7.1985). Path: Engineered > Artificial
     ecosystem > Nutrient-rich > R2A agar'
+- timestamp: '2026-12-20T01:05:15Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the two matched comparisons and cite DOI:10.1128/aem.49.1.1-7.1985
+    (PMID 3883894). Scientific review 20261220T010454Z-treated-distribution-water-and-r2a-colony-counts.
+  llm_assisted: true
