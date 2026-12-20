@@ -268,6 +268,95 @@ causal_graphs:
         of four plot totals per direction, pooled across cultivation systems. Each selected year
         had five dated events and complete soil-loss observations for all eight plots. These calendar-year
         contrasts are descriptive.
+- graph_id: goettingen_arable_maize_field_plant_carbon_in_soil_microbial_biomass
+  title: Plant carbon in microbial lipids and biomass of a Göttingen maize field
+  description: Two days after the field pulse, the fungal-associated 18:2ω6,9c lipid in rhizosphere
+    soil had a δ¹³C of approximately +960‰ and the sampled maize roots approximately +510‰. The source
+    also estimated excess tracer mass in fungal and bacterial biomass from the plot measurements.
+  nodes:
+  - node_id: gamf_owner
+    label: arable land
+    node_type: HABITAT
+    grounding: ENVO:01001177
+  - node_id: gamf_soil
+    label: Rhizosphere and bulk soil sampled in the Göttingen maize field
+    node_type: HABITAT
+  - node_id: gamf_pulse
+    label: Field carbon-13 pulse applied to standing maize
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: gamf_lipid
+    label: Carbon isotope ratio of the rhizosphere fungal-associated phospholipid 18:2ω6,9c
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: gamf_allocation
+    label: Estimated excess carbon-13 in fungal and bacterial biomass per square metre
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: gamf_stock
+    label: Standing fumigation-derived microbial biomass carbon per square metre
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: gamf_material_edge
+    subject: gamf_owner
+    predicate: was represented by
+    object: gamf_soil
+    evidence:
+    - reference: DOI:10.1111/1365-2435.12512
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: In July 2010, investigators sampled the top 0–10 cm of a loamy Luvisol in one arable
+        field growing maize near Göttingen at silking. Soil detached from handpicked roots by light
+        shaking was designated rhizosphere soil. Bulk soil was sampled separately.
+  - edge_id: gamf_design_edge
+    subject: gamf_soil
+    predicate: was sampled before and after the
+    object: gamf_pulse
+    evidence:
+    - reference: DOI:10.1111/1365-2435.12512
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Four 1 m² field plots contained nine maize plants each. At each visit investigators
+        sampled one plant and soil at its position in each plot. Natural-abundance samples taken
+        shortly before the pulse supplied isotope backgrounds for the individual pools. Four post-pulse
+        visits followed at 2, 5, 10 and 25 days. Collars in a separate unlabelled plot supplied the
+        soil CO₂ background.
+  - edge_id: gamf_lipid_edge
+    subject: gamf_pulse
+    predicate: yielded labelled carbon in the
+    object: gamf_lipid
+    evidence:
+    - reference: DOI:10.1111/1365-2435.12512
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At day 2, δ¹³C was approximately +960‰ in rhizosphere 18:2ω6,9c and +510‰ in maize roots.
+        The separated soil lipid was analysed by compound-specific isotope-ratio mass spectrometry.
+        Its enrichment after the field pulse supports transfer of maize-derived carbon into a fungal-associated
+        lipid. Residual root material could contribute some of the signal. The two reported values
+        are isotope ratios relative to VPDB. The authors did not report a test of their difference.
+  - edge_id: gamf_allocation_edge
+    subject: gamf_pulse
+    predicate: contributed plant carbon to the
+    object: gamf_allocation
+    evidence:
+    - reference: DOI:10.1111/1365-2435.12512
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: At day 2, the fungal-assigned excess tracer mass was 62 ± 28 mg ¹³C m⁻² in rhizosphere
+        soil and 26 ± 14 mg ¹³C m⁻² in bulk soil (means ± SEM). Fig. 1a found greater fungal than
+        bacterial tracer mass in rhizosphere soil on days 5 and 10 (Tukey P ≤ 0.05). The figure reports
+        no significant difference between the soil fractions. Excess mass uses pre-pulse background,
+        an estimated biomass carbon stock and the sampled soil area. Fungal carbon was calculated
+        from marker abundance and bacterial carbon by difference.
+  - edge_id: gamf_stock_edge
+    subject: gamf_soil
+    predicate: contained a measured
+    object: gamf_stock
+    evidence:
+    - reference: DOI:10.1111/1365-2435.12512
+      evidence_source: FIELD_STUDY
+      supports: SUPPORT
+      notes: Table 1 reports time-averaged microbial biomass carbon of 28.9 ± 16.0 g C m⁻² in bulk
+        soil and 20.9 ± 7.9 g C m⁻² in rhizosphere soil (means ± SEM). These standing stocks were
+        estimated from the fumigated-minus-unfumigated soil carbon difference using an extraction-efficiency
+        correction of 0.45. The tracer mass in Fig. 1a was calculated separately.
 curation_history:
 - timestamp: '2026-12-11T21:41:23Z'
   curator: codex-gpt-6
@@ -305,4 +394,10 @@ curation_history:
   action: REVISE_CAUSAL_GRAPH
   changes: Add the surface-soil community fingerprint comparison from Table 1 to the existing Boigneville
     tillage graph. Scientific review 20261219T203214Z-boigneville-arable-tillage-and-community-profiles.
+  llm_assisted: true
+- timestamp: '2026-12-20T11:23:08Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the measured rhizosphere lipid signal, field design, estimated microbial tracer pools
+    and separately measured biomass stock. Scientific review 20261220T112143Z-goettingen-arable-maize-field-and-plant-carbon-in-soil-microbial-biomass.
   llm_assisted: true
