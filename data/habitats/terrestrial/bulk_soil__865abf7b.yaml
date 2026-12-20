@@ -246,6 +246,70 @@ causal_graphs:
         biomass estimates in the upper 10 cm trended higher at Sherman Crane and Gigante
         and lower at both Buena Vista sites relative to their controls. The study
         describes these as site-specific trends.
+- graph_id: northern_german_beech_forest_bulk_soil_and_labelled_carbon_mineralization
+  title: Mineralization of labelled glucose and palmitic acid in bulk soil from a
+    German beech forest
+  description: Herre et al. followed the fraction of added substrate carbon recovered
+    as respired carbon dioxide during an 82-day laboratory comparison of glucose and
+    palmitic acid. The observations here are from the bulk soil of the loess-derived
+    beech forest, at two sampled depths.
+  nodes:
+  - node_id: german_beech_bulk_habitat
+    label: forest bulk soil
+    node_type: HABITAT
+    grounding: habitatmech:GOLD.bcf29a5536
+  - node_id: german_beech_bulk_assay
+    label: Laboratory comparison of labelled glucose and palmitic acid in bulk soil
+      collected at two depths
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: german_beech_bulk_topsoil
+    label: Mineralized proportion of each added substrate in bulk soil from 0–10 cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: german_beech_bulk_subsoil
+    label: Mineralized proportion of each added substrate in bulk soil from 30–50
+      cm
+    node_type: ENVIRONMENTAL_PARAMETER
+  edges:
+  - edge_id: german_beech_bulk_sampling
+    subject: german_beech_bulk_habitat
+    predicate: supplied field material for
+    object: german_beech_bulk_assay
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2022.108775
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: Herre et al. sampled bulk and rhizosphere soil separately at 0–10 and
+        30–50 cm in April 2017 at three northern German beech stands. The LS panels
+        represent a Luvisol on loess at one of these stands. Figure 3 separates the
+        bulk soil incubations with carbon-14-labelled glucose or palmitic acid from
+        the corresponding rhizosphere incubations. Both substrates were followed for
+        82 days.
+  - edge_id: german_beech_bulk_topsoil_substrate_recovery
+    subject: german_beech_bulk_assay
+    predicate: yielded the measured cumulative fractions of
+    object: german_beech_bulk_topsoil
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2022.108775
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: At day 82 in the loess-site 0–10 cm bulk soil, the approximate proportions
+        of each input recovered as carbon dioxide were 66–67% for glucose and 52%
+        for palmitic acid. These graphical estimates use the final blue circle and
+        blue triangle in the upper middle panel of Figure 3. Each percentage is relative
+        to its own added substrate.
+  - edge_id: german_beech_bulk_subsoil_substrate_recovery
+    subject: german_beech_bulk_assay
+    predicate: yielded the measured cumulative fractions of
+    object: german_beech_bulk_subsoil
+    evidence:
+    - reference: DOI:10.1016/j.soilbio.2022.108775
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: At day 82 in the loess-site 30–50 cm bulk soil, approximately 49% of
+        the glucose input and 10% of the palmitic acid input had mineralized (Figure
+        3, lower middle panel, blue circle and triangle). The displayed trajectories
+        have no error bars or pairwise statistical test. The depth comparison is descriptive
+        and applies to this sampled stand.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -331,4 +395,11 @@ curation_history:
   changes: Represent the bulk-soil biomass C concentration as a measured environmental
     parameter and record the August and October station values against their own closed-canopy
     controls. Scientific review 20261218T061702Z-zhaotuan-forest-bulk-soil-biomass.
+  llm_assisted: true
+- timestamp: '2026-12-20T08:47:58Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the figure-specific measured substrate carbon mineralization in the
+    loess forest bulk soil and retain its depth, input denominator and replication
+    limits. Scientific review 20261220T084655Z-northern-german-beech-forest-bulk-soil-and-labelled-carbon-mineralization.
   llm_assisted: true
