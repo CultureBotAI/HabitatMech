@@ -544,6 +544,83 @@ causal_graphs:
         0.639) or interaction with time (P = 0.674). The researchers measured CO₂
         production during incubation of unfumigated field soil. Figure 4g shows that
         the ranking of the full-mixture and bare-bed means changed between visits.
+- graph_id: santiago_compost_soil_substrate_induced_respiration_across_mineral_formulations
+  title: Substrate-induced respiration in compost-derived soil with contrasting mineral
+    formulations in Santiago
+  description: Maass et al. compared four mineral mixtures in planted soils constructed
+    with the same 30% green-waste compost input by volume. The six-hour assay measured
+    the respiratory response of soils collected repeatedly from the growing horizon.
+  nodes:
+  - node_id: santiago_compost_habitat
+    label: compost soil
+    node_type: HABITAT
+    grounding: ENVO:00005747
+  - node_id: santiago_compost_formulation
+    label: Mineral formulation assigned to the compost-derived soil containers
+    node_type: EXPERIMENTAL_FACTOR
+  - node_id: santiago_compost_potential
+    label: Substrate-induced respiration rate of the sampled compost-derived soil
+    node_type: ENVIRONMENTAL_PARAMETER
+  - node_id: santiago_compost_date
+    label: Sampling date during establishment of the planted soil
+    node_type: EXPERIMENTAL_FACTOR
+  edges:
+  - edge_id: santiago_compost_sampled_formulations
+    subject: santiago_compost_habitat
+    predicate: was represented in
+    object: santiago_compost_formulation
+    evidence:
+    - reference: DOI:10.1111/sum.70300
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: At a Santiago brownfield, 24 containers received four constructed growing
+        soils with 30% green-waste compost by volume. The control combined sand and
+        gravel. The other formulations contained crushed concrete with sand, with
+        sand and excavated subsoil, or with excavated subsoil. Within each of two
+        irrigation rows each mixture was randomly assigned to three containers. The
+        authors planted lavender in all containers.
+  - edge_id: santiago_compost_formulation_respiration
+    subject: santiago_compost_formulation
+    predicate: affected
+    object: santiago_compost_potential
+    evidence:
+    - reference: DOI:10.1111/sum.70300
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: Results 3.2.1 and Figure 3B give substrate-induced respiration averaged
+        across sampling dates and irrigation regimes. Mean ± SD was 31.39 ± 6.64 for
+        control C, 27.49 ± 7.92 for sand–concrete A, 38.81 ± 12.09 for intermediate
+        TAE and 55.36 ± 21.42 for excavated-subsoil–concrete TE, in μg CO₂-C per gram
+        of soil per hour. Table 4 reports a mixture effect (F₃,₁₆ = 62.67, P < 0.001).
+        This compares complete formulations using the community response to the ten
+        separately assayed carbon substrates over six hours.
+  - edge_id: santiago_compost_sampling_dates
+    subject: santiago_compost_habitat
+    predicate: was repeatedly sampled on
+    object: santiago_compost_date
+    evidence:
+    - reference: DOI:10.1111/sum.70300
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: The team collected 0–30 cm composite soil samples at 0, 6, 12 and 18
+        months. Five locations in one quadrant contributed to each container sample.
+        Three analytical wells per sample assessed each substrate response. The experimental
+        units were the 24 containers, with four visits to each.
+  - edge_id: santiago_compost_time_respiration
+    subject: santiago_compost_date
+    predicate: was associated with
+    object: santiago_compost_potential
+    evidence:
+    - reference: DOI:10.1111/sum.70300
+      supports: SUPPORT
+      evidence_source: IN_VITRO
+      notes: Across mixtures and irrigation groups, the reported rate was 27.42 ±
+        8.25 initially and 50.08 ± 22.43 μg CO₂-C per gram of soil per hour at month
+        18 (means ± SD). The intermediate date means ranged from 37.21 to 38.36. Table
+        4 found a time effect (P < 0.001), with no detected mixture-by-time interaction
+        (P = 0.109) or irrigation main effect (P = 0.589). The irrigation levels each
+        occupied one row. Time included both seasonal change and establishment of
+        the planted soils.
 curation_history:
 - timestamp: '2026-08-16T05:58:02Z'
   curator: seed_from_sources
@@ -589,4 +666,10 @@ curation_history:
   action: ADD_CAUSAL_GRAPH
   changes: Add measurements of microbial biomass carbon, microbial biomass nitrogen
     and respiration from the Queens planting trial. Scientific review 20261219T175734Z-queens-constructed-compost-soil-planting-and-microbial-biomass.
+  llm_assisted: true
+- timestamp: '2026-12-20T09:16:22Z'
+  curator: codex-gpt-6
+  action: ADD_CAUSAL_GRAPH
+  changes: Add the tested compound formulations and the separate hourly respiration
+    comparisons across formulations and dates. Scientific review 20261220T091233Z-santiago-compost-derived-soil-and-substrate-induced-respiration.
   llm_assisted: true
