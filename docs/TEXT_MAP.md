@@ -42,8 +42,13 @@ and map display coverage from the same staged manifest.
 Rendering exports fresh **full-corpus** JSONL and validates the current pointer,
 artifact checksums, complete input identity and pinned common BGE profile. The
 runtime stages the selected `index.html`, `points.json` and `manifest.json` at
-`pages/text-map-source/`. The original standalone page and the existing data
-downloads remain available at those paths. Missing
+`pages/text-map-source/`. The standalone page keeps its data embedded and
+offers a point preview even when downloaded. After a projection refresh
+with the click-only producer, run `uv run python scripts/adhoc/standalone_hover_20261228.py`
+to check the source template. Repeat with `--write` before rendering. This
+selects a new immutable generation with identical point bytes and a new
+HTML checksum. The existing generation remains intact. Once the governed
+producer includes point previews, use its output directly. Missing
 runtime or current pointer, stale inputs and invalid checksums fail an enabled
 build. The ordinary renderer builds the entire site in a sibling temporary
 directory. If validation, page rendering or installation fails, the prior

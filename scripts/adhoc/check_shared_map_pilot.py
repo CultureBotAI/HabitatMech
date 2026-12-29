@@ -43,12 +43,17 @@ def verify_assets(client, site, revision):
         assert hashlib.sha256(content).hexdigest() == expected, f"Served release differs for {name}"
     print(f"Verified served JS and CSS for CLAW release {lock['revision']}.")
     # The old public downloads are contract surfaces in their own right.
-    baseline = {}
+    baseline, served = {}, {}
     for filename in ("points.json", "manifest.json", "index.html"):
         baseline[filename] = baseline_file(revision, filename)
         actual = download(client, urljoin(site, f"text-map-source/{filename}"))
-        assert actual == baseline[filename], f"Standalone download changed: {filename}"
+        assert actual == (ROOT / "pages/text-map-source" / filename).read_bytes()
+        served[filename] = actual
+    assert served["points.json"] == baseline["points.json"]
     old_manifest = json.loads(baseline["manifest.json"])
+    expected = json.loads(baseline["manifest.json"])
+    expected["files"]["index.html"] = hashlib.sha256(served["index.html"]).hexdigest()
+    assert json.loads(served["manifest.json"]) == expected
     old_points = json.loads(baseline["points.json"])
     index_url = urljoin(site, "text-map/index.json")
     index = json.loads(download(client, index_url))
@@ -163,6 +168,37 @@ def lake_position(canvas, points, lake):
 
 def count_matches(points, query):
     return sum(query.lower() in (point["identifier"] + " " + point["label"]).lower() for point in points)
+
+
+def check_standalone(page, site, points, screenshot_dir):
+    page.goto(urljoin(site, "text-map-source/index.html"))
+    lake = next(row for row in points if row["identifier"] == LAKE)
+    page.locator("#search").fill(LAKE)
+    canvas = page.locator("#map")
+    canvas.scroll_into_view_if_needed()
+    x, y = canvas.evaluate("""el => {
+        const b = el.getBoundingClientRect(), [px, py] = displayed[0];
+        return [b.x + el.clientLeft + px * el.clientWidth / el.width,
+                b.y + el.clientTop + py * el.clientHeight / el.height];
+    }""")
+    page.mouse.move(x, y)
+    tip = page.get_by_role("tooltip")
+    expect(tip).to_be_visible()
+    expect(tip).to_have_text(f"{lake['label']} ({LAKE})")
+    selection = page.locator("#detail a")
+    expect(selection).to_have_count(0)
+    if screenshot_dir:
+        page.screenshot(path=screenshot_dir / f"standalone-{page.viewport_size['width']}.png")
+    page.keyboard.press("Escape")
+    expect(tip).to_be_hidden()
+    page.mouse.click(x, y)
+    expect(selection).to_have_attribute("href", "../" + lake["page"])
+    page.mouse.move(x + 1, y)
+    expect(tip).to_be_visible()
+    page.mouse.move(1, 1)
+    expect(tip).to_be_hidden()
+    expect(selection).to_have_attribute("href", "../" + lake["page"])
+    print("Standalone preview, dismissal and selected record verified.")
 
 
 def check_browser(page, site, points, total, screenshot_dir):
@@ -372,6 +408,7 @@ def main():
             errors = []
             page.on("pageerror", lambda error, errors=errors: errors.append(str(error)))
             check_browser(page, site, points, total, args.screenshots)
+            check_standalone(page, site, points, args.screenshots)
             if width == 1280:
                 check_bad_asset(page, site, points_url, len(points))
                 check_missing_reader(page, site)
