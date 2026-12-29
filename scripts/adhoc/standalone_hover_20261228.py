@@ -16,7 +16,8 @@ ROOT = Path(__file__).resolve().parents[2]
 PREVIEW = """const preview=document.createElement('div');
 preview.setAttribute('role','tooltip');preview.hidden=true;
 preview.style.cssText='position:fixed;pointer-events:none;background:#17252e;color:white;'+
-  'padding:.5rem;border-radius:.4rem;width:max-content;max-width:min(26rem,calc(100vw - 2rem));overflow-wrap:anywhere';
+  'padding:.5rem;border-radius:.4rem;width:max-content;\
+max-width:min(26rem,calc(100vw - 2rem));overflow-wrap:anywhere';
 c.after(preview);
 function hidePreview(){preview.hidden=true;}
 function nearestPoint(event){
