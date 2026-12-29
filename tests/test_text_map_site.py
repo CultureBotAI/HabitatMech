@@ -21,6 +21,19 @@ def test_published_map_readable_by_the_pinned_viewer():
     subprocess.run(["node", str(Path(__file__).with_name("check_map_reader_contract.mjs"))], check=True)
 
 
+def test_standalone_preview_survives_projection_refresh():
+    root = Path(__file__).resolve().parents[1]
+    pipeline = site.load_pipeline(root)
+    source = pipeline.current_bundle(root / "data" / "text_map")
+    manifest = pipeline.validate_bundle(source)
+    points = json.loads((source / "points.json").read_bytes())
+    rebuilt = pipeline.render_html("Semantic text map", points, manifest["coverage"]["total"])
+    for page in (rebuilt, (source / "index.html").read_text(encoding="utf-8")):
+        assert "addEventListener('pointermove'" in page
+        assert "setAttribute('role','tooltip')" in page
+        assert "addEventListener('click'" in page
+
+
 def configure(root: Path, value="false"):
     config = root / "conf" / "text_map.yaml"
     config.parent.mkdir(parents=True, exist_ok=True)
