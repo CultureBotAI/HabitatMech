@@ -252,11 +252,16 @@ def check_browser(page, site, points, total, screenshot_dir):
     box = canvas.bounding_box()
     # #2528. Preview the actual governed record without selecting or navigating.
     hover = mount.locator("[data-map-hover]")
+    selection = mount.locator("[data-map-selected]")
+    initial_url, initial_selection = page.url, selection.inner_html()
     page.mouse.move(box["x"] + position["x"], box["y"] + position["y"])
     expect(hover).to_contain_text(LAKE)
+    expect(hover).to_be_visible()
     assert lake["label"] in hover.text_content()
+    assert (page.url, selection.inner_html()) == (initial_url, initial_selection)
     page.mouse.move(1, 1)
     expect(hover).to_be_empty()
+    assert (page.url, selection.inner_html()) == (initial_url, initial_selection)
     page.mouse.click(box["x"] + position["x"], box["y"] + position["y"])
     expect(search).not_to_be_focused()
     assert abs(page.evaluate("window.scrollY") - before) <= 1, "Canvas click scrolled toward search"
