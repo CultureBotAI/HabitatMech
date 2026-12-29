@@ -172,36 +172,41 @@ def count_matches(points, query):
 
 def check_standalone(page, site, points, screenshot_dir):
     page.goto(urljoin(site, "text-map-source/index.html"))
-    lake = next(row for row in points if row["identifier"] == LAKE)
-    page.locator("#search").fill(LAKE)
+    # #2535. A central point can reflow after placement and mask a stale width.
+    edge = max(points, key=lambda row: row["x"])
+    page.locator("#search").fill(edge["identifier"])
+    # Escape on a focused native search input would clear the filter.
+    page.locator("#search").blur()
     canvas = page.locator("#map")
     canvas.scroll_into_view_if_needed()
-    x, y = canvas.evaluate("""el => {
-        const b = el.getBoundingClientRect(), [px, py] = displayed[0];
+    x, y = canvas.evaluate("""(el, id) => {
+        const b = el.getBoundingClientRect(), [px, py] = displayed.find(p => p[2].identifier === id);
         return [b.x + el.clientLeft + px * el.clientWidth / el.width,
                 b.y + el.clientTop + py * el.clientHeight / el.height];
-    }""")
+    }""", edge["identifier"])
     page.locator("[role=tooltip]").evaluate("el => { el.style.left = (innerWidth-1)+'px'; }")
     page.mouse.move(x, y)
     tip = page.get_by_role("tooltip")
     expect(tip).to_be_visible()
-    expect(tip).to_have_text(f"{lake['label']} ({LAKE})")
-    assert tip.evaluate("""el => {const box = el.getBoundingClientRect();
-        return box.width > 100 && box.left >= 0 && box.right <= document.documentElement.clientWidth
-            && box.top >= 0 && box.bottom <= innerHeight;}""")
+    expect(tip).to_have_text(f"{edge['label']} ({edge['identifier']})")
+    assert tip.evaluate("""(el, x) => {const box = el.getBoundingClientRect();
+        return box.width > 100 && box.left < x && box.left >= 0 &&
+            box.right <= document.documentElement.clientWidth && box.top >= 0 && box.bottom <= innerHeight;
+    }""", x), tip.bounding_box()
     selection = page.locator("#detail a")
     expect(selection).to_have_count(0)
     if screenshot_dir:
         page.screenshot(path=screenshot_dir / f"standalone-{page.viewport_size['width']}.png")
     page.keyboard.press("Escape")
     expect(tip).to_be_hidden()
+    expect(page.locator("#search")).to_have_value(edge["identifier"])
     page.mouse.click(x, y)
-    expect(selection).to_have_attribute("href", "../" + lake["page"])
+    expect(selection).to_have_attribute("href", "../" + edge["page"])
     page.mouse.move(x + 1, y)
     expect(tip).to_be_visible()
     page.mouse.move(1, 1)
     expect(tip).to_be_hidden()
-    expect(selection).to_have_attribute("href", "../" + lake["page"])
+    expect(selection).to_have_attribute("href", "../" + edge["page"])
     print("Standalone preview, dismissal and selected record verified.")
 
 
@@ -394,23 +399,35 @@ def main():
     parser.add_argument("site", help="Published or locally served /pages/ URL")
     parser.add_argument("--baseline-ref", default=BASELINE)
     parser.add_argument("--screenshots", type=Path)
+    parser.add_argument("--standalone-only", action="store_true",
+                        help="Check the standalone download in isolation against its own points")
     parser.add_argument("--check-live-routes", action="store_true",
                         help="Check the served HTML for every plotted record")
     parser.add_argument("--channel", default="chrome")
     args = parser.parse_args()
+    if args.standalone_only and args.check_live_routes:
+        parser.error("Select either standalone inspection or live record route verification")
     site = args.site.rstrip("/") + "/"
     if args.screenshots:
         args.screenshots.mkdir(exist_ok=True, parents=True)
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(channel=args.channel)
         metadata = browser.new_context()
-        points, total, points_url = verify_assets(metadata.request, site, args.baseline_ref)
+        if args.standalone_only:
+            points = json.loads(download(metadata.request, urljoin(site, "text-map-source/points.json")))
+        else:
+            points, total, points_url = verify_assets(metadata.request, site, args.baseline_ref)
         metadata.close()
         for width in (1280, 390):
             context = browser.new_context(viewport={"width": width, "height": 850})
             page = context.new_page()
             errors = []
             page.on("pageerror", lambda error, errors=errors: errors.append(str(error)))
+            if args.standalone_only:
+                check_standalone(page, site, points, args.screenshots)
+                assert not errors, errors
+                context.close()
+                continue
             check_browser(page, site, points, total, args.screenshots)
             check_standalone(page, site, points, args.screenshots)
             if width == 1280:
@@ -420,6 +437,9 @@ def main():
                 check_slow_module(page, site, points)
             assert not errors, errors
             context.close()
+        if args.standalone_only:
+            browser.close()
+            return
         check_without_javascript(browser, site)
         browser.close()
     if args.check_live_routes:
