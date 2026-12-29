@@ -181,10 +181,14 @@ def check_standalone(page, site, points, screenshot_dir):
         return [b.x + el.clientLeft + px * el.clientWidth / el.width,
                 b.y + el.clientTop + py * el.clientHeight / el.height];
     }""")
+    page.locator("[role=tooltip]").evaluate("el => { el.style.left = (innerWidth-1)+'px'; }")
     page.mouse.move(x, y)
     tip = page.get_by_role("tooltip")
     expect(tip).to_be_visible()
     expect(tip).to_have_text(f"{lake['label']} ({LAKE})")
+    assert tip.evaluate("""el => {const box = el.getBoundingClientRect();
+        return box.width > 100 && box.left >= 0 && box.right <= document.documentElement.clientWidth
+            && box.top >= 0 && box.bottom <= innerHeight;}""")
     selection = page.locator("#detail a")
     expect(selection).to_have_count(0)
     if screenshot_dir:
