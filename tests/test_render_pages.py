@@ -1063,3 +1063,19 @@ def test_protein_examples_render_on_causal_graph_pages(repo_root):
     assert 'href="https://www.uniprot.org/uniprotkb/Q4FMH4/entry"' in sea_water_page
     assert 'href="https://www.uniprot.org/uniprotkb/Q4FMK2/entry"' in sea_water_page
 
+
+
+def test_taxonmech_handoff_uses_record_ids_and_searches_by_habitat_label(monkeypatch, tmp_path):
+    from scripts import render_pages
+
+    doc = {"identifier": "ENVO:1", "label": "Soil & sand", "characteristic_taxa": [
+        {"taxon_id": "NCBITaxon:562", "taxon_label": "Escherichia coli"},
+        {"taxon_id": "NCBITaxon:1423"},
+    ]}
+    monkeypatch.setattr(render_pages, "load_records", lambda: [(render_pages.REPO_ROOT / "soil.yaml", doc)])
+    render_pages._build(tmp_path, None)
+    page = (tmp_path / "habitats/soil-sand-envo-1.html").read_text()
+    base = "https://culturebotai.github.io/TaxonMech/pages"
+    assert f'href="{base}/taxon.html?id=NCBITaxon:562"' in page
+    assert f'href="{base}/taxon.html?id=NCBITaxon:1423"' in page
+    assert f'href="{base}/browse.html?q=Soil%20%26%20sand"' in page
