@@ -25,6 +25,7 @@ import re
 import shutil
 import sys
 import tempfile
+from bisect import bisect_left
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -38,7 +39,7 @@ else:
     from build_term_requests import excluded as excluded_term_requests
     from mechanism_graph import graph_svg
 
-from habitatmech.assertion_counts import assertion_totals, coverage_text, sort_worklist
+from habitatmech.assertion_counts import GROUP_PRECEDENCE, assertion_totals, coverage_text, sort_worklist
 from habitatmech.record_content.facets import Facets
 from habitatmech.record_content.facets import verify as verify_record_content
 from habitatmech.text_map_site import PreparedTextMap, prepare_text_map
@@ -286,6 +287,30 @@ def _install_site(candidate: Path, out_dir: Path, root_404: tuple[Path, Path] | 
     if backup.exists():
         shutil.rmtree(backup)
     print(f"installed site at {out_dir}")
+
+
+def _category_ranks(by_category):
+    """Rank within each category and give cross-category search a stable sort order."""
+    precedence = {group: i for i, group in enumerate(GROUP_PRECEDENCE)}
+    keys = {}
+    for rows in by_category.values():
+        counts = defaultdict(list)
+        for row in rows:
+            for source, unit, count in row["assertions"].counts:
+                if count > 0:
+                    counts[source, unit].append(-count)
+        for values in counts.values():
+            values.sort()
+
+        for row in rows:
+            # bisect_left counts strictly larger values, so tied counts share a rank.
+            best = min((
+                (bisect_left(counts[source, unit], -count),
+                 precedence.get((source, unit), len(precedence)), source, unit)
+                for source, unit, count in row["assertions"].counts if count > 0
+            ), default=(float("inf"),))
+            keys[row["identifier"]] = (best, row["label"], row["identifier"])
+    return {identifier: rank for rank, identifier in enumerate(sorted(keys, key=keys.__getitem__))}
 
 
 def _build(out_dir: Path, text_map: PreparedTextMap | None) -> None:
@@ -539,10 +564,7 @@ def _build(out_dir: Path, text_map: PreparedTextMap | None) -> None:
         }
         for name, items in sorted(by_category.items(), key=lambda kv: -len(kv[1]))
     ]
-    # One corpus-wide order also sorts search results spanning multiple category indexes.
-    ranks = {identifier: rank for rank, (_, _, identifier) in enumerate(sort_worklist(
-        (r["assertions"], r["label"], r["identifier"]) for items in by_category.values() for r in items
-    ))}
+    ranks = _category_ranks(by_category)
     category_pages: list[str] = []
     for name, items in sorted(by_category.items(), key=lambda kv: -len(kv[1])):
         for row in items:
