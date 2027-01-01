@@ -51,8 +51,8 @@ record's own page — the link already carries it.</p>
     <div class="facet-group">
       <label class="facet-label" for="sort-select">Sort order</label>
       <select id="sort-select" class="facet-select" name="sort" aria-label="Sort habitat records">
-        <option value="assertions-desc">Assertions (high–low)</option>
-        <option value="assertions-asc">Assertions (low–high)</option>
+        <option value="assertions-desc">Source and unit order</option>
+        <option value="assertions-asc">Reverse source and unit order</option>
         <option value="label-asc">Habitat name (A–Z)</option>
         <option value="label-desc">Habitat name (Z–A)</option>
         <option value="grounding-asc">Grounding status (A–Z)</option>
@@ -82,10 +82,10 @@ record's own page — the link already carries it.</p>
     <div class="table-scroll" role="region" tabindex="0" aria-label="{{ category }} habitats">
     <table id="tbl">
       <caption>{{ category }} habitats</caption>
-      <thead><tr><th scope="col">Habitat</th><th scope="col">Source path</th><th scope="col">Grounding</th><th scope="col" class="num">Assertions</th><th scope="col">Sources</th></tr></thead>
+      <thead><tr><th scope="col">Habitat</th><th scope="col">Source path</th><th scope="col">Grounding</th><th scope="col" class="num">Counts by source and unit</th><th scope="col">Sources</th></tr></thead>
       <tbody>
       {% for r in records %}
-      <tr data-vector="{{ r.vector }}">
+      <tr data-vector="{{ r.vector }}" data-rank="{{ r.rank }}">
         <td><a href="../habitats/{{ r.slug }}.html">{{ r.label }}</a><br><small class="vector-text">{% for f in content_profile.features %}{{ r.vector[loop.index0] | replace('-', '−') }}{{ f.short }}{{ ' ' if not loop.last }}{% endfor %}</small></td>
         <td class="meta">{{ r.short_path }}</td>
         <td><span class="pill{{ ' warn' if r.grounding in ('UNGROUNDED','NOT_APPLICABLE') else '' }}">{{ r.grounding }}</span></td>
@@ -199,8 +199,8 @@ record's own page — the link already carries it.</p>
       hits.sort(function (a, b) {
         if (sortVal === 'label-asc') return String(a[0]).localeCompare(String(b[0]));
         if (sortVal === 'label-desc') return String(b[0]).localeCompare(String(a[0]));
-        if (sortVal === 'grounding-asc') return String(a[3]).localeCompare(String(b[3])) || (Number(b[4]) - Number(a[4]));
-        if (sortVal === 'assertions-asc') return (Number(a[4]) - Number(b[4])) || String(a[0]).localeCompare(String(b[0]));
+        if (sortVal === 'grounding-asc') return String(a[3]).localeCompare(String(b[3])) || (a[7] - b[7]);
+        if (sortVal === 'assertions-asc') return (b[7] - a[7]) || String(a[0]).localeCompare(String(b[0]));
         return 0;
       });
     }
@@ -219,7 +219,7 @@ record's own page — the link already carries it.</p>
     index = [].slice.call(body.querySelectorAll('tr')).map(function (tr) {
       var td = tr.querySelectorAll('td'), a = tr.querySelector('a');
       return [a.textContent, a.getAttribute('href').replace(/.*\/|\.html$/g, ''),
-              td[1].textContent, td[2].textContent, Number(td[3].textContent), td[4].textContent, tr.dataset.vector];
+              td[1].textContent, td[2].textContent, td[3].textContent, td[4].textContent, tr.dataset.vector, Number(tr.dataset.rank)];
     });
     index = content.rows(index, Number(box.dataset.total));
     content.assessVectors(index);

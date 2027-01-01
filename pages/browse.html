@@ -55,8 +55,8 @@
     <div class="facet-group">
       <label class="facet-label" for="browse-sort">Sort order</label>
       <select id="browse-sort" class="facet-select" name="sort" aria-label="Sort habitat records and categories">
-        <option value="assertions-desc">Assertions / Records (high–low)</option>
-        <option value="assertions-asc">Assertions / Records (low–high)</option>
+        <option value="assertions-desc">Source and unit order / Most records</option>
+        <option value="assertions-asc">Reverse source and unit order / Fewest records</option>
         <option value="name-asc">Name (A–Z)</option>
         <option value="name-desc">Name (Z–A)</option>
         <option value="grounding-asc">Grounding status (A–Z)</option>
@@ -166,7 +166,7 @@
     <div class="table-scroll" role="region" tabindex="0" aria-label="Matching habitat records" id="global-hits-wrap" hidden>
     <table id="global-hits">
       <caption>Matching habitat records across all categories</caption>
-      <thead><tr><th scope="col">Habitat</th><th scope="col">Category</th><th scope="col">Source path</th><th scope="col">Grounding</th><th scope="col" class="num">Assertions</th><th scope="col">Sources</th></tr></thead>
+      <thead><tr><th scope="col">Habitat</th><th scope="col">Category</th><th scope="col">Source path</th><th scope="col">Grounding</th><th scope="col" class="num">Counts by source and unit</th><th scope="col">Sources</th></tr></thead>
       <tbody></tbody>
     </table>
     </div>
@@ -237,8 +237,8 @@ function habitatContentFilters(onChange) {
     get available() { return Boolean(facets && complete); },
     rows(data, expected) {
       if (!Array.isArray(data) || data.length !== expected ||
-          !data.every(row => Array.isArray(row) && row.length >= 6 &&
-          [0, 1, 2, 3, 5].every(i => typeof row[i] === 'string') && Number.isFinite(row[4]))) {
+          !data.every(row => Array.isArray(row) && row.length >= 8 &&
+          [0, 1, 2, 3, 4, 5].every(i => typeof row[i] === 'string') && Number.isInteger(row[7]) && row[7] >= 0)) {
         throw new HabitatIndexMismatch('Incompatible category index.');
       }
       return data;
@@ -379,9 +379,9 @@ function habitatContentFilters(onChange) {
       var ra = a.row, rb = b.row;
       if (s === 'name-asc') return String(ra[0]).localeCompare(String(rb[0]));
       if (s === 'name-desc') return String(rb[0]).localeCompare(String(ra[0]));
-      if (s === 'grounding-asc') return String(ra[3]).localeCompare(String(rb[3])) || (Number(rb[4]) - Number(ra[4]));
-      if (s === 'assertions-asc') return (Number(ra[4]) - Number(rb[4])) || String(ra[0]).localeCompare(String(rb[0]));
-      return (Number(rb[4]) - Number(ra[4])) || String(ra[0]).localeCompare(String(rb[0]));
+      if (s === 'grounding-asc') return String(ra[3]).localeCompare(String(rb[3])) || (ra[7] - rb[7]);
+      if (s === 'assertions-asc') return (rb[7] - ra[7]) || String(ra[0]).localeCompare(String(rb[0]));
+      return (ra[7] - rb[7]) || String(ra[0]).localeCompare(String(rb[0]));
     });
     var shown = matches.slice(0, resultLimit);
     more.hidden = shown.length >= matches.length;

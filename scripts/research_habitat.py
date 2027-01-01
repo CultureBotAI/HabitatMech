@@ -146,6 +146,8 @@ def decision_note(identifier: str, doc: dict) -> str:
 
 
 def template_vars(doc: dict) -> dict[str, str]:
+    from habitatmech.assertion_counts import assertion_totals
+
     attestations = doc.get("source_attestations") or []
     return {
         "habitat_label": doc.get("label", ""),
@@ -156,7 +158,7 @@ def template_vars(doc: dict) -> dict[str, str]:
             f"{a.get('source')}: {a.get('source_path') or a.get('source_label')}"
             for a in attestations
         ) or "(none)",
-        "assertions": str(sum(a.get("assertion_count") or 0 for a in attestations)),
+        "assertions": assertion_totals(attestations).text(),
         "parent_terms": ", ".join(
             p for p in (doc.get("parent_habitats") or []) if not p.startswith("habitatmech:")
         ) or "(none)",

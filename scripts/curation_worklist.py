@@ -32,6 +32,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "src"))
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
+from habitatmech.assertion_counts import assertion_totals, worklist_sort_key  # noqa: E402
 from habitatmech.curate.decisions import load_decisions  # noqa: E402
 from habitatmech.seed import (  # noqa: E402
     DECISIONS_PATH,
@@ -75,7 +76,7 @@ def main(argv: list[str] | None = None) -> int:
     for concept in corpus.concepts:
         if concept.grounding_status != "UNGROUNDED":
             continue
-        assertions = sum(a.get("assertion_count") or 0 for a in concept.attestations)
+        assertions = assertion_totals(concept.attestations)
         sources = "|".join(sorted({a["source"] for a in concept.attestations}))
         paths = "; ".join(
             a.get("source_path") or a.get("source_label", "") for a in concept.attestations
@@ -97,12 +98,12 @@ def main(argv: list[str] | None = None) -> int:
             }
         )
 
-    rows.sort(key=lambda r: (-r["assertions"], r["label"]))
+    rows.sort(key=lambda r: (worklist_sort_key(r["assertions"]), r["label"], r["identifier"]))
 
     print(f"{len(rows)} ungrounded record(s) {'still undecided' if args.status == 'undecided' else ''}")
     print(f"decisions on file: {len(decided)}\n")
     for row in rows[: args.limit]:
-        print(f"{row['assertions']:>7}  {row['label'][:46]:46s}  {row['identifier']}")
+        print(f"{row['assertions']}  {row['label'][:46]:46s}  {row['identifier']}")
         print(f"         {row['source_paths'][:150]}")
         if row["candidates"]:
             for cand in row["candidates"].split("|"):

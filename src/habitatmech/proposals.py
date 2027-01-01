@@ -38,6 +38,7 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
+from habitatmech.assertion_counts import assertion_totals, coverage_text, worklist_sort_key
 from habitatmech.curate.decisions import load_decisions
 from habitatmech.seed import DECISIONS_PATH, build_corpus, norm_label
 
@@ -137,7 +138,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", type=Path, help="Write proposals here as TSV.")
     parser.add_argument("--tier", choices=("auto", "review", "none", "all"), default="all")
     parser.add_argument("--limit", type=int, default=0)
-    parser.add_argument("--min-assertions", type=int, default=0)
+    parser.add_argument(
+        "--min-assertions", type=int, default=0, help="Minimum within any single source and unit"
+    )
     args = parser.parse_args(argv)
 
     corpus = build_corpus()
@@ -148,8 +151,8 @@ def main(argv: list[str] | None = None) -> int:
     for concept in corpus.concepts:
         if concept.grounding_status != "UNGROUNDED" or concept.identifier in decided:
             continue
-        assertions = sum(a.get("assertion_count") or 0 for a in concept.attestations)
-        if assertions < args.min_assertions:
+        assertions = assertion_totals(concept.attestations)
+        if args.min_assertions > 0 and not any(n >= args.min_assertions for _, _, n in assertions.counts):
             continue
         tier, candidates, evidence = classify(concept.label, by_label, by_synonym)
         rows.append(
@@ -165,22 +168,22 @@ def main(argv: list[str] | None = None) -> int:
                 )[:200],
             }
         )
-    rows.sort(key=lambda r: (r["tier"], -r["assertions"], r["label"]))
+    rows.sort(key=lambda r: (r["tier"], worklist_sort_key(r["assertions"]), r["label"], r["identifier"]))
 
     counts: dict[str, int] = defaultdict(int)
     for row in rows:
         counts[row["tier"]] += 1
     print(f"{len(rows)} undecided ungrounded concept(s)")
     for tier in ("auto", "review", "none"):
-        weighted = sum(r["assertions"] for r in rows if r["tier"] == tier)
-        print(f"  {tier:8s} {counts[tier]:5d}   ({weighted} upstream assertions)")
+        weighted = coverage_text(r["assertions"] for r in rows if r["tier"] == tier)
+        print(f"  {tier:8s} {counts[tier]:5d}   ({weighted})")
 
     shown = [r for r in rows if args.tier in ("all", r["tier"])]
     if args.limit:
         shown = shown[: args.limit]
         print()
         for row in shown:
-            print(f"{row['assertions']:>7}  {row['label'][:38]:38s}  {row['identifier']}")
+            print(f"{row['assertions']}  {row['label'][:38]:38s}  {row['identifier']}")
             print(f"         {row['source_paths'][:120]}")
             print(f"         {row['evidence']}  ->  {row['candidates']}")
             print()

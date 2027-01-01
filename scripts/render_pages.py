@@ -38,7 +38,7 @@ else:
     from build_term_requests import excluded as excluded_term_requests
     from mechanism_graph import graph_svg
 
-from habitatmech.assertion_counts import assertion_totals, sort_worklist
+from habitatmech.assertion_counts import assertion_totals, coverage_text, sort_worklist
 from habitatmech.record_content.facets import Facets
 from habitatmech.record_content.facets import verify as verify_record_content
 from habitatmech.text_map_site import PreparedTextMap, prepare_text_map
@@ -353,7 +353,7 @@ def _build(out_dir: Path, text_map: PreparedTextMap | None) -> None:
         identifier = doc["identifier"]
         attestations = doc.get("source_attestations") or []
         sources = sorted({a["source"] for a in attestations})
-        assertions = sum(a.get("assertion_count") or 0 for a in attestations)
+        assertions = assertion_totals(attestations)
         grounding_counts[doc.get("grounding_status", "?")] += 1
         status_counts[doc.get("mapping_status", "?")] += 1
         if len(sources) > 1:
@@ -473,12 +473,12 @@ def _build(out_dir: Path, text_map: PreparedTextMap | None) -> None:
                 # Deliberately excluded item reviews are neither requests nor sweeps.
                 if identifier in excluded_requests:
                     continue
-                # Per source and unit, not the summed `assertions` (#2013):
+                # Use the same source-qualified counts as the category pages.
                 # this is `build_term_requests.unrequested()`'s population
                 # before authored requests are removed, so it is shown and
                 # ordered the same way. `counts` is the display string, so the
                 # template stays a plain projection like every other field.
-                totals = assertion_totals(attestations)
+                totals = assertions
                 term_requests.append(
                     {
                         "label": doc["label"],
@@ -513,7 +513,7 @@ def _build(out_dir: Path, text_map: PreparedTextMap | None) -> None:
 
         kinds, kind_assertions = _coverage_over_ontologies(records)
         coverage_rows = [
-            {"count": kinds[key], "assertions": kind_assertions[key], "why": why}
+            {"count": kinds[key], "assertions": coverage_text(kind_assertions[key]), "why": why}
             for key, why in COVERAGE_KINDS
         ]
         stats["new_over_envo"] = sum(kinds.values()) - kinds["named_by_envo"]
@@ -539,9 +539,15 @@ def _build(out_dir: Path, text_map: PreparedTextMap | None) -> None:
         }
         for name, items in sorted(by_category.items(), key=lambda kv: -len(kv[1]))
     ]
+    # One corpus-wide order also sorts search results spanning multiple category indexes.
+    ranks = {identifier: rank for rank, (_, _, identifier) in enumerate(sort_worklist(
+        (r["assertions"], r["label"], r["identifier"]) for items in by_category.values() for r in items
+    ))}
     category_pages: list[str] = []
     for name, items in sorted(by_category.items(), key=lambda kv: -len(kv[1])):
-        ordered = sorted(items, key=lambda r: (-r["assertions"], r["label"]))
+        for row in items:
+            row["rank"] = ranks[row["identifier"]]
+        ordered = sorted(items, key=lambda r: r["rank"])
         slug = slugify(name)
         # Paginated because 99% of a category page is its table body, and the
         # biggest was 1641 rows in 461 KB — the likeliest first click from
@@ -579,7 +585,7 @@ def _build(out_dir: Path, text_map: PreparedTextMap | None) -> None:
         (out_dir / "category" / f"{slug}.json").write_text(
             json.dumps(
                 [[r["label"], r["slug"], r["short_path"], r["grounding"],
-                  r["assertions"], ", ".join(r["sources"]), r["vector"]] for r in ordered],
+                  r["assertions"].text(), ", ".join(r["sources"]), r["vector"], r["rank"]] for r in ordered],
                 separators=(",", ":"), ensure_ascii=False,
             ),
             encoding="utf-8",

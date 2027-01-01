@@ -387,12 +387,11 @@ def test_coverage_over_ontologies_partitions_the_corpus(repo_root, records):
         f"buckets hold {sum(kinds.values())} of {len(records)} records — not a partition"
     )
 
-    corpus_assertions = sum(
-        a.get("assertion_count") or 0
-        for _p, doc in records
-        for a in (doc.get("source_attestations") or [])
+    from habitatmech.assertion_counts import assertion_totals, pool
+
+    assert pool(t for group in assertions.values() for t in group) == pool(
+        assertion_totals(doc.get("source_attestations")) for _, doc in records
     )
-    assert sum(assertions.values()) == corpus_assertions
 
     # A record with an ENVO identity is covered; one that merely hangs under an
     # ENVO term is not, because the ambiguous-leaf rule mints an identifier
