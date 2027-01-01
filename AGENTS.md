@@ -62,7 +62,7 @@ monarch-initiative/dismech.
 ## Authoritative commands
 
 ```bash
-just qc                # every local and CI quality gate
+just qc                # offline quality gates, also run by CI
 just report            # current corpus, grounding and curation statistics
 just test              # unit and corpus-integrity tests
 just validate-all      # closed-schema validation of every record
@@ -80,12 +80,12 @@ consistency, tests, curation-history validation, closed-schema validation, corpu
 reproduction, generated-site, redirect and term-request checks, then the corpus
 report. CI invokes the same runner.
 
-The one gate outside it is id-label correspondence, which resolves ENVO, UBERON,
-FOODON, BTO and PO through OAK; the network download and changing ontology
-releases are isolated in the blocking `label-correspondence` workflow. Run
-`just validate-products` before pushing a grounding change, and `just report-label-drift` to see the whole list without failing.
-What it checks, what it deliberately does not, and the residuals it accepts are
-stated in `conf/id_label_targets.yaml`.
+Two required checks run in separate workflows. `label-correspondence` checks
+identifiers and labels through OAK. Run `just validate-products` before pushing
+a grounding change, or `just report-label-drift` for a report. The targets and
+accepted residuals are in `conf/id_label_targets.yaml`. The `vendored-sync`
+check compares governed files with the pinned claw revision. Run it locally
+with `just check-vendored-sync`.
 
 For an upstream refresh:
 
