@@ -91,6 +91,12 @@ def test_every_record_has_at_least_one_attestation(records):
     assert not bad, f"records with no source_attestations: {bad[:10]}"
 
 
+def test_integrity_rejects_a_unitless_zero():
+    doc = {"identifier": "ENVO:1", "source_attestations": [{"source": "GOLD", "assertion_count": 0}]}
+    with pytest.raises(AssertionError, match="assertion_count without assertion_unit"):
+        test_assertion_counts_carry_their_unit([(None, doc)])
+
+
 def test_assertion_counts_carry_their_unit(records):
     """`assertion_count` without `assertion_unit` is an uninterpretable number:
     GOLD counts organisms, BacDive counts strains, PREGO counts taxa, and they
@@ -98,7 +104,7 @@ def test_assertion_counts_carry_their_unit(records):
     bad = []
     for _, doc in records:
         for attestation in doc.get("source_attestations") or []:
-            if attestation.get("assertion_count") and not attestation.get("assertion_unit"):
+            if attestation.get("assertion_count") is not None and not attestation.get("assertion_unit"):
                 bad.append((doc["identifier"], attestation.get("source")))
     assert not bad, f"assertion_count without assertion_unit: {bad[:10]}"
 
