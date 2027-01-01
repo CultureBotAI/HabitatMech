@@ -161,13 +161,21 @@ inventory; large sources and credentials remain uncommitted.
 **Resolve a merge by class, never in bulk.** A merge into a curation branch
 conflicts in two kinds of file at once, and they take opposite treatments.
 Regenerate outputs after resolving their inputs. Outputs include `README.md`,
-`pages/`, `data/habitats/` (including `data/habitats/RETIRED.tsv`), and
-`curation/term_requests/`. Curation inputs include every table in `INPUTS` in
+`pages/`, `data/habitats/<category>/*.yaml`, `data/habitats/RETIRED.tsv`,
+and `curation/term_requests/`. Curation inputs include every table in `INPUTS` in
 `scripts/check_curation_floor.py`, such as `curation/decisions.tsv` and
 `curation/gold_parent_exclusions.tsv`, as well as hand-written overlays in
 `curation/causal_graphs/`. Resolve conflicting input rows by hand and stage
 them immediately. A blanket `git checkout --ours/--theirs` can drop input rows
 while leaving the generated corpus and site consistent with the damaged inputs.
+
+Resolve `data/habitats/PATHS.tsv` by identifier. Compare each side with the
+merge base and keep independent slug assignments and deliberate renames from
+both sides. If both sides renamed the same identifier differently, settle
+which slug to keep before reseeding. Check that each slug occurs only once.
+The seeder preserves existing assignments, so taking one side wholesale can
+silently undo a rename. Reseed with the resolved lockfile and run
+`just verify-corpus`.
 
 Run `just curation-floor` before committing the merge. This gate also runs in
 `just qc`. It requires the working tree to contain every protected identifier
