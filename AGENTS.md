@@ -165,10 +165,15 @@ Generated artifacts — `README.md`, `pages/`, `data/habitats/`, `RETIRED.tsv`,
 merging an output is meaningless. Curation inputs — `curation/decisions.tsv`,
 `term_requests.tsv`, `term_requests_excluded.tsv`, `redirects_retracted.tsv` —
 carry rows that exist nowhere else and must be resolved by hand, then staged
-immediately. Never run a blanket `git checkout --ours/--theirs` across a mixed
-conflict set: it reaches the inputs too, and an input that loses rows still
-reproduces a corpus that is internally consistent, in step with its site, and
-green under `just qc` (#219). `just curation-floor` is the check that catches it.
+immediately. A blanket `git checkout --ours/--theirs` can drop input rows
+while leaving the generated corpus and site consistent with the damaged inputs.
+
+Run `just curation-floor` before committing the merge. This gate also runs in
+`just qc`. It requires the working tree to contain every protected identifier
+present at `origin/main`, `HEAD` or `MERGE_HEAD`. After the commit, `HEAD`
+points to the merge and `MERGE_HEAD` is gone. A lost branch-only identifier can
+then escape detection (#219). An identifier still on `origin/main` remains
+protected. A reverted edit that keeps its identifier passes the floor (#221).
 
 **Record the session in `history/`.** Every curation session that changes a
 decision row, a term request, a causal-graph curation or the schema gets an

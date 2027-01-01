@@ -3,7 +3,8 @@
 Every other gate in this repository compares generated output against the
 curation inputs. None of them asserts anything about what those inputs should
 contain, so an input that loses rows reproduces a corpus that is internally
-consistent and simply missing decisions -- `just qc` passes on it (#219).
+consistent and simply missing decisions. Before the floor was part of QC,
+that loss passed `just qc` (#219).
 
 That happened in a merge: two hand-resolved curation files were overwritten by
 a blanket `git checkout --theirs` before they were staged, and the loss was
