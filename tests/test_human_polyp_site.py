@@ -19,7 +19,8 @@ def test_gold_human_polyp_site_and_child_assignments():
     assert SITE in records
     site = records[SITE]
     assert site["mapping_status"] == "REVIEWED" and site["grounding_status"] == "UNGROUNDED"
-    assert "habitatmech:GOLD.333c18201f" in site["parent_habitats"]
+    assert "NCIT:C3824" in site["parent_habitats"]
+    assert "habitatmech:GOLD.333c18201f" not in site["parent_habitats"]
     assert site["source_attestations"] == [{"source": "GOLD", "source_id": "gold.ecosystem:6242",
                                             "source_label": "Polyps", "source_path": PATH}]
     assert all(s["synonym_text"] != "Polyps" or s["synonym_type"] != "EXACT_SYNONYM"
