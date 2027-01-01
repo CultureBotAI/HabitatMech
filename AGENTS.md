@@ -160,12 +160,13 @@ inventory; large sources and credentials remain uncommitted.
 
 **Resolve a merge by class, never in bulk.** A merge into a curation branch
 conflicts in two kinds of file at once, and they take opposite treatments.
-Generated artifacts — `README.md`, `pages/`, `data/habitats/`, `RETIRED.tsv`,
-`curation/term_requests/` — take either side and are then *regenerated*; hand
-merging an output is meaningless. Curation inputs — `curation/decisions.tsv`,
-`term_requests.tsv`, `term_requests_excluded.tsv`, `redirects_retracted.tsv` —
-carry rows that exist nowhere else and must be resolved by hand, then staged
-immediately. A blanket `git checkout --ours/--theirs` can drop input rows
+Regenerate outputs after resolving their inputs. Outputs include `README.md`,
+`pages/`, `data/habitats/` (including `data/habitats/RETIRED.tsv`), and
+`curation/term_requests/`. Curation inputs include every table in `INPUTS` in
+`scripts/check_curation_floor.py`, such as `curation/decisions.tsv` and
+`curation/gold_parent_exclusions.tsv`, as well as hand-written overlays in
+`curation/causal_graphs/`. Resolve conflicting input rows by hand and stage
+them immediately. A blanket `git checkout --ours/--theirs` can drop input rows
 while leaving the generated corpus and site consistent with the damaged inputs.
 
 Run `just curation-floor` before committing the merge. This gate also runs in
