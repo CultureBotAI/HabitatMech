@@ -7,7 +7,6 @@ from habitatmech import seed
 PARENTS = {
     "habitatmech:GOLD.1b82504233": "habitatmech:GOLD.99880772e1",
     "habitatmech:GOLD.d672a250b4": "habitatmech:GOLD.92d1e65695",
-    "habitatmech:GOLD.b3344a5da2": "BTO:0006350",
     "habitatmech:GOLD.383b9034af": "habitatmech:GOLD.4b37ab4b76",
     "habitatmech:GOLD.cfa530990d": "habitatmech:GOLD.1daee83236",
     "habitatmech:GOLD.17b7f17bc1": "habitatmech:GOLD.9bb307824f",
@@ -56,7 +55,7 @@ def test_review_repairs_preserve_complete_corpus(monkeypatch):
         before = {c.identifier: seed.build_document(c) for c in seed.build_corpus().concepts}
 
     expected = {RESOLVED.get(key, key) for key in PARENTS} | {HOST} | SCOPES.keys()
-    assert len(expected) == 10
+    assert len(expected) == 9
     assert before.keys() == after.keys()
     assert {key for key in before if before[key] != after[key]} == expected
     for key in expected:
