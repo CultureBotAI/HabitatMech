@@ -32,24 +32,38 @@ import argparse
 import json
 import os
 import re
-import shutil
 import sqlite3
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
+from collections.abc import Iterator
 from contextlib import closing
+from http.client import HTTPException
 from pathlib import Path
+from tempfile import TemporaryDirectory
+from xml.etree import ElementTree
 
 UA = {"User-Agent": "HabitatMech-fulltext/1.0"}
 
 DOI_RESOLVER_RE = re.compile(r"https?://(dx\.)?doi\.org/", re.IGNORECASE)
 
 
+def _request(url: str, headers: dict | None) -> urllib.request.Request:
+    req = urllib.request.Request(url, headers=UA)  # noqa: S310
+    for name, value in (headers or {}).items():
+        if name.lower() == "accept":
+            req.add_header(name, value)
+        else:
+            # Provider credentials belong to the original request and must stay there on redirect.
+            req.add_unredirected_header(name, value)
+    return req
+
+
 def _get_json(url: str, headers: dict | None = None):
     if not url.startswith("https://"):  # only fixed https API hosts are queried
         return None
-    hdr = {**UA, **(headers or {})}
-    req = urllib.request.Request(url, headers=hdr)  # noqa: S310
+    req = _request(url, headers)
     try:
         with urllib.request.urlopen(req, timeout=30) as r:  # noqa: S310
             return json.load(r)
@@ -60,8 +74,7 @@ def _get_json(url: str, headers: dict | None = None):
 def _get_text_prefix(url: str, headers: dict | None = None, max_bytes: int = 32768) -> str | None:
     if not url.startswith("https://"):
         return None
-    hdr = {**UA, **(headers or {})}
-    req = urllib.request.Request(url, headers=hdr)  # noqa: S310
+    req = _request(url, headers)
     try:
         with urllib.request.urlopen(req, timeout=30) as r:  # noqa: S310
             if getattr(r, "status", 200) != 200:
@@ -74,8 +87,7 @@ def _get_text_prefix(url: str, headers: dict | None = None, max_bytes: int = 327
 def _probe_binary_ok(url: str, headers: dict | None = None, min_bytes: int = 1024) -> bool:
     if not url.startswith("https://"):
         return False
-    hdr = {**UA, **(headers or {})}
-    req = urllib.request.Request(url, headers=hdr)  # noqa: S310
+    req = _request(url, headers)
     try:
         with urllib.request.urlopen(req, timeout=30) as r:  # noqa: S310
             if getattr(r, "status", 200) != 200:
@@ -338,9 +350,7 @@ def try_wiley_tdm(doi: str | None) -> str | None:
     clean_doi = _clean_doi(doi)
     if not token or not clean_doi or not clean_doi.startswith(("10.1002/", "10.1111/")):
         return None
-    url = "https://api.wiley.com/onlinelibrary/tdm/v1/articles/" + urllib.parse.quote(
-        clean_doi, safe=""
-    )
+    url = "https://api.wiley.com/onlinelibrary/tdm/v1/articles/" + urllib.parse.quote(clean_doi, safe="")
     if _probe_binary_ok(url, headers={"Wiley-TDM-Client-Token": token}):
         return url
     return None
@@ -402,13 +412,13 @@ def try_acs_figshare_si(doi: str | None) -> str | None:
     return None
 
 
-def access_ladder(
+def access_candidates(
     rec: dict,
     doi: str | None,
     title: str | None,
     pmid: str | None = None,
-) -> tuple[str, str | None]:
-    """Return (method, url) for the first legal full-text hit, or ('none', None)."""
+) -> Iterator[tuple[str, str]]:
+    """Probe later routes only when the caller still needs a candidate."""
     resolved_pmid = pmid or rec.get("pmid")
     resolved_doi = _clean_doi(doi or rec.get("doi"))
     for method, fn in (
@@ -425,29 +435,27 @@ def access_ladder(
     ):
         url = fn()
         if url:
-            return method, url
-    return "none", None
+            yield method, url
 
 
-def fetch_to_staging(method: str, url: str, dest: Path) -> Path:
-    """Download or copy a resolved full-text payload to a staging path outside references_cache/."""
-    resolved = dest.resolve()
-    if "references_cache" in resolved.parts:
-        raise ValueError(
-            "Refusing to stage fulltext_access output directly into references_cache/; "
-            "stage into .temp/ or workspace/reports/."
-        )
-    resolved.parent.mkdir(parents=True, exist_ok=True)
+def access_ladder(
+    rec: dict, doi: str | None, title: str | None, pmid: str | None = None
+) -> tuple[str, str | None]:
+    """Return the first candidate for discovery-only callers."""
+    return next(access_candidates(rec, doi, title, pmid), ("none", None))
 
-    if url.startswith("file://"):
-        src_path = Path(urllib.parse.unquote(urllib.parse.urlparse(url).path))
-        shutil.copy2(src_path, resolved)
-        return resolved
 
+class CandidateError(ValueError):
+    """A route failed or its payload could not be recognized as full text."""
+
+
+def _read_candidate(method: str, url: str) -> bytes:
+    if method == "zotero_local" and url.startswith("file://"):
+        return Path(urllib.parse.unquote(urllib.parse.urlparse(url).path)).read_bytes()
     if not url.startswith("https://"):
-        raise ValueError(f"Unsupported URL scheme for staging fetch: {url}")
+        raise CandidateError("unsupported source address")
 
-    headers = dict(UA)
+    headers = {}
     fetch_url = url
     if method == "elsevier_tdm":
         key = os.environ.get("ELSEVIER_API_KEY", "").strip()
@@ -471,17 +479,57 @@ def fetch_to_staging(method: str, url: str, dest: Path) -> Path:
         token = (os.environ.get("WILEY_TDM_TOKEN") or os.environ.get("TDM_API_TOKEN") or "").strip()
         if token:
             headers["Wiley-TDM-Client-Token"] = token
-    elif method == "core":
+    elif method == "core" and urllib.parse.urlsplit(url).netloc == "api.core.ac.uk":
         key = os.environ.get("CORE_API_KEY", "").strip()
         if key:
             headers["Authorization"] = f"Bearer {key}"
 
-    req = urllib.request.Request(fetch_url, headers=headers)  # noqa: S310
+    req = _request(fetch_url, headers)
     with urllib.request.urlopen(req, timeout=60) as r:  # noqa: S310
-        payload = r.read()
-    if not payload:
-        raise RuntimeError(f"Empty payload returned from {method} ({url})")
-    resolved.write_bytes(payload)
+        return r.read()
+
+
+def _validate_fulltext(payload: bytes) -> None:
+    if payload.startswith(b"%PDF-"):
+        trailer = re.search(rb"startxref\s+(\d{1,20})\s+%%EOF\s*\Z", payload[-1024:])
+        if trailer:
+            offset = int(trailer[1])
+            # The final cross-reference can be a table or an indirect stream object.
+            if re.match(rb"(?:xref\b|\d+\s+\d+\s+obj\b)", payload[offset : offset + 64]):
+                return
+        raise CandidateError("incomplete PDF")
+    try:
+        root = ElementTree.fromstring(payload)
+    except (ElementTree.ParseError, LookupError, ValueError):
+        raise CandidateError("unrecognized full-text payload") from None
+    for article in root.iter():
+        if article.tag.rsplit("}", 1)[-1] not in {"article", "full-text-retrieval-response"}:
+            continue
+        for node in article.iter():
+            if node.tag.rsplit("}", 1)[-1] in {"body", "sections", "rawtext", "originalText"} and any(
+                chunk.strip() for chunk in node.itertext()
+            ):
+                return
+    raise CandidateError("missing article body")
+
+
+def fetch_to_staging(method: str, url: str, dest: Path) -> Path:
+    """Validate a candidate before atomically replacing the staging file."""
+    resolved = dest.resolve()
+    if "references_cache" in resolved.parts:
+        raise ValueError("Stage outside references_cache/ in .temp/ or workspace/reports/.")
+    try:
+        payload = _read_candidate(method, url)
+    except urllib.error.HTTPError as exc:
+        raise CandidateError(f"HTTP {exc.code}") from None
+    except (OSError, HTTPException, ValueError) as exc:
+        raise CandidateError(type(exc).__name__) from None
+    _validate_fulltext(payload)
+    resolved.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=resolved.parent) as work:
+        staged = Path(work) / "payload"
+        staged.write_bytes(payload)
+        staged.replace(resolved)
     return resolved
 
 
@@ -503,9 +551,7 @@ def author_request_draft(rec: dict, doi: str | None) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(
-        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
-    )
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     g = p.add_mutually_exclusive_group(required=True)
     g.add_argument("--pmid")
     g.add_argument("--doi")
@@ -522,16 +568,24 @@ def main(argv: list[str] | None = None) -> int:
         rec = {**crossref_meta(doi), **rec}
     title = args.title or re.sub(r"<[^>]+>", "", rec.get("title", "") or "")
 
-    method, url = access_ladder(rec, doi, title, pmid=args.pmid)
-    if url:
-        print(f"ACCESS\t{method}\t{url}")
-        if args.fetch_to:
+    attempted = False
+    for method, url in access_candidates(rec, doi, title, args.pmid):
+        if not args.fetch_to:
+            print(f"ACCESS\t{method}\t{url}")
+            return 0
+        attempted = True
+        try:
             saved = fetch_to_staging(method, url, Path(args.fetch_to))
-            print(f"SAVED\t{method}\t{saved}")
+        except CandidateError as exc:
+            print(f"FETCH_FAILED\t{method}\t{exc}", file=sys.stderr)
+            continue
+        print(f"SAVED\t{method}\t{saved}")
         return 0
+    if attempted:
+        return 1
 
     print(
-        "NO_LEGAL_OA\t(paywalled; no full text via Zotero / Europe PMC / OpenAlex / OSTI / TDM / CORE)",
+        "NO_LEGAL_OA\t(no candidate located by the configured access routes)",
         file=sys.stderr,
     )
     missing_keys = [

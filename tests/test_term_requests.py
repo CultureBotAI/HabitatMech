@@ -151,6 +151,20 @@ def test_editor_note_drops_zero_count_merge_paths(requests_module):
     assert "Host-associated > Microbial > Dinoflagellates" not in note
 
 
+def test_editor_note_keeps_paths_from_a_source_without_counts(requests_module):
+    row = _request_row("habitatmech:GOLD.example", "fish habitat")
+    doc = {"identifier": row["identifier"], "label": row["requested_label"], "source_attestations": [
+        {"source": "GOLD", "source_path": "Host-associated > Fish",
+         "assertion_count": 5, "assertion_unit": "ORGANISM"},
+        {"source": "BACDIVE", "source_label": "fish scale"},
+    ]}
+    result, = requests_module.build([row], {doc["identifier"]: doc})
+    note = result["editors note"]
+    assert "BACDIVE, GOLD across 2 source concept(s)" in note
+    assert "Host-associated > Fish" in note and "fish scale" in note
+    assert "BACDIVE no count recorded" in note
+
+
 def test_editor_note_keeps_zero_count_paths_when_no_assertions_exist(
     requests_module,
 ):

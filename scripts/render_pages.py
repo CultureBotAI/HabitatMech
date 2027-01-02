@@ -323,6 +323,9 @@ def _build(out_dir: Path, text_map: PreparedTextMap | None) -> None:
         raise SystemExit(f"no records under {HABITATS_DIR}; run `just seed-apply` first")
     decisions = load_decisions()
     excluded_requests = excluded_term_requests()
+    # Renew separately with scripts.refresh_taxonmech_ids. Rendering is offline.
+    pin = REPO_ROOT / "conf" / "taxonmech_ids.txt"
+    taxonmech_ids = {f"NCBITaxon:{n}" for n in pin.read_text(encoding="ascii").splitlines() if n.isdecimal()}
 
     env = Environment(
         loader=FileSystemLoader(str(TEMPLATES_DIR)),
@@ -425,6 +428,7 @@ def _build(out_dir: Path, text_map: PreparedTextMap | None) -> None:
             "taxa": [
                 {
                     "id": t["taxon_id"],
+                    "in_taxonmech": t["taxon_id"] in taxonmech_ids,
                     "label": t.get("taxon_label"),
                     "source": t.get("source", ""),
                     "rank": t.get("rank"),

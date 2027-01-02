@@ -62,7 +62,7 @@ monarch-initiative/dismech.
 ## Authoritative commands
 
 ```bash
-just qc                # every local and CI quality gate
+just qc                # offline quality gates, also run by CI
 just report            # current corpus, grounding and curation statistics
 just test              # unit and corpus-integrity tests
 just validate-all      # closed-schema validation of every record
@@ -80,12 +80,12 @@ consistency, tests, curation-history validation, closed-schema validation, corpu
 reproduction, generated-site, redirect and term-request checks, then the corpus
 report. CI invokes the same runner.
 
-The one gate outside it is id-label correspondence, which resolves ENVO, UBERON,
-FOODON, BTO and PO through OAK; the network download and changing ontology
-releases are isolated in the blocking `label-correspondence` workflow. Run
-`just validate-products` before pushing a grounding change, and `just report-label-drift` to see the whole list without failing.
-What it checks, what it deliberately does not, and the residuals it accepts are
-stated in `conf/id_label_targets.yaml`.
+Two required checks run in separate workflows. `label-correspondence` checks
+identifiers and labels through OAK. Run `just validate-products` before pushing
+a grounding change, or `just report-label-drift` for a report. The targets and
+accepted residuals are in `conf/id_label_targets.yaml`. The `vendored-sync`
+check compares governed files with the pinned claw revision. Run it locally
+with `just check-vendored-sync`.
 
 For an upstream refresh:
 
@@ -160,15 +160,29 @@ inventory; large sources and credentials remain uncommitted.
 
 **Resolve a merge by class, never in bulk.** A merge into a curation branch
 conflicts in two kinds of file at once, and they take opposite treatments.
-Generated artifacts — `README.md`, `pages/`, `data/habitats/`, `RETIRED.tsv`,
-`curation/term_requests/` — take either side and are then *regenerated*; hand
-merging an output is meaningless. Curation inputs — `curation/decisions.tsv`,
-`term_requests.tsv`, `term_requests_excluded.tsv`, `redirects_retracted.tsv` —
-carry rows that exist nowhere else and must be resolved by hand, then staged
-immediately. Never run a blanket `git checkout --ours/--theirs` across a mixed
-conflict set: it reaches the inputs too, and an input that loses rows still
-reproduces a corpus that is internally consistent, in step with its site, and
-green under `just qc` (#219). `just curation-floor` is the check that catches it.
+Regenerate outputs after resolving their inputs. Outputs include `README.md`,
+`pages/`, `data/habitats/<category>/*.yaml`, `data/habitats/RETIRED.tsv`,
+and `curation/term_requests/`. Curation inputs include every table in `INPUTS` in
+`scripts/check_curation_floor.py`, such as `curation/decisions.tsv` and
+`curation/gold_parent_exclusions.tsv`, as well as hand-written overlays in
+`curation/causal_graphs/`. Resolve conflicting input rows by hand and stage
+them immediately. A blanket `git checkout --ours/--theirs` can drop input rows
+while leaving the generated corpus and site consistent with the damaged inputs.
+
+Resolve `data/habitats/PATHS.tsv` by identifier. Compare each side with the
+merge base and keep independent slug assignments and deliberate renames from
+both sides. If both sides renamed the same identifier differently, settle
+which slug to keep before reseeding. Check that each slug occurs only once.
+The seeder preserves existing assignments, so taking one side wholesale can
+silently undo a rename. Reseed with the resolved lockfile and run
+`just verify-corpus`.
+
+Run `just curation-floor` before committing the merge. This gate also runs in
+`just qc`. It requires the working tree to contain every protected identifier
+present at `origin/main`, `HEAD` or `MERGE_HEAD`. After the commit, `HEAD`
+points to the merge and `MERGE_HEAD` is gone. A lost branch-only identifier can
+then escape detection (#219). An identifier still on `origin/main` remains
+protected. A reverted edit that keeps its identifier passes the floor (#221).
 
 **Record the session in `history/`.** Every curation session that changes a
 decision row, a term request, a causal-graph curation or the schema gets an
