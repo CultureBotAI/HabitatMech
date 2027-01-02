@@ -9,7 +9,6 @@ from habitatmech import seed
 PARENTS = {
     "habitatmech:GOLD.2f5a0b5455": ("habitatmech:GOLD.2f5a0b5455", "habitatmech:GOLD.016d1f9e29"),
     "habitatmech:GOLD.c26b92ece6": ("habitatmech:GOLD.c26b92ece6", "habitatmech:GOLD.d63e165267"),
-    "habitatmech:GOLD.1488865daa": ("habitatmech:GOLD.1488865daa", "BTO:0006350"),
     "habitatmech:GOLD.e5017de50f": ("UBERON:0001295", "habitatmech:GOLD.f736cbfbc5"),
     "habitatmech:GOLD.89d01f437a": ("habitatmech:GOLD.89d01f437a", "habitatmech:GOLD.e898437067"),
     "habitatmech:GOLD.9731c6bb13": ("habitatmech:GOLD.9731c6bb13", "ENVO:01001181"),
@@ -20,9 +19,6 @@ SOURCE_PATHS = {
     ),
     "habitatmech:GOLD.c26b92ece6": (
         "Host-associated > Mammals: Human > Endocrine system > Endocrine gland"
-    ),
-    "habitatmech:GOLD.1488865daa": (
-        "Host-associated > Mammals: Human > Benign tumor > Polyps > Endometrial/Uterine"
     ),
     "habitatmech:GOLD.e5017de50f": (
         "Host-associated > Mammals: Human > Reproductive system > Uterus > Endometrium"
@@ -37,7 +33,7 @@ SOURCE_PATHS = {
 RETAINED_PARENTS = {
     "habitatmech:GOLD.2f5a0b5455": ["UBERON:0002368"],
     "habitatmech:GOLD.c26b92ece6": ["UBERON:0002368"],
-    "habitatmech:GOLD.1488865daa": ["NCIT:C3824"],
+    "habitatmech:GOLD.1488865daa": ["NCIT:C3824", "habitatmech:GOLD.bb1e8cd107"],
     "UBERON:0001295": ["UBERON:0019042"],
     "habitatmech:GOLD.89d01f437a": ["ENVO:01001057"],
     "habitatmech:GOLD.9731c6bb13": ["ENVO:01001057"],

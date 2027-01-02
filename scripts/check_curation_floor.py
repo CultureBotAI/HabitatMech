@@ -15,6 +15,9 @@ this catches. Comparison is by identifier, not by line, so reordering, an edited
 note or a reworded decision are all invisible here -- only a disappearance is
 reported.
 
+Document a deliberate disappearance in curation/floor_removals.tsv with its
+input file, identifier, reason and issue number. It applies to that pair only.
+
 That scope is narrower than "the inputs are intact", and the difference has
 already bitten (#221): an unstaged hand-edit reverted by `git checkout -- <file>`
 loses no identifier at all, so this reports clean while four curated rows are
@@ -34,6 +37,7 @@ from __future__ import annotations
 import argparse
 import csv
 import io
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -61,6 +65,23 @@ def _identifiers(text: str, column: str) -> set[str]:
         if (value := (row.get(column) or ""))
         if value.strip()
     }
+
+
+def _documented_removals() -> dict[str, set[str]]:
+    path = REPO_ROOT / "curation/floor_removals.tsv"
+    removals: dict[str, set[str]] = {}
+    with path.open(encoding="utf-8", newline="") as fh:
+        reader = csv.reader(fh, delimiter="\t")
+        if next(reader, None) != ["file", "identifier", "reason", "issue"]:
+            raise SystemExit(f"{path}: expected file, identifier, reason and issue columns")
+        for row in reader:
+            if len(row) != 4 or not all(field.strip() for field in row):
+                raise SystemExit(f"{path}:{reader.line_num}: expected four nonempty fields")
+            file, identifier, _, issue = (field.strip() for field in row)
+            if file not in INPUTS or not re.fullmatch(r"[1-9][0-9]*", issue):
+                raise SystemExit(f"{path}:{reader.line_num}: expected a protected file and issue number")
+            removals.setdefault(file, set()).add(identifier)
+    return removals
 
 
 def _at_revision(revision: str, path: str) -> str | None:
@@ -98,6 +119,7 @@ def check(bases: list[str]) -> int:
         print(f"curation floor: none of {bases} resolves here — not checked")
         return 0
 
+    removals = _documented_removals()
     problems = []
     for path, column in INPUTS.items():
         current = REPO_ROOT / path
@@ -119,6 +141,10 @@ def check(bases: list[str]) -> int:
             )
             continue
         lost = required - _identifiers(current.read_text(encoding="utf-8"), column)
+        documented = lost & removals.get(path, set())
+        if documented:
+            print(f"{path}: documented removal(s): {', '.join(sorted(documented))}")
+            lost -= documented
         if lost:
             shown = ", ".join(sorted(lost)[:8])
             more = f" (and {len(lost) - 8} more)" if len(lost) > 8 else ""
@@ -132,15 +158,13 @@ def check(bases: list[str]) -> int:
         for problem in problems:
             print(f"  {problem}", file=sys.stderr)
         print(
-            "\nIf a row was removed deliberately, say so in the commit message and "
-            "re-run with --allow-loss. If not, it was probably dropped by a merge, "
-            "a rebase or a truncation — recover it before regenerating anything, "
-            "because every generated artifact will reproduce faithfully without it.",
+            "\nRestore accidental losses before regenerating. Record deliberate removals "
+            "in curation/floor_removals.tsv with the file, identifier, reason and issue number.",
             file=sys.stderr,
         )
         return 1
 
-    print(f"curation floor: no identifier lost since {', '.join(live)} "
+    print(f"curation floor: no unlisted identifier lost since {', '.join(live)} "
           "(identity only; an edited or reverted row is not checked here)")
     return 0
 
@@ -150,11 +174,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--base", action="append", dest="bases", metavar="REV",
                         help="revision to compare against; repeatable. "
                              "Default: origin/main, HEAD and MERGE_HEAD.")
-    parser.add_argument("--allow-loss", action="store_true",
-                        help="report losses but do not fail; for a deliberate removal")
     args = parser.parse_args(argv)
-    status = check(args.bases or ["origin/main", "HEAD", "MERGE_HEAD"])
-    return 0 if args.allow_loss else status
+    return check(args.bases or ["origin/main", "HEAD", "MERGE_HEAD"])
 
 
 if __name__ == "__main__":

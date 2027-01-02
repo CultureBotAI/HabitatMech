@@ -7,7 +7,7 @@
 - **Category:** {habitat_category}
 - **Grounding status:** {grounding_status}
 - **Source attestations:** {attestations}
-- **Upstream assertion volume:** {assertions}
+- **Upstream counts by source and unit:** {assertions}
 - **Nearest broader term already on the record:** {parent_terms}
 - **Cross-references upstream suggested:** {xrefs}
 

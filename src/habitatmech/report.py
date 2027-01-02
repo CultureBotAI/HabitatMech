@@ -22,6 +22,14 @@ from pathlib import Path
 
 import yaml
 
+from habitatmech.assertion_counts import (
+    AssertionTotals,
+    assertion_totals,
+    coverage_text,
+    pool,
+    sort_worklist,
+    worklist_sort_key,
+)
 from habitatmech.seed import HABITAT_PREFIXES as _IDENTITY_PREFIXES
 from habitatmech.seed import mint, norm_label, slugify
 
@@ -185,9 +193,7 @@ def _organism_identities(records: list[tuple[Path, dict]]) -> list[tuple]:
     out = []
     for _, doc in records:
         identifier = doc.get("identifier", "")
-        assertions = sum(
-            a.get("assertion_count") or 0 for a in doc.get("source_attestations") or []
-        )
+        assertions = assertion_totals(doc.get("source_attestations"))
         # An identity a curator signed off on is their call; a parent is not,
         # because parents are derived by the seeder from the path and from the
         # ontology's own edges. So REVIEWED exempts the identity and never the
@@ -207,7 +213,7 @@ def _organism_identities(records: list[tuple[Path, dict]]) -> list[tuple]:
             elif _is_process(parent, parents):
                 out.append((assertions, identifier, f"{doc.get('label', '')} -> {parent}",
                             "process"))
-    return sorted(out, reverse=True)
+    return sorted(out, key=lambda r: (worklist_sort_key(r[0]), r[2], r[1], r[3]))
 
 
 def _words(text: str) -> set[str]:
@@ -455,12 +461,10 @@ def _stale_class_sweeps(class_swept: set[str], records: list[tuple[Path, dict]])
                 continue
             tier, candidates, _ = classify(label, by_label, by_synonym)
             if tier != "none" and candidates:
-                assertions = sum(
-                    a.get("assertion_count") or 0 for a in doc.get("source_attestations") or []
-                )
+                assertions = assertion_totals(doc.get("source_attestations"))
                 out.append((assertions, label, candidates[0][0], doc["identifier"]))
                 break
-    return sorted(out, reverse=True)
+    return sorted(out, key=lambda r: (worklist_sort_key(r[0]), r[1], r[3]))
 
 
 def _kg_microbe_ontologies() -> Path | None:
@@ -548,13 +552,11 @@ def _non_habitat_candidates(
             hit = index.get(norm_label(attestation.get("source_label") or ""))
             if not hit:
                 continue
-            assertions = sum(
-                a.get("assertion_count") or 0 for a in doc.get("source_attestations") or []
-            )
+            assertions = assertion_totals(doc.get("source_attestations"))
             out.append((assertions, attestation.get("source_label") or "", hit[2], hit[0],
                         doc["identifier"]))
             break
-    return sorted(out, reverse=True)
+    return sorted(out, key=lambda r: (worklist_sort_key(r[0]), r[1], r[4]))
 
 
 def _compound_path_candidates(
@@ -615,15 +617,13 @@ def _compound_path_candidates(
                 hit = index.get(norm_label(compound))
                 if not hit:
                     continue
-                assertions = sum(
-                    a.get("assertion_count") or 0 for a in doc.get("source_attestations") or []
-                )
+                assertions = assertion_totals(doc.get("source_attestations"))
                 out.append((assertions, " > ".join(steps[-2:]), hit[0], hit[1], identifier))
                 seen.add(identifier)
                 break
             if identifier in seen:
                 break
-    return sorted(out, reverse=True)
+    return sorted(out, key=lambda r: (worklist_sort_key(r[0]), r[1], r[4]))
 
 
 # What HabitatMech contributes that a given ontology does not already name.
@@ -662,7 +662,7 @@ def _same_as_candidates(records: list[tuple[Path, dict]]) -> list[tuple]:
             continue
         attestations = doc.get("source_attestations") or []
         sources = {a["source"] for a in attestations}
-        volume = sum(a.get("assertion_count") or 0 for a in attestations)
+        volume = assertion_totals(attestations)
         by_label[norm_label(doc.get("label", ""))].append((identifier, sources, volume))
 
     out = []
@@ -674,9 +674,9 @@ def _same_as_candidates(records: list[tuple[Path, dict]]) -> list[tuple]:
         # Only a collision ACROSS sources suggests one concept named twice.
         if len({s for _, sources, _ in members for s in sources}) < 2:
             continue
-        out.append((sum(v for _, _, v in members), label,
+        out.append((pool(v for _, _, v in members), label,
                     [(i, sorted(s), v) for i, s, v in members]))
-    return sorted(out, reverse=True)
+    return sorted(out, key=lambda r: (worklist_sort_key(r[0]), r[1]))
 
 
 def _slice_term_labels() -> dict[str, str]:
@@ -817,7 +817,9 @@ def _triad_evidence(
     return sorted(out, key=lambda r: (-r[0], -r[1]))
 
 
-def _coverage_over_ontologies(records: list[tuple[Path, dict]]) -> tuple[Counter, Counter]:
+def _coverage_over_ontologies(
+    records: list[tuple[Path, dict]],
+) -> tuple[Counter, dict[str, list[AssertionTotals]]]:
     """Split the corpus by whether an ontology already names each concept.
 
     Two numbers fall out and they answer different questions:
@@ -835,10 +837,10 @@ def _coverage_over_ontologies(records: list[tuple[Path, dict]]) -> tuple[Counter
     contribution by 667 records.
     """
     kinds: Counter = Counter()
-    assertions: Counter = Counter()
+    assertions: dict[str, list[AssertionTotals]] = defaultdict(list)
     for _, doc in records:
         identifier = doc.get("identifier", "")
-        volume = sum(a.get("assertion_count") or 0 for a in doc.get("source_attestations") or [])
+        volume = assertion_totals(doc.get("source_attestations"))
         if not identifier.startswith("habitatmech:"):
             kind = "named_by_envo" if identifier.startswith("ENVO:") else "named_by_other_obo"
         else:
@@ -852,7 +854,7 @@ def _coverage_over_ontologies(records: list[tuple[Path, dict]]) -> tuple[Counter
             else:
                 kind = "unnamed"
         kinds[kind] += 1
-        assertions[kind] += volume
+        assertions[kind].append(volume)
     return kinds, assertions
 
 
@@ -877,10 +879,12 @@ def _mapping_cohorts(decided: set[str]) -> tuple[Counter, int, list[tuple]]:
 
     # Invert each source's own join so a mapping row can name the minted
     # identifiers a decision would have to key on. Value is (minted id, volume).
-    by_key: dict[str, list[tuple[str, int]]] = defaultdict(list)
+    by_key: dict[str, list[tuple[str, AssertionTotals]]] = defaultdict(list)
     with sources_path.open(newline="", encoding="utf-8") as fh:
         for row in csv.DictReader(fh, delimiter="\t"):
-            entry = (mint("BACDIVE", row["bacdive_id"]), int(row.get("strain_count") or 0))
+            entry = (mint("BACDIVE", row["bacdive_id"]), assertion_totals([{"source": "BACDIVE",
+                     "assertion_count": int(row["strain_count"]) if row.get("strain_count") else None,
+                     "assertion_unit": "STRAIN"}]))
             for key in (norm_label(row["label"]), norm_label(row["source_slug"])):
                 if key:
                     by_key[key].append(entry)
@@ -891,7 +895,8 @@ def _mapping_cohorts(decided: set[str]) -> tuple[Counter, int, list[tuple]]:
                 if key:
                     by_key[key].append((
                         mint("GOLD", row["canonical_path"]),
-                        int(row.get("total_assertions") or 0),
+                        assertion_totals([{"source": "GOLD", "assertion_unit": "ORGANISM",
+                                           "assertion_count": int(row.get("organism_count") or 0) or None}]),
                     ))
 
     counts: Counter = Counter()
@@ -922,7 +927,7 @@ def _mapping_cohorts(decided: set[str]) -> tuple[Counter, int, list[tuple]]:
                     volume, cohort,
                     row["subject_label"], target, row["object_label"], identifier,
                 ))
-    return counts, risky, sorted(backlog, reverse=True)
+    return counts, risky, sorted(backlog, key=lambda r: (not r[0], worklist_sort_key(r[1]), r[3], r[-1]))
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -988,10 +993,10 @@ def main(argv: list[str] | None = None) -> int:
     # An ungrounded record that a curator has confirmed is a term request;
     # one nobody has looked at yet is backlog. Reporting them together hides
     # all the progress and all the remaining work at once.
-    term_requests: list[tuple[int, str, str]] = []
-    class_swept: list[tuple[int, str, str]] = []
-    undecided: list[tuple[int, str, str]] = []
-    source_totals: dict[str, int] = defaultdict(int)
+    term_requests: list[tuple[AssertionTotals, str, str]] = []
+    class_swept: list[tuple[AssertionTotals, str, str]] = []
+    undecided: list[tuple[AssertionTotals, str, str]] = []
+    record_totals: list[AssertionTotals] = []
     rows = []
 
     for path, doc in records:
@@ -1007,11 +1012,8 @@ def main(argv: list[str] | None = None) -> int:
             by_source[source] += 1
         corroboration[len(sources)] += 1
 
-        assertions = 0
-        for attestation in attestations:
-            count = attestation.get("assertion_count") or 0
-            assertions += count
-            source_totals[attestation.get("source", "?")] += count
+        assertions = assertion_totals(attestations)
+        record_totals.append(assertions)
 
         for field in ("definition", "environmental_parameters", "characteristic_taxa",
                       "parent_habitats", "causal_graphs", "evidence"):
@@ -1037,7 +1039,7 @@ def main(argv: list[str] | None = None) -> int:
                 "mapping_status": doc.get("mapping_status", ""),
                 "sources": "|".join(sources),
                 "source_count": len(sources),
-                "assertion_total": assertions,
+                "assertions_by_source_unit": assertions.text(),
                 "has_definition": bool(doc.get("definition")),
                 "n_parents": len(doc.get("parent_habitats") or []),
                 "n_parameters": len(doc.get("environmental_parameters") or []),
@@ -1060,30 +1062,29 @@ def main(argv: list[str] | None = None) -> int:
 
     print("\n=== upstream assertions behind the corpus ===")
     print("  (counts are per-source units and are NOT summable across sources)")
-    for source, count in sorted(source_totals.items(), key=lambda kv: -kv[1]):
-        print(f"  {source:22s} {count:9d}")
+    print(f"  {coverage_text(record_totals)}")
 
     if term_requests:
-        term_requests.sort(reverse=True)
+        term_requests = sort_worklist(term_requests)
         print(f"\n=== ENVO term requests: {len(term_requests)} examined individually ===")
         print("  (a curator read these and confirmed no term fits)")
         for assertions, label, identifier in term_requests[: args.ungrounded_top or len(term_requests)]:
-            print(f"  {assertions:8d}  {label[:52]:52s}  {identifier}")
+            print(f"  {assertions}  {label[:52]:52s}  {identifier}")
 
     if class_swept:
-        class_swept.sort(reverse=True)
-        total_assertions = sum(a for a, _, _ in class_swept)
-        print(f"\n=== class-level sweep: {len(class_swept)} ungrounded, {total_assertions} assertions ===")
+        class_swept = sort_worklist(class_swept)
+        total_assertions = coverage_text(a for a, _, _ in class_swept)
+        print(f"\n=== class-level sweep: {len(class_swept)} ungrounded, {total_assertions} ===")
         print("  (no term matched by any lexical route, but nobody read them one by one —")
         print("   they do NOT count as REVIEWED. `just worklist` ranks them for real curation.)")
         for assertions, label, identifier in class_swept[: args.ungrounded_top]:
-            print(f"  {assertions:8d}  {label[:52]:52s}  {identifier}")
+            print(f"  {assertions}  {label[:52]:52s}  {identifier}")
 
     if args.ungrounded_top and undecided:
-        undecided.sort(reverse=True)
+        undecided = sort_worklist(undecided)
         print(f"\n=== top {args.ungrounded_top} wholly UNDECIDED ungrounded records ===")
         for assertions, label, identifier in undecided[: args.ungrounded_top]:
-            print(f"  {assertions:8d}  {label[:52]:52s}  {identifier}")
+            print(f"  {assertions}  {label[:52]:52s}  {identifier}")
 
     cohorts, risky_total, cohort_backlog = _mapping_cohorts(item_decided)
     if cohorts:
@@ -1104,12 +1105,12 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  ({identity} would become a record's identity and rank first; the rest are")
         print("   kept only as an xref. The gap to the cohort total is rows already decided")
         print("   per-item, or naming a subject neither BacDive nor GOLD brings into this")
-        print(f"   corpus. Volume is strains for BacDive, assertions for GOLD. Showing {shown}.)")
+        print(f"   corpus. Volume is strains for BacDive, organisms for GOLD. Showing {shown}.)")
         for is_identity, strains, cohort, subject, target, label, identifier in (
             cohort_backlog[: args.ungrounded_top]
         ):
             flag = "id " if is_identity else "   "
-            print(f"  {flag}{strains:7d}  {cohort:8s} {subject[:26]:26s} -> {target:18s} "
+            print(f"  {flag}{strains}  {cohort:8s} {subject[:26]:26s} -> {target:18s} "
                   f"{label[:26]:26s} {identifier}")
 
     # The same idea one level in: not what upstream mapped, but what the
@@ -1127,7 +1128,7 @@ def main(argv: list[str] | None = None) -> int:
             grounding_counts[cohort] += 1
             if cohort in GROUNDING_RISK and doc.get("mapping_status") != "REVIEWED":
                 grounding_backlog.append((
-                    attestation.get("assertion_count") or 0, cohort, source_label,
+                    assertion_totals([attestation]), cohort, source_label,
                     identifier, doc.get("label", ""),
                 ))
     if grounding_counts:
@@ -1144,12 +1145,12 @@ def main(argv: list[str] | None = None) -> int:
         # Printed even when empty, like the screens below it. A section that
         # disappears once it is clean reads as "not run" rather than "nothing
         # to report", and this is the cohort whose emptiness is the result.
-        grounding_backlog.sort(reverse=True)
+        grounding_backlog.sort(key=lambda r: (worklist_sort_key(r[0]), r[2], r[3]))
         print(f"\n=== {len(grounding_backlog)} risky groundings not yet reviewed ===")
         for assertions, cohort, source_label, identifier, label in (
             grounding_backlog[: args.ungrounded_top]
         ):
-            print(f"  {assertions:7d}  {cohort:8s} {source_label[:24]:24s} -> "
+            print(f"  {assertions}  {cohort:8s} {source_label[:24]:24s} -> "
                   f"{label[:32]:32s} {identifier}")
         if not grounding_backlog:
             print("  none — every disjoint or narrowed grounding has been read")
@@ -1160,7 +1161,7 @@ def main(argv: list[str] | None = None) -> int:
     print("   used — so the claim is checked by the code that made it. Vendoring an")
     print("   ontology makes that negative stale and nothing else re-checks it.)")
     for assertions, label, found, identifier in stale[: args.ungrounded_top or None]:
-        print(f"  {assertions:8d}  {label[:28]:28s} -> {found:18s} {identifier}")
+        print(f"  {assertions}  {label[:28]:28s} -> {found:18s} {identifier}")
     if not stale:
         print("  none — every sweep still lands in the tier it claimed")
 
@@ -1178,7 +1179,7 @@ def main(argv: list[str] | None = None) -> int:
         print("   RANKS — the path overturns roughly half: \"White\" under Muscles is white")
         print("   muscle tissue, not PATO's *white*.)")
         for assertions, label, kind, term_id, identifier in nonhab[: args.ungrounded_top or None]:
-            print(f"  {assertions:7d}  {label[:24]:24s} = {kind:32s} {term_id:16s} {identifier}")
+            print(f"  {assertions}  {label[:24]:24s} = {kind:32s} {term_id:16s} {identifier}")
         if not nonhab:
             print("  none — no swept concept's label names a chemical, organism or quality")
 
@@ -1188,8 +1189,8 @@ def main(argv: list[str] | None = None) -> int:
     print("   sources naming one habitat nothing names produce two permanent records.")
     print("   A shared label is evidence, not proof — decide with SAME_AS after reading.)")
     for volume, label, members in same_as[: args.ungrounded_top or None]:
-        print(f"  {volume:7d}  {label[:34]:34s} "
-              f"{[(i.split('.')[0].replace('habitatmech:', ''), v) for i, _s, v in members]}")
+        print(f"  {volume}  {label[:34]:34s} "
+              f"{[(i.split('.')[0].replace('habitatmech:', ''), v.text()) for i, _s, v in members]}")
     if not same_as:
         print("  none — no novel label is shared across sources")
 
@@ -1288,7 +1289,7 @@ def main(argv: list[str] | None = None) -> int:
     print("\n=== what HabitatMech adds over the ontologies it grounds to ===")
     for key, why in COVERAGE_KINDS:
         print(f"  {kinds[key]:5d} ({100 * kinds[key] / total:4.1f}%)  "
-              f"{kind_assertions[key]:7d} assertions   {why}")
+              f"{coverage_text(kind_assertions[key])}   {why}")
     print(f"\n  new over ENVO:              {new_over_envo:5d} of {total} "
           f"({100 * new_over_envo / total:.1f}%) — concepts ENVO has no term for")
     print(f"  new over every vendored OBO:{novel:6d} of {total} "
@@ -1303,7 +1304,7 @@ def main(argv: list[str] | None = None) -> int:
     print("   of a path: \"Hyaline\" under Cartilage is hyaline cartilage, and on its own")
     print("   it finds PATO's *transparent*. Ranks candidates; each still needs reading.)")
     for assertions, path, term_id, label, identifier in compound[: args.ungrounded_top or None]:
-        print(f"  {assertions:8d}  {path[:30]:30s} -> {term_id:16s} {label[:28]:28s} {identifier}")
+        print(f"  {assertions}  {path[:30]:30s} -> {term_id:16s} {label[:28]:28s} {identifier}")
     if not compound:
         print("  none — no swept concept's parent+leaf compound matches a habitat term")
 
@@ -1343,7 +1344,7 @@ def main(argv: list[str] | None = None) -> int:
     print("   NCIT:C77916 really is labelled Protozoa — so it is asked of the")
     print("   ontology's own ancestry instead, vendored by #46.)")
     for assertions, identifier, label, where in organism[: args.ungrounded_top or None]:
-        print(f"  {assertions:8d}  [{where:8s}] {label[:44]:44s} {identifier}")
+        print(f"  {assertions}  [{where:8s}] {label[:44]:44s} {identifier}")
     if not organism:
         print("  none — the class is currently empty, and stays visible if it refills")
 

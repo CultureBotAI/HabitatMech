@@ -10,7 +10,6 @@ POLYP = "habitatmech:GOLD.2c26547de4"
 STONE_SOURCE = "habitatmech:GOLD.c245efd1e3"
 STONE = "NCIT:C26707"
 PARENTS = {
-    POLYP: "BTO:0006350",
     STONE_SOURCE: "habitatmech:GOLD.20fae79b01",
 }
 
@@ -20,7 +19,6 @@ def test_bladder_issue_links_exclude_prose_punctuation():
     decisions = seed.load_decisions(seed.DECISIONS_PATH)
     template = Environment(autoescape=True).from_string("{{ notes|urlize }}")
     for notes, number in [
-        (parents[POLYP].notes, 2181),
         (parents[STONE_SOURCE].notes, 2182),
         (decisions[POLYP].notes, 2181),
     ]:
@@ -62,8 +60,8 @@ def test_bladder_repairs_preserve_unrelated_corpus_and_source_evidence(monkeypat
         }
         assert after[key]["mapping_status"] == "REVIEWED"
 
-    assert before[POLYP]["parent_habitats"] == ["BTO:0006350", "UBERON:0001255"]
-    assert not after[POLYP].get("parent_habitats")
+    assert before[POLYP]["parent_habitats"] == ["UBERON:0001255", "habitatmech:GOLD.bb1e8cd107"]
+    assert after[POLYP]["parent_habitats"] == ["habitatmech:GOLD.bb1e8cd107"]
     assert after[POLYP]["xrefs"] == ["UBERON:0001255"]
     assert after[POLYP]["grounding_status"] == "UNGROUNDED"
     assert after[POLYP]["source_attestations"] == [
@@ -79,9 +77,9 @@ def test_bladder_repairs_preserve_unrelated_corpus_and_source_evidence(monkeypat
     assert new_seed == {
         **old_seed, "changes": old_seed["changes"].replace("NARROW", "UNGROUNDED"),
     }
-    assert len(after[POLYP]["curation_history"]) == 3
+    assert len(after[POLYP]["curation_history"]) == 2
     assert {e["action"] for e in after[POLYP]["curation_history"]} >= {
-        "CONFIRM_UNGROUNDED", "SOURCE_PARENT_EXCLUDED",
+        "CONFIRM_UNGROUNDED", "SEEDED_FROM_SOURCES",
     }
 
     assert before[STONE]["parent_habitats"] == ["NCIT:C26905", PARENTS[STONE_SOURCE]]

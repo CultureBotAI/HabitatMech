@@ -34,6 +34,7 @@
 
 <h1>AIR</h1>
 <p class="lede">7 habitat records. Atmospheric and aerosol environments.</p>
+<p class="meta">We rank habitats by count within each source for this category, then sort by each habitat’s best rank, breaking ties by source (GOLD, BacDive, Madin, PREGO) and then by name.</p>
 <p class="meta">The source path is shown because a record's label is only the last
 step of it: "Cattle barn" under Air is the air sampled in a cattle barn, not the
 barn. The category prefix is trimmed off it, and the identifier lives on each
@@ -76,8 +77,8 @@ record's own page — the link already carries it.</p>
     <div class="facet-group">
       <label class="facet-label" for="sort-select">Sort order</label>
       <select id="sort-select" class="facet-select" name="sort" aria-label="Sort habitat records">
-        <option value="assertions-desc">Assertions (high–low)</option>
-        <option value="assertions-asc">Assertions (low–high)</option>
+        <option value="assertions-desc">Best source rank</option>
+        <option value="assertions-asc">Reverse best source rank</option>
         <option value="label-asc">Habitat name (A–Z)</option>
         <option value="label-desc">Habitat name (Z–A)</option>
         <option value="grounding-asc">Grounding status (A–Z)</option>
@@ -131,55 +132,55 @@ record's own page — the link already carries it.</p>
     <div class="table-scroll" role="region" tabindex="0" aria-label="AIR habitats">
     <table id="tbl">
       <caption>AIR habitats</caption>
-      <thead><tr><th scope="col">Habitat</th><th scope="col">Source path</th><th scope="col">Grounding</th><th scope="col" class="num">Assertions</th><th scope="col">Sources</th></tr></thead>
+      <thead><tr><th scope="col">Habitat</th><th scope="col">Source path</th><th scope="col">Grounding</th><th scope="col" class="num">Counts by source and unit</th><th scope="col">Sources</th></tr></thead>
       <tbody>
-      <tr data-vector="+--">
+      <tr data-vector="+--" data-rank="1">
         <td><a href="../habitats/air-envo-00002005.html">air</a><br><small class="vector-text">+Parent −Term −Alias</small></td>
         <td class="meta">Environmental &gt; Air</td>
         <td><span class="pill">EXACT</span></td>
-        <td class="num">2821</td>
+        <td class="num">GOLD 397 ORGANISM, PREGO 2424 TAXON</td>
         <td class="meta">GOLD, PREGO</td>
       </tr>
-      <tr data-vector="+-+">
+      <tr data-vector="+-+" data-rank="22">
         <td><a href="../habitats/indoor-air-habitatmech-gold-40979f5751.html">indoor air</a><br><small class="vector-text">+Parent −Term +Alias</small></td>
         <td class="meta">Environmental &gt; Air &gt; Indoor Air</td>
         <td><span class="pill warn">UNGROUNDED</span></td>
-        <td class="num">72</td>
+        <td class="num">GOLD 72 ORGANISM</td>
         <td class="meta">GOLD</td>
       </tr>
-      <tr data-vector="+-+">
+      <tr data-vector="+-+" data-rank="42">
         <td><a href="../habitats/outdoor-air-habitatmech-gold-d263dfb09c.html">outdoor air</a><br><small class="vector-text">+Parent −Term +Alias</small></td>
         <td class="meta">Environmental &gt; Air &gt; Outdoor Air</td>
         <td><span class="pill warn">UNGROUNDED</span></td>
-        <td class="num">42</td>
+        <td class="num">GOLD 42 ORGANISM</td>
         <td class="meta">GOLD</td>
       </tr>
-      <tr data-vector="+-+">
+      <tr data-vector="+-+" data-rank="62">
         <td><a href="../habitats/cattle-barn-air-habitatmech-gold-45d21e5d2f.html">cattle barn air</a><br><small class="vector-text">+Parent −Term +Alias</small></td>
         <td class="meta">Environmental &gt; Air &gt; Indoor Air &gt; Cattle barn</td>
         <td><span class="pill warn">UNGROUNDED</span></td>
-        <td class="num">5</td>
+        <td class="num">GOLD 5 ORGANISM</td>
         <td class="meta">GOLD</td>
       </tr>
-      <tr data-vector="+-+">
+      <tr data-vector="+-+" data-rank="80">
         <td><a href="../habitats/poultry-house-air-habitatmech-gold-8a960b7130.html">poultry house air</a><br><small class="vector-text">+Parent −Term +Alias</small></td>
         <td class="meta">Environmental &gt; Air &gt; Indoor Air &gt; Poultry farm</td>
         <td><span class="pill warn">UNGROUNDED</span></td>
-        <td class="num">3</td>
+        <td class="num">GOLD 3 ORGANISM</td>
         <td class="meta">GOLD</td>
       </tr>
-      <tr data-vector="+-+">
+      <tr data-vector="+-+" data-rank="97">
         <td><a href="../habitats/composting-facility-indoor-air-habitatmech-gold-228c68bdf2.html">composting facility indoor air</a><br><small class="vector-text">+Parent −Term +Alias</small></td>
         <td class="meta">Environmental &gt; Air &gt; Indoor Air &gt; Composting facility</td>
         <td><span class="pill warn">UNGROUNDED</span></td>
-        <td class="num">1</td>
+        <td class="num">GOLD 1 ORGANISM</td>
         <td class="meta">GOLD</td>
       </tr>
-      <tr data-vector="+-+">
+      <tr data-vector="+-+" data-rank="3070">
         <td><a href="../habitats/poultry-litter-bioaerosol-habitatmech-gold-6c54e5b602.html">poultry litter bioaerosol</a><br><small class="vector-text">+Parent −Term +Alias</small></td>
         <td class="meta">Environmental &gt; Air &gt; Indoor Air &gt; Poultry farm &gt; Poultry litter bioaerosol</td>
         <td><span class="pill warn">UNGROUNDED</span></td>
-        <td class="num">0</td>
+        <td class="num">no organisms in GOLD&#39;s organism tally</td>
         <td class="meta">GOLD</td>
       </tr>
       </tbody>
@@ -250,8 +251,8 @@ function habitatContentFilters(onChange) {
     get available() { return Boolean(facets && complete); },
     rows(data, expected) {
       if (!Array.isArray(data) || data.length !== expected ||
-          !data.every(row => Array.isArray(row) && row.length >= 6 &&
-          [0, 1, 2, 3, 5].every(i => typeof row[i] === 'string') && Number.isFinite(row[4]))) {
+          !data.every(row => Array.isArray(row) && row.length >= 8 &&
+          [0, 1, 2, 3, 4, 5].every(i => typeof row[i] === 'string') && Number.isInteger(row[7]) && row[7] >= 0)) {
         throw new HabitatIndexMismatch('Incompatible category index.');
       }
       return data;
@@ -371,8 +372,8 @@ function habitatContentFilters(onChange) {
       hits.sort(function (a, b) {
         if (sortVal === 'label-asc') return String(a[0]).localeCompare(String(b[0]));
         if (sortVal === 'label-desc') return String(b[0]).localeCompare(String(a[0]));
-        if (sortVal === 'grounding-asc') return String(a[3]).localeCompare(String(b[3])) || (Number(b[4]) - Number(a[4]));
-        if (sortVal === 'assertions-asc') return (Number(a[4]) - Number(b[4])) || String(a[0]).localeCompare(String(b[0]));
+        if (sortVal === 'grounding-asc') return String(a[3]).localeCompare(String(b[3])) || (a[7] - b[7]);
+        if (sortVal === 'assertions-asc') return (b[7] - a[7]) || String(a[0]).localeCompare(String(b[0]));
         return 0;
       });
     }
@@ -391,7 +392,7 @@ function habitatContentFilters(onChange) {
     index = [].slice.call(body.querySelectorAll('tr')).map(function (tr) {
       var td = tr.querySelectorAll('td'), a = tr.querySelector('a');
       return [a.textContent, a.getAttribute('href').replace(/.*\/|\.html$/g, ''),
-              td[1].textContent, td[2].textContent, Number(td[3].textContent), td[4].textContent, tr.dataset.vector];
+              td[1].textContent, td[2].textContent, td[3].textContent, td[4].textContent, tr.dataset.vector, Number(tr.dataset.rank)];
     });
     index = content.rows(index, Number(box.dataset.total));
     content.assessVectors(index);

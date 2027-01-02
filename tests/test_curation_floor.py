@@ -33,6 +33,9 @@ def repo(tmp_path):
     tsv = tmp_path / "curation" / "term_requests.tsv"
     tsv.write_text("identifier\trequested_label\nhabitatmech:A\ta\nhabitatmech:B\tb\n",
                    encoding="utf-8")
+    (tmp_path / "curation/floor_removals.tsv").write_text(
+        "file\tidentifier\treason\tissue\n", encoding="utf-8",
+    )
     git("add", "-A")
     git("commit", "-qm", "first")
     return tmp_path, tsv
@@ -105,13 +108,48 @@ def test_external_xrefs_are_protected_by_term_id(repo):
     assert "NCBITaxon:6340" in done.stderr, done.stderr
 
 
-def test_allow_loss_reports_but_does_not_fail(repo):
-    """A curator removing a row deliberately needs an exit that is not a wall."""
+def test_only_the_listed_file_and_identifier_can_disappear(repo):
+    cwd, tsv = repo
+    ledger = cwd / "curation/floor_removals.tsv"
+    with ledger.open("a", encoding="utf-8") as fh:
+        fh.write("curation/term_requests.tsv\thabitatmech:B\tRetired test request\t2171\n")
+
+    other = cwd / "curation/gold_parent_exclusions.tsv"
+    other.write_text("identifier\nhabitatmech:B\n", encoding="utf-8")
+    subprocess.run(["git", "add", "curation"], cwd=cwd, check=True)
+    subprocess.run(["git", "commit", "-qm", "record a deliberate removal"], cwd=cwd, check=True)
+
+    tsv.write_text("identifier\trequested_label\nhabitatmech:A\ta\n", encoding="utf-8")
+    done = run(cwd, "--base", "HEAD")
+    assert done.returncode == 0, done.stderr
+    assert "habitatmech:B" in done.stdout
+
+    # Lose a second row in the listed file, and the listed ID in another file.
+    tsv.write_text("identifier\trequested_label\n", encoding="utf-8")
+    other.write_text("identifier\n", encoding="utf-8")
+    done = run(cwd, "--base", "HEAD")
+    assert done.returncode == 1
+    failures = [line for line in done.stderr.splitlines() if "gone now" in line]
+    assert len(failures) == 2
+    assert any("term_requests.tsv" in line and line.endswith("habitatmech:A") for line in failures)
+    assert any("gold_parent_exclusions.tsv" in line and line.endswith("habitatmech:B") for line in failures)
+
+
+def test_blanket_allow_loss_cannot_pass_an_unlisted_removal(repo):
     cwd, tsv = repo
     tsv.write_text("identifier\trequested_label\nhabitatmech:A\ta\n", encoding="utf-8")
-    done = run(cwd, "--allow-loss", "--base", "HEAD")
-    assert done.returncode == 0
-    assert "habitatmech:B" in done.stderr, done.stderr
+    assert run(cwd, "--allow-loss", "--base", "HEAD").returncode != 0
+
+
+@pytest.mark.parametrize("reason, issue", [("", "2171"), ("Retired test request", "unknown")])
+def test_a_removal_needs_a_reason_and_issue_number(repo, reason, issue):
+    cwd, tsv = repo
+    ledger = cwd / "curation/floor_removals.tsv"
+    with ledger.open("a", encoding="utf-8") as fh:
+        fh.write(f"curation/term_requests.tsv\thabitatmech:B\t{reason}\t{issue}\n")
+    tsv.write_text("identifier\trequested_label\nhabitatmech:A\ta\n", encoding="utf-8")
+    done = run(cwd, "--base", "HEAD")
+    assert done.returncode != 0 and "floor_removals.tsv:2" in done.stderr
 
 
 @pytest.mark.parametrize("table", [

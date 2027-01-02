@@ -16,7 +16,6 @@ PARENTS = {
     "habitatmech:GOLD.98bf2e4e7d": "habitatmech:GOLD.56e0776270",
     "habitatmech:GOLD.aea4a5fe91": "UBERON:0013211",
     "habitatmech:GOLD.77cb05c27a": "habitatmech:GOLD.dc86c8917c",
-    "habitatmech:GOLD.e30a9eb98c": "BTO:0006350",
 }
 RESOLVED = {
     "habitatmech:GOLD.66d6a3a57a": "ENVO:02000008",
@@ -53,7 +52,7 @@ def test_context_parent_repairs_preserve_the_complete_corpus(monkeypatch):
         before = {c.identifier: seed.build_document(c) for c in seed.build_corpus().concepts}
 
     expected = {RESOLVED.get(key, key) for key in PARENTS}
-    assert len(expected) == 12
+    assert len(expected) == 11
     assert before.keys() == after.keys()
     assert {key for key in before if before[key] != after[key]} == expected
     for key in expected:
@@ -89,5 +88,6 @@ def test_context_parent_repairs_preserve_the_complete_corpus(monkeypatch):
     assert after["habitatmech:GOLD.6a1f882bb7"]["grounding_status"] == "NOT_APPLICABLE"
     assert after["habitatmech:GOLD.98bf2e4e7d"]["xrefs"] == ["UBERON:0006967"]
     assert after["habitatmech:GOLD.e30a9eb98c"]["grounding_status"] == "UNGROUNDED"
-    assert after["BTO:0006350"] == before["BTO:0006350"]
+    assert "BTO:0006350" not in after
+    assert after["habitatmech:GOLD.e30a9eb98c"]["parent_habitats"] == ["habitatmech:GOLD.bb1e8cd107"]
     assert {c.identifier: seed.build_document(c) for c in seed.build_corpus().concepts} == after

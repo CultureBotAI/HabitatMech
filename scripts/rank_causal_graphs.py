@@ -11,6 +11,8 @@ from typing import Any
 
 import yaml
 
+from habitatmech.assertion_counts import assertion_totals
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 HABITATS_DIR = REPO_ROOT / "data" / "habitats"
 
@@ -69,16 +71,14 @@ def _pct(numerator: int, denominator: int) -> int:
     return round(100 * numerator / denominator)
 
 
-def _assertion_total(doc: dict[str, Any]) -> int:
-    return sum(a.get("assertion_count") or 0 for a in doc.get("source_attestations") or [])
-
-
 def opportunity_score(doc: dict[str, Any]) -> int:
     """Estimate how much a graph would add, independent of current graph quality."""
     source_count = len({a.get("source") for a in doc.get("source_attestations") or []})
     parameter_count = len(doc.get("environmental_parameters") or [])
     taxon_count = len(doc.get("characteristic_taxa") or [])
-    assertion_credit = min(_assertion_total(doc) // 100, 40)
+    # A scalar score needs a fixed unit. Source breadth is already credited above.
+    totals = assertion_totals(doc.get("source_attestations"))
+    assertion_credit = min((totals.get("GOLD", "ORGANISM") or 0) // 100, 40)
     parameter_credit = min(parameter_count * 4, 32)
     taxon_credit = min(taxon_count, 16)
     return min(100, source_count * 8 + assertion_credit + parameter_credit + taxon_credit)

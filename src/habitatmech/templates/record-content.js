@@ -60,8 +60,8 @@ function habitatContentFilters(onChange) {
     get available() { return Boolean(facets && complete); },
     rows(data, expected) {
       if (!Array.isArray(data) || data.length !== expected ||
-          !data.every(row => Array.isArray(row) && row.length >= 6 &&
-          [0, 1, 2, 3, 5].every(i => typeof row[i] === 'string') && Number.isFinite(row[4]))) {
+          !data.every(row => Array.isArray(row) && row.length >= 8 &&
+          [0, 1, 2, 3, 4, 5].every(i => typeof row[i] === 'string') && Number.isInteger(row[7]) && row[7] >= 0)) {
         throw new HabitatIndexMismatch('Incompatible category index.');
       }
       return data;
