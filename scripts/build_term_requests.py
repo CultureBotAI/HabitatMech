@@ -235,11 +235,11 @@ def validate(requests: list[dict], corpus: dict[str, dict],
 
 def _source_attestations_for_editor_note(doc: dict) -> list[dict]:
     attestations = doc.get("source_attestations") or []
-    asserted = [
+    counted_sources = {a["source"] for a in attestations if (a.get("assertion_count") or 0) > 0}
+    return [
         a for a in attestations
-        if (a.get("assertion_count") or 0) > 0
+        if a["source"] not in counted_sources or (a.get("assertion_count") or 0) > 0
     ]
-    return asserted or attestations
 
 
 def _source_paths_for_editor_note(attestations: list[dict]) -> list[str]:

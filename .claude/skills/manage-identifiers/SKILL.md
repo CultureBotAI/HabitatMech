@@ -125,20 +125,26 @@ that it exists is not.
 
 ## This repository's scheme
 
-- **Scheme**: Upstream-first (`ENVO:<digits>`) with minted fallback (`HabitatMech:NNNNNN`)
-- **Identity slot**: `identifier` (`identifier: true` on `HabitatRecord`)
+The identity slot is `HabitatRecord.identifier`. When an ontology term supplies
+the habitat identity, the record uses its CURIE directly, for example
+`ENVO:00001998` for soil. The schema accepts CURIEs from multiple ontologies,
+including UBERON, FOODON and BTO. A broader parent or a cross-reference alone
+does not supply the record identity.
 
-HabitatMech uses the **upstream-first** scheme anchored to the Environment Ontology (ENVO):
+For a source concept that keeps its own identity, use `mint(kind, key)` in
+`src/habitatmech/seed.py`. It returns `habitatmech:<SOURCE>.<digest>`, where
+the digest is the first ten lowercase hexadecimal digits of SHA-1 over the
+UTF-8 bytes of `kind:key`. GOLD uses the canonical source path as the key.
+For example, `mint("GOLD", "Environmental > Terrestrial > Soil > Tundra")`
+returns `habitatmech:GOLD.d808a23d62`. Reuse that assigned source identity
+when separating tundra soil from another record.
 
-- **Identity slot**: `identifier` on `HabitatRecord` (`pattern: ^(ENVO:[0-9]{7,8}|HabitatMech:[0-9]{6})$`).
-- **When ENVO has an exact habitat term**: `identifier` is `ENVO:<digits>` and `grounding_status` is `ENVO_EXACT`.
-- **When ENVO lacks the specific microbial habitat**: `identifier` is minted as `HabitatMech:NNNNNN` (6-digit zero-padded), `grounding_status` is `MINTED`, and the allocation is tracked in `curation/minted_identifiers.tsv`.
-- **Validation commands**:
-  ```bash
-  just validate-strict
-  just verify-corpus
-  ```
-- **Worked example**: `identifier: ENVO:00002030` (aquatic biome) or `identifier: HabitatMech:000001` (tracked in `curation/minted_identifiers.tsv`).
+Record grounding separately in `grounding_status`. The schema allows `EXACT`,
+`BROAD`, `NARROW`, `CLOSE`, `UNGROUNDED` and `NOT_APPLICABLE`. The tundra
+soil record uses `UNGROUNDED`. Run `just validate-all` for the schema,
+`just test` for identifier format and uniqueness, and `just verify-corpus`
+to check that the seeder reproduces the records.
+
 ## Related
 
 - `kg-microbe-skills check` validates that every path and sibling-skill

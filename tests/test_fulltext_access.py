@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import io
 import sqlite3
 import sys
 from contextlib import closing
 from pathlib import Path
+from urllib.error import HTTPError
 
 import pytest
 
@@ -125,9 +127,7 @@ def test_try_osti_extracts_fulltext_href(monkeypatch: pytest.MonkeyPatch) -> Non
             }
         ],
     )
-    assert (
-        fulltext_access.try_osti("10.2172/1999999") == "https://www.osti.gov/servlets/purl/1999999"
-    )
+    assert fulltext_access.try_osti("10.2172/1999999") == "https://www.osti.gov/servlets/purl/1999999"
 
 
 def test_try_springer_tdm_does_not_leak_api_key_in_returned_url(
@@ -171,8 +171,7 @@ def test_try_elsevier_tdm_requires_body_elements(monkeypatch: pytest.MonkeyPatch
     )
     hit = fulltext_access.try_elsevier_tdm("10.1016/j.biortech.2026.134417")
     expected_url = (
-        "https://api.elsevier.com/content/article/doi/"
-        "10.1016/j.biortech.2026.134417?httpAccept=text/xml"
+        "https://api.elsevier.com/content/article/doi/10.1016/j.biortech.2026.134417?httpAccept=text/xml"
     )
     assert hit == expected_url
 
@@ -202,9 +201,7 @@ def test_fetch_to_staging_rejects_references_cache(tmp_path: Path) -> None:
         )
 
 
-def test_fetch_to_staging_attaches_tdm_headers(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
+def test_fetch_to_staging_attaches_tdm_headers(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("ELSEVIER_API_KEY", "els-key-999")
     monkeypatch.setenv("WILEY_TDM_TOKEN", "wiley-tok-888")
     captured_headers: list[dict] = []
@@ -217,9 +214,7 @@ def test_fetch_to_staging_attaches_tdm_headers(
             return False
 
         def read(self) -> bytes:
-            return (
-                b"<full-text-retrieval-response><body>Methods</body></full-text-retrieval-response>"
-            )
+            return b"<full-text-retrieval-response><body>Methods</body></full-text-retrieval-response>"
 
     def fake_urlopen(req, timeout=60):
         captured_headers.append(dict(req.header_items()))
@@ -234,9 +229,7 @@ def test_fetch_to_staging_attaches_tdm_headers(
         els_out,
     )
     assert saved.is_file()
-    assert any(
-        k.lower() == "x-els-apikey" and v == "els-key-999" for k, v in captured_headers[-1].items()
-    )
+    assert any(k.lower() == "x-els-apikey" and v == "els-key-999" for k, v in captured_headers[-1].items())
 
     wiley_out = tmp_path / ".temp" / "wiley.pdf"
     fulltext_access.fetch_to_staging(
@@ -293,3 +286,84 @@ def test_try_acs_figshare_si_resolves_handle(monkeypatch: pytest.MonkeyPatch) ->
         == "https://ndownloader.figshare.com/files/99999999"
     )
 
+
+@pytest.mark.parametrize("early", ["403", "login", "truncated"])
+def test_fetch_continues_to_configured_wiley(tmp_path, monkeypatch, capsys, early):
+    objects = (
+        b"<</Type/Catalog/Pages 2 0 R>>",
+        b"<</Type/Pages/Kids[3 0 R]/Count 1>>",
+        b"<</Type/Page/Parent 2 0 R/MediaBox[0 0 100 100]/Resources<<>>>>",
+    )
+    pdf = b"%PDF-1.4\n"
+    offsets = []
+    for number, obj in enumerate(objects, 1):
+        offsets.append(len(pdf))
+        pdf += f"{number} 0 obj\n".encode() + obj + b"\nendobj\n"
+    xref = len(pdf)
+    pdf += b"xref\n0 4\n0000000000 65535 f \n"
+    for offset in offsets:
+        pdf += f"{offset:010d} 00000 n \n".encode()
+    pdf += f"trailer\n<</Size 4/Root 1 0 R>>\nstartxref\n{xref}\n%%EOF\n".encode()
+    signed = "https://example.org/pdfdirect?signature=private-value"
+    monkeypatch.setattr(fulltext_access, "epmc_core", lambda *_: {"title": "Example"})
+    for probe in ("zotero_local", "europepmc", "biorxiv", "osti", "elsevier_tdm", "springer_tdm"):
+        monkeypatch.setattr(fulltext_access, "try_" + probe, lambda *_: None)
+    monkeypatch.setattr(fulltext_access, "try_openalex_oa", lambda *_: signed)
+    monkeypatch.setenv("WILEY_TDM_TOKEN", "test-secret")
+    monkeypatch.setattr(fulltext_access, "_probe_binary_ok", lambda *_a, **_kw: True)
+    requests = []
+
+    def download(req, timeout):
+        requests.append(req.full_url)
+        if req.full_url == signed:
+            if early == "403":
+                raise HTTPError(signed, 403, "Forbidden", {}, None)
+            return io.BytesIO(b"<html><body>Sign in</body></html>" if early == "login" else pdf[:-10])
+        assert req.host == "api.wiley.com"
+        assert dict(req.header_items())["Wiley-tdm-client-token"] == "test-secret"
+        return io.BytesIO(pdf)
+
+    monkeypatch.setattr(fulltext_access.urllib.request, "urlopen", download)
+    dest = tmp_path / "article.pdf"
+    assert fulltext_access.main(["--doi", "10.1111/example", "--fetch-to", str(dest)]) == 0
+    assert dest.read_bytes() == pdf
+    assert len(requests) == 2
+    out, err = capsys.readouterr()
+    assert "openalex_oa" in err and "SAVED\twiley_tdm" in out
+    assert "private-value" not in out + err and "test-secret" not in out + err
+
+
+def test_failed_candidate_preserves_prior_file_and_differs_from_no_hit(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(fulltext_access, "epmc_core", lambda *_: {"title": "Example"})
+    for name in vars(fulltext_access):
+        if name.startswith("try_"):
+            monkeypatch.setattr(fulltext_access, name, lambda *_: None)
+    dest = tmp_path / "article.xml"
+    dest.write_bytes(b"previous output")
+    args = ["--pmid", "123", "--fetch-to", str(dest)]
+    assert fulltext_access.main(args) == 2
+    assert "NO_LEGAL_OA" in capsys.readouterr().err
+
+    bad = tmp_path / "metadata.xml"
+    bad.write_bytes(b"<article><front>Abstract only</front></article>")
+    monkeypatch.setattr(fulltext_access, "try_zotero_local", lambda *_: bad.as_uri())
+    assert fulltext_access.main(args) == 1
+    out, err = capsys.readouterr()
+    assert "zotero_local" in err and "NO_LEGAL_OA" not in err
+    assert "author-request draft" not in out
+    assert dest.read_bytes() == b"previous output"
+
+
+def test_fetch_keeps_provider_credentials_on_the_intended_host(tmp_path, monkeypatch):
+    monkeypatch.setenv("CORE_API_KEY", "test-secret")
+    seen = []
+
+    def download(req, timeout):
+        seen.append(req)
+        return io.BytesIO(b"<article><body>Example material</body></article>")
+
+    monkeypatch.setattr(fulltext_access.urllib.request, "urlopen", download)
+    for host in ("api.core.ac.uk", "repository.example.org"):
+        fulltext_access.fetch_to_staging("core", f"https://{host}/paper", tmp_path / "result")
+    assert seen[0].unredirected_hdrs.get("Authorization") == "Bearer test-secret"
+    assert not seen[1].has_header("Authorization")
